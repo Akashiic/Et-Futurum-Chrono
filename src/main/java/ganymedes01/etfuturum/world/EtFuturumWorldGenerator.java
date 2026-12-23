@@ -16,7 +16,9 @@ import ganymedes01.etfuturum.world.generate.decorate.WorldGenBamboo;
 import ganymedes01.etfuturum.world.generate.decorate.WorldGenCaveVines;
 import ganymedes01.etfuturum.world.generate.decorate.WorldGenCherryTrees;
 import ganymedes01.etfuturum.world.generate.decorate.WorldGenGlowLichen;
+import ganymedes01.etfuturum.world.generate.decorate.WorldGenMangroveTree;
 import ganymedes01.etfuturum.world.generate.decorate.WorldGenPinkPetals;
+import ganymedes01.etfuturum.world.generate.feature.WorldGenDripstoneCluster;
 import ganymedes01.etfuturum.world.generate.feature.WorldGenFossil;
 import ganymedes01.etfuturum.world.generate.structure.WorldGenRuinedPortal;
 import ganymedes01.etfuturum.world.generate.structure.WorldGenShipwreck;
@@ -88,9 +90,13 @@ public class EtFuturumWorldGenerator implements IWorldGenerator {
 	private List<BiomeGenBase> bambooBiomes;
 	private List<BiomeGenBase> mudBiomes;
 
+	protected WorldGenerator dripstoneGen;
+
 	//trees
 	protected WorldGenAbstractTree cherryTreeGen;
 	private List<BiomeGenBase> cherryBiomes;
+	protected WorldGenAbstractTree mangroveTreeGen;
+	private List<BiomeGenBase> mangroveBiomes;
 
 	protected EtFuturumWorldGenerator() {
 		stoneGen.add(new WorldGenMinableCustom(ModBlocks.STONE.get(), 1, ConfigWorld.maxStonesPerCluster, Blocks.stone));
@@ -319,6 +325,15 @@ public class EtFuturumWorldGenerator implements IWorldGenerator {
 
 			mudBiomes = Lists.newArrayList(BiomeDictionary.getBiomesForType(Type.SWAMP));
 		}
+
+		if (ModBlocks.MANGROVE_LOG.isEnabled() && ConfigWorld.mangroveTreeRarity > 0) {
+			mangroveTreeGen = new WorldGenMangroveTree(false);
+			mangroveBiomes = Arrays.asList(Utils.excludeBiomesFromTypes(BiomeDictionary.getBiomesForType(Type.SWAMP), Type.NETHER, Type.END, Type.SNOWY, Type.COLD));
+		}
+
+		if (ModBlocks.POINTED_DRIPSTONE.isEnabled() && ConfigWorld.dripstoneClusterRarity > 0) {
+			dripstoneGen = new WorldGenDripstoneCluster(2, 7);
+		}
 	}
 
 
@@ -435,6 +450,24 @@ public class EtFuturumWorldGenerator implements IWorldGenerator {
 				int y = world.getHeightValue(x, z);
 				if (y > 0 && mudBiomes.contains(world.getBiomeGenForCoords(x, z))) {
 					mudGen.generate(world, rand, x, world.getTopSolidOrLiquidBlock(x, z), z);
+				}
+			}
+
+			if (mangroveTreeGen != null && rand.nextInt(ConfigWorld.mangroveTreeRarity) == 0) {
+				x = (chunkX << 4) + rand.nextInt(16) + 8;
+				z = (chunkZ << 4) + rand.nextInt(16) + 8;
+				int y = world.getTopSolidOrLiquidBlock(x, z); //Ignores water, they can stand in shallow water
+				if (y > 0 && mangroveBiomes.contains(world.getBiomeGenForCoords(x, z)) && world.getHeightValue(x, z) - y <= 5
+						&& world.getBlock(x, y - 1, z).canSustainPlant(world, x, y - 1, z, ForgeDirection.UP, (IPlantable) ModBlocks.SAPLING.get())) {
+					mangroveTreeGen.generate(world, rand, x, y, z);
+				}
+			}
+
+			if (dripstoneGen != null && world.provider.dimensionId == 0 && rand.nextInt(ConfigWorld.dripstoneClusterRarity) == 0) {
+				for (int tries = 0; tries < 48; tries++) {
+					x = (chunkX << 4) + rand.nextInt(16) + 8;
+					z = (chunkZ << 4) + rand.nextInt(16) + 8;
+					dripstoneGen.generate(world, rand, x, MathHelper.getRandomIntegerInRange(rand, 6, 56), z);
 				}
 			}
 

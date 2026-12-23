@@ -4,11 +4,13 @@ import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 import cpw.mods.fml.relauncher.ReflectionHelper;
+import ganymedes01.etfuturum.core.utils.Logger;
 import ganymedes01.etfuturum.tileentities.TileEntitySculkCatalyst;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.item.EntityXPOrb;
+import net.minecraft.entity.monster.EntityZombie;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.world.WorldServer;
@@ -17,6 +19,7 @@ import net.minecraftforge.common.util.FakePlayerFactory;
 import net.minecraftforge.event.entity.EntityJoinWorldEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 
+import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.util.Collections;
 import java.util.Set;
@@ -29,6 +32,8 @@ public class SculkEventHandler {
 	public static final SculkEventHandler INSTANCE = new SculkEventHandler();
 
 	private final Method getXpMethod = ReflectionHelper.findMethod(EntityLivingBase.class, null, new String[]{"getExperiencePoints", "func_70693_a"}, EntityPlayer.class);
+
+	private final Field recentlyHitField = ReflectionHelper.findField(EntityLivingBase.class, "recentlyHit", "field_70718_bc");
 
 	private final Set<Entity> sculkAffectedEntities = Collections.newSetFromMap(new WeakHashMap<>());
 
@@ -67,24 +72,42 @@ public class SculkEventHandler {
 		}
 	}
 
+	/**
+	 * Same conditions as in {@link EntityLivingBase#onDeathUpdate}
+	 */
+	private boolean dropsExperience(EntityLivingBase entity) throws ReflectiveOperationException {
+		if (entity instanceof EntityPlayer) {
+			return true;
+		}
+		return recentlyHitField.getInt(entity) > 0 && (!entity.isChild() || entity instanceof EntityZombie)
+				&& entity.worldObj.getGameRules().getGameRuleBooleanValue("doMobLoot");
+	}
+
 	@SubscribeEvent(priority = EventPriority.LOWEST)
 	public void onDeath(LivingDeathEvent event) {
-		if (event.entityLiving instanceof EntityLiving && !event.entityLiving.worldObj.isRemote && getXpMethod != null) {
-			TileEntitySculkCatalyst catalyst = findNearbyCatalyst(event.entityLiving);
-			if (catalyst == null)
-				return;
-			FakePlayer player = FakePlayerFactory.getMinecraft((WorldServer) event.entityLiving.worldObj);
-			player.setWorld(event.entityLiving.worldObj);
-			int experience;
-			try {
-				experience = (int) getXpMethod.invoke(event.entityLiving, player);
-			} catch (ReflectiveOperationException e) {
-				e.printStackTrace();
-				return;
+		EntityLivingBase entity = event.entityLiving;
+		if (!(entity instanceof EntityLiving || entity instanceof EntityPlayer) || entity.worldObj.isRemote || getXpMethod == null) {
+			return;
+		}
+		TileEntitySculkCatalyst catalyst = findNearbyCatalyst(entity);
+		if (catalyst == null) {
+			return;
+		}
+		int experience = 0;
+		try {
+			if (dropsExperience(entity)) {
+				FakePlayer player = FakePlayerFactory.getMinecraft((WorldServer) entity.worldObj);
+				player.setWorld(entity.worldObj);
+				experience = (int) getXpMethod.invoke(entity, player);
 			}
-			// Make the catalyst bloom
-			catalyst.bloomWithExperience(experience);
-			sculkAffectedEntities.add(event.entityLiving);
+		} catch (ReflectiveOperationException e) {
+			Logger.error("Could not get the experience of " + entity);
+			e.printStackTrace();
+			return;
+		}
+		catalyst.bloomWithExperience(entity.posX, entity.posY, entity.posZ, experience);
+		if (experience > 0) {
+			sculkAffectedEntities.add(entity);
 		}
 	}
 }

@@ -3,13 +3,12 @@ package ganymedes01.etfuturum.blocks;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import ganymedes01.etfuturum.EtFuturum;
-import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.client.sound.ModSounds;
 import ganymedes01.etfuturum.configuration.configs.ConfigExperiments;
 import ganymedes01.etfuturum.world.generate.decorate.WorldGenNetherGrass;
+import ganymedes01.etfuturum.world.generate.decorate.WorldGenTwistingVines;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockMushroom;
-import net.minecraft.block.BlockNetherrack;
 import net.minecraft.block.IGrowable;
 import net.minecraft.block.material.Material;
 import net.minecraft.client.renderer.texture.IIconRegister;
@@ -18,7 +17,6 @@ import net.minecraft.init.Blocks;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.IIcon;
-import net.minecraft.util.MathHelper;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraft.world.gen.feature.WorldGenerator;
@@ -55,6 +53,19 @@ public class BlockNylium extends BaseSubtypesBlock implements IGrowable {
 	@Override
 	public Item getItemDropped(int meta, Random random, int fortune) {
 		return Item.getItemFromBlock(Blocks.netherrack);
+	}
+
+	/**
+	 * It drops netherrack, which has no subtypes.
+	 */
+	@Override
+	public int damageDropped(int meta) {
+		return 0;
+	}
+
+	@Override
+	public int getDamageValue(World world, int x, int y, int z) {
+		return world.getBlockMetadata(x, y, z) % getTypes().length;
 	}
 
 	@Override
@@ -109,11 +120,37 @@ public class BlockNylium extends BaseSubtypesBlock implements IGrowable {
 	}
 
 	/**
+	 * Turns netherrack into the type of a random nylium block next to it.
+	 *
+	 * @return Whether there was any nylium
+	 */
+	public boolean spreadToNetherrack(World world, int x, int y, int z) {
+		if (world.getBlock(x, y + 1, z).isOpaqueCube()) {
+			return false;
+		}
+		int found = 0;
+		int meta = 0;
+		for (int offX = -1; offX <= 1; offX++) {
+			for (int offY = -1; offY <= 1; offY++) {
+				for (int offZ = -1; offZ <= 1; offZ++) {
+					if (world.getBlock(x + offX, y + offY, z + offZ) == this && world.rand.nextInt(++found) == 0) {
+						meta = world.getBlockMetadata(x + offX, y + offY, z + offZ);
+					}
+				}
+			}
+		}
+		if (found > 0 && !world.isRemote) {
+			world.setBlock(x, y, z, this, meta, 3);
+		}
+		return found > 0;
+	}
+
+	/**
 	 * MCP name: {@code canFertilize}
 	 */
 	@Override
 	public boolean func_149851_a(World world, int x, int y, int z, boolean isClient) {
-		if (world.getBlockMetadata(x, y, z) == 0 && !ConfigExperiments.enableCrimsonBlocks) {
+		if (!world.isAirBlock(x, y + 1, z) || (world.getBlockMetadata(x, y, z) == 0 && !ConfigExperiments.enableCrimsonBlocks)) {
 			return false;
 		}
 		return world.getBlockMetadata(x, y, z) != 1 || ConfigExperiments.enableWarpedBlocks;
@@ -129,6 +166,7 @@ public class BlockNylium extends BaseSubtypesBlock implements IGrowable {
 
 	private final WorldGenerator crimsonGrass = new WorldGenNetherGrass(true);
 	private final WorldGenerator warpedGrass = new WorldGenNetherGrass(false);
+	private final WorldGenerator twistingVines = new WorldGenTwistingVines(3, 1, 2);
 
 	/**
 	 * MCP name: {@code fertilize}
@@ -138,15 +176,10 @@ public class BlockNylium extends BaseSubtypesBlock implements IGrowable {
 		if (world.getBlockMetadata(x, y, z) == 0) {
 			crimsonGrass.generate(world, rand, x, y + 1, z);
 		} else {
-			if (rand.nextInt(40) == 0) {
-				int vineX = x + MathHelper.getRandomIntegerInRange(rand, -4, 4);
-				int vineZ = z + MathHelper.getRandomIntegerInRange(rand, -4, 4);
-				Block block = world.getBlock(x, y + 1, z);
-				if (block instanceof BlockNylium || block instanceof BlockNetherrack) {
-					world.setBlock(vineX, y + 1, vineZ, ModBlocks.TWISTING_VINES.get());
-				}
-			}
 			warpedGrass.generate(world, rand, x, y + 1, z);
+			if (rand.nextInt(8) == 0) {
+				twistingVines.generate(world, rand, x, y + 1, z);
+			}
 		}
 	}
 }

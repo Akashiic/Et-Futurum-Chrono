@@ -6,6 +6,7 @@ import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.client.particle.CustomParticles;
 import ganymedes01.etfuturum.configuration.configs.ConfigBlocksItems;
 import ganymedes01.etfuturum.configuration.configs.ConfigExperiments;
+import net.minecraft.block.IGrowable;
 import net.minecraft.block.material.Material;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.item.Item;
@@ -16,7 +17,7 @@ import net.minecraft.world.World;
 import java.util.List;
 import java.util.Random;
 
-public class BlockModernLeaves extends BaseLeaves {
+public class BlockModernLeaves extends BaseLeaves implements IGrowable {
 
 	public BlockModernLeaves() {
 		super("mangrove", "cherry");
@@ -38,7 +39,7 @@ public class BlockModernLeaves extends BaseLeaves {
 
 	@Override
 	public int getRange(int meta) {
-		return meta == 1 ? 7 : 4;
+		return meta < 2 ? 7 : 4;
 	}
 
 	@Override
@@ -55,6 +56,30 @@ public class BlockModernLeaves extends BaseLeaves {
 			return null;
 		}
 		return ModBlocks.SAPLING.getItem();
+	}
+
+	/**
+	 * MCP name: {@code canFertilize}. Bonemeal grows a new propagule below mangrove leaves.
+	 */
+	@Override
+	public boolean func_149851_a(World world, int x, int y, int z, boolean isClient) {
+		return ModBlocks.HANGING_PROPAGULE.isEnabled() && world.getBlockMetadata(x, y, z) % 4 == 0 && world.isAirBlock(x, y - 1, z);
+	}
+
+	/**
+	 * MCP name: {@code shouldFertilize}
+	 */
+	@Override
+	public boolean func_149852_a(World world, Random rand, int x, int y, int z) {
+		return true;
+	}
+
+	/**
+	 * MCP name: {@code fertilize}
+	 */
+	@Override
+	public void func_149853_b(World world, Random rand, int x, int y, int z) {
+		world.setBlock(x, y - 1, z, ModBlocks.HANGING_PROPAGULE.get(), 0, 3);
 	}
 
 	@Override

@@ -42,14 +42,14 @@ public class ConfigExperiments extends ConfigBase {
 	protected void syncConfigOptions() {
 		enableCrimsonBlocks = getBoolean("enableCrimsonBlocks", catExperiments, false, "Enables the crimson nylium, wood, and plants. This must be on for the crimson forest biome to generate unless Netherlicious is installed.\nThe nether wart block is still a separate toggle, both this and the wart toggle must be turned off to disable the nether wart block, because crimson trees need the wart blocks.");
 		enableWarpedBlocks = getBoolean("enableWarpedBlocks", catExperiments, false, "Enables the warped nylium, wood, and plants. This must be on for the warped forest biome to generate unless Netherlicious is installed. Requires newNether to be enabled without Netherlicious.");
-		enableMangroveBlocks = getBoolean("enableMangroveBlocks", catExperiments, false, "Enables mangrove wood and all of its wood subtypes, and the roots (+ muddy versions).");
-		enableSculk = getBoolean("enableSculk", catExperiments, false, "Enables sculk-related blocks.");
-		enableDripstone = getBoolean("enableDripstone", catExperiments, false, "Partially functional. Does not naturally generate.");
-		enableMossAzalea = getBoolean("enableMossAzalea", catExperiments, false, "Enables moss and azalea. Currently azalea saplings do not grow.");
-		enableLightningRod = getBoolean("enableLightningRod", catExperiments, false, "Completely nonfunctional.");
+		enableMangroveBlocks = getBoolean("enableMangroveBlocks", catExperiments, false, "Enables mangrove wood and all of its wood subtypes, and the roots (+ muddy versions). Propagules grow into mangrove trees, which also generate in swamps (see mangroveTreeRarity).");
+		enableSculk = getBoolean("enableSculk", catExperiments, false, "Enables sculk and the sculk catalyst, which turns the experience of mobs that die near it into more sculk. Sculk veins, sensors and shriekers don't exist yet.");
+		enableDripstone = getBoolean("enableDripstone", catExperiments, false, "Enables dripstone blocks and pointed dripstone, which grows, falls and fills cauldrons. Generates in caves (see dripstoneClusterRarity).");
+		enableMossAzalea = getBoolean("enableMossAzalea", catExperiments, false, "Enables moss and azalea. Bonemeal spreads moss and grows azaleas into trees. They do not generate naturally.");
+		enableLightningRod = getBoolean("enableLightningRod", catExperiments, false, "Enables the lightning rod. It attracts lightning in a radius of 128 blocks and emits a redstone signal when it is struck.");
 
 		netherDimensionProvider = getBoolean("netherDimensionProvider", catExperiments, false, "Enables the Nether dimension provider override needed for supplying custom biomes. This is partially ignored if Netherlicious is installed. Netherlicious has compat to generate Et Futurum Requiem biomes with Netherlicious blocks.\nThis is so you can have vanilla-style biomes in Netherlicious while Requiem is installed. Turning this off or setting each individual biome ID to -1 will prevent my version of Nether biomes from generating. Don't forget to turn off my Nether blocks in blocksitems.cfg since my biomes will generate with Netherlicious blocks if available. [not implemented yet]");
-		endDimensionProvider = getBoolean("endDimensionProvider", catExperiments, false, "Enables outer end island generation from 1.9. Gateways are implemented but currently don't generate, but they work. The new dragon fight is currently not implemented and it does not spawn any gateways.");
+		endDimensionProvider = getBoolean("endDimensionProvider", catExperiments, false, "Enables outer end island generation from 1.9. A gateway to the outer islands appears each time a dragon is killed, up to 20. The new dragon fight is currently not implemented.");
 	}
 
 	@Override

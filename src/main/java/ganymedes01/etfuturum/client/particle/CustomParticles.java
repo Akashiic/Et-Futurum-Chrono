@@ -108,6 +108,22 @@ public class CustomParticles {
 		return spawnParticle(world, particle);
 	}
 
+	public static EntityFX spawnSculkSoul(World world, double x, double y, double z) {
+		EntityFX particle = new AnimatedFX(world, x, y, z, 0, 0.05D, 0, 32, 1.5F, "textures/particle/sculk_soul.png", 11);
+		return spawnParticle(world, particle);
+	}
+
+	public static EntityFX spawnSculkChargePop(World world, double x, double y, double z) {
+		EntityFX particle = new AnimatedFX(world, x, y, z, 0, 0, 0, 6 + rand.nextInt(4), 1.0F, "textures/particle/sculk_charge_pop.png", 4);
+		return spawnParticle(world, particle);
+	}
+
+	public static EntityFX spawnElectricSpark(World world, double x, double y, double z, double mX, double mY, double mZ) {
+		EntityFX particle = new AnimatedFX(world, x, y, z, mX, mY, mZ, 2 + rand.nextInt(6), 0.75F, "textures/particle/spark.png", 8);
+		particle.setRBGColorF(1.0F, 0.9F, 1.0F);
+		return spawnParticle(world, particle);
+	}
+
 	public static EntityFX spawnBubbleColumnUp(World world, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
 		EntityFX particle = new BubbleColumnFX(world, x, y, z, xSpeed, ySpeed, zSpeed);
 		return spawnParticle(world, particle);

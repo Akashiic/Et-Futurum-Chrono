@@ -23,6 +23,7 @@ import ganymedes01.etfuturum.api.mappings.RawOreDropMapping;
 import ganymedes01.etfuturum.api.mappings.RegistryMapping;
 import ganymedes01.etfuturum.blocks.BlockHoney;
 import ganymedes01.etfuturum.blocks.BlockMagma;
+import ganymedes01.etfuturum.blocks.BlockNylium;
 import ganymedes01.etfuturum.client.sound.ModSounds;
 import ganymedes01.etfuturum.compat.ExternalContent;
 import ganymedes01.etfuturum.compat.ModsList;
@@ -803,6 +804,13 @@ public class ServerEventHandler {
 
 	@SubscribeEvent
 	public void onBoneMeal(BonemealEvent event) {
+		if (event.block == Blocks.netherrack && ModBlocks.NYLIUM.isEnabled() && ((BlockNylium) ModBlocks.NYLIUM.get()).spreadToNetherrack(event.world, event.x, event.y, event.z)) {
+			event.setResult(Result.ALLOW);
+			if (ConfigSounds.bonemealing && !event.world.isRemote) {
+				event.world.playSoundEffect(event.x + .5F, event.y + .5F, event.z + .5F, Reference.MCAssetVer + ":item.bone_meal.use", 1, 1);
+			}
+			return;
+		}
 		if (ConfigSounds.bonemealing && event.block instanceof IGrowable && !event.world.isRemote &&
 				((IGrowable) event.block).func_149851_a/*canFertilize*/(event.world, event.x, event.y, event.z, false)) { //Last arg should always be false because it typically checks for isRemote
 			event.world.playSoundEffect(event.x + .5F, event.y + .5F, event.z + .5F, Reference.MCAssetVer + ":item.bone_meal.use", 1, 1);

@@ -1043,6 +1043,13 @@ public class EtFuturum {
 		config.addSoundEvent(ver, "block.sponge.absorb", "block");
 		config.addSoundEvent(ver, "block.copper_bulb.turn_on", "block");
 		config.addSoundEvent(ver, "block.copper_bulb.turn_off", "block");
+		config.addSoundEvent(ver, "block.sculk.spread", "block");
+		config.addSoundEvent(ver, "block.sculk_catalyst.bloom", "block");
+		config.addSoundEvent(ver, "block.pointed_dripstone.land", "block");
+		config.addSoundEvent(ver, "block.pointed_dripstone.drip_water", "block");
+		config.addSoundEvent(ver, "block.pointed_dripstone.drip_lava", "block");
+		config.addSoundEvent(ver, "block.pointed_dripstone.drip_water_into_cauldron", "block");
+		config.addSoundEvent(ver, "block.pointed_dripstone.drip_lava_into_cauldron", "block");
 		config.addSoundEvent(ver, "block.bubble_column.bubble_pop", "block");
 		config.addSoundEvent(ver, "block.bubble_column.upwards_ambient", "block");
 		config.addSoundEvent(ver, "block.bubble_column.upwards_inside", "neutral");

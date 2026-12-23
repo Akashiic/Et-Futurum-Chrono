@@ -16,8 +16,7 @@ public class WorldGenWeepingVines extends WorldGenerator {
 		if (!world.isAirBlock(x, y, z)) {
 			return false;
 		} else {
-			Block block = world.getBlock(x, y + 1, z);
-			if (!(block instanceof BlockNetherrack) && !(block == ModBlocks.NETHER_WART.get() && world.getBlockMetadata(x, y + 1, z) == 0)) {
+			if (!isRoof(world, x, y + 1, z)) {
 				return false;
 			} else {
 				this.placeRoofNetherWart(world, rand, x, y, z);
@@ -25,6 +24,11 @@ public class WorldGenWeepingVines extends WorldGenerator {
 				return true;
 			}
 		}
+	}
+
+	private static boolean isRoof(World world, int x, int y, int z) {
+		Block block = world.getBlock(x, y, z);
+		return block instanceof BlockNetherrack || (block == ModBlocks.NETHER_WART.get() && world.getBlockMetadata(x, y, z) == 0);
 	}
 
 	private void placeRoofNetherWart(World world, Random rand, int x, int y, int z) {
@@ -38,8 +42,7 @@ public class WorldGenWeepingVines extends WorldGenerator {
 				int j = 0;
 
 				for (ForgeDirection dir : ForgeDirection.VALID_DIRECTIONS) {
-					Block block = world.getBlock(xOff + dir.offsetX, yOff + dir.offsetY, zOff + dir.offsetZ);
-					if (block instanceof BlockNetherrack || (block == ModBlocks.NETHER_WART.get() && world.getBlockMetadata(x, y + 1, z) == 0)) {
+					if (isRoof(world, xOff + dir.offsetX, yOff + dir.offsetY, zOff + dir.offsetZ)) {
 						++j;
 					}
 
@@ -62,8 +65,7 @@ public class WorldGenWeepingVines extends WorldGenerator {
 			int yOff = y + (rand.nextInt(2) - rand.nextInt(7));
 			int zOff = z + (rand.nextInt(8) - rand.nextInt(8));
 			if (world.isAirBlock(xOff, yOff, zOff)) {
-				Block block = world.getBlock(xOff, yOff + 1, zOff);
-				if (block instanceof BlockNetherrack || (block == ModBlocks.NETHER_WART.get() && world.getBlockMetadata(x, y + 1, z) == 0)) {
+				if (isRoof(world, xOff, yOff + 1, zOff)) {
 					int j = MathHelper.getRandomIntegerInRange(rand, 1, 8);
 					if (rand.nextInt(6) == 0) {
 						j *= 2;

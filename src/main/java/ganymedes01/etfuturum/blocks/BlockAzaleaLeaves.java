@@ -18,6 +18,11 @@ public class BlockAzaleaLeaves extends BaseLeaves {
 	}
 
 	@Override
+	public int getRange(int meta) {
+		return 7;
+	}
+
+	@Override
 	public Item getItemDropped(int meta, Random random, int fortune) {
 		return ModBlocks.AZALEA.getItem();
 	}
