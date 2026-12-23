@@ -33,6 +33,9 @@ import ganymedes01.etfuturum.api.StrippedLogRegistry;
 import ganymedes01.etfuturum.api.mappings.BasicMultiBlockSound;
 import ganymedes01.etfuturum.blocks.BlockSculk;
 import ganymedes01.etfuturum.blocks.BlockSculkCatalyst;
+import ganymedes01.etfuturum.blocks.BlockSculkSensor;
+import ganymedes01.etfuturum.blocks.BlockSculkShrieker;
+import ganymedes01.etfuturum.blocks.BlockSculkVein;
 import ganymedes01.etfuturum.blocks.BlockSponge;
 import ganymedes01.etfuturum.client.BuiltInResourcePack;
 import ganymedes01.etfuturum.client.DynamicSoundsResourcePack;
@@ -79,6 +82,8 @@ import ganymedes01.etfuturum.network.ChestBoatOpenInventoryHandler;
 import ganymedes01.etfuturum.network.ChestBoatOpenInventoryMessage;
 import ganymedes01.etfuturum.network.StartElytraFlyingHandler;
 import ganymedes01.etfuturum.network.StartElytraFlyingMessage;
+import ganymedes01.etfuturum.network.VibrationParticleHandler;
+import ganymedes01.etfuturum.network.VibrationParticleMessage;
 import ganymedes01.etfuturum.network.WoodSignOpenHandler;
 import ganymedes01.etfuturum.network.WoodSignOpenMessage;
 import ganymedes01.etfuturum.potion.ModPotions;
@@ -307,6 +312,7 @@ public class EtFuturum {
 		networkWrapper.registerMessage(ChestBoatOpenInventoryHandler.class, ChestBoatOpenInventoryMessage.class, 5, Side.SERVER);
 		networkWrapper.registerMessage(StartElytraFlyingHandler.class, StartElytraFlyingMessage.class, 6, Side.SERVER);
 		networkWrapper.registerMessage(AttackYawHandler.class, AttackYawMessage.class, 7, Side.CLIENT);
+		networkWrapper.registerMessage(VibrationParticleHandler.class, VibrationParticleMessage.class, 8, Side.CLIENT);
 
 		if (!Reference.SNAPSHOT_BUILD && !Reference.DEV_ENVIRONMENT) {
 			MCLibModules.updateCheckAPI.submitModTask(MOD_ID, Reference.VERSION_NUMBER, Reference.VERSION_URL);
@@ -510,7 +516,8 @@ public class EtFuturum {
 		for (Block block : (Iterable<Block>) Block.blockRegistry) {
 			if (ConfigFunctions.enableHoeMining) {
 				if (block instanceof BlockLeaves || block instanceof BlockHay || block instanceof BlockSponge || block instanceof BlockNetherWart
-						|| block instanceof BlockSculk || block instanceof BlockSculkCatalyst) {
+						|| block instanceof BlockSculk || block instanceof BlockSculkCatalyst || block instanceof BlockSculkVein
+						|| block instanceof BlockSculkSensor || block instanceof BlockSculkShrieker) {
 					HoeRegistry.addToHoeArray(block);
 				}
 				HoeRegistry.addToHoeArray(ModBlocks.SHROOMLIGHT.get());
@@ -1028,6 +1035,7 @@ public class EtFuturum {
 		config.addSoundEvent(ver, "block.composter.ready", "block");
 		config.addSoundEvent(ver, "block.amethyst_block.hit", "block");
 		config.addSoundEvent(ver, "block.amethyst_block.chime", "block");
+		config.addSoundEvent(ver, "block.amethyst_block.resonate", "block");
 		config.addSoundEvent(ver, "block.smithing_table.use", "player");
 		config.addSoundEvent(ver, "block.enchantment_table.use", "player");
 		config.addSoundEvent(ver, "block.beacon.activate", "block");
@@ -1044,7 +1052,11 @@ public class EtFuturum {
 		config.addSoundEvent(ver, "block.copper_bulb.turn_on", "block");
 		config.addSoundEvent(ver, "block.copper_bulb.turn_off", "block");
 		config.addSoundEvent(ver, "block.sculk.spread", "block");
+		config.addSoundEvent(ver, "block.sculk.charge", "block");
 		config.addSoundEvent(ver, "block.sculk_catalyst.bloom", "block");
+		config.addSoundEvent(ver, "block.sculk_sensor.clicking", "block");
+		config.addSoundEvent(ver, "block.sculk_sensor.clicking_stop", "block");
+		config.addSoundEvent(ver, "block.sculk_shrieker.shriek", "block");
 		config.addSoundEvent(ver, "block.pointed_dripstone.land", "block");
 		config.addSoundEvent(ver, "block.pointed_dripstone.drip_water", "block");
 		config.addSoundEvent(ver, "block.pointed_dripstone.drip_lava", "block");

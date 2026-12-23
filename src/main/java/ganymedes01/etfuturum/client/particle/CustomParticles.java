@@ -1,10 +1,12 @@
 package ganymedes01.etfuturum.client.particle;
 
 import ganymedes01.etfuturum.core.utils.RandomXoshiro256StarStar;
+import ganymedes01.etfuturum.lib.Reference;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.particle.EntityFX;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
+import net.minecraftforge.common.util.ForgeDirection;
 
 import java.util.Random;
 
@@ -113,8 +115,67 @@ public class CustomParticles {
 		return spawnParticle(world, particle);
 	}
 
-	public static EntityFX spawnSculkChargePop(World world, double x, double y, double z) {
-		EntityFX particle = new AnimatedFX(world, x, y, z, 0, 0, 0, 6 + rand.nextInt(4), 1.0F, "textures/particle/sculk_charge_pop.png", 4);
+	public static EntityFX spawnSculkChargePop(World world, double x, double y, double z, double mX, double mY, double mZ) {
+		EntityFX particle = new AnimatedFX(world, x, y, z, mX, mY, mZ, 6 + rand.nextInt(4), 1.0F, "textures/particle/sculk_charge_pop.png", 4);
+		return spawnParticle(world, particle);
+	}
+
+	/**
+	 * Shows a charge that is on a sculk block.
+	 *
+	 * @param count The more charge the more particles
+	 * @param faces A bit for each side of a sculk vein, or 0 for a full block
+	 */
+	public static void spawnSculkCharge(World world, int x, int y, int z, int count, int faces) {
+		if (rand.nextFloat() < 0.3F + count * 0.1F) {
+			world.playSound(x + 0.5D, y + 0.5D, z + 0.5D, Reference.MCAssetVer + ":block.sculk.charge", 0.15F + 0.02F * count * count * rand.nextFloat(), 0.4F + 0.3F * count * rand.nextFloat(), false);
+		}
+		for (ForgeDirection dir : ForgeDirection.VALID_DIRECTIONS) {
+			if (faces != 0 && (faces & 1 << dir.ordinal()) == 0) {
+				continue;
+			}
+			double distance = faces != 0 ? 0.35D : dir.offsetY != 0 ? 0.65D : 0.57D;
+			float angle = dir == (faces != 0 ? ForgeDirection.UP : ForgeDirection.DOWN) ? (float) Math.PI : 0;
+			int particles = rand.nextInt(count + 1);
+			for (int i = 0; i < particles; i++) {
+				double posX = x + 0.5D + (dir.offsetX == 0 ? rand.nextDouble() - 0.5D : dir.offsetX * distance);
+				double posY = y + 0.5D + (dir.offsetY == 0 ? rand.nextDouble() - 0.5D : dir.offsetY * distance);
+				double posZ = z + 0.5D + (dir.offsetZ == 0 ? rand.nextDouble() - 0.5D : dir.offsetZ * distance);
+				AnimatedFX particle = new AnimatedFX(world, posX, posY, posZ, dir.offsetX == 0 ? rand.nextDouble() * 0.01D - 0.005D : 0, dir.offsetY == 0 ? rand.nextDouble() * 0.01D - 0.005D : 0,
+						dir.offsetZ == 0 ? rand.nextDouble() * 0.01D - 0.005D : 0, 8 + rand.nextInt(12), 1.5F + rand.nextFloat() * 1.5F, "textures/particles/sculk_charge.png", 7);
+				particle.particleAngle = particle.prevParticleAngle = angle;
+				spawnParticle(world, particle);
+			}
+		}
+	}
+
+	/**
+	 * Shows that a charge was used up.
+	 */
+	public static void spawnSculkDischarge(World world, int x, int y, int z) {
+		world.playSound(x + 0.5D, y + 0.5D, z + 0.5D, Reference.MCAssetVer + ":block.sculk.charge", 1.0F, 1.0F, false);
+		boolean fullBlock = world.getBlock(x, y, z).renderAsNormalBlock();
+		double spread = fullBlock ? 0.45D : 0.25D;
+		for (int i = 0; i < (fullBlock ? 40 : 20); i++) {
+			double offsetX = rand.nextDouble() * 2 - 1;
+			double offsetY = rand.nextDouble() * 2 - 1;
+			double offsetZ = rand.nextDouble() * 2 - 1;
+			spawnSculkChargePop(world, x + 0.5D + offsetX * spread, y + 0.5D + offsetY * spread, z + 0.5D + offsetZ * spread, offsetX * 0.07D, offsetY * 0.07D, offsetZ * 0.07D);
+		}
+	}
+
+	public static EntityFX spawnVibration(World world, double x, double y, double z, double targetX, double targetY, double targetZ, int travelTime) {
+		EntityFX particle = new VibrationFX(world, x, y, z, targetX, targetY, targetZ, travelTime);
+		return spawnParticle(world, particle);
+	}
+
+	public static EntityFX spawnShriek(World world, double x, double y, double z, int delay) {
+		EntityFX particle = new ShriekFX(world, x, y, z, delay);
+		return spawnParticle(world, particle);
+	}
+
+	public static EntityFX spawnSculkToRedstoneDust(World world, double x, double y, double z, double speedY) {
+		EntityFX particle = new DustTransitionFX(world, x, y, z, speedY, 0x39D6E0, 0xFF0000);
 		return spawnParticle(world, particle);
 	}
 

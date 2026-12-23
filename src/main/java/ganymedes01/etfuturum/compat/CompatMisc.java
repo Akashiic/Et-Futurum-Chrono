@@ -13,9 +13,12 @@ import ganymedes01.etfuturum.configuration.configs.ConfigSounds;
 import ganymedes01.etfuturum.core.utils.Logger;
 import me.eigenraven.lwjgl3ify.api.ConfigUtils;
 import net.minecraft.block.Block;
+import net.minecraft.block.material.Material;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.Item;
 import net.minecraft.item.crafting.FurnaceRecipes;
+import net.minecraft.world.IBlockAccess;
+import net.minecraft.world.World;
 import net.minecraft.world.gen.feature.WorldGenerator;
 
 import java.lang.reflect.Field;
@@ -93,6 +96,23 @@ public class CompatMisc {
 		if (ModsList.LIQUIDLOGGED.isLoaded()) {
 			CompatLiquidLogged.init();
 		}
+	}
+
+	/**
+	 * @return true if there is a water source that a waterloggable block could be placed into without removing the water
+	 */
+	public static boolean canPlaceWaterlogged(World world, int x, int y, int z) {
+		return ModsList.LIQUIDLOGGED.isLoaded() && world.getBlock(x, y, z).getMaterial() == Material.water && world.getBlockMetadata(x, y, z) == 0;
+	}
+
+	public static void fillWater(World world, int x, int y, int z) {
+		if (ModsList.LIQUIDLOGGED.isLoaded()) {
+			CompatLiquidLogged.fillWater(world, x, y, z);
+		}
+	}
+
+	public static boolean isWaterlogged(IBlockAccess world, int x, int y, int z) {
+		return ModsList.LIQUIDLOGGED.isLoaded() && CompatLiquidLogged.isWaterlogged(world, x, y, z);
 	}
 
 	public static void runModHooksPostInit() {

@@ -750,6 +750,10 @@ tile.etfuturum.bamboo_button.name=Бамбуковая кнопка
 
 tile.etfuturum.sculk.name=Скалк
 tile.etfuturum.sculk_catalyst.name=Скалк-катализатор
+tile.etfuturum.sculk_vein.name=Скалковая жила
+tile.etfuturum.sculk_sensor.name=Скалковый сенсор
+tile.etfuturum.calibrated_sculk_sensor.name=Откалиброванный скалковый сенсор
+tile.etfuturum.sculk_shrieker.name=Скалковый крикун
 
 tile.etfuturum.magma.name=Магмовый блок
 tile.etfuturum.bone.name=Костяной блок

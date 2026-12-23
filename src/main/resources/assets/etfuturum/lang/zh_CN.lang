@@ -611,6 +611,10 @@ tile.etfuturum.twisting_vines.name=缠怨藤
 
 tile.etfuturum.sculk.name=幽匿块
 tile.etfuturum.sculk_catalyst.name=幽匿催发体
+tile.etfuturum.sculk_vein.name=幽匿脉络
+tile.etfuturum.sculk_sensor.name=幽匿感测体
+tile.etfuturum.calibrated_sculk_sensor.name=校频幽匿感测体
+tile.etfuturum.sculk_shrieker.name=幽匿尖啸体
 
 tile.etfuturum.magma.name=岩浆块
 tile.etfuturum.bone.name=骨块

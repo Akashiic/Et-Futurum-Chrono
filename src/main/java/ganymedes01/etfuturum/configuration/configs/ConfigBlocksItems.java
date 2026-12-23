@@ -430,7 +430,7 @@ public class ConfigBlocksItems extends ConfigBase {
 //      endGatewayEntryColor = getInt("endGatewayEntryColor", catAbandoned, 2, 0, 15, "The color of the end gateway beam when an entity enters it. Originally, this value was 4 (yellow) before version 1.11.");
 
 		needsModernTextures = enableCopper || ConfigExperiments.enableLightningRod || enableCalcite || enablePaleOakBlocks || enablePoplarBlocks || enableSulfur || enableCinnabar || enableResin || enableFroglights || enableRootedDirt || enablePaleMoss
-				|| enableReinforcedDeepslate || enableChiseledSoulshale || enablePackedIceBricks || enableSnowBricks || enableDriedKelpBlock;
+				|| enableReinforcedDeepslate || enableChiseledSoulshale || enablePackedIceBricks || enableSnowBricks || enableDriedKelpBlock || ConfigExperiments.enableSculk;
 	}
 
 	@Override

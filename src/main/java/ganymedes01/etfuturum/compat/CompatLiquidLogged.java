@@ -12,16 +12,19 @@ import ganymedes01.etfuturum.blocks.BlockAmethystCluster;
 import ganymedes01.etfuturum.blocks.BlockBarrier;
 import ganymedes01.etfuturum.blocks.BlockChain;
 import ganymedes01.etfuturum.blocks.BlockCopperGrate;
-import ganymedes01.etfuturum.blocks.BlockGlowLichen;
 import ganymedes01.etfuturum.blocks.BlockIronTrapdoor;
 import ganymedes01.etfuturum.blocks.BlockLantern;
 import ganymedes01.etfuturum.blocks.BlockLightningRod;
 import ganymedes01.etfuturum.blocks.BlockMangroveRoots;
 import ganymedes01.etfuturum.blocks.BlockModernWoodFence;
+import ganymedes01.etfuturum.blocks.BlockMultiface;
 import ganymedes01.etfuturum.blocks.BlockPointedDripstone;
+import ganymedes01.etfuturum.blocks.BlockSculkSensor;
+import ganymedes01.etfuturum.blocks.BlockSculkShrieker;
 import ganymedes01.etfuturum.blocks.BlockWoodFence;
 import ganymedes01.etfuturum.blocks.BlockWoodSign;
 import net.minecraft.block.Block;
+import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraftforge.fluids.FluidRegistry;
 
@@ -49,6 +52,10 @@ public final class CompatLiquidLogged {
 		}
 	}
 
+	public static boolean isWaterlogged(IBlockAccess world, int x, int y, int z) {
+		return LiquidLoggedAPI.getFluid(world, x, y, z) == FluidRegistry.WATER;
+	}
+
 	private static boolean isWaterloggable(Block block) {
 		if (block instanceof BaseSlab) {
 			return !block.isOpaqueCube(); // double slabs are opaque
@@ -67,7 +74,9 @@ public final class CompatLiquidLogged {
 				|| block instanceof BlockLightningRod
 				|| block instanceof BlockPointedDripstone
 				|| block instanceof BlockAmethystCluster
-				|| block instanceof BlockGlowLichen
+				|| block instanceof BlockMultiface
+				|| block instanceof BlockSculkSensor
+				|| block instanceof BlockSculkShrieker
 				|| block instanceof BlockMangroveRoots
 				|| block instanceof BlockBarrier; // also covers BlockLight
 	}

@@ -1,7 +1,7 @@
 package ganymedes01.etfuturum.api.event;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
-import ganymedes01.etfuturum.blocks.BlockGlowLichen;
+import ganymedes01.etfuturum.blocks.BlockMultiface;
 import ganymedes01.etfuturum.client.renderer.boundingbox.GlowLichenBoundingBoxRenderer;
 import ganymedes01.etfuturum.tileentities.TileEntityGlowLichen;
 import net.minecraft.block.Block;
@@ -23,7 +23,7 @@ public class GlowLichenHighlightEvent
             int z = target.blockZ;
             Block block = world.getBlock(x, y, z);
 
-            if (!(block instanceof BlockGlowLichen)) return;
+            if (!(block instanceof BlockMultiface)) return;
             if (world.getTileEntity(x, y, z) instanceof TileEntityGlowLichen glowLichenTE) {
                 event.setCanceled(true);
                 boxRenderer.render(glowLichenTE, x, y, z, event.player, event.partialTicks);

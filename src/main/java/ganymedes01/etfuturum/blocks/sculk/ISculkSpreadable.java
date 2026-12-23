@@ -10,9 +10,15 @@ import java.util.Random;
 public interface ISculkSpreadable {
 
 	/**
-	 * Called every time a charge that sits on this block is updated and found nothing around it to convert.
+	 * Called every time a charge that sits on this block is updated.
 	 *
 	 * @return The charge that is left.
 	 */
 	int useSculkCharge(World world, SculkSpreader.Charge charge, int originX, int originY, int originZ, Random rand);
+
+	/**
+	 * Called when a charge leaves this block or is used up.
+	 */
+	default void onSculkDischarged(World world, int x, int y, int z) {
+	}
 }

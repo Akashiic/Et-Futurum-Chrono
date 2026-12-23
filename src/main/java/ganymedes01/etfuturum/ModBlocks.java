@@ -49,6 +49,7 @@ import ganymedes01.etfuturum.blocks.BlockChorusFlower;
 import ganymedes01.etfuturum.blocks.BlockChorusPlant;
 import ganymedes01.etfuturum.blocks.BlockCoarseDirt;
 import ganymedes01.etfuturum.blocks.BlockCalciteSlab;
+import ganymedes01.etfuturum.blocks.BlockCalibratedSculkSensor;
 import ganymedes01.etfuturum.blocks.BlockColoredSlab;
 import ganymedes01.etfuturum.blocks.BlockComposter;
 import ganymedes01.etfuturum.blocks.BlockConcretePowder;
@@ -131,6 +132,9 @@ import ganymedes01.etfuturum.blocks.BlockReinforcedDeepslate;
 import ganymedes01.etfuturum.blocks.BlockRootedDirt;
 import ganymedes01.etfuturum.blocks.BlockSculk;
 import ganymedes01.etfuturum.blocks.BlockSculkCatalyst;
+import ganymedes01.etfuturum.blocks.BlockSculkSensor;
+import ganymedes01.etfuturum.blocks.BlockSculkShrieker;
+import ganymedes01.etfuturum.blocks.BlockSculkVein;
 import ganymedes01.etfuturum.blocks.BlockSeaLantern;
 import ganymedes01.etfuturum.blocks.BlockShroomlight;
 import ganymedes01.etfuturum.blocks.BlockShulkerBox;
@@ -1047,6 +1051,10 @@ public enum ModBlocks {
 
 	SCULK(ConfigExperiments.enableSculk, new BlockSculk()),
 	SCULK_CATALYST(ConfigExperiments.enableSculk, new BlockSculkCatalyst()),
+	SCULK_VEIN(ConfigExperiments.enableSculk, new BlockSculkVein(), ItemBlockGlowLichen.class),
+	SCULK_SENSOR(ConfigExperiments.enableSculk, new BlockSculkSensor()),
+	CALIBRATED_SCULK_SENSOR(ConfigExperiments.enableSculk, new BlockCalibratedSculkSensor()),
+	SCULK_SHRIEKER(ConfigExperiments.enableSculk, new BlockSculkShrieker()),
 
 	//Creative-only stuff
 

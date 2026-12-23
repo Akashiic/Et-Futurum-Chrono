@@ -23,6 +23,7 @@ public class MixinSoundManager_Attenuation {
 		CUSTOM_ATTENUATION_VALUES.put(Reference.MCAssetVer + ":block.beehive.exit", 14F);
 		CUSTOM_ATTENUATION_VALUES.put(Reference.MCAssetVer + ":block.beehive.work", 12F);
 		CUSTOM_ATTENUATION_VALUES.put(Reference.MCAssetVer + ":block.sculk_catalyst.bloom", 12F);
+		CUSTOM_ATTENUATION_VALUES.put(Reference.MCAssetVer + ":block.amethyst_block.resonate", 48F);
 
 		CUSTOM_ATTENUATION_VALUES.put(Reference.MCAssetVer + ":entity.bee.loop", 6F);
 		CUSTOM_ATTENUATION_VALUES.put(Reference.MCAssetVer + ":entity.bee.loop_aggressive", 10F);

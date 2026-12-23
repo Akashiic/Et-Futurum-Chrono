@@ -71,6 +71,9 @@ public class ModSounds {
 	public static final SoundType soundTuffBricks = new CustomSound("tuff_bricks");
 	public static final SoundType soundSculk = new CustomSound("sculk").setDisabledSound(soundSlime);
 	public static final SoundType soundSculkCatalyst = new CustomSound("sculk_catalyst");
+	public static final SoundType soundSculkVein = new CustomSound("sculk_vein", true).setDisabledSound(soundSlime);
+	public static final SoundType soundSculkSensor = new CustomSound("sculk_sensor", true);
+	public static final SoundType soundSculkShrieker = new CustomSound("sculk_shrieker", true);
 	public static final SoundType soundVines = new CustomSound("vine").setDisabledSound(Block.soundTypeGrass);
 	public static final SoundType soundCalcite = new CustomSound("calcite", true);
 	public static final SoundType soundAmethystBlock = new CustomSound("amethyst_block", true);
