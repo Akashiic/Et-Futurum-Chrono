@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.blocks;
 
+import ganymedes01.etfuturum.lib.Reference;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
@@ -37,7 +38,7 @@ public class BlockUncarvedPumpkin extends BaseColumnBlock {
 				default -> MathHelper.floor_double(player.rotationYaw * 4.0F / 360.0F + 2.5D) & 3;
 			};
 			world.setBlock(x, y, z, Blocks.pumpkin, facing, 3);
-			world.playSoundEffect(x + 0.5D, y + 0.5D, z + 0.5D, "mob.sheep.shear", 1.0F, 1.0F);
+			world.playSoundEffect(x + 0.5D, y + 0.5D, z + 0.5D, Reference.MCAssetVer + ":block.pumpkin.carve", 1.0F, 1.0F);
 			dropBlockAsItem(world, x, y, z, new ItemStack(Items.pumpkin_seeds, 4));
 			held.damageItem(1, player);
 		}

@@ -1,6 +1,7 @@
 package ganymedes01.etfuturum.blocks.ores;
 
 import ganymedes01.etfuturum.EtFuturum;
+import ganymedes01.etfuturum.client.sound.ModSounds;
 import ganymedes01.etfuturum.core.utils.Utils;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
@@ -15,7 +16,7 @@ public class BlockOreNetherGold extends Block {
 
 	public BlockOreNetherGold() {
 		super(Material.rock);
-		setStepSound(Block.soundTypeStone);
+		Utils.setBlockSound(this, ModSounds.soundNetherGoldOre);
 		setCreativeTab(EtFuturum.creativeTabBlocks);
 		setHardness(3.0F);
 		setResistance(5.0F);

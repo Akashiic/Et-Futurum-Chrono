@@ -3,6 +3,7 @@ package ganymedes01.etfuturum.entities;
 import ganymedes01.etfuturum.EtFuturum;
 import ganymedes01.etfuturum.ModItems;
 import ganymedes01.etfuturum.items.ItemSuspiciousStew;
+import ganymedes01.etfuturum.lib.Reference;
 import net.minecraft.entity.EntityAgeable;
 import net.minecraft.entity.passive.EntityCow;
 import net.minecraft.entity.passive.EntityMooshroom;
@@ -36,6 +37,7 @@ public class EntityBrownMooshroom extends EntityMooshroom {
 			effectID = (byte) EtFuturum.getSuspiciousStewEffect(itemstack).getPotionID();
 			effectDuration = EtFuturum.getSuspiciousStewEffect(itemstack).getDuration();
 			player.inventory.decrStackSize(player.inventory.currentItem, 1);
+			playSound(Reference.MCAssetVer + ":entity.mooshroom.eat", 2.0F, 1.0F);
 			for (int i = 0; i < 4; i++) {
 				this.worldObj.spawnParticle("mobSpell", this.posX + (this.rand.nextDouble() - 0.5D) * this.width, this.posY + this.rand.nextDouble() * this.height - this.yOffset, this.posZ + (this.rand.nextDouble() - 0.5D) * this.width, 1, 1, 1);
 			}
@@ -52,6 +54,7 @@ public class EntityBrownMooshroom extends EntityMooshroom {
 				effectDuration = 160;
 			potionEffect.setInteger(ItemSuspiciousStew.stewEffectDuration, effectDuration);
 			effectsList.appendTag(potionEffect);
+			playSound(Reference.MCAssetVer + ":entity.mooshroom.suspicious_milk", 1.0F, 1.0F);
 
 			if (itemstack.stackSize == 1) {
 				clearEffects();

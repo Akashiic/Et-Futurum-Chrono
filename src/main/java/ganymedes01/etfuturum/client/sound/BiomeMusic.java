@@ -1,0 +1,136 @@
+package ganymedes01.etfuturum.client.sound;
+
+import ganymedes01.etfuturum.lib.Reference;
+import ganymedes01.etfuturum.world.nether.biome.utils.NetherBiomeManager;
+import net.minecraft.block.material.Material;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.audio.ISound;
+import net.minecraft.client.audio.MusicTicker.MusicType;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.util.MathHelper;
+import net.minecraft.util.ResourceLocation;
+import net.minecraft.world.biome.BiomeGenBase;
+import net.minecraftforge.common.BiomeDictionary;
+
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.Locale;
+import java.util.Map;
+
+/**
+ * Picks the music that plays in the world from where the player is.
+ */
+public class BiomeMusic {
+
+	public static final int MIN_DELAY = 12000;
+	public static final int MAX_DELAY = 24000;
+
+	private static final ResourceLocation UNDERWATER = overworld("music.under_water");
+	/**
+	 * Part of the name of a biome, in lower case and without spaces, and the end of the name of its event. The first one that fits is used.
+	 */
+	private static final Map<String, String> EVENTS_BY_NAME = new LinkedHashMap<>();
+	private static final Map<BiomeGenBase, ResourceLocation> CACHE = new HashMap<>();
+
+	static {
+		EVENTS_BY_NAME.put("lushcave", "lush_caves");
+		EVENTS_BY_NAME.put("dripstonecave", "dripstone_caves");
+		EVENTS_BY_NAME.put("deepdark", "deep_dark");
+		EVENTS_BY_NAME.put("sulfurcave", "sulfur_caves");
+		EVENTS_BY_NAME.put("icecave", "sulfur_caves");
+		EVENTS_BY_NAME.put("cherrygrove", "cherry_grove");
+		EVENTS_BY_NAME.put("snowyslopes", "snowy_slopes");
+		EVENTS_BY_NAME.put("jaggedpeaks", "jagged_peaks");
+		EVENTS_BY_NAME.put("frozenpeaks", "frozen_peaks");
+		EVENTS_BY_NAME.put("stonypeaks", "stony_peaks");
+		EVENTS_BY_NAME.put("bamboojungle", "bamboo_jungle");
+		EVENTS_BY_NAME.put("sparsejungle", "sparse_jungle");
+		EVENTS_BY_NAME.put("jungleedge", "sparse_jungle");
+		EVENTS_BY_NAME.put("jungle", "jungle");
+		EVENTS_BY_NAME.put("flowerforest", "flower_forest");
+		EVENTS_BY_NAME.put("mesa", "badlands");
+		EVENTS_BY_NAME.put("badlands", "badlands");
+		EVENTS_BY_NAME.put("megataiga", "old_growth_taiga");
+		EVENTS_BY_NAME.put("megaspruce", "old_growth_taiga");
+		EVENTS_BY_NAME.put("oldgrowthpine", "old_growth_taiga");
+		EVENTS_BY_NAME.put("oldgrowthspruce", "old_growth_taiga");
+		EVENTS_BY_NAME.put("mangrove", "swamp");
+		EVENTS_BY_NAME.put("swamp", "swamp");
+		EVENTS_BY_NAME.put("meadow", "meadow");
+		EVENTS_BY_NAME.put("grove", "grove");
+		EVENTS_BY_NAME.put("desert", "desert");
+		EVENTS_BY_NAME.put("forest", "forest");
+	}
+
+	private static ResourceLocation overworld(String event) {
+		return new ResourceLocation(Reference.MOD_ID, event);
+	}
+
+	/**
+	 * @return the event to play when the time for new music comes
+	 */
+	public static ResourceLocation getMusic(MusicType type) {
+		EntityPlayer player = Minecraft.getMinecraft().thePlayer;
+		if (player == null || !isWorldMusic(type)) {
+			return type.getMusicTickerLocation();
+		}
+		BiomeGenBase biome = player.worldObj.getBiomeGenForCoords(MathHelper.floor_double(player.posX), MathHelper.floor_double(player.posZ));
+		if (type == MusicType.NETHER) {
+			return getNetherMusic(biome);
+		}
+		if (player.isInsideOfMaterial(Material.water) && isOceanOrRiver(biome)) {
+			return UNDERWATER;
+		}
+		if (type == MusicType.CREATIVE) {
+			return type.getMusicTickerLocation();
+		}
+		return CACHE.computeIfAbsent(biome, BiomeMusic::getOverworldMusic);
+	}
+
+	private static ResourceLocation getOverworldMusic(BiomeGenBase biome) {
+		String name = String.valueOf(biome.biomeName).toLowerCase(Locale.ROOT).replaceAll("[^a-z]", "");
+		for (Map.Entry<String, String> entry : EVENTS_BY_NAME.entrySet()) {
+			if (name.contains(entry.getKey())) {
+				return overworld("music.overworld." + entry.getValue());
+			}
+		}
+		return MusicType.GAME.getMusicTickerLocation();
+	}
+
+	private static ResourceLocation getNetherMusic(BiomeGenBase biome) {
+		String name = "nether_wastes";
+		if (biome == NetherBiomeManager.crimsonForest) {
+			name = "crimson_forest";
+		} else if (biome == NetherBiomeManager.warpedForest) {
+			name = "warped_forest";
+		} else if (biome == NetherBiomeManager.soulSandValley) {
+			name = "soul_sand_valley";
+		} else if (biome == NetherBiomeManager.basaltDeltas) {
+			name = "basalt_deltas";
+		}
+		return new ResourceLocation(Reference.MCAssetVer + ":music.nether." + name);
+	}
+
+	private static boolean isOceanOrRiver(BiomeGenBase biome) {
+		return BiomeDictionary.isBiomeOfType(biome, BiomeDictionary.Type.OCEAN) || BiomeDictionary.isBiomeOfType(biome, BiomeDictionary.Type.RIVER);
+	}
+
+	/**
+	 * Going to another biome lets the current track finish.
+	 */
+	public static boolean canKeepPlaying(MusicType type, ISound current) {
+		if (!isWorldMusic(type)) {
+			return false;
+		}
+		ResourceLocation playing = current.getPositionedSoundLocation();
+		return playing.equals(MusicType.GAME.getMusicTickerLocation()) || playing.equals(MusicType.CREATIVE.getMusicTickerLocation())
+				|| playing.equals(UNDERWATER) || playing.getResourcePath().startsWith("music.overworld.") || playing.getResourcePath().startsWith("music.nether.");
+	}
+
+	/**
+	 * @return if the music depends on where the player is
+	 */
+	public static boolean isWorldMusic(MusicType type) {
+		return type == MusicType.GAME || type == MusicType.CREATIVE || type == MusicType.NETHER;
+	}
+}

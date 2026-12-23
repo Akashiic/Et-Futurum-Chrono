@@ -1,6 +1,7 @@
 package ganymedes01.etfuturum.mixins.early.sounds;
 
 import ganymedes01.etfuturum.blocks.BlockBerryBush;
+import ganymedes01.etfuturum.blocks.BlockPowderSnow;
 import ganymedes01.etfuturum.lib.Reference;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
@@ -48,6 +49,9 @@ public abstract class MixinEntityPlayer extends EntityLivingBase {
 			}
 			if (etfuturum$lastDamageSource == BlockBerryBush.SWEET_BERRY_BUSH) {
 				return Reference.MCAssetVer + ":entity.player.hurt_sweet_berry_bush";
+			}
+			if (etfuturum$lastDamageSource == BlockPowderSnow.FREEZE) {
+				return Reference.MCAssetVer + ":entity.player.hurt_freeze";
 			}
 		}
 		return null;

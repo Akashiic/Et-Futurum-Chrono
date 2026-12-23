@@ -49,7 +49,7 @@ public class BlockPowderSnow extends BlockQuadModel {
 	private static final float[][] LANDING_BOXES = {{0, 0, 0, 16, 14.4F, 16}};
 	private static final String FROZEN_TICKS_TAG = "etfuturum_frozen_ticks";
 	private static final String LAST_FROZEN_TAG = "etfuturum_last_frozen";
-	private static final DamageSource FREEZE = new DamageSource("etfuturum.freeze").setDamageBypassesArmor();
+	public static final DamageSource FREEZE = new DamageSource("etfuturum.freeze").setDamageBypassesArmor();
 	/** One for each combination of sides that are visible, with a bit for each {@link ForgeDirection}. */
 	private static final QuadModel[] MODELS = createModels();
 

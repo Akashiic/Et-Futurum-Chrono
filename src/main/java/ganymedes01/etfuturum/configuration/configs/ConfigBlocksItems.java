@@ -107,6 +107,9 @@ public class ConfigBlocksItems extends ConfigBase {
 	public static boolean enableCreatorMusicBox;
 	public static boolean enableCreator;
 	public static boolean enableLavaChicken;
+	public static boolean enableRelic;
+	public static boolean enableBounce;
+	public static boolean enableFlurry;
 	public static boolean enableTears;
 	public static boolean enable5;
 	public static boolean enableEnchantingTable;
@@ -221,7 +224,7 @@ public class ConfigBlocksItems extends ConfigBase {
 	public static boolean enableStructureBlocks;
 	public static boolean enableTestBlocks;
 	/**
-	 * True if any enabled block takes its textures from Reference.MODERN_TEXTURES_VERSION, even if the vanilla textures are not replaced.
+	 * True if any enabled block or item takes its textures from Reference.MODERN_TEXTURES_VERSION, even if the vanilla textures are not replaced.
 	 */
 	public static boolean needsModernTextures;
 
@@ -484,6 +487,9 @@ public class ConfigBlocksItems extends ConfigBase {
 		enableCreator = getBoolean("enableCreator", catItemMisc, true, "Appears in stronghold corridor and dungeon chests.");
 		enableTears = getBoolean("enableTears", catItemMisc, true, "Appears in stronghold corridor and dungeon chests.");
 		enableLavaChicken = getBoolean("enableLavaChicken", catItemMisc, true, "Appears only when zombie juvenile variant riding a chicken.");
+		enableRelic = getBoolean("enableRelic", catItemMisc, true, "Appears in stronghold corridor and dungeon chests.");
+		enableBounce = getBoolean("enableBounce", catItemMisc, true, "Appears in stronghold corridor and dungeon chests.");
+		enableFlurry = getBoolean("enableFlurry", catItemMisc, true, "Appears in stronghold corridor and dungeon chests.");
 		enable5 = getBoolean("enable5", catItemMisc, true, "Appears in stronghold corridor and dungeon chests.");
 
 		//Equipment Items
@@ -531,7 +537,8 @@ public class ConfigBlocksItems extends ConfigBase {
 				|| enableMobHeads || enableGrindstone || enableHeavyCore || enableLectern || enablePowderSnow || enableRespawnAnchor || enableScaffolding || enableStrawBed
 				|| enableCorals || enableKelp || enableSeagrass || enableSeaPickle || enableConduit
 				|| enableFrogspawn || enableDriedGhast || enableSnifferEgg || enableTurtleEgg || enableSuspiciousBlocks || enableCreakingHeart || enableTrialChamberBlocks
-				|| enableNewCommandBlocks || enableStructureBlocks || enableTestBlocks;
+				|| enableNewCommandBlocks || enableStructureBlocks || enableTestBlocks
+				|| enableBounce || enableFlurry;
 	}
 
 	@Override

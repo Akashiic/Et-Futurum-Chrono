@@ -1,0 +1,146 @@
+{
+	"dig.gravel": {
+		"category": "block",
+		"replace": true,
+		"sounds": [
+			{"name": "dig/gravel1"},
+			{"name": "minecraft_26.4.1:dig/gravel2"},
+			{"name": "dig/gravel2"},
+			{"name": "dig/gravel3"}
+		]
+	},
+	"step.gravel": {
+		"category": "neutral",
+		"replace": true,
+		"sounds": [
+			{"name": "step/gravel4"},
+			{"name": "step/gravel1"},
+			{"name": "step/gravel2"},
+			{"name": "step/gravel3"}
+		]
+	},
+	"mob.cat.hiss": {
+		"category": "neutral",
+		"replace": true,
+		"sounds": [
+			{"name": "mob/cat/hiss1", "volume": 0.4},
+			{"name": "mob/cat/hiss2", "volume": 0.4},
+			{"name": "mob/cat/hiss3", "volume": 0.4}
+		]
+	},
+	"mob.cat.hitt": {
+		"category": "neutral",
+		"replace": true,
+		"sounds": [
+			{"name": "mob/cat/hitt1", "volume": 0.65},
+			{"name": "mob/cat/hitt2", "volume": 0.65},
+			{"name": "mob/cat/hitt3", "volume": 0.65}
+		]
+	},
+	"mob.cat.meow": {
+		"category": "neutral",
+		"replace": true,
+		"sounds": [
+			{"name": "mob/cat/meow1", "volume": 0.6},
+			{"name": "mob/cat/meow2", "volume": 0.5},
+			{"name": "mob/cat/meow3", "volume": 0.6},
+			{"name": "mob/cat/meow4", "volume": 0.5}
+		]
+	},
+	"mob.cat.purr": {
+		"category": "neutral",
+		"replace": true,
+		"sounds": [
+			{"name": "minecraft_26.4.1:mob/cat/purr1", "volume": 0.7},
+			{"name": "mob/cat/purr2", "volume": 0.7},
+			{"name": "mob/cat/purr3", "volume": 0.7}
+		]
+	},
+	"mob.cat.purreow": {
+		"category": "neutral",
+		"replace": true,
+		"sounds": [
+			{"name": "mob/cat/purreow1", "volume": 0.5},
+			{"name": "mob/cat/purreow2", "volume": 0.5}
+		]
+	},
+	"mob.chicken.say": {
+		"category": "neutral",
+		"replace": true,
+		"sounds": [
+			{"name": "mob/chicken/say1", "volume": 0.8},
+			{"name": "mob/chicken/say2", "volume": 0.8},
+			{"name": "mob/chicken/say3", "volume": 0.8}
+		]
+	},
+	"mob.chicken.step": {
+		"category": "neutral",
+		"replace": true,
+		"sounds": [
+			{"name": "minecraft_26.4.1:mob/chicken/step1", "volume": 0.5},
+			{"name": "minecraft_26.4.1:mob/chicken/step2", "volume": 0.5}
+		]
+	},
+	"mob.horse.armor": {
+		"category": "neutral",
+		"replace": true,
+		"sounds": [
+			{"name": "mob/horse/armor", "volume": 0.5}
+		]
+	},
+	"gui.button.press": {
+		"category": "master",
+		"replace": true,
+		"sounds": [
+			{"name": "minecraft_26.4.1:random/click_stereo"}
+		]
+	},
+	"game.player.swim": {
+		"category": "player",
+		"replace": true,
+		"sounds": [
+			{"name": "minecraft_26.4.1:liquid/swim5"},
+			{"name": "minecraft_26.4.1:liquid/swim6"},
+			{"name": "minecraft_26.4.1:liquid/swim7"},
+			{"name": "minecraft_26.4.1:liquid/swim8"},
+			{"name": "minecraft_26.4.1:liquid/swim9"},
+			{"name": "minecraft_26.4.1:liquid/swim10"},
+			{"name": "minecraft_26.4.1:liquid/swim11"},
+			{"name": "minecraft_26.4.1:liquid/swim12"},
+			{"name": "minecraft_26.4.1:liquid/swim13"},
+			{"name": "minecraft_26.4.1:liquid/swim14"},
+			{"name": "minecraft_26.4.1:liquid/swim15"},
+			{"name": "minecraft_26.4.1:liquid/swim16"},
+			{"name": "minecraft_26.4.1:liquid/swim17"},
+			{"name": "minecraft_26.4.1:liquid/swim18"}
+		]
+	},
+	"note.harp": {
+		"category": "record",
+		"replace": true,
+		"sounds": [
+			{"name": "minecraft_26.4.1:note/harp2"}
+		]
+	},
+	"random.anvil_break": {
+		"category": "block",
+		"replace": true,
+		"sounds": [
+			{"name": "random/anvil_break", "volume": 0.5}
+		]
+	},
+	"random.anvil_land": {
+		"category": "block",
+		"replace": true,
+		"sounds": [
+			{"name": "random/anvil_land", "volume": 0.5}
+		]
+	},
+	"random.anvil_use": {
+		"category": "block",
+		"replace": true,
+		"sounds": [
+			{"name": "random/anvil_use", "volume": 0.5}
+		]
+	}
+}

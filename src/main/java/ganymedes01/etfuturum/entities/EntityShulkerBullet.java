@@ -359,7 +359,7 @@ public class EntityShulkerBullet extends Entity {
 	protected void bulletHit(MovingObjectPosition result) {
 		if (result.entityHit == null) {
 			this.worldObj.spawnParticle("largeexplode", this.posX + .5D, this.posY + .5D, this.posZ + .5D, 0.2D, 0.2D, 0.2D);
-			this.playSound(Reference.MOD_ID + ":entity.shulker_bullet.hit", 1, 1);
+			this.playSound(Reference.MCAssetVer + ":entity.shulker_bullet.hit", 1, 1);
 		} else if (!worldObj.isRemote) {
 			boolean flag = result.entityHit.attackEntityFrom(new EntityDamageSourceIndirect("mob", this, this.owner), 4.0F);
 
@@ -393,7 +393,7 @@ public class EntityShulkerBullet extends Entity {
 			this.worldObj.spawnParticle("crit", this.posX + (double) (this.rand.nextFloat() * bound * 2.0F) - (double) bound, this.posY + (double) (this.rand.nextFloat() * bound), this.posZ + (double) (this.rand.nextFloat() * bound * 2.0F) - (double) bound, 0, 0, 0);
 		}
 		if (!this.worldObj.isRemote) {
-			this.playSound(Reference.MOD_ID + ":entity.shulker_bullet.hurt", 1.0F, 1.0F);
+			this.playSound(Reference.MCAssetVer + ":entity.shulker_bullet.hurt", 1.0F, 1.0F);
 			this.setDead();
 		}
 

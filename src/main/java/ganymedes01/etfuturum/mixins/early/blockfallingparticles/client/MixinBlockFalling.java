@@ -25,6 +25,7 @@ public abstract class MixinBlockFalling extends Block implements IFallingDustCol
 	@Override
 	@SideOnly(Side.CLIENT)
 	public void randomDisplayTick(World world, int x, int y, int z, Random rand) {
+		super.randomDisplayTick(world, x, y, z, rand);
 		if (rand.nextInt(16) == 0) {
 			if (BlockFalling.func_149831_e(world, x, y - 1, z)) { // canFallBelow
 				double d0 = (float) x + rand.nextFloat();

@@ -2,6 +2,7 @@ package ganymedes01.etfuturum.api.mappings;
 
 import com.google.common.collect.Maps;
 import ganymedes01.etfuturum.api.MultiBlockSoundRegistry;
+import ganymedes01.etfuturum.client.sound.ModSounds;
 import net.minecraft.block.Block;
 import net.minecraft.world.World;
 
@@ -18,14 +19,22 @@ public class BasicMultiBlockSound extends MultiBlockSoundContainer {
 		return this;
 	}
 
+	/**
+	 * @return null if the block doesn't have a different sound there
+	 */
+	public Block.SoundType getSoundType(World world, int x, int y, int z) {
+		return types.get(world.getBlockMetadata(x, y, z));
+	}
+
 	@Override
 	public String getSound(World world, int x, int y, int z, String oldSoundIn, MultiBlockSoundRegistry.BlockSoundType type) {
-		Block.SoundType soundType = types.get(world.getBlockMetadata(x, y, z));
+		Block.SoundType soundType = getSoundType(world, x, y, z);
 
 		if (soundType == null) return null;
 
 		return switch (type) {
-			case WALK, HIT -> soundType.getStepResourcePath();
+			case WALK -> soundType.getStepResourcePath();
+			case HIT -> ModSounds.getHitSound(soundType);
 			case PLACE -> soundType.func_150496_b(); // getPlaceSound
 			default -> soundType.getBreakSound();
 		};

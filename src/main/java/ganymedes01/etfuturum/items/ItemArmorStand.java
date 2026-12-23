@@ -2,6 +2,7 @@ package ganymedes01.etfuturum.items;
 
 import ganymedes01.etfuturum.entities.EntityArmourStand;
 import ganymedes01.etfuturum.entities.Rotations;
+import ganymedes01.etfuturum.lib.Reference;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
@@ -68,6 +69,7 @@ public class ItemArmorStand extends BaseItem {
 			}
 
 			world.spawnEntityInWorld(stand);
+			world.playSoundEffect(stand.posX, stand.posY, stand.posZ, Reference.MCAssetVer + ":entity.armor_stand.place", 0.75F, 0.8F);
 		}
 
 		stack.stackSize--;

@@ -62,7 +62,7 @@ public class TileEntityHangingSign extends TileEntitySynced {
 			return true;
 		}
 		if (waxed) {
-			worldObj.playSoundEffect(xCoord + 0.5D, yCoord + 0.5D, zCoord + 0.5D, Reference.MCAssetVer + ":block.sign.waxed_interact_fail", 1, 1);
+			worldObj.playSoundEffect(xCoord + 0.5D, yCoord + 0.5D, zCoord + 0.5D, Reference.MCAssetVer + ":block.hanging_sign.waxed_interact_fail", 1, 1);
 			return true;
 		}
 		int color = DyeUtils.getWoolColor(stack);

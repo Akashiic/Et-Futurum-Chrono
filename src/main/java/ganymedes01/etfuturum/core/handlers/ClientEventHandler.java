@@ -9,11 +9,13 @@ import cpw.mods.fml.common.gameevent.TickEvent;
 import cpw.mods.fml.common.gameevent.TickEvent.ClientTickEvent;
 import cpw.mods.fml.common.gameevent.TickEvent.Phase;
 import ganymedes01.etfuturum.EtFuturum;
+import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.ModItems;
 import ganymedes01.etfuturum.api.MultiBlockSoundRegistry;
 import ganymedes01.etfuturum.api.mappings.MultiBlockSoundContainer;
 import ganymedes01.etfuturum.blocks.BlockPowderSnow;
 import ganymedes01.etfuturum.blocks.BlockShulkerBox;
+import ganymedes01.etfuturum.blocks.IDegradable;
 import ganymedes01.etfuturum.client.EndFlashState;
 import ganymedes01.etfuturum.client.OpenGLHelper;
 import ganymedes01.etfuturum.client.SpawnChunkProgress;
@@ -30,6 +32,7 @@ import ganymedes01.etfuturum.client.sound.BeeFlySound;
 import ganymedes01.etfuturum.client.sound.EndFlashSound;
 import ganymedes01.etfuturum.client.sound.ElytraSound;
 import ganymedes01.etfuturum.client.sound.ModSounds;
+import ganymedes01.etfuturum.client.sound.UnderwaterAmbience;
 import ganymedes01.etfuturum.configuration.ConfigBase;
 import ganymedes01.etfuturum.configuration.configs.ConfigBlocksItems;
 import ganymedes01.etfuturum.configuration.configs.ConfigExperiments;
@@ -75,7 +78,6 @@ import net.minecraft.client.renderer.Tessellator;
 import net.minecraft.client.renderer.texture.TextureMap;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.entity.Entity;
-import net.minecraft.entity.passive.EntityHorse;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.event.ClickEvent;
 import net.minecraft.event.ClickEvent.Action;
@@ -127,6 +129,7 @@ public class ClientEventHandler {
 	private final Minecraft mc = FMLClientHandler.instance().getClient();
 	private final Random rand = new RandomXoshiro256StarStar();
 	private final EndFlashState endFlashState = new EndFlashState();
+	private final UnderwaterAmbience underwaterAmbience = new UnderwaterAmbience();
 	private boolean wasInEnd;
 	private boolean showedDebugWarning;
 	private int currPage;
@@ -212,6 +215,7 @@ public class ClientEventHandler {
 		}
 
 		applyNextEntitySound();
+		underwaterAmbience.tick(mc, player);
 
 		if (ConfigSounds.netherAmbience && world.provider.dimensionId == -1 && (world.provider.getClass() == WorldProviderHell.class || world.provider.getClass() == WorldProviderEFRNether.class)) {
 			Chunk chunk = world.getChunkFromBlockCoords(MathHelper.floor_double(player.posX), MathHelper.floor_double(player.posZ));
@@ -500,6 +504,15 @@ public class ClientEventHandler {
 			}
 
 
+			//Being mined plays the step sound at half of its pitch, unlike being walked on
+			if (hitSound && event.sound.getPitch() == block.stepSound.getPitch() * 0.5F) {
+				String miningSound = ModSounds.getHitSound(block.stepSound);
+				if (!miningSound.equals(block.stepSound.getStepResourcePath())) {
+					event.result = new PositionedSoundRecord(new ResourceLocation(miningSound), event.sound.getVolume(), event.sound.getPitch(), soundX, soundY, soundZ);
+					return;
+				}
+			}
+
 			//Opening and closing doors/chests
 			if (ConfigSounds.doorOpenClose && event.name.contains("random.door")) {
 				event.result = new PositionedSoundRecord(new ResourceLocation(getReplacementDoorSound(block, event.name)),
@@ -512,8 +525,8 @@ public class ClientEventHandler {
 				if (blockID.contains("chest") && (event.name.contains("open") || event.name.contains("close"))) {
 					if ((blockID.contains("ender") && block.getMaterial().equals(Material.rock)))
 						s = Reference.MCAssetVer + ":" + "block.ender_chest." + (event.name.contains("close") ? "close" : "open");
-					else if (block.getMaterial().equals(Material.wood) && event.name.contains("close"))
-						s = Reference.MCAssetVer + ":" + "block.chest.close";
+					else if (block.getMaterial().equals(Material.wood))
+						s = Reference.MCAssetVer + ":" + "block.chest." + (event.name.contains("close") ? "close" : "open");
 				}
 
 				if (!s.equals(event.name)) {
@@ -545,7 +558,7 @@ public class ClientEventHandler {
 				// --- Wooden/Metal Pressure plate --- //
 				if (block instanceof BlockBasePressurePlate && event.name.equals("random.click")) {
 					String s = null;
-					if (block.stepSound == Block.soundTypeMetal) {
+					if (block.stepSound == Block.soundTypeMetal || block.stepSound == ModSounds.soundIron) {
 						s = Reference.MCAssetVer + ":block.metal_pressure_plate.click";
 					} else if (block.stepSound == Block.soundTypeWood) {
 						s = Reference.MCAssetVer + ":block.wooden_pressure_plate.click";
@@ -578,7 +591,7 @@ public class ClientEventHandler {
 				if (item != null && item.getHasSubtypes()) {
 					try {
 						STORAGE_STACK.func_150996_a(item); // setItem
-						STORAGE_STACK.setItemDamage(world.getBlockMetadata(MathHelper.floor_float(soundX), MathHelper.floor_float(soundY), MathHelper.floor_float(soundZ)));
+						STORAGE_STACK.setItemDamage(world.getBlockMetadata(MathHelper.floor_float(soundX), MathHelper.floor_float(soundY) - 1, MathHelper.floor_float(soundZ)));
 						blockName = item.getUnlocalizedName(STORAGE_STACK).toLowerCase();
 					} catch (
 							Exception e) {/*In case a mod doesn't have a catch for invalid meta states and throws an error, just ignore it and proceed*/}
@@ -607,6 +620,8 @@ public class ClientEventHandler {
 					instrumentToPlay = Reference.MCAssetVer + ":block.note_block.iron_xylophone";
 				} else if (blockBeneath.getMaterial() == Material.cloth) {
 					instrumentToPlay = Reference.MCAssetVer + ":block.note_block.guitar";
+				} else if (blockBeneath == ModBlocks.COPPER_BLOCK.get()) {
+					instrumentToPlay = Reference.MCAssetVer + ":block.note_block." + getTrumpet(blockBeneath, world.getBlockMetadata(x, y - 1, z));
 				} else if (blockName.contains("bone") || blockName.contains("ivory")) {
 					instrumentToPlay = Reference.MCAssetVer + ":block.note_block.xylophone";
 				}
@@ -634,7 +649,7 @@ public class ClientEventHandler {
 						event.sound.getVolume(), event.sound.getPitch(), x + 0.5F, y + 0.5F, z + 0.5F);
 			}
 
-			if (event.name.startsWith("music.game")) { //Just override overworld or Nether music, not other music types
+			if (!ConfigSounds.biomeMusic && event.name.startsWith("music.game")) { //Just override overworld or Nether music, not other music types
 				if (musicOverride == null || !mc.getSoundHandler().isSoundPlaying(musicOverride)) {
 					String music = getAmbientMusicOverride();
 					if (music != null) {
@@ -653,6 +668,18 @@ public class ClientEventHandler {
 				}
 			}
 		}
+	}
+
+	/**
+	 * Copper sounds different the more oxidized it is. Waxed copper has the same stages.
+	 */
+	private static String getTrumpet(Block block, int meta) {
+		return switch (((IDegradable) block).getCopperMeta(meta) & 3) {
+			case 1 -> "trumpet_exposed";
+			case 2 -> "trumpet_weathered";
+			case 3 -> "trumpet_oxidized";
+			default -> "trumpet";
+		};
 	}
 
 	private String getReplacementDoorSound(Block block, String string) {
@@ -736,11 +763,7 @@ public class ClientEventHandler {
 
 		Entity entity = event.entity;
 		if (!entity.worldObj.isRemote) {
-			// --- Horse eat --- //
-			if (ConfigSounds.horseEatCowMilk && entity instanceof EntityHorse && event.name.equals("eating")) {
-				event.name = Reference.MCAssetVer + ":entity.horse.eat";
-			}
-			return;//This is the only code I want to run if !isRemote
+			return;//The sounds of the server are in MobSoundHandler, because this class doesn't exist in dedicated servers
 		}
 
 		if (entity instanceof EntityPlayer player && event.name.equals("random.drink")) {

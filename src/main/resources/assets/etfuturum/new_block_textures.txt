@@ -678,3 +678,7 @@ test_block_accept = test_block_accept
 test_instance_block = test_instance_block
 items/structure_void = item/structure_void
 mob_effect/trial_omen_icon = mob_effect/trial_omen
+
+# Music discs
+items/music_disc_bounce = item/music_disc_bounce
+items/music_disc_flurry = item/music_disc_flurry
