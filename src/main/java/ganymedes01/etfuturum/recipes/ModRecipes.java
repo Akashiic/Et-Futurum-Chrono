@@ -22,6 +22,7 @@ import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
 import ganymedes01.etfuturum.configuration.configs.ConfigModCompat;
 import ganymedes01.etfuturum.configuration.configs.ConfigWorld;
 import ganymedes01.etfuturum.core.utils.Utils;
+import ganymedes01.etfuturum.core.utils.WoodVariant;
 import ganymedes01.etfuturum.items.ItemNewBoat;
 import ganymedes01.etfuturum.items.ItemSuspiciousStew;
 import ganymedes01.etfuturum.items.rawore.modded.ItemGeneralModdedRawOre;
@@ -29,6 +30,7 @@ import ganymedes01.etfuturum.lib.EnumColor;
 import ganymedes01.etfuturum.lib.Reference;
 
 import ganymedes01.etfuturum.recipes.crafting.RecipeAddPattern;
+import ganymedes01.etfuturum.recipes.crafting.RecipeDecoratedPot;
 import ganymedes01.etfuturum.recipes.crafting.RecipeDuplicatePattern;
 import ganymedes01.etfuturum.recipes.crafting.RecipeDyedShulkerBox;
 import ganymedes01.etfuturum.recipes.crafting.RecipeFixedFireworks;
@@ -93,6 +95,7 @@ public class ModRecipes {
 
 		registerRecipes();
 		registerNewBlockRecipes();
+		registerFurnitureRecipes();
 		tweakRecipes();
 		registerLoot();
 	}
@@ -551,6 +554,43 @@ public class ModRecipes {
 				addSmelting(leaves.newItemStack(1, OreDictionary.WILDCARD_VALUE), ModBlocks.LEAF_LITTER.newItemStack(), 0.1F);
 			}
 			GameRegistry.registerFuelHandler(fuel -> fuel.getItem() == ModBlocks.LEAF_LITTER.getItem() ? 100 : 0);
+		}
+	}
+
+	private static void registerFurnitureRecipes() {
+		for (int color = 0; color < dye_names.length; color++) {
+			addShapelessRecipe(ModBlocks.CANDLES[color + 1].newItemStack(), ModBlocks.CANDLE.newItemStack(), ore_dyes[15 - color]);
+		}
+		Block chain = ModBlocks.CHAIN.isEnabled() ? ModBlocks.CHAIN.get() : Blocks.iron_bars;
+		for (WoodVariant wood : WoodVariant.values()) {
+			ItemStack log = wood.getStrippedLog();
+			addShapedRecipe(ModBlocks.HANGING_SIGNS[wood.ordinal()].newItemStack(6), "c c", "xxx", "xxx", 'c', chain, 'x', log);
+			ModBlocks shelf = ModBlocks.SHELVES[wood.ordinal()];
+			addShapedRecipe(shelf.newItemStack(6), "xxx", "   ", "xxx", 'x', log);
+			if (wood.isFlammable()) {
+				setFireInfo(shelf, 30, 20);
+			}
+		}
+		addShapedRecipe(ModBlocks.CAMPFIRE.newItemStack(), " s ", "scs", "lll", 's', "stickWood", 'c', new ItemStack(Items.coal, 1, OreDictionary.WILDCARD_VALUE), 'l', "logWood");
+		addShapedRecipe(ModBlocks.SOUL_CAMPFIRE.newItemStack(), " s ", "scs", "lll", 's', "stickWood", 'c', Blocks.soul_sand, 'l', "logWood");
+		addShapedRecipe(ModBlocks.SOUL_CAMPFIRE.newItemStack(), " s ", "scs", "lll", 's', "stickWood", 'c', ModBlocks.SOUL_SOIL.get(), 'l', "logWood");
+		addShapedRecipe(ModBlocks.CHISELED_BOOKSHELF.newItemStack(), "ppp", "sss", "ppp", 'p', "plankWood", 's', "slabWood");
+		addShapedRecipe(ModBlocks.CRAFTER.newItemStack(), "iii", "ici", "rdr", 'i', "ingotIron", 'c', Blocks.crafting_table, 'r', "dustRedstone", 'd', Blocks.dropper);
+		addShapedRecipe(ModBlocks.GRINDSTONE.newItemStack(), "sxs", "p p", 's', "stickWood", 'x', new ItemStack(Blocks.stone_slab), 'p', "plankWood");
+		addShapedRecipe(ModBlocks.LECTERN.newItemStack(), "sss", " b ", " s ", 's', "slabWood", 'b', Blocks.bookshelf);
+		addShapedRecipe(ModBlocks.RESPAWN_ANCHOR.newItemStack(), "ooo", "ggg", "ooo", 'o', ModBlocks.CRYING_OBSIDIAN.newItemStack(), 'g', Blocks.glowstone);
+		addShapedRecipe(ModBlocks.SCAFFOLDING.newItemStack(6), "bsb", "b b", "b b", 'b', ModItems.BAMBOO.newItemStack(), 's', Items.string);
+		addShapedRecipe(ModBlocks.STRAW_BED.newItemStack(4), "hhh", 'h', Blocks.hay_block);
+		addShapedRecipe(ModBlocks.COPPER_CHEST.newItemStack(), "xxx", "xcx", "xxx", 'x', "ingotCopper", 'c', Blocks.chest);
+		if (ModBlocks.DECORATED_POT.isEnabled()) {
+			RecipeSorter.register(Reference.MOD_ID + ".RecipeDecoratedPot", RecipeDecoratedPot.class, Category.SHAPED, "after:minecraft:shaped");
+			GameRegistry.addRecipe(new RecipeDecoratedPot());
+		}
+		setFireInfo(ModBlocks.LECTERN, 30, 20);
+		setFireInfo(ModBlocks.SCAFFOLDING, 60, 60);
+		setFireInfo(ModBlocks.STRAW_BED, 30, 60);
+		if (ModBlocks.SCAFFOLDING.isEnabled()) {
+			GameRegistry.registerFuelHandler(fuel -> fuel.getItem() == ModBlocks.SCAFFOLDING.getItem() ? 50 : 0);
 		}
 	}
 
@@ -1195,6 +1235,8 @@ public class ModRecipes {
 
 			if (OreDictionary.doesOreNameExist(waxString)) {
 				slimeball = false;
+				addShapedRecipe(ModBlocks.CANDLE.newItemStack(), "s", "w", 's', Items.string, 'w', waxString);
+
 				//Copper block to waxed copper block
 				addShapelessRecipe(ModBlocks.COPPER_BLOCK.newItemStack(1, 8), waxString, ModBlocks.COPPER_BLOCK.newItemStack(1));
 				addShapelessRecipe(ModBlocks.COPPER_BLOCK.newItemStack(1, 9), waxString, ModBlocks.COPPER_BLOCK.newItemStack(1, 1));
@@ -1250,7 +1292,8 @@ public class ModRecipes {
 				addShapelessRecipe(ModBlocks.WAXED_OXIDIZED_COPPER_TRAPDOOR.newItemStack(), waxString, ModBlocks.OXIDIZED_COPPER_TRAPDOOR.newItemStack());
 
 				//Copper bars, chains, lanterns and lightning rods to their waxed variants
-				for (ModBlocks[] stages : new ModBlocks[][]{ModBlocks.COPPER_BARS_STAGES, ModBlocks.COPPER_CHAIN_STAGES, ModBlocks.COPPER_LANTERN_STAGES, ModBlocks.LIGHTNING_ROD_STAGES}) {
+				for (ModBlocks[] stages : new ModBlocks[][]{ModBlocks.COPPER_BARS_STAGES, ModBlocks.COPPER_CHAIN_STAGES, ModBlocks.COPPER_LANTERN_STAGES, ModBlocks.LIGHTNING_ROD_STAGES,
+						ModBlocks.COPPER_CHEST_STAGES, ModBlocks.COPPER_GOLEM_STATUE_STAGES}) {
 					for (int stage = 0; stage < 4; stage++) {
 						addShapelessRecipe(stages[stage + 4].newItemStack(), waxString, stages[stage].newItemStack());
 					}

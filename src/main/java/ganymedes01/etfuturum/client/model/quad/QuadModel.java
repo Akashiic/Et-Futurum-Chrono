@@ -50,6 +50,61 @@ public class QuadModel {
 	}
 
 	/**
+	 * Adds the sides of a box that have a texture.
+	 *
+	 * @param sides In the order down, up, north, south, west and east, made with {@link #uv(double...)}. A side is left out if it is null.
+	 */
+	public QuadModel box(double minX, double minY, double minZ, double maxX, double maxY, double maxZ, double[]... sides) {
+		for (int i = 0; i < sides.length; i++) {
+			double[] uv = sides[i];
+			if (uv != null) {
+				face(ForgeDirection.getOrientation(i), minX, minY, minZ, maxX, maxY, maxZ, (int) uv[0], uv[1], uv[2], uv[3], uv[4], uv.length > 5 ? (int) uv[5] : 0);
+			}
+		}
+		return this;
+	}
+
+	/**
+	 * @param iconAndPosition The number of the icon, u1, v1, u2 and v2, and optionally how often the texture is rotated clockwise
+	 */
+	public static double[] uv(double... iconAndPosition) {
+		return iconAndPosition;
+	}
+
+	/**
+	 * Adds a box in the way entity models have them, with the texture of all sides next to each other.
+	 *
+	 * @param u           Position in the texture, in pixels of the texture
+	 * @param inflate     How far each side is moved outwards, without a change to the texture
+	 * @param textureSize Width and height of the texture
+	 */
+	public QuadModel entityBox(int icon, int textureSize, double u, double v, double x, double y, double z, double width, double height, double depth, double inflate) {
+		double x0 = x - inflate;
+		double y0 = y - inflate;
+		double z0 = z - inflate;
+		double x1 = x + width + inflate;
+		double y1 = y + height + inflate;
+		double z1 = z + depth + inflate;
+		double scale = 16.0D / textureSize;
+		double u1 = u + depth;
+		double u2 = u1 + width;
+		double u3 = u2 + depth;
+		double v1 = v + depth;
+		double v2 = v1 + height;
+		entityFace(new double[]{x1, y0, z1, x0, y0, z1, x0, y0, z0, x1, y0, z0}, icon, scale, u1, v, u2, v1);
+		entityFace(new double[]{x1, y1, z0, x0, y1, z0, x0, y1, z1, x1, y1, z1}, icon, scale, u2, v1, u2 + width, v);
+		entityFace(new double[]{x0, y0, z0, x0, y0, z1, x0, y1, z1, x0, y1, z0}, icon, scale, u, v1, u1, v2);
+		entityFace(new double[]{x1, y0, z0, x0, y0, z0, x0, y1, z0, x1, y1, z0}, icon, scale, u1, v1, u2, v2);
+		entityFace(new double[]{x1, y0, z1, x1, y0, z0, x1, y1, z0, x1, y1, z1}, icon, scale, u2, v1, u3, v2);
+		entityFace(new double[]{x0, y0, z1, x1, y0, z1, x1, y1, z1, x0, y1, z1}, icon, scale, u3, v1, u3 + width, v2);
+		return this;
+	}
+
+	private void entityFace(double[] positions, int icon, double scale, double u1, double v1, double u2, double v2) {
+		quads.add(new Quad(positions, new double[]{u2 * scale, v1 * scale, u1 * scale, v1 * scale, u1 * scale, v2 * scale, u2 * scale, v2 * scale}, icon));
+	}
+
+	/**
 	 * Adds a plane along the X axis that can be seen from both sides.
 	 */
 	public QuadModel planeX(double minX, double minY, double maxX, double maxY, double z, int icon, double u1, double v1, double u2, double v2) {
@@ -71,6 +126,14 @@ public class QuadModel {
 	 */
 	public QuadModel cross(double minY, int icon) {
 		return cross(8, 8, 14.4D * Math.sqrt(2), minY, minY + 16, icon, 0, 0, 16, 16);
+	}
+
+	/**
+	 * Adds a face of another model, the face is not copied.
+	 */
+	public QuadModel add(Quad quad) {
+		quads.add(quad);
+		return this;
 	}
 
 	public QuadModel add(QuadModel other) {
@@ -130,6 +193,26 @@ public class QuadModel {
 				originX + (x - originX) * cos - (y - originY) * sin,
 				originY + (x - originX) * sin + (y - originY) * cos,
 				z});
+	}
+
+	public QuadModel translate(double offsetX, double offsetY, double offsetZ) {
+		return transform((x, y, z) -> new double[]{x + offsetX, y + offsetY, z + offsetZ});
+	}
+
+	/**
+	 * Makes it larger or smaller, the middle of the block stays where it is.
+	 */
+	public QuadModel scale(double scale) {
+		return transform((x, y, z) -> new double[]{(x - 8) * scale + 8, (y - 8) * scale + 8, (z - 8) * scale + 8});
+	}
+
+	/**
+	 * Moves everything that is in the model so far like a part of an entity model.
+	 *
+	 * @param xRot Rotation in radians, applied before the others
+	 */
+	public QuadModel pose(double x, double y, double z, double xRot, double yRot, double zRot) {
+		return rotateX(Math.toDegrees(xRot), 0, 0).rotateY(Math.toDegrees(yRot), 0, 0, false).rotateZ(Math.toDegrees(zRot), 0, 0).translate(x, y, z);
 	}
 
 	/**

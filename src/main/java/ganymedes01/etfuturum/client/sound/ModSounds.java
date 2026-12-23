@@ -160,6 +160,19 @@ public class ModSounds {
 	public static final SoundType soundIcicle = modern("icicle", Block.soundTypeGlass);
 	public static final SoundType soundIceCrystal = modern("ice_crystal", Block.soundTypeGlass);
 	public static final SoundType soundBrittleIce = modern("brittle_ice", Block.soundTypeGlass);
+	public static final SoundType soundCandle = new CustomSound("candle", true).setDisabledSound(Block.soundTypeCloth);
+	public static final SoundType soundHangingSign = new CustomSound("hanging_sign", true).setDisabledSound(Block.soundTypeWood);
+	public static final SoundType soundNetherWoodHangingSign = new CustomSound("nether_wood_hanging_sign", true).setDisabledSound(Block.soundTypeWood);
+	public static final SoundType soundCherryWoodHangingSign = new CustomSound("cherry_wood_hanging_sign", true).setDisabledSound(Block.soundTypeWood);
+	public static final SoundType soundBambooWoodHangingSign = new CustomSound("bamboo_wood_hanging_sign", true).setDisabledSound(Block.soundTypeWood);
+	public static final SoundType soundShelf = new CustomSound("shelf", true).setDisabledSound(Block.soundTypeWood);
+	public static final SoundType soundChiseledBookshelf = new CustomSound("chiseled_bookshelf", true).setDisabledSound(Block.soundTypeWood);
+	public static final SoundType soundDecoratedPot = new CustomSound("decorated_pot", true).setDisabledSound(Block.soundTypeGlass);
+	public static final SoundType soundHeavyCore = new CustomSound("heavy_core", true).setDisabledSound(Block.soundTypeMetal);
+	public static final SoundType soundPowderSnow = new CustomSound("powder_snow", true).setDisabledSound(Block.soundTypeSnow);
+	public static final SoundType soundScaffolding = new CustomSound("scaffolding", true).setDisabledSound(Block.soundTypeWood);
+	public static final SoundType soundCopperGolemStatue = new CustomSound("copper_golem_statue", true).setDisabledSound(Block.soundTypeMetal);
+	public static final SoundType soundStrawBed = modern("straw_bed", Block.soundTypeGrass);
 	public static final SoundType soundPainting = new CustomSound("painting") {
 		@Override
 		public String getBreakSound() {

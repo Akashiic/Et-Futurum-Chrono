@@ -5,9 +5,11 @@ import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.ModItems;
 import ganymedes01.etfuturum.configuration.configs.ConfigWorld;
 import ganymedes01.etfuturum.core.utils.HorizontalFacing;
+import ganymedes01.etfuturum.items.ItemPotterySherd;
 import ganymedes01.etfuturum.tileentities.TileEntityGlowLichen;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.monster.EntityMagmaCube;
+import net.minecraft.inventory.IInventory;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.WeightedRandomChestContent;
 import net.minecraft.world.World;
@@ -25,6 +27,10 @@ import java.util.Random;
  * <li>Froglights: from frogs that eat magma cubes</li>
  * <li>Sculk catalyst: from the warden and ancient cities</li>
  * <li>Torchflower seeds and pitcher pods: from the sniffer</li>
+ * <li>Pottery sherds: from archaeology</li>
+ * <li>Bells: from the new villages</li>
+ * <li>Heavy cores: from trial chambers</li>
+ * <li>Piglin heads: from piglins</li>
  * </ul>
  */
 public final class SurvivalSources {
@@ -38,6 +44,7 @@ public final class SurvivalSources {
 	}
 
 	public static void initLoot() {
+		initFurnitureLoot();
 		if (ModBlocks.SCULK_CATALYST.isEnabled()) {
 			addLoot(ModBlocks.SCULK_CATALYST.newItemStack(), 1, ConfigWorld.sculkCatalystChestWeight, ChestGenHooks.DUNGEON_CHEST, ChestGenHooks.STRONGHOLD_CORRIDOR, ChestGenHooks.STRONGHOLD_CROSSING);
 		}
@@ -46,6 +53,20 @@ public final class SurvivalSources {
 		}
 		if (ModBlocks.PITCHER_PLANT.isEnabled()) {
 			addLoot(ModItems.PITCHER_POD.newItemStack(), 3, ConfigWorld.ancientSeedChestWeight, ChestGenHooks.DUNGEON_CHEST, ChestGenHooks.PYRAMID_JUNGLE_CHEST, ChestGenHooks.PYRAMID_DESERT_CHEST);
+		}
+	}
+
+	private static void initFurnitureLoot() {
+		if (ModBlocks.BELL.isEnabled()) {
+			addLoot(ModBlocks.BELL.newItemStack(), 1, ConfigWorld.bellChestWeight, ChestGenHooks.VILLAGE_BLACKSMITH);
+		}
+		if (ModBlocks.HEAVY_CORE.isEnabled()) {
+			addLoot(ModBlocks.HEAVY_CORE.newItemStack(), 1, ConfigWorld.heavyCoreChestWeight, ChestGenHooks.STRONGHOLD_CORRIDOR, ChestGenHooks.STRONGHOLD_CROSSING, ChestGenHooks.STRONGHOLD_LIBRARY);
+		}
+		if (ModItems.POTTERY_SHERD.isEnabled() && ConfigWorld.potterySherdChestWeight > 0) {
+			for (String chest : new String[]{ChestGenHooks.DUNGEON_CHEST, ChestGenHooks.PYRAMID_JUNGLE_CHEST, ChestGenHooks.PYRAMID_DESERT_CHEST}) {
+				ChestGenHooks.addItem(chest, new RandomSherd(ConfigWorld.potterySherdChestWeight));
+			}
 		}
 	}
 
@@ -91,6 +112,18 @@ public final class SurvivalSources {
 					resin.setSideMap(1 << direction.getOpposite().ordinal());
 				}
 			}
+		}
+	}
+
+	private static class RandomSherd extends WeightedRandomChestContent {
+
+		private RandomSherd(int weight) {
+			super(ModItems.POTTERY_SHERD.newItemStack(), 1, 1, weight);
+		}
+
+		@Override
+		protected ItemStack[] generateChestContent(Random random, IInventory inventory) {
+			return new ItemStack[]{ModItems.POTTERY_SHERD.newItemStack(1, random.nextInt(ItemPotterySherd.PATTERNS.length))};
 		}
 	}
 }

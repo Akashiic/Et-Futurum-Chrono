@@ -189,6 +189,22 @@ public class ConfigBlocksItems extends ConfigBase {
 	public static boolean enableConcreteStairsAndSlabs;
 	public static boolean enableDriedKelpBlock;
 	public static boolean enableLodestone;
+	public static boolean enableCandles;
+	public static boolean enableHangingSigns;
+	public static boolean enableShelves;
+	public static boolean enableBell;
+	public static boolean enableCampfires;
+	public static boolean enableChiseledBookshelf;
+	public static boolean enableCrafter;
+	public static boolean enableDecoratedPot;
+	public static boolean enableMobHeads;
+	public static boolean enableGrindstone;
+	public static boolean enableHeavyCore;
+	public static boolean enableLectern;
+	public static boolean enablePowderSnow;
+	public static boolean enableRespawnAnchor;
+	public static boolean enableScaffolding;
+	public static boolean enableStrawBed;
 	/**
 	 * True if any enabled block takes its textures from Reference.MODERN_TEXTURES_VERSION, even if the vanilla textures are not replaced.
 	 */
@@ -302,6 +318,22 @@ public class ConfigBlocksItems extends ConfigBase {
 		enableSporeBlossom = getBoolean("enableSporeBlossom", catBlockNatural, true, "Enables the spore blossom.");
 		enableHangingRoots = getBoolean("enableHangingRoots", catBlockNatural, true, "Enables hanging roots. Tilling rooted dirt drops them.");
 		enableIceCaveBlocks = getBoolean("enableIceCaveBlocks", catBlockNatural, true, "Enables brittle ice, ice crystals and icicles.");
+		enableCandles = getBoolean("enableCandles", catBlockMisc, true, "Enables candles in all colors. They can be put on cakes.");
+		enableHangingSigns = getBoolean("enableHangingSigns", catBlockMisc, true, "Enables hanging signs for all enabled types of wood.");
+		enableShelves = getBoolean("enableShelves", catBlockFunc, true, "Enables shelves for all enabled types of wood. They show items and can swap them with the hotbar.");
+		enableBell = getBoolean("enableBell", catBlockFunc, true, "");
+		enableCampfires = getBoolean("enableCampfires", catBlockFunc, true, "Enables campfires and soul campfires. They cook food without fuel.");
+		enableChiseledBookshelf = getBoolean("enableChiseledBookshelf", catBlockFunc, true, "");
+		enableCrafter = getBoolean("enableCrafter", catBlockFunc, true, "A block that crafts with a redstone signal.");
+		enableDecoratedPot = getBoolean("enableDecoratedPot", catBlockFunc, true, "Also enables pottery sherds.");
+		enableMobHeads = getBoolean("enableMobHeads", catBlockMisc, true, "Enables dragon heads and piglin heads.");
+		enableGrindstone = getBoolean("enableGrindstone", catBlockFunc, true, "Repairs items and removes enchantments.");
+		enableHeavyCore = getBoolean("enableHeavyCore", catBlockMisc, true, "");
+		enableLectern = getBoolean("enableLectern", catBlockFunc, true, "");
+		enablePowderSnow = getBoolean("enablePowderSnow", catBlockNatural, true, "Also enables its bucket.");
+		enableRespawnAnchor = getBoolean("enableRespawnAnchor", catBlockFunc, true, "Sets the spawn point in the Nether. Requires enableCryingObsidian to be craftable.");
+		enableScaffolding = getBoolean("enableScaffolding", catBlockMisc, true, "Requires enableBambooBlocks to be craftable.");
+		enableStrawBed = getBoolean("enableStrawBed", catBlockFunc, true, "A bed that can only be used once.");
 		enableUncarvedPumpkin = getBoolean("enableUncarvedPumpkin", catBlockNatural, true, "The pumpkin without a face. Shears carve it.");
 		enableReinforcedDeepslate = getBoolean("enableReinforcedDeepslate", catBlockNatural, true, "");
 		enableInfestedDeepslate = getBoolean("enableInfestedDeepslate", catBlockNatural, true, "Requires enableDeepslate.");
@@ -464,7 +496,9 @@ public class ConfigBlocksItems extends ConfigBase {
 		needsModernTextures = enableCopper || ConfigExperiments.enableLightningRod || enableCalcite || enablePaleOakBlocks || enablePoplarBlocks || enableSulfur || enableCinnabar || enableResin || enableFroglights || enableRootedDirt || enablePaleMoss
 				|| enableReinforcedDeepslate || enableChiseledSoulshale || enablePackedIceBricks || enableSnowBricks || enableDriedKelpBlock || ConfigExperiments.enableSculk
 				|| enableBush || enableFireflyBush || enableCactusFlower || enableDryGrass || enableLeafLitter || enableWildflowers || enableGoldenDandelion || enableEyeblossoms
-				|| enableTorchflower || enablePitcherPlant || enableRedShrub || enableShelfMushroom || enableDripleaf || enableSporeBlossom || enableHangingRoots || enableIceCaveBlocks;
+				|| enableTorchflower || enablePitcherPlant || enableRedShrub || enableShelfMushroom || enableDripleaf || enableSporeBlossom || enableHangingRoots || enableIceCaveBlocks
+				|| enableCandles || enableHangingSigns || enableShelves || enableBell || enableCampfires || enableChiseledBookshelf || enableCrafter || enableDecoratedPot
+				|| enableMobHeads || enableGrindstone || enableHeavyCore || enableLectern || enablePowderSnow || enableRespawnAnchor || enableScaffolding || enableStrawBed;
 	}
 
 	@Override

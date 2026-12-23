@@ -4,6 +4,7 @@ import ganymedes01.etfuturum.core.utils.RandomXoshiro256StarStar;
 import ganymedes01.etfuturum.lib.Reference;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.particle.EntityFX;
+import net.minecraft.client.particle.EntityFlameFX;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
@@ -188,6 +189,24 @@ public class CustomParticles {
 	public static EntityFX spawnCopperFlame(World world, double x, double y, double z) {
 		EntityFX particle = new SoulFlameFX(world, x, y, z, 0, 0, 0, "textures/particles/copper_fire_flame.png");
 		return spawnParticle(world, particle);
+	}
+
+	/**
+	 * A flame of the normal size, but half as big.
+	 */
+	public static EntityFX spawnSmallFlame(World world, double x, double y, double z) {
+		EntityFX particle = new EntityFlameFX(world, x, y, z, 0, 0, 0);
+		particle.multipleParticleScaleBy(0.5F);
+		return spawnParticle(world, particle);
+	}
+
+	/**
+	 * The smoke of a campfire.
+	 *
+	 * @param signal If it rises high because there is a hay bale below
+	 */
+	public static EntityFX spawnCampfireSmoke(World world, double x, double y, double z, boolean signal) {
+		return spawnParticle(world, new CampfireSmokeFX(world, x, y, z, signal));
 	}
 
 	public static EntityFX spawnBubbleColumnUp(World world, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {

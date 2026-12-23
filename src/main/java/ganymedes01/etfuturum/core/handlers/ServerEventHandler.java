@@ -22,6 +22,7 @@ import ganymedes01.etfuturum.api.StrippedLogRegistry;
 import ganymedes01.etfuturum.api.mappings.RawOreDropMapping;
 import ganymedes01.etfuturum.api.mappings.RegistryMapping;
 import ganymedes01.etfuturum.blocks.BlockBrittleIce;
+import ganymedes01.etfuturum.blocks.BlockCopperChest;
 import ganymedes01.etfuturum.blocks.BlockHoney;
 import ganymedes01.etfuturum.blocks.BlockMagma;
 import ganymedes01.etfuturum.blocks.BlockNylium;
@@ -108,6 +109,7 @@ import net.minecraft.entity.item.EntityItemFrame;
 import net.minecraft.entity.item.EntityPainting;
 import net.minecraft.entity.monster.EntityCreeper;
 import net.minecraft.entity.monster.EntityEnderman;
+import net.minecraft.entity.monster.EntityPigZombie;
 import net.minecraft.entity.monster.EntitySkeleton;
 import net.minecraft.entity.monster.EntitySnowman;
 import net.minecraft.entity.monster.EntityWitch;
@@ -812,6 +814,20 @@ public class ServerEventHandler {
 		}
 	}
 
+	/**
+	 * Copper chests are only waxed or scraped by players who sneak, others open them. The game doesn't tell a block when a sneaking player
+	 * clicks on it with an item.
+	 */
+	@SubscribeEvent
+	public void onSneakingClickOnCopperChest(PlayerInteractEvent event) {
+		EntityPlayer player = event.entityPlayer;
+		if (event.action == Action.RIGHT_CLICK_BLOCK && player.isSneaking() && !SpectatorMode.isSpectator(player) && player.canPlayerEdit(event.x, event.y, event.z, event.face, player.getHeldItem())
+				&& event.world.getBlock(event.x, event.y, event.z) instanceof BlockCopperChest chest && chest.tryWaxOnWaxOff(event.world, event.x, event.y, event.z, player)
+				&& !event.world.isRemote) { //The server isn't told about the click if it is canceled for the client
+			event.setCanceled(true);
+		}
+	}
+
 	@SubscribeEvent
 	public void onBoneMeal(BonemealEvent event) {
 		if (event.block == Blocks.netherrack && ModBlocks.NYLIUM.isEnabled() && ((BlockNylium) ModBlocks.NYLIUM.get()).spreadToNetherrack(event.world, event.x, event.y, event.z)) {
@@ -1312,6 +1328,26 @@ public class ServerEventHandler {
 		event.setResult(Result.ALLOW);
 	}
 
+	@SubscribeEvent
+	public void onFillBucketFromPowderSnow(FillBucketEvent event) {
+		if (event.current.getItem() != Items.bucket || event.target == null || event.target.typeOfHit != MovingObjectPosition.MovingObjectType.BLOCK) {
+			return;
+		}
+		int x = event.target.blockX;
+		int y = event.target.blockY;
+		int z = event.target.blockZ;
+		if (!ModBlocks.POWDER_SNOW.isEnabled() || event.world.getBlock(x, y, z) != ModBlocks.POWDER_SNOW.get()
+				|| !event.world.canMineBlock(event.entityPlayer, x, y, z) || !event.entityPlayer.canPlayerEdit(x, y, z, event.target.sideHit, event.current)) {
+			return;
+		}
+		if (!event.world.isRemote) {
+			event.world.setBlockToAir(x, y, z);
+			event.world.playSoundEffect(x + 0.5D, y + 0.5D, z + 0.5D, Reference.MCAssetVer + ":item.bucket.fill_powder_snow", 1.0F, 1.0F);
+		}
+		event.result = ModItems.POWDER_SNOW_BUCKET.newItemStack();
+		event.setResult(Result.ALLOW);
+	}
+
 	public static boolean canUse(EntityPlayer player, World world, int x, int y, int z) {
 		return !player.isSneaking() || player.getHeldItem() == null || player.getHeldItem().getItem().doesSneakBypassUse(world, x, y, z, player);
 	}
@@ -1367,6 +1403,8 @@ public class ServerEventHandler {
 			int meta = getHeadMetadata(entity);
 			if (meta >= 0)
 				addDrop(new ItemStack(Items.skull, 1, meta), entity, drops);
+			else if (entity.getClass() == EntityPigZombie.class && ConfigWorld.zombiePigmanPiglinHead && ModBlocks.PIGLIN_HEAD.isEnabled())
+				addDrop(ModBlocks.PIGLIN_HEAD.newItemStack(), entity, drops);
 		}
 	}
 

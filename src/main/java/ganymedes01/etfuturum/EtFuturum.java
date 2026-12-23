@@ -80,6 +80,12 @@ import ganymedes01.etfuturum.network.BoatMoveHandler;
 import ganymedes01.etfuturum.network.BoatMoveMessage;
 import ganymedes01.etfuturum.network.ChestBoatOpenInventoryHandler;
 import ganymedes01.etfuturum.network.ChestBoatOpenInventoryMessage;
+import ganymedes01.etfuturum.network.HangingSignOpenHandler;
+import ganymedes01.etfuturum.network.HangingSignOpenMessage;
+import ganymedes01.etfuturum.network.HangingSignUpdateHandler;
+import ganymedes01.etfuturum.network.HangingSignUpdateMessage;
+import ganymedes01.etfuturum.network.LecternHandler;
+import ganymedes01.etfuturum.network.LecternMessage;
 import ganymedes01.etfuturum.network.StartElytraFlyingHandler;
 import ganymedes01.etfuturum.network.StartElytraFlyingMessage;
 import ganymedes01.etfuturum.network.VibrationParticleHandler;
@@ -314,6 +320,9 @@ public class EtFuturum {
 		networkWrapper.registerMessage(StartElytraFlyingHandler.class, StartElytraFlyingMessage.class, 6, Side.SERVER);
 		networkWrapper.registerMessage(AttackYawHandler.class, AttackYawMessage.class, 7, Side.CLIENT);
 		networkWrapper.registerMessage(VibrationParticleHandler.class, VibrationParticleMessage.class, 8, Side.CLIENT);
+		networkWrapper.registerMessage(HangingSignOpenHandler.class, HangingSignOpenMessage.class, 9, Side.CLIENT);
+		networkWrapper.registerMessage(HangingSignUpdateHandler.class, HangingSignUpdateMessage.class, 10, Side.SERVER);
+		networkWrapper.registerMessage(LecternHandler.class, LecternMessage.class, 11, Side.SERVER);
 
 		if (!Reference.SNAPSHOT_BUILD && !Reference.DEV_ENVIRONMENT) {
 			MCLibModules.updateCheckAPI.submitModTask(MOD_ID, Reference.VERSION_NUMBER, Reference.VERSION_URL);
@@ -1144,7 +1153,21 @@ public class EtFuturum {
 			config.addSoundEvent(ver, sound, "block");
 		}
 
+		for (String sound : new String[]{"block.bell.use", "block.cake.add_candle", "block.campfire.crackle", "block.candle.ambient", "block.candle.extinguish", "block.chiseled_bookshelf.insert",
+				"block.chiseled_bookshelf.insert.enchanted", "block.chiseled_bookshelf.pickup", "block.chiseled_bookshelf.pickup.enchanted", "block.copper_chest.open",
+				"block.copper_chest.close", "block.copper_chest_weathered.open", "block.copper_chest_weathered.close", "block.copper_chest_oxidized.open",
+				"block.copper_chest_oxidized.close", "block.crafter.craft", "block.crafter.fail", "block.decorated_pot.insert", "block.decorated_pot.insert_fail",
+				"block.decorated_pot.shatter", "block.grindstone.use", "block.respawn_anchor.ambient", "block.respawn_anchor.charge", "block.respawn_anchor.deplete",
+				"block.respawn_anchor.set_spawn", "block.shelf.activate", "block.shelf.deactivate", "block.shelf.multi_swap", "block.shelf.single_swap", "block.shelf.place_item",
+				"block.shelf.take_item", "block.sign.waxed_interact_fail", "entity.copper_golem_become_statue"}) {
+			config.addSoundEvent(ver, sound, "block");
+		}
+		for (String sound : new String[]{"item.book.put", "item.bucket.empty_powder_snow", "item.bucket.fill_powder_snow", "item.dye.use"}) {
+			config.addSoundEvent(ver, sound, "player");
+		}
+
 		String modernVer = Reference.MODERN_ASSET_VER.split("_")[1];
+		config.addSoundEvent(modernVer, "block.straw_bed.break_leave", "block");
 		for (String sound : new String[]{"block.shelf_mushroom.bounce", "block.sulfur_spike.land", "block.icicle.land", "block.brittle_ice.crack", "block.ice_crystal.ambient", "block.potent_sulfur.noxious_gas",
 				"block.potent_sulfur.geyser_eruption", "block.potent_sulfur.geyser_eruption_active", "block.potent_sulfur.geyser_continuous_eruption", "block.potent_sulfur.geyser_continuous_eruption_active"}) {
 			config.addSoundEvent(modernVer, sound, "block");

@@ -30,6 +30,7 @@ import ganymedes01.etfuturum.blocks.BlockBarrier;
 import ganymedes01.etfuturum.blocks.BlockBasalt;
 import ganymedes01.etfuturum.blocks.BlockBeeHive;
 import ganymedes01.etfuturum.blocks.BlockBeetroot;
+import ganymedes01.etfuturum.blocks.BlockBell;
 import ganymedes01.etfuturum.blocks.BlockBerryBush;
 import ganymedes01.etfuturum.blocks.BlockBigDripleaf;
 import ganymedes01.etfuturum.blocks.BlockBigDripleafStem;
@@ -44,10 +45,14 @@ import ganymedes01.etfuturum.blocks.BlockBrittleIce;
 import ganymedes01.etfuturum.blocks.BlockBubbleColumn;
 import ganymedes01.etfuturum.blocks.BlockBuddingAmethyst;
 import ganymedes01.etfuturum.blocks.BlockCactusFlower;
+import ganymedes01.etfuturum.blocks.BlockCampfire;
+import ganymedes01.etfuturum.blocks.BlockCandle;
+import ganymedes01.etfuturum.blocks.BlockCandleCake;
 import ganymedes01.etfuturum.blocks.BlockCartographyTable;
 import ganymedes01.etfuturum.blocks.BlockCaveVines;
 import ganymedes01.etfuturum.blocks.BlockCaveVinesPlant;
 import ganymedes01.etfuturum.blocks.BlockChain;
+import ganymedes01.etfuturum.blocks.BlockChiseledBookshelf;
 import ganymedes01.etfuturum.blocks.BlockChiseledCopper;
 import ganymedes01.etfuturum.blocks.BlockChorusFlower;
 import ganymedes01.etfuturum.blocks.BlockChorusPlant;
@@ -61,14 +66,18 @@ import ganymedes01.etfuturum.blocks.BlockCopper;
 import ganymedes01.etfuturum.blocks.BlockCopperBars;
 import ganymedes01.etfuturum.blocks.BlockCopperBulb;
 import ganymedes01.etfuturum.blocks.BlockCopperChain;
+import ganymedes01.etfuturum.blocks.BlockCopperChest;
 import ganymedes01.etfuturum.blocks.BlockCopperDoor;
+import ganymedes01.etfuturum.blocks.BlockCopperGolemStatue;
 import ganymedes01.etfuturum.blocks.BlockCopperGrate;
 import ganymedes01.etfuturum.blocks.BlockCopperLantern;
 import ganymedes01.etfuturum.blocks.BlockCopperLightningRod;
 import ganymedes01.etfuturum.blocks.BlockCopperTorch;
 import ganymedes01.etfuturum.blocks.BlockCopperTrapdoor;
+import ganymedes01.etfuturum.blocks.BlockCrafter;
 import ganymedes01.etfuturum.blocks.BlockCutCopperSlab;
 import ganymedes01.etfuturum.blocks.BlockCutCopperStairs;
+import ganymedes01.etfuturum.blocks.BlockDecoratedPot;
 import ganymedes01.etfuturum.blocks.BlockDeepslate;
 import ganymedes01.etfuturum.blocks.BlockDirtPath;
 import ganymedes01.etfuturum.blocks.BlockDryGrass;
@@ -83,8 +92,11 @@ import ganymedes01.etfuturum.blocks.BlockFrostedIce;
 import ganymedes01.etfuturum.blocks.BlockGildedBlackstone;
 import ganymedes01.etfuturum.blocks.BlockGlazedTerracotta;
 import ganymedes01.etfuturum.blocks.BlockGlowLichen;
+import ganymedes01.etfuturum.blocks.BlockGrindstone;
 import ganymedes01.etfuturum.blocks.BlockHangingPlant;
 import ganymedes01.etfuturum.blocks.BlockHangingPropagule;
+import ganymedes01.etfuturum.blocks.BlockHangingSign;
+import ganymedes01.etfuturum.blocks.BlockHeavyCore;
 import ganymedes01.etfuturum.blocks.BlockHoney;
 import ganymedes01.etfuturum.blocks.BlockIceCrystal;
 import ganymedes01.etfuturum.blocks.BlockIcicle;
@@ -94,11 +106,13 @@ import ganymedes01.etfuturum.blocks.BlockIronTrapdoor;
 import ganymedes01.etfuturum.blocks.BlockLantern;
 import ganymedes01.etfuturum.blocks.BlockLavaCauldron;
 import ganymedes01.etfuturum.blocks.BlockLeafLitter;
+import ganymedes01.etfuturum.blocks.BlockLectern;
 import ganymedes01.etfuturum.blocks.BlockLight;
 import ganymedes01.etfuturum.blocks.BlockLodestone;
 import ganymedes01.etfuturum.blocks.BlockLoom;
 import ganymedes01.etfuturum.blocks.BlockMagma;
 import ganymedes01.etfuturum.blocks.BlockMangroveRoots;
+import ganymedes01.etfuturum.blocks.BlockMobHead;
 import ganymedes01.etfuturum.blocks.BlockModernBush;
 import ganymedes01.etfuturum.blocks.BlockModernLeaves;
 import ganymedes01.etfuturum.blocks.BlockModernSapling;
@@ -140,6 +154,7 @@ import ganymedes01.etfuturum.blocks.BlockPolishedBlackstonePressurePlate;
 import ganymedes01.etfuturum.blocks.BlockPoplarLeaves;
 import ganymedes01.etfuturum.blocks.BlockPotentSulfur;
 import ganymedes01.etfuturum.blocks.BlockPotionCauldron;
+import ganymedes01.etfuturum.blocks.BlockPowderSnow;
 import ganymedes01.etfuturum.blocks.BlockPurpur;
 import ganymedes01.etfuturum.blocks.BlockPurpurPillar;
 import ganymedes01.etfuturum.blocks.BlockPurpurSlab;
@@ -147,13 +162,16 @@ import ganymedes01.etfuturum.blocks.BlockRedSandstone;
 import ganymedes01.etfuturum.blocks.BlockRedSandstoneSlab;
 import ganymedes01.etfuturum.blocks.BlockReinforcedDeepslate;
 import ganymedes01.etfuturum.blocks.BlockResinClump;
+import ganymedes01.etfuturum.blocks.BlockRespawnAnchor;
 import ganymedes01.etfuturum.blocks.BlockRootedDirt;
+import ganymedes01.etfuturum.blocks.BlockScaffolding;
 import ganymedes01.etfuturum.blocks.BlockSculk;
 import ganymedes01.etfuturum.blocks.BlockSculkCatalyst;
 import ganymedes01.etfuturum.blocks.BlockSculkSensor;
 import ganymedes01.etfuturum.blocks.BlockSculkShrieker;
 import ganymedes01.etfuturum.blocks.BlockSculkVein;
 import ganymedes01.etfuturum.blocks.BlockSeaLantern;
+import ganymedes01.etfuturum.blocks.BlockShelf;
 import ganymedes01.etfuturum.blocks.BlockShelfMushroom;
 import ganymedes01.etfuturum.blocks.BlockShroomlight;
 import ganymedes01.etfuturum.blocks.BlockShulkerBox;
@@ -172,6 +190,7 @@ import ganymedes01.etfuturum.blocks.BlockSporeBlossom;
 import ganymedes01.etfuturum.blocks.BlockStoneSlab1;
 import ganymedes01.etfuturum.blocks.BlockStoneWall;
 import ganymedes01.etfuturum.blocks.BlockStonecutter;
+import ganymedes01.etfuturum.blocks.BlockStrawBed;
 import ganymedes01.etfuturum.blocks.BlockStrippedLogCompat;
 import ganymedes01.etfuturum.blocks.BlockStrippedNewLog;
 import ganymedes01.etfuturum.blocks.BlockStrippedNewWood;
@@ -202,12 +221,17 @@ import ganymedes01.etfuturum.blocks.itemblocks.BaseSubtypesPotableItemBlock;
 import ganymedes01.etfuturum.blocks.itemblocks.ItemBlockAmethystCluster;
 import ganymedes01.etfuturum.blocks.itemblocks.ItemBlockBanner;
 import ganymedes01.etfuturum.blocks.itemblocks.ItemBlockBarrel;
+import ganymedes01.etfuturum.blocks.itemblocks.ItemBlockCandle;
+import ganymedes01.etfuturum.blocks.itemblocks.ItemBlockDecoratedPot;
 import ganymedes01.etfuturum.blocks.itemblocks.ItemBlockDecorationWorkbench;
 import ganymedes01.etfuturum.blocks.itemblocks.ItemBlockDyedBed;
+import ganymedes01.etfuturum.blocks.itemblocks.ItemBlockHangingSign;
 import ganymedes01.etfuturum.blocks.itemblocks.ItemBlockLantern;
 import ganymedes01.etfuturum.blocks.itemblocks.ItemBlockGlowLichen;
+import ganymedes01.etfuturum.blocks.itemblocks.ItemBlockMobHead;
 import ganymedes01.etfuturum.blocks.itemblocks.ItemBlockNewDoor;
 import ganymedes01.etfuturum.blocks.itemblocks.ItemBlockRedSandstone;
+import ganymedes01.etfuturum.blocks.itemblocks.ItemBlockScaffolding;
 import ganymedes01.etfuturum.blocks.itemblocks.ItemBlockShulkerBox;
 import ganymedes01.etfuturum.blocks.itemblocks.ItemBlockSign;
 import ganymedes01.etfuturum.blocks.itemblocks.ItemBlockTinted;
@@ -242,6 +266,7 @@ import ganymedes01.etfuturum.configuration.configs.ConfigMixins;
 import ganymedes01.etfuturum.configuration.configs.ConfigModCompat;
 import ganymedes01.etfuturum.configuration.configs.ConfigTweaks;
 import ganymedes01.etfuturum.core.utils.Utils;
+import ganymedes01.etfuturum.core.utils.WoodVariant;
 import ganymedes01.etfuturum.tileentities.TileEntityBarrel;
 import ganymedes01.etfuturum.tileentities.TileEntityWoodSign;
 import net.minecraft.block.Block;
@@ -1142,7 +1167,102 @@ public enum ModBlocks {
 	POTENT_SULFUR(ConfigBlocksItems.enableSulfur, new BlockPotentSulfur()),
 	ICICLE(ConfigBlocksItems.enableIceCaveBlocks, new BlockIcicle()),
 	BRITTLE_ICE(ConfigBlocksItems.enableIceCaveBlocks, new BlockBrittleIce()),
-	ICE_CRYSTAL(ConfigBlocksItems.enableIceCaveBlocks, new BlockIceCrystal())
+	ICE_CRYSTAL(ConfigBlocksItems.enableIceCaveBlocks, new BlockIceCrystal()),
+
+	CANDLE(ConfigBlocksItems.enableCandles, new BlockCandle(-1), ItemBlockCandle.class),
+	WHITE_CANDLE(ConfigBlocksItems.enableCandles, new BlockCandle(0), ItemBlockCandle.class),
+	ORANGE_CANDLE(ConfigBlocksItems.enableCandles, new BlockCandle(1), ItemBlockCandle.class),
+	MAGENTA_CANDLE(ConfigBlocksItems.enableCandles, new BlockCandle(2), ItemBlockCandle.class),
+	LIGHT_BLUE_CANDLE(ConfigBlocksItems.enableCandles, new BlockCandle(3), ItemBlockCandle.class),
+	YELLOW_CANDLE(ConfigBlocksItems.enableCandles, new BlockCandle(4), ItemBlockCandle.class),
+	LIME_CANDLE(ConfigBlocksItems.enableCandles, new BlockCandle(5), ItemBlockCandle.class),
+	PINK_CANDLE(ConfigBlocksItems.enableCandles, new BlockCandle(6), ItemBlockCandle.class),
+	GRAY_CANDLE(ConfigBlocksItems.enableCandles, new BlockCandle(7), ItemBlockCandle.class),
+	LIGHT_GRAY_CANDLE(ConfigBlocksItems.enableCandles, new BlockCandle(8), ItemBlockCandle.class),
+	CYAN_CANDLE(ConfigBlocksItems.enableCandles, new BlockCandle(9), ItemBlockCandle.class),
+	PURPLE_CANDLE(ConfigBlocksItems.enableCandles, new BlockCandle(10), ItemBlockCandle.class),
+	BLUE_CANDLE(ConfigBlocksItems.enableCandles, new BlockCandle(11), ItemBlockCandle.class),
+	BROWN_CANDLE(ConfigBlocksItems.enableCandles, new BlockCandle(12), ItemBlockCandle.class),
+	GREEN_CANDLE(ConfigBlocksItems.enableCandles, new BlockCandle(13), ItemBlockCandle.class),
+	RED_CANDLE(ConfigBlocksItems.enableCandles, new BlockCandle(14), ItemBlockCandle.class),
+	BLACK_CANDLE(ConfigBlocksItems.enableCandles, new BlockCandle(15), ItemBlockCandle.class),
+	CANDLE_CAKE(ConfigBlocksItems.enableCandles, new BlockCandleCake(-1), null),
+	DYED_CANDLE_CAKE(ConfigBlocksItems.enableCandles, new BlockCandleCake(0), null),
+	DYED_CANDLE_CAKE_2(ConfigBlocksItems.enableCandles, new BlockCandleCake(8), null),
+
+	OAK_HANGING_SIGN(ConfigBlocksItems.enableHangingSigns && WoodVariant.OAK.isEnabled(), new BlockHangingSign(WoodVariant.OAK, null), ItemBlockHangingSign.class),
+	OAK_WALL_HANGING_SIGN(ConfigBlocksItems.enableHangingSigns && WoodVariant.OAK.isEnabled(), new BlockHangingSign(WoodVariant.OAK, OAK_HANGING_SIGN.get()), null),
+	SPRUCE_HANGING_SIGN(ConfigBlocksItems.enableHangingSigns && WoodVariant.SPRUCE.isEnabled(), new BlockHangingSign(WoodVariant.SPRUCE, null), ItemBlockHangingSign.class),
+	SPRUCE_WALL_HANGING_SIGN(ConfigBlocksItems.enableHangingSigns && WoodVariant.SPRUCE.isEnabled(), new BlockHangingSign(WoodVariant.SPRUCE, SPRUCE_HANGING_SIGN.get()), null),
+	BIRCH_HANGING_SIGN(ConfigBlocksItems.enableHangingSigns && WoodVariant.BIRCH.isEnabled(), new BlockHangingSign(WoodVariant.BIRCH, null), ItemBlockHangingSign.class),
+	BIRCH_WALL_HANGING_SIGN(ConfigBlocksItems.enableHangingSigns && WoodVariant.BIRCH.isEnabled(), new BlockHangingSign(WoodVariant.BIRCH, BIRCH_HANGING_SIGN.get()), null),
+	JUNGLE_HANGING_SIGN(ConfigBlocksItems.enableHangingSigns && WoodVariant.JUNGLE.isEnabled(), new BlockHangingSign(WoodVariant.JUNGLE, null), ItemBlockHangingSign.class),
+	JUNGLE_WALL_HANGING_SIGN(ConfigBlocksItems.enableHangingSigns && WoodVariant.JUNGLE.isEnabled(), new BlockHangingSign(WoodVariant.JUNGLE, JUNGLE_HANGING_SIGN.get()), null),
+	ACACIA_HANGING_SIGN(ConfigBlocksItems.enableHangingSigns && WoodVariant.ACACIA.isEnabled(), new BlockHangingSign(WoodVariant.ACACIA, null), ItemBlockHangingSign.class),
+	ACACIA_WALL_HANGING_SIGN(ConfigBlocksItems.enableHangingSigns && WoodVariant.ACACIA.isEnabled(), new BlockHangingSign(WoodVariant.ACACIA, ACACIA_HANGING_SIGN.get()), null),
+	DARK_OAK_HANGING_SIGN(ConfigBlocksItems.enableHangingSigns && WoodVariant.DARK_OAK.isEnabled(), new BlockHangingSign(WoodVariant.DARK_OAK, null), ItemBlockHangingSign.class),
+	DARK_OAK_WALL_HANGING_SIGN(ConfigBlocksItems.enableHangingSigns && WoodVariant.DARK_OAK.isEnabled(), new BlockHangingSign(WoodVariant.DARK_OAK, DARK_OAK_HANGING_SIGN.get()), null),
+	CRIMSON_HANGING_SIGN(ConfigBlocksItems.enableHangingSigns && WoodVariant.CRIMSON.isEnabled(), new BlockHangingSign(WoodVariant.CRIMSON, null), ItemBlockHangingSign.class),
+	CRIMSON_WALL_HANGING_SIGN(ConfigBlocksItems.enableHangingSigns && WoodVariant.CRIMSON.isEnabled(), new BlockHangingSign(WoodVariant.CRIMSON, CRIMSON_HANGING_SIGN.get()), null),
+	WARPED_HANGING_SIGN(ConfigBlocksItems.enableHangingSigns && WoodVariant.WARPED.isEnabled(), new BlockHangingSign(WoodVariant.WARPED, null), ItemBlockHangingSign.class),
+	WARPED_WALL_HANGING_SIGN(ConfigBlocksItems.enableHangingSigns && WoodVariant.WARPED.isEnabled(), new BlockHangingSign(WoodVariant.WARPED, WARPED_HANGING_SIGN.get()), null),
+	MANGROVE_HANGING_SIGN(ConfigBlocksItems.enableHangingSigns && WoodVariant.MANGROVE.isEnabled(), new BlockHangingSign(WoodVariant.MANGROVE, null), ItemBlockHangingSign.class),
+	MANGROVE_WALL_HANGING_SIGN(ConfigBlocksItems.enableHangingSigns && WoodVariant.MANGROVE.isEnabled(), new BlockHangingSign(WoodVariant.MANGROVE, MANGROVE_HANGING_SIGN.get()), null),
+	CHERRY_HANGING_SIGN(ConfigBlocksItems.enableHangingSigns && WoodVariant.CHERRY.isEnabled(), new BlockHangingSign(WoodVariant.CHERRY, null), ItemBlockHangingSign.class),
+	CHERRY_WALL_HANGING_SIGN(ConfigBlocksItems.enableHangingSigns && WoodVariant.CHERRY.isEnabled(), new BlockHangingSign(WoodVariant.CHERRY, CHERRY_HANGING_SIGN.get()), null),
+	BAMBOO_HANGING_SIGN(ConfigBlocksItems.enableHangingSigns && WoodVariant.BAMBOO.isEnabled(), new BlockHangingSign(WoodVariant.BAMBOO, null), ItemBlockHangingSign.class),
+	BAMBOO_WALL_HANGING_SIGN(ConfigBlocksItems.enableHangingSigns && WoodVariant.BAMBOO.isEnabled(), new BlockHangingSign(WoodVariant.BAMBOO, BAMBOO_HANGING_SIGN.get()), null),
+	PALE_OAK_HANGING_SIGN(ConfigBlocksItems.enableHangingSigns && WoodVariant.PALE_OAK.isEnabled(), new BlockHangingSign(WoodVariant.PALE_OAK, null), ItemBlockHangingSign.class),
+	PALE_OAK_WALL_HANGING_SIGN(ConfigBlocksItems.enableHangingSigns && WoodVariant.PALE_OAK.isEnabled(), new BlockHangingSign(WoodVariant.PALE_OAK, PALE_OAK_HANGING_SIGN.get()), null),
+	POPLAR_HANGING_SIGN(ConfigBlocksItems.enableHangingSigns && WoodVariant.POPLAR.isEnabled(), new BlockHangingSign(WoodVariant.POPLAR, null), ItemBlockHangingSign.class),
+	POPLAR_WALL_HANGING_SIGN(ConfigBlocksItems.enableHangingSigns && WoodVariant.POPLAR.isEnabled(), new BlockHangingSign(WoodVariant.POPLAR, POPLAR_HANGING_SIGN.get()), null),
+
+	OAK_SHELF(ConfigBlocksItems.enableShelves && WoodVariant.OAK.isEnabled(), new BlockShelf(WoodVariant.OAK)),
+	SPRUCE_SHELF(ConfigBlocksItems.enableShelves && WoodVariant.SPRUCE.isEnabled(), new BlockShelf(WoodVariant.SPRUCE)),
+	BIRCH_SHELF(ConfigBlocksItems.enableShelves && WoodVariant.BIRCH.isEnabled(), new BlockShelf(WoodVariant.BIRCH)),
+	JUNGLE_SHELF(ConfigBlocksItems.enableShelves && WoodVariant.JUNGLE.isEnabled(), new BlockShelf(WoodVariant.JUNGLE)),
+	ACACIA_SHELF(ConfigBlocksItems.enableShelves && WoodVariant.ACACIA.isEnabled(), new BlockShelf(WoodVariant.ACACIA)),
+	DARK_OAK_SHELF(ConfigBlocksItems.enableShelves && WoodVariant.DARK_OAK.isEnabled(), new BlockShelf(WoodVariant.DARK_OAK)),
+	CRIMSON_SHELF(ConfigBlocksItems.enableShelves && WoodVariant.CRIMSON.isEnabled(), new BlockShelf(WoodVariant.CRIMSON)),
+	WARPED_SHELF(ConfigBlocksItems.enableShelves && WoodVariant.WARPED.isEnabled(), new BlockShelf(WoodVariant.WARPED)),
+	MANGROVE_SHELF(ConfigBlocksItems.enableShelves && WoodVariant.MANGROVE.isEnabled(), new BlockShelf(WoodVariant.MANGROVE)),
+	CHERRY_SHELF(ConfigBlocksItems.enableShelves && WoodVariant.CHERRY.isEnabled(), new BlockShelf(WoodVariant.CHERRY)),
+	BAMBOO_SHELF(ConfigBlocksItems.enableShelves && WoodVariant.BAMBOO.isEnabled(), new BlockShelf(WoodVariant.BAMBOO)),
+	PALE_OAK_SHELF(ConfigBlocksItems.enableShelves && WoodVariant.PALE_OAK.isEnabled(), new BlockShelf(WoodVariant.PALE_OAK)),
+	POPLAR_SHELF(ConfigBlocksItems.enableShelves && WoodVariant.POPLAR.isEnabled(), new BlockShelf(WoodVariant.POPLAR)),
+
+	BELL(ConfigBlocksItems.enableBell, new BlockBell()),
+	CAMPFIRE(ConfigBlocksItems.enableCampfires, new BlockCampfire(false)),
+	SOUL_CAMPFIRE(ConfigBlocksItems.enableCampfires, new BlockCampfire(true)),
+	CHISELED_BOOKSHELF(ConfigBlocksItems.enableChiseledBookshelf, new BlockChiseledBookshelf()),
+	CRAFTER(ConfigBlocksItems.enableCrafter, new BlockCrafter()),
+	DECORATED_POT(ConfigBlocksItems.enableDecoratedPot, new BlockDecoratedPot(), ItemBlockDecoratedPot.class),
+	DRAGON_HEAD(ConfigBlocksItems.enableMobHeads, new BlockMobHead(true), ItemBlockMobHead.class),
+	PIGLIN_HEAD(ConfigBlocksItems.enableMobHeads, new BlockMobHead(false), ItemBlockMobHead.class),
+	GRINDSTONE(ConfigBlocksItems.enableGrindstone, new BlockGrindstone()),
+	HEAVY_CORE(ConfigBlocksItems.enableHeavyCore, new BlockHeavyCore()),
+	LECTERN(ConfigBlocksItems.enableLectern, new BlockLectern()),
+	POWDER_SNOW(ConfigBlocksItems.enablePowderSnow, new BlockPowderSnow(), null),
+	RESPAWN_ANCHOR(ConfigBlocksItems.enableRespawnAnchor, new BlockRespawnAnchor()),
+	SCAFFOLDING(ConfigBlocksItems.enableScaffolding, new BlockScaffolding(), ItemBlockScaffolding.class),
+	STRAW_BED(ConfigBlocksItems.enableStrawBed, new BlockStrawBed(), ItemBlockDyedBed.class),
+
+	COPPER_CHEST(ConfigBlocksItems.enableCopper, new BlockCopperChest(0)),
+	EXPOSED_COPPER_CHEST(ConfigBlocksItems.enableCopper, new BlockCopperChest(1)),
+	WEATHERED_COPPER_CHEST(ConfigBlocksItems.enableCopper, new BlockCopperChest(2)),
+	OXIDIZED_COPPER_CHEST(ConfigBlocksItems.enableCopper, new BlockCopperChest(3)),
+	WAXED_COPPER_CHEST(ConfigBlocksItems.enableCopper, new BlockCopperChest(4)),
+	WAXED_EXPOSED_COPPER_CHEST(ConfigBlocksItems.enableCopper, new BlockCopperChest(5)),
+	WAXED_WEATHERED_COPPER_CHEST(ConfigBlocksItems.enableCopper, new BlockCopperChest(6)),
+	WAXED_OXIDIZED_COPPER_CHEST(ConfigBlocksItems.enableCopper, new BlockCopperChest(7)),
+	COPPER_GOLEM_STATUE(ConfigBlocksItems.enableCopper, new BlockCopperGolemStatue(0)),
+	EXPOSED_COPPER_GOLEM_STATUE(ConfigBlocksItems.enableCopper, new BlockCopperGolemStatue(1)),
+	WEATHERED_COPPER_GOLEM_STATUE(ConfigBlocksItems.enableCopper, new BlockCopperGolemStatue(2)),
+	OXIDIZED_COPPER_GOLEM_STATUE(ConfigBlocksItems.enableCopper, new BlockCopperGolemStatue(3)),
+	WAXED_COPPER_GOLEM_STATUE(ConfigBlocksItems.enableCopper, new BlockCopperGolemStatue(4)),
+	WAXED_EXPOSED_COPPER_GOLEM_STATUE(ConfigBlocksItems.enableCopper, new BlockCopperGolemStatue(5)),
+	WAXED_WEATHERED_COPPER_GOLEM_STATUE(ConfigBlocksItems.enableCopper, new BlockCopperGolemStatue(6)),
+	WAXED_OXIDIZED_COPPER_GOLEM_STATUE(ConfigBlocksItems.enableCopper, new BlockCopperGolemStatue(7))
 	;
 
 	public static final ModBlocks[] DOORS = new ModBlocks[]{DOOR_SPRUCE, DOOR_BIRCH, DOOR_JUNGLE, DOOR_ACACIA, DOOR_DARK_OAK, CRIMSON_DOOR, WARPED_DOOR, MANGROVE_DOOR, CHERRY_DOOR, BAMBOO_DOOR, PALE_OAK_DOOR, POPLAR_DOOR};
@@ -1163,6 +1283,16 @@ public enum ModBlocks {
 	public static final ModBlocks[] COPPER_CHAIN_STAGES = new ModBlocks[]{COPPER_CHAIN, EXPOSED_COPPER_CHAIN, WEATHERED_COPPER_CHAIN, OXIDIZED_COPPER_CHAIN, WAXED_COPPER_CHAIN, WAXED_EXPOSED_COPPER_CHAIN, WAXED_WEATHERED_COPPER_CHAIN, WAXED_OXIDIZED_COPPER_CHAIN};
 	public static final ModBlocks[] COPPER_LANTERN_STAGES = new ModBlocks[]{COPPER_LANTERN, EXPOSED_COPPER_LANTERN, WEATHERED_COPPER_LANTERN, OXIDIZED_COPPER_LANTERN, WAXED_COPPER_LANTERN, WAXED_EXPOSED_COPPER_LANTERN, WAXED_WEATHERED_COPPER_LANTERN, WAXED_OXIDIZED_COPPER_LANTERN};
 	public static final ModBlocks[] LIGHTNING_ROD_STAGES = new ModBlocks[]{LIGHTNING_ROD, EXPOSED_LIGHTNING_ROD, WEATHERED_LIGHTNING_ROD, OXIDIZED_LIGHTNING_ROD, WAXED_LIGHTNING_ROD, WAXED_EXPOSED_LIGHTNING_ROD, WAXED_WEATHERED_LIGHTNING_ROD, WAXED_OXIDIZED_LIGHTNING_ROD};
+
+	public static final ModBlocks[] COPPER_CHEST_STAGES = new ModBlocks[]{COPPER_CHEST, EXPOSED_COPPER_CHEST, WEATHERED_COPPER_CHEST, OXIDIZED_COPPER_CHEST, WAXED_COPPER_CHEST, WAXED_EXPOSED_COPPER_CHEST, WAXED_WEATHERED_COPPER_CHEST, WAXED_OXIDIZED_COPPER_CHEST};
+	public static final ModBlocks[] COPPER_GOLEM_STATUE_STAGES = new ModBlocks[]{COPPER_GOLEM_STATUE, EXPOSED_COPPER_GOLEM_STATUE, WEATHERED_COPPER_GOLEM_STATUE, OXIDIZED_COPPER_GOLEM_STATUE, WAXED_COPPER_GOLEM_STATUE, WAXED_EXPOSED_COPPER_GOLEM_STATUE, WAXED_WEATHERED_COPPER_GOLEM_STATUE, WAXED_OXIDIZED_COPPER_GOLEM_STATUE};
+
+	/** The one without a color comes first, the others have the same order as wool. */
+	public static final ModBlocks[] CANDLES = new ModBlocks[]{CANDLE, WHITE_CANDLE, ORANGE_CANDLE, MAGENTA_CANDLE, LIGHT_BLUE_CANDLE, YELLOW_CANDLE, LIME_CANDLE, PINK_CANDLE, GRAY_CANDLE, LIGHT_GRAY_CANDLE, CYAN_CANDLE, PURPLE_CANDLE, BLUE_CANDLE, BROWN_CANDLE, GREEN_CANDLE, RED_CANDLE, BLACK_CANDLE};
+	/** In the order of {@link WoodVariant}. */
+	public static final ModBlocks[] HANGING_SIGNS = new ModBlocks[]{OAK_HANGING_SIGN, SPRUCE_HANGING_SIGN, BIRCH_HANGING_SIGN, JUNGLE_HANGING_SIGN, ACACIA_HANGING_SIGN, DARK_OAK_HANGING_SIGN, CRIMSON_HANGING_SIGN, WARPED_HANGING_SIGN, MANGROVE_HANGING_SIGN, CHERRY_HANGING_SIGN, BAMBOO_HANGING_SIGN, PALE_OAK_HANGING_SIGN, POPLAR_HANGING_SIGN};
+	/** In the order of {@link WoodVariant}. */
+	public static final ModBlocks[] SHELVES = new ModBlocks[]{OAK_SHELF, SPRUCE_SHELF, BIRCH_SHELF, JUNGLE_SHELF, ACACIA_SHELF, DARK_OAK_SHELF, CRIMSON_SHELF, WARPED_SHELF, MANGROVE_SHELF, CHERRY_SHELF, BAMBOO_SHELF, PALE_OAK_SHELF, POPLAR_SHELF};
 
 	public static final ModBlocks[] CONCRETE_SLABS = new ModBlocks[]{CONCRETE_SLAB, CONCRETE_SLAB_2};
 	public static final ModBlocks[] CONCRETE_STAIRS = new ModBlocks[]{WHITE_CONCRETE_STAIRS, ORANGE_CONCRETE_STAIRS, MAGENTA_CONCRETE_STAIRS, LIGHT_BLUE_CONCRETE_STAIRS, YELLOW_CONCRETE_STAIRS,
