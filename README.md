@@ -14,12 +14,12 @@ The aim of this fork is to backport **everything** from newer Minecraft versions
 [UniMixins](https://modrinth.com/mod/unimixins) and any other technology that helps.
 
 This is a goal, not a list of finished features. The first step is a study of what changed in newer versions, starting
-with blocks and textures, including the 1.7.10 textures that were later replaced and are planned to be overwritten with
-the newer ones.
+with blocks and textures.
 
 ## Status
 
-The fork has just started. The code is still that of Et Futurum Requiem, and the mod still identifies itself in game as
+The fork has just started. So far it replaces the 1.7.10 block textures with the newer ones (see below). The rest of the
+code is still that of Et Futurum Requiem, and the mod still identifies itself in game as
 *Et Futurum Requiem* (mod ID `etfuturum`). There are no Et Futurum Chrono releases yet.
 
 ## Dependencies
@@ -29,6 +29,11 @@ The mod requires [UniMixins](https://modrinth.com/mod/unimixins), more specifica
 
 It uses MCLib's AssetDirector module to download assets from Mojang's servers.
 Check [its wiki page](https://github.com/makamys/MCLib/wiki/AssetDirector) for more information.
+
+The vanilla block textures are replaced with the ones of Minecraft 26.4.1. They are not in the mod: the first time the game
+is opened, AssetDirector downloads that version from Mojang (about 42 MB). Which texture replaces which is listed in
+[modern_block_textures.txt](src/main/resources/assets/etfuturum/modern_block_textures.txt). Resource packs still go over
+them, and `enableNewTextures` in `config/etfuturum/functions.cfg` turns them off.
 
 ## Contributing
 
