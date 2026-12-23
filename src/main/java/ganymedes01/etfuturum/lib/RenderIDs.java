@@ -40,4 +40,5 @@ public class RenderIDs {
 	public static final int SCULK_SHRIEKER = RenderingRegistry.getNextAvailableRenderId();
 	public static final int QUAD_MODEL = RenderingRegistry.getNextAvailableRenderId();
 	public static final int QUAD_MODEL_2D_ITEM = RenderingRegistry.getNextAvailableRenderId();
+	public static final int WATER_PLANT = RenderingRegistry.getNextAvailableRenderId();
 }

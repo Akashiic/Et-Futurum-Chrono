@@ -7,6 +7,7 @@ import ganymedes01.etfuturum.configuration.configs.ConfigWorld;
 import ganymedes01.etfuturum.core.utils.HorizontalFacing;
 import ganymedes01.etfuturum.items.ItemPotterySherd;
 import ganymedes01.etfuturum.tileentities.TileEntityGlowLichen;
+import ganymedes01.etfuturum.world.generate.structure.WorldGenShipwreck;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.monster.EntityMagmaCube;
 import net.minecraft.inventory.IInventory;
@@ -31,6 +32,7 @@ import java.util.Random;
  * <li>Bells: from the new villages</li>
  * <li>Heavy cores: from trial chambers</li>
  * <li>Piglin heads: from piglins</li>
+ * <li>Heart of the sea: from buried treasure</li>
  * </ul>
  */
 public final class SurvivalSources {
@@ -45,6 +47,7 @@ public final class SurvivalSources {
 
 	public static void initLoot() {
 		initFurnitureLoot();
+		initSeaLoot();
 		if (ModBlocks.SCULK_CATALYST.isEnabled()) {
 			addLoot(ModBlocks.SCULK_CATALYST.newItemStack(), 1, ConfigWorld.sculkCatalystChestWeight, ChestGenHooks.DUNGEON_CHEST, ChestGenHooks.STRONGHOLD_CORRIDOR, ChestGenHooks.STRONGHOLD_CROSSING);
 		}
@@ -53,6 +56,12 @@ public final class SurvivalSources {
 		}
 		if (ModBlocks.PITCHER_PLANT.isEnabled()) {
 			addLoot(ModItems.PITCHER_POD.newItemStack(), 3, ConfigWorld.ancientSeedChestWeight, ChestGenHooks.DUNGEON_CHEST, ChestGenHooks.PYRAMID_JUNGLE_CHEST, ChestGenHooks.PYRAMID_DESERT_CHEST);
+		}
+	}
+
+	private static void initSeaLoot() {
+		if (ModItems.HEART_OF_THE_SEA.isEnabled()) {
+			addLoot(ModItems.HEART_OF_THE_SEA.newItemStack(), 1, ConfigWorld.heartOfTheSeaChestWeight, WorldGenShipwreck.SHIPWRECK_TREASURE, ChestGenHooks.DUNGEON_CHEST);
 		}
 	}
 

@@ -180,6 +180,14 @@ public class CustomParticles {
 		return spawnParticle(world, particle);
 	}
 
+	/**
+	 * Flies to the given position, from the offset.
+	 */
+	public static EntityFX spawnNautilus(World world, double x, double y, double z, double offsetX, double offsetY, double offsetZ) {
+		EntityFX particle = new NautilusFX(world, x, y, z, offsetX, offsetY, offsetZ);
+		return spawnParticle(world, particle);
+	}
+
 	public static EntityFX spawnElectricSpark(World world, double x, double y, double z, double mX, double mY, double mZ) {
 		EntityFX particle = new AnimatedFX(world, x, y, z, mX, mY, mZ, 2 + rand.nextInt(6), 0.75F, "textures/particle/spark.png", 8);
 		particle.setRBGColorF(1.0F, 0.9F, 1.0F);

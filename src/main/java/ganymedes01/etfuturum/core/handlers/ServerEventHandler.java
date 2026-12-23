@@ -22,11 +22,18 @@ import ganymedes01.etfuturum.api.StrippedLogRegistry;
 import ganymedes01.etfuturum.api.mappings.RawOreDropMapping;
 import ganymedes01.etfuturum.api.mappings.RegistryMapping;
 import ganymedes01.etfuturum.blocks.BlockBrittleIce;
+import ganymedes01.etfuturum.blocks.BlockCampfire;
+import ganymedes01.etfuturum.blocks.BlockCandleBase;
 import ganymedes01.etfuturum.blocks.BlockCopperChest;
+import ganymedes01.etfuturum.blocks.BlockCoralPlant;
 import ganymedes01.etfuturum.blocks.BlockHoney;
 import ganymedes01.etfuturum.blocks.BlockMagma;
 import ganymedes01.etfuturum.blocks.BlockNylium;
+import ganymedes01.etfuturum.blocks.BlockSeaPickle;
+import ganymedes01.etfuturum.blocks.BlockSeagrass;
+import ganymedes01.etfuturum.blocks.BlockWaterPlant;
 import ganymedes01.etfuturum.client.sound.ModSounds;
+import ganymedes01.etfuturum.compat.CompatWater;
 import ganymedes01.etfuturum.compat.ExternalContent;
 import ganymedes01.etfuturum.compat.ModsList;
 
@@ -65,6 +72,7 @@ import ganymedes01.etfuturum.items.ItemArrowTipped;
 import ganymedes01.etfuturum.lib.Reference;
 import ganymedes01.etfuturum.network.AttackYawMessage;
 import ganymedes01.etfuturum.network.BlackHeartParticlesMessage;
+import ganymedes01.etfuturum.potion.ModPotions;
 import ganymedes01.etfuturum.recipes.ModRecipes;
 import ganymedes01.etfuturum.spectator.SpectatorMode;
 import ganymedes01.etfuturum.storage.EtFuturumPlayer;
@@ -705,6 +713,16 @@ public class ServerEventHandler {
 	}
 
 	/**
+	 * Conduit power is as good as haste, but they don't add up.
+	 */
+	@SubscribeEvent
+	public void onBreakSpeedWithConduitPower(PlayerEvent.BreakSpeed event) {
+		if (ModPotions.conduitPower != null && event.entityPlayer.isPotionActive(ModPotions.conduitPower) && !event.entityPlayer.isPotionActive(Potion.digSpeed)) {
+			event.newSpeed *= 1.0F + (event.entityPlayer.getActivePotionEffect(ModPotions.conduitPower).getAmplifier() + 1) * 0.2F;
+		}
+	}
+
+	/**
 	 * Return 0 if the input is not a tool.
 	 * Gets private tool speed value from tool material.
 	 * Now cleaned up and uses Access Transformers for better performance!
@@ -828,6 +846,22 @@ public class ServerEventHandler {
 		}
 	}
 
+	private static boolean growSeagrass(BonemealEvent event) {
+		World world = event.world;
+		if (!ModBlocks.SEAGRASS.isEnabled() || !CompatWater.isFullWater(world, event.x, event.y + 1, event.z) || !world.isSideSolid(event.x, event.y, event.z, ForgeDirection.UP)
+				|| event.block instanceof IGrowable && ((IGrowable) event.block).func_149851_a/*canFertilize*/(world, event.x, event.y, event.z, world.isRemote)) {
+			return false;
+		}
+		if (!world.isRemote) {
+			BlockSeagrass.growOnGround(world, world.rand, event.x, event.y + 1, event.z);
+			if (ConfigSounds.bonemealing) {
+				world.playSoundEffect(event.x + .5F, event.y + 1.5F, event.z + .5F, Reference.MCAssetVer + ":item.bone_meal.use", 1, 1);
+			}
+		}
+		event.setResult(Result.ALLOW);
+		return true;
+	}
+
 	@SubscribeEvent
 	public void onBoneMeal(BonemealEvent event) {
 		if (event.block == Blocks.netherrack && ModBlocks.NYLIUM.isEnabled() && ((BlockNylium) ModBlocks.NYLIUM.get()).spreadToNetherrack(event.world, event.x, event.y, event.z)) {
@@ -835,6 +869,9 @@ public class ServerEventHandler {
 			if (ConfigSounds.bonemealing && !event.world.isRemote) {
 				event.world.playSoundEffect(event.x + .5F, event.y + .5F, event.z + .5F, Reference.MCAssetVer + ":item.bone_meal.use", 1, 1);
 			}
+			return;
+		}
+		if (growSeagrass(event)) {
 			return;
 		}
 		if (ConfigSounds.bonemealing && event.block instanceof IGrowable && !event.world.isRemote &&
@@ -1326,6 +1363,33 @@ public class ServerEventHandler {
 		event.world.setBlockToAir(x, y, z);
 		event.result = new ItemStack(Items.water_bucket);
 		event.setResult(Result.ALLOW);
+	}
+
+	/**
+	 * Without this an empty bucket would take the plant away together with the water.
+	 */
+	@SubscribeEvent(priority = EventPriority.HIGHEST)
+	public void onFillBucketFromWaterPlant(FillBucketEvent event) {
+		MovingObjectPosition target = event.target;
+		if (event.current.getItem() == Items.bucket && target != null && target.typeOfHit == MovingObjectPosition.MovingObjectType.BLOCK
+				&& event.world.getBlock(target.blockX, target.blockY, target.blockZ) instanceof BlockWaterPlant) {
+			event.setCanceled(true);
+		}
+	}
+
+	/**
+	 * Blocks don't get an update when a bucket changes the water inside of them.
+	 */
+	@SubscribeEvent(priority = EventPriority.LOWEST)
+	public void onWaterInBlockChanged(FillBucketEvent event) {
+		MovingObjectPosition target = event.target;
+		if (event.world.isRemote || event.getResult() != Result.ALLOW || target == null || target.typeOfHit != MovingObjectPosition.MovingObjectType.BLOCK) {
+			return;
+		}
+		Block block = event.world.getBlock(target.blockX, target.blockY, target.blockZ);
+		if (block instanceof BlockSeaPickle || block instanceof BlockCoralPlant || block instanceof BlockCandleBase || block instanceof BlockCampfire) {
+			block.onNeighborBlockChange(event.world, target.blockX, target.blockY, target.blockZ, block);
+		}
 	}
 
 	@SubscribeEvent

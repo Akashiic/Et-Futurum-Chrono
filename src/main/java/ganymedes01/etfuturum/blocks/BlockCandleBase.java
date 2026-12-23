@@ -4,8 +4,7 @@ import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import ganymedes01.etfuturum.client.particle.CustomParticles;
 import ganymedes01.etfuturum.client.sound.ModSounds;
-import ganymedes01.etfuturum.compat.CompatLiquidLogged;
-import ganymedes01.etfuturum.compat.ModsList;
+import ganymedes01.etfuturum.compat.CompatWater;
 import ganymedes01.etfuturum.core.utils.Lighters;
 import ganymedes01.etfuturum.lib.Reference;
 import ganymedes01.etfuturum.vibration.VibrationEvent;
@@ -42,7 +41,7 @@ public abstract class BlockCandleBase extends BlockQuadModel {
 	protected abstract float[][] getFlames(int meta);
 
 	private static boolean isInWater(World world, int x, int y, int z) {
-		return ModsList.LIQUIDLOGGED.isLoaded() && CompatLiquidLogged.isWaterlogged(world, x, y, z);
+		return CompatWater.isWaterlogged(world, x, y, z);
 	}
 
 	protected void extinguish(World world, int x, int y, int z, Entity source) {
