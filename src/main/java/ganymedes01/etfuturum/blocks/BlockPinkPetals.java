@@ -3,6 +3,7 @@ package ganymedes01.etfuturum.blocks;
 import ganymedes01.etfuturum.client.sound.ModSounds;
 import ganymedes01.etfuturum.core.utils.Utils;
 import ganymedes01.etfuturum.lib.RenderIDs;
+import net.minecraft.block.Block;
 import net.minecraft.block.IGrowable;
 import net.minecraft.client.renderer.IconFlipped;
 import net.minecraft.client.renderer.texture.IIconRegister;
@@ -23,8 +24,15 @@ public class BlockPinkPetals extends BaseFlower implements IGrowable {
 	private IIcon stemIcon;
 
 	public BlockPinkPetals() {
+		this("pink_petals");
+	}
+
+	/**
+	 * @param name Also used for the textures, together with the suffix {@code _stem} for the stems
+	 */
+	public BlockPinkPetals(String name) {
 		super();
-		setNames("pink_petals");
+		setNames(name);
 		Utils.setBlockSound(this, ModSounds.soundPinkPetals);
 	}
 
@@ -63,18 +71,24 @@ public class BlockPinkPetals extends BaseFlower implements IGrowable {
 
 	@Override
 	public boolean onBlockActivated(World world, int x, int y, int z, EntityPlayer player, int side, float subX, float subY, float subZ) {
-		if (player.getHeldItem() != null && player.getHeldItem().getItem() == Item.getItemFromBlock(this)) {
-			int meta = world.getBlockMetadata(x, y, z);
-			if (meta % 4 < 3) {
-				world.playSound((float) x + 0.5F, (float) y + 0.5F, (float) z + 0.5F, stepSound.func_150496_b()/*getPlaceSound*/, (stepSound.getVolume() + 1.0F) / 2.0F, stepSound.getPitch() * 0.8F, false);
-				world.setBlockMetadataWithNotify(x, y, z, meta + 1, 3);
-				if (!player.capabilities.isCreativeMode) {
-					player.getHeldItem().stackSize--;
-				}
-				return true;
-			}
+		return addSegment(this, world, x, y, z, player);
+	}
+
+	/**
+	 * Adds one more of the held item to a block that can have up to 4 of them in its lower two bits.
+	 */
+	static boolean addSegment(Block block, World world, int x, int y, int z, EntityPlayer player) {
+		ItemStack stack = player.getHeldItem();
+		int meta = world.getBlockMetadata(x, y, z);
+		if (stack == null || stack.getItem() != Item.getItemFromBlock(block) || meta % 4 == 3) {
+			return false;
 		}
-		return false;
+		world.playSound(x + 0.5F, y + 0.5F, z + 0.5F, block.stepSound.func_150496_b()/*getPlaceSound*/, (block.stepSound.getVolume() + 1.0F) / 2.0F, block.stepSound.getPitch() * 0.8F, false);
+		world.setBlockMetadataWithNotify(x, y, z, meta + 1, 3);
+		if (!player.capabilities.isCreativeMode) {
+			stack.stackSize--;
+		}
+		return true;
 	}
 
 	@Override

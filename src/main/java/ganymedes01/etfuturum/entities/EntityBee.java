@@ -4,6 +4,8 @@ import com.google.common.collect.Lists;
 import ganymedes01.etfuturum.api.BeePlantRegistry;
 import ganymedes01.etfuturum.blocks.BlockBeeHive;
 import ganymedes01.etfuturum.blocks.BlockMagma;
+import ganymedes01.etfuturum.blocks.BlockPitcherCrop;
+import ganymedes01.etfuturum.blocks.BlockTorchflowerCrop;
 import ganymedes01.etfuturum.client.particle.CustomParticles;
 import ganymedes01.etfuturum.core.utils.EntityVectorUtils;
 import ganymedes01.etfuturum.core.utils.Utils;
@@ -1124,7 +1126,11 @@ public class EntityBee extends EntityAnimal implements INoGravityEntity {
 					if (BeePlantRegistry.isCrop(block) && ((IGrowable) block).func_149851_a/*canFertilize*/(worldObj, x, y, z, false) && ((IGrowable) block).func_149852_a/*shouldFertilize*/(worldObj, worldObj.rand, x, y, z)) {
 						//BlockCrops, BlockStem and BlockBerryBush should use the next meta for growth stage. We can change this later if incrementing the meta doesn't work with mod crops.
 						//For now we'll just increment instead of using the IGrowable grow event, since that often adds several growth stages.
-						worldObj.setBlockMetadataWithNotify(x, y, z, worldObj.getBlockMetadata(x, y, z) + 1, 2);
+						if (block instanceof BlockTorchflowerCrop || block instanceof BlockPitcherCrop) {
+							((IGrowable) block).func_149853_b/*fertilize*/(worldObj, worldObj.rand, x, y, z); //These turn into other blocks, and it always adds one stage
+						} else {
+							worldObj.setBlockMetadataWithNotify(x, y, z, worldObj.getBlockMetadata(x, y, z) + 1, 2);
+						}
 						addCropCounter();
 					}
 				}

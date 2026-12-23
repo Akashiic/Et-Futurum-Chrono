@@ -21,6 +21,7 @@ import ganymedes01.etfuturum.api.RawOreRegistry;
 import ganymedes01.etfuturum.api.StrippedLogRegistry;
 import ganymedes01.etfuturum.api.mappings.RawOreDropMapping;
 import ganymedes01.etfuturum.api.mappings.RegistryMapping;
+import ganymedes01.etfuturum.blocks.BlockBrittleIce;
 import ganymedes01.etfuturum.blocks.BlockHoney;
 import ganymedes01.etfuturum.blocks.BlockMagma;
 import ganymedes01.etfuturum.blocks.BlockNylium;
@@ -285,6 +286,15 @@ public class ServerEventHandler {
 				if (ConfigEnchantsPotions.enableFrostWalker && EnchantmentHelper.getEnchantmentLevel(ConfigEnchantsPotions.frostWalkerID, entity.getEquipmentInSlot(1)) == 0) {
 					entity.attackEntityFrom(BlockMagma.HOT_FLOOR, 1);
 				}
+			}
+		}
+
+		if (ModBlocks.BRITTLE_ICE.isEnabled() && entity.onGround && !entity.worldObj.isRemote) {
+			int blockX = MathHelper.floor_double(x);
+			int blockY = MathHelper.floor_double(entity.boundingBox.minY - .2D);
+			int blockZ = MathHelper.floor_double(z);
+			if (entity.worldObj.getBlock(blockX, blockY, blockZ) instanceof BlockBrittleIce brittleIce) {
+				brittleIce.onSteppedOn(entity.worldObj, blockX, blockY, blockZ, entity);
 			}
 		}
 

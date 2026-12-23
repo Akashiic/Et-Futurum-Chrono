@@ -69,6 +69,11 @@ public class ConfigWorld extends ConfigBase {
 	public static int dripstoneClusterRarity;
 	public static int paleOakTreeRarity;
 	public static int poplarTreeRarity;
+
+	public static boolean paleOakResin;
+	public static int magmaCubeFroglightChance;
+	public static int sculkCatalystChestWeight;
+	public static int ancientSeedChestWeight;
 	public static boolean bambooWorldgen;
 
 	public static int crimsonForestID;
@@ -89,6 +94,7 @@ public class ConfigWorld extends ConfigBase {
 	public static final String catGeneration = "generation";
 	public static final String catBiomes = "biomes";
 	public static final String catMisc = "miscellaneous";
+	public static final String catSurvivalSources = "temporary_survival_sources";
 
 	public ConfigWorld(File file) {
 		super(file);
@@ -96,11 +102,13 @@ public class ConfigWorld extends ConfigBase {
 		setCategoryComment(catGeneration, "Generation settings.");
 		setCategoryComment(catBiomes, "Biome ID and weight settings. These do not disable the respective blocks, go to blocksitems.cfg to disable their blocks. Nether biomes can currently only be enabled via experiments.cfg");
 		setCategoryComment(catMisc, "For things that affect the world but don't belong in any other category.");
+		setCategoryComment(catSurvivalSources, "Ways to get blocks in survival that come from mobs or structures which are not in the mod yet. They will be replaced when the real sources are added.");
 
 		configCats.add(getCategory(catClient));
 		configCats.add(getCategory(catGeneration));
 		configCats.add(getCategory(catBiomes));
 		configCats.add(getCategory(catMisc));
+		configCats.add(getCategory(catSurvivalSources));
 	}
 
 	@Override
@@ -213,6 +221,11 @@ public class ConfigWorld extends ConfigBase {
 		warpedForestWeight = getInt("warpedForestWeight", catBiomes, 10, 1, Byte.MAX_VALUE, "How likely the Warped Forest biome should generate compared to other Nether biomes.");
 		soulSandValleyWeight = getInt("soulSandValleyWeight", catBiomes, 10, 1, Byte.MAX_VALUE, "How likely the Soul Sand Valley biome should generate compared to other Nether biomes.");
 		basaltDeltasWeight = getInt("basaltDeltasWeight", catBiomes, 10, 1, Byte.MAX_VALUE, "How likely the Basalt Deltas biome should generate compared to other Nether biomes.");
+
+		paleOakResin = getBoolean("paleOakResin", catSurvivalSources, true, "Pale oaks that grow from saplings have resin clumps on their trunk.");
+		magmaCubeFroglightChance = getInt("magmaCubeFroglightChance", catSurvivalSources, 10, 0, 100, "The chance in percent that the smallest magma cubes drop a random froglight when a player kills them. 0 = never.");
+		sculkCatalystChestWeight = getInt("sculkCatalystChestWeight", catSurvivalSources, 3, 0, 100, "How often sculk catalysts are in the chests of dungeons and strongholds. For comparison, a saddle in a dungeon chest has a weight of 10. 0 = never.");
+		ancientSeedChestWeight = getInt("ancientSeedChestWeight", catSurvivalSources, 5, 0, 100, "How often torchflower seeds and pitcher pods are in the chests of dungeons, desert pyramids and jungle pyramids. 0 = never.");
 
 		tileReplacementMode = getInt("tileReplacementMode", catMisc, 0, -1, 1, "Replace old Brewing Stands/Enchanting Tables/Daylight Sensors/Beacons with new one on the fly.\n-1 = Disabled, no conversion even if the replacement tile entities are on\n0 = Convert the vanilla tile entities to their Et Futurum versions\n1 = Convert Et Futurum replacement tile entities back to default ones. Useful if you want to turn those off.");
 		oldHuskSpawning = getBoolean("oldHuskSpawning", catMisc, false, "Enables the old husk spawning logic. Instead of replacing 80% of zombies exposed to the sky in the right biomes, they'll reduce the spawn rate of normal zombies and spawn anywhere in the correct biomes.\nOptiFine breaks the sky-exposure behavior so this option will be forced on when OptiFine is detected.");

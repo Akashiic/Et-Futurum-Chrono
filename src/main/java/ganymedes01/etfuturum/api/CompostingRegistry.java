@@ -39,7 +39,21 @@ public class CompostingRegistry {
 				ModBlocks.MOSS_CARPET.newItemStack(),
 				ModBlocks.PINK_PETALS.newItemStack(),
 				ModBlocks.MANGROVE_ROOTS.newItemStack(),
-				ModBlocks.AZALEA_LEAVES.newItemStack(1, 0)
+				ModBlocks.AZALEA_LEAVES.newItemStack(1, 0),
+				ModBlocks.BUSH.newItemStack(),
+				ModBlocks.RED_SHRUB.newItemStack(),
+				ModBlocks.FIREFLY_BUSH.newItemStack(),
+				ModBlocks.SHORT_DRY_GRASS.newItemStack(),
+				ModBlocks.TALL_DRY_GRASS.newItemStack(),
+				ModBlocks.WILDFLOWERS.newItemStack(),
+				ModBlocks.LEAF_LITTER.newItemStack(),
+				ModBlocks.CACTUS_FLOWER.newItemStack(),
+				ModBlocks.PALE_MOSS_CARPET.newItemStack(),
+				ModBlocks.PALE_HANGING_MOSS.newItemStack(),
+				ModBlocks.HANGING_ROOTS.newItemStack(),
+				ModBlocks.SMALL_DRIPLEAF.newItemStack(),
+				ModItems.TORCHFLOWER_SEEDS.newItemStack(),
+				ModItems.PITCHER_POD.newItemStack()
 		), 30);
 
 		remove(ModBlocks.AZALEA.newItemStack(1, OreDictionary.WILDCARD_VALUE));
@@ -89,7 +103,12 @@ public class CompostingRegistry {
 				ModBlocks.AZALEA.newItemStack(1, 0),
 				ModBlocks.MOSS_BLOCK.newItemStack(),
 				ModBlocks.PALE_MOSS_BLOCK.newItemStack(),
-				ModBlocks.PUMPKIN.newItemStack()
+				ModBlocks.PUMPKIN.newItemStack(),
+				ModBlocks.OPEN_EYEBLOSSOM.newItemStack(),
+				ModBlocks.CLOSED_EYEBLOSSOM.newItemStack(),
+				ModBlocks.SPORE_BLOSSOM.newItemStack(),
+				ModBlocks.SHELF_MUSHROOM.newItemStack(),
+				ModBlocks.BIG_DRIPLEAF.newItemStack()
 		), 65);
 
 		registerCompostable(ImmutableList.of(
@@ -101,7 +120,9 @@ public class CompostingRegistry {
 				new ItemStack(Blocks.brown_mushroom_block, 1, OreDictionary.WILDCARD_VALUE),
 				ModBlocks.RED_MUSHROOM.newItemStack(1, OreDictionary.WILDCARD_VALUE),
 				ModBlocks.BROWN_MUSHROOM.newItemStack(1, OreDictionary.WILDCARD_VALUE),
-				ModBlocks.AZALEA.newItemStack(1, 1)
+				ModBlocks.AZALEA.newItemStack(1, 1),
+				ModBlocks.TORCHFLOWER.newItemStack(),
+				ModBlocks.PITCHER_PLANT.newItemStack()
 		), 85);
 
 		registerCompostable(ImmutableList.of(

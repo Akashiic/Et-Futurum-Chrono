@@ -94,7 +94,12 @@ public class BeePlantRegistry {
 			addFlower(ModBlocks.LEAVES.get(), 9);
 			addFlower(ModBlocks.LEAVES.get(), 13);
 
-			//TODO: This should have pink petals, and spore blossoms as flowers, when added
+			for (ModBlocks flower : new ModBlocks[] {ModBlocks.PINK_PETALS, ModBlocks.WILDFLOWERS, ModBlocks.SPORE_BLOSSOM, ModBlocks.CACTUS_FLOWER}) {
+				addFlower(flower.get(), OreDictionary.WILDCARD_VALUE);
+			}
+			addFlower(ModBlocks.PITCHER_PLANT.get(), 0); //The lower half
+			addCrop(ModBlocks.PITCHER_CROP.get());
+			removeFlower(ModBlocks.CLOSED_EYEBLOSSOM.get(), OreDictionary.WILDCARD_VALUE);
 		}
 	}
 }

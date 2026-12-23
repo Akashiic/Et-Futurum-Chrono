@@ -92,6 +92,7 @@ import ganymedes01.etfuturum.recipes.SmithingTableRecipes;
 import ganymedes01.etfuturum.spectator.SpectatorMode;
 import ganymedes01.etfuturum.world.EtFuturumLateWorldGenerator;
 import ganymedes01.etfuturum.world.EtFuturumWorldGenerator;
+import ganymedes01.etfuturum.world.SurvivalSources;
 import ganymedes01.etfuturum.world.end.dimension.DimensionProviderEFREnd;
 import ganymedes01.etfuturum.world.nether.biome.utils.NetherBiomeManager;
 import ganymedes01.etfuturum.world.nether.dimension.DimensionProviderEFRNether;
@@ -454,6 +455,7 @@ public class EtFuturum {
 		}
 
 		EtFuturumLootTables.init();
+		SurvivalSources.initLoot();
 
 		ModRecipes.postInit();
 		DeepslateOreRegistry.init();
@@ -828,6 +830,22 @@ public class EtFuturum {
 		if (item == Item.getItemFromBlock(ModBlocks.WITHER_ROSE.get())) {
 			return new PotionEffect(Potion.wither.id, 160, 0);
 		}
+
+		if (item == Item.getItemFromBlock(ModBlocks.GOLDEN_DANDELION.get())) {
+			return new PotionEffect(Potion.field_76443_y.id, 7, 0); // saturation
+		}
+
+		if (item == Item.getItemFromBlock(ModBlocks.TORCHFLOWER.get())) {
+			return new PotionEffect(Potion.nightVision.id, 100, 0);
+		}
+
+		if (item == Item.getItemFromBlock(ModBlocks.CLOSED_EYEBLOSSOM.get())) {
+			return new PotionEffect(Potion.confusion.id, 140, 0);
+		}
+
+		if (item == Item.getItemFromBlock(ModBlocks.OPEN_EYEBLOSSOM.get())) {
+			return new PotionEffect(Potion.blindness.id, 220, 0);
+		}
 		return null;
 	}
 
@@ -1120,6 +1138,19 @@ public class EtFuturum {
 		config.addSoundEvent(ver, "block.cherry_wood_pressure_plate.click_on", "block");
 		config.addSoundEvent(ver, "block.metal_pressure_plate.click_off", "block");
 		config.addSoundEvent(ver, "block.metal_pressure_plate.click_on", "block");
+
+		for (String sound : new String[]{"block.firefly_bush.idle", "block.dry_grass.ambient", "block.pale_hanging_moss.idle", "block.eyeblossom.open", "block.eyeblossom.open_long", "block.eyeblossom.close",
+				"block.eyeblossom.close_long", "block.eyeblossom.idle", "block.big_dripleaf.tilt_down", "block.big_dripleaf.tilt_up"}) {
+			config.addSoundEvent(ver, sound, "block");
+		}
+
+		String modernVer = Reference.MODERN_ASSET_VER.split("_")[1];
+		for (String sound : new String[]{"block.shelf_mushroom.bounce", "block.sulfur_spike.land", "block.icicle.land", "block.brittle_ice.crack", "block.ice_crystal.ambient", "block.potent_sulfur.noxious_gas",
+				"block.potent_sulfur.geyser_eruption", "block.potent_sulfur.geyser_eruption_active", "block.potent_sulfur.geyser_continuous_eruption", "block.potent_sulfur.geyser_continuous_eruption_active"}) {
+			config.addSoundEvent(modernVer, sound, "block");
+		}
+		config.addSoundEvent(modernVer, "item.golden_dandelion.use", "player");
+		config.addSoundEvent(modernVer, "item.golden_dandelion.unuse", "player");
 
 		//Automatically register block sounds for AssetDirector, but only if they contain the MC version (which means it needs to be registered here)
 		//Then we remove the mc version prefix and register that sound.

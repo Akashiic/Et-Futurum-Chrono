@@ -153,6 +153,8 @@ public class ModRecipes {
 			}
 		}
 
+		setPlantFireInfo();
+
 		if (ModBlocks.DRIED_KELP_BLOCK.isEnabled()) {
 			GameRegistry.registerFuelHandler(fuel -> fuel.getItem() == ModBlocks.DRIED_KELP_BLOCK.getItem() ? 4000 : 0);
 		}
@@ -517,6 +519,56 @@ public class ModRecipes {
 		addShapedRecipe(ModBlocks.LODESTONE.newItemStack(), "xxx", "xix", "xxx", 'x', new ItemStack(Blocks.stonebrick, 1, 3), 'i', "ingotIron");
 		addShapelessRecipe(new ItemStack(Items.pumpkin_seeds, 4), ModBlocks.PUMPKIN.newItemStack());
 		addShapelessRecipe(new ItemStack(Items.pumpkin_pie), ModBlocks.PUMPKIN.newItemStack(), Items.sugar, Items.egg);
+
+		addPlantAndCaveRecipes();
+	}
+
+	private static void addPlantAndCaveRecipes() {
+		addShapelessRecipe(new ItemStack(Items.dye, 2, 6), ModBlocks.PITCHER_PLANT.newItemStack());
+		addShapelessRecipe(new ItemStack(Items.dye, 1, 8), ModBlocks.CLOSED_EYEBLOSSOM.newItemStack());
+		addShapelessRecipe(new ItemStack(Items.dye, 1, 14), ModBlocks.OPEN_EYEBLOSSOM.newItemStack());
+		addShapelessRecipe(new ItemStack(Items.dye, 1, 14), ModBlocks.TORCHFLOWER.newItemStack());
+		addShapelessRecipe(new ItemStack(Items.dye, 1, 9), ModBlocks.CACTUS_FLOWER.newItemStack());
+		addShapelessRecipe(new ItemStack(Items.dye, 1, 11), ModBlocks.GOLDEN_DANDELION.newItemStack());
+		addShapelessRecipe(new ItemStack(Items.dye, 1, 11), ModBlocks.WILDFLOWERS.newItemStack());
+
+		addShapedRecipe(ModBlocks.GOLDEN_DANDELION.newItemStack(), "xxx", "xfx", "xxx", 'x', "nuggetGold", 'f', new ItemStack(Blocks.yellow_flower));
+		addShapedRecipe(ModBlocks.PALE_MOSS_CARPET.newItemStack(3), "xx", 'x', ModBlocks.PALE_MOSS_BLOCK.newItemStack());
+		addShapedRecipe(ModItems.RABBIT_STEW.newItemStack(), " R ", "CPM", " B ", 'R', ModItems.RABBIT_COOKED.newItemStack(), 'C', Items.carrot, 'P', Items.baked_potato, 'M', ModBlocks.SHELF_MUSHROOM.newItemStack(), 'B', "bowlWood");
+
+		addShapedRecipe(ModBlocks.RESIN_BLOCK.newItemStack(), "xxx", "xxx", "xxx", 'x', ModBlocks.RESIN_CLUMP.newItemStack());
+		addShapelessRecipe(ModBlocks.RESIN_CLUMP.newItemStack(9), ModBlocks.RESIN_BLOCK.newItemStack());
+		addSmelting(ModBlocks.RESIN_CLUMP.newItemStack(), ModItems.RESIN_BRICK.newItemStack(), 0.1F);
+		addShapedRecipe(ModBlocks.RESIN_BRICKS.newItemStack(), "xx", "xx", 'x', ModItems.RESIN_BRICK.newItemStack());
+
+		addShapedRecipe(ModBlocks.SULFUR.newItemStack(), "xx", "xx", 'x', ModBlocks.SULFUR_SPIKE.newItemStack());
+		addShapedRecipe(ModBlocks.POTENT_SULFUR.newItemStack(), "xxx", "xxx", "xxx", 'x', ModBlocks.SULFUR.newItemStack());
+
+		if (ModBlocks.LEAF_LITTER.isEnabled()) {
+			addSmelting(new ItemStack(Blocks.leaves, 1, OreDictionary.WILDCARD_VALUE), ModBlocks.LEAF_LITTER.newItemStack(), 0.1F);
+			addSmelting(new ItemStack(Blocks.leaves2, 1, OreDictionary.WILDCARD_VALUE), ModBlocks.LEAF_LITTER.newItemStack(), 0.1F);
+			for (ModBlocks leaves : new ModBlocks[] {ModBlocks.LEAVES, ModBlocks.AZALEA_LEAVES, ModBlocks.POPLAR_LEAVES}) {
+				addSmelting(leaves.newItemStack(1, OreDictionary.WILDCARD_VALUE), ModBlocks.LEAF_LITTER.newItemStack(), 0.1F);
+			}
+			GameRegistry.registerFuelHandler(fuel -> fuel.getItem() == ModBlocks.LEAF_LITTER.getItem() ? 100 : 0);
+		}
+	}
+
+	private static void setPlantFireInfo() {
+		for (ModBlocks plant : new ModBlocks[] {ModBlocks.BUSH, ModBlocks.FIREFLY_BUSH, ModBlocks.SHORT_DRY_GRASS, ModBlocks.TALL_DRY_GRASS, ModBlocks.RED_SHRUB, ModBlocks.GOLDEN_DANDELION, ModBlocks.OPEN_EYEBLOSSOM,
+				ModBlocks.CLOSED_EYEBLOSSOM, ModBlocks.TORCHFLOWER, ModBlocks.PITCHER_PLANT, ModBlocks.WILDFLOWERS, ModBlocks.LEAF_LITTER, ModBlocks.CACTUS_FLOWER, ModBlocks.SPORE_BLOSSOM, ModBlocks.SMALL_DRIPLEAF,
+				ModBlocks.BIG_DRIPLEAF, ModBlocks.BIG_DRIPLEAF_STEM}) {
+			setFireInfo(plant, 60, 100);
+		}
+		setFireInfo(ModBlocks.PALE_MOSS_CARPET, 5, 100);
+		setFireInfo(ModBlocks.PALE_HANGING_MOSS, 5, 100);
+		setFireInfo(ModBlocks.HANGING_ROOTS, 30, 60);
+	}
+
+	private static void setFireInfo(ModBlocks block, int encouragement, int flammability) {
+		if (block.isEnabled()) {
+			Blocks.fire.setFireInfo(block.get(), encouragement, flammability);
+		}
 	}
 
 	private static void registerRecipes() {
@@ -1666,6 +1718,10 @@ public class ModRecipes {
 		list.add(ModBlocks.LILY_OF_THE_VALLEY.newItemStack());
 		list.add(ModBlocks.CORNFLOWER.newItemStack());
 		list.add(ModBlocks.WITHER_ROSE.newItemStack());
+		list.add(ModBlocks.GOLDEN_DANDELION.newItemStack());
+		list.add(ModBlocks.TORCHFLOWER.newItemStack());
+		list.add(ModBlocks.CLOSED_EYEBLOSSOM.newItemStack());
+		list.add(ModBlocks.OPEN_EYEBLOSSOM.newItemStack());
 
 		return list;
 	}

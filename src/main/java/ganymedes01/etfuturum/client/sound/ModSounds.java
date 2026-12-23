@@ -148,6 +148,18 @@ public class ModSounds {
 			return Block.soundTypeGrass.getStepResourcePath();
 		}
 	}.setDisabledSound(Block.soundTypeGrass);
+	public static final SoundType soundCactusFlower = withGrassSteps(Reference.MCAssetVer, "cactus_flower").setDisabledSound(Block.soundTypeCloth);
+	public static final SoundType soundRedShrub = withGrassSteps(Reference.MODERN_ASSET_VER, "red_shrub").setDisabledSound(Block.soundTypeGrass);
+	public static final SoundType soundLeafLitter = new CustomSound("leaf_litter", true).setDisabledSound(Block.soundTypeGrass);
+	public static final SoundType soundSporeBlossom = new CustomSound("spore_blossom", true).setDisabledSound(Block.soundTypeGrass);
+	public static final SoundType soundSmallDripleaf = new CustomSound("small_dripleaf", true).setDisabledSound(Block.soundTypeGrass);
+	public static final SoundType soundBigDripleaf = new CustomSound("big_dripleaf", true).setDisabledSound(Block.soundTypeGrass);
+	public static final SoundType soundShelfMushroom = modern("shelf_mushroom", Block.soundTypeGrass);
+	public static final SoundType soundSulfurSpike = modern("sulfur_spike", Block.soundTypeStone);
+	public static final SoundType soundPotentSulfur = modern("potent_sulfur", Block.soundTypeStone);
+	public static final SoundType soundIcicle = modern("icicle", Block.soundTypeGlass);
+	public static final SoundType soundIceCrystal = modern("ice_crystal", Block.soundTypeGlass);
+	public static final SoundType soundBrittleIce = modern("brittle_ice", Block.soundTypeGlass);
 	public static final SoundType soundPainting = new CustomSound("painting") {
 		@Override
 		public String getBreakSound() {
@@ -164,6 +176,18 @@ public class ModSounds {
 			return Reference.MCAssetVer + ":entity.painting.place";
 		}
 	}.setDisabledSound(Block.soundTypeWood);
+
+	/**
+	 * For plants that only have sounds for breaking and placing them.
+	 */
+	private static CustomSound withGrassSteps(String assetVer, String name) {
+		return new CustomSound(assetVer, name, 1, 1, true) {
+			@Override
+			public String getStepResourcePath() {
+				return Block.soundTypeGrass.getStepResourcePath();
+			}
+		};
+	}
 
 	private static SoundType modern(String name, SoundType disabledSound) {
 		return new CustomSound(Reference.MODERN_ASSET_VER, name, 1, 1, true).setDisabledSound(disabledSound);

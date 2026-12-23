@@ -164,6 +164,22 @@ public class ConfigBlocksItems extends ConfigBase {
 	public static boolean enableRootedDirt;
 	public static boolean enablePaleMoss;
 	public static boolean enableUncarvedPumpkin;
+	public static boolean enableBush;
+	public static boolean enableFireflyBush;
+	public static boolean enableCactusFlower;
+	public static boolean enableDryGrass;
+	public static boolean enableLeafLitter;
+	public static boolean enableWildflowers;
+	public static boolean enableGoldenDandelion;
+	public static boolean enableEyeblossoms;
+	public static boolean enableTorchflower;
+	public static boolean enablePitcherPlant;
+	public static boolean enableRedShrub;
+	public static boolean enableShelfMushroom;
+	public static boolean enableDripleaf;
+	public static boolean enableSporeBlossom;
+	public static boolean enableHangingRoots;
+	public static boolean enableIceCaveBlocks;
 	public static boolean enableReinforcedDeepslate;
 	public static boolean enableInfestedDeepslate;
 	public static boolean enableChiseledSoulshale;
@@ -264,12 +280,28 @@ public class ConfigBlocksItems extends ConfigBase {
 		//Blocks whose textures come from a newer version, see new_block_textures.txt
 		enablePaleOakBlocks = getBoolean("enablePaleOakBlocks", catBlockNatural, true, "Enables pale oak wood and all of its wood subtypes.");
 		enablePoplarBlocks = getBoolean("enablePoplarBlocks", catBlockNatural, true, "Enables poplar wood and all of its wood subtypes, with its red, orange and yellow leaves.");
-		enableSulfur = getBoolean("enableSulfur", catBlockNatural, true, "Enables sulfur and all of its subtypes.");
+		enableSulfur = getBoolean("enableSulfur", catBlockNatural, true, "Enables sulfur and all of its subtypes, potent sulfur and sulfur spikes.");
 		enableCinnabar = getBoolean("enableCinnabar", catBlockNatural, true, "Enables cinnabar and all of its subtypes.");
-		enableResin = getBoolean("enableResin", catBlockNatural, true, "Enables resin blocks and resin bricks.");
+		enableResin = getBoolean("enableResin", catBlockNatural, true, "Enables resin clumps, resin blocks and resin bricks.");
 		enableFroglights = getBoolean("enableFroglights", catBlockNatural, true, "");
 		enableRootedDirt = getBoolean("enableRootedDirt", catBlockNatural, true, "");
-		enablePaleMoss = getBoolean("enablePaleMoss", catBlockNatural, true, "");
+		enablePaleMoss = getBoolean("enablePaleMoss", catBlockNatural, true, "Enables pale moss, pale moss carpets and pale hanging moss.");
+		enableBush = getBoolean("enableBush", catBlockNatural, true, "Enables the bush.");
+		enableFireflyBush = getBoolean("enableFireflyBush", catBlockNatural, true, "Enables the firefly bush, which attracts fireflies in the dark.");
+		enableCactusFlower = getBoolean("enableCactusFlower", catBlockNatural, true, "Enables the cactus flower.");
+		enableDryGrass = getBoolean("enableDryGrass", catBlockNatural, true, "Enables short and tall dry grass.");
+		enableLeafLitter = getBoolean("enableLeafLitter", catBlockNatural, true, "Enables leaf litter.");
+		enableWildflowers = getBoolean("enableWildflowers", catBlockNatural, true, "Enables wildflowers.");
+		enableGoldenDandelion = getBoolean("enableGoldenDandelion", catBlockNatural, true, "Enables the golden dandelion. Used on a baby animal it stops it from growing up, used again it lets it grow.");
+		enableEyeblossoms = getBoolean("enableEyeblossoms", catBlockNatural, true, "Enables closed and open eyeblossoms, which open at night.");
+		enableTorchflower = getBoolean("enableTorchflower", catBlockNatural, true, "Enables the torchflower and its seeds.");
+		enablePitcherPlant = getBoolean("enablePitcherPlant", catBlockNatural, true, "Enables the pitcher plant and its pods.");
+		enableRedShrub = getBoolean("enableRedShrub", catBlockNatural, true, "Enables the red shrub.");
+		enableShelfMushroom = getBoolean("enableShelfMushroom", catBlockNatural, true, "Enables shelf mushrooms.");
+		enableDripleaf = getBoolean("enableDripleaf", catBlockNatural, true, "Enables small and big dripleaf.");
+		enableSporeBlossom = getBoolean("enableSporeBlossom", catBlockNatural, true, "Enables the spore blossom.");
+		enableHangingRoots = getBoolean("enableHangingRoots", catBlockNatural, true, "Enables hanging roots. Tilling rooted dirt drops them.");
+		enableIceCaveBlocks = getBoolean("enableIceCaveBlocks", catBlockNatural, true, "Enables brittle ice, ice crystals and icicles.");
 		enableUncarvedPumpkin = getBoolean("enableUncarvedPumpkin", catBlockNatural, true, "The pumpkin without a face. Shears carve it.");
 		enableReinforcedDeepslate = getBoolean("enableReinforcedDeepslate", catBlockNatural, true, "");
 		enableInfestedDeepslate = getBoolean("enableInfestedDeepslate", catBlockNatural, true, "Requires enableDeepslate.");
@@ -430,7 +462,9 @@ public class ConfigBlocksItems extends ConfigBase {
 //      endGatewayEntryColor = getInt("endGatewayEntryColor", catAbandoned, 2, 0, 15, "The color of the end gateway beam when an entity enters it. Originally, this value was 4 (yellow) before version 1.11.");
 
 		needsModernTextures = enableCopper || ConfigExperiments.enableLightningRod || enableCalcite || enablePaleOakBlocks || enablePoplarBlocks || enableSulfur || enableCinnabar || enableResin || enableFroglights || enableRootedDirt || enablePaleMoss
-				|| enableReinforcedDeepslate || enableChiseledSoulshale || enablePackedIceBricks || enableSnowBricks || enableDriedKelpBlock || ConfigExperiments.enableSculk;
+				|| enableReinforcedDeepslate || enableChiseledSoulshale || enablePackedIceBricks || enableSnowBricks || enableDriedKelpBlock || ConfigExperiments.enableSculk
+				|| enableBush || enableFireflyBush || enableCactusFlower || enableDryGrass || enableLeafLitter || enableWildflowers || enableGoldenDandelion || enableEyeblossoms
+				|| enableTorchflower || enablePitcherPlant || enableRedShrub || enableShelfMushroom || enableDripleaf || enableSporeBlossom || enableHangingRoots || enableIceCaveBlocks;
 	}
 
 	@Override

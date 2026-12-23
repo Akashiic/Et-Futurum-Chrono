@@ -7,6 +7,7 @@ import cpw.mods.fml.client.registry.RenderingRegistry;
 import cpw.mods.fml.common.FMLCommonHandler;
 import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.api.event.GlowLichenHighlightEvent;
+import ganymedes01.etfuturum.client.DryFoliageColors;
 import ganymedes01.etfuturum.client.model.ModelShulker;
 
 import ganymedes01.etfuturum.client.renderer.block.BlockAmethystClusterRenderer;
@@ -37,6 +38,7 @@ import ganymedes01.etfuturum.client.renderer.block.BlockNewFenceRenderer;
 import ganymedes01.etfuturum.client.renderer.block.BlockObserverRenderer;
 import ganymedes01.etfuturum.client.renderer.block.BlockPinkPetalsRenderer;
 import ganymedes01.etfuturum.client.renderer.block.BlockPointedDripstoneRenderer;
+import ganymedes01.etfuturum.client.renderer.block.BlockQuadModelRenderer;
 import ganymedes01.etfuturum.client.renderer.block.BlockSculkSensorRenderer;
 import ganymedes01.etfuturum.client.renderer.block.BlockSculkShriekerRenderer;
 import ganymedes01.etfuturum.client.renderer.block.BlockStonecutterRenderer;
@@ -111,6 +113,7 @@ import net.minecraft.block.BlockBed;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.entity.RenderManager;
 import net.minecraft.client.renderer.texture.TextureManager;
+import net.minecraft.client.resources.IReloadableResourceManager;
 import net.minecraft.entity.passive.EntityPig;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
@@ -153,6 +156,7 @@ public class ClientProxy extends CommonProxy {
 		registerItemRenderers();
 		registerBlockRenderers();
 		registerEntityRenderers();
+		((IReloadableResourceManager) Minecraft.getMinecraft().getResourceManager()).registerReloadListener(new DryFoliageColors());
 	}
 
 	private void registerItemRenderers() {
@@ -211,6 +215,8 @@ public class ClientProxy extends CommonProxy {
 		RenderingRegistry.registerBlockHandler(new BlockEmissiveLayerRenderer(RenderIDs.EMISSIVE_DOUBLE_LAYER));
 		RenderingRegistry.registerBlockHandler(new BlockLightningRodRenderer(RenderIDs.LIGHTNING_ROD));
 		RenderingRegistry.registerBlockHandler(new BlockHangingPropaguleRenderer(RenderIDs.HANGING_PROPAGULE));
+		RenderingRegistry.registerBlockHandler(new BlockQuadModelRenderer(RenderIDs.QUAD_MODEL));
+		RenderingRegistry.registerBlockHandler(new BlockQuadModelRenderer(RenderIDs.QUAD_MODEL_2D_ITEM).set2DInventory());
 	}
 
 	private void registerEntityRenderers() {

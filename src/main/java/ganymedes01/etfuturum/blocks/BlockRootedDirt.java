@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.blocks;
 
+import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.client.sound.ModSounds;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.player.EntityPlayer;
@@ -24,6 +25,10 @@ public class BlockRootedDirt extends BaseBlock {
 	public boolean onBlockActivated(World world, int x, int y, int z, EntityPlayer player, int side, float subX, float subY, float subZ) {
 		if (player.getCurrentEquippedItem() != null && player.getCurrentEquippedItem().getItem() instanceof ItemHoe) {
 			world.setBlock(x, y, z, Blocks.dirt);
+			if (!world.isRemote && ModBlocks.HANGING_ROOTS.isEnabled()) {
+				ForgeDirection direction = ForgeDirection.getOrientation(side);
+				dropBlockAsItem(world, x + direction.offsetX, y + direction.offsetY, z + direction.offsetZ, ModBlocks.HANGING_ROOTS.newItemStack());
+			}
 			world.playSoundEffect(x + 0.5F, y + 0.5F, z + 0.5F, Blocks.dirt.stepSound.getStepResourcePath(), 1.0F, 0.8F);
 			player.getCurrentEquippedItem().damageItem(1, player);
 			return true;

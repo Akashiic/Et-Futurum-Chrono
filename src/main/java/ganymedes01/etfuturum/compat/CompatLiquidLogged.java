@@ -5,22 +5,27 @@ import com.gtnewhorizons.liquidlogged.api.LiquidLoggedAPI;
 import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.blocks.BaseLeaves;
 import ganymedes01.etfuturum.blocks.BaseSlab;
+import ganymedes01.etfuturum.blocks.BaseSpeleothem;
 import ganymedes01.etfuturum.blocks.BaseStairs;
 import ganymedes01.etfuturum.blocks.BaseTrapdoor;
 import ganymedes01.etfuturum.blocks.BaseWall;
 import ganymedes01.etfuturum.blocks.BlockAmethystCluster;
 import ganymedes01.etfuturum.blocks.BlockBarrier;
+import ganymedes01.etfuturum.blocks.BlockBigDripleaf;
+import ganymedes01.etfuturum.blocks.BlockBigDripleafStem;
 import ganymedes01.etfuturum.blocks.BlockChain;
 import ganymedes01.etfuturum.blocks.BlockCopperGrate;
+import ganymedes01.etfuturum.blocks.BlockHangingPlant;
+import ganymedes01.etfuturum.blocks.BlockIceCrystal;
 import ganymedes01.etfuturum.blocks.BlockIronTrapdoor;
 import ganymedes01.etfuturum.blocks.BlockLantern;
 import ganymedes01.etfuturum.blocks.BlockLightningRod;
 import ganymedes01.etfuturum.blocks.BlockMangroveRoots;
 import ganymedes01.etfuturum.blocks.BlockModernWoodFence;
 import ganymedes01.etfuturum.blocks.BlockMultiface;
-import ganymedes01.etfuturum.blocks.BlockPointedDripstone;
 import ganymedes01.etfuturum.blocks.BlockSculkSensor;
 import ganymedes01.etfuturum.blocks.BlockSculkShrieker;
+import ganymedes01.etfuturum.blocks.BlockSmallDripleaf;
 import ganymedes01.etfuturum.blocks.BlockWoodFence;
 import ganymedes01.etfuturum.blocks.BlockWoodSign;
 import net.minecraft.block.Block;
@@ -72,7 +77,12 @@ public final class CompatLiquidLogged {
 				|| block instanceof BlockChain
 				|| block instanceof BlockCopperGrate
 				|| block instanceof BlockLightningRod
-				|| block instanceof BlockPointedDripstone
+				|| block instanceof BaseSpeleothem
+				|| block instanceof BlockIceCrystal
+				|| block instanceof BlockHangingPlant
+				|| block instanceof BlockSmallDripleaf
+				|| block instanceof BlockBigDripleaf
+				|| block instanceof BlockBigDripleafStem
 				|| block instanceof BlockAmethystCluster
 				|| block instanceof BlockMultiface
 				|| block instanceof BlockSculkSensor

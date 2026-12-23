@@ -200,6 +200,15 @@ public class EtFuturumWorldGenerator implements IWorldGenerator {
 			poplarTreeGen = new WorldGenPoplarTrees(false);
 		}
 
+		if (ModBlocks.WILDFLOWERS.isEnabled()) {
+			//They only appear when bone meal is used on the grass of birch forests
+			for (BiomeGenBase biome : new BiomeGenBase[]{BiomeGenBase.birchForest, BiomeGenBase.birchForestHills}) {
+				for (int facing = 0; facing < 4; facing++) {
+					biome.addFlower(ModBlocks.WILDFLOWERS.get(), facing * 4, 1);
+				}
+			}
+		}
+
 		if (ModBlocks.PINK_PETALS.isEnabled()) {
 			pinkPetalsGen = new WorldGenPinkPetals(ModBlocks.PINK_PETALS.get());
 			for (BiomeGenBase biome : cherryBiomes) {
