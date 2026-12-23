@@ -7,11 +7,8 @@ import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.client.sound.ModSounds;
 import ganymedes01.etfuturum.compat.nei.IMCSenderGTNH;
 import ganymedes01.etfuturum.configuration.configs.ConfigBlocksItems;
-import ganymedes01.etfuturum.configuration.configs.ConfigMixins;
 import ganymedes01.etfuturum.configuration.configs.ConfigModCompat;
 import ganymedes01.etfuturum.configuration.configs.ConfigSounds;
-import ganymedes01.etfuturum.core.utils.Logger;
-import me.eigenraven.lwjgl3ify.api.ConfigUtils;
 import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.Item;
@@ -21,37 +18,11 @@ import net.minecraft.world.World;
 import net.minecraft.world.gen.feature.WorldGenerator;
 
 import java.lang.reflect.Field;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Map;
 
 public class CompatMisc {
 
 	private static final ClassLoader CLASSLOADER = EtFuturum.class.getClassLoader(); //Used by reflection
-
-	public static void doLwjgl3ifyCompat() {
-		try {
-			List<String> extensibleEnums = new ArrayList<>();
-			if (ConfigMixins.enableSpectatorMode) {
-				extensibleEnums.add("net.minecraft.world.WorldSettings$GameType");
-			}
-			extensibleEnums.add("ganymedes01.etfuturum.tileentities.TileEntityBanner$EnumBannerPattern");
-
-			ConfigUtils utils = new ConfigUtils(null);
-			Logger.trace("Found lwjgl3ify, registering the following extensible enum classes: " + extensibleEnums);
-			for (String e : extensibleEnums) {
-				utils.addExtensibleEnum(e);
-			}
-
-		} catch (Throwable t) {
-			if (t instanceof NoClassDefFoundError) {
-				Logger.trace("Failed to apply lwjgl3ify compat: " + t + ". This is not an error unless lwjgl3ify is present.");
-			} else {
-				Logger.warn("Failed to apply lwjgl3ify compat");
-				t.printStackTrace();
-			}
-		}
-	}
 
 	public static void runModHooksPreInit() {
 		if (ConfigModCompat.elytraBaublesExpandedCompat > 0 && ModsList.BAUBLES_EXPANDED.isLoaded()) {
