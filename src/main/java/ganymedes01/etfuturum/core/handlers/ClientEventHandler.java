@@ -12,6 +12,7 @@ import ganymedes01.etfuturum.EtFuturum;
 import ganymedes01.etfuturum.ModItems;
 import ganymedes01.etfuturum.api.MultiBlockSoundRegistry;
 import ganymedes01.etfuturum.api.mappings.MultiBlockSoundContainer;
+import ganymedes01.etfuturum.blocks.BlockPowderSnow;
 import ganymedes01.etfuturum.blocks.BlockShulkerBox;
 import ganymedes01.etfuturum.client.EndFlashState;
 import ganymedes01.etfuturum.client.OpenGLHelper;
@@ -937,6 +938,38 @@ public class ClientEventHandler {
 		}
 	}
 
+	@SubscribeEvent
+	public void renderPowderSnowOverlay(RenderGameOverlayEvent.Pre event) {
+		if (event.type != RenderGameOverlayEvent.ElementType.HELMET || !ConfigBlocksItems.enablePowderSnow) {
+			return;
+		}
+		int frozenTicks = BlockPowderSnow.getFrozenTicks(mc.thePlayer);
+		if (frozenTicks <= 0) {
+			return;
+		}
+		int width = event.resolution.getScaledWidth();
+		int height = event.resolution.getScaledHeight();
+		mc.getTextureManager().bindTexture(POWDER_SNOW_OVERLAY);
+		GL11.glDisable(GL11.GL_DEPTH_TEST);
+		GL11.glDepthMask(false);
+		OpenGLHelper.enableBlend();
+		OpenGLHelper.blendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
+		GL11.glDisable(GL11.GL_ALPHA_TEST);
+		GL11.glColor4f(1, 1, 1, Math.min((float) frozenTicks / BlockPowderSnow.TICKS_TO_FREEZE, 1));
+		Tessellator tessellator = Tessellator.instance;
+		tessellator.startDrawingQuads();
+		tessellator.addVertexWithUV(0, height, -90, 0, 1);
+		tessellator.addVertexWithUV(width, height, -90, 1, 1);
+		tessellator.addVertexWithUV(width, 0, -90, 1, 0);
+		tessellator.addVertexWithUV(0, 0, -90, 0, 0);
+		tessellator.draw();
+		GL11.glEnable(GL11.GL_ALPHA_TEST);
+		GL11.glEnable(GL11.GL_DEPTH_TEST);
+		GL11.glDepthMask(true);
+		GL11.glColor4f(1, 1, 1, 1);
+	}
+
+	private static final ResourceLocation POWDER_SNOW_OVERLAY = new ResourceLocation("textures/misc/powder_snow_overlay.png");
 	private static final ResourceLocation particleTextures = new ResourceLocation("textures/particle/particles.png");
 
 	@SubscribeEvent

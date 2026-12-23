@@ -13,9 +13,16 @@ import ganymedes01.etfuturum.blocks.BlockAmethystCluster;
 import ganymedes01.etfuturum.blocks.BlockBarrier;
 import ganymedes01.etfuturum.blocks.BlockBigDripleaf;
 import ganymedes01.etfuturum.blocks.BlockBigDripleafStem;
+import ganymedes01.etfuturum.blocks.BlockCampfire;
+import ganymedes01.etfuturum.blocks.BlockCandle;
 import ganymedes01.etfuturum.blocks.BlockChain;
+import ganymedes01.etfuturum.blocks.BlockCopperChest;
+import ganymedes01.etfuturum.blocks.BlockCopperGolemStatue;
 import ganymedes01.etfuturum.blocks.BlockCopperGrate;
+import ganymedes01.etfuturum.blocks.BlockDecoratedPot;
 import ganymedes01.etfuturum.blocks.BlockHangingPlant;
+import ganymedes01.etfuturum.blocks.BlockHangingSign;
+import ganymedes01.etfuturum.blocks.BlockHeavyCore;
 import ganymedes01.etfuturum.blocks.BlockIceCrystal;
 import ganymedes01.etfuturum.blocks.BlockIronTrapdoor;
 import ganymedes01.etfuturum.blocks.BlockLantern;
@@ -23,8 +30,10 @@ import ganymedes01.etfuturum.blocks.BlockLightningRod;
 import ganymedes01.etfuturum.blocks.BlockMangroveRoots;
 import ganymedes01.etfuturum.blocks.BlockModernWoodFence;
 import ganymedes01.etfuturum.blocks.BlockMultiface;
+import ganymedes01.etfuturum.blocks.BlockScaffolding;
 import ganymedes01.etfuturum.blocks.BlockSculkSensor;
 import ganymedes01.etfuturum.blocks.BlockSculkShrieker;
+import ganymedes01.etfuturum.blocks.BlockShelf;
 import ganymedes01.etfuturum.blocks.BlockSmallDripleaf;
 import ganymedes01.etfuturum.blocks.BlockWoodFence;
 import ganymedes01.etfuturum.blocks.BlockWoodSign;
@@ -88,6 +97,15 @@ public final class CompatLiquidLogged {
 				|| block instanceof BlockSculkSensor
 				|| block instanceof BlockSculkShrieker
 				|| block instanceof BlockMangroveRoots
+				|| block instanceof BlockCandle
+				|| block instanceof BlockHangingSign
+				|| block instanceof BlockShelf
+				|| block instanceof BlockCampfire
+				|| block instanceof BlockDecoratedPot
+				|| block instanceof BlockScaffolding
+				|| block instanceof BlockCopperChest
+				|| block instanceof BlockCopperGolemStatue
+				|| block instanceof BlockHeavyCore
 				|| block instanceof BlockBarrier; // also covers BlockLight
 	}
 }

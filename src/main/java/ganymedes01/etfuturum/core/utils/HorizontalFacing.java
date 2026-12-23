@@ -28,6 +28,53 @@ public final class HorizontalFacing {
 	}
 
 	/**
+	 * @return The direction as a number, or -1 if it isn't horizontal
+	 */
+	public static int getFacing(ForgeDirection direction) {
+		return switch (direction) {
+			case NORTH -> 0;
+			case EAST -> 1;
+			case SOUTH -> 2;
+			case WEST -> 3;
+			default -> -1;
+		};
+	}
+
+	/**
+	 * For blocks with slots next to each other on the front.
+	 *
+	 * @return The slot that was clicked, from left to right, or -1 if it wasn't the front
+	 */
+	public static int getColumn(int facing, int side, float hitX, float hitZ, int columns) {
+		if (getFacing(ForgeDirection.getOrientation(side)) != (facing & 3)) {
+			return -1;
+		}
+		float position = switch (facing & 3) {
+			case 0 -> 1 - hitX;
+			case 1 -> 1 - hitZ;
+			case 2 -> hitX;
+			default -> hitZ;
+		};
+		return MathHelper.clamp_int((int) (position * columns), 0, columns - 1);
+	}
+
+	/**
+	 * @return A copy of each box for each direction, the first index is the direction
+	 */
+	public static float[][][] turnBoxes(float[]... boxes) {
+		float[][][] result = new float[4][boxes.length][];
+		for (int i = 0; i < boxes.length; i++) {
+			float[] box = boxes[i];
+			result[0][i] = box;
+			for (int facing = 1; facing < 4; facing++) {
+				box = new float[]{16 - box[5], box[1], box[0], 16 - box[2], box[4], box[3]};
+				result[facing][i] = box;
+			}
+		}
+		return result;
+	}
+
+	/**
 	 * Sets the bounds of a block to a box that is given in pixels for the direction north.
 	 */
 	public static void setBlockBounds(Block block, int facing, float minX, float minY, float minZ, float maxX, float maxY, float maxZ) {

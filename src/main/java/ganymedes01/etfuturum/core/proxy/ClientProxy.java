@@ -68,9 +68,17 @@ import ganymedes01.etfuturum.client.renderer.item.ItemBowRenderer;
 import ganymedes01.etfuturum.client.renderer.item.ItemShulkerBoxRenderer;
 import ganymedes01.etfuturum.client.renderer.item.ItemSkullRenderer;
 import ganymedes01.etfuturum.client.renderer.tileentity.TileEntityBannerRenderer;
+import ganymedes01.etfuturum.client.renderer.tileentity.TileEntityBellRenderer;
+import ganymedes01.etfuturum.client.renderer.tileentity.TileEntityCampfireRenderer;
+import ganymedes01.etfuturum.client.renderer.tileentity.TileEntityCopperChestRenderer;
+import ganymedes01.etfuturum.client.renderer.tileentity.TileEntityDecoratedPotRenderer;
 import ganymedes01.etfuturum.client.renderer.tileentity.TileEntityFancySkullRenderer;
 import ganymedes01.etfuturum.client.renderer.tileentity.TileEntityGatewayRenderer;
+import ganymedes01.etfuturum.client.renderer.tileentity.TileEntityHangingSignRenderer;
+import ganymedes01.etfuturum.client.renderer.tileentity.TileEntityLecternRenderer;
+import ganymedes01.etfuturum.client.renderer.tileentity.TileEntityMobHeadRenderer;
 import ganymedes01.etfuturum.client.renderer.tileentity.TileEntityNewBeaconRenderer;
+import ganymedes01.etfuturum.client.renderer.tileentity.TileEntityShelfRenderer;
 import ganymedes01.etfuturum.client.renderer.tileentity.TileEntityShulkerBoxRenderer;
 import ganymedes01.etfuturum.client.renderer.tileentity.TileEntityWoodSignRenderer;
 import ganymedes01.etfuturum.client.skins.NewRenderPlayer;
@@ -104,8 +112,16 @@ import ganymedes01.etfuturum.lib.RenderIDs;
 import ganymedes01.etfuturum.spectator.SpectatorModeClient;
 
 import ganymedes01.etfuturum.tileentities.TileEntityBanner;
+import ganymedes01.etfuturum.tileentities.TileEntityBell;
+import ganymedes01.etfuturum.tileentities.TileEntityCampfire;
+import ganymedes01.etfuturum.tileentities.TileEntityCopperChest;
+import ganymedes01.etfuturum.tileentities.TileEntityDecoratedPot;
 import ganymedes01.etfuturum.tileentities.TileEntityGateway;
+import ganymedes01.etfuturum.tileentities.TileEntityHangingSign;
+import ganymedes01.etfuturum.tileentities.TileEntityLectern;
+import ganymedes01.etfuturum.tileentities.TileEntityMobHead;
 import ganymedes01.etfuturum.tileentities.TileEntityNewBeacon;
+import ganymedes01.etfuturum.tileentities.TileEntityShelf;
 import ganymedes01.etfuturum.tileentities.TileEntityShulkerBox;
 import ganymedes01.etfuturum.tileentities.TileEntityWoodSign;
 import ganymedes01.etfuturum.world.nether.biome.utils.BiomeFogEventHandler;
@@ -113,13 +129,16 @@ import net.minecraft.block.BlockBed;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.entity.RenderManager;
 import net.minecraft.client.renderer.texture.TextureManager;
+import net.minecraft.client.renderer.tileentity.TileEntitySpecialRenderer;
 import net.minecraft.client.resources.IReloadableResourceManager;
 import net.minecraft.entity.passive.EntityPig;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.Item;
+import net.minecraft.tileentity.TileEntity;
 import net.minecraft.tileentity.TileEntitySkull;
+import net.minecraftforge.client.IItemRenderer;
 import net.minecraftforge.client.MinecraftForgeClient;
 import net.minecraftforge.common.MinecraftForge;
 
@@ -181,6 +200,14 @@ public class ClientProxy extends CommonProxy {
 		ClientRegistry.bindTileEntitySpecialRenderer(TileEntityNewBeacon.class, new TileEntityNewBeaconRenderer());
 		ClientRegistry.bindTileEntitySpecialRenderer(TileEntityShulkerBox.class, new TileEntityShulkerBoxRenderer(new ModelShulker()));
 		ClientRegistry.bindTileEntitySpecialRenderer(TileEntityGateway.class, new TileEntityGatewayRenderer());
+		ClientRegistry.bindTileEntitySpecialRenderer(TileEntityHangingSign.class, new TileEntityHangingSignRenderer());
+		ClientRegistry.bindTileEntitySpecialRenderer(TileEntityShelf.class, new TileEntityShelfRenderer());
+		ClientRegistry.bindTileEntitySpecialRenderer(TileEntityBell.class, new TileEntityBellRenderer());
+		ClientRegistry.bindTileEntitySpecialRenderer(TileEntityCampfire.class, new TileEntityCampfireRenderer());
+		ClientRegistry.bindTileEntitySpecialRenderer(TileEntityLectern.class, new TileEntityLecternRenderer());
+		registerTileEntityItemRenderer(TileEntityDecoratedPot.class, new TileEntityDecoratedPotRenderer(), ModBlocks.DECORATED_POT);
+		registerTileEntityItemRenderer(TileEntityMobHead.class, new TileEntityMobHeadRenderer(), ModBlocks.DRAGON_HEAD, ModBlocks.PIGLIN_HEAD);
+		registerTileEntityItemRenderer(TileEntityCopperChest.class, new TileEntityCopperChestRenderer(), ModBlocks.COPPER_CHEST_STAGES);
 
 		RenderingRegistry.registerBlockHandler(new BlockExtendedCrossedSquaresRenderer());
 		RenderingRegistry.registerBlockHandler(new BlockNewFenceRenderer());
@@ -217,6 +244,18 @@ public class ClientProxy extends CommonProxy {
 		RenderingRegistry.registerBlockHandler(new BlockHangingPropaguleRenderer(RenderIDs.HANGING_PROPAGULE));
 		RenderingRegistry.registerBlockHandler(new BlockQuadModelRenderer(RenderIDs.QUAD_MODEL));
 		RenderingRegistry.registerBlockHandler(new BlockQuadModelRenderer(RenderIDs.QUAD_MODEL_2D_ITEM).set2DInventory());
+	}
+
+	/**
+	 * For renderers that render the tile entity and also the items of its blocks.
+	 */
+	private static <T extends TileEntitySpecialRenderer & IItemRenderer> void registerTileEntityItemRenderer(Class<? extends TileEntity> tile, T renderer, ModBlocks... blocks) {
+		ClientRegistry.bindTileEntitySpecialRenderer(tile, renderer);
+		for (ModBlocks block : blocks) {
+			if (block.isEnabled()) {
+				MinecraftForgeClient.registerItemRenderer(block.getItem(), renderer);
+			}
+		}
 	}
 
 	private void registerEntityRenderers() {
