@@ -12,10 +12,6 @@ import ganymedes01.etfuturum.core.utils.Utils;
 import ganymedes01.etfuturum.world.end.dimension.WorldProviderEFREnd;
 import ganymedes01.etfuturum.world.generate.WorldGenDeepslateLayerBlob;
 import ganymedes01.etfuturum.world.generate.WorldGenMinableCustom;
-import ganymedes01.etfuturum.world.generate.cave.WorldGenCaveZones;
-import ganymedes01.etfuturum.world.generate.cave.WorldGenIceCaves;
-import ganymedes01.etfuturum.world.generate.cave.WorldGenSulfurCaves;
-import ganymedes01.etfuturum.world.generate.decorate.ModernPlantGenerator;
 import ganymedes01.etfuturum.world.generate.decorate.WorldGenBamboo;
 import ganymedes01.etfuturum.world.generate.decorate.WorldGenCaveVines;
 import ganymedes01.etfuturum.world.generate.decorate.WorldGenCherryTrees;
@@ -24,8 +20,8 @@ import ganymedes01.etfuturum.world.generate.decorate.WorldGenMangroveTree;
 import ganymedes01.etfuturum.world.generate.decorate.WorldGenPaleOakTrees;
 import ganymedes01.etfuturum.world.generate.decorate.WorldGenPinkPetals;
 import ganymedes01.etfuturum.world.generate.decorate.WorldGenPoplarTrees;
+import ganymedes01.etfuturum.world.generate.feature.WorldGenDripstoneCluster;
 import ganymedes01.etfuturum.world.generate.feature.WorldGenFossil;
-import ganymedes01.etfuturum.world.generate.feature.WorldGenSpeleothemCluster;
 import ganymedes01.etfuturum.world.generate.structure.WorldGenRuinedPortal;
 import ganymedes01.etfuturum.world.generate.structure.WorldGenShipwreck;
 import ganymedes01.etfuturum.world.generate.feature.WorldGenGeode;
@@ -98,8 +94,6 @@ public class EtFuturumWorldGenerator implements IWorldGenerator {
 	private List<BiomeGenBase> mudBiomes;
 
 	protected WorldGenerator dripstoneGen;
-	protected WorldGenCaveZones sulfurCaveGen;
-	protected WorldGenCaveZones iceCaveGen;
 
 	//trees
 	protected WorldGenAbstractTree cherryTreeGen;
@@ -204,6 +198,15 @@ public class EtFuturumWorldGenerator implements IWorldGenerator {
 					Type.SNOWY, Type.HOT, Type.WET, Type.JUNGLE, Type.CONIFEROUS, Type.MOUNTAIN)));
 			poplarBiomes.removeIf(biome -> biome.temperature < 0.5F); //Some of the taigas are not tagged as such
 			poplarTreeGen = new WorldGenPoplarTrees(false);
+		}
+
+		if (ModBlocks.WILDFLOWERS.isEnabled()) {
+			//They only appear when bone meal is used on the grass of birch forests
+			for (BiomeGenBase biome : new BiomeGenBase[]{BiomeGenBase.birchForest, BiomeGenBase.birchForestHills}) {
+				for (int facing = 0; facing < 4; facing++) {
+					biome.addFlower(ModBlocks.WILDFLOWERS.get(), facing * 4, 1);
+				}
+			}
 		}
 
 		if (ModBlocks.PINK_PETALS.isEnabled()) {
@@ -360,14 +363,8 @@ public class EtFuturumWorldGenerator implements IWorldGenerator {
 		}
 
 		if (ModBlocks.POINTED_DRIPSTONE.isEnabled() && ConfigWorld.dripstoneClusterRarity > 0) {
-			dripstoneGen = new WorldGenSpeleothemCluster(ModBlocks.DRIPSTONE_BLOCK.get(), ModBlocks.POINTED_DRIPSTONE.get());
+			dripstoneGen = new WorldGenDripstoneCluster(2, 7);
 		}
-
-		sulfurCaveGen = new WorldGenSulfurCaves();
-		CommandLocate.register(sulfurCaveGen);
-		iceCaveGen = new WorldGenIceCaves();
-		CommandLocate.register(iceCaveGen);
-		ModernPlantGenerator.init();
 	}
 
 
@@ -376,9 +373,6 @@ public class EtFuturumWorldGenerator implements IWorldGenerator {
 		if (canGenerateDecorations(world, chunkGenerator)) {
 			int x;
 			int z;
-
-			sulfurCaveGen.generate(world, rand, chunkX, chunkZ);
-			iceCaveGen.generate(world, rand, chunkX, chunkZ);
 
 			if (amethystGen != null && ArrayUtils.contains(ConfigWorld.amethystDimensionBlacklist, world.provider.dimensionId) == ConfigWorld.amethystDimensionBlacklistAsWhitelist) {
 				x = (chunkX << 4) + rand.nextInt(16) + 8;
@@ -481,9 +475,8 @@ public class EtFuturumWorldGenerator implements IWorldGenerator {
 				}
 			}
 
-			generateTree(world, rand, chunkX, chunkZ, paleOakTreeGen, paleOakBiomes, ConfigWorld.paleOakTreeRarity, ModernPlantGenerator::decoratePaleOak);
-			generateTree(world, rand, chunkX, chunkZ, poplarTreeGen, poplarBiomes, ConfigWorld.poplarTreeRarity, ModernPlantGenerator::decoratePoplar);
-			ModernPlantGenerator.generate(world, rand, chunkX, chunkZ);
+			generateTree(world, rand, chunkX, chunkZ, paleOakTreeGen, paleOakBiomes, ConfigWorld.paleOakTreeRarity);
+			generateTree(world, rand, chunkX, chunkZ, poplarTreeGen, poplarBiomes, ConfigWorld.poplarTreeRarity);
 
 			if (mudGen != null) {
 				x = (chunkX << 4) + rand.nextInt(16) + 8;
@@ -646,11 +639,7 @@ public class EtFuturumWorldGenerator implements IWorldGenerator {
 		return new Random((long) chunkX * 341873128712L + (long) chunkZ * 132897987541L + worldSeed + 34222645L);
 	}
 
-	private interface TreeDecorator {
-		void decorate(World world, Random rand, int x, int y, int z);
-	}
-
-	private static void generateTree(World world, Random rand, int chunkX, int chunkZ, WorldGenAbstractTree tree, List<BiomeGenBase> biomes, int rarity, TreeDecorator decorator) {
+	private static void generateTree(World world, Random rand, int chunkX, int chunkZ, WorldGenAbstractTree tree, List<BiomeGenBase> biomes, int rarity) {
 		if (tree == null || rarity <= 0 || rand.nextInt(rarity) != 0) {
 			return;
 		}
@@ -658,9 +647,7 @@ public class EtFuturumWorldGenerator implements IWorldGenerator {
 		for (int tries = 0; tries < 10; tries++) {
 			int x = (chunkX << 4) + rand.nextInt(16) + 8;
 			int z = (chunkZ << 4) + rand.nextInt(16) + 8;
-			int y = world.getHeightValue(x, z);
-			if (biomes.contains(world.getBiomeGenForCoords(x, z)) && tree.generate(world, rand, x, y, z)) {
-				decorator.decorate(world, rand, x, y, z);
+			if (biomes.contains(world.getBiomeGenForCoords(x, z)) && tree.generate(world, rand, x, world.getHeightValue(x, z), z)) {
 				return;
 			}
 		}

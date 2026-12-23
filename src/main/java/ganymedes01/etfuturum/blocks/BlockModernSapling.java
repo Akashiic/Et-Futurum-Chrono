@@ -5,6 +5,7 @@ import cpw.mods.fml.relauncher.SideOnly;
 import ganymedes01.etfuturum.EtFuturum;
 import ganymedes01.etfuturum.configuration.configs.ConfigBlocksItems;
 import ganymedes01.etfuturum.configuration.configs.ConfigExperiments;
+import ganymedes01.etfuturum.world.SurvivalSources;
 import ganymedes01.etfuturum.world.generate.decorate.WorldGenCherryTrees;
 import ganymedes01.etfuturum.world.generate.decorate.WorldGenMangroveTree;
 import ganymedes01.etfuturum.world.generate.decorate.WorldGenPaleOakTrees;
@@ -126,7 +127,9 @@ public class BlockModernSapling extends BlockSapling implements ISubBlocksBlock 
 					continue;
 				}
 				setSquare(world, cornerX, y, cornerZ, Blocks.air, 0);
-				if (!paleOak.generate(world, random, cornerX, y, cornerZ)) {
+				if (paleOak.generate(world, random, cornerX, y, cornerZ)) {
+					SurvivalSources.growResin(world, random, cornerX, y, cornerZ);
+				} else {
 					setSquare(world, cornerX, y, cornerZ, this, PALE_OAK);
 				}
 				return;

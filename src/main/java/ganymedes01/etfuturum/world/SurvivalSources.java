@@ -71,9 +71,9 @@ public final class SurvivalSources {
 	}
 
 	/**
-	 * Puts resin on the trunk of a pale oak.
+	 * Puts resin on the trunk of a pale oak that has grown from saplings.
 	 */
-	public static void generateResin(World world, Random rand, int x, int y, int z) {
+	public static void growResin(World world, Random rand, int x, int y, int z) {
 		if (!ConfigWorld.paleOakResin || !ModBlocks.RESIN_CLUMP.isEnabled()) {
 			return;
 		}
@@ -86,7 +86,7 @@ public final class SurvivalSources {
 			int resinX = logX + direction.offsetX;
 			int resinZ = logZ + direction.offsetZ;
 			if (world.getBlock(logX, logY, logZ) == ModBlocks.PALE_OAK_LOG.get() && world.isAirBlock(resinX, logY, resinZ)) {
-				world.setBlock(resinX, logY, resinZ, ModBlocks.RESIN_CLUMP.get(), 0, 2);
+				world.setBlock(resinX, logY, resinZ, ModBlocks.RESIN_CLUMP.get(), 0, 3);
 				if (world.getTileEntity(resinX, logY, resinZ) instanceof TileEntityGlowLichen resin) {
 					resin.setSideMap(1 << direction.getOpposite().ordinal());
 				}

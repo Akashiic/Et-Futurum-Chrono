@@ -21,9 +21,8 @@ with blocks and textures.
 The fork has just started. So far it replaces the 1.7.10 block textures with the newer ones, and adds blocks of up to
 Minecraft 26.4.1 that Et Futurum Requiem doesn't have: pale oak and poplar, sulfur, cinnabar, calcite, packed ice, snow and
 resin variants, concrete and wool stairs and slabs, copper bars, chains, lanterns and torches, froglights, plants such as
-dripleaves, eyeblossoms and torchflowers, and some others. Sulfur caves and ice caves generate underground. The rest of the
-code is still that of Et Futurum Requiem, and the mod still identifies itself in game as *Et Futurum Requiem* (mod ID
-`etfuturum`). There are no Et Futurum Chrono releases yet.
+dripleaves, eyeblossoms and torchflowers, and some others. The rest of the code is still that of Et Futurum
+Requiem, and the mod still identifies itself in game as *Et Futurum Requiem* (mod ID `etfuturum`). There are no Et Futurum Chrono releases yet.
 
 ## Dependencies
 

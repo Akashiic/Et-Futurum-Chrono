@@ -69,10 +69,6 @@ public class ConfigWorld extends ConfigBase {
 	public static int dripstoneClusterRarity;
 	public static int paleOakTreeRarity;
 	public static int poplarTreeRarity;
-	public static int sulfurCaveRarity;
-	public static int iceCaveRarity;
-	public static int lushCaveRarity;
-	public static boolean modernPlantWorldgen;
 
 	public static boolean paleOakResin;
 	public static int magmaCubeFroglightChance;
@@ -212,10 +208,6 @@ public class ConfigWorld extends ConfigBase {
 		dripstoneClusterRarity = getInt("dripstoneClusterRarity", catGeneration, 12, 0, Byte.MAX_VALUE, "How rare should caves with dripstone be? 1/x chance per chunk, 1 means every chunk attempts to generate dripstone clusters in its caves. 0 = no dripstone. Needs dripstone to be enabled.");
 		paleOakTreeRarity = getInt("paleOakTreeRarity", catGeneration, 24, 0, Byte.MAX_VALUE, "How rare should pale oak trees be? 1/x chance per chunk, 1 means a tree attempts to appear every chunk. 0 = no pale oak trees. They will spawn in roofed forests.");
 		poplarTreeRarity = getInt("poplarTreeRarity", catGeneration, 72, 0, Byte.MAX_VALUE, "How rare should poplar trees be? 1/x chance per chunk, 1 means a tree attempts to appear every chunk. 0 = no poplar trees. They will spawn in temperate forests.");
-		sulfurCaveRarity = getInt("sulfurCaveRarity", catGeneration, 3, 0, Byte.MAX_VALUE, "How rare should sulfur caves be? The world is split into squares of 160x160 blocks, and 1/x of them have a sulfur cave below them. 0 = no sulfur caves. They can be found with \"/locate sulfur_caves\". Needs sulfur to be enabled.");
-		iceCaveRarity = getInt("iceCaveRarity", catGeneration, 2, 0, Byte.MAX_VALUE, "How rare should ice caves be? The world is split into squares of 160x160 blocks, and 1/x of the ones with a snowy biome have an ice cave below them. 0 = no ice caves. They can be found with \"/locate ice_caves\". Needs the ice cave blocks to be enabled.");
-		lushCaveRarity = getInt("lushCaveRarity", catGeneration, 2, 0, Byte.MAX_VALUE, "How rare should moss, dripleaves, hanging roots and spore blossoms be in the caves below jungles? 1/x chance per chunk. 0 = none of them.");
-		modernPlantWorldgen = getBoolean("modernPlantWorldgen", catGeneration, true, "Whether bushes, dry grass, firefly bushes, leaf litter, wildflowers, cactus flowers, red shrubs, eyeblossoms, pale moss, shelf mushrooms and the plants of lush caves should generate. The blocks themselves can be disabled in blocksitems.cfg.");
 		bambooWorldgen = getBoolean("bambooWorldgen", catGeneration, true, "Whether bamboo should naturally spawn in the overworld. Turning this off allows you to use bamboo based blocks without bamboo world gen for mod compatability.");
 
 		crimsonForestID = getInt("crimsonForestID", catBiomes, 200, -1, 65536, "Set to -1 to disable the generation of Crimson Forests. To use an ID above 255, EndlessIDs is required.");
@@ -230,7 +222,7 @@ public class ConfigWorld extends ConfigBase {
 		soulSandValleyWeight = getInt("soulSandValleyWeight", catBiomes, 10, 1, Byte.MAX_VALUE, "How likely the Soul Sand Valley biome should generate compared to other Nether biomes.");
 		basaltDeltasWeight = getInt("basaltDeltasWeight", catBiomes, 10, 1, Byte.MAX_VALUE, "How likely the Basalt Deltas biome should generate compared to other Nether biomes.");
 
-		paleOakResin = getBoolean("paleOakResin", catSurvivalSources, true, "Pale oaks generate with resin clumps on their trunk.");
+		paleOakResin = getBoolean("paleOakResin", catSurvivalSources, true, "Pale oaks that grow from saplings have resin clumps on their trunk.");
 		magmaCubeFroglightChance = getInt("magmaCubeFroglightChance", catSurvivalSources, 10, 0, 100, "The chance in percent that the smallest magma cubes drop a random froglight when a player kills them. 0 = never.");
 		sculkCatalystChestWeight = getInt("sculkCatalystChestWeight", catSurvivalSources, 3, 0, 100, "How often sculk catalysts are in the chests of dungeons and strongholds. For comparison, a saddle in a dungeon chest has a weight of 10. 0 = never.");
 		ancientSeedChestWeight = getInt("ancientSeedChestWeight", catSurvivalSources, 5, 0, 100, "How often torchflower seeds and pitcher pods are in the chests of dungeons, desert pyramids and jungle pyramids. 0 = never.");
