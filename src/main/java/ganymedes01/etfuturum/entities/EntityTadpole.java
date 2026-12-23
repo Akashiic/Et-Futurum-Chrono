@@ -5,6 +5,7 @@ import ganymedes01.etfuturum.core.handlers.GoldenDandelionHandler;
 import ganymedes01.etfuturum.entities.ai.AquaticMovement;
 import ganymedes01.etfuturum.entities.ai.AquaticPathNavigator;
 import ganymedes01.etfuturum.entities.ai.EntityAITemptWith;
+import ganymedes01.etfuturum.entities.ai.SlowMotion;
 import ganymedes01.etfuturum.entities.ai.SwimmingMoveHelper;
 import ganymedes01.etfuturum.lib.Reference;
 import net.minecraft.block.Block;
@@ -30,6 +31,7 @@ public class EntityTadpole extends EntityWaterMob {
 	private static final float SWIM_ACCELERATION = 0.01F;
 
 	private final SwimmingMoveHelper swimming;
+	private final SlowMotion slowMotion = new SlowMotion();
 	private int age;
 
 	public EntityTadpole(World world) {
@@ -110,6 +112,16 @@ public class EntityTadpole extends EntityWaterMob {
 	}
 
 	@Override
+	public boolean handleWaterMovement() {
+		inWater = AquaticMovement.isTouchingWater(this);
+		if (inWater) {
+			fallDistance = 0;
+			extinguish();
+		}
+		return inWater;
+	}
+
+	@Override
 	public boolean isPushedByWater() {
 		return false;
 	}
@@ -138,6 +150,11 @@ public class EntityTadpole extends EntityWaterMob {
 	}
 
 	@Override
+	protected void updateAITick() {
+		slowMotion.restore(this);
+	}
+
+	@Override
 	public void moveEntityWithHeading(float strafe, float forward) {
 		if (isInWater()) {
 			AquaticMovement.swim(this, strafe, swimming.getVertical(), forward, SWIM_ACCELERATION);
@@ -145,6 +162,7 @@ public class EntityTadpole extends EntityWaterMob {
 		} else {
 			super.moveEntityWithHeading(strafe, forward);
 		}
+		slowMotion.remember(this);
 	}
 
 	@Override

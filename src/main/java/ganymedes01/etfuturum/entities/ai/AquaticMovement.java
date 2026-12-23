@@ -23,6 +23,14 @@ public final class AquaticMovement {
 	}
 
 	/**
+	 * The vanilla check leaves out the upper and lower 0.4 blocks of an entity, so flat mobs would often not be in the water. The mobs that use
+	 * this can't be pushed by water.
+	 */
+	public static boolean isTouchingWater(EntityLivingBase entity) {
+		return entity.worldObj.isAABBInMaterial(entity.boundingBox.contract(0.001D, 0.001D, 0.001D), Material.water);
+	}
+
+	/**
 	 * Moves a mob that is in water, call it instead of moveEntityWithHeading.
 	 */
 	public static void swim(EntityLivingBase entity, float strafe, float vertical, float forward, float acceleration) {

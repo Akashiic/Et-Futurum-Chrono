@@ -9,6 +9,7 @@ import ganymedes01.etfuturum.entities.ai.EntityAIBreed;
 import ganymedes01.etfuturum.entities.ai.EntityAIMoveToBlock;
 import ganymedes01.etfuturum.entities.ai.EntityAIPanicToWater;
 import ganymedes01.etfuturum.entities.ai.EntityAITemptWith;
+import ganymedes01.etfuturum.entities.ai.SlowMotion;
 import ganymedes01.etfuturum.lib.Reference;
 import ganymedes01.etfuturum.vibration.VibrationEvent;
 import ganymedes01.etfuturum.vibration.VibrationManager;
@@ -44,6 +45,7 @@ public class EntityTurtle extends EntityAnimal {
 	private static final int LAY_EGG_TICKS = 200;
 	private static final int BEACH_HEIGHT = 4;
 
+	private final SlowMotion slowMotion = new SlowMotion();
 	private BlockPos homePos = BlockPos.ORIGIN;
 	private BlockPos travelPos;
 	private boolean goingHome;
@@ -167,6 +169,16 @@ public class EntityTurtle extends EntityAnimal {
 	}
 
 	@Override
+	public boolean handleWaterMovement() {
+		inWater = AquaticMovement.isTouchingWater(this);
+		if (inWater) {
+			fallDistance = 0;
+			extinguish();
+		}
+		return inWater;
+	}
+
+	@Override
 	public boolean isPushedByWater() {
 		return false;
 	}
@@ -227,6 +239,11 @@ public class EntityTurtle extends EntityAnimal {
 	}
 
 	@Override
+	protected void updateAITick() {
+		slowMotion.restore(this);
+	}
+
+	@Override
 	public void moveEntityWithHeading(float strafe, float forward) {
 		if (isInWater()) {
 			AquaticMovement.swim(this, strafe, 0, forward, SWIM_ACCELERATION);
@@ -236,6 +253,7 @@ public class EntityTurtle extends EntityAnimal {
 		} else {
 			super.moveEntityWithHeading(strafe, forward);
 		}
+		slowMotion.remember(this);
 	}
 
 	@Override
@@ -450,8 +468,22 @@ public class EntityTurtle extends EntityAnimal {
 		}
 
 		@Override
+		protected int getTargetY() {
+			return destinationBlock.getY();
+		}
+
+		@Override
 		protected boolean shouldMoveTo(World world, BlockPos pos) {
-			return world.getBlock(pos.getX(), pos.getY(), pos.getZ()).getMaterial() == Material.water;
+			// The path only ends in the water if there is enough of it for the whole turtle
+			int size = MathHelper.floor_float(width + 1);
+			for (int x = 0; x < size; x++) {
+				for (int z = 0; z < size; z++) {
+					if (world.getBlock(pos.getX() - x, pos.getY(), pos.getZ() - z).getMaterial() != Material.water) {
+						return false;
+					}
+				}
+			}
+			return true;
 		}
 	}
 

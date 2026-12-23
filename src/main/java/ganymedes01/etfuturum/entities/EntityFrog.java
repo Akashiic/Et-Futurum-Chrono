@@ -7,6 +7,7 @@ import ganymedes01.etfuturum.entities.ai.AquaticPathNavigator;
 import ganymedes01.etfuturum.entities.ai.EntityAIBreed;
 import ganymedes01.etfuturum.entities.ai.EntityAILongJump;
 import ganymedes01.etfuturum.entities.ai.EntityAITemptWith;
+import ganymedes01.etfuturum.entities.ai.SlowMotion;
 import ganymedes01.etfuturum.entities.ai.SwimmingMoveHelper;
 import ganymedes01.etfuturum.lib.Reference;
 import ganymedes01.etfuturum.vibration.VibrationEvent;
@@ -60,6 +61,7 @@ public class EntityFrog extends EntityAnimal implements EntityAILongJump.Jumper 
 	public final AnimationTimer swimIdleAnimation = new AnimationTimer();
 
 	private final SwimmingMoveHelper swimming;
+	private final SlowMotion slowMotion = new SlowMotion();
 	private boolean pregnant;
 
 	public EntityFrog(World world) {
@@ -164,6 +166,16 @@ public class EntityFrog extends EntityAnimal implements EntityAILongJump.Jumper 
 	}
 
 	@Override
+	public boolean handleWaterMovement() {
+		inWater = AquaticMovement.isTouchingWater(this);
+		if (inWater) {
+			fallDistance = 0;
+			extinguish();
+		}
+		return inWater;
+	}
+
+	@Override
 	public boolean isPushedByWater() {
 		return false;
 	}
@@ -204,6 +216,11 @@ public class EntityFrog extends EntityAnimal implements EntityAILongJump.Jumper 
 	}
 
 	@Override
+	protected void updateAITick() {
+		slowMotion.restore(this);
+	}
+
+	@Override
 	public void moveEntityWithHeading(float strafe, float forward) {
 		float limbs = limbSwing;
 		float amount = limbSwingAmount;
@@ -215,6 +232,7 @@ public class EntityFrog extends EntityAnimal implements EntityAILongJump.Jumper 
 		} else {
 			super.moveEntityWithHeading(strafe, forward);
 		}
+		slowMotion.remember(this);
 		limbSwing = limbs;
 		limbSwingAmount = amount;
 		AquaticMovement.updateLimbs(this, jumping ? 0 : 25);
