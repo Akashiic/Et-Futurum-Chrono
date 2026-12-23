@@ -1,47 +1,61 @@
-# Et Futurum Requiem
+<p align="center">
+  <img src=".github/assets/logo.png" alt="Et Futurum Chrono" width="720">
+</p>
 
-**Download: [CurseForge](https://www.curseforge.com/minecraft/mc-mods/et-futurum-requiem/files)
-| [Modrinth](https://modrinth.com/mod/etfuturum/versions)**
+# Et Futurum Chrono
 
-WARNING!
+Et Futurum Chrono is a Minecraft 1.7.10 mod, forked from
+[Et Futurum Requiem](https://github.com/Roadhog360/Et-Futurum-Requiem) through the
+[GT New Horizons fork](https://github.com/GTNewHorizons/Et-Futurum-Requiem).
 
-Though this project is licensed under the LGPL-3.0 a lot of the code featured here is a direct copy or adaptation of
-Mojangs original code. So be careful with what you do with it.
+## Goal
 
-This project is jss2a98aj's fork of KryptonCaptain's Et Futurum build, as well as a merge of my own (Roadhog460's)
-changes I made to Et Futurum and never published anywhere. Thanks to other incredible notable contributors such as
-makamys among various things, including helping setup mixins, contributed hugely useful changes like porting the
-expanded container code for Iron Shulker Boxes, and CI + nomixin to the gradle and GitHub scripts. And embeddedt who
-contributed some incredibly large-scale backports like the Backlytra port and spectator mode, the F3 gamemode switcher
-and other really good contributions.
+The aim of this fork is to backport **everything** from newer Minecraft versions to 1.7.10, using
+[UniMixins](https://modrinth.com/mod/unimixins) and any other technology that helps.
 
-The mod uses MCLib's AssetDirector module to download assets from Mojang's servers.
-Check [its wiki page](https://github.com/makamys/MCLib/wiki/AssetDirector) for more information.
+This is a goal, not a list of finished features. The first step is a study of what changed in newer versions, starting
+with blocks and textures, including the 1.7.10 textures that were later replaced and are planned to be overwritten with
+the newer ones.
+
+## Status
+
+The fork has just started. The code is still that of Et Futurum Requiem, and the mod still identifies itself in game as
+*Et Futurum Requiem* (mod ID `etfuturum`). There are no Et Futurum Chrono releases yet.
 
 ## Dependencies
 
-The mod requires [UniMixins](https://modrinth.com/mod/unimixins), more specifically, the GTNH module.
+The mod requires [UniMixins](https://modrinth.com/mod/unimixins), more specifically the GTNH module, and
+[GTNHLib](https://github.com/GTNewHorizons/GTNHLib).
+
+It uses MCLib's AssetDirector module to download assets from Mojang's servers.
+Check [its wiki page](https://github.com/makamys/MCLib/wiki/AssetDirector) for more information.
 
 ## Contributing
 
-To enable incomplete test features, add `-Detfuturum.testing=true` to your JVM arguments. This also enables a debug item
+To enable incomplete test features, add `-Detfuturum.testing=true` to your JVM arguments. This also enables a debug item.
 
-## Contributors
+## Credits
+
+Et Futurum Chrono is built on the work of others:
+
+* **KryptonCaptain**, author of the Et Futurum build this line descends from.
+* **jss2a98aj**, whose fork of that build became the base of Requiem.
+* **Roadhog360**, who maintains Et Futurum Requiem.
+* **makamys**, who among other things helped set up mixins, ported the expanded container code for Iron Shulker Boxes,
+  and worked on CI and `nomixin` support in the Gradle and GitHub scripts.
+* **embeddedt**, who contributed large backports such as the Backlytra port, spectator mode and the F3 gamemode
+  switcher.
+* The **GT New Horizons** team, who maintain the fork this repository was created from.
+
+Everyone who contributed to Et Futurum Requiem:
+
 <a href="https://github.com/Roadhog360/Et-Futurum-Requiem/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=Roadhog360/Et-Futurum-Requiem" />
+  <img src="https://contrib.rocks/image?repo=Roadhog360/Et-Futurum-Requiem" alt="Et Futurum Requiem contributors" />
 </a>
 
-*The below is legacy information and is only kept for documentation purposes.*
+## License
 
-### About `nomixin` builds (Obsolete)
+Licensed under the [LGPL-3.0](LICENSE), like the original project.
 
-From versions 2.4.1 to 2.6.0, the mod came in two flavors:
-
-* The regular version embeds Mixin 0.7.11, allowing the mod to run standalone. However, this makes the jar a bit larger,
-  and can cause problems in certain use cases.
-* The version marked with `nomixin` doesn't embed Mixin, which lets it avoid these problems. But it requires a
-  separate [Mixin bootstrap mod](https://gist.github.com/makamys/7cb74cd71d93a4332d2891db2624e17c#mixin-bootstrap-mods)
-  to be installed in order to run. If you have one installed already, getting this version is recommended.
-
-From those versions, mixin code will also not work if you do not
-add `--tweakClass org.spongepowered.asm.launch.MixinTweaker --mixin mixins.etfuturum.json` to your program arguments.
+> **Warning:** although this project is licensed under the LGPL-3.0, a lot of the code here is a direct copy or
+> adaptation of Mojang's original code. Be careful with what you do with it.
