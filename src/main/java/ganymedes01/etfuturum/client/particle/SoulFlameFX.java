@@ -10,8 +10,12 @@ public class SoulFlameFX extends EtFuturumFXParticle {
 	private final float flameScale;
 
 	public SoulFlameFX(World world, double x, double y, double z, double mX, double mY, double mZ) {
+		this(world, x, y, z, mX, mY, mZ, "textures/particle/soul_fire_flame.png");
+	}
+
+	public SoulFlameFX(World world, double x, double y, double z, double mX, double mY, double mZ, String texture) {
 		super(world, x, y, z, mX, mY, mZ, (int) (8.0D / (Math.random() * 0.8D + 0.2D)) + 4, (particleRand.nextFloat() * 0.5F + 0.5F) * 2.0F, 0xFFFFFFFF,
-				"textures/particle/soul_fire_flame.png", 1);
+				texture, 1);
 		this.motionX = this.motionX * 0.009999999776482582D + mX;
 		this.motionY = this.motionY * 0.009999999776482582D + mY;
 		this.motionZ = this.motionZ * 0.009999999776482582D + mZ;

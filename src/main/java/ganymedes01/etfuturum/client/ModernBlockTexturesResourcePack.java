@@ -1,6 +1,7 @@
 package ganymedes01.etfuturum.client;
 
 import com.google.common.collect.ImmutableSet;
+import ganymedes01.etfuturum.configuration.configs.ConfigBlocksItems;
 import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
 import ganymedes01.etfuturum.core.utils.Logger;
 import ganymedes01.etfuturum.lib.Reference;
@@ -30,8 +31,9 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * Replaces the vanilla block textures with the ones of a newer Minecraft version. The textures which are replaced, and by what, are listed in
- * assets/etfuturum/modern_block_textures.txt.
+ * Takes textures from a newer Minecraft version, for two uses: to replace the vanilla block textures, as listed in
+ * assets/etfuturum/modern_block_textures.txt, and for the blocks that were added by that version, as listed in
+ * assets/etfuturum/new_block_textures.txt.
  *
  * <p>The new textures are not in the mod: AssetDirector downloads the game jar from Mojang, and they are read from it. To get them from
  * somewhere else, only {@link #openModern(String)} has to change. While they are not available (such as when the first launch is offline)
@@ -41,10 +43,13 @@ import java.util.Set;
  */
 public class ModernBlockTexturesResourcePack implements IResourcePack {
 
-	private static final String OVERRIDES_FILE = "/assets/etfuturum/modern_block_textures.txt";
-	private static final String VANILLA_FOLDER = "textures/blocks/";
-	// Must stay different from VANILLA_FOLDER. AssetDirector looks for the path it is given in the other packs as well, this one included.
-	private static final String MODERN_FOLDER = "textures/block/";
+	private static final String VANILLA_OVERRIDES_FILE = "/assets/etfuturum/modern_block_textures.txt";
+	private static final String NEW_BLOCKS_FILE = "/assets/etfuturum/new_block_textures.txt";
+	private static final String TEXTURES_FOLDER = "textures/";
+	// A texture must never have the same path in both versions. AssetDirector looks for the path it is given in the other packs as well, this
+	// one included.
+	private static final String VANILLA_FOLDER = "blocks/";
+	private static final String MODERN_FOLDER = "block/";
 	private static final String TEXTURE_SUFFIX = ".png";
 	private static final String ANIMATION_SUFFIX = ".png.mcmeta";
 
@@ -90,11 +95,11 @@ public class ModernBlockTexturesResourcePack implements IResourcePack {
 
 	private List<Layer> getLayers(ResourceLocation resLoc) {
 		String path = resLoc.getResourcePath();
-		if (!resLoc.getResourceDomain().equals("minecraft") || !path.startsWith(VANILLA_FOLDER)) {
+		if (!resLoc.getResourceDomain().equals("minecraft") || !path.startsWith(TEXTURES_FOLDER)) {
 			return null;
 		}
 		String suffix = path.endsWith(ANIMATION_SUFFIX) ? ANIMATION_SUFFIX : TEXTURE_SUFFIX;
-		return path.endsWith(suffix) ? overrides.get(path.substring(VANILLA_FOLDER.length(), path.length() - suffix.length())) : null;
+		return path.endsWith(suffix) ? overrides.get(path.substring(TEXTURES_FOLDER.length(), path.length() - suffix.length())) : null;
 	}
 
 	private static byte[] createTexture(ResourceLocation resLoc, List<Layer> layers) throws IOException {
@@ -131,6 +136,9 @@ public class ModernBlockTexturesResourcePack implements IResourcePack {
 				case "fill_gaps":
 					ModernTextureImage.fillGaps(image);
 					break;
+				case "sign_layout":
+					image = ModernTextureImage.toOldSignLayout(image);
+					break;
 				case "vanilla_shape":
 					ModernTextureImage.clearOutside(image, readVanilla(resLoc));
 					break;
@@ -150,10 +158,10 @@ public class ModernBlockTexturesResourcePack implements IResourcePack {
 	}
 
 	/**
-	 * Opens a block texture, or its .mcmeta, of the newer version.
+	 * Opens a texture, or its .mcmeta, of the newer version.
 	 */
 	private static InputStream openModern(String name) throws IOException {
-		ResourceLocation resLoc = new ResourceLocation("minecraft_" + Reference.MODERN_TEXTURES_VERSION, MODERN_FOLDER + name);
+		ResourceLocation resLoc = new ResourceLocation("minecraft_" + Reference.MODERN_TEXTURES_VERSION, TEXTURES_FOLDER + name);
 		return Minecraft.getMinecraft().getResourceManager().getResource(resLoc).getInputStream();
 	}
 
@@ -168,10 +176,13 @@ public class ModernBlockTexturesResourcePack implements IResourcePack {
 		throw new FileNotFoundException(resLoc.toString());
 	}
 
-	private static Map<String, List<Layer>> readOverrides() throws IOException {
-		Map<String, List<Layer>> overrides = new HashMap<>();
+	private static String withFolder(String name, String defaultFolder) {
+		return name.contains("/") ? name : defaultFolder + name;
+	}
+
+	private static void readOverrides(String file, Map<String, List<Layer>> overrides) throws IOException {
 		try (BufferedReader reader = new BufferedReader(new InputStreamReader(
-				ModernBlockTexturesResourcePack.class.getResourceAsStream(OVERRIDES_FILE), StandardCharsets.UTF_8))) {
+				ModernBlockTexturesResourcePack.class.getResourceAsStream(file), StandardCharsets.UTF_8))) {
 			String line;
 			while ((line = reader.readLine()) != null) {
 				line = line.trim();
@@ -183,10 +194,9 @@ public class ModernBlockTexturesResourcePack implements IResourcePack {
 				for (String layer : nameAndLayers[1].split("\\s*\\+\\s*")) {
 					layers.add(new Layer(layer.split("\\s+")));
 				}
-				overrides.put(nameAndLayers[0], layers);
+				overrides.put(withFolder(nameAndLayers[0], VANILLA_FOLDER), layers);
 			}
 		}
-		return overrides;
 	}
 
 	@Override
@@ -206,14 +216,20 @@ public class ModernBlockTexturesResourcePack implements IResourcePack {
 
 	@SuppressWarnings("unchecked")
 	public static void inject() {
-		if (ConfigFunctions.enableNewTextures) {
-			IResourcePack resourcePack;
+		if (ConfigFunctions.enableNewTextures || ConfigBlocksItems.needsModernTextures) {
+			Map<String, List<Layer>> overrides = new HashMap<>();
 			try {
-				resourcePack = new ModernBlockTexturesResourcePack(readOverrides());
+				if (ConfigFunctions.enableNewTextures) {
+					readOverrides(VANILLA_OVERRIDES_FILE, overrides);
+				}
+				if (ConfigBlocksItems.needsModernTextures) {
+					readOverrides(NEW_BLOCKS_FILE, overrides);
+				}
 			} catch (IOException e) {
-				Logger.error("Could not read the list of block textures to replace, the old ones will be used: " + e);
+				Logger.error("Could not read the lists of block textures, the old ones will be used and the new blocks will have none: " + e);
 				return;
 			}
+			IResourcePack resourcePack = new ModernBlockTexturesResourcePack(overrides);
 			Minecraft.getMinecraft().defaultResourcePacks.add(resourcePack);
 			IResourceManager resMan = Minecraft.getMinecraft().getResourceManager();
 			if (resMan instanceof SimpleReloadableResourceManager) {
@@ -231,7 +247,7 @@ public class ModernBlockTexturesResourcePack implements IResourcePack {
 		final int tint;
 
 		Layer(String[] words) {
-			texture = words[0];
+			texture = withFolder(words[0], MODERN_FOLDER);
 			adaptations = Arrays.asList(words).subList(1, words.length);
 			int tint = 0xFFFFFF;
 			for (String adaptation : adaptations) {
@@ -253,5 +269,5 @@ public class ModernBlockTexturesResourcePack implements IResourcePack {
 		}
 	}
 
-	private static final Set<String> KNOWN_ADAPTATIONS = ImmutableSet.of("animated", "rotate_cw", "rotate_ccw", "fill_gaps", "vanilla_shape");
+	private static final Set<String> KNOWN_ADAPTATIONS = ImmutableSet.of("animated", "rotate_cw", "rotate_ccw", "fill_gaps", "sign_layout", "vanilla_shape");
 }

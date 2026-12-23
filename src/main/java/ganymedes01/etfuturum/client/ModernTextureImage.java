@@ -23,6 +23,17 @@ final class ModernTextureImage {
 	/** Color 1.7.10 uses for the gaps of most of its opaque leaves. */
 	private static final int LEAVES_GAP_COLOR = 0xFF2C2C2C;
 
+	/** Size of the sign texture before and after signs became blocks with a normal model. */
+	private static final int OLD_SIGN_WIDTH = 64;
+	private static final int NEW_SIGN_WIDTH = 32;
+	/** Parts of the sign texture, as x and y in the new layout, x and y in the old layout, width and height. */
+	private static final int[][] SIGN_PARTS = {
+			//Board: top, bottom, west, front, east, back
+			{0, 0, 2, 0, 24, 2}, {0, 28, 26, 0, 24, 2}, {24, 16, 0, 2, 2, 12}, {0, 2, 2, 2, 24, 12}, {24, 2, 26, 2, 2, 12}, {0, 16, 28, 2, 24, 12},
+			//Stick: top, bottom, west, front, east, back
+			{28, 0, 2, 14, 2, 2}, {28, 30, 4, 14, 2, 2}, {30, 16, 0, 16, 2, 14}, {28, 0, 2, 16, 2, 14}, {30, 0, 4, 16, 2, 14}, {28, 16, 6, 16, 2, 14}
+	};
+
 	private ModernTextureImage() {
 	}
 
@@ -150,6 +161,22 @@ final class ModernTextureImage {
 				}
 			}
 		}
+	}
+
+	/**
+	 * Signs became blocks with a normal model, so their texture has a new layout. Rearranges it to the layout {@link net.minecraft.client.model.ModelSign} uses.
+	 */
+	static BufferedImage toOldSignLayout(BufferedImage image) {
+		int scale = Math.max(1, image.getWidth() / NEW_SIGN_WIDTH);
+		BufferedImage result = new BufferedImage(OLD_SIGN_WIDTH * scale, OLD_SIGN_WIDTH / 2 * scale, BufferedImage.TYPE_INT_ARGB);
+		for (int[] part : SIGN_PARTS) {
+			for (int y = 0; y < part[5] * scale; y++) {
+				for (int x = 0; x < part[4] * scale; x++) {
+					result.setRGB(part[2] * scale + x, part[3] * scale + y, image.getRGB(part[0] * scale + x, part[1] * scale + y));
+				}
+			}
+		}
+		return result;
 	}
 
 	static void drawOver(BufferedImage base, BufferedImage image) {
