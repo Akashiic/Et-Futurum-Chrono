@@ -100,6 +100,8 @@ public class BlockPotionCauldron extends BlockCauldronTileEntity {
 					}
 				}
 				return flag;
+			} else if (potionCauldron.potion == null) {
+				return false;
 			} else if (item == Items.glass_bottle) {
 				final ItemStack newPotion = potionCauldron.potion.copy();
 				if (stack.stackSize <= 1 && !entityPlayer.capabilities.isCreativeMode) {

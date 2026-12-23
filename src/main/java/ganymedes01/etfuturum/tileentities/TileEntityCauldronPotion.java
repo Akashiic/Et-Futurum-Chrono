@@ -10,6 +10,23 @@ import net.minecraft.network.play.server.S35PacketUpdateTileEntity;
 public class TileEntityCauldronPotion extends TileEntityCauldronColoredWater {
 
 	public ItemStack potion;
+	private boolean invalidPotion;
+
+	/**
+	 * There is no world yet while a chunk is loaded, so a cauldron with an invalid potion is reset in its first tick.
+	 */
+	@Override
+	public boolean canUpdate() {
+		return invalidPotion;
+	}
+
+	@Override
+	public void updateEntity() {
+		if (invalidPotion && !worldObj.isRemote) {
+			System.err.println("Cauldron @ " + xCoord + " " + yCoord + " " + zCoord + " had an invalid potion ItemStack. Resetting to a normal cauldron.");
+			resetCauldron();
+		}
+	}
 
 	@Override
 	public int getWaterColor() {
@@ -23,11 +40,7 @@ public class TileEntityCauldronPotion extends TileEntityCauldronColoredWater {
 	public void readFromNBT(NBTTagCompound compound) {
 		super.readFromNBT(compound);
 		this.potion = ItemStack.loadItemStackFromNBT(compound.getCompoundTag("Potion"));
-
-		if (potion == null || !(potion.getItem() instanceof ItemPotion)) {
-			System.err.println("Cauldron @ " + xCoord + " " + yCoord + " " + zCoord + " had an invalid potion ItemStack. Resetting to a normal cauldron.");
-			resetCauldron();
-		}
+		this.invalidPotion = potion == null || !(potion.getItem() instanceof ItemPotion);
 	}
 
 	@Override
