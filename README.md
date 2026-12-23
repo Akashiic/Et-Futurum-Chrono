@@ -30,6 +30,10 @@ vaults, suspicious sand and gravel, mob eggs, chain and repeating command blocks
 The mod requires [UniMixins](https://modrinth.com/mod/unimixins), more specifically the GTNH module, and
 [GTNHLib](https://github.com/GTNewHorizons/GTNHLib).
 
+In a big modpack it also needs [EndlessIDs](https://modrinth.com/mod/endlessids) (or another mod that extends the ID
+limit): the mod adds several hundred blocks, and Minecraft 1.7.10 stops at 4096 with all the mods together. Without it
+the game closes while loading with `Invalid id ... maximum id range exceeded`.
+
 It uses MCLib's AssetDirector module to download assets from Mojang's servers.
 Check [its wiki page](https://github.com/makamys/MCLib/wiki/AssetDirector) for more information.
 
