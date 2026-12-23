@@ -59,6 +59,7 @@ import ganymedes01.etfuturum.blocks.BlockCopperChain;
 import ganymedes01.etfuturum.blocks.BlockCopperDoor;
 import ganymedes01.etfuturum.blocks.BlockCopperGrate;
 import ganymedes01.etfuturum.blocks.BlockCopperLantern;
+import ganymedes01.etfuturum.blocks.BlockCopperLightningRod;
 import ganymedes01.etfuturum.blocks.BlockCopperTorch;
 import ganymedes01.etfuturum.blocks.BlockCopperTrapdoor;
 import ganymedes01.etfuturum.blocks.BlockCutCopperSlab;
@@ -82,7 +83,6 @@ import ganymedes01.etfuturum.blocks.BlockIronTrapdoor;
 import ganymedes01.etfuturum.blocks.BlockLantern;
 import ganymedes01.etfuturum.blocks.BlockLavaCauldron;
 import ganymedes01.etfuturum.blocks.BlockLight;
-import ganymedes01.etfuturum.blocks.BlockLightningRod;
 import ganymedes01.etfuturum.blocks.BlockLodestone;
 import ganymedes01.etfuturum.blocks.BlockLoom;
 import ganymedes01.etfuturum.blocks.BlockMagma;
@@ -313,7 +313,14 @@ public enum ModBlocks {
 	COPPER_GRATE(ConfigBlocksItems.enableCopper, new BlockCopperGrate()),
 	COPPER_BULB(ConfigBlocksItems.enableCopper, new BlockCopperBulb(false)),
 	POWERED_COPPER_BULB(ConfigBlocksItems.enableCopper, new BlockCopperBulb(true), null),
-	LIGHTNING_ROD(ConfigExperiments.enableLightningRod, new BlockLightningRod("lightning_rod")),
+	LIGHTNING_ROD(ConfigExperiments.enableLightningRod, new BlockCopperLightningRod(0)),
+	EXPOSED_LIGHTNING_ROD(ConfigExperiments.enableLightningRod, new BlockCopperLightningRod(1)),
+	WEATHERED_LIGHTNING_ROD(ConfigExperiments.enableLightningRod, new BlockCopperLightningRod(2)),
+	OXIDIZED_LIGHTNING_ROD(ConfigExperiments.enableLightningRod, new BlockCopperLightningRod(3)),
+	WAXED_LIGHTNING_ROD(ConfigExperiments.enableLightningRod, new BlockCopperLightningRod(4)),
+	WAXED_EXPOSED_LIGHTNING_ROD(ConfigExperiments.enableLightningRod, new BlockCopperLightningRod(5)),
+	WAXED_WEATHERED_LIGHTNING_ROD(ConfigExperiments.enableLightningRod, new BlockCopperLightningRod(6)),
+	WAXED_OXIDIZED_LIGHTNING_ROD(ConfigExperiments.enableLightningRod, new BlockCopperLightningRod(7)),
 	DEEPSLATE(ConfigBlocksItems.enableDeepslate, new BlockDeepslate()),
 	COBBLED_DEEPSLATE(ConfigBlocksItems.enableDeepslate, new BaseBlock(Material.rock).setNames("cobbled_deepslate")
 			.setBlockSound(ModSounds.soundDeepslate).setHardness(ConfigFunctions.useStoneHardnessForDeepslate ? 2.0f : 3.5f).setResistance(6).setCreativeTab(EtFuturum.creativeTabBlocks)),
@@ -1092,6 +1099,7 @@ public enum ModBlocks {
 	public static final ModBlocks[] COPPER_BARS_STAGES = new ModBlocks[]{COPPER_BARS, EXPOSED_COPPER_BARS, WEATHERED_COPPER_BARS, OXIDIZED_COPPER_BARS, WAXED_COPPER_BARS, WAXED_EXPOSED_COPPER_BARS, WAXED_WEATHERED_COPPER_BARS, WAXED_OXIDIZED_COPPER_BARS};
 	public static final ModBlocks[] COPPER_CHAIN_STAGES = new ModBlocks[]{COPPER_CHAIN, EXPOSED_COPPER_CHAIN, WEATHERED_COPPER_CHAIN, OXIDIZED_COPPER_CHAIN, WAXED_COPPER_CHAIN, WAXED_EXPOSED_COPPER_CHAIN, WAXED_WEATHERED_COPPER_CHAIN, WAXED_OXIDIZED_COPPER_CHAIN};
 	public static final ModBlocks[] COPPER_LANTERN_STAGES = new ModBlocks[]{COPPER_LANTERN, EXPOSED_COPPER_LANTERN, WEATHERED_COPPER_LANTERN, OXIDIZED_COPPER_LANTERN, WAXED_COPPER_LANTERN, WAXED_EXPOSED_COPPER_LANTERN, WAXED_WEATHERED_COPPER_LANTERN, WAXED_OXIDIZED_COPPER_LANTERN};
+	public static final ModBlocks[] LIGHTNING_ROD_STAGES = new ModBlocks[]{LIGHTNING_ROD, EXPOSED_LIGHTNING_ROD, WEATHERED_LIGHTNING_ROD, OXIDIZED_LIGHTNING_ROD, WAXED_LIGHTNING_ROD, WAXED_EXPOSED_LIGHTNING_ROD, WAXED_WEATHERED_LIGHTNING_ROD, WAXED_OXIDIZED_LIGHTNING_ROD};
 
 	public static final ModBlocks[] CONCRETE_SLABS = new ModBlocks[]{CONCRETE_SLAB, CONCRETE_SLAB_2};
 	public static final ModBlocks[] CONCRETE_STAIRS = new ModBlocks[]{WHITE_CONCRETE_STAIRS, ORANGE_CONCRETE_STAIRS, MAGENTA_CONCRETE_STAIRS, LIGHT_BLUE_CONCRETE_STAIRS, YELLOW_CONCRETE_STAIRS,
