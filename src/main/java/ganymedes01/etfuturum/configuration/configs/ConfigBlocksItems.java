@@ -359,7 +359,7 @@ public class ConfigBlocksItems extends ConfigBase {
 		enableSnifferEgg = getBoolean("enableSnifferEgg", catBlockNatural, true, "A sniffer hatches from it, unless snifferEggMob in the entity config is another mob.");
 		enableTurtleEgg = getBoolean("enableTurtleEgg", catBlockNatural, true, "They hatch if turtleEggMob in the entity config is set.");
 		enableSuspiciousBlocks = getBoolean("enableSuspiciousBlocks", catBlockNatural, true, "Enables suspicious sand, suspicious gravel and the brush.");
-		enableCreakingHeart = getBoolean("enableCreakingHeart", catBlockNatural, true, "Requires enablePaleOakBlocks to wake up.");
+		enableCreakingHeart = getBoolean("enableCreakingHeart", catBlockNatural, true, "Requires enablePaleOakBlocks to wake up, and enableCreakings to spawn creakings.");
 		enableTrialChamberBlocks = getBoolean("enableTrialChamberBlocks", catBlockFunc, true, "Enables the trial spawner, the vault, trial keys, the ominous bottle and the effects bad omen and trial omen.");
 		enableNewCommandBlocks = getBoolean("enableNewCommandBlocks", catBlockFunc, true, "Enables chain command blocks and repeating command blocks.");
 		enableStructureBlocks = getBoolean("enableStructureBlocks", catBlockFunc, true, "Enables structure blocks, structure voids and jigsaw blocks. Only operators in creative mode can use them.");

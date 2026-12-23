@@ -1169,7 +1169,7 @@ public class EtFuturum {
 				"block.shelf.take_item", "block.sign.waxed_interact_fail", "entity.copper_golem_become_statue"}) {
 			config.addSoundEvent(ver, sound, "block");
 		}
-		for (String sound : new String[]{"block.creaking_heart.idle", "block.dried_ghast.ambient", "block.dried_ghast.ambient_water", "block.dried_ghast.place_in_water",
+		for (String sound : new String[]{"block.creaking_heart.hurt", "block.creaking_heart.idle", "block.creaking_heart.spawn", "block.dried_ghast.ambient", "block.dried_ghast.ambient_water", "block.dried_ghast.place_in_water",
 				"block.dried_ghast.transition", "block.frogspawn.hatch", "block.sniffer_egg.crack", "block.sniffer_egg.hatch", "block.sniffer_egg.plop", "block.trial_spawner.ambient",
 				"block.trial_spawner.ambient_ominous", "block.trial_spawner.close_shutter", "block.trial_spawner.detect_player", "block.trial_spawner.eject_item",
 				"block.trial_spawner.ominous_activate", "block.trial_spawner.open_shutter", "block.trial_spawner.spawn_mob", "block.vault.activate",
@@ -1184,7 +1184,9 @@ public class EtFuturum {
 				"entity.frog.tongue", "entity.tadpole.death", "entity.tadpole.flop", "entity.tadpole.grow_up", "entity.tadpole.hurt", "entity.sniffer.death", "entity.sniffer.digging", "entity.sniffer.digging_stop", "entity.sniffer.drop_seed", "entity.sniffer.eat",
 				"entity.sniffer.happy", "entity.sniffer.hurt", "entity.sniffer.idle", "entity.sniffer.scenting", "entity.sniffer.searching", "entity.sniffer.sniffing", "entity.sniffer.step",
 				"entity.happy_ghast.ambient", "entity.happy_ghast.death", "entity.happy_ghast.equip", "entity.happy_ghast.harness_goggles_down", "entity.happy_ghast.harness_goggles_up",
-				"entity.happy_ghast.hurt", "entity.happy_ghast.unequip", "entity.ghastling.ambient", "entity.ghastling.death", "entity.ghastling.hurt", "entity.ghastling.spawn"}) {
+				"entity.happy_ghast.hurt", "entity.happy_ghast.unequip", "entity.ghastling.ambient", "entity.ghastling.death", "entity.ghastling.hurt", "entity.ghastling.spawn",
+				"entity.creaking.activate", "entity.creaking.ambient", "entity.creaking.attack", "entity.creaking.deactivate", "entity.creaking.death", "entity.creaking.freeze",
+				"entity.creaking.spawn", "entity.creaking.step", "entity.creaking.sway", "entity.creaking.twitch", "entity.creaking.unfreeze"}) {
 			config.addSoundEvent(ver, sound, "neutral");
 		}
 		for (String sound : new String[]{"item.book.put", "item.bucket.empty_powder_snow", "item.bucket.fill_powder_snow", "item.bucket.empty_tadpole", "item.bucket.fill_tadpole", "item.dye.use", "item.brush.brushing.generic",

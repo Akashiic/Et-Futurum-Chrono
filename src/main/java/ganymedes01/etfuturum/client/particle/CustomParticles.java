@@ -246,6 +246,10 @@ public class CustomParticles {
 		return spawnParticle(world, new TrailFX(world, x, y, z, targetX, targetY, targetZ, color, (int) (20 * duration)));
 	}
 
+	public static EntityFX spawnTrail(World world, double x, double y, double z, double targetX, double targetY, double targetZ, int color, int time) {
+		return spawnParticle(world, new TrailFX(world, x, y, z, targetX, targetY, targetZ, color, time));
+	}
+
 	public static EntityFX spawnFallingSpore(World world, double x, double y, double z) {
 		return spawnParticle(world, new SporeFX(world, x, y, z, 0, 0.005F, (int) (64 / (rand.nextFloat() * 0.8D + 0.1D))));
 	}

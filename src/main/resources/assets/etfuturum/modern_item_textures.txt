@@ -269,6 +269,7 @@ spider_spawn_egg = spider_spawn_egg
 squid_spawn_egg = squid_spawn_egg
 sniffer_spawn_egg = sniffer_spawn_egg
 happy_ghast_spawn_egg = happy_ghast_spawn_egg
+creaking_spawn_egg = creaking_spawn_egg
 stray_spawn_egg = stray_spawn_egg
 frog_spawn_egg = frog_spawn_egg
 tadpole_spawn_egg = tadpole_spawn_egg

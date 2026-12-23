@@ -30,6 +30,7 @@ public class ConfigEntities extends ConfigBase {
 	public static boolean enableFrogs;
 	public static boolean enableSniffers;
 	public static boolean enableHappyGhasts;
+	public static boolean enableCreakings;
 	public static boolean needsModernTextures;
 
 	static final String catHostile = "hostile";
@@ -75,6 +76,7 @@ public class ConfigEntities extends ConfigBase {
 		//hostile
 		enableEndermite = getBoolean("enableEndermite", catHostile, true, "Rarely spawns when the player lands from Ender Pearl throws");
 		enableHusk = getBoolean("enableHusks", catHostile, true, "Desert zombie variant");
+		enableCreakings = getBoolean("enableCreakings", catHostile, true, "Creaking hearts spawn them at night, they only move while nobody looks at them.");
 		enableStray = getBoolean("enableStrays", catHostile, true, "Tundra skeleton variant");
 		enableShulker = getBoolean("enableShulker", catHostile, true, "Shell-lurking mobs from the End.");
 		enableVillagerZombies = getBoolean("enableZombieVillager", catHostile, true, "");
@@ -88,7 +90,7 @@ public class ConfigEntities extends ConfigBase {
 		enableNetherEndermen = getBoolean("enableNetherEndermen", catMisc, true, "Allow endermen to rarely spawn in the Nether");
 		enableSquidInk = getBoolean("enableSquidInk", catMisc, true, "Squid now produce a cloud of floating black ink particles when attacked.");
 
-		needsModernTextures = enableTurtles || enableFrogs || enableSniffers || enableHappyGhasts;
+		needsModernTextures = enableTurtles || enableFrogs || enableSniffers || enableHappyGhasts || enableCreakings;
 	}
 
 }
