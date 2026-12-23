@@ -26,12 +26,14 @@ import ganymedes01.etfuturum.blocks.BlockCampfire;
 import ganymedes01.etfuturum.blocks.BlockCandleBase;
 import ganymedes01.etfuturum.blocks.BlockCopperChest;
 import ganymedes01.etfuturum.blocks.BlockCoralPlant;
+import ganymedes01.etfuturum.blocks.BlockDriedGhast;
 import ganymedes01.etfuturum.blocks.BlockHoney;
 import ganymedes01.etfuturum.blocks.BlockMagma;
 import ganymedes01.etfuturum.blocks.BlockNylium;
 import ganymedes01.etfuturum.blocks.BlockSeaPickle;
 import ganymedes01.etfuturum.blocks.BlockSeagrass;
 import ganymedes01.etfuturum.blocks.BlockWaterPlant;
+import ganymedes01.etfuturum.blocks.IOperatorBlock;
 import ganymedes01.etfuturum.client.sound.ModSounds;
 import ganymedes01.etfuturum.compat.CompatWater;
 import ganymedes01.etfuturum.compat.ExternalContent;
@@ -48,6 +50,7 @@ import ganymedes01.etfuturum.configuration.configs.ConfigWorld;
 import ganymedes01.etfuturum.core.utils.ItemStackMap;
 import ganymedes01.etfuturum.core.utils.ItemStackSet;
 import ganymedes01.etfuturum.core.utils.Utils;
+import ganymedes01.etfuturum.core.utils.helpers.OperatorBlocks;
 import ganymedes01.etfuturum.elytra.IElytraEntityTrackerEntry;
 import ganymedes01.etfuturum.elytra.IElytraPlayer;
 
@@ -686,6 +689,13 @@ public class ServerEventHandler {
 			if (itemstack != null && itemstack.getItem() instanceof ItemHoe) {
 				itemstack.damageItem(1, event.getPlayer());
 			}
+		}
+	}
+
+	@SubscribeEvent
+	public void onOperatorBlockBroken(BlockEvent.BreakEvent event) {
+		if (event.block instanceof IOperatorBlock && !OperatorBlocks.checkCanUse(event.getPlayer())) {
+			event.setCanceled(true);
 		}
 	}
 
@@ -1387,7 +1397,7 @@ public class ServerEventHandler {
 			return;
 		}
 		Block block = event.world.getBlock(target.blockX, target.blockY, target.blockZ);
-		if (block instanceof BlockSeaPickle || block instanceof BlockCoralPlant || block instanceof BlockCandleBase || block instanceof BlockCampfire) {
+		if (block instanceof BlockSeaPickle || block instanceof BlockCoralPlant || block instanceof BlockCandleBase || block instanceof BlockCampfire || block instanceof BlockDriedGhast) {
 			block.onNeighborBlockChange(event.world, target.blockX, target.blockY, target.blockZ, block);
 		}
 	}

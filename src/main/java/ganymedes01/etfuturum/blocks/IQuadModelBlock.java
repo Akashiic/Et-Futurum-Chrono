@@ -24,6 +24,13 @@ public interface IQuadModelBlock {
 	}
 
 	/**
+	 * For items that don't all look the same.
+	 */
+	default QuadModel getItemModel(int damage) {
+		return getItemModel();
+	}
+
+	/**
 	 * @param icon The number of the icon in the quads of the model
 	 */
 	@SideOnly(Side.CLIENT)

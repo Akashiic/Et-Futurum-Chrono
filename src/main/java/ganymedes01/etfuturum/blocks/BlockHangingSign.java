@@ -75,7 +75,7 @@ public class BlockHangingSign extends BlockQuadModel {
 		return otherSign;
 	}
 
-	private boolean isAttachedInMiddle() {
+	public boolean isAttachedInMiddle() {
 		return attachedSign == null;
 	}
 

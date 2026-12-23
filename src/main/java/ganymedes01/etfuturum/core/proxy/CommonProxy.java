@@ -84,10 +84,13 @@ import ganymedes01.etfuturum.tileentities.TileEntityChiseledBookshelf;
 import ganymedes01.etfuturum.tileentities.TileEntityConduit;
 import ganymedes01.etfuturum.tileentities.TileEntityCopperChest;
 import ganymedes01.etfuturum.tileentities.TileEntityCrafter;
+import ganymedes01.etfuturum.tileentities.TileEntityCreakingHeart;
 import ganymedes01.etfuturum.tileentities.TileEntityDecoratedPot;
+import ganymedes01.etfuturum.tileentities.TileEntityDirectionalCommandBlock;
 import ganymedes01.etfuturum.tileentities.TileEntityGateway;
 import ganymedes01.etfuturum.tileentities.TileEntityGlowLichen;
 import ganymedes01.etfuturum.tileentities.TileEntityHangingSign;
+import ganymedes01.etfuturum.tileentities.TileEntityJigsaw;
 import ganymedes01.etfuturum.tileentities.TileEntityLectern;
 import ganymedes01.etfuturum.tileentities.TileEntityLightningRod;
 import ganymedes01.etfuturum.tileentities.TileEntityMobHead;
@@ -101,6 +104,12 @@ import ganymedes01.etfuturum.tileentities.TileEntitySculkVein;
 import ganymedes01.etfuturum.tileentities.TileEntityShelf;
 import ganymedes01.etfuturum.tileentities.TileEntityShulkerBox;
 import ganymedes01.etfuturum.tileentities.TileEntitySmoker;
+import ganymedes01.etfuturum.tileentities.TileEntityStructureBlock;
+import ganymedes01.etfuturum.tileentities.TileEntitySuspicious;
+import ganymedes01.etfuturum.tileentities.TileEntityTestBlock;
+import ganymedes01.etfuturum.tileentities.TileEntityTestInstance;
+import ganymedes01.etfuturum.tileentities.TileEntityTrialSpawner;
+import ganymedes01.etfuturum.tileentities.TileEntityVault;
 import ganymedes01.etfuturum.tileentities.TileEntityWoodSign;
 import ganymedes01.etfuturum.vibration.VibrationEventHandler;
 import ganymedes01.etfuturum.world.SurvivalSources;
@@ -248,6 +257,33 @@ public class CommonProxy implements IGuiHandler {
 		}
 		if (ModBlocks.CONDUIT.isEnabled()) {
 			GameRegistry.registerTileEntity(TileEntityConduit.class, Utils.getUnlocalisedName("conduit"));
+		}
+		if (ModBlocks.SUSPICIOUS_SAND.isEnabled()) {
+			GameRegistry.registerTileEntity(TileEntitySuspicious.class, Utils.getUnlocalisedName("suspicious"));
+		}
+		if (ModBlocks.CREAKING_HEART.isEnabled()) {
+			GameRegistry.registerTileEntity(TileEntityCreakingHeart.class, Utils.getUnlocalisedName("creaking_heart"));
+		}
+		if (ModBlocks.TRIAL_SPAWNER.isEnabled()) {
+			GameRegistry.registerTileEntity(TileEntityTrialSpawner.class, Utils.getUnlocalisedName("trial_spawner"));
+		}
+		if (ModBlocks.VAULT.isEnabled()) {
+			GameRegistry.registerTileEntity(TileEntityVault.class, Utils.getUnlocalisedName("vault"));
+		}
+		if (ModBlocks.CHAIN_COMMAND_BLOCK.isEnabled()) {
+			GameRegistry.registerTileEntity(TileEntityDirectionalCommandBlock.class, Utils.getUnlocalisedName("directional_command_block"));
+		}
+		if (ModBlocks.STRUCTURE_BLOCK.isEnabled()) {
+			GameRegistry.registerTileEntity(TileEntityStructureBlock.class, Utils.getUnlocalisedName("structure_block"));
+		}
+		if (ModBlocks.JIGSAW.isEnabled()) {
+			GameRegistry.registerTileEntity(TileEntityJigsaw.class, Utils.getUnlocalisedName("jigsaw"));
+		}
+		if (ModBlocks.TEST_BLOCK.isEnabled()) {
+			GameRegistry.registerTileEntity(TileEntityTestBlock.class, Utils.getUnlocalisedName("test_block"));
+		}
+		if (ModBlocks.TEST_INSTANCE_BLOCK.isEnabled()) {
+			GameRegistry.registerTileEntity(TileEntityTestInstance.class, Utils.getUnlocalisedName("test_instance_block"));
 		}
 		if (ConfigBlocksItems.enableMobHeads) {
 			GameRegistry.registerTileEntity(TileEntityMobHead.class, Utils.getUnlocalisedName("mob_head"));

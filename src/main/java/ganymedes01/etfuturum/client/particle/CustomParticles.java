@@ -203,7 +203,11 @@ public class CustomParticles {
 	 * A flame of the normal size, but half as big.
 	 */
 	public static EntityFX spawnSmallFlame(World world, double x, double y, double z) {
-		EntityFX particle = new EntityFlameFX(world, x, y, z, 0, 0, 0);
+		return spawnSmallFlame(world, x, y, z, 0, 0, 0);
+	}
+
+	public static EntityFX spawnSmallFlame(World world, double x, double y, double z, double mX, double mY, double mZ) {
+		EntityFX particle = new EntityFlameFX(world, x, y, z, mX, mY, mZ);
 		particle.multipleParticleScaleBy(0.5F);
 		return spawnParticle(world, particle);
 	}

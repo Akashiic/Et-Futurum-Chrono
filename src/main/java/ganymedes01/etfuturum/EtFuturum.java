@@ -76,6 +76,10 @@ import ganymedes01.etfuturum.network.AttackYawHandler;
 import ganymedes01.etfuturum.network.AttackYawMessage;
 import ganymedes01.etfuturum.network.BlackHeartParticlesHandler;
 import ganymedes01.etfuturum.network.BlackHeartParticlesMessage;
+import ganymedes01.etfuturum.network.BlockEditorOpenHandler;
+import ganymedes01.etfuturum.network.BlockEditorOpenMessage;
+import ganymedes01.etfuturum.network.BlockEditorUpdateHandler;
+import ganymedes01.etfuturum.network.BlockEditorUpdateMessage;
 import ganymedes01.etfuturum.network.BoatMoveHandler;
 import ganymedes01.etfuturum.network.BoatMoveMessage;
 import ganymedes01.etfuturum.network.ChestBoatOpenInventoryHandler;
@@ -323,6 +327,8 @@ public class EtFuturum {
 		networkWrapper.registerMessage(HangingSignOpenHandler.class, HangingSignOpenMessage.class, 9, Side.CLIENT);
 		networkWrapper.registerMessage(HangingSignUpdateHandler.class, HangingSignUpdateMessage.class, 10, Side.SERVER);
 		networkWrapper.registerMessage(LecternHandler.class, LecternMessage.class, 11, Side.SERVER);
+		networkWrapper.registerMessage(BlockEditorOpenHandler.class, BlockEditorOpenMessage.class, 12, Side.CLIENT);
+		networkWrapper.registerMessage(BlockEditorUpdateHandler.class, BlockEditorUpdateMessage.class, 13, Side.SERVER);
 
 		if (!Reference.SNAPSHOT_BUILD && !Reference.DEV_ENVIRONMENT) {
 			MCLibModules.updateCheckAPI.submitModTask(MOD_ID, Reference.VERSION_NUMBER, Reference.VERSION_URL);
@@ -1163,7 +1169,17 @@ public class EtFuturum {
 				"block.shelf.take_item", "block.sign.waxed_interact_fail", "entity.copper_golem_become_statue"}) {
 			config.addSoundEvent(ver, sound, "block");
 		}
-		for (String sound : new String[]{"item.book.put", "item.bucket.empty_powder_snow", "item.bucket.fill_powder_snow", "item.dye.use"}) {
+		for (String sound : new String[]{"block.creaking_heart.idle", "block.dried_ghast.ambient", "block.dried_ghast.ambient_water", "block.dried_ghast.place_in_water",
+				"block.dried_ghast.transition", "block.frogspawn.hatch", "block.sniffer_egg.crack", "block.sniffer_egg.hatch", "block.trial_spawner.ambient",
+				"block.trial_spawner.ambient_ominous", "block.trial_spawner.close_shutter", "block.trial_spawner.detect_player", "block.trial_spawner.eject_item",
+				"block.trial_spawner.ominous_activate", "block.trial_spawner.open_shutter", "block.trial_spawner.spawn_mob", "block.vault.activate",
+				"block.vault.ambient", "block.vault.close_shutter", "block.vault.deactivate", "block.vault.eject_item", "block.vault.insert_item",
+				"block.vault.insert_item_fail", "block.vault.open_shutter", "block.vault.reject_rewarded_player", "entity.turtle.egg_break",
+				"entity.turtle.egg_crack", "entity.turtle.egg_hatch"}) {
+			config.addSoundEvent(ver, sound, "block");
+		}
+		for (String sound : new String[]{"item.book.put", "item.bucket.empty_powder_snow", "item.bucket.fill_powder_snow", "item.dye.use", "item.brush.brushing.generic",
+				"item.brush.brushing.gravel", "item.brush.brushing.gravel.complete", "item.brush.brushing.sand", "item.brush.brushing.sand.complete", "item.ominous_bottle.dispose"}) {
 			config.addSoundEvent(ver, sound, "player");
 		}
 

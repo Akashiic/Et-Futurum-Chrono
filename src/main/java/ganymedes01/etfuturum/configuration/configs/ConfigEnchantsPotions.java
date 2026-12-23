@@ -14,6 +14,8 @@ public class ConfigEnchantsPotions extends ConfigBase {
 	public static int swiftSneakID;
 	public static int levitationID;
 	public static int conduitPowerID;
+	public static int badOmenID;
+	public static int trialOmenID;
 
 	static final String catEnchants = "enchantments";
 	static final String catPotions = "potions";
@@ -41,6 +43,8 @@ public class ConfigEnchantsPotions extends ConfigBase {
 		//potions
 		levitationID = getInt("levitationID", catPotions, 27, 0, Short.MAX_VALUE, "Since this is essential for Shulkers, this is tied to Shulkers being enabled instead of having its own option.");
 		conduitPowerID = getInt("conduitPowerID", catPotions, 28, 0, Short.MAX_VALUE, "Only used if conduits are enabled.");
+		badOmenID = getInt("badOmenID", catPotions, 29, 0, Short.MAX_VALUE, "Only used if trial chamber blocks are enabled.");
+		trialOmenID = getInt("trialOmenID", catPotions, 30, 0, Short.MAX_VALUE, "Only used if trial chamber blocks are enabled.");
 	}
 
 }

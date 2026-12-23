@@ -23,6 +23,7 @@ import ganymedes01.etfuturum.items.ItemCoopersMallet;
 import ganymedes01.etfuturum.items.ItemBarrelUpgrade;
 import ganymedes01.etfuturum.items.ItemBeetrootSeeds;
 import ganymedes01.etfuturum.items.ItemBeetrootSoup;
+import ganymedes01.etfuturum.items.ItemBrush;
 import ganymedes01.etfuturum.items.ItemChorusFruit;
 import ganymedes01.etfuturum.items.ItemDriedKelp;
 import ganymedes01.etfuturum.items.ItemEndCrystal;
@@ -32,6 +33,7 @@ import ganymedes01.etfuturum.items.ItemHoneyBottle;
 import ganymedes01.etfuturum.items.ItemLingeringPotion;
 import ganymedes01.etfuturum.items.ItemNetheriteIngot;
 import ganymedes01.etfuturum.items.ItemNewBoat;
+import ganymedes01.etfuturum.items.ItemOminousBottle;
 import ganymedes01.etfuturum.items.ItemPotterySherd;
 import ganymedes01.etfuturum.items.ItemPowderSnowBucket;
 import ganymedes01.etfuturum.items.ItemRabbitStew;
@@ -192,6 +194,10 @@ public enum ModItems {
 	DRIED_KELP(ConfigBlocksItems.enableKelp, new ItemDriedKelp()),
 	NAUTILUS_SHELL(ConfigBlocksItems.enableConduit, new BaseItem("nautilus_shell")),
 	HEART_OF_THE_SEA(ConfigBlocksItems.enableConduit, new BaseItem("heart_of_the_sea")),
+	BRUSH(ConfigBlocksItems.enableSuspiciousBlocks, new ItemBrush()),
+	TRIAL_KEY(ConfigBlocksItems.enableTrialChamberBlocks, new BaseItem("trial_key")),
+	OMINOUS_TRIAL_KEY(ConfigBlocksItems.enableTrialChamberBlocks, new BaseItem("ominous_trial_key")),
+	OMINOUS_BOTTLE(ConfigBlocksItems.enableTrialChamberBlocks, new ItemOminousBottle()),
 
 	//Debug Item
 	DEBUGGING_TOOL(Reference.DEV_ENVIRONMENT, new DebugTestItem());

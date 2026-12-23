@@ -172,6 +172,13 @@ public class ModSounds {
 	public static final SoundType soundPowderSnow = new CustomSound("powder_snow", true).setDisabledSound(Block.soundTypeSnow);
 	public static final SoundType soundScaffolding = new CustomSound("scaffolding", true).setDisabledSound(Block.soundTypeWood);
 	public static final SoundType soundCopperGolemStatue = new CustomSound("copper_golem_statue", true).setDisabledSound(Block.soundTypeMetal);
+	public static final SoundType soundFrogspawn = new CustomSound("frogspawn", true).setDisabledSound(Block.soundTypeGrass);
+	public static final SoundType soundDriedGhast = new CustomSound("dried_ghast", true).setDisabledSound(Block.soundTypeStone);
+	public static final SoundType soundSuspiciousSand = new CustomSound("suspicious_sand", true).setDisabledSound(Block.soundTypeSand);
+	public static final SoundType soundSuspiciousGravel = new CustomSound("suspicious_gravel", true).setDisabledSound(Block.soundTypeGravel);
+	public static final SoundType soundCreakingHeart = new CustomSound("creaking_heart", true).setDisabledSound(Block.soundTypeWood);
+	public static final SoundType soundTrialSpawner = new CustomSound("trial_spawner", true).setDisabledSound(Block.soundTypeMetal);
+	public static final SoundType soundVault = new CustomSound("vault", true).setDisabledSound(Block.soundTypeMetal);
 	public static final SoundType soundStrawBed = modern("straw_bed", Block.soundTypeGrass);
 	public static final SoundType soundPainting = new CustomSound("painting") {
 		@Override

@@ -30,7 +30,7 @@ public class BlockQuadModelRenderer extends BlockModelBase {
 
 	@Override
 	public void renderInventoryBlock(Block block, int meta, int modelID, RenderBlocks renderer) {
-		QuadModel model = ((IQuadModelBlock) block).getItemModel();
+		QuadModel model = ((IQuadModelBlock) block).getItemModel(meta);
 		if (model == null) {
 			return;
 		}

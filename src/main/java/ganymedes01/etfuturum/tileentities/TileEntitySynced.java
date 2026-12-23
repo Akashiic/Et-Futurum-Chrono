@@ -15,6 +15,8 @@ import net.minecraft.world.World;
  */
 public abstract class TileEntitySynced extends TileEntity {
 
+	private static final double EJECT_SPREAD = 0.0345D;
+
 	/**
 	 * Has to be called on the server after every change that is visible.
 	 */
@@ -36,6 +38,17 @@ public abstract class TileEntitySynced extends TileEntity {
 		EntityItem entity = new EntityItem(world, x, y, z, stack);
 		entity.delayBeforeCanPickup = 10;
 		world.spawnEntityInWorld(entity);
+	}
+
+	/**
+	 * Throws an item out of the top of the block.
+	 */
+	protected void ejectItem(ItemStack stack) {
+		EntityItem entity = new EntityItem(worldObj, xCoord + 0.5D, yCoord + 1.2D, zCoord + 0.5D, stack);
+		entity.motionX = worldObj.rand.nextGaussian() * EJECT_SPREAD;
+		entity.motionY = 0.2D + worldObj.rand.nextGaussian() * EJECT_SPREAD;
+		entity.motionZ = worldObj.rand.nextGaussian() * EJECT_SPREAD;
+		worldObj.spawnEntityInWorld(entity);
 	}
 
 	@Override
