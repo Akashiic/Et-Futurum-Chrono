@@ -235,7 +235,7 @@ public class ConfigFunctions extends ConfigBase {
 		shulkerBoxTooltipLines = getInt("shulkerBoxTooltipLines", catClient, 5, 0, Byte.MAX_VALUE, "The maximum amount of items a Shulker box can display on its tooltip. When the box has more stacks inside than this number, the rest of the stacks are displayed as \"And x more...\". Set to 0 to disable Shulker Box tooltips.");
 		enableGamemodeSwitcher = getBoolean("enableGamemodeSwitcher", catClient, true, "Enable the new F3+F4 gamemode switcher from 1.16+");
 		enableNewF3Behavior = getBoolean("enableNewF3Behavior", catClient, true, "Make F3 only show/hide info on release, and not if another key is pressed");
-		enableNewTextures = getBoolean("enableNewTextures", catClient, true, "Replace the vanilla block textures, and some item ones, with the ones of a modern version. The block textures are downloaded from Mojang the first time the game is opened (about 42 MB).");
+		enableNewTextures = getBoolean("enableNewTextures", catClient, true, "Replace the old block and item textures with the ones of a modern version. They are downloaded from Mojang the first time the game is opened (about 42 MB).");
 		enableLangReplacements = getBoolean("enableLangReplacements", catClient, true, "Replaces some lang keys with a more modern version, such as calling some old wood items \"oak\", calling beds \"Red Bed\", and so on. Full list of replaced keys can be seen in the mod jar at resources/resourcepacks/vanilla_overrides/assets/minecraft/lang");
 		inventoryBedModels = getBoolean("inventoryBedModels", catClient, true, "Render beds with a 3D inventory model instead of a 2D sprite.");
 

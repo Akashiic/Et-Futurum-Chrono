@@ -9,6 +9,7 @@ import java.awt.image.Raster;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.util.List;
 
 /**
  * Image operations used to make textures of newer Minecraft versions work in 1.7.10.
@@ -60,9 +61,12 @@ final class ModernTextureImage {
 		boolean rawGray = image.getColorModel().getColorSpace().getType() == ColorSpace.TYPE_GRAY
 				&& !(image.getColorModel() instanceof IndexColorModel) && image.getSampleModel().getSampleSize(0) == 8;
 		if (!rawGray) {
+			//Grayscale images with less than 8 bits are read as a palette with the right colors, but they lose their transparent color too
+			int transparentIndex = isGrayscale(png) && image.getColorModel() instanceof IndexColorModel ? findTransparentGray(png) : -1;
 			for (int y = 0; y < height; y++) {
 				for (int x = 0; x < width; x++) {
-					argb.setRGB(x, y, image.getRGB(x, y));
+					boolean transparent = transparentIndex >= 0 && image.getRaster().getSample(x, y, 0) == transparentIndex;
+					argb.setRGB(x, y, transparent ? 0 : image.getRGB(x, y));
 				}
 			}
 			return argb;
@@ -125,6 +129,19 @@ final class ModernTextureImage {
 			}
 		}
 		return rotated;
+	}
+
+	/**
+	 * Puts images of the same size one below the other, which is how the frames of an animated texture are stored.
+	 */
+	static BufferedImage joinVertically(List<BufferedImage> images) {
+		int width = images.get(0).getWidth();
+		int height = images.get(0).getHeight();
+		BufferedImage joined = new BufferedImage(width, height * images.size(), BufferedImage.TYPE_INT_ARGB);
+		for (int i = 0; i < images.size(); i++) {
+			joined.setRGB(0, height * i, width, height, images.get(i).getRGB(0, 0, width, height, null, 0, width), 0, width);
+		}
+		return joined;
 	}
 
 	static void tint(BufferedImage image, int color) {

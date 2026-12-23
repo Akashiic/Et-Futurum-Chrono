@@ -1,0 +1,108 @@
+package ganymedes01.etfuturum.client;
+
+import com.google.common.collect.ImmutableMap;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.texture.IIconRegister;
+import net.minecraft.client.resources.IResourceManager;
+import net.minecraft.entity.EntityList;
+import net.minecraft.util.IIcon;
+import net.minecraft.util.ResourceLocation;
+import org.apache.commons.io.IOUtils;
+
+import java.io.IOException;
+import java.io.InputStream;
+import java.util.HashMap;
+import java.util.Map;
+
+/**
+ * Icons of the spawn eggs. In newer versions each mob has its own egg texture, instead of all of them sharing one that is tinted. The
+ * eggs of mobs which are not here (such as the ones of other mods) keep the old look.
+ */
+public final class ModernSpawnEggs {
+
+	private static final String TEXTURE_SUFFIX = "_spawn_egg";
+
+	/** Name of each mob in {@link EntityList}, and in the texture of its egg. */
+	private static final Map<String, String> TEXTURES = ImmutableMap.<String, String>builder()
+			.put("Bat", "bat")
+			.put("Blaze", "blaze")
+			.put("CaveSpider", "cave_spider")
+			.put("Chicken", "chicken")
+			.put("Cow", "cow")
+			.put("Creeper", "creeper")
+			.put("Enderman", "enderman")
+			.put("EntityHorse", "horse")
+			.put("Ghast", "ghast")
+			.put("LavaSlime", "magma_cube")
+			.put("MushroomCow", "mooshroom")
+			.put("Ozelot", "ocelot")
+			.put("Pig", "pig")
+			.put("PigZombie", "zombified_piglin")
+			.put("Sheep", "sheep")
+			.put("Silverfish", "silverfish")
+			.put("Skeleton", "skeleton")
+			.put("Slime", "slime")
+			.put("Spider", "spider")
+			.put("Squid", "squid")
+			.put("Villager", "villager")
+			.put("Witch", "witch")
+			.put("Wolf", "wolf")
+			.put("Zombie", "zombie")
+			.put("etfuturum.bee", "bee")
+			.put("etfuturum.endermite", "endermite")
+			.put("etfuturum.fox", "fox")
+			.put("etfuturum.husk", "husk")
+			.put("etfuturum.rabbit", "rabbit")
+			.put("etfuturum.shulker", "shulker")
+			.put("etfuturum.stray", "stray")
+			.put("etfuturum.villager_zombie", "zombie_villager")
+			.build();
+
+	private static final Map<String, IIcon> ICONS = new HashMap<>();
+
+	private ModernSpawnEggs() {
+	}
+
+	public static void registerIcons(IIconRegister register) {
+		ICONS.clear();
+		IResourceManager resources = Minecraft.getMinecraft().getResourceManager();
+		if (isOldEggReplaced(resources)) {
+			return;
+		}
+		for (Map.Entry<String, String> entry : TEXTURES.entrySet()) {
+			String texture = entry.getValue() + TEXTURE_SUFFIX;
+			//They are missing when the newer textures could not be downloaded
+			if (exists(resources, texture)) {
+				ICONS.put(entry.getKey(), register.registerIcon(texture));
+			}
+		}
+	}
+
+	/**
+	 * Returns the icon of the egg with this damage value, or null if it has to look like in 1.7.10.
+	 */
+	public static IIcon getIcon(int damage) {
+		return ICONS.isEmpty() ? null : ICONS.get(EntityList.getStringFromID(damage));
+	}
+
+	/**
+	 * Resource packs made for 1.7.10 only have the shared texture. If one of them changes it, its eggs are kept.
+	 */
+	private static boolean isOldEggReplaced(IResourceManager resources) {
+		ResourceLocation oldEgg = new ResourceLocation("textures/items/spawn_egg.png");
+		try (InputStream used = resources.getResource(oldEgg).getInputStream(); InputStream vanilla = ModernBlockTexturesResourcePack.openVanilla(oldEgg)) {
+			return !IOUtils.contentEquals(used, vanilla);
+		} catch (IOException e) {
+			return false;
+		}
+	}
+
+	private static boolean exists(IResourceManager resources, String texture) {
+		try {
+			resources.getResource(new ResourceLocation("textures/items/" + texture + ".png")).getInputStream().close();
+			return true;
+		} catch (IOException e) {
+			return false;
+		}
+	}
+}
