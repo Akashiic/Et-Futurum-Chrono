@@ -568,6 +568,7 @@ tile.etfuturum.copper_bulb.name=Copper Bulb
 tile.etfuturum.exposed_copper_bulb.name=Exposed Copper Bulb
 tile.etfuturum.weathered_copper_bulb.name=Weathered Copper Bulb
 tile.etfuturum.oxidized_copper_bulb.name=Oxidized Copper Bulb
+tile.etfuturum.lightning_rod.name=Lightning Rod
 tile.etfuturum.cut_copper_stairs.name=Cut Copper Stairs
 tile.etfuturum.exposed_cut_copper_stairs.name=Exposed Cut Copper Stairs
 tile.etfuturum.weathered_cut_copper_stairs.name=Weathered Cut Copper Stairs

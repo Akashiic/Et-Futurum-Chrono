@@ -6,23 +6,29 @@ import ganymedes01.etfuturum.EtFuturum;
 import ganymedes01.etfuturum.client.sound.ModSounds;
 import ganymedes01.etfuturum.core.utils.Utils;
 import ganymedes01.etfuturum.lib.RenderIDs;
+import ganymedes01.etfuturum.world.generate.decorate.WorldGenAzaleaTree;
 import net.minecraft.block.BlockBush;
+import net.minecraft.block.IGrowable;
 import net.minecraft.block.material.MapColor;
 import net.minecraft.block.material.Material;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.Entity;
+import net.minecraft.init.Blocks;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.IIcon;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
+import net.minecraft.world.gen.feature.WorldGenAbstractTree;
 import net.minecraftforge.common.EnumPlantType;
+import net.minecraftforge.event.terraingen.TerrainGen;
 
 import java.util.List;
+import java.util.Random;
 
-public class BlockAzalea extends BlockBush implements ISubBlocksBlock {
+public class BlockAzalea extends BlockBush implements ISubBlocksBlock, IGrowable {
 
 	public IIcon[] sideIcons;
 	public IIcon[] topIcons;
@@ -39,6 +45,39 @@ public class BlockAzalea extends BlockBush implements ISubBlocksBlock {
 		setBlockTextureName("azalea");
 		setCreativeTab(EtFuturum.creativeTabBlocks);
 		setBlockBounds(0, 0, 0, 1, 1, 1);
+	}
+
+	private static final WorldGenAbstractTree tree = new WorldGenAzaleaTree(true);
+
+	/**
+	 * MCP name: {@code canFertilize}
+	 */
+	@Override
+	public boolean func_149851_a(World world, int x, int y, int z, boolean isClient) {
+		return !world.getBlock(x, y + 1, z).getMaterial().isLiquid();
+	}
+
+	/**
+	 * MCP name: {@code shouldFertilize}
+	 */
+	@Override
+	public boolean func_149852_a(World world, Random rand, int x, int y, int z) {
+		return rand.nextFloat() < 0.45F;
+	}
+
+	/**
+	 * MCP name: {@code fertilize}
+	 */
+	@Override
+	public void func_149853_b(World world, Random rand, int x, int y, int z) {
+		if (!TerrainGen.saplingGrowTree(world, rand, x, y, z)) {
+			return;
+		}
+		int meta = world.getBlockMetadata(x, y, z);
+		world.setBlock(x, y, z, Blocks.air, 0, 4);
+		if (!tree.generate(world, rand, x, y, z)) {
+			world.setBlock(x, y, z, this, meta, 4);
+		}
 	}
 
 	@Override

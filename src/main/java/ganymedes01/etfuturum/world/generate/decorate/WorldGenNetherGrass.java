@@ -1,6 +1,7 @@
 package ganymedes01.etfuturum.world.generate.decorate;
 
 import ganymedes01.etfuturum.ModBlocks;
+import ganymedes01.etfuturum.configuration.configs.ConfigExperiments;
 import net.minecraft.block.Block;
 import net.minecraft.world.World;
 import net.minecraft.world.gen.feature.WorldGenerator;
@@ -33,7 +34,7 @@ public class WorldGenNetherGrass extends WorldGenerator {
 				meta = 0;
 				if (rand.nextInt(32) == 0) {
 					grass = ModBlocks.NETHER_FUNGUS.get();
-					if (rand.nextInt(16) == 0) {
+					if (ConfigExperiments.enableWarpedBlocks && rand.nextInt(16) == 0) {
 						meta = 1;
 					}
 				} else {
@@ -43,7 +44,7 @@ public class WorldGenNetherGrass extends WorldGenerator {
 				meta = 1;
 				if (rand.nextInt(32) == 0) {
 					grass = ModBlocks.NETHER_FUNGUS.get();
-					if (rand.nextInt(16) == 0) {
+					if (ConfigExperiments.enableCrimsonBlocks && rand.nextInt(16) == 0) {
 						meta = 0;
 					}
 				} else {
@@ -52,7 +53,7 @@ public class WorldGenNetherGrass extends WorldGenerator {
 						meta = 0;
 					} else {
 						grass = ModBlocks.NETHER_ROOTS.get();
-						if (rand.nextInt(32) == 0) {
+						if (ConfigExperiments.enableCrimsonBlocks && rand.nextInt(32) == 0) {
 							meta = 0;
 						}
 					}

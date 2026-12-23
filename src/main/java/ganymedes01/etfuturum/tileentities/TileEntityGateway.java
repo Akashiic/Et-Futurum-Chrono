@@ -10,6 +10,7 @@ import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.item.EntityEnderPearl;
 import net.minecraft.init.Blocks;
 import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.network.NetworkManager;
 import net.minecraft.network.Packet;
 import net.minecraft.network.play.server.S35PacketUpdateTileEntity;
 import net.minecraft.tileentity.TileEntity;
@@ -94,7 +95,9 @@ public class TileEntityGateway extends TileEntity {
 					pearl.setPosition(xCoord + .5D, yCoord + .5D, zCoord + .5D);
 					pearl.setDead();
 				}
-				this.teleportEntity(entity);
+				if (entity != null) {
+					this.teleportEntity(entity);
+				}
 			}
 		}
 
@@ -122,6 +125,11 @@ public class TileEntityGateway extends TileEntity {
 	@Override
 	public Packet getDescriptionPacket() {
 		return new S35PacketUpdateTileEntity(xCoord, yCoord, zCoord, 8, this.getUpdateTag());
+	}
+
+	@Override
+	public void onDataPacket(NetworkManager net, S35PacketUpdateTileEntity packet) {
+		this.readFromNBT(packet.func_148857_g());
 	}
 
 	public NBTTagCompound getUpdateTag() {
@@ -250,7 +258,7 @@ public class TileEntityGateway extends TileEntity {
 						double dis1 = x + 0.5D;
 						double dis2 = y + 0.5D;
 						double dis3 = z + 0.5D;
-						double d1 = dis1 * dis1 + dis1 * dis2 + dis3 * dis3;
+						double d1 = dis1 * dis1 + dis2 * dis2 + dis3 * dis3;
 
 						if (blockpos2 == null || d1 < d0) {
 							blockpos2 = new BlockPos(x, y, z);

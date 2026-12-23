@@ -1039,6 +1039,7 @@ public class ModRecipes {
 		}
 
 		addSmelting(ModBlocks.COPPER_ORE.newItemStack(), ModItems.COPPER_INGOT.newItemStack(), .7F);
+		addShapedRecipe(ModBlocks.LIGHTNING_ROD.newItemStack(), "x", "x", "x", 'x', "ingotCopper");
 
 		//Copper block to cut copper block
 		addShapedRecipe(ModBlocks.COPPER_BLOCK.newItemStack(4, 4), "xx", "xx", 'x', ModBlocks.COPPER_BLOCK.newItemStack());
@@ -1261,6 +1262,10 @@ public class ModRecipes {
 		addShapedRecipe(ModBlocks.MUD_BRICK_WALL.newItemStack(6, 0), "xxx", "xxx", 'x', ModBlocks.PACKED_MUD.newItemStack(1, 1));
 
 		addShapedRecipe(ModBlocks.MOSS_BLOCK.newItemStack(1, 0), "xxx", "xyx", "xxx", 'x', new ItemStack(Blocks.vine, 1), 'y', new ItemStack(Blocks.dirt, 1));
+
+		addShapedRecipe(ModBlocks.MOSS_CARPET.newItemStack(3), "xx", 'x', ModBlocks.MOSS_BLOCK.newItemStack());
+
+		addShapedRecipe(ModBlocks.DRIPSTONE_BLOCK.newItemStack(), "xx", "xx", 'x', ModBlocks.POINTED_DRIPSTONE.newItemStack());
 
 		for (int i = 0; i < getStewFlowers().size(); i++) {
 			ItemStack stew = ModItems.SUSPICIOUS_STEW.newItemStack();

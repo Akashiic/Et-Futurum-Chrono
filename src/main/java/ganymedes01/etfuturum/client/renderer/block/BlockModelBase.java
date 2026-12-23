@@ -223,6 +223,19 @@ public abstract class BlockModelBase implements ISimpleBlockRenderingHandler {
 	}
 
 	/**
+	 * Draws a quad whose coordinates are all given in pixels.
+	 *
+	 * @param vertices The X, Y and Z coordinates of four vertices, starting at the top left corner of the texture and going counterclockwise
+	 */
+	protected static void renderPixelQuad(IIcon icon, double x, double y, double z, double startU, double startV, double endU, double endV, double... vertices) {
+		final Tessellator tessellator = Tessellator.instance;
+		for (int i = 0; i < 4; i++) {
+			tessellator.addVertexWithUV(x + vertices[i * 3] / 16.0D, y + vertices[i * 3 + 1] / 16.0D, z + vertices[i * 3 + 2] / 16.0D,
+					icon.getInterpolatedU(i < 2 ? startU : endU), icon.getInterpolatedV(i == 0 || i == 3 ? startV : endV));
+		}
+	}
+
+	/**
 	 * Renders the YNeg face with proper shading like renderStandardBlock.
 	 */
 	public void renderFaceYNeg(RenderBlocks renderer, Block block, double dx, double dy, double dz) {

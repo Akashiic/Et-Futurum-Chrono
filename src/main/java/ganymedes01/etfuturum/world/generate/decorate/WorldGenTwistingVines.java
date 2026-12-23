@@ -10,28 +10,34 @@ import net.minecraft.world.gen.feature.WorldGenerator;
 import java.util.Random;
 
 public class WorldGenTwistingVines extends WorldGenerator {
+
+	private final int spreadWidth;
+	private final int spreadHeight;
+	private final int maxHeight;
+
+	public WorldGenTwistingVines() {
+		this(8, 4, 8);
+	}
+
+	public WorldGenTwistingVines(int spreadWidth, int spreadHeight, int maxHeight) {
+		this.spreadWidth = spreadWidth;
+		this.spreadHeight = spreadHeight;
+		this.maxHeight = maxHeight;
+	}
+
 	@Override
 	public boolean generate(World world, Random rand, int x, int y, int z) {
 		if (isInvalidPlacementLocation(world, x, y, z)) {
 			return false;
 		} else {
-			int spreadWidth = 8;
-			int spreadHeight = 4;
-			int maxHeight = 8;
-
 			for (int l = 0; l < spreadWidth * spreadWidth; ++l) {
 				int xOff = x + MathHelper.getRandomIntegerInRange(rand, -spreadWidth, spreadWidth);
 				int yOff = y + MathHelper.getRandomIntegerInRange(rand, -spreadHeight, spreadHeight);
 				int zOff = z + MathHelper.getRandomIntegerInRange(rand, -spreadWidth, spreadWidth);
 
-				do {
+				while (yOff > 1 && world.isAirBlock(xOff, yOff - 1, zOff)) {
 					yOff--;
-					if (yOff > 0) {
-						break;
-					}
-				} while (world.isAirBlock(xOff, yOff + 1, zOff));
-
-				yOff++;
+				}
 
 				if (/*findFirstAirBlockAboveGround(world, x, y, z) this was moved to above && */!isInvalidPlacementLocation(world, xOff, yOff, zOff)) {
 					int i1 = MathHelper.getRandomIntegerInRange(rand, 1, maxHeight);

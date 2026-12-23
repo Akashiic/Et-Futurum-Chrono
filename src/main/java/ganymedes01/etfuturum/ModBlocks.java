@@ -74,6 +74,7 @@ import ganymedes01.etfuturum.blocks.BlockFrostedIce;
 import ganymedes01.etfuturum.blocks.BlockGildedBlackstone;
 import ganymedes01.etfuturum.blocks.BlockGlazedTerracotta;
 import ganymedes01.etfuturum.blocks.BlockGlowLichen;
+import ganymedes01.etfuturum.blocks.BlockHangingPropagule;
 import ganymedes01.etfuturum.blocks.BlockHoney;
 import ganymedes01.etfuturum.blocks.BlockInfestedDeepslate;
 import ganymedes01.etfuturum.blocks.BlockInvertedDaylightDetector;
@@ -312,7 +313,7 @@ public enum ModBlocks {
 	COPPER_GRATE(ConfigBlocksItems.enableCopper, new BlockCopperGrate()),
 	COPPER_BULB(ConfigBlocksItems.enableCopper, new BlockCopperBulb(false)),
 	POWERED_COPPER_BULB(ConfigBlocksItems.enableCopper, new BlockCopperBulb(true), null),
-	LIGHTNING_ROD(ConfigExperiments.enableLightningRod, new BlockLightningRod()),
+	LIGHTNING_ROD(ConfigExperiments.enableLightningRod, new BlockLightningRod("lightning_rod")),
 	DEEPSLATE(ConfigBlocksItems.enableDeepslate, new BlockDeepslate()),
 	COBBLED_DEEPSLATE(ConfigBlocksItems.enableDeepslate, new BaseBlock(Material.rock).setNames("cobbled_deepslate")
 			.setBlockSound(ModSounds.soundDeepslate).setHardness(ConfigFunctions.useStoneHardnessForDeepslate ? 2.0f : 3.5f).setResistance(6).setCreativeTab(EtFuturum.creativeTabBlocks)),
@@ -697,7 +698,7 @@ public enum ModBlocks {
 	NETHER_ROOTS(ConfigExperiments.enableCrimsonBlocks || ConfigExperiments.enableWarpedBlocks, new BlockNetherRoots(), BaseSubtypesPotableItemBlock.class),
 	NETHER_FUNGUS(ConfigExperiments.enableCrimsonBlocks || ConfigExperiments.enableWarpedBlocks, new BlockNetherFungus(), BaseSubtypesPotableItemBlock.class),
 	NETHER_SPROUTS(ConfigExperiments.enableWarpedBlocks, new BlockNetherSprouts()),
-	NETHER_WART(ConfigBlocksItems.enableNetherwartBlock || ConfigExperiments.enableWarpedBlocks, new BlockNetherwart()),
+	NETHER_WART(ConfigBlocksItems.enableNetherwartBlock || ConfigExperiments.enableCrimsonBlocks || ConfigExperiments.enableWarpedBlocks, new BlockNetherwart()),
 	NYLIUM(ConfigExperiments.enableCrimsonBlocks || ConfigExperiments.enableWarpedBlocks, new BlockNylium()),
 	WEEPING_VINES(ConfigExperiments.enableCrimsonBlocks, new BlockWeepingVines()),
 	TWISTING_VINES(ConfigExperiments.enableWarpedBlocks, new BlockTwistingVines()),
@@ -1070,7 +1071,8 @@ public enum ModBlocks {
 	DEEPSLATE_DQ_ORE(Utils.enableModdedDeepslateOres(ModsList.DRAGON_QUEST), new BlockDeepslateDragonQuestOre()),
 	GLOW_LICHEN(ConfigBlocksItems.enableGlowLichen, new BlockGlowLichen(), ItemBlockGlowLichen.class),
 	CAVE_VINE_PLANT(ConfigBlocksItems.enableGlowBerries, new BlockCaveVinesPlant()),
-	CAVE_VINE(ConfigBlocksItems.enableGlowBerries, new BlockCaveVines())
+	CAVE_VINE(ConfigBlocksItems.enableGlowBerries, new BlockCaveVines()),
+	HANGING_PROPAGULE(ConfigExperiments.enableMangroveBlocks, new BlockHangingPropagule(), null)
 	;
 
 	public static final ModBlocks[] DOORS = new ModBlocks[]{DOOR_SPRUCE, DOOR_BIRCH, DOOR_JUNGLE, DOOR_ACACIA, DOOR_DARK_OAK, CRIMSON_DOOR, WARPED_DOOR, MANGROVE_DOOR, CHERRY_DOOR, BAMBOO_DOOR, PALE_OAK_DOOR, POPLAR_DOOR};

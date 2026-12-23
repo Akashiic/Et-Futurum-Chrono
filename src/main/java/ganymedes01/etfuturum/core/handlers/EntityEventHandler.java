@@ -2,11 +2,14 @@ package ganymedes01.etfuturum.core.handlers;
 
 import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
+import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.ModItems;
 import ganymedes01.etfuturum.configuration.configs.ConfigBlocksItems;
 import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
 import ganymedes01.etfuturum.storage.EtFuturumPlayer;
+import ganymedes01.etfuturum.world.end.gen.WorldGenEndGateway;
 import net.minecraft.entity.IEntityOwnable;
+import net.minecraft.entity.boss.EntityDragon;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.monster.EntityGhast;
 import net.minecraft.entity.monster.EntityZombie;
@@ -16,6 +19,7 @@ import net.minecraft.entity.passive.EntityWolf;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.world.WorldProviderEnd;
 import net.minecraftforge.event.entity.EntityEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
@@ -65,6 +69,13 @@ public final class EntityEventHandler {
 		);
 		drop.delayBeforeCanPickup = 10;
 		zombie.worldObj.spawnEntityInWorld(drop);
+	}
+
+	@SubscribeEvent
+	public void onDragonDeath(LivingDeathEvent event) {
+		if (ModBlocks.END_GATEWAY.isEnabled() && event.entity instanceof EntityDragon && !event.entity.worldObj.isRemote && event.entity.worldObj.provider instanceof WorldProviderEnd) {
+			WorldGenEndGateway.generateNextInRing(event.entity.worldObj);
+		}
 	}
 
 	@SubscribeEvent
