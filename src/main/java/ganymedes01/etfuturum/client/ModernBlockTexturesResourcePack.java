@@ -31,8 +31,8 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * Takes textures from a newer Minecraft version, for two uses: to replace the vanilla block textures, as listed in
- * assets/etfuturum/modern_block_textures.txt, and for the blocks that were added by that version, as listed in
+ * Takes textures from a newer Minecraft version, for two uses: to replace the old block and item textures, as listed in
+ * assets/etfuturum/modern_block_textures.txt and modern_item_textures.txt, and for the blocks that were added by that version, as listed in
  * assets/etfuturum/new_block_textures.txt.
  *
  * <p>The new textures are not in the mod: AssetDirector downloads the game jar from Mojang, and they are read from it. To get them from
@@ -44,14 +44,20 @@ import java.util.Set;
 public class ModernBlockTexturesResourcePack implements IResourcePack {
 
 	private static final String VANILLA_OVERRIDES_FILE = "/assets/etfuturum/modern_block_textures.txt";
+	private static final String ITEM_OVERRIDES_FILE = "/assets/etfuturum/modern_item_textures.txt";
 	private static final String NEW_BLOCKS_FILE = "/assets/etfuturum/new_block_textures.txt";
 	private static final String TEXTURES_FOLDER = "textures/";
 	// A texture must never have the same path in both versions. AssetDirector looks for the path it is given in the other packs as well, this
 	// one included.
 	private static final String VANILLA_FOLDER = "blocks/";
 	private static final String MODERN_FOLDER = "block/";
+	private static final String VANILLA_ITEM_FOLDER = "items/";
+	private static final String MODERN_ITEM_FOLDER = "item/";
 	private static final String TEXTURE_SUFFIX = ".png";
 	private static final String ANIMATION_SUFFIX = ".png.mcmeta";
+
+	/** For the textures joined from many, which have no .mcmeta. It makes the game play all of their frames. */
+	private static final byte[] JOINED_FRAMES_ANIMATION = "{\"animation\": {}}".getBytes(StandardCharsets.UTF_8);
 
 	private final Map<String, List<Layer>> overrides;
 
@@ -71,10 +77,12 @@ public class ModernBlockTexturesResourcePack implements IResourcePack {
 			return false;
 		}
 		if (resLoc.getResourcePath().endsWith(ANIMATION_SUFFIX)) {
-			return layers.get(0).has("animated") && modernExists(layers.get(0).texture + ANIMATION_SUFFIX);
+			Layer layer = layers.get(0);
+			return layer.frames > 0 ? modernExists(layer.getFrame(0) + TEXTURE_SUFFIX)
+					: layer.has("animated") && modernExists(layer.texture + ANIMATION_SUFFIX);
 		}
 		for (Layer layer : layers) {
-			if (!modernExists(layer.texture + TEXTURE_SUFFIX)) {
+			if (!modernExists((layer.frames > 0 ? layer.getFrame(0) : layer.texture) + TEXTURE_SUFFIX)) {
 				return false;
 			}
 		}
@@ -88,7 +96,8 @@ public class ModernBlockTexturesResourcePack implements IResourcePack {
 			throw new FileNotFoundException(resLoc.toString());
 		}
 		if (resLoc.getResourcePath().endsWith(ANIMATION_SUFFIX)) {
-			return openModern(layers.get(0).texture + ANIMATION_SUFFIX);
+			Layer layer = layers.get(0);
+			return layer.frames > 0 ? new ByteArrayInputStream(JOINED_FRAMES_ANIMATION) : openModern(layer.texture + ANIMATION_SUFFIX);
 		}
 		return new ByteArrayInputStream(createTexture(resLoc, layers));
 	}
@@ -105,14 +114,17 @@ public class ModernBlockTexturesResourcePack implements IResourcePack {
 	private static byte[] createTexture(ResourceLocation resLoc, List<Layer> layers) throws IOException {
 		BufferedImage result = null;
 		for (Layer layer : layers) {
-			byte[] data;
-			try (InputStream stream = openModern(layer.texture + TEXTURE_SUFFIX)) {
-				data = IOUtils.toByteArray(stream);
+			BufferedImage image;
+			if (layer.frames > 0) {
+				image = joinFrames(layer);
+			} else {
+				byte[] data = readModern(layer.texture);
+				if (layers.size() == 1 && !layer.changesImage() && !ModernTextureImage.isGrayscale(data)) {
+					return data;
+				}
+				image = ModernTextureImage.read(data);
 			}
-			if (layers.size() == 1 && !layer.changesImage() && !ModernTextureImage.isGrayscale(data)) {
-				return data;
-			}
-			BufferedImage image = adapt(resLoc, layer, ModernTextureImage.read(data));
+			image = adapt(resLoc, layer, image);
 			if (result == null) {
 				result = image;
 			} else {
@@ -120,6 +132,20 @@ public class ModernBlockTexturesResourcePack implements IResourcePack {
 			}
 		}
 		return ModernTextureImage.write(result);
+	}
+
+	private static byte[] readModern(String texture) throws IOException {
+		try (InputStream stream = openModern(texture + TEXTURE_SUFFIX)) {
+			return IOUtils.toByteArray(stream);
+		}
+	}
+
+	private static BufferedImage joinFrames(Layer layer) throws IOException {
+		List<BufferedImage> frames = new ArrayList<>();
+		for (int i = 0; i < layer.frames; i++) {
+			frames.add(ModernTextureImage.read(readModern(layer.getFrame(i))));
+		}
+		return ModernTextureImage.joinVertically(frames);
 	}
 
 	private static BufferedImage adapt(ResourceLocation resLoc, Layer layer, BufferedImage image) throws IOException {
@@ -143,7 +169,9 @@ public class ModernBlockTexturesResourcePack implements IResourcePack {
 					ModernTextureImage.clearOutside(image, readVanilla(resLoc));
 					break;
 				default:
-					ModernTextureImage.tint(image, layer.tint);
+					if (adaptation.startsWith(Layer.TINT_PREFIX)) {
+						ModernTextureImage.tint(image, layer.tint);
+					}
 			}
 		}
 		return image;
@@ -166,11 +194,18 @@ public class ModernBlockTexturesResourcePack implements IResourcePack {
 	}
 
 	private static BufferedImage readVanilla(ResourceLocation resLoc) throws IOException {
+		try (InputStream stream = openVanilla(resLoc)) {
+			return ModernTextureImage.read(IOUtils.toByteArray(stream));
+		}
+	}
+
+	/**
+	 * Opens a resource of 1.7.10 itself, even if a resource pack replaces it.
+	 */
+	static InputStream openVanilla(ResourceLocation resLoc) throws IOException {
 		for (Object pack : Minecraft.getMinecraft().defaultResourcePacks) {
 			if (pack instanceof DefaultResourcePack) {
-				try (InputStream stream = ((DefaultResourcePack) pack).getInputStream(resLoc)) {
-					return ModernTextureImage.read(IOUtils.toByteArray(stream));
-				}
+				return ((DefaultResourcePack) pack).getInputStream(resLoc);
 			}
 		}
 		throw new FileNotFoundException(resLoc.toString());
@@ -180,7 +215,7 @@ public class ModernBlockTexturesResourcePack implements IResourcePack {
 		return name.contains("/") ? name : defaultFolder + name;
 	}
 
-	private static void readOverrides(String file, Map<String, List<Layer>> overrides) throws IOException {
+	private static void readOverrides(String file, String oldFolder, String modernFolder, Map<String, List<Layer>> overrides) throws IOException {
 		try (BufferedReader reader = new BufferedReader(new InputStreamReader(
 				ModernBlockTexturesResourcePack.class.getResourceAsStream(file), StandardCharsets.UTF_8))) {
 			String line;
@@ -192,9 +227,9 @@ public class ModernBlockTexturesResourcePack implements IResourcePack {
 				String[] nameAndLayers = line.split("\\s*=\\s*", 2);
 				List<Layer> layers = new ArrayList<>();
 				for (String layer : nameAndLayers[1].split("\\s*\\+\\s*")) {
-					layers.add(new Layer(layer.split("\\s+")));
+					layers.add(new Layer(layer.split("\\s+"), modernFolder));
 				}
-				overrides.put(withFolder(nameAndLayers[0], VANILLA_FOLDER), layers);
+				overrides.put(withFolder(nameAndLayers[0], oldFolder), layers);
 			}
 		}
 	}
@@ -211,7 +246,7 @@ public class ModernBlockTexturesResourcePack implements IResourcePack {
 
 	@Override
 	public String getPackName() {
-		return "Et Futurum Requiem block textures from Minecraft " + Reference.MODERN_TEXTURES_VERSION;
+		return "Et Futurum Requiem textures from Minecraft " + Reference.MODERN_TEXTURES_VERSION;
 	}
 
 	@SuppressWarnings("unchecked")
@@ -220,13 +255,14 @@ public class ModernBlockTexturesResourcePack implements IResourcePack {
 			Map<String, List<Layer>> overrides = new HashMap<>();
 			try {
 				if (ConfigFunctions.enableNewTextures) {
-					readOverrides(VANILLA_OVERRIDES_FILE, overrides);
+					readOverrides(VANILLA_OVERRIDES_FILE, VANILLA_FOLDER, MODERN_FOLDER, overrides);
+					readOverrides(ITEM_OVERRIDES_FILE, VANILLA_ITEM_FOLDER, MODERN_ITEM_FOLDER, overrides);
 				}
 				if (ConfigBlocksItems.needsModernTextures) {
-					readOverrides(NEW_BLOCKS_FILE, overrides);
+					readOverrides(NEW_BLOCKS_FILE, VANILLA_FOLDER, MODERN_FOLDER, overrides);
 				}
 			} catch (IOException e) {
-				Logger.error("Could not read the lists of block textures, the old ones will be used and the new blocks will have none: " + e);
+				Logger.error("Could not read the lists of textures, the old ones will be used and the new blocks will have none: " + e);
 				return;
 			}
 			IResourcePack resourcePack = new ModernBlockTexturesResourcePack(overrides);
@@ -241,23 +277,34 @@ public class ModernBlockTexturesResourcePack implements IResourcePack {
 	private static class Layer {
 
 		private static final String TINT_PREFIX = "tint=";
+		private static final String FRAMES_PREFIX = "frames=";
 
 		final String texture;
 		final List<String> adaptations;
 		final int tint;
+		/** Amount of textures to join, or 0 if this is only one texture. */
+		final int frames;
 
-		Layer(String[] words) {
-			texture = withFolder(words[0], MODERN_FOLDER);
+		Layer(String[] words, String defaultFolder) {
+			texture = withFolder(words[0], defaultFolder);
 			adaptations = Arrays.asList(words).subList(1, words.length);
 			int tint = 0xFFFFFF;
+			int frames = 0;
 			for (String adaptation : adaptations) {
 				if (adaptation.startsWith(TINT_PREFIX)) {
 					tint = Integer.parseInt(adaptation.substring(TINT_PREFIX.length()), 16);
+				} else if (adaptation.startsWith(FRAMES_PREFIX)) {
+					frames = Integer.parseInt(adaptation.substring(FRAMES_PREFIX.length()));
 				} else if (!KNOWN_ADAPTATIONS.contains(adaptation)) {
 					throw new IllegalArgumentException("Unknown texture adaptation: " + adaptation);
 				}
 			}
 			this.tint = tint;
+			this.frames = frames;
+		}
+
+		String getFrame(int index) {
+			return texture + (index < 10 ? "0" : "") + index;
 		}
 
 		boolean has(String adaptation) {
