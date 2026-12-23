@@ -124,6 +124,11 @@ public class CustomParticles {
 		return spawnParticle(world, particle);
 	}
 
+	public static EntityFX spawnCopperFlame(World world, double x, double y, double z) {
+		EntityFX particle = new SoulFlameFX(world, x, y, z, 0, 0, 0, "textures/particles/copper_fire_flame.png");
+		return spawnParticle(world, particle);
+	}
+
 	public static EntityFX spawnBubbleColumnUp(World world, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
 		EntityFX particle = new BubbleColumnFX(world, x, y, z, xSpeed, ySpeed, zSpeed);
 		return spawnParticle(world, particle);

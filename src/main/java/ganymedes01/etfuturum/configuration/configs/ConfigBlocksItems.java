@@ -155,6 +155,29 @@ public class ConfigBlocksItems extends ConfigBase {
 
 	public static boolean woodVariants;
 
+	public static boolean enablePaleOakBlocks;
+	public static boolean enablePoplarBlocks;
+	public static boolean enableSulfur;
+	public static boolean enableCinnabar;
+	public static boolean enableResin;
+	public static boolean enableFroglights;
+	public static boolean enableRootedDirt;
+	public static boolean enablePaleMoss;
+	public static boolean enableUncarvedPumpkin;
+	public static boolean enableReinforcedDeepslate;
+	public static boolean enableInfestedDeepslate;
+	public static boolean enableChiseledSoulshale;
+	public static boolean enablePackedIceBricks;
+	public static boolean enableSnowBricks;
+	public static boolean enableWoolStairsAndSlabs;
+	public static boolean enableConcreteStairsAndSlabs;
+	public static boolean enableDriedKelpBlock;
+	public static boolean enableLodestone;
+	/**
+	 * True if any enabled block takes its textures from Reference.MODERN_TEXTURES_VERSION, even if the vanilla textures are not replaced.
+	 */
+	public static boolean needsModernTextures;
+
 	public static final String catBlockNatural = "natural blocks";
 	public static final String catBlockFunc = "function blocks";
 	public static final String catBlockMisc = "misc blocks";
@@ -238,8 +261,28 @@ public class ConfigBlocksItems extends ConfigBase {
 		enableCherryBlocks = getBoolean("enableCherryBlocks", catBlockNatural, true, "Enables cherry wood and all of its wood subtypes.");
 		enableBambooBlocks = getBoolean("enableBambooBlocks", catBlockNatural, true, "Enables bamboo wood and all of its wood subtypes, including the bamboo stalks themselves.");
 
+		//Blocks whose textures come from a newer version, see new_block_textures.txt
+		enablePaleOakBlocks = getBoolean("enablePaleOakBlocks", catBlockNatural, true, "Enables pale oak wood and all of its wood subtypes.");
+		enablePoplarBlocks = getBoolean("enablePoplarBlocks", catBlockNatural, true, "Enables poplar wood and all of its wood subtypes, with its red, orange and yellow leaves.");
+		enableSulfur = getBoolean("enableSulfur", catBlockNatural, true, "Enables sulfur and all of its subtypes.");
+		enableCinnabar = getBoolean("enableCinnabar", catBlockNatural, true, "Enables cinnabar and all of its subtypes.");
+		enableResin = getBoolean("enableResin", catBlockNatural, true, "Enables resin blocks and resin bricks.");
+		enableFroglights = getBoolean("enableFroglights", catBlockNatural, true, "");
+		enableRootedDirt = getBoolean("enableRootedDirt", catBlockNatural, true, "");
+		enablePaleMoss = getBoolean("enablePaleMoss", catBlockNatural, true, "");
+		enableUncarvedPumpkin = getBoolean("enableUncarvedPumpkin", catBlockNatural, true, "The pumpkin without a face. Shears carve it.");
+		enableReinforcedDeepslate = getBoolean("enableReinforcedDeepslate", catBlockNatural, true, "");
+		enableInfestedDeepslate = getBoolean("enableInfestedDeepslate", catBlockNatural, true, "Requires enableDeepslate.");
+		enableChiseledSoulshale = getBoolean("enableChiseledSoulshale", catBlockNatural, true, "");
+		enablePackedIceBricks = getBoolean("enablePackedIceBricks", catBlockMisc, true, "Also enables their stairs, slabs, walls and the chiseled packed ice.");
+		enableSnowBricks = getBoolean("enableSnowBricks", catBlockMisc, true, "Also enables their stairs, slabs and walls.");
+		enableWoolStairsAndSlabs = getBoolean("enableWoolStairsAndSlabs", catBlockMisc, true, "");
+		enableConcreteStairsAndSlabs = getBoolean("enableConcreteStairsAndSlabs", catBlockMisc, true, "Requires enableConcrete.");
+		enableDriedKelpBlock = getBoolean("enableDriedKelpBlock", catBlockMisc, true, "");
+		enableLodestone = getBoolean("enableLodestone", catBlockMisc, true, "Only decorative for now.");
+
 		// Check if we enable wood variants at all. Used by blocks where all the wood is 1 ID
-		woodVariants = ConfigExperiments.enableCrimsonBlocks || ConfigExperiments.enableWarpedBlocks || ConfigExperiments.enableMangroveBlocks || enableCherryBlocks || enableBambooBlocks;
+		woodVariants = ConfigExperiments.enableCrimsonBlocks || ConfigExperiments.enableWarpedBlocks || ConfigExperiments.enableMangroveBlocks || enableCherryBlocks || enableBambooBlocks || enablePaleOakBlocks || enablePoplarBlocks;
 
 //		enableSculk = getBoolean("enableSculk", catBlockNatural, true, "Enables sculk-related blocks.");
 
@@ -385,6 +428,9 @@ public class ConfigBlocksItems extends ConfigBase {
 
 		//      endGatewaySpawnColor = getInt("endGatewaySpawnColor", catAbandoned, 2, 0, 15, "The color of the end gateway beam when the gateway first appears.");
 //      endGatewayEntryColor = getInt("endGatewayEntryColor", catAbandoned, 2, 0, 15, "The color of the end gateway beam when an entity enters it. Originally, this value was 4 (yellow) before version 1.11.");
+
+		needsModernTextures = enableCopper || enableCalcite || enablePaleOakBlocks || enablePoplarBlocks || enableSulfur || enableCinnabar || enableResin || enableFroglights || enableRootedDirt || enablePaleMoss
+				|| enableReinforcedDeepslate || enableChiseledSoulshale || enablePackedIceBricks || enableSnowBricks || enableDriedKelpBlock;
 	}
 
 	@Override

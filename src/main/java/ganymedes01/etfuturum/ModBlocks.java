@@ -4,10 +4,12 @@ import cpw.mods.fml.common.registry.GameRegistry;
 
 
 import ganymedes01.etfuturum.blocks.BaseBlock;
+import ganymedes01.etfuturum.blocks.BaseColumnBlock;
 import ganymedes01.etfuturum.blocks.BaseDoor;
 import ganymedes01.etfuturum.blocks.BaseFlower;
 import ganymedes01.etfuturum.blocks.BaseLeaves;
 import ganymedes01.etfuturum.blocks.BaseLog;
+import ganymedes01.etfuturum.blocks.BasePillar;
 import ganymedes01.etfuturum.blocks.BaseSlab;
 import ganymedes01.etfuturum.blocks.BaseStairs;
 import ganymedes01.etfuturum.blocks.BaseSubtypesBlock;
@@ -46,12 +48,18 @@ import ganymedes01.etfuturum.blocks.BlockChiseledCopper;
 import ganymedes01.etfuturum.blocks.BlockChorusFlower;
 import ganymedes01.etfuturum.blocks.BlockChorusPlant;
 import ganymedes01.etfuturum.blocks.BlockCoarseDirt;
+import ganymedes01.etfuturum.blocks.BlockCalciteSlab;
+import ganymedes01.etfuturum.blocks.BlockColoredSlab;
 import ganymedes01.etfuturum.blocks.BlockComposter;
 import ganymedes01.etfuturum.blocks.BlockConcretePowder;
 import ganymedes01.etfuturum.blocks.BlockCopper;
+import ganymedes01.etfuturum.blocks.BlockCopperBars;
 import ganymedes01.etfuturum.blocks.BlockCopperBulb;
+import ganymedes01.etfuturum.blocks.BlockCopperChain;
 import ganymedes01.etfuturum.blocks.BlockCopperDoor;
 import ganymedes01.etfuturum.blocks.BlockCopperGrate;
+import ganymedes01.etfuturum.blocks.BlockCopperLantern;
+import ganymedes01.etfuturum.blocks.BlockCopperTorch;
 import ganymedes01.etfuturum.blocks.BlockCopperTrapdoor;
 import ganymedes01.etfuturum.blocks.BlockCutCopperSlab;
 import ganymedes01.etfuturum.blocks.BlockCutCopperStairs;
@@ -68,12 +76,14 @@ import ganymedes01.etfuturum.blocks.BlockGlazedTerracotta;
 import ganymedes01.etfuturum.blocks.BlockGlowLichen;
 import ganymedes01.etfuturum.blocks.BlockHangingPropagule;
 import ganymedes01.etfuturum.blocks.BlockHoney;
+import ganymedes01.etfuturum.blocks.BlockInfestedDeepslate;
 import ganymedes01.etfuturum.blocks.BlockInvertedDaylightDetector;
 import ganymedes01.etfuturum.blocks.BlockIronTrapdoor;
 import ganymedes01.etfuturum.blocks.BlockLantern;
 import ganymedes01.etfuturum.blocks.BlockLavaCauldron;
 import ganymedes01.etfuturum.blocks.BlockLight;
 import ganymedes01.etfuturum.blocks.BlockLightningRod;
+import ganymedes01.etfuturum.blocks.BlockLodestone;
 import ganymedes01.etfuturum.blocks.BlockLoom;
 import ganymedes01.etfuturum.blocks.BlockMagma;
 import ganymedes01.etfuturum.blocks.BlockMangroveRoots;
@@ -105,16 +115,20 @@ import ganymedes01.etfuturum.blocks.BlockObserver;
 import ganymedes01.etfuturum.blocks.BlockOldGravel;
 import ganymedes01.etfuturum.blocks.BlockOldRose;
 import ganymedes01.etfuturum.blocks.BlockPackedMud;
+import ganymedes01.etfuturum.blocks.BlockPaleMoss;
 import ganymedes01.etfuturum.blocks.BlockPinkPetals;
 import ganymedes01.etfuturum.blocks.BlockPointedDripstone;
 import ganymedes01.etfuturum.blocks.BlockPolishedBlackstoneButton;
 import ganymedes01.etfuturum.blocks.BlockPolishedBlackstonePressurePlate;
+import ganymedes01.etfuturum.blocks.BlockPoplarLeaves;
 import ganymedes01.etfuturum.blocks.BlockPotionCauldron;
 import ganymedes01.etfuturum.blocks.BlockPurpur;
 import ganymedes01.etfuturum.blocks.BlockPurpurPillar;
 import ganymedes01.etfuturum.blocks.BlockPurpurSlab;
 import ganymedes01.etfuturum.blocks.BlockRedSandstone;
 import ganymedes01.etfuturum.blocks.BlockRedSandstoneSlab;
+import ganymedes01.etfuturum.blocks.BlockReinforcedDeepslate;
+import ganymedes01.etfuturum.blocks.BlockRootedDirt;
 import ganymedes01.etfuturum.blocks.BlockSculk;
 import ganymedes01.etfuturum.blocks.BlockSculkCatalyst;
 import ganymedes01.etfuturum.blocks.BlockSeaLantern;
@@ -141,6 +155,7 @@ import ganymedes01.etfuturum.blocks.BlockTarget;
 import ganymedes01.etfuturum.blocks.BlockTintedGlass;
 import ganymedes01.etfuturum.blocks.BlockTuff;
 import ganymedes01.etfuturum.blocks.BlockTwistingVines;
+import ganymedes01.etfuturum.blocks.BlockUncarvedPumpkin;
 import ganymedes01.etfuturum.blocks.BlockWeepingVines;
 import ganymedes01.etfuturum.blocks.BlockWitherRose;
 import ganymedes01.etfuturum.blocks.BlockWoodBarkNew;
@@ -314,6 +329,30 @@ public enum ModBlocks {
 			.setBlockSound(ModSounds.soundBasalt).setHardness(1.25F).setResistance(4.2F)),
 	CALCITE(ConfigBlocksItems.enableCalcite, new BaseBlock(Material.rock).setNames("calcite")
 			.setBlockSound(ModSounds.soundCalcite).setHardness(0.75F).setResistance(0.75F)),
+	POLISHED_CALCITE(ConfigBlocksItems.enableCalcite, new BaseSubtypesBlock(Material.rock, "polished_calcite", "polished_calcite_bricks")
+			.setBlockSound(ModSounds.soundCalcite).setHardness(0.75F)),
+	CALCITE_PILLAR(ConfigBlocksItems.enableCalcite, new BasePillar(Material.rock, "calcite_pillar").setBlockSound(ModSounds.soundCalcite).setHardness(0.75F)),
+	SULFUR(ConfigBlocksItems.enableSulfur, new BaseSubtypesBlock(Material.rock, "sulfur", "polished_sulfur", "sulfur_bricks", "chiseled_sulfur")
+			.setMapColorBaseBlock(Blocks.gold_block).setBlockSound(ModSounds.soundSulfur).setHardness(1.5F).setResistance(10.0F)),
+	CINNABAR(ConfigBlocksItems.enableCinnabar, new BaseSubtypesBlock(Material.rock, "cinnabar", "polished_cinnabar", "cinnabar_bricks", "chiseled_cinnabar")
+			.setMapColorBaseBlock(Blocks.netherrack).setBlockSound(ModSounds.soundCinnabar).setHardness(1.5F).setResistance(10.0F)),
+	PACKED_ICE_BRICKS(ConfigBlocksItems.enablePackedIceBricks, new BaseSubtypesBlock(Material.rock, "packed_ice_bricks", "chiseled_packed_ice")
+			.setMapColorBaseBlock(Blocks.packed_ice).setBlockSound(ModSounds.soundPackedIce).setHardness(0.5F)),
+	SNOW_BRICKS(ConfigBlocksItems.enableSnowBricks, new BaseBlock(Material.craftedSnow).setNames("snow_bricks").setToolClass("shovel", 0).setBlockSound(Block.soundTypeSnow).setHardness(0.6F)),
+	RESIN_BLOCK(ConfigBlocksItems.enableResin, new BaseBlock(Material.clay).setNames("resin_block").setMapColorBaseBlock(Blocks.hardened_clay).setBlockSound(ModSounds.soundResin)),
+	RESIN_BRICKS(ConfigBlocksItems.enableResin, new BaseSubtypesBlock(Material.rock, "resin_bricks", "chiseled_resin_bricks")
+			.setMapColorBaseBlock(Blocks.hardened_clay).setBlockSound(ModSounds.soundResinBricks).setHardness(1.5F).setResistance(10.0F)),
+	CHISELED_SOULSHALE(ConfigBlocksItems.enableChiseledSoulshale, new BaseBlock(Material.clay).setNames("chiseled_soulshale").setToolClass("pickaxe", 0).setBlockSound(ModSounds.soundChiseledSoulshale).setHardness(2.0F).setResistance(10.0F)),
+	ROOTED_DIRT(ConfigBlocksItems.enableRootedDirt, new BlockRootedDirt()),
+	PALE_MOSS_BLOCK(ConfigBlocksItems.enablePaleMoss, new BlockPaleMoss()),
+	REINFORCED_DEEPSLATE(ConfigBlocksItems.enableReinforcedDeepslate, new BlockReinforcedDeepslate()),
+	INFESTED_DEEPSLATE(ConfigBlocksItems.enableInfestedDeepslate && ConfigBlocksItems.enableDeepslate, new BlockInfestedDeepslate()),
+	FROGLIGHT(ConfigBlocksItems.enableFroglights, new BasePillar(Material.clay, "ochre_froglight", "verdant_froglight", "pearlescent_froglight")
+			.setBlockSound(ModSounds.soundFroglight).setHardness(0.3F).setLightLevel(1.0F)),
+	PUMPKIN(ConfigBlocksItems.enableUncarvedPumpkin, new BlockUncarvedPumpkin()),
+	DRIED_KELP_BLOCK(ConfigBlocksItems.enableDriedKelpBlock, new BaseColumnBlock(Material.grass, "dried_kelp_block", "dried_kelp_side", "dried_kelp_top", "dried_kelp_bottom")
+			.setToolClass("hoe", 0).setBlockSound(Block.soundTypeGrass).setHardness(0.5F).setResistance(4.2F)),
+	LODESTONE(ConfigBlocksItems.enableLodestone, new BlockLodestone().setResistance(5.85F)),
 	AMETHYST_BLOCK(ConfigBlocksItems.enableAmethyst, new BlockAmethystBlock()),
 	BUDDING_AMETHYST(ConfigBlocksItems.enableAmethyst, new BlockBuddingAmethyst()),
 	AMETHYST_CLUSTER_1(ConfigBlocksItems.enableAmethyst, new BlockAmethystCluster(0), ItemBlockAmethystCluster.class),
@@ -393,6 +432,38 @@ public enum ModBlocks {
 			.setBlockSound(ModSounds.soundMudBricks).setHardness(3).setResistance(6)),
 	DOUBLE_MUD_BRICK_SLAB(ConfigBlocksItems.enableMud, new BaseSlab(true, Material.rock, "mud_bricks")
 			.setBlockSound(ModSounds.soundMudBricks).setHardness(3).setResistance(6)),
+	CALCITE_SLAB(ConfigBlocksItems.enableCalcite, new BlockCalciteSlab(false, Material.rock, "calcite", "polished_calcite", "polished_calcite_bricks").setNames("calcite_slab")
+			.setBlockSound(ModSounds.soundCalcite).setHardness(0.75F)),
+	DOUBLE_CALCITE_SLAB(ConfigBlocksItems.enableCalcite, new BlockCalciteSlab(true, Material.rock, "calcite", "polished_calcite", "polished_calcite_bricks").setNames("calcite_slab")
+			.setBlockSound(ModSounds.soundCalcite).setHardness(0.75F)),
+	SULFUR_SLAB(ConfigBlocksItems.enableSulfur, new BaseSlab(false, Material.rock, "sulfur", "polished_sulfur", "sulfur_bricks").setNames("sulfur_slab")
+			.setMapColorBaseBlock(Blocks.gold_block).setBlockSound(ModSounds.soundSulfur).setHardness(1.5F).setResistance(10.0F)),
+	DOUBLE_SULFUR_SLAB(ConfigBlocksItems.enableSulfur, new BaseSlab(true, Material.rock, "sulfur", "polished_sulfur", "sulfur_bricks").setNames("sulfur_slab")
+			.setMapColorBaseBlock(Blocks.gold_block).setBlockSound(ModSounds.soundSulfur).setHardness(1.5F).setResistance(10.0F)),
+	CINNABAR_SLAB(ConfigBlocksItems.enableCinnabar, new BaseSlab(false, Material.rock, "cinnabar", "polished_cinnabar", "cinnabar_bricks").setNames("cinnabar_slab")
+			.setMapColorBaseBlock(Blocks.netherrack).setBlockSound(ModSounds.soundCinnabar).setHardness(1.5F).setResistance(10.0F)),
+	DOUBLE_CINNABAR_SLAB(ConfigBlocksItems.enableCinnabar, new BaseSlab(true, Material.rock, "cinnabar", "polished_cinnabar", "cinnabar_bricks").setNames("cinnabar_slab")
+			.setMapColorBaseBlock(Blocks.netherrack).setBlockSound(ModSounds.soundCinnabar).setHardness(1.5F).setResistance(10.0F)),
+	PACKED_ICE_BRICK_SLAB(ConfigBlocksItems.enablePackedIceBricks, new BaseSlab(false, Material.rock, "packed_ice_bricks").setNames("packed_ice_brick_slab")
+			.setMapColorBaseBlock(Blocks.packed_ice).setBlockSound(ModSounds.soundPackedIce).setHardness(0.5F)),
+	DOUBLE_PACKED_ICE_BRICK_SLAB(ConfigBlocksItems.enablePackedIceBricks, new BaseSlab(true, Material.rock, "packed_ice_bricks").setNames("packed_ice_brick_slab")
+			.setMapColorBaseBlock(Blocks.packed_ice).setBlockSound(ModSounds.soundPackedIce).setHardness(0.5F)),
+	SNOW_BRICK_SLAB(ConfigBlocksItems.enableSnowBricks, new BaseSlab(false, Material.craftedSnow, "snow_bricks").setNames("snow_brick_slab")
+			.setToolClass("shovel", 0).setBlockSound(Block.soundTypeSnow).setHardness(0.6F)),
+	DOUBLE_SNOW_BRICK_SLAB(ConfigBlocksItems.enableSnowBricks, new BaseSlab(true, Material.craftedSnow, "snow_bricks").setNames("snow_brick_slab")
+			.setToolClass("shovel", 0).setBlockSound(Block.soundTypeSnow).setHardness(0.6F)),
+	RESIN_BRICK_SLAB(ConfigBlocksItems.enableResin, new BaseSlab(false, Material.rock, "resin_bricks").setNames("resin_brick_slab")
+			.setMapColorBaseBlock(Blocks.hardened_clay).setBlockSound(ModSounds.soundResinBricks).setHardness(1.5F).setResistance(10.0F)),
+	DOUBLE_RESIN_BRICK_SLAB(ConfigBlocksItems.enableResin, new BaseSlab(true, Material.rock, "resin_bricks").setNames("resin_brick_slab")
+			.setMapColorBaseBlock(Blocks.hardened_clay).setBlockSound(ModSounds.soundResinBricks).setHardness(1.5F).setResistance(10.0F)),
+	CONCRETE_SLAB(ConfigBlocksItems.enableConcrete && ConfigBlocksItems.enableConcreteStairsAndSlabs, new BlockColoredSlab(false, Material.rock, CONCRETE.get(), 0, "concrete").setBlockSound(Block.soundTypeStone).setHardness(1.8F)),
+	DOUBLE_CONCRETE_SLAB(ConfigBlocksItems.enableConcrete && ConfigBlocksItems.enableConcreteStairsAndSlabs, new BlockColoredSlab(true, Material.rock, CONCRETE.get(), 0, "concrete").setBlockSound(Block.soundTypeStone).setHardness(1.8F)),
+	CONCRETE_SLAB_2(ConfigBlocksItems.enableConcrete && ConfigBlocksItems.enableConcreteStairsAndSlabs, new BlockColoredSlab(false, Material.rock, CONCRETE.get(), 8, "concrete").setBlockSound(Block.soundTypeStone).setHardness(1.8F)),
+	DOUBLE_CONCRETE_SLAB_2(ConfigBlocksItems.enableConcrete && ConfigBlocksItems.enableConcreteStairsAndSlabs, new BlockColoredSlab(true, Material.rock, CONCRETE.get(), 8, "concrete").setBlockSound(Block.soundTypeStone).setHardness(1.8F)),
+	WOOL_SLAB(ConfigBlocksItems.enableWoolStairsAndSlabs, new BlockColoredSlab(false, Material.cloth, Blocks.wool, 0, "wool").setBlockSound(Block.soundTypeCloth).setHardness(0.8F)),
+	DOUBLE_WOOL_SLAB(ConfigBlocksItems.enableWoolStairsAndSlabs, new BlockColoredSlab(true, Material.cloth, Blocks.wool, 0, "wool").setBlockSound(Block.soundTypeCloth).setHardness(0.8F)),
+	WOOL_SLAB_2(ConfigBlocksItems.enableWoolStairsAndSlabs, new BlockColoredSlab(false, Material.cloth, Blocks.wool, 8, "wool").setBlockSound(Block.soundTypeCloth).setHardness(0.8F)),
+	DOUBLE_WOOL_SLAB_2(ConfigBlocksItems.enableWoolStairsAndSlabs, new BlockColoredSlab(true, Material.cloth, Blocks.wool, 8, "wool").setBlockSound(Block.soundTypeCloth).setHardness(0.8F)),
 	CUT_COPPER_SLAB(ConfigBlocksItems.enableCopper, new BlockCutCopperSlab(false)),
 	DOUBLE_CUT_COPPER_SLAB(ConfigBlocksItems.enableCopper, new BlockCutCopperSlab(true)),
 
@@ -427,6 +498,50 @@ public enum ModBlocks {
 			.setBlockSound(ModSounds.soundTuffBricks)),
 	MUD_BRICK_STAIRS(ConfigBlocksItems.enableMud, new BaseStairs(PACKED_MUD.get(), 1).setUnlocalizedNameWithPrefix("mud_brick")
 			.setBlockSound(ModSounds.soundMudBricks)),
+	CALCITE_STAIRS(ConfigBlocksItems.enableCalcite, new BaseStairs(CALCITE.get(), 0).setUnlocalizedNameWithPrefix("calcite").setBlockSound(ModSounds.soundCalcite)),
+	POLISHED_CALCITE_STAIRS(ConfigBlocksItems.enableCalcite, new BaseStairs(POLISHED_CALCITE.get(), 0).setUnlocalizedNameWithPrefix("polished_calcite").setBlockSound(ModSounds.soundCalcite)),
+	POLISHED_CALCITE_BRICK_STAIRS(ConfigBlocksItems.enableCalcite, new BaseStairs(POLISHED_CALCITE.get(), 1).setUnlocalizedNameWithPrefix("polished_calcite_brick").setBlockSound(ModSounds.soundCalcite)),
+	SULFUR_STAIRS(ConfigBlocksItems.enableSulfur, new BaseStairs(SULFUR.get(), 0).setUnlocalizedNameWithPrefix("sulfur").setBlockSound(ModSounds.soundSulfur)),
+	POLISHED_SULFUR_STAIRS(ConfigBlocksItems.enableSulfur, new BaseStairs(SULFUR.get(), 1).setUnlocalizedNameWithPrefix("polished_sulfur").setBlockSound(ModSounds.soundSulfur)),
+	SULFUR_BRICK_STAIRS(ConfigBlocksItems.enableSulfur, new BaseStairs(SULFUR.get(), 2).setUnlocalizedNameWithPrefix("sulfur_brick").setBlockSound(ModSounds.soundSulfur)),
+	CINNABAR_STAIRS(ConfigBlocksItems.enableCinnabar, new BaseStairs(CINNABAR.get(), 0).setUnlocalizedNameWithPrefix("cinnabar").setBlockSound(ModSounds.soundCinnabar)),
+	POLISHED_CINNABAR_STAIRS(ConfigBlocksItems.enableCinnabar, new BaseStairs(CINNABAR.get(), 1).setUnlocalizedNameWithPrefix("polished_cinnabar").setBlockSound(ModSounds.soundCinnabar)),
+	CINNABAR_BRICK_STAIRS(ConfigBlocksItems.enableCinnabar, new BaseStairs(CINNABAR.get(), 2).setUnlocalizedNameWithPrefix("cinnabar_brick").setBlockSound(ModSounds.soundCinnabar)),
+	PACKED_ICE_BRICK_STAIRS(ConfigBlocksItems.enablePackedIceBricks, new BaseStairs(PACKED_ICE_BRICKS.get(), 0).setUnlocalizedNameWithPrefix("packed_ice_brick").setBlockSound(ModSounds.soundPackedIce)),
+	SNOW_BRICK_STAIRS(ConfigBlocksItems.enableSnowBricks, new BaseStairs(SNOW_BRICKS.get(), 0).setUnlocalizedNameWithPrefix("snow_brick").setToolClass("shovel", 0).setBlockSound(Block.soundTypeSnow)),
+	RESIN_BRICK_STAIRS(ConfigBlocksItems.enableResin, new BaseStairs(RESIN_BRICKS.get(), 0).setUnlocalizedNameWithPrefix("resin_brick").setBlockSound(ModSounds.soundResinBricks)),
+	WHITE_CONCRETE_STAIRS(ConfigBlocksItems.enableConcrete && ConfigBlocksItems.enableConcreteStairsAndSlabs, new BaseStairs(CONCRETE.get(), 0).setUnlocalizedNameWithPrefix("white_concrete").setBlockSound(Block.soundTypeStone)),
+	ORANGE_CONCRETE_STAIRS(ConfigBlocksItems.enableConcrete && ConfigBlocksItems.enableConcreteStairsAndSlabs, new BaseStairs(CONCRETE.get(), 1).setUnlocalizedNameWithPrefix("orange_concrete").setBlockSound(Block.soundTypeStone)),
+	MAGENTA_CONCRETE_STAIRS(ConfigBlocksItems.enableConcrete && ConfigBlocksItems.enableConcreteStairsAndSlabs, new BaseStairs(CONCRETE.get(), 2).setUnlocalizedNameWithPrefix("magenta_concrete").setBlockSound(Block.soundTypeStone)),
+	LIGHT_BLUE_CONCRETE_STAIRS(ConfigBlocksItems.enableConcrete && ConfigBlocksItems.enableConcreteStairsAndSlabs, new BaseStairs(CONCRETE.get(), 3).setUnlocalizedNameWithPrefix("light_blue_concrete").setBlockSound(Block.soundTypeStone)),
+	YELLOW_CONCRETE_STAIRS(ConfigBlocksItems.enableConcrete && ConfigBlocksItems.enableConcreteStairsAndSlabs, new BaseStairs(CONCRETE.get(), 4).setUnlocalizedNameWithPrefix("yellow_concrete").setBlockSound(Block.soundTypeStone)),
+	LIME_CONCRETE_STAIRS(ConfigBlocksItems.enableConcrete && ConfigBlocksItems.enableConcreteStairsAndSlabs, new BaseStairs(CONCRETE.get(), 5).setUnlocalizedNameWithPrefix("lime_concrete").setBlockSound(Block.soundTypeStone)),
+	PINK_CONCRETE_STAIRS(ConfigBlocksItems.enableConcrete && ConfigBlocksItems.enableConcreteStairsAndSlabs, new BaseStairs(CONCRETE.get(), 6).setUnlocalizedNameWithPrefix("pink_concrete").setBlockSound(Block.soundTypeStone)),
+	GRAY_CONCRETE_STAIRS(ConfigBlocksItems.enableConcrete && ConfigBlocksItems.enableConcreteStairsAndSlabs, new BaseStairs(CONCRETE.get(), 7).setUnlocalizedNameWithPrefix("gray_concrete").setBlockSound(Block.soundTypeStone)),
+	LIGHT_GRAY_CONCRETE_STAIRS(ConfigBlocksItems.enableConcrete && ConfigBlocksItems.enableConcreteStairsAndSlabs, new BaseStairs(CONCRETE.get(), 8).setUnlocalizedNameWithPrefix("light_gray_concrete").setBlockSound(Block.soundTypeStone)),
+	CYAN_CONCRETE_STAIRS(ConfigBlocksItems.enableConcrete && ConfigBlocksItems.enableConcreteStairsAndSlabs, new BaseStairs(CONCRETE.get(), 9).setUnlocalizedNameWithPrefix("cyan_concrete").setBlockSound(Block.soundTypeStone)),
+	PURPLE_CONCRETE_STAIRS(ConfigBlocksItems.enableConcrete && ConfigBlocksItems.enableConcreteStairsAndSlabs, new BaseStairs(CONCRETE.get(), 10).setUnlocalizedNameWithPrefix("purple_concrete").setBlockSound(Block.soundTypeStone)),
+	BLUE_CONCRETE_STAIRS(ConfigBlocksItems.enableConcrete && ConfigBlocksItems.enableConcreteStairsAndSlabs, new BaseStairs(CONCRETE.get(), 11).setUnlocalizedNameWithPrefix("blue_concrete").setBlockSound(Block.soundTypeStone)),
+	BROWN_CONCRETE_STAIRS(ConfigBlocksItems.enableConcrete && ConfigBlocksItems.enableConcreteStairsAndSlabs, new BaseStairs(CONCRETE.get(), 12).setUnlocalizedNameWithPrefix("brown_concrete").setBlockSound(Block.soundTypeStone)),
+	GREEN_CONCRETE_STAIRS(ConfigBlocksItems.enableConcrete && ConfigBlocksItems.enableConcreteStairsAndSlabs, new BaseStairs(CONCRETE.get(), 13).setUnlocalizedNameWithPrefix("green_concrete").setBlockSound(Block.soundTypeStone)),
+	RED_CONCRETE_STAIRS(ConfigBlocksItems.enableConcrete && ConfigBlocksItems.enableConcreteStairsAndSlabs, new BaseStairs(CONCRETE.get(), 14).setUnlocalizedNameWithPrefix("red_concrete").setBlockSound(Block.soundTypeStone)),
+	BLACK_CONCRETE_STAIRS(ConfigBlocksItems.enableConcrete && ConfigBlocksItems.enableConcreteStairsAndSlabs, new BaseStairs(CONCRETE.get(), 15).setUnlocalizedNameWithPrefix("black_concrete").setBlockSound(Block.soundTypeStone)),
+	WHITE_WOOL_STAIRS(ConfigBlocksItems.enableWoolStairsAndSlabs, new BaseStairs(Blocks.wool, 0).setUnlocalizedNameWithPrefix("white_wool").setBlockSound(Block.soundTypeCloth)),
+	ORANGE_WOOL_STAIRS(ConfigBlocksItems.enableWoolStairsAndSlabs, new BaseStairs(Blocks.wool, 1).setUnlocalizedNameWithPrefix("orange_wool").setBlockSound(Block.soundTypeCloth)),
+	MAGENTA_WOOL_STAIRS(ConfigBlocksItems.enableWoolStairsAndSlabs, new BaseStairs(Blocks.wool, 2).setUnlocalizedNameWithPrefix("magenta_wool").setBlockSound(Block.soundTypeCloth)),
+	LIGHT_BLUE_WOOL_STAIRS(ConfigBlocksItems.enableWoolStairsAndSlabs, new BaseStairs(Blocks.wool, 3).setUnlocalizedNameWithPrefix("light_blue_wool").setBlockSound(Block.soundTypeCloth)),
+	YELLOW_WOOL_STAIRS(ConfigBlocksItems.enableWoolStairsAndSlabs, new BaseStairs(Blocks.wool, 4).setUnlocalizedNameWithPrefix("yellow_wool").setBlockSound(Block.soundTypeCloth)),
+	LIME_WOOL_STAIRS(ConfigBlocksItems.enableWoolStairsAndSlabs, new BaseStairs(Blocks.wool, 5).setUnlocalizedNameWithPrefix("lime_wool").setBlockSound(Block.soundTypeCloth)),
+	PINK_WOOL_STAIRS(ConfigBlocksItems.enableWoolStairsAndSlabs, new BaseStairs(Blocks.wool, 6).setUnlocalizedNameWithPrefix("pink_wool").setBlockSound(Block.soundTypeCloth)),
+	GRAY_WOOL_STAIRS(ConfigBlocksItems.enableWoolStairsAndSlabs, new BaseStairs(Blocks.wool, 7).setUnlocalizedNameWithPrefix("gray_wool").setBlockSound(Block.soundTypeCloth)),
+	LIGHT_GRAY_WOOL_STAIRS(ConfigBlocksItems.enableWoolStairsAndSlabs, new BaseStairs(Blocks.wool, 8).setUnlocalizedNameWithPrefix("light_gray_wool").setBlockSound(Block.soundTypeCloth)),
+	CYAN_WOOL_STAIRS(ConfigBlocksItems.enableWoolStairsAndSlabs, new BaseStairs(Blocks.wool, 9).setUnlocalizedNameWithPrefix("cyan_wool").setBlockSound(Block.soundTypeCloth)),
+	PURPLE_WOOL_STAIRS(ConfigBlocksItems.enableWoolStairsAndSlabs, new BaseStairs(Blocks.wool, 10).setUnlocalizedNameWithPrefix("purple_wool").setBlockSound(Block.soundTypeCloth)),
+	BLUE_WOOL_STAIRS(ConfigBlocksItems.enableWoolStairsAndSlabs, new BaseStairs(Blocks.wool, 11).setUnlocalizedNameWithPrefix("blue_wool").setBlockSound(Block.soundTypeCloth)),
+	BROWN_WOOL_STAIRS(ConfigBlocksItems.enableWoolStairsAndSlabs, new BaseStairs(Blocks.wool, 12).setUnlocalizedNameWithPrefix("brown_wool").setBlockSound(Block.soundTypeCloth)),
+	GREEN_WOOL_STAIRS(ConfigBlocksItems.enableWoolStairsAndSlabs, new BaseStairs(Blocks.wool, 13).setUnlocalizedNameWithPrefix("green_wool").setBlockSound(Block.soundTypeCloth)),
+	RED_WOOL_STAIRS(ConfigBlocksItems.enableWoolStairsAndSlabs, new BaseStairs(Blocks.wool, 14).setUnlocalizedNameWithPrefix("red_wool").setBlockSound(Block.soundTypeCloth)),
+	BLACK_WOOL_STAIRS(ConfigBlocksItems.enableWoolStairsAndSlabs, new BaseStairs(Blocks.wool, 15).setUnlocalizedNameWithPrefix("black_wool").setBlockSound(Block.soundTypeCloth)),
 	CUT_COPPER_STAIRS(ConfigBlocksItems.enableCopper, new BlockCutCopperStairs(4)),
 	EXPOSED_CUT_COPPER_STAIRS(ConfigBlocksItems.enableCopper, new BlockCutCopperStairs(5)),
 	WEATHERED_CUT_COPPER_STAIRS(ConfigBlocksItems.enableCopper, new BlockCutCopperStairs(6)),
@@ -458,6 +573,18 @@ public enum ModBlocks {
 			.setBlockSound(ModSounds.soundTuff).setHardness(1.5F).setResistance(6.0F)),
 	MUD_BRICK_WALL(ConfigBlocksItems.enableMud, new BaseWall(Material.rock, "mud_bricks").setBlockSound(ModSounds.soundMudBricks)
 			.setHardness(1.5F).setResistance(3.0F)),
+	CALCITE_WALL(ConfigBlocksItems.enableCalcite, new BaseWall(Material.rock, "calcite", "polished_calcite", "polished_calcite_bricks").setBlockSound(ModSounds.soundCalcite)
+			.setHardness(0.75F).setResistance(1.25F)),
+	SULFUR_WALL(ConfigBlocksItems.enableSulfur, new BaseWall(Material.rock, "sulfur", "polished_sulfur", "sulfur_bricks").setMapColorBaseBlock(Blocks.gold_block).setBlockSound(ModSounds.soundSulfur)
+			.setHardness(1.5F).setResistance(10.0F)),
+	CINNABAR_WALL(ConfigBlocksItems.enableCinnabar, new BaseWall(Material.rock, "cinnabar", "polished_cinnabar", "cinnabar_bricks").setMapColorBaseBlock(Blocks.netherrack).setBlockSound(ModSounds.soundCinnabar)
+			.setHardness(1.5F).setResistance(10.0F)),
+	PACKED_ICE_BRICK_WALL(ConfigBlocksItems.enablePackedIceBricks, new BaseWall(Material.rock, "packed_ice_bricks").setMapColorBaseBlock(Blocks.packed_ice).setBlockSound(ModSounds.soundPackedIce)
+			.setHardness(0.5F).setResistance(0.84F)),
+	SNOW_BRICK_WALL(ConfigBlocksItems.enableSnowBricks, new BaseWall(Material.craftedSnow, "snow_bricks").setToolClass("shovel", 0).setBlockSound(Block.soundTypeSnow)
+			.setHardness(0.6F).setResistance(1.0F)),
+	RESIN_BRICK_WALL(ConfigBlocksItems.enableResin, new BaseWall(Material.rock, "resin_bricks").setMapColorBaseBlock(Blocks.hardened_clay).setBlockSound(ModSounds.soundResinBricks)
+			.setHardness(1.5F).setResistance(10.0F)),
 	
 	COPPER_DOOR(ConfigBlocksItems.enableCopper, new BlockCopperDoor(0)),
 	EXPOSED_COPPER_DOOR(ConfigBlocksItems.enableCopper, new BlockCopperDoor(1)),
@@ -476,6 +603,35 @@ public enum ModBlocks {
 	WAXED_EXPOSED_COPPER_TRAPDOOR(ConfigBlocksItems.enableCopper, new BlockCopperTrapdoor(9)),
 	WAXED_WEATHERED_COPPER_TRAPDOOR(ConfigBlocksItems.enableCopper, new BlockCopperTrapdoor(10)),
 	WAXED_OXIDIZED_COPPER_TRAPDOOR(ConfigBlocksItems.enableCopper, new BlockCopperTrapdoor(11)),
+
+	COPPER_BARS(ConfigBlocksItems.enableCopper, new BlockCopperBars(0)),
+	EXPOSED_COPPER_BARS(ConfigBlocksItems.enableCopper, new BlockCopperBars(1)),
+	WEATHERED_COPPER_BARS(ConfigBlocksItems.enableCopper, new BlockCopperBars(2)),
+	OXIDIZED_COPPER_BARS(ConfigBlocksItems.enableCopper, new BlockCopperBars(3)),
+	WAXED_COPPER_BARS(ConfigBlocksItems.enableCopper, new BlockCopperBars(4)),
+	WAXED_EXPOSED_COPPER_BARS(ConfigBlocksItems.enableCopper, new BlockCopperBars(5)),
+	WAXED_WEATHERED_COPPER_BARS(ConfigBlocksItems.enableCopper, new BlockCopperBars(6)),
+	WAXED_OXIDIZED_COPPER_BARS(ConfigBlocksItems.enableCopper, new BlockCopperBars(7)),
+
+	COPPER_CHAIN(ConfigBlocksItems.enableCopper, new BlockCopperChain(0)),
+	EXPOSED_COPPER_CHAIN(ConfigBlocksItems.enableCopper, new BlockCopperChain(1)),
+	WEATHERED_COPPER_CHAIN(ConfigBlocksItems.enableCopper, new BlockCopperChain(2)),
+	OXIDIZED_COPPER_CHAIN(ConfigBlocksItems.enableCopper, new BlockCopperChain(3)),
+	WAXED_COPPER_CHAIN(ConfigBlocksItems.enableCopper, new BlockCopperChain(4)),
+	WAXED_EXPOSED_COPPER_CHAIN(ConfigBlocksItems.enableCopper, new BlockCopperChain(5)),
+	WAXED_WEATHERED_COPPER_CHAIN(ConfigBlocksItems.enableCopper, new BlockCopperChain(6)),
+	WAXED_OXIDIZED_COPPER_CHAIN(ConfigBlocksItems.enableCopper, new BlockCopperChain(7)),
+
+	COPPER_LANTERN(ConfigBlocksItems.enableCopper, new BlockCopperLantern(0), ItemBlockLantern.class),
+	EXPOSED_COPPER_LANTERN(ConfigBlocksItems.enableCopper, new BlockCopperLantern(1), ItemBlockLantern.class),
+	WEATHERED_COPPER_LANTERN(ConfigBlocksItems.enableCopper, new BlockCopperLantern(2), ItemBlockLantern.class),
+	OXIDIZED_COPPER_LANTERN(ConfigBlocksItems.enableCopper, new BlockCopperLantern(3), ItemBlockLantern.class),
+	WAXED_COPPER_LANTERN(ConfigBlocksItems.enableCopper, new BlockCopperLantern(4), ItemBlockLantern.class),
+	WAXED_EXPOSED_COPPER_LANTERN(ConfigBlocksItems.enableCopper, new BlockCopperLantern(5), ItemBlockLantern.class),
+	WAXED_WEATHERED_COPPER_LANTERN(ConfigBlocksItems.enableCopper, new BlockCopperLantern(6), ItemBlockLantern.class),
+	WAXED_OXIDIZED_COPPER_LANTERN(ConfigBlocksItems.enableCopper, new BlockCopperLantern(7), ItemBlockLantern.class),
+
+	COPPER_TORCH(ConfigBlocksItems.enableCopper, new BlockCopperTorch()),
 
 	IRON_TRAPDOOR(ConfigBlocksItems.enableIronTrapdoor, new BlockIronTrapdoor()),
 	MAGMA(ConfigBlocksItems.enableMagmaBlock, new BlockMagma()),
@@ -548,9 +704,10 @@ public enum ModBlocks {
 	TWISTING_VINES(ConfigExperiments.enableWarpedBlocks, new BlockTwistingVines()),
 
 	PINK_PETALS(ConfigBlocksItems.enableCherryBlocks, new BlockPinkPetals(), ItemBlock.class), //Should not be potable
-	SAPLING(ConfigBlocksItems.enableCherryBlocks || ConfigExperiments.enableMangroveBlocks, new BlockModernSapling()),
+	SAPLING(ConfigBlocksItems.enableCherryBlocks || ConfigBlocksItems.enablePaleOakBlocks || ConfigBlocksItems.enablePoplarBlocks || ConfigExperiments.enableMangroveBlocks, new BlockModernSapling()),
 	BAMBOO_SAPLING(ConfigBlocksItems.enableBambooBlocks, new BlockBambooShoot(), null),
-	LEAVES(ConfigBlocksItems.enableCherryBlocks || ConfigExperiments.enableMangroveBlocks, new BlockModernLeaves()),
+	LEAVES(ConfigBlocksItems.enableCherryBlocks || ConfigBlocksItems.enablePaleOakBlocks || ConfigExperiments.enableMangroveBlocks, new BlockModernLeaves()),
+	POPLAR_LEAVES(ConfigBlocksItems.enablePoplarBlocks, new BlockPoplarLeaves()),
 	WOOD_PLANKS(ConfigBlocksItems.woodVariants, new BlockModernWoodPlanks()),
 	WOOD_SLAB(ConfigBlocksItems.woodVariants, new BlockModernWoodSlab(false)),
 	DOUBLE_WOOD_SLAB(ConfigBlocksItems.woodVariants, new BlockModernWoodSlab(true)),
@@ -561,6 +718,8 @@ public enum ModBlocks {
 	MANGROVE_LOG(ConfigExperiments.enableMangroveBlocks, new BaseLog("mangrove")),
 	CHERRY_LOG(ConfigBlocksItems.enableCherryBlocks, new BaseLog("cherry").setBlockSound(ModSounds.soundCherryWood)),
 	BAMBOO_BLOCK(ConfigBlocksItems.enableBambooBlocks, new BlockBambooBlock("bamboo").setBlockSound(ModSounds.soundBambooWood)),
+	PALE_OAK_LOG(ConfigBlocksItems.enablePaleOakBlocks, new BaseLog("pale_oak")),
+	POPLAR_LOG(ConfigBlocksItems.enablePoplarBlocks, new BaseLog("poplar")),
 	BAMBOO(ConfigBlocksItems.enableBambooBlocks, new BlockBamboo(), null),
 
 	//new wood stairs
@@ -569,6 +728,8 @@ public enum ModBlocks {
 	MANGROVE_STAIRS(ConfigExperiments.enableMangroveBlocks, new BaseStairs(WOOD_PLANKS.get(), 2).setBlockSound(Block.soundTypeWood).setUnlocalizedNameWithPrefix("mangrove")),
 	CHERRY_STAIRS(ConfigBlocksItems.enableCherryBlocks, new BaseStairs(WOOD_PLANKS.get(), 3).setBlockSound(ModSounds.soundCherryWood).setUnlocalizedNameWithPrefix("cherry")),
 	BAMBOO_STAIRS(ConfigBlocksItems.enableBambooBlocks, new BaseStairs(WOOD_PLANKS.get(), 4).setBlockSound(ModSounds.soundBambooWood).setUnlocalizedNameWithPrefix("bamboo")),
+	PALE_OAK_STAIRS(ConfigBlocksItems.enablePaleOakBlocks, new BaseStairs(WOOD_PLANKS.get(), 5).setBlockSound(Block.soundTypeWood).setUnlocalizedNameWithPrefix("pale_oak")),
+	POPLAR_STAIRS(ConfigBlocksItems.enablePoplarBlocks, new BaseStairs(WOOD_PLANKS.get(), 6).setBlockSound(Block.soundTypeWood).setUnlocalizedNameWithPrefix("poplar")),
 
 	//Not plank, but like plank
 	BAMBOO_MOSAIC(ConfigBlocksItems.enableBambooBlocks, new BlockBambooMosaic()),
@@ -608,6 +769,8 @@ public enum ModBlocks {
 	MANGROVE_BUTTON(ConfigExperiments.enableMangroveBlocks && ConfigBlocksItems.enableNewWoodRedstone, new BlockWoodButton("mangrove", WOOD_PLANKS.get(), 2, true)),
 	CHERRY_BUTTON(ConfigBlocksItems.enableCherryBlocks && ConfigBlocksItems.enableNewWoodRedstone, new BlockWoodButton("cherry", WOOD_PLANKS.get(), 3, true)),
 	BAMBOO_BUTTON(ConfigBlocksItems.enableBambooBlocks && ConfigBlocksItems.enableNewWoodRedstone, new BlockWoodButton("bamboo", WOOD_PLANKS.get(), 4, true)),
+	PALE_OAK_BUTTON(ConfigBlocksItems.enablePaleOakBlocks && ConfigBlocksItems.enableNewWoodRedstone, new BlockWoodButton("pale_oak", WOOD_PLANKS.get(), 5, true)),
+	POPLAR_BUTTON(ConfigBlocksItems.enablePoplarBlocks && ConfigBlocksItems.enableNewWoodRedstone, new BlockWoodButton("poplar", WOOD_PLANKS.get(), 6, true)),
 
 	//BOP WOOD BUTTONS
 	BOP_SACREDOAK_BUTTON(ConfigBlocksItems.enableVanillaWoodRedstone && ModsList.BIOMES_O_PLENTY.isLoaded(), new BlockWoodButton("bop_sacredoak", GameRegistry.findBlock("BiomesOPlenty", "planks"), 0, true)),
@@ -644,6 +807,8 @@ public enum ModBlocks {
 	MANGROVE_PRESSURE_PLATE(ConfigExperiments.enableMangroveBlocks && ConfigBlocksItems.enableNewWoodRedstone, new BlockWoodPressurePlate("mangrove", WOOD_PLANKS.get(), 2, true)),
 	CHERRY_PRESSURE_PLATE(ConfigBlocksItems.enableCherryBlocks && ConfigBlocksItems.enableNewWoodRedstone, new BlockWoodPressurePlate("cherry", WOOD_PLANKS.get(), 3, true)),
 	BAMBOO_PRESSURE_PLATE(ConfigBlocksItems.enableBambooBlocks && ConfigBlocksItems.enableNewWoodRedstone, new BlockWoodPressurePlate("bamboo", WOOD_PLANKS.get(), 4, true)),
+	PALE_OAK_PRESSURE_PLATE(ConfigBlocksItems.enablePaleOakBlocks && ConfigBlocksItems.enableNewWoodRedstone, new BlockWoodPressurePlate("pale_oak", WOOD_PLANKS.get(), 5, true)),
+	POPLAR_PRESSURE_PLATE(ConfigBlocksItems.enablePoplarBlocks && ConfigBlocksItems.enableNewWoodRedstone, new BlockWoodPressurePlate("poplar", WOOD_PLANKS.get(), 6, true)),
 
 	//BOP WOOD PRESSURE PLATE
 	BOP_SACREDOAK_PRESSURE_PLATE(ConfigBlocksItems.enableNewWoodRedstone && ModsList.BIOMES_O_PLENTY.isLoaded(), new BlockWoodPressurePlate("bop_sacredoak", GameRegistry.findBlock("BiomesOPlenty", "planks"), 0, true)),
@@ -680,6 +845,8 @@ public enum ModBlocks {
 	MANGROVE_FENCE_GATE(ConfigExperiments.enableMangroveBlocks && ConfigBlocksItems.enableNewGates, new BlockWoodFenceGate("mangrove", WOOD_PLANKS.get(), 2, true)),
 	CHERRY_FENCE_GATE(ConfigBlocksItems.enableCherryBlocks && ConfigBlocksItems.enableNewGates, new BlockWoodFenceGate("cherry", WOOD_PLANKS.get(), 3, true)),
 	BAMBOO_FENCE_GATE(ConfigBlocksItems.enableBambooBlocks && ConfigBlocksItems.enableNewGates, new BlockWoodFenceGate("bamboo", WOOD_PLANKS.get(), 4, true)),
+	PALE_OAK_FENCE_GATE(ConfigBlocksItems.enablePaleOakBlocks && ConfigBlocksItems.enableNewGates, new BlockWoodFenceGate("pale_oak", WOOD_PLANKS.get(), 5, true)),
+	POPLAR_FENCE_GATE(ConfigBlocksItems.enablePoplarBlocks && ConfigBlocksItems.enableNewGates, new BlockWoodFenceGate("poplar", WOOD_PLANKS.get(), 6, true)),
 
 	//BOP FENCE GATE
 	BOP_SACREDOAK_FENCE_GATE(ConfigBlocksItems.enableVanillaGates && ModsList.BIOMES_O_PLENTY.isLoaded(), new BlockWoodFenceGate("bop_sacredoak", GameRegistry.findBlock("BiomesOPlenty", "planks"), 0, true)),
@@ -716,6 +883,8 @@ public enum ModBlocks {
 	MANGROVE_DOOR(ConfigExperiments.enableMangroveBlocks && ConfigBlocksItems.enableNewDoors, new BaseDoor("mangrove")),
 	CHERRY_DOOR(ConfigBlocksItems.enableCherryBlocks && ConfigBlocksItems.enableNewDoors, new BaseDoor("cherry").setBlockSound(ModSounds.soundCherryWood)),
 	BAMBOO_DOOR(ConfigBlocksItems.enableBambooBlocks && ConfigBlocksItems.enableNewDoors, new BaseDoor("bamboo").setBlockSound(ModSounds.soundBambooWood)),
+	PALE_OAK_DOOR(ConfigBlocksItems.enablePaleOakBlocks && ConfigBlocksItems.enableNewDoors, new BaseDoor("pale_oak")),
+	POPLAR_DOOR(ConfigBlocksItems.enablePoplarBlocks && ConfigBlocksItems.enableNewDoors, new BaseDoor("poplar")),
 
 	//BOP DOORS
 	BOP_SACREDOAK_DOOR(ConfigBlocksItems.enableVanillaDoors && ModsList.BIOMES_O_PLENTY.isLoaded(), new BaseDoor("bop_sacredoak")),
@@ -752,6 +921,8 @@ public enum ModBlocks {
 	MANGROVE_TRAPDOOR(ConfigExperiments.enableMangroveBlocks && ConfigBlocksItems.enableNewTrapdoors, new BaseTrapdoor("mangrove")),
 	CHERRY_TRAPDOOR(ConfigBlocksItems.enableCherryBlocks && ConfigBlocksItems.enableNewTrapdoors, new BaseTrapdoor("cherry").setBlockSound(ModSounds.soundCherryWood)),
 	BAMBOO_TRAPDOOR(ConfigBlocksItems.enableBambooBlocks && ConfigBlocksItems.enableNewTrapdoors, new BaseTrapdoor("bamboo").setBlockSound(ModSounds.soundBambooWood)),
+	PALE_OAK_TRAPDOOR(ConfigBlocksItems.enablePaleOakBlocks && ConfigBlocksItems.enableNewTrapdoors, new BaseTrapdoor("pale_oak")),
+	POPLAR_TRAPDOOR(ConfigBlocksItems.enablePoplarBlocks && ConfigBlocksItems.enableNewTrapdoors, new BaseTrapdoor("poplar")),
 
 	//BOP TRAPDOORS
 	BOP_SACREDOAK_TRAPDOOR(ConfigBlocksItems.enableVanillaTrapdoors && ModsList.BIOMES_O_PLENTY.isLoaded(), new BaseTrapdoor("bop_sacredoak")),
@@ -798,6 +969,10 @@ public enum ModBlocks {
 	CHERRY_WALL_SIGN(ConfigBlocksItems.enableCherryBlocks && ConfigBlocksItems.enableNewSigns, new BlockWoodSign(TileEntityWoodSign.class, false, "cherry", WOOD_PLANKS.get(), 3), null),
 	BAMBOO_SIGN(ConfigBlocksItems.enableBambooBlocks && ConfigBlocksItems.enableNewSigns, new BlockWoodSign(TileEntityWoodSign.class, true, "bamboo", WOOD_PLANKS.get(), 4), ItemBlockSign.class),
 	BAMBOO_WALL_SIGN(ConfigBlocksItems.enableBambooBlocks && ConfigBlocksItems.enableNewSigns, new BlockWoodSign(TileEntityWoodSign.class, false, "bamboo", WOOD_PLANKS.get(), 4), null),
+	PALE_OAK_SIGN(ConfigBlocksItems.enablePaleOakBlocks && ConfigBlocksItems.enableNewSigns, new BlockWoodSign(TileEntityWoodSign.class, true, "pale_oak", WOOD_PLANKS.get(), 5), ItemBlockSign.class),
+	PALE_OAK_WALL_SIGN(ConfigBlocksItems.enablePaleOakBlocks && ConfigBlocksItems.enableNewSigns, new BlockWoodSign(TileEntityWoodSign.class, false, "pale_oak", WOOD_PLANKS.get(), 5), null),
+	POPLAR_SIGN(ConfigBlocksItems.enablePoplarBlocks && ConfigBlocksItems.enableNewSigns, new BlockWoodSign(TileEntityWoodSign.class, true, "poplar", WOOD_PLANKS.get(), 6), ItemBlockSign.class),
+	POPLAR_WALL_SIGN(ConfigBlocksItems.enablePoplarBlocks && ConfigBlocksItems.enableNewSigns, new BlockWoodSign(TileEntityWoodSign.class, false, "poplar", WOOD_PLANKS.get(), 6), null),
 
 	//BOP WOOD SIGNS
 	BOP_SACREDOAK_SIGN(ConfigBlocksItems.enableNewSigns && ModsList.BIOMES_O_PLENTY.isLoaded(), new BlockWoodSign(TileEntityWoodSign.class, true, "bop_sacredoak", GameRegistry.findBlock("BiomesOPlenty", "planks"), 0), ItemBlockSign.class),
@@ -900,11 +1075,11 @@ public enum ModBlocks {
 	HANGING_PROPAGULE(ConfigExperiments.enableMangroveBlocks, new BlockHangingPropagule(), null)
 	;
 
-	public static final ModBlocks[] DOORS = new ModBlocks[]{DOOR_SPRUCE, DOOR_BIRCH, DOOR_JUNGLE, DOOR_ACACIA, DOOR_DARK_OAK, CRIMSON_DOOR, WARPED_DOOR, MANGROVE_DOOR, CHERRY_DOOR, BAMBOO_DOOR};
-	public static final ModBlocks[] FENCE_GATES = new ModBlocks[]{FENCE_GATE_SPRUCE, FENCE_GATE_BIRCH, FENCE_GATE_JUNGLE, FENCE_GATE_ACACIA, FENCE_GATE_DARK_OAK, CRIMSON_FENCE_GATE, WARPED_FENCE_GATE, MANGROVE_FENCE_GATE, CHERRY_FENCE_GATE, BAMBOO_FENCE_GATE};
-	public static final ModBlocks[] PRESSURE_PLATES = new ModBlocks[]{PRESSURE_PLATE_SPRUCE, PRESSURE_PLATE_BIRCH, PRESSURE_PLATE_JUNGLE, PRESSURE_PLATE_ACACIA, PRESSURE_PLATE_DARK_OAK, CRIMSON_PRESSURE_PLATE, WARPED_PRESSURE_PLATE, MANGROVE_PRESSURE_PLATE, CHERRY_PRESSURE_PLATE, BAMBOO_PRESSURE_PLATE};
-	public static final ModBlocks[] BUTTONS = new ModBlocks[]{BUTTON_SPRUCE, BUTTON_BIRCH, BUTTON_JUNGLE, BUTTON_ACACIA, BUTTON_DARK_OAK, CRIMSON_BUTTON, WARPED_BUTTON, MANGROVE_BUTTON, CHERRY_BUTTON, BAMBOO_BUTTON};
-	public static final ModBlocks[] TRAPDOORS = new ModBlocks[]{TRAPDOOR_SPRUCE, TRAPDOOR_BIRCH, TRAPDOOR_JUNGLE, TRAPDOOR_ACACIA, TRAPDOOR_DARK_OAK, CRIMSON_TRAPDOOR, WARPED_TRAPDOOR, MANGROVE_TRAPDOOR, CHERRY_TRAPDOOR, BAMBOO_TRAPDOOR};
+	public static final ModBlocks[] DOORS = new ModBlocks[]{DOOR_SPRUCE, DOOR_BIRCH, DOOR_JUNGLE, DOOR_ACACIA, DOOR_DARK_OAK, CRIMSON_DOOR, WARPED_DOOR, MANGROVE_DOOR, CHERRY_DOOR, BAMBOO_DOOR, PALE_OAK_DOOR, POPLAR_DOOR};
+	public static final ModBlocks[] FENCE_GATES = new ModBlocks[]{FENCE_GATE_SPRUCE, FENCE_GATE_BIRCH, FENCE_GATE_JUNGLE, FENCE_GATE_ACACIA, FENCE_GATE_DARK_OAK, CRIMSON_FENCE_GATE, WARPED_FENCE_GATE, MANGROVE_FENCE_GATE, CHERRY_FENCE_GATE, BAMBOO_FENCE_GATE, PALE_OAK_FENCE_GATE, POPLAR_FENCE_GATE};
+	public static final ModBlocks[] PRESSURE_PLATES = new ModBlocks[]{PRESSURE_PLATE_SPRUCE, PRESSURE_PLATE_BIRCH, PRESSURE_PLATE_JUNGLE, PRESSURE_PLATE_ACACIA, PRESSURE_PLATE_DARK_OAK, CRIMSON_PRESSURE_PLATE, WARPED_PRESSURE_PLATE, MANGROVE_PRESSURE_PLATE, CHERRY_PRESSURE_PLATE, BAMBOO_PRESSURE_PLATE, PALE_OAK_PRESSURE_PLATE, POPLAR_PRESSURE_PLATE};
+	public static final ModBlocks[] BUTTONS = new ModBlocks[]{BUTTON_SPRUCE, BUTTON_BIRCH, BUTTON_JUNGLE, BUTTON_ACACIA, BUTTON_DARK_OAK, CRIMSON_BUTTON, WARPED_BUTTON, MANGROVE_BUTTON, CHERRY_BUTTON, BAMBOO_BUTTON, PALE_OAK_BUTTON, POPLAR_BUTTON};
+	public static final ModBlocks[] TRAPDOORS = new ModBlocks[]{TRAPDOOR_SPRUCE, TRAPDOOR_BIRCH, TRAPDOOR_JUNGLE, TRAPDOOR_ACACIA, TRAPDOOR_DARK_OAK, CRIMSON_TRAPDOOR, WARPED_TRAPDOOR, MANGROVE_TRAPDOOR, CHERRY_TRAPDOOR, BAMBOO_TRAPDOOR, PALE_OAK_TRAPDOOR, POPLAR_TRAPDOOR};
 
 	public static final ModBlocks[] FENCES = new ModBlocks[]{FENCE_SPRUCE, FENCE_BIRCH, FENCE_JUNGLE, FENCE_ACACIA, FENCE_DARK_OAK};
 
@@ -913,6 +1088,19 @@ public enum ModBlocks {
 	public static final ModBlocks[] TERRACOTTA = new ModBlocks[]{WHITE_GLAZED_TERRACOTTA, ORANGE_GLAZED_TERRACOTTA, MAGENTA_GLAZED_TERRACOTTA, LIGHT_BLUE_GLAZED_TERRACOTTA,
 			YELLOW_GLAZED_TERRACOTTA, LIME_GLAZED_TERRACOTTA, PINK_GLAZED_TERRACOTTA, GRAY_GLAZED_TERRACOTTA, LIGHT_GRAY_GLAZED_TERRACOTTA, CYAN_GLAZED_TERRACOTTA,
 			PURPLE_GLAZED_TERRACOTTA, BLUE_GLAZED_TERRACOTTA, BROWN_GLAZED_TERRACOTTA, GREEN_GLAZED_TERRACOTTA, RED_GLAZED_TERRACOTTA, BLACK_GLAZED_TERRACOTTA};
+
+	public static final ModBlocks[] COPPER_BARS_STAGES = new ModBlocks[]{COPPER_BARS, EXPOSED_COPPER_BARS, WEATHERED_COPPER_BARS, OXIDIZED_COPPER_BARS, WAXED_COPPER_BARS, WAXED_EXPOSED_COPPER_BARS, WAXED_WEATHERED_COPPER_BARS, WAXED_OXIDIZED_COPPER_BARS};
+	public static final ModBlocks[] COPPER_CHAIN_STAGES = new ModBlocks[]{COPPER_CHAIN, EXPOSED_COPPER_CHAIN, WEATHERED_COPPER_CHAIN, OXIDIZED_COPPER_CHAIN, WAXED_COPPER_CHAIN, WAXED_EXPOSED_COPPER_CHAIN, WAXED_WEATHERED_COPPER_CHAIN, WAXED_OXIDIZED_COPPER_CHAIN};
+	public static final ModBlocks[] COPPER_LANTERN_STAGES = new ModBlocks[]{COPPER_LANTERN, EXPOSED_COPPER_LANTERN, WEATHERED_COPPER_LANTERN, OXIDIZED_COPPER_LANTERN, WAXED_COPPER_LANTERN, WAXED_EXPOSED_COPPER_LANTERN, WAXED_WEATHERED_COPPER_LANTERN, WAXED_OXIDIZED_COPPER_LANTERN};
+
+	public static final ModBlocks[] CONCRETE_SLABS = new ModBlocks[]{CONCRETE_SLAB, CONCRETE_SLAB_2};
+	public static final ModBlocks[] CONCRETE_STAIRS = new ModBlocks[]{WHITE_CONCRETE_STAIRS, ORANGE_CONCRETE_STAIRS, MAGENTA_CONCRETE_STAIRS, LIGHT_BLUE_CONCRETE_STAIRS, YELLOW_CONCRETE_STAIRS,
+			LIME_CONCRETE_STAIRS, PINK_CONCRETE_STAIRS, GRAY_CONCRETE_STAIRS, LIGHT_GRAY_CONCRETE_STAIRS, CYAN_CONCRETE_STAIRS, PURPLE_CONCRETE_STAIRS,
+			BLUE_CONCRETE_STAIRS, BROWN_CONCRETE_STAIRS, GREEN_CONCRETE_STAIRS, RED_CONCRETE_STAIRS, BLACK_CONCRETE_STAIRS};
+	public static final ModBlocks[] WOOL_SLABS = new ModBlocks[]{WOOL_SLAB, WOOL_SLAB_2};
+	public static final ModBlocks[] WOOL_STAIRS = new ModBlocks[]{WHITE_WOOL_STAIRS, ORANGE_WOOL_STAIRS, MAGENTA_WOOL_STAIRS, LIGHT_BLUE_WOOL_STAIRS, YELLOW_WOOL_STAIRS,
+			LIME_WOOL_STAIRS, PINK_WOOL_STAIRS, GRAY_WOOL_STAIRS, LIGHT_GRAY_WOOL_STAIRS, CYAN_WOOL_STAIRS, PURPLE_WOOL_STAIRS,
+			BLUE_WOOL_STAIRS, BROWN_WOOL_STAIRS, GREEN_WOOL_STAIRS, RED_WOOL_STAIRS, BLACK_WOOL_STAIRS};
 
 	/*
 	 * Stand-in static final fields because some mods incorrectly referenced my code directly.

@@ -12,8 +12,10 @@ public class Reference {
 	public static final String VERSION_NUMBER = Tags.VERSION;
 	public static final String MOD_GROUP = "ganymedes01.etfuturum";
 	public static final String MCAssetVer = "minecraft_1.21.10";
-	/** Minecraft version the vanilla block textures are replaced with, see ModernBlockTexturesResourcePack. */
+	/** Minecraft version the vanilla block textures are replaced with, and the newest blocks come from. See ModernBlockTexturesResourcePack. */
 	public static final String MODERN_TEXTURES_VERSION = "26.4.1";
+	/** Like MCAssetVer, for the sounds that were only added after that version. */
+	public static final String MODERN_ASSET_VER = "minecraft_" + MODERN_TEXTURES_VERSION;
 
 	public static final String DEPENDENCIES = "required-after:Forge@[10.13.4.1614,);required-after:gtnhlib@[0.9.41,);after:Thaumcraft@[4.2.3.5,);after:TwilightForest;after:HardcoreEnderExpansion;after:bluepower;after:MineTweaker3;after:TConstruct;after:witchery;after:BiomesOPlenty;after:dashboard@[1.0.2,)";
 	public static final boolean TESTING = Boolean.getBoolean("etfuturum.testing");

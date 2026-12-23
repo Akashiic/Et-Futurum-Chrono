@@ -26,6 +26,13 @@ public class BaseStairs extends BlockStairs {
 		return this;
 	}
 
+	public BaseStairs setToolClass(String toolClass, int level) {
+		for (int m = 0; m < 16; m++) {
+			setHarvestLevel(toolClass, level, m);
+		}
+		return this;
+	}
+
 	public BaseStairs setBlockSound(SoundType type) {
 		Utils.setBlockSound(this, type);
 		return this;

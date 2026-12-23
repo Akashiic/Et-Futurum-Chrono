@@ -193,6 +193,8 @@ public class CompatThaumcraft {
 		ThaumcraftApi.registerObjectTag(ModBlocks.LOG_STRIPPED.newItemStack(1, OreDictionary.WILDCARD_VALUE), new AspectList(new ItemStack(Blocks.log)));
 		ThaumcraftApi.registerObjectTag(ModBlocks.LOG2_STRIPPED.newItemStack(1, OreDictionary.WILDCARD_VALUE), new AspectList(new ItemStack(Blocks.log2)));
 		ThaumcraftApi.registerObjectTag(ModBlocks.CHERRY_LOG.newItemStack(1, OreDictionary.WILDCARD_VALUE), new AspectList(new ItemStack(Blocks.log)));
+		ThaumcraftApi.registerObjectTag(ModBlocks.PALE_OAK_LOG.newItemStack(1, OreDictionary.WILDCARD_VALUE), new AspectList(new ItemStack(Blocks.log)));
+		ThaumcraftApi.registerObjectTag(ModBlocks.POPLAR_LOG.newItemStack(1, OreDictionary.WILDCARD_VALUE), new AspectList(new ItemStack(Blocks.log)));
 		ThaumcraftApi.registerObjectTag(ModBlocks.BAMBOO_BLOCK.newItemStack(1, OreDictionary.WILDCARD_VALUE), new AspectList(new ItemStack(Blocks.log)));
 		ThaumcraftApi.registerObjectTag(ModBlocks.WOOD_PLANKS.newItemStack(1, OreDictionary.WILDCARD_VALUE), new AspectList(new ItemStack(Blocks.planks)));
 		ThaumcraftApi.registerObjectTag(ModBlocks.SAPLING.newItemStack(1, OreDictionary.WILDCARD_VALUE), new AspectList(new ItemStack(Blocks.sapling)));

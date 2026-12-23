@@ -17,7 +17,9 @@ import ganymedes01.etfuturum.world.generate.decorate.WorldGenCaveVines;
 import ganymedes01.etfuturum.world.generate.decorate.WorldGenCherryTrees;
 import ganymedes01.etfuturum.world.generate.decorate.WorldGenGlowLichen;
 import ganymedes01.etfuturum.world.generate.decorate.WorldGenMangroveTree;
+import ganymedes01.etfuturum.world.generate.decorate.WorldGenPaleOakTrees;
 import ganymedes01.etfuturum.world.generate.decorate.WorldGenPinkPetals;
+import ganymedes01.etfuturum.world.generate.decorate.WorldGenPoplarTrees;
 import ganymedes01.etfuturum.world.generate.feature.WorldGenDripstoneCluster;
 import ganymedes01.etfuturum.world.generate.feature.WorldGenFossil;
 import ganymedes01.etfuturum.world.generate.structure.WorldGenRuinedPortal;
@@ -47,6 +49,7 @@ import net.minecraftforge.common.IPlantable;
 import net.minecraftforge.common.util.ForgeDirection;
 import org.apache.commons.lang3.ArrayUtils;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.LinkedList;
 import java.util.List;
@@ -97,6 +100,10 @@ public class EtFuturumWorldGenerator implements IWorldGenerator {
 	private List<BiomeGenBase> cherryBiomes;
 	protected WorldGenAbstractTree mangroveTreeGen;
 	private List<BiomeGenBase> mangroveBiomes;
+	protected WorldGenAbstractTree paleOakTreeGen;
+	private List<BiomeGenBase> paleOakBiomes;
+	protected WorldGenAbstractTree poplarTreeGen;
+	private List<BiomeGenBase> poplarBiomes;
 
 	protected EtFuturumWorldGenerator() {
 		stoneGen.add(new WorldGenMinableCustom(ModBlocks.STONE.get(), 1, ConfigWorld.maxStonesPerCluster, Blocks.stone));
@@ -176,6 +183,21 @@ public class EtFuturumWorldGenerator implements IWorldGenerator {
 			cherryBiomeArray = Utils.excludeBiomesFromTypesWithDefaults(cherryBiomeArray, Type.SNOWY, Type.HOT, Type.SANDY, Type.MESA, Type.SPARSE, Type.JUNGLE);
 			cherryBiomes = Arrays.asList(cherryBiomeArray);
 			cherryTreeGen = new WorldGenCherryTrees(false);
+		}
+
+		if (ModBlocks.PALE_OAK_LOG.isEnabled() && ModBlocks.LEAVES.isEnabled()) {
+			//Only the roofed forests are both
+			List<BiomeGenBase> biomes = new ArrayList<>(Arrays.asList(BiomeDictionary.getBiomesForType(Type.SPOOKY)));
+			biomes.retainAll(Arrays.asList(BiomeDictionary.getBiomesForType(Type.FOREST)));
+			paleOakBiomes = biomes;
+			paleOakTreeGen = new WorldGenPaleOakTrees(false);
+		}
+
+		if (ModBlocks.POPLAR_LOG.isEnabled() && ModBlocks.POPLAR_LEAVES.isEnabled()) {
+			poplarBiomes = new ArrayList<>(Arrays.asList(Utils.excludeBiomesFromTypesWithDefaults(BiomeDictionary.getBiomesForType(Type.FOREST),
+					Type.SNOWY, Type.HOT, Type.WET, Type.JUNGLE, Type.CONIFEROUS, Type.MOUNTAIN)));
+			poplarBiomes.removeIf(biome -> biome.temperature < 0.5F); //Some of the taigas are not tagged as such
+			poplarTreeGen = new WorldGenPoplarTrees(false);
 		}
 
 		if (ModBlocks.PINK_PETALS.isEnabled()) {
@@ -444,6 +466,9 @@ public class EtFuturumWorldGenerator implements IWorldGenerator {
 				}
 			}
 
+			generateTree(world, rand, chunkX, chunkZ, paleOakTreeGen, paleOakBiomes, ConfigWorld.paleOakTreeRarity);
+			generateTree(world, rand, chunkX, chunkZ, poplarTreeGen, poplarBiomes, ConfigWorld.poplarTreeRarity);
+
 			if (mudGen != null) {
 				x = (chunkX << 4) + rand.nextInt(16) + 8;
 				z = (chunkZ << 4) + rand.nextInt(16) + 8;
@@ -603,5 +628,19 @@ public class EtFuturumWorldGenerator implements IWorldGenerator {
 	public static Random getRuinedPortalRandom(long worldSeed, int chunkX, int chunkZ) {
 		// Salt of the vanilla ruined_portals structure set
 		return new Random((long) chunkX * 341873128712L + (long) chunkZ * 132897987541L + worldSeed + 34222645L);
+	}
+
+	private static void generateTree(World world, Random rand, int chunkX, int chunkZ, WorldGenAbstractTree tree, List<BiomeGenBase> biomes, int rarity) {
+		if (tree == null || rarity <= 0 || rand.nextInt(rarity) != 0) {
+			return;
+		}
+		//These forests are dense, so most positions are under other trees
+		for (int tries = 0; tries < 10; tries++) {
+			int x = (chunkX << 4) + rand.nextInt(16) + 8;
+			int z = (chunkZ << 4) + rand.nextInt(16) + 8;
+			if (biomes.contains(world.getBiomeGenForCoords(x, z)) && tree.generate(world, rand, x, world.getHeightValue(x, z), z)) {
+				return;
+			}
+		}
 	}
 }

@@ -93,6 +93,14 @@ public class ModSounds {
 		}
 	}.setDisabledSound(Block.soundTypeGlass);
 	public static final SoundType soundAmethystCluster = new CustomSound("amethyst_cluster", true).setDisabledSound(Block.soundTypeGlass);
+	public static final SoundType soundResin = new CustomSound("resin", true);
+	public static final SoundType soundResinBricks = new CustomSound("resin_bricks", true);
+	public static final SoundType soundFroglight = new CustomSound("froglight", true);
+	public static final SoundType soundSulfur = modern("sulfur", Block.soundTypeStone);
+	public static final SoundType soundCinnabar = modern("cinnabar", Block.soundTypeStone);
+	public static final SoundType soundPackedIce = modern("packed_ice", Block.soundTypeGlass);
+	public static final SoundType soundChiseledSoulshale = modern("chiseled_soulshale", Block.soundTypeStone);
+	public static final SoundType soundPoplarLeaves = modern("poplar_leaves", Block.soundTypeGrass);
 	public static final SoundType soundLodestone = new CustomSound("lodestone", true);
 	public static final SoundType soundDripstoneBlock = new CustomSound("dripstone_block");
 	public static final SoundType soundPointedDripstone = new CustomSound("pointed_dripstone");
@@ -154,8 +162,13 @@ public class ModSounds {
 		}
 	}.setDisabledSound(Block.soundTypeWood);
 
+	private static SoundType modern(String name, SoundType disabledSound) {
+		return new CustomSound(Reference.MODERN_ASSET_VER, name, 1, 1, true).setDisabledSound(disabledSound);
+	}
+
 	public static class CustomSound extends SoundType {
 
+		private final String assetVer;
 		private final boolean placeSound;
 		private SoundType disabledSound;
 
@@ -164,7 +177,15 @@ public class ModSounds {
 		}
 
 		public CustomSound(String name, float volume, float pitch, boolean placeSound) {
+			this(Reference.MCAssetVer, name, volume, pitch, placeSound);
+		}
+
+		/**
+		 * @param assetVer {@link Reference#MCAssetVer} or {@link Reference#MODERN_ASSET_VER}
+		 */
+		public CustomSound(String assetVer, String name, float volume, float pitch, boolean placeSound) {
 			super(name, volume, pitch);
+			this.assetVer = assetVer;
 			this.placeSound = placeSound;
 			SOUNDS_REGISTRY.add(this);
 			disabledSound = Block.soundTypeStone;
@@ -180,12 +201,12 @@ public class ModSounds {
 
 		@Override
 		public String getBreakSound() {
-			return Reference.MCAssetVer + ":block." + soundName + ".break";
+			return assetVer + ":block." + soundName + ".break";
 		}
 
 		@Override
 		public String getStepResourcePath() {
-			return Reference.MCAssetVer + ":block." + soundName + ".step";
+			return assetVer + ":block." + soundName + ".step";
 		}
 
 		/**
@@ -193,7 +214,7 @@ public class ModSounds {
 		 */
 		@Override
 		public String func_150496_b() {
-			return placeSound ? Reference.MCAssetVer + ":block." + soundName + ".place" : this.getBreakSound();
+			return placeSound ? assetVer + ":block." + soundName + ".place" : this.getBreakSound();
 		}
 
 		public SoundType getDisabledSound() {

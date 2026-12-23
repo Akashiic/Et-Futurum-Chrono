@@ -10,8 +10,13 @@ import net.minecraft.world.World;
 public class BlockChain extends BaseBlock {
 
 	public BlockChain() {
+		this("chain", "chain");
+	}
+
+	protected BlockChain(String name, String textureName) {
 		super(Material.iron);
-		setNames("chain");
+		setUnlocalizedNameWithPrefix(name);
+		setBlockTextureName(textureName);
 		setResistance(6F);
 		setHardness(5F);
 		setBlockSound(ModSounds.soundChain);
@@ -79,7 +84,7 @@ public class BlockChain extends BaseBlock {
 
 	@Override
 	public String getItemIconName() {
-		return "chain";
+		return getTextureName();
 	}
 
 	@Override

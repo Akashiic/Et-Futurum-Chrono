@@ -2,6 +2,7 @@ package ganymedes01.etfuturum.blocks;
 
 import ganymedes01.etfuturum.EtFuturum;
 import ganymedes01.etfuturum.ModBlocks;
+import ganymedes01.etfuturum.client.sound.ModSounds;
 import ganymedes01.etfuturum.core.utils.Utils;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockSilverfish;
@@ -19,6 +20,9 @@ public class BlockInfestedDeepslate extends BlockSilverfish {
 
 	public BlockInfestedDeepslate() {
 		super();
+		setHardness(1.5F);
+		setResistance(1.25F);
+		Utils.setBlockSound(this, ModSounds.soundDeepslate);
 		setBlockName(Utils.getUnlocalisedName("infested_deepslate"));
 		setCreativeTab(EtFuturum.creativeTabBlocks);
 	}

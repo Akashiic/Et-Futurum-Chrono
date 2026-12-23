@@ -4,6 +4,7 @@ import cpw.mods.fml.common.registry.GameRegistry;
 import ganymedes01.etfuturum.EtFuturum;
 import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.ModItems;
+import ganymedes01.etfuturum.blocks.BlockModernSapling;
 import ganymedes01.etfuturum.api.DeepslateOreRegistry;
 import ganymedes01.etfuturum.api.RawOreRegistry;
 import ganymedes01.etfuturum.blocks.BaseSlab;
@@ -69,7 +70,7 @@ public class ModRecipes {
 	public static final String[] dye_names = new String[]{"white", "orange", "magenta", "light_blue", "yellow", "lime", "pink", "gray", "light_gray", "cyan", "purple", "blue", "brown", "green", "red", "black"};
 	public static final String[] woodTypes = new String[]{"oak", "spruce", "birch", "jungle", "acacia", "dark_oak"};
 	public static final String[] modernWoodTypes = new String[]{"crimson", "warped", "mangrove", "cherry"};
-	private static final boolean[] modernWoodTypesEnabled = new boolean[5];
+	private static final boolean[] modernWoodTypesEnabled = new boolean[7];
 
 	public static void init() {
 		modernWoodTypesEnabled[0] = ConfigExperiments.enableCrimsonBlocks;
@@ -77,6 +78,8 @@ public class ModRecipes {
 		modernWoodTypesEnabled[2] = ConfigExperiments.enableMangroveBlocks;
 		modernWoodTypesEnabled[3] = ConfigBlocksItems.enableCherryBlocks;
 		modernWoodTypesEnabled[4] = ConfigBlocksItems.enableBambooBlocks;
+		modernWoodTypesEnabled[5] = ConfigBlocksItems.enablePaleOakBlocks;
+		modernWoodTypesEnabled[6] = ConfigBlocksItems.enablePoplarBlocks;
 		registerOreDictionary();
 	}
 
@@ -89,6 +92,7 @@ public class ModRecipes {
 		RecipeSorter.register(Reference.MOD_ID + ":shapeless", ShapelessEtFuturumRecipe.class, RecipeSorter.Category.SHAPELESS, "before:minecraft:shapeless");
 
 		registerRecipes();
+		registerNewBlockRecipes();
 		tweakRecipes();
 		registerLoot();
 	}
@@ -139,6 +143,18 @@ public class ModRecipes {
 			Blocks.fire.setFireInfo(Blocks.fence_gate, 5, 20);
 			Blocks.fire.setFireInfo(Blocks.fence, 5, 20);
 			Blocks.fire.setFireInfo(Blocks.deadbush, 60, 100);
+		}
+
+		for (ModBlocks[] woolBlocks : new ModBlocks[][]{ModBlocks.WOOL_STAIRS, ModBlocks.WOOL_SLABS, {ModBlocks.DRIED_KELP_BLOCK}}) {
+			for (ModBlocks block : woolBlocks) {
+				if (block.isEnabled()) {
+					Blocks.fire.setFireInfo(block.get(), 30, 60);
+				}
+			}
+		}
+
+		if (ModBlocks.DRIED_KELP_BLOCK.isEnabled()) {
+			GameRegistry.registerFuelHandler(fuel -> fuel.getItem() == ModBlocks.DRIED_KELP_BLOCK.getItem() ? 4000 : 0);
 		}
 
 		if (ModItems.RABBIT_FOOT.isEnabled()) {
@@ -192,6 +208,7 @@ public class ModRecipes {
 		}
 
 		registerOre("treeLeaves", ModBlocks.LEAVES.newItemStack(1, OreDictionary.WILDCARD_VALUE));
+		registerOre("treeLeaves", ModBlocks.POPLAR_LEAVES.newItemStack(1, OreDictionary.WILDCARD_VALUE));
 		registerOre("treeLeaves", ModBlocks.AZALEA_LEAVES.newItemStack(1, OreDictionary.WILDCARD_VALUE));
 		registerOre("treeSapling", ModBlocks.AZALEA.newItemStack(1, OreDictionary.WILDCARD_VALUE));
 
@@ -247,12 +264,27 @@ public class ModRecipes {
 		registerOre("signWood", ModBlocks.MANGROVE_SIGN.get());
 		registerOre("signWood", ModBlocks.CHERRY_SIGN.get());
 		registerOre("signWood", ModBlocks.BAMBOO_SIGN.get());
+		registerOre("signWood", ModBlocks.PALE_OAK_SIGN.get());
+		registerOre("signWood", ModBlocks.POPLAR_SIGN.get());
 
 		if (ConfigExperiments.enableMangroveBlocks) {
 			registerOre("treeSapling", ModBlocks.SAPLING.newItemStack(1, 0));
 		}
 		if (ConfigBlocksItems.enableCherryBlocks) {
 			registerOre("treeSapling", ModBlocks.SAPLING.newItemStack(1, 1));
+		}
+		if (ConfigBlocksItems.enablePaleOakBlocks) {
+			registerOre("treeSapling", ModBlocks.SAPLING.newItemStack(1, BlockModernSapling.PALE_OAK));
+		}
+		if (ConfigBlocksItems.enablePoplarBlocks) {
+			registerOre("treeSapling", ModBlocks.SAPLING.newItemStack(1, BlockModernSapling.POPLAR));
+		}
+
+		for (ModBlocks slab : ModBlocks.WOOL_SLABS) {
+			registerOre("slabWool", slab.newItemStack(1, OreDictionary.WILDCARD_VALUE));
+		}
+		for (ModBlocks stairs : ModBlocks.WOOL_STAIRS) {
+			registerOre("stairWool", stairs.get());
 		}
 
 		for (int i = 0; i < modernWoodTypesEnabled.length; i++) {
@@ -268,6 +300,8 @@ public class ModRecipes {
 		registerOre("stairWood", ModBlocks.MANGROVE_STAIRS.get());
 		registerOre("stairWood", ModBlocks.CHERRY_STAIRS.get());
 		registerOre("stairWood", ModBlocks.BAMBOO_STAIRS.get());
+		registerOre("stairWood", ModBlocks.PALE_OAK_STAIRS.get());
+		registerOre("stairWood", ModBlocks.POPLAR_STAIRS.get());
 
 		// Log / Bark Variations
 		for (int i = 0; i < 4; i++) {
@@ -314,6 +348,8 @@ public class ModRecipes {
 				registerOre("logWood", ModBlocks.WARPED_STEM.newItemStack(1, i));
 				registerOre("logWood", ModBlocks.MANGROVE_LOG.newItemStack(1, i));
 				registerOre("logWood", ModBlocks.CHERRY_LOG.newItemStack(1, i));
+				registerOre("logWood", ModBlocks.PALE_OAK_LOG.newItemStack(1, i));
+				registerOre("logWood", ModBlocks.POPLAR_LOG.newItemStack(1, i));
 			}
 		}
 
@@ -355,6 +391,7 @@ public class ModRecipes {
 
 		registerOre("oreCopper", ModBlocks.COPPER_ORE.newItemStack());
 		registerOre("ingotCopper", ModItems.COPPER_INGOT.newItemStack());
+		registerOre("nuggetCopper", ModItems.COPPER_NUGGET.newItemStack());
 		registerOre("blockCopper", ModBlocks.COPPER_BLOCK.newItemStack());
 		registerOre("blockCopperCut", ModBlocks.COPPER_BLOCK.newItemStack(1, 4));
 
@@ -418,6 +455,68 @@ public class ModRecipes {
 			registerOre("oreIron", ModItems.RAW_ORE.newItemStack(1, 1));
 			registerOre("oreGold", ModItems.RAW_ORE.newItemStack(1, 2));
 		}
+	}
+
+	/**
+	 * Slab, stairs and wall of a block.
+	 *
+	 * @param shapeMeta metadata of the slab and wall
+	 */
+	private static void addShapesRecipes(ItemStack block, ModBlocks slab, ModBlocks stairs, ModBlocks wall, int shapeMeta) {
+		if (!ModsList.GTNH.isLoaded()) {
+			addShapedRecipe(slab.newItemStack(6, shapeMeta), "xxx", 'x', block);
+		}
+		addShapedRecipe(stairs.newItemStack(4), "x  ", "xx ", "xxx", 'x', block);
+		addShapedRecipe(wall.newItemStack(6, shapeMeta), "xxx", "xxx", 'x', block);
+	}
+
+	/**
+	 * Recipes of a stone which has polished, bricks and chiseled variants, in this order, in the same block.
+	 */
+	private static void addStoneFamilyRecipes(ModBlocks stone, ModBlocks slab, ModBlocks stairs, ModBlocks polishedStairs, ModBlocks brickStairs, ModBlocks wall) {
+		addShapedRecipe(stone.newItemStack(4, 1), "xx", "xx", 'x', stone.newItemStack());
+		addShapedRecipe(stone.newItemStack(4, 2), "xx", "xx", 'x', stone.newItemStack(1, 1));
+		addShapedRecipe(stone.newItemStack(1, 3), "x", "x", 'x', slab.newItemStack());
+		addShapesRecipes(stone.newItemStack(), slab, stairs, wall, 0);
+		addShapesRecipes(stone.newItemStack(1, 1), slab, polishedStairs, wall, 1);
+		addShapesRecipes(stone.newItemStack(1, 2), slab, brickStairs, wall, 2);
+	}
+
+	private static void registerNewBlockRecipes() {
+		addStoneFamilyRecipes(ModBlocks.SULFUR, ModBlocks.SULFUR_SLAB, ModBlocks.SULFUR_STAIRS, ModBlocks.POLISHED_SULFUR_STAIRS, ModBlocks.SULFUR_BRICK_STAIRS, ModBlocks.SULFUR_WALL);
+		addStoneFamilyRecipes(ModBlocks.CINNABAR, ModBlocks.CINNABAR_SLAB, ModBlocks.CINNABAR_STAIRS, ModBlocks.POLISHED_CINNABAR_STAIRS, ModBlocks.CINNABAR_BRICK_STAIRS, ModBlocks.CINNABAR_WALL);
+
+		addShapedRecipe(ModBlocks.POLISHED_CALCITE.newItemStack(4), "xx", "xx", 'x', ModBlocks.CALCITE.newItemStack());
+		addShapedRecipe(ModBlocks.POLISHED_CALCITE.newItemStack(4, 1), "xx", "xx", 'x', ModBlocks.POLISHED_CALCITE.newItemStack());
+		addShapedRecipe(ModBlocks.CALCITE_PILLAR.newItemStack(2), "x", "x", 'x', ModBlocks.CALCITE.newItemStack());
+		addShapesRecipes(ModBlocks.CALCITE.newItemStack(), ModBlocks.CALCITE_SLAB, ModBlocks.CALCITE_STAIRS, ModBlocks.CALCITE_WALL, 0);
+		addShapesRecipes(ModBlocks.POLISHED_CALCITE.newItemStack(), ModBlocks.CALCITE_SLAB, ModBlocks.POLISHED_CALCITE_STAIRS, ModBlocks.CALCITE_WALL, 1);
+		addShapesRecipes(ModBlocks.POLISHED_CALCITE.newItemStack(1, 1), ModBlocks.CALCITE_SLAB, ModBlocks.POLISHED_CALCITE_BRICK_STAIRS, ModBlocks.CALCITE_WALL, 2);
+
+		addShapedRecipe(ModBlocks.PACKED_ICE_BRICKS.newItemStack(4), "xx", "xx", 'x', Blocks.packed_ice);
+		addShapedRecipe(ModBlocks.PACKED_ICE_BRICKS.newItemStack(1, 1), "x", "x", 'x', ModBlocks.PACKED_ICE_BRICK_SLAB.newItemStack());
+		addShapesRecipes(ModBlocks.PACKED_ICE_BRICKS.newItemStack(), ModBlocks.PACKED_ICE_BRICK_SLAB, ModBlocks.PACKED_ICE_BRICK_STAIRS, ModBlocks.PACKED_ICE_BRICK_WALL, 0);
+
+		addShapedRecipe(ModBlocks.SNOW_BRICKS.newItemStack(4), "xx", "xx", 'x', Blocks.snow);
+		addShapesRecipes(ModBlocks.SNOW_BRICKS.newItemStack(), ModBlocks.SNOW_BRICK_SLAB, ModBlocks.SNOW_BRICK_STAIRS, ModBlocks.SNOW_BRICK_WALL, 0);
+
+		addShapedRecipe(ModBlocks.RESIN_BRICKS.newItemStack(1, 1), "x", "x", 'x', ModBlocks.RESIN_BRICK_SLAB.newItemStack());
+		addShapesRecipes(ModBlocks.RESIN_BRICKS.newItemStack(), ModBlocks.RESIN_BRICK_SLAB, ModBlocks.RESIN_BRICK_STAIRS, ModBlocks.RESIN_BRICK_WALL, 0);
+
+		for (int color = 0; color < 16; color++) {
+			if (!ModsList.GTNH.isLoaded()) {
+				addShapedRecipe(ModBlocks.CONCRETE_SLABS[color / 8].newItemStack(6, color % 8), "xxx", 'x', ModBlocks.CONCRETE.newItemStack(1, color));
+				addShapedRecipe(ModBlocks.WOOL_SLABS[color / 8].newItemStack(6, color % 8), "xxx", 'x', new ItemStack(Blocks.wool, 1, color));
+			}
+			addShapedRecipe(ModBlocks.CONCRETE_STAIRS[color].newItemStack(4), "x  ", "xx ", "xxx", 'x', ModBlocks.CONCRETE.newItemStack(1, color));
+			addShapedRecipe(ModBlocks.WOOL_STAIRS[color].newItemStack(4), "x  ", "xx ", "xxx", 'x', new ItemStack(Blocks.wool, 1, color));
+			addShapelessRecipe(ModBlocks.WOOL_SLABS[color / 8].newItemStack(1, color % 8), ore_dyes[15 - color], "slabWool");
+			addShapelessRecipe(ModBlocks.WOOL_STAIRS[color].newItemStack(), ore_dyes[15 - color], "stairWool");
+		}
+
+		addShapedRecipe(ModBlocks.LODESTONE.newItemStack(), "xxx", "xix", "xxx", 'x', new ItemStack(Blocks.stonebrick, 1, 3), 'i', "ingotIron");
+		addShapelessRecipe(new ItemStack(Items.pumpkin_seeds, 4), ModBlocks.PUMPKIN.newItemStack());
+		addShapelessRecipe(new ItemStack(Items.pumpkin_pie), ModBlocks.PUMPKIN.newItemStack(), Items.sugar, Items.egg);
 	}
 
 	private static void registerRecipes() {
@@ -542,6 +641,8 @@ public class ModRecipes {
 
 				addSmelting(ModBlocks.MANGROVE_LOG.newItemStack(1, i), new ItemStack(Items.coal, 1, 1), 0.15F);
 				addSmelting(ModBlocks.CHERRY_LOG.newItemStack(1, i), new ItemStack(Items.coal, 1, 1), 0.15F);
+				addSmelting(ModBlocks.PALE_OAK_LOG.newItemStack(1, i), new ItemStack(Items.coal, 1, 1), 0.15F);
+				addSmelting(ModBlocks.POPLAR_LOG.newItemStack(1, i), new ItemStack(Items.coal, 1, 1), 0.15F);
 			}
 		}
 
@@ -568,6 +669,8 @@ public class ModRecipes {
 			addShapedRecipe(ModBlocks.WOOD_PLANKS.newItemStack(4, 2), "x", 'x', ModBlocks.MANGROVE_LOG.newItemStack(1, OreDictionary.WILDCARD_VALUE));
 			addShapedRecipe(ModBlocks.WOOD_PLANKS.newItemStack(4, 3), "x", 'x', ModBlocks.CHERRY_LOG.newItemStack(1, OreDictionary.WILDCARD_VALUE));
 			addShapedRecipe(ModBlocks.WOOD_PLANKS.newItemStack(2, 4), "x", 'x', ModBlocks.BAMBOO_BLOCK.newItemStack(1, OreDictionary.WILDCARD_VALUE));
+			addShapedRecipe(ModBlocks.WOOD_PLANKS.newItemStack(4, 5), "x", 'x', ModBlocks.PALE_OAK_LOG.newItemStack(1, OreDictionary.WILDCARD_VALUE));
+			addShapedRecipe(ModBlocks.WOOD_PLANKS.newItemStack(4, 6), "x", 'x', ModBlocks.POPLAR_LOG.newItemStack(1, OreDictionary.WILDCARD_VALUE));
 		}
 
 		if (ConfigBlocksItems.enableStrippedLogs && ConfigBlocksItems.enableBarkLogs) {
@@ -576,6 +679,8 @@ public class ModRecipes {
 			addShapedRecipe(ModBlocks.WARPED_STEM.newItemStack(3, 3), "xx", "xx", 'x', ModBlocks.WARPED_STEM.newItemStack(2, 2));
 			addShapedRecipe(ModBlocks.MANGROVE_LOG.newItemStack(3, 3), "xx", "xx", 'x', ModBlocks.MANGROVE_LOG.newItemStack(2, 2));
 			addShapedRecipe(ModBlocks.CHERRY_LOG.newItemStack(3, 3), "xx", "xx", 'x', ModBlocks.CHERRY_LOG.newItemStack(2, 2));
+			addShapedRecipe(ModBlocks.PALE_OAK_LOG.newItemStack(3, 3), "xx", "xx", 'x', ModBlocks.PALE_OAK_LOG.newItemStack(2, 2));
+			addShapedRecipe(ModBlocks.POPLAR_LOG.newItemStack(3, 3), "xx", "xx", 'x', ModBlocks.POPLAR_LOG.newItemStack(2, 2));
 		}
 
 		if (ConfigBlocksItems.enableBarkLogs) {
@@ -584,6 +689,8 @@ public class ModRecipes {
 			addShapedRecipe(ModBlocks.WARPED_STEM.newItemStack(3, 1), "xx", "xx", 'x', ModBlocks.WARPED_STEM.newItemStack(1));
 			addShapedRecipe(ModBlocks.MANGROVE_LOG.newItemStack(3, 1), "xx", "xx", 'x', ModBlocks.MANGROVE_LOG.newItemStack(1));
 			addShapedRecipe(ModBlocks.CHERRY_LOG.newItemStack(3, 1), "xx", "xx", 'x', ModBlocks.CHERRY_LOG.newItemStack(1));
+			addShapedRecipe(ModBlocks.PALE_OAK_LOG.newItemStack(3, 1), "xx", "xx", 'x', ModBlocks.PALE_OAK_LOG.newItemStack(1));
+			addShapedRecipe(ModBlocks.POPLAR_LOG.newItemStack(3, 1), "xx", "xx", 'x', ModBlocks.POPLAR_LOG.newItemStack(1));
 		}
 
 		if (!ModsList.GTNH.isLoaded()) {
@@ -613,6 +720,14 @@ public class ModRecipes {
 				addShapedRecipe(ModBlocks.WOOD_FENCE.newItemStack(3, 4), "xyx", "xyx", 'x', ModBlocks.WOOD_PLANKS.newItemStack(1, 4), 'y', "stickWood");
 				addShapedRecipe(ModBlocks.WOOD_SLAB.newItemStack(6, 4), "xxx", 'x', ModBlocks.WOOD_PLANKS.newItemStack(1, 4));
 			}
+			if (ConfigBlocksItems.enablePaleOakBlocks) {
+				addShapedRecipe(ModBlocks.WOOD_FENCE.newItemStack(3, 5), "xyx", "xyx", 'x', ModBlocks.WOOD_PLANKS.newItemStack(1, 5), 'y', "stickWood");
+				addShapedRecipe(ModBlocks.WOOD_SLAB.newItemStack(6, 5), "xxx", 'x', ModBlocks.WOOD_PLANKS.newItemStack(1, 5));
+			}
+			if (ConfigBlocksItems.enablePoplarBlocks) {
+				addShapedRecipe(ModBlocks.WOOD_FENCE.newItemStack(3, 6), "xyx", "xyx", 'x', ModBlocks.WOOD_PLANKS.newItemStack(1, 6), 'y', "stickWood");
+				addShapedRecipe(ModBlocks.WOOD_SLAB.newItemStack(6, 6), "xxx", 'x', ModBlocks.WOOD_PLANKS.newItemStack(1, 6));
+			}
 		}
 
 		addShapedRecipe(ModBlocks.CRIMSON_STAIRS.newItemStack(4), "x  ", "xx ", "xxx", 'x', ModBlocks.WOOD_PLANKS.newItemStack(1, 0));
@@ -620,6 +735,8 @@ public class ModRecipes {
 		addShapedRecipe(ModBlocks.MANGROVE_STAIRS.newItemStack(4), "x  ", "xx ", "xxx", 'x', ModBlocks.WOOD_PLANKS.newItemStack(1, 2));
 		addShapedRecipe(ModBlocks.CHERRY_STAIRS.newItemStack(4), "x  ", "xx ", "xxx", 'x', ModBlocks.WOOD_PLANKS.newItemStack(1, 3));
 		addShapedRecipe(ModBlocks.BAMBOO_STAIRS.newItemStack(4), "x  ", "xx ", "xxx", 'x', ModBlocks.WOOD_PLANKS.newItemStack(1, 4));
+		addShapedRecipe(ModBlocks.PALE_OAK_STAIRS.newItemStack(4), "x  ", "xx ", "xxx", 'x', ModBlocks.WOOD_PLANKS.newItemStack(1, 5));
+		addShapedRecipe(ModBlocks.POPLAR_STAIRS.newItemStack(4), "x  ", "xx ", "xxx", 'x', ModBlocks.WOOD_PLANKS.newItemStack(1, 6));
 
 		addShapedRecipe(ModBlocks.BAMBOO_BLOCK.newItemStack(), "bbb", "bbb", "bbb", 'b', ModItems.BAMBOO.newItemStack());
 		addShapedRecipe(new ItemStack(Items.stick), "b", "b", 'b', ModItems.BAMBOO.newItemStack());
@@ -640,6 +757,8 @@ public class ModRecipes {
 		addShapedRecipe(ModBlocks.MANGROVE_FENCE_GATE.newItemStack(), "yxy", "yxy", 'x', ModBlocks.WOOD_PLANKS.newItemStack(1, 2), 'y', "stickWood");
 		addShapedRecipe(ModBlocks.CHERRY_FENCE_GATE.newItemStack(), "yxy", "yxy", 'x', ModBlocks.WOOD_PLANKS.newItemStack(1, 3), 'y', "stickWood");
 		addShapedRecipe(ModBlocks.BAMBOO_FENCE_GATE.newItemStack(), "yxy", "yxy", 'x', ModBlocks.WOOD_PLANKS.newItemStack(1, 4), 'y', "stickWood");
+		addShapedRecipe(ModBlocks.PALE_OAK_FENCE_GATE.newItemStack(), "yxy", "yxy", 'x', ModBlocks.WOOD_PLANKS.newItemStack(1, 5), 'y', "stickWood");
+		addShapedRecipe(ModBlocks.POPLAR_FENCE_GATE.newItemStack(), "yxy", "yxy", 'x', ModBlocks.WOOD_PLANKS.newItemStack(1, 6), 'y', "stickWood");
 
 		int output = ConfigFunctions.enableDoorRecipeBuffs ? 3 : 1;
 		addShapedRecipe(ModBlocks.DOOR_SPRUCE.newItemStack(output), "xx", "xx", "xx", 'x', new ItemStack(Blocks.planks, 1, 1));
@@ -653,6 +772,8 @@ public class ModRecipes {
 		addShapedRecipe(ModBlocks.MANGROVE_DOOR.newItemStack(output), "xx", "xx", "xx", 'x', ModBlocks.WOOD_PLANKS.newItemStack(1, 2));
 		addShapedRecipe(ModBlocks.CHERRY_DOOR.newItemStack(output), "xx", "xx", "xx", 'x', ModBlocks.WOOD_PLANKS.newItemStack(1, 3));
 		addShapedRecipe(ModBlocks.BAMBOO_DOOR.newItemStack(output), "xx", "xx", "xx", 'x', ModBlocks.WOOD_PLANKS.newItemStack(1, 4));
+		addShapedRecipe(ModBlocks.PALE_OAK_DOOR.newItemStack(output), "xx", "xx", "xx", 'x', ModBlocks.WOOD_PLANKS.newItemStack(1, 5));
+		addShapedRecipe(ModBlocks.POPLAR_DOOR.newItemStack(output), "xx", "xx", "xx", 'x', ModBlocks.WOOD_PLANKS.newItemStack(1, 6));
 
 		addShapedRecipe(ModBlocks.TRAPDOOR_SPRUCE.newItemStack(2), "xxx", "xxx", 'x', new ItemStack(Blocks.planks, 1, 1));
 		addShapedRecipe(ModBlocks.TRAPDOOR_BIRCH.newItemStack(2), "xxx", "xxx", 'x', new ItemStack(Blocks.planks, 1, 2));
@@ -665,6 +786,8 @@ public class ModRecipes {
 		addShapedRecipe(ModBlocks.MANGROVE_TRAPDOOR.newItemStack(2), "xxx", "xxx", 'x', ModBlocks.WOOD_PLANKS.newItemStack(1, 2));
 		addShapedRecipe(ModBlocks.CHERRY_TRAPDOOR.newItemStack(2), "xxx", "xxx", 'x', ModBlocks.WOOD_PLANKS.newItemStack(1, 3));
 		addShapedRecipe(ModBlocks.BAMBOO_TRAPDOOR.newItemStack(2), "xxx", "xxx", 'x', ModBlocks.WOOD_PLANKS.newItemStack(1, 4));
+		addShapedRecipe(ModBlocks.PALE_OAK_TRAPDOOR.newItemStack(2), "xxx", "xxx", 'x', ModBlocks.WOOD_PLANKS.newItemStack(1, 5));
+		addShapedRecipe(ModBlocks.POPLAR_TRAPDOOR.newItemStack(2), "xxx", "xxx", 'x', ModBlocks.WOOD_PLANKS.newItemStack(1, 6));
 
 		if (!ModsList.GTNH.isLoaded()) {
 			addShapedRecipe(ModBlocks.IRON_TRAPDOOR.newItemStack(), "xx", "xx", 'x', "ingotIron");
@@ -680,6 +803,8 @@ public class ModRecipes {
 			addShapedRecipe(ModBlocks.MANGROVE_BUTTON.newItemStack(), "x", 'x', ModBlocks.WOOD_PLANKS.newItemStack(1, 2));
 			addShapedRecipe(ModBlocks.CHERRY_BUTTON.newItemStack(), "x", 'x', ModBlocks.WOOD_PLANKS.newItemStack(1, 3));
 			addShapedRecipe(ModBlocks.BAMBOO_BUTTON.newItemStack(), "x", 'x', ModBlocks.WOOD_PLANKS.newItemStack(1, 4));
+			addShapedRecipe(ModBlocks.PALE_OAK_BUTTON.newItemStack(), "x", 'x', ModBlocks.WOOD_PLANKS.newItemStack(1, 5));
+			addShapedRecipe(ModBlocks.POPLAR_BUTTON.newItemStack(), "x", 'x', ModBlocks.WOOD_PLANKS.newItemStack(1, 6));
 
 			addShapedRecipe(ModBlocks.PRESSURE_PLATE_SPRUCE.newItemStack(), "xx", 'x', new ItemStack(Blocks.planks, 1, 1));
 			addShapedRecipe(ModBlocks.PRESSURE_PLATE_BIRCH.newItemStack(), "xx", 'x', new ItemStack(Blocks.planks, 1, 2));
@@ -692,6 +817,8 @@ public class ModRecipes {
 			addShapedRecipe(ModBlocks.MANGROVE_PRESSURE_PLATE.newItemStack(), "xx", 'x', ModBlocks.WOOD_PLANKS.newItemStack(1, 2));
 			addShapedRecipe(ModBlocks.CHERRY_PRESSURE_PLATE.newItemStack(), "xx", 'x', ModBlocks.WOOD_PLANKS.newItemStack(1, 3));
 			addShapedRecipe(ModBlocks.BAMBOO_PRESSURE_PLATE.newItemStack(), "xx", 'x', ModBlocks.WOOD_PLANKS.newItemStack(1, 4));
+			addShapedRecipe(ModBlocks.PALE_OAK_PRESSURE_PLATE.newItemStack(), "xx", 'x', ModBlocks.WOOD_PLANKS.newItemStack(1, 5));
+			addShapedRecipe(ModBlocks.POPLAR_PRESSURE_PLATE.newItemStack(), "xx", 'x', ModBlocks.WOOD_PLANKS.newItemStack(1, 6));
 
 			addShapedRecipe(ModItems.ITEM_SIGN_SPRUCE.newItemStack(3), "xxx", "xxx", " y ", 'x', new ItemStack(Blocks.planks, 1, 1), 'y', "stickWood");
 			addShapedRecipe(ModItems.ITEM_SIGN_BIRCH.newItemStack(3), "xxx", "xxx", " y ", 'x', new ItemStack(Blocks.planks, 1, 2), 'y', "stickWood");
@@ -704,6 +831,8 @@ public class ModRecipes {
 			addShapedRecipe(ModBlocks.MANGROVE_SIGN.newItemStack(3), "xxx", "xxx", " y ", 'x', ModBlocks.WOOD_PLANKS.newItemStack(1, 2), 'y', "stickWood");
 			addShapedRecipe(ModBlocks.CHERRY_SIGN.newItemStack(3), "xxx", "xxx", " y ", 'x', ModBlocks.WOOD_PLANKS.newItemStack(1, 3), 'y', "stickWood");
 			addShapedRecipe(ModBlocks.BAMBOO_SIGN.newItemStack(3), "xxx", "xxx", " y ", 'x', ModBlocks.WOOD_PLANKS.newItemStack(1, 4), 'y', "stickWood");
+			addShapedRecipe(ModBlocks.PALE_OAK_SIGN.newItemStack(3), "xxx", "xxx", " y ", 'x', ModBlocks.WOOD_PLANKS.newItemStack(1, 5), 'y', "stickWood");
+			addShapedRecipe(ModBlocks.POPLAR_SIGN.newItemStack(3), "xxx", "xxx", " y ", 'x', ModBlocks.WOOD_PLANKS.newItemStack(1, 6), 'y', "stickWood");
 		}
 
 		if (!ModsList.GTNH.isLoaded()) {
@@ -990,7 +1119,14 @@ public class ModRecipes {
 		if (!ModsList.GTNH.isLoaded()) {
 			addShapedRecipe(ModBlocks.COPPER_DOOR.newItemStack(3), "xx", "xx", "xx", 'x', ModItems.COPPER_INGOT.newItemStack());
 			addShapedRecipe(ModBlocks.COPPER_TRAPDOOR.newItemStack(2), "xxX", "xxX", 'x', ModItems.COPPER_INGOT.newItemStack());
+			addShapedRecipe(ModBlocks.COPPER_BARS.newItemStack(16), "xxx", "xxx", 'x', "ingotCopper");
+			addShapedRecipe(ModItems.COPPER_NUGGET.newItemStack(9), "x", 'x', ModItems.COPPER_INGOT.newItemStack());
+			addShapedRecipe(ModItems.COPPER_INGOT.newItemStack(), "xxx", "xxx", "xxx", 'x', "nuggetCopper");
 		}
+		addShapedRecipe(ModBlocks.COPPER_CHAIN.newItemStack(), "n", "i", "n", 'n', "nuggetCopper", 'i', "ingotCopper");
+		addShapedRecipe(ModBlocks.COPPER_LANTERN.newItemStack(), "xxx", "xix", "xxx", 'x', "nuggetCopper", 'i', ModBlocks.COPPER_TORCH.get());
+		addShapedRecipe(ModBlocks.COPPER_TORCH.newItemStack(4), "n", "c", "s", 'n', "nuggetCopper", 'c', "coal", 's', "stickWood");
+		addShapedRecipe(ModBlocks.COPPER_TORCH.newItemStack(4), "n", "c", "s", 'n', "nuggetCopper", 'c', "charcoal", 's', "stickWood");
 
 
 		boolean slimeball = true;
@@ -1060,6 +1196,13 @@ public class ModRecipes {
 				addShapelessRecipe(ModBlocks.WAXED_EXPOSED_COPPER_TRAPDOOR.newItemStack(), waxString, ModBlocks.EXPOSED_COPPER_TRAPDOOR.newItemStack());
 				addShapelessRecipe(ModBlocks.WAXED_WEATHERED_COPPER_TRAPDOOR.newItemStack(), waxString, ModBlocks.WEATHERED_COPPER_TRAPDOOR.newItemStack());
 				addShapelessRecipe(ModBlocks.WAXED_OXIDIZED_COPPER_TRAPDOOR.newItemStack(), waxString, ModBlocks.OXIDIZED_COPPER_TRAPDOOR.newItemStack());
+
+				//Copper bars, chains and lanterns to their waxed variants
+				for (ModBlocks[] stages : new ModBlocks[][]{ModBlocks.COPPER_BARS_STAGES, ModBlocks.COPPER_CHAIN_STAGES, ModBlocks.COPPER_LANTERN_STAGES}) {
+					for (int stage = 0; stage < 4; stage++) {
+						addShapelessRecipe(stages[stage + 4].newItemStack(), waxString, stages[stage].newItemStack());
+					}
+				}
 			}
 		}
 

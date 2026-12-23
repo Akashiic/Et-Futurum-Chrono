@@ -1,0 +1,115 @@
+# Textures of the blocks added by newer Minecraft versions, taken from Reference.MODERN_TEXTURES_VERSION.
+# Read by ModernBlockTexturesResourcePack, in the format explained in modern_block_textures.txt. These are used even if enableNewTextures is
+# off. Names with a folder are relative to textures/, the others to textures/blocks (left) and textures/block (right).
+#
+# One more adaptation is used here:
+#   sign_layout     rearrange the texture of a sign to the layout of 1.7.10
+
+# Calcite
+calcite_pillar_side = calcite_pillar_side
+calcite_pillar_top = calcite_pillar_top
+polished_calcite = polished_calcite
+polished_calcite_bricks = polished_calcite_bricks
+polished_calcite_slab_side = polished_calcite_slab_side
+
+# Sulfur
+chiseled_sulfur = chiseled_sulfur
+polished_sulfur = polished_sulfur
+sulfur = sulfur
+sulfur_bricks = sulfur_bricks
+
+# Cinnabar
+chiseled_cinnabar = chiseled_cinnabar
+polished_cinnabar = polished_cinnabar
+cinnabar = cinnabar
+cinnabar_bricks = cinnabar_bricks
+
+# Ice and snow
+chiseled_packed_ice = chiseled_packed_ice
+packed_ice_bricks = packed_ice_bricks
+snow_bricks = snow_bricks
+
+# Resin
+chiseled_resin_bricks = chiseled_resin_bricks
+resin_block = resin_block
+resin_bricks = resin_bricks
+
+# Froglights
+ochre_froglight_side = ochre_froglight_side
+ochre_froglight_top = ochre_froglight_top
+pearlescent_froglight_side = pearlescent_froglight_side
+pearlescent_froglight_top = pearlescent_froglight_top
+verdant_froglight_side = verdant_froglight_side
+verdant_froglight_top = verdant_froglight_top
+
+# Other blocks
+chiseled_soulshale = chiseled_soulshale
+dried_kelp_bottom = dried_kelp_bottom
+dried_kelp_side = dried_kelp_side
+dried_kelp_top = dried_kelp_top
+pale_moss_block = pale_moss_block
+reinforced_deepslate_bottom = reinforced_deepslate_bottom
+reinforced_deepslate_side = reinforced_deepslate_side
+reinforced_deepslate_top = reinforced_deepslate_top
+rooted_dirt = rooted_dirt
+
+# Pale oak
+pale_oak_leaves = pale_oak_leaves
+pale_oak_leaves_opaque = pale_oak_leaves fill_gaps
+pale_oak_door_bottom = pale_oak_door_bottom
+pale_oak_door_top = pale_oak_door_top
+pale_oak_log = pale_oak_log
+pale_oak_log_top = pale_oak_log_top
+pale_oak_planks = pale_oak_planks
+pale_oak_sapling = pale_oak_sapling
+pale_oak_trapdoor = pale_oak_trapdoor
+stripped_pale_oak_log = stripped_pale_oak_log
+stripped_pale_oak_log_top = stripped_pale_oak_log_top
+entity/signs/pale_oak = block/pale_oak_sign sign_layout
+items/pale_oak_door = item/pale_oak_door
+items/pale_oak_sign = item/pale_oak_sign
+
+# Poplar
+orange_poplar_leaves = orange_poplar_leaves
+orange_poplar_leaves_opaque = orange_poplar_leaves fill_gaps
+red_poplar_leaves = red_poplar_leaves
+red_poplar_leaves_opaque = red_poplar_leaves fill_gaps
+yellow_poplar_leaves = yellow_poplar_leaves
+yellow_poplar_leaves_opaque = yellow_poplar_leaves fill_gaps
+poplar_door_bottom = poplar_door_bottom
+poplar_door_top = poplar_door_top
+poplar_log = poplar_log
+poplar_log_top = poplar_log_top
+poplar_planks = poplar_planks
+poplar_sapling = poplar_sapling
+poplar_trapdoor = poplar_trapdoor
+stripped_poplar_log = stripped_poplar_log
+stripped_poplar_log_top = stripped_poplar_log_top
+entity/signs/poplar = block/poplar_sign sign_layout
+items/poplar_door = item/poplar_door
+items/poplar_sign = item/poplar_sign
+
+# Copper
+copper_bars = copper_bars
+exposed_copper_bars = exposed_copper_bars
+weathered_copper_bars = weathered_copper_bars
+oxidized_copper_bars = oxidized_copper_bars
+copper_chain = copper_chain
+exposed_copper_chain = exposed_copper_chain
+weathered_copper_chain = weathered_copper_chain
+oxidized_copper_chain = oxidized_copper_chain
+copper_lantern = copper_lantern animated
+exposed_copper_lantern = exposed_copper_lantern animated
+weathered_copper_lantern = weathered_copper_lantern animated
+oxidized_copper_lantern = oxidized_copper_lantern animated
+copper_torch = copper_torch
+items/copper_chain = item/copper_chain
+items/exposed_copper_chain = item/exposed_copper_chain
+items/weathered_copper_chain = item/weathered_copper_chain
+items/oxidized_copper_chain = item/oxidized_copper_chain
+items/copper_lantern = item/copper_lantern
+items/exposed_copper_lantern = item/exposed_copper_lantern
+items/weathered_copper_lantern = item/weathered_copper_lantern
+items/oxidized_copper_lantern = item/oxidized_copper_lantern
+items/copper_nugget = item/copper_nugget
+particles/copper_fire_flame = particle/copper_fire_flame

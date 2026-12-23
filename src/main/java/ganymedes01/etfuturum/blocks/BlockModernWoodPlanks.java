@@ -13,7 +13,7 @@ import java.util.List;
 
 public class BlockModernWoodPlanks extends BaseSubtypesBlock {
 	public BlockModernWoodPlanks() {
-		super(Material.wood, "crimson_planks", "warped_planks", "mangrove_planks", "cherry_planks", "bamboo_planks");
+		super(Material.wood, "crimson_planks", "warped_planks", "mangrove_planks", "cherry_planks", "bamboo_planks", "pale_oak_planks", "poplar_planks");
 		setHardness(2.0F);
 		setResistance(5.0F);
 		setStepSound(soundTypeWood);
@@ -35,6 +35,12 @@ public class BlockModernWoodPlanks extends BaseSubtypesBlock {
 		}
 		if (ConfigBlocksItems.enableBambooBlocks) {
 			list.add(new ItemStack(item, 1, 4));
+		}
+		if (ConfigBlocksItems.enablePaleOakBlocks) {
+			list.add(new ItemStack(item, 1, 5));
+		}
+		if (ConfigBlocksItems.enablePoplarBlocks) {
+			list.add(new ItemStack(item, 1, 6));
 		}
 	}
 

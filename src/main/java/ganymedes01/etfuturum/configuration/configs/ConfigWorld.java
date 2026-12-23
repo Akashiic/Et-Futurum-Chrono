@@ -67,6 +67,8 @@ public class ConfigWorld extends ConfigBase {
 	public static int cherryTreeRarity;
 	public static int mangroveTreeRarity;
 	public static int dripstoneClusterRarity;
+	public static int paleOakTreeRarity;
+	public static int poplarTreeRarity;
 	public static boolean bambooWorldgen;
 
 	public static int crimsonForestID;
@@ -196,6 +198,8 @@ public class ConfigWorld extends ConfigBase {
 		cherryTreeRarity = getInt("cherryTreeRarity", catGeneration, 72, 0, Byte.MAX_VALUE, "How rare should cherry trees be? 1/x chance per chunk, 1 means a tree attempts to appear every chunk. 0 = no cherry trees. They will spawn in mountain-type biomes.");
 		mangroveTreeRarity = getInt("mangroveTreeRarity", catGeneration, 4, 0, Byte.MAX_VALUE, "How rare should mangrove trees be? 1/x chance per chunk, 1 means a tree attempts to appear every chunk. 0 = no mangrove trees. They will spawn in swamp-type biomes. Needs the mangrove blocks to be enabled.");
 		dripstoneClusterRarity = getInt("dripstoneClusterRarity", catGeneration, 12, 0, Byte.MAX_VALUE, "How rare should caves with dripstone be? 1/x chance per chunk, 1 means every chunk attempts to generate dripstone clusters in its caves. 0 = no dripstone. Needs dripstone to be enabled.");
+		paleOakTreeRarity = getInt("paleOakTreeRarity", catGeneration, 24, 0, Byte.MAX_VALUE, "How rare should pale oak trees be? 1/x chance per chunk, 1 means a tree attempts to appear every chunk. 0 = no pale oak trees. They will spawn in roofed forests.");
+		poplarTreeRarity = getInt("poplarTreeRarity", catGeneration, 72, 0, Byte.MAX_VALUE, "How rare should poplar trees be? 1/x chance per chunk, 1 means a tree attempts to appear every chunk. 0 = no poplar trees. They will spawn in temperate forests.");
 		bambooWorldgen = getBoolean("bambooWorldgen", catGeneration, true, "Whether bamboo should naturally spawn in the overworld. Turning this off allows you to use bamboo based blocks without bamboo world gen for mod compatability.");
 
 		crimsonForestID = getInt("crimsonForestID", catBiomes, 200, -1, 65536, "Set to -1 to disable the generation of Crimson Forests. To use an ID above 255, EndlessIDs is required.");

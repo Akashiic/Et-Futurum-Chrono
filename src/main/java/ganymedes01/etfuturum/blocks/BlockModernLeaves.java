@@ -20,7 +20,7 @@ import java.util.Random;
 public class BlockModernLeaves extends BaseLeaves implements IGrowable {
 
 	public BlockModernLeaves() {
-		super("mangrove", "cherry");
+		super("mangrove", "cherry", "pale_oak");
 		setCreativeTab(EtFuturum.creativeTabBlocks);
 	}
 
@@ -34,6 +34,9 @@ public class BlockModernLeaves extends BaseLeaves implements IGrowable {
 		}
 		if (ConfigBlocksItems.enableCherryBlocks) {
 			list.add(new ItemStack(itemIn, 1, 1));
+		}
+		if (ConfigBlocksItems.enablePaleOakBlocks) {
+			list.add(new ItemStack(itemIn, 1, 2));
 		}
 	}
 

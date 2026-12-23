@@ -136,6 +136,24 @@ public class StrippedLogRegistry {
 			}
 		}
 
+		if (ModBlocks.PALE_OAK_LOG.isEnabled()) {
+			if (ConfigBlocksItems.enableStrippedLogs) {
+				addLog(ModBlocks.PALE_OAK_LOG.get(), 0, ModBlocks.PALE_OAK_LOG.get(), 2);
+				if (ConfigBlocksItems.enableBarkLogs) {
+					addLog(ModBlocks.PALE_OAK_LOG.get(), 1, ModBlocks.PALE_OAK_LOG.get(), 3);
+				}
+			}
+		}
+
+		if (ModBlocks.POPLAR_LOG.isEnabled()) {
+			if (ConfigBlocksItems.enableStrippedLogs) {
+				addLog(ModBlocks.POPLAR_LOG.get(), 0, ModBlocks.POPLAR_LOG.get(), 2);
+				if (ConfigBlocksItems.enableBarkLogs) {
+					addLog(ModBlocks.POPLAR_LOG.get(), 1, ModBlocks.POPLAR_LOG.get(), 3);
+				}
+			}
+		}
+
 		if (ModBlocks.BAMBOO_BLOCK.isEnabled()) {
 			if (ConfigBlocksItems.enableStrippedLogs) {
 				addLog(ModBlocks.BAMBOO_BLOCK.get(), 0, ModBlocks.BAMBOO_BLOCK.get(), 1);
