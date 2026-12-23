@@ -210,6 +210,16 @@ public class ConfigBlocksItems extends ConfigBase {
 	public static boolean enableSeagrass;
 	public static boolean enableSeaPickle;
 	public static boolean enableConduit;
+	public static boolean enableFrogspawn;
+	public static boolean enableDriedGhast;
+	public static boolean enableSnifferEgg;
+	public static boolean enableTurtleEgg;
+	public static boolean enableSuspiciousBlocks;
+	public static boolean enableCreakingHeart;
+	public static boolean enableTrialChamberBlocks;
+	public static boolean enableNewCommandBlocks;
+	public static boolean enableStructureBlocks;
+	public static boolean enableTestBlocks;
 	/**
 	 * True if any enabled block takes its textures from Reference.MODERN_TEXTURES_VERSION, even if the vanilla textures are not replaced.
 	 */
@@ -344,6 +354,16 @@ public class ConfigBlocksItems extends ConfigBase {
 		enableSeagrass = getBoolean("enableSeagrass", catBlockNatural, true, "Bone meal on the ground below water grows it.");
 		enableSeaPickle = getBoolean("enableSeaPickle", catBlockNatural, true, "");
 		enableConduit = getBoolean("enableConduit", catBlockFunc, true, "Also enables nautilus shells, the heart of the sea and the effect conduit power. Requires enablePrismarine for the frame.");
+		enableFrogspawn = getBoolean("enableFrogspawn", catBlockNatural, true, "Can be placed on water. It hatches if frogspawnMob in the entity config is set.");
+		enableDriedGhast = getBoolean("enableDriedGhast", catBlockNatural, true, "Becomes hydrated in water. It turns into a mob if driedGhastMob in the entity config is set.");
+		enableSnifferEgg = getBoolean("enableSnifferEgg", catBlockNatural, true, "It hatches if snifferEggMob in the entity config is set.");
+		enableTurtleEgg = getBoolean("enableTurtleEgg", catBlockNatural, true, "They hatch if turtleEggMob in the entity config is set.");
+		enableSuspiciousBlocks = getBoolean("enableSuspiciousBlocks", catBlockNatural, true, "Enables suspicious sand, suspicious gravel and the brush.");
+		enableCreakingHeart = getBoolean("enableCreakingHeart", catBlockNatural, true, "Requires enablePaleOakBlocks to wake up.");
+		enableTrialChamberBlocks = getBoolean("enableTrialChamberBlocks", catBlockFunc, true, "Enables the trial spawner, the vault, trial keys, the ominous bottle and the effects bad omen and trial omen.");
+		enableNewCommandBlocks = getBoolean("enableNewCommandBlocks", catBlockFunc, true, "Enables chain command blocks and repeating command blocks.");
+		enableStructureBlocks = getBoolean("enableStructureBlocks", catBlockFunc, true, "Enables structure blocks, structure voids and jigsaw blocks. Only operators in creative mode can use them.");
+		enableTestBlocks = getBoolean("enableTestBlocks", catBlockFunc, true, "Enables test blocks and test instance blocks. Requires enableStructureBlocks. Only operators in creative mode can use them.");
 		enableUncarvedPumpkin = getBoolean("enableUncarvedPumpkin", catBlockNatural, true, "The pumpkin without a face. Shears carve it.");
 		enableReinforcedDeepslate = getBoolean("enableReinforcedDeepslate", catBlockNatural, true, "");
 		enableInfestedDeepslate = getBoolean("enableInfestedDeepslate", catBlockNatural, true, "Requires enableDeepslate.");
@@ -509,7 +529,9 @@ public class ConfigBlocksItems extends ConfigBase {
 				|| enableTorchflower || enablePitcherPlant || enableRedShrub || enableShelfMushroom || enableDripleaf || enableSporeBlossom || enableHangingRoots || enableIceCaveBlocks
 				|| enableCandles || enableHangingSigns || enableShelves || enableBell || enableCampfires || enableChiseledBookshelf || enableCrafter || enableDecoratedPot
 				|| enableMobHeads || enableGrindstone || enableHeavyCore || enableLectern || enablePowderSnow || enableRespawnAnchor || enableScaffolding || enableStrawBed
-				|| enableCorals || enableKelp || enableSeagrass || enableSeaPickle || enableConduit;
+				|| enableCorals || enableKelp || enableSeagrass || enableSeaPickle || enableConduit
+				|| enableFrogspawn || enableDriedGhast || enableSnifferEgg || enableTurtleEgg || enableSuspiciousBlocks || enableCreakingHeart || enableTrialChamberBlocks
+				|| enableNewCommandBlocks || enableStructureBlocks || enableTestBlocks;
 	}
 
 	@Override

@@ -549,6 +549,9 @@ public class ModRecipes {
 		addSmelting(ModBlocks.KELP.newItemStack(), ModItems.DRIED_KELP.newItemStack(), 0.1F);
 		addSmelting(ModBlocks.SEA_PICKLE.newItemStack(), new ItemStack(Items.dye, 1, 10), 0.1F);
 		addShapedRecipe(ModBlocks.CONDUIT.newItemStack(), "xxx", "xhx", "xxx", 'x', ModItems.NAUTILUS_SHELL.newItemStack(), 'h', ModItems.HEART_OF_THE_SEA.newItemStack());
+		addShapedRecipe(ModBlocks.DRIED_GHAST.newItemStack(), "xxx", "xsx", "xxx", 'x', Items.ghast_tear, 's', Blocks.soul_sand);
+		addShapedRecipe(ModBlocks.CREAKING_HEART.newItemStack(), "l", "r", "l", 'l', ModBlocks.PALE_OAK_LOG.newItemStack(), 'r', ModBlocks.RESIN_BLOCK.newItemStack());
+		addShapedRecipe(ModItems.BRUSH.newItemStack(), "f", "c", "s", 'f', Items.feather, 'c', "ingotCopper", 's', "stickWood");
 		if (ModItems.NAUTILUS_SHELL.isEnabled()) {
 			FishingHooks.addTreasure(new WeightedRandomFishable(ModItems.NAUTILUS_SHELL.newItemStack(), 1));
 		}

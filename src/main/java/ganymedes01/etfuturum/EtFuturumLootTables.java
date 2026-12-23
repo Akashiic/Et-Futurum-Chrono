@@ -2,6 +2,7 @@ package ganymedes01.etfuturum;
 
 import ganymedes01.etfuturum.configuration.configs.ConfigWorld;
 import ganymedes01.etfuturum.core.utils.helpers.EnchantRandomlyChestContent;
+import ganymedes01.etfuturum.world.StructureLoot;
 import ganymedes01.etfuturum.world.generate.structure.WorldGenRuinedPortal;
 import ganymedes01.etfuturum.world.generate.structure.WorldGenShipwreck;
 import net.minecraft.init.Blocks;
@@ -29,6 +30,8 @@ public class EtFuturumLootTables {
 		if (ConfigWorld.enableRuinedPortals) {
 			initRuinedPortalLoot();
 		}
+
+		StructureLoot.init();
 	}
 
 	// Mirrors the 1.21.1 chests/ruined_portal loot table: 4-8 rolls, the weight is the last arg of WeightedRandomChestContent.

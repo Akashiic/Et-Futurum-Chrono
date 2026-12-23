@@ -87,6 +87,10 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			}
 		}
 
+		if (ConfigBlocksItems.enableNewCommandBlocks) {
+			mixins.add("commandblock.MixinBlockCommandBlock");
+		}
+
 		if (ConfigMixins.fenceWallConnectFix) {
 			mixins.add("fencewallconnect.MixinBlockWall");
 			mixins.add("fencewallconnect.MixinBlockFence");

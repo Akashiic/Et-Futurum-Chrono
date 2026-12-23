@@ -22,8 +22,8 @@ The fork has just started. So far it replaces the 1.7.10 block and item textures
 Minecraft 26.4.1 that Et Futurum Requiem doesn't have: pale oak and poplar, sulfur, cinnabar, calcite, packed ice, snow and
 resin variants, concrete and wool stairs and slabs, copper bars, chains, lanterns and torches, froglights, plants such as
 dripleaves, eyeblossoms and torchflowers, candles, hanging signs, shelves, furniture such as
-campfires, lecterns, grindstones and crafters, copper chests, corals, kelp, seagrass, sea pickles, the conduit, and some
-others. The rest of the code is still that of Et Futurum Requiem, and the mod still identifies itself in game as *Et Futurum Requiem* (mod ID `etfuturum`). There are no Et Futurum Chrono releases yet.
+campfires, lecterns, grindstones and crafters, copper chests, corals, kelp, seagrass, sea pickles, the conduit, trial spawners,
+vaults, suspicious sand and gravel, mob eggs, chain and repeating command blocks, structure blocks, and some others. The rest of the code is still that of Et Futurum Requiem, and the mod still identifies itself in game as *Et Futurum Requiem* (mod ID `etfuturum`). There are no Et Futurum Chrono releases yet.
 
 ## Dependencies
 

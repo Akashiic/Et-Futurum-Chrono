@@ -6,6 +6,10 @@ import java.io.File;
 
 public class ConfigEntities extends ConfigBase {
 
+	public static String frogspawnMob;
+	public static String turtleEggMob;
+	public static String snifferEggMob;
+	public static String driedGhastMob;
 	public static boolean enableStray;
 	public static boolean enableEndermite;
 	public static boolean enableVillagerZombies;
@@ -53,6 +57,11 @@ public class ConfigEntities extends ConfigBase {
 
 		//neutral
 		enableBees = getBoolean("enableBees", catNeutral, true, "");
+
+		frogspawnMob = getString("frogspawnMob", catMisc, "", "The name of the mob that comes out of frogspawn, as in the command /summon. If it is empty or the mob doesn't exist, nothing hatches.");
+		turtleEggMob = getString("turtleEggMob", catMisc, "", "The name of the mob that comes out of turtle eggs, as in the command /summon. If it is empty or the mob doesn't exist, nothing hatches.");
+		snifferEggMob = getString("snifferEggMob", catMisc, "", "The name of the mob that comes out of sniffer eggs, as in the command /summon. If it is empty or the mob doesn't exist, nothing hatches.");
+		driedGhastMob = getString("driedGhastMob", catMisc, "", "The name of the mob that comes out of a dried ghast in water, as in the command /summon. If it is empty or the mob doesn't exist, nothing hatches.");
 
 		//hostile
 		enableEndermite = getBoolean("enableEndermite", catHostile, true, "Rarely spawns when the player lands from Ender Pearl throws");

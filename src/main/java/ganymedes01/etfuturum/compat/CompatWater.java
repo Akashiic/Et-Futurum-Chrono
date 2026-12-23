@@ -20,6 +20,7 @@ import ganymedes01.etfuturum.blocks.BlockCopperGolemStatue;
 import ganymedes01.etfuturum.blocks.BlockCopperGrate;
 import ganymedes01.etfuturum.blocks.BlockCoralPlant;
 import ganymedes01.etfuturum.blocks.BlockDecoratedPot;
+import ganymedes01.etfuturum.blocks.BlockDriedGhast;
 import ganymedes01.etfuturum.blocks.BlockHangingPlant;
 import ganymedes01.etfuturum.blocks.BlockHangingSign;
 import ganymedes01.etfuturum.blocks.BlockHeavyCore;
@@ -185,6 +186,7 @@ public final class CompatWater {
 				|| block instanceof BlockCoralPlant
 				|| block instanceof BlockSeaPickle
 				|| block instanceof BlockConduit
+				|| block instanceof BlockDriedGhast
 				|| block instanceof BlockBarrier; // also covers BlockLight
 	}
 }
