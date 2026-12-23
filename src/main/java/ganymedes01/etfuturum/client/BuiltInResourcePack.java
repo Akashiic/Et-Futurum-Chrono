@@ -56,7 +56,8 @@ public abstract class BuiltInResourcePack extends AbstractResourcePack {
 	 */
 	public static BuiltInResourcePack register(String id) {
 		BuiltInResourcePack rp = BuiltInResourcePack.of(Loader.instance().activeModContainer().getSource(), Loader.instance().activeModContainer().getModId(), id);
-		if (rp.isAllEnabled()) {
+		rp.setResourcesEnabled();
+		if (rp.isAnyEnabled()) {
 			inject(rp);
 		}
 		return rp;
@@ -109,8 +110,12 @@ public abstract class BuiltInResourcePack extends AbstractResourcePack {
 		return this;
 	}
 
-	private boolean isAllEnabled() {
-		return resourcesEnabled && langEnabled;
+	private boolean isAnyEnabled() {
+		return resourcesEnabled || langEnabled;
+	}
+
+	protected boolean isEnabled(String name) {
+		return name.endsWith(".lang") ? langEnabled : resourcesEnabled;
 	}
 
 	private static void inject(IResourcePack resourcePack) {
@@ -159,7 +164,7 @@ public abstract class BuiltInResourcePack extends AbstractResourcePack {
 
 		@Override
 		protected boolean hasResourceName(String name) {
-			return resourcesEnabled && zipFile.getEntry(getRootPath() + name) != null;
+			return isEnabled(name) && zipFile.getEntry(getRootPath() + name) != null;
 		}
 
 	}
@@ -251,8 +256,7 @@ public abstract class BuiltInResourcePack extends AbstractResourcePack {
 
 		@Override
 		protected boolean hasResourceName(String name) {
-			if (!langEnabled && name.endsWith("lang")) return false;
-			return resourcesEnabled && new File(this.resourcePackFile, getRootPath() + "/" + name).isFile();
+			return isEnabled(name) && new File(this.resourcePackFile, getRootPath() + "/" + name).isFile();
 		}
 
 	}

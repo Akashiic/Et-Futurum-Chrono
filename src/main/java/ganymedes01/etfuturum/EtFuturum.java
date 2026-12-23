@@ -37,6 +37,7 @@ import ganymedes01.etfuturum.blocks.BlockSponge;
 import ganymedes01.etfuturum.client.BuiltInResourcePack;
 import ganymedes01.etfuturum.client.DynamicSoundsResourcePack;
 import ganymedes01.etfuturum.client.GrayscaleWaterResourcePack;
+import ganymedes01.etfuturum.client.ModernBlockTexturesResourcePack;
 import ganymedes01.etfuturum.client.sound.ModSounds;
 import ganymedes01.etfuturum.command.CommandFill;
 import ganymedes01.etfuturum.command.CommandLocate;
@@ -232,6 +233,10 @@ public class EtFuturum {
 
 		getSounds(config);
 
+		if (ConfigFunctions.enableNewTextures) {
+			config.addJar(Reference.MODERN_TEXTURES_VERSION);
+		}
+
 		AssetDirectorAPI.register(config);
 	}
 
@@ -276,6 +281,8 @@ public class EtFuturum {
 			if (ConfigFunctions.enableNewTextures || ConfigFunctions.enableLangReplacements) {
 				BuiltInResourcePack.register("vanilla_overrides");
 			}
+
+			ModernBlockTexturesResourcePack.inject();
 
 			GrayscaleWaterResourcePack.inject();
 
