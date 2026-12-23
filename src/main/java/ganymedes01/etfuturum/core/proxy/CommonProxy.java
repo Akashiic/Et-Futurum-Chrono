@@ -185,7 +185,7 @@ public class CommonProxy implements IGuiHandler {
 			GameRegistry.registerTileEntity(TileEntityBeeHive.class, Utils.getUnlocalisedName("hive"));
 		}
 		
-		if (ModBlocks.GLOW_LICHEN.isEnabled()) {
+		if (ModBlocks.GLOW_LICHEN.isEnabled() || ModBlocks.RESIN_CLUMP.isEnabled()) {
 			GameRegistry.registerTileEntity(TileEntityGlowLichen.class, Utils.getUnlocalisedName("glow_lichen"));
 		}
 		if (ModBlocks.CAVE_VINE.isEnabled()) {

@@ -200,6 +200,37 @@ public class CustomParticles {
 		return spawnParticle(world, particle);
 	}
 
+	public static EntityFX spawnFirefly(World world, double x, double y, double z) {
+		return spawnParticle(world, new FireflyFX(world, x, y, z));
+	}
+
+	/**
+	 * Shows that an eyeblossom has opened or closed.
+	 */
+	public static EntityFX spawnEyeblossomTrail(World world, double x, double y, double z, int color) {
+		double duration = 0.5D + rand.nextDouble();
+		double targetX = x + (rand.nextDouble() - 0.5D) * duration;
+		double targetY = y + (rand.nextDouble() + 1.0D) * duration;
+		double targetZ = z + (rand.nextDouble() - 0.5D) * duration;
+		return spawnParticle(world, new TrailFX(world, x, y, z, targetX, targetY, targetZ, color, (int) (20 * duration)));
+	}
+
+	public static EntityFX spawnFallingSpore(World world, double x, double y, double z) {
+		return spawnParticle(world, new SporeFX(world, x, y, z, 0, 0.005F, (int) (64 / (rand.nextFloat() * 0.8D + 0.1D))));
+	}
+
+	public static EntityFX spawnFloatingSpore(World world, double x, double y, double z) {
+		return spawnParticle(world, new SporeFX(world, x, y, z, -0.01D, 0.001F, MathHelper.getRandomIntegerInRange(rand, 500, 1000)));
+	}
+
+	public static EntityFX spawnGeyser(World world, double x, double y, double z, int waterHeight) {
+		return spawnParticle(world, new GeyserFX(world, x, y, z, waterHeight));
+	}
+
+	public static EntityFX spawnNoxiousGas(World world, double x, double y, double z) {
+		return spawnParticle(world, new NoxiousGasFX(world, x, y, z));
+	}
+
 	protected static EntityFX spawnParticle(World world, EntityFX entityFX) {
 		if (world.isRemote) {
 			Minecraft.getMinecraft().effectRenderer.addEffect(entityFX);

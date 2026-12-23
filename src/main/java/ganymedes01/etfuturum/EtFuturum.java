@@ -1121,6 +1121,19 @@ public class EtFuturum {
 		config.addSoundEvent(ver, "block.metal_pressure_plate.click_off", "block");
 		config.addSoundEvent(ver, "block.metal_pressure_plate.click_on", "block");
 
+		for (String sound : new String[]{"block.firefly_bush.idle", "block.dry_grass.ambient", "block.pale_hanging_moss.idle", "block.eyeblossom.open", "block.eyeblossom.open_long", "block.eyeblossom.close",
+				"block.eyeblossom.close_long", "block.eyeblossom.idle", "block.big_dripleaf.tilt_down", "block.big_dripleaf.tilt_up"}) {
+			config.addSoundEvent(ver, sound, "block");
+		}
+
+		String modernVer = Reference.MODERN_ASSET_VER.split("_")[1];
+		for (String sound : new String[]{"block.shelf_mushroom.bounce", "block.sulfur_spike.land", "block.icicle.land", "block.brittle_ice.crack", "block.ice_crystal.ambient", "block.potent_sulfur.noxious_gas",
+				"block.potent_sulfur.geyser_eruption", "block.potent_sulfur.geyser_eruption_active", "block.potent_sulfur.geyser_continuous_eruption", "block.potent_sulfur.geyser_continuous_eruption_active"}) {
+			config.addSoundEvent(modernVer, sound, "block");
+		}
+		config.addSoundEvent(modernVer, "item.golden_dandelion.use", "player");
+		config.addSoundEvent(modernVer, "item.golden_dandelion.unuse", "player");
+
 		//Automatically register block sounds for AssetDirector, but only if they contain the MC version (which means it needs to be registered here)
 		//Then we remove the mc version prefix and register that sound.
 

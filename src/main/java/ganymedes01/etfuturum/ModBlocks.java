@@ -31,6 +31,8 @@ import ganymedes01.etfuturum.blocks.BlockBasalt;
 import ganymedes01.etfuturum.blocks.BlockBeeHive;
 import ganymedes01.etfuturum.blocks.BlockBeetroot;
 import ganymedes01.etfuturum.blocks.BlockBerryBush;
+import ganymedes01.etfuturum.blocks.BlockBigDripleaf;
+import ganymedes01.etfuturum.blocks.BlockBigDripleafStem;
 import ganymedes01.etfuturum.blocks.BlockBlackstone;
 import ganymedes01.etfuturum.blocks.BlockBlackstoneSlab;
 import ganymedes01.etfuturum.blocks.BlockBlackstoneWall;
@@ -40,6 +42,7 @@ import ganymedes01.etfuturum.blocks.BlockBone;
 import ganymedes01.etfuturum.blocks.BlockBountifulStone;
 import ganymedes01.etfuturum.blocks.BlockBubbleColumn;
 import ganymedes01.etfuturum.blocks.BlockBuddingAmethyst;
+import ganymedes01.etfuturum.blocks.BlockCactusFlower;
 import ganymedes01.etfuturum.blocks.BlockCartographyTable;
 import ganymedes01.etfuturum.blocks.BlockCaveVines;
 import ganymedes01.etfuturum.blocks.BlockCaveVinesPlant;
@@ -67,15 +70,19 @@ import ganymedes01.etfuturum.blocks.BlockCutCopperSlab;
 import ganymedes01.etfuturum.blocks.BlockCutCopperStairs;
 import ganymedes01.etfuturum.blocks.BlockDeepslate;
 import ganymedes01.etfuturum.blocks.BlockDirtPath;
+import ganymedes01.etfuturum.blocks.BlockDryGrass;
 import ganymedes01.etfuturum.blocks.BlockDyedBed;
 import ganymedes01.etfuturum.blocks.BlockEndBricks;
 import ganymedes01.etfuturum.blocks.BlockEndGateway;
 import ganymedes01.etfuturum.blocks.BlockEndRod;
+import ganymedes01.etfuturum.blocks.BlockEyeblossom;
+import ganymedes01.etfuturum.blocks.BlockFireflyBush;
 import ganymedes01.etfuturum.blocks.BlockFletchingTable;
 import ganymedes01.etfuturum.blocks.BlockFrostedIce;
 import ganymedes01.etfuturum.blocks.BlockGildedBlackstone;
 import ganymedes01.etfuturum.blocks.BlockGlazedTerracotta;
 import ganymedes01.etfuturum.blocks.BlockGlowLichen;
+import ganymedes01.etfuturum.blocks.BlockHangingPlant;
 import ganymedes01.etfuturum.blocks.BlockHangingPropagule;
 import ganymedes01.etfuturum.blocks.BlockHoney;
 import ganymedes01.etfuturum.blocks.BlockInfestedDeepslate;
@@ -83,11 +90,13 @@ import ganymedes01.etfuturum.blocks.BlockInvertedDaylightDetector;
 import ganymedes01.etfuturum.blocks.BlockIronTrapdoor;
 import ganymedes01.etfuturum.blocks.BlockLantern;
 import ganymedes01.etfuturum.blocks.BlockLavaCauldron;
+import ganymedes01.etfuturum.blocks.BlockLeafLitter;
 import ganymedes01.etfuturum.blocks.BlockLight;
 import ganymedes01.etfuturum.blocks.BlockLodestone;
 import ganymedes01.etfuturum.blocks.BlockLoom;
 import ganymedes01.etfuturum.blocks.BlockMagma;
 import ganymedes01.etfuturum.blocks.BlockMangroveRoots;
+import ganymedes01.etfuturum.blocks.BlockModernBush;
 import ganymedes01.etfuturum.blocks.BlockModernLeaves;
 import ganymedes01.etfuturum.blocks.BlockModernSapling;
 import ganymedes01.etfuturum.blocks.BlockModernWoodFence;
@@ -116,8 +125,12 @@ import ganymedes01.etfuturum.blocks.BlockObserver;
 import ganymedes01.etfuturum.blocks.BlockOldGravel;
 import ganymedes01.etfuturum.blocks.BlockOldRose;
 import ganymedes01.etfuturum.blocks.BlockPackedMud;
+import ganymedes01.etfuturum.blocks.BlockPaleHangingMoss;
 import ganymedes01.etfuturum.blocks.BlockPaleMoss;
+import ganymedes01.etfuturum.blocks.BlockPaleMossCarpet;
 import ganymedes01.etfuturum.blocks.BlockPinkPetals;
+import ganymedes01.etfuturum.blocks.BlockPitcherCrop;
+import ganymedes01.etfuturum.blocks.BlockPitcherPlant;
 import ganymedes01.etfuturum.blocks.BlockPointedDripstone;
 import ganymedes01.etfuturum.blocks.BlockPolishedBlackstoneButton;
 import ganymedes01.etfuturum.blocks.BlockPolishedBlackstonePressurePlate;
@@ -129,6 +142,7 @@ import ganymedes01.etfuturum.blocks.BlockPurpurSlab;
 import ganymedes01.etfuturum.blocks.BlockRedSandstone;
 import ganymedes01.etfuturum.blocks.BlockRedSandstoneSlab;
 import ganymedes01.etfuturum.blocks.BlockReinforcedDeepslate;
+import ganymedes01.etfuturum.blocks.BlockResinClump;
 import ganymedes01.etfuturum.blocks.BlockRootedDirt;
 import ganymedes01.etfuturum.blocks.BlockSculk;
 import ganymedes01.etfuturum.blocks.BlockSculkCatalyst;
@@ -136,10 +150,13 @@ import ganymedes01.etfuturum.blocks.BlockSculkSensor;
 import ganymedes01.etfuturum.blocks.BlockSculkShrieker;
 import ganymedes01.etfuturum.blocks.BlockSculkVein;
 import ganymedes01.etfuturum.blocks.BlockSeaLantern;
+import ganymedes01.etfuturum.blocks.BlockShelfMushroom;
 import ganymedes01.etfuturum.blocks.BlockShroomlight;
 import ganymedes01.etfuturum.blocks.BlockShulkerBox;
 import ganymedes01.etfuturum.blocks.BlockSilkedMushroom;
 import ganymedes01.etfuturum.blocks.BlockSlime;
+import ganymedes01.etfuturum.blocks.BlockSmallDripleaf;
+import ganymedes01.etfuturum.blocks.BlockSmallPlant;
 import ganymedes01.etfuturum.blocks.BlockSmithingTable;
 import ganymedes01.etfuturum.blocks.BlockSmoker;
 import ganymedes01.etfuturum.blocks.BlockSmoothQuartzSlab;
@@ -147,6 +164,7 @@ import ganymedes01.etfuturum.blocks.BlockSmoothSandstoneSlab;
 import ganymedes01.etfuturum.blocks.BlockSoulSoil;
 import ganymedes01.etfuturum.blocks.BlockSoulTorch;
 import ganymedes01.etfuturum.blocks.BlockSponge;
+import ganymedes01.etfuturum.blocks.BlockSporeBlossom;
 import ganymedes01.etfuturum.blocks.BlockStoneSlab1;
 import ganymedes01.etfuturum.blocks.BlockStoneWall;
 import ganymedes01.etfuturum.blocks.BlockStonecutter;
@@ -157,6 +175,7 @@ import ganymedes01.etfuturum.blocks.BlockStrippedOldLog;
 import ganymedes01.etfuturum.blocks.BlockStrippedOldWood;
 import ganymedes01.etfuturum.blocks.BlockTarget;
 import ganymedes01.etfuturum.blocks.BlockTintedGlass;
+import ganymedes01.etfuturum.blocks.BlockTorchflowerCrop;
 import ganymedes01.etfuturum.blocks.BlockTuff;
 import ganymedes01.etfuturum.blocks.BlockTwistingVines;
 import ganymedes01.etfuturum.blocks.BlockUncarvedPumpkin;
@@ -1087,7 +1106,31 @@ public enum ModBlocks {
 	GLOW_LICHEN(ConfigBlocksItems.enableGlowLichen, new BlockGlowLichen(), ItemBlockGlowLichen.class),
 	CAVE_VINE_PLANT(ConfigBlocksItems.enableGlowBerries, new BlockCaveVinesPlant()),
 	CAVE_VINE(ConfigBlocksItems.enableGlowBerries, new BlockCaveVines()),
-	HANGING_PROPAGULE(ConfigExperiments.enableMangroveBlocks, new BlockHangingPropagule(), null)
+	HANGING_PROPAGULE(ConfigExperiments.enableMangroveBlocks, new BlockHangingPropagule(), null),
+	BUSH(ConfigBlocksItems.enableBush, new BlockModernBush()),
+	FIREFLY_BUSH(ConfigBlocksItems.enableFireflyBush, new BlockFireflyBush()),
+	CACTUS_FLOWER(ConfigBlocksItems.enableCactusFlower, new BlockCactusFlower()),
+	SHORT_DRY_GRASS(ConfigBlocksItems.enableDryGrass, new BlockDryGrass(false)),
+	TALL_DRY_GRASS(ConfigBlocksItems.enableDryGrass, new BlockDryGrass(true)),
+	LEAF_LITTER(ConfigBlocksItems.enableLeafLitter, new BlockLeafLitter()),
+	WILDFLOWERS(ConfigBlocksItems.enableWildflowers, new BlockPinkPetals("wildflowers"), ItemBlock.class), //Should not be potable
+	GOLDEN_DANDELION(ConfigBlocksItems.enableGoldenDandelion, new BaseFlower().setNames("golden_dandelion")),
+	CLOSED_EYEBLOSSOM(ConfigBlocksItems.enableEyeblossoms, new BlockEyeblossom(false)),
+	OPEN_EYEBLOSSOM(ConfigBlocksItems.enableEyeblossoms, new BlockEyeblossom(true)),
+	TORCHFLOWER(ConfigBlocksItems.enableTorchflower, new BaseFlower().setNames("torchflower")),
+	TORCHFLOWER_CROP(ConfigBlocksItems.enableTorchflower, new BlockTorchflowerCrop(), null),
+	PITCHER_PLANT(ConfigBlocksItems.enablePitcherPlant, new BlockPitcherPlant()),
+	PITCHER_CROP(ConfigBlocksItems.enablePitcherPlant, new BlockPitcherCrop(), null),
+	RED_SHRUB(ConfigBlocksItems.enableRedShrub, new BlockSmallPlant("red_shrub", ModSounds.soundRedShrub, true, 12, 13)),
+	SHELF_MUSHROOM(ConfigBlocksItems.enableShelfMushroom, new BlockShelfMushroom()),
+	SMALL_DRIPLEAF(ConfigBlocksItems.enableDripleaf, new BlockSmallDripleaf()),
+	BIG_DRIPLEAF(ConfigBlocksItems.enableDripleaf, new BlockBigDripleaf()),
+	BIG_DRIPLEAF_STEM(ConfigBlocksItems.enableDripleaf, new BlockBigDripleafStem(), null),
+	SPORE_BLOSSOM(ConfigBlocksItems.enableSporeBlossom, new BlockSporeBlossom()),
+	HANGING_ROOTS(ConfigBlocksItems.enableHangingRoots, new BlockHangingPlant("hanging_roots", ModSounds.soundHangingRoots, true, 12, 10).setNeedsShears()),
+	PALE_HANGING_MOSS(ConfigBlocksItems.enablePaleMoss, new BlockPaleHangingMoss()),
+	PALE_MOSS_CARPET(ConfigBlocksItems.enablePaleMoss, new BlockPaleMossCarpet()),
+	RESIN_CLUMP(ConfigBlocksItems.enableResin, new BlockResinClump(), ItemBlockGlowLichen.class)
 	;
 
 	public static final ModBlocks[] DOORS = new ModBlocks[]{DOOR_SPRUCE, DOOR_BIRCH, DOOR_JUNGLE, DOOR_ACACIA, DOOR_DARK_OAK, CRIMSON_DOOR, WARPED_DOOR, MANGROVE_DOOR, CHERRY_DOOR, BAMBOO_DOOR, PALE_OAK_DOOR, POPLAR_DOOR};

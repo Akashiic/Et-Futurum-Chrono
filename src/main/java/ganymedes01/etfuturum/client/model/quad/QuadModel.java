@@ -1,0 +1,278 @@
+package ganymedes01.etfuturum.client.model.quad;
+
+import net.minecraftforge.common.util.ForgeDirection;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * A model made of textured quads, with everything measured in pixels like in the JSON models of newer versions. It only has the numbers, so it
+ * can be used on both sides. The faces, UVs and rotations work the same way as in the JSON models.
+ */
+public class QuadModel {
+
+	private static final int VERTICES = 4;
+
+	private final List<Quad> quads = new ArrayList<>();
+
+	public List<Quad> getQuads() {
+		return quads;
+	}
+
+	/**
+	 * Adds one side of a box.
+	 *
+	 * @param icon     The number given to {@link ganymedes01.etfuturum.blocks.IQuadModelBlock#getModelIcon(int, int)}
+	 * @param rotation Rotates the texture clockwise, in steps of 90 degrees
+	 */
+	public QuadModel face(ForgeDirection side, double minX, double minY, double minZ, double maxX, double maxY, double maxZ, int icon, double u1, double v1, double u2, double v2, int rotation) {
+		double[] positions = switch (side) {
+			case DOWN -> new double[]{minX, minY, maxZ, minX, minY, minZ, maxX, minY, minZ, maxX, minY, maxZ};
+			case UP -> new double[]{minX, maxY, minZ, minX, maxY, maxZ, maxX, maxY, maxZ, maxX, maxY, minZ};
+			case NORTH -> new double[]{maxX, maxY, minZ, maxX, minY, minZ, minX, minY, minZ, minX, maxY, minZ};
+			case SOUTH -> new double[]{minX, maxY, maxZ, minX, minY, maxZ, maxX, minY, maxZ, maxX, maxY, maxZ};
+			case WEST -> new double[]{minX, maxY, minZ, minX, minY, minZ, minX, minY, maxZ, minX, maxY, maxZ};
+			case EAST -> new double[]{maxX, maxY, maxZ, maxX, minY, maxZ, maxX, minY, minZ, maxX, maxY, minZ};
+			default -> throw new IllegalArgumentException("Not a side: " + side);
+		};
+		double[] uvs = new double[VERTICES * 2];
+		for (int i = 0; i < VERTICES; i++) {
+			int corner = (i + rotation) % VERTICES;
+			uvs[i * 2] = corner == 0 || corner == 1 ? u1 : u2;
+			uvs[i * 2 + 1] = corner == 0 || corner == 3 ? v1 : v2;
+		}
+		quads.add(new Quad(positions, uvs, icon));
+		return this;
+	}
+
+	public QuadModel face(ForgeDirection side, double minX, double minY, double minZ, double maxX, double maxY, double maxZ, int icon, double u1, double v1, double u2, double v2) {
+		return face(side, minX, minY, minZ, maxX, maxY, maxZ, icon, u1, v1, u2, v2, 0);
+	}
+
+	/**
+	 * Adds a plane along the X axis that can be seen from both sides.
+	 */
+	public QuadModel planeX(double minX, double minY, double maxX, double maxY, double z, int icon, double u1, double v1, double u2, double v2) {
+		return face(ForgeDirection.NORTH, minX, minY, z, maxX, maxY, z, icon, u1, v1, u2, v2).face(ForgeDirection.SOUTH, minX, minY, z, maxX, maxY, z, icon, u1, v1, u2, v2);
+	}
+
+	/**
+	 * Adds two diagonal planes that cross at the given position.
+	 */
+	public QuadModel cross(double centerX, double centerZ, double width, double minY, double maxY, int icon, double u1, double v1, double u2, double v2) {
+		for (int angle = -45; angle <= 45; angle += 90) {
+			add(new QuadModel().planeX(centerX - width / 2, minY, centerX + width / 2, maxY, centerZ, icon, u1, v1, u2, v2).rotateY(angle, centerX, centerZ, false).unshaded());
+		}
+		return this;
+	}
+
+	/**
+	 * Adds the usual shape of a flower.
+	 */
+	public QuadModel cross(double minY, int icon) {
+		return cross(8, 8, 14.4D * Math.sqrt(2), minY, minY + 16, icon, 0, 0, 16, 16);
+	}
+
+	public QuadModel add(QuadModel other) {
+		quads.addAll(other.quads);
+		return this;
+	}
+
+	/**
+	 * Lights all sides the same way.
+	 */
+	public QuadModel unshaded() {
+		return replaceAll(quad -> quad.unshaded = true);
+	}
+
+	/**
+	 * Renders everything that is in the model so far with the color of the block.
+	 */
+	public QuadModel tinted() {
+		return replaceAll(quad -> quad.tinted = true);
+	}
+
+	/**
+	 * Renders everything that is in the model so far with full brightness.
+	 */
+	public QuadModel emissive() {
+		return replaceAll(quad -> quad.emissive = true);
+	}
+
+	/**
+	 * Rotates everything that is in the model so far.
+	 *
+	 * @param rescale Stretches the model so that it is as wide as before
+	 */
+	public QuadModel rotateY(double degrees, double originX, double originZ, boolean rescale) {
+		double sin = Math.sin(Math.toRadians(degrees));
+		double cos = Math.cos(Math.toRadians(degrees));
+		double scale = rescale ? 1 / Math.cos(Math.toRadians(degrees)) : 1;
+		return transform((x, y, z) -> new double[]{
+				originX + ((x - originX) * cos + (z - originZ) * sin) * scale,
+				y,
+				originZ + ((z - originZ) * cos - (x - originX) * sin) * scale});
+	}
+
+	public QuadModel rotateX(double degrees, double originY, double originZ) {
+		double sin = Math.sin(Math.toRadians(degrees));
+		double cos = Math.cos(Math.toRadians(degrees));
+		return transform((x, y, z) -> new double[]{
+				x,
+				originY + (y - originY) * cos - (z - originZ) * sin,
+				originZ + (y - originY) * sin + (z - originZ) * cos});
+	}
+
+	public QuadModel rotateZ(double degrees, double originX, double originY) {
+		double sin = Math.sin(Math.toRadians(degrees));
+		double cos = Math.cos(Math.toRadians(degrees));
+		return transform((x, y, z) -> new double[]{
+				originX + (x - originX) * cos - (y - originY) * sin,
+				originY + (x - originX) * sin + (y - originY) * cos,
+				z});
+	}
+
+	/**
+	 * @return A copy that is rotated clockwise when looked at from above, from north to east for each step
+	 */
+	public QuadModel turned(int steps) {
+		QuadModel model = new QuadModel();
+		for (Quad quad : quads) {
+			model.quads.add(quad.copy());
+		}
+		for (int i = 0; i < (steps & 3); i++) {
+			model.transform((x, y, z) -> new double[]{16 - z, y, x});
+		}
+		return model;
+	}
+
+	/**
+	 * @return A copy for each horizontal direction, starting with the model as it is
+	 */
+	public QuadModel[] inAllDirections() {
+		return new QuadModel[]{this, turned(1), turned(2), turned(3)};
+	}
+
+	private QuadModel transform(Transformation transformation) {
+		return replaceAll(quad -> {
+			for (int i = 0; i < VERTICES; i++) {
+				double[] position = transformation.apply(quad.positions[i * 3], quad.positions[i * 3 + 1], quad.positions[i * 3 + 2]);
+				System.arraycopy(position, 0, quad.positions, i * 3, 3);
+			}
+			quad.updateNormal();
+		});
+	}
+
+	private QuadModel replaceAll(QuadAction action) {
+		quads.forEach(action::apply);
+		return this;
+	}
+
+	private interface Transformation {
+		double[] apply(double x, double y, double z);
+	}
+
+	private interface QuadAction {
+		void apply(Quad quad);
+	}
+
+	public static class Quad {
+		private final double[] positions;
+		private final double[] uvs;
+		private final int icon;
+		private final float[] normal = new float[3];
+		private float shade;
+		private boolean unshaded;
+		private boolean tinted;
+		private boolean emissive;
+
+		private Quad(double[] positions, double[] uvs, int icon) {
+			this.positions = positions;
+			this.uvs = uvs;
+			this.icon = icon;
+			updateNormal();
+		}
+
+		private Quad copy() {
+			Quad quad = new Quad(positions.clone(), uvs, icon);
+			quad.unshaded = unshaded;
+			quad.tinted = tinted;
+			quad.emissive = emissive;
+			return quad;
+		}
+
+		/**
+		 * The shade depends on the direction the quad mostly points in.
+		 */
+		private void updateNormal() {
+			double ax = positions[3] - positions[0];
+			double ay = positions[4] - positions[1];
+			double az = positions[5] - positions[2];
+			double bx = positions[6] - positions[3];
+			double by = positions[7] - positions[4];
+			double bz = positions[8] - positions[5];
+			double nx = ay * bz - az * by;
+			double ny = az * bx - ax * bz;
+			double nz = ax * by - ay * bx;
+			double length = Math.sqrt(nx * nx + ny * ny + nz * nz);
+			normal[0] = (float) (nx / length);
+			normal[1] = (float) (ny / length);
+			normal[2] = (float) (nz / length);
+			if (Math.abs(nx) > Math.abs(ny) && Math.abs(nx) > Math.abs(nz)) {
+				shade = 0.6F;
+			} else if (Math.abs(ny) > Math.abs(nz)) {
+				shade = ny > 0 ? 1.0F : 0.5F;
+			} else {
+				shade = 0.8F;
+			}
+		}
+
+		public double getX(int vertex) {
+			return positions[vertex * 3];
+		}
+
+		public double getY(int vertex) {
+			return positions[vertex * 3 + 1];
+		}
+
+		public double getZ(int vertex) {
+			return positions[vertex * 3 + 2];
+		}
+
+		public double getU(int vertex) {
+			return uvs[vertex * 2];
+		}
+
+		public double getV(int vertex) {
+			return uvs[vertex * 2 + 1];
+		}
+
+		public int getIcon() {
+			return icon;
+		}
+
+		public float getNormalX() {
+			return normal[0];
+		}
+
+		public float getNormalY() {
+			return normal[1];
+		}
+
+		public float getNormalZ() {
+			return normal[2];
+		}
+
+		public float getShade() {
+			return unshaded ? 1 : shade;
+		}
+
+		public boolean isTinted() {
+			return tinted;
+		}
+
+		public boolean isEmissive() {
+			return emissive;
+		}
+	}
+}

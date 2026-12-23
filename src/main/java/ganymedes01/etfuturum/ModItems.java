@@ -13,6 +13,7 @@ import ganymedes01.etfuturum.core.utils.Utils;
 
 import ganymedes01.etfuturum.items.BaseFood;
 import ganymedes01.etfuturum.items.BaseItem;
+import ganymedes01.etfuturum.items.BaseSeeds;
 import ganymedes01.etfuturum.items.BaseSubtypesItem;
 import ganymedes01.etfuturum.items.DebugTestItem;
 import ganymedes01.etfuturum.items.ItemArmorStand;
@@ -109,6 +110,9 @@ public enum ModItems {
 	HONEYCOMB(ConfigBlocksItems.enableHoney, new BaseItem("honeycomb")),
 	HONEY_BOTTLE(ConfigBlocksItems.enableHoney, new ItemHoneyBottle()),
 	BAMBOO(ConfigBlocksItems.enableBambooBlocks, new ItemBamboo()),
+	TORCHFLOWER_SEEDS(ConfigBlocksItems.enableTorchflower, new BaseSeeds("torchflower_seeds", ModBlocks.TORCHFLOWER_CROP.get())),
+	PITCHER_POD(ConfigBlocksItems.enablePitcherPlant, new BaseSeeds("pitcher_pod", ModBlocks.PITCHER_CROP.get())),
+	RESIN_BRICK(ConfigBlocksItems.enableResin, new BaseItem("resin_brick")),
 
 	OAK_BOAT(ConfigBlocksItems.enableNewBoats && !ConfigBlocksItems.replaceOldBoats, new ItemNewBoat("minecraft", "oak", () -> Item.getItemFromBlock(Blocks.planks), 0, false, false)),
 	OAK_CHEST_BOAT(ConfigBlocksItems.enableNewBoats, new ItemNewBoat("minecraft", "oak", () -> Item.getItemFromBlock(Blocks.planks), 0, true, false)),
