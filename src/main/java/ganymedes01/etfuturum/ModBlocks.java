@@ -40,6 +40,7 @@ import ganymedes01.etfuturum.blocks.BlockBlastFurnace;
 import ganymedes01.etfuturum.blocks.BlockBlueIce;
 import ganymedes01.etfuturum.blocks.BlockBone;
 import ganymedes01.etfuturum.blocks.BlockBountifulStone;
+import ganymedes01.etfuturum.blocks.BlockBrittleIce;
 import ganymedes01.etfuturum.blocks.BlockBubbleColumn;
 import ganymedes01.etfuturum.blocks.BlockBuddingAmethyst;
 import ganymedes01.etfuturum.blocks.BlockCactusFlower;
@@ -85,6 +86,8 @@ import ganymedes01.etfuturum.blocks.BlockGlowLichen;
 import ganymedes01.etfuturum.blocks.BlockHangingPlant;
 import ganymedes01.etfuturum.blocks.BlockHangingPropagule;
 import ganymedes01.etfuturum.blocks.BlockHoney;
+import ganymedes01.etfuturum.blocks.BlockIceCrystal;
+import ganymedes01.etfuturum.blocks.BlockIcicle;
 import ganymedes01.etfuturum.blocks.BlockInfestedDeepslate;
 import ganymedes01.etfuturum.blocks.BlockInvertedDaylightDetector;
 import ganymedes01.etfuturum.blocks.BlockIronTrapdoor;
@@ -135,6 +138,7 @@ import ganymedes01.etfuturum.blocks.BlockPointedDripstone;
 import ganymedes01.etfuturum.blocks.BlockPolishedBlackstoneButton;
 import ganymedes01.etfuturum.blocks.BlockPolishedBlackstonePressurePlate;
 import ganymedes01.etfuturum.blocks.BlockPoplarLeaves;
+import ganymedes01.etfuturum.blocks.BlockPotentSulfur;
 import ganymedes01.etfuturum.blocks.BlockPotionCauldron;
 import ganymedes01.etfuturum.blocks.BlockPurpur;
 import ganymedes01.etfuturum.blocks.BlockPurpurPillar;
@@ -173,6 +177,7 @@ import ganymedes01.etfuturum.blocks.BlockStrippedNewLog;
 import ganymedes01.etfuturum.blocks.BlockStrippedNewWood;
 import ganymedes01.etfuturum.blocks.BlockStrippedOldLog;
 import ganymedes01.etfuturum.blocks.BlockStrippedOldWood;
+import ganymedes01.etfuturum.blocks.BlockSulfurSpike;
 import ganymedes01.etfuturum.blocks.BlockTarget;
 import ganymedes01.etfuturum.blocks.BlockTintedGlass;
 import ganymedes01.etfuturum.blocks.BlockTorchflowerCrop;
@@ -1130,7 +1135,13 @@ public enum ModBlocks {
 	HANGING_ROOTS(ConfigBlocksItems.enableHangingRoots, new BlockHangingPlant("hanging_roots", ModSounds.soundHangingRoots, true, 12, 10).setNeedsShears()),
 	PALE_HANGING_MOSS(ConfigBlocksItems.enablePaleMoss, new BlockPaleHangingMoss()),
 	PALE_MOSS_CARPET(ConfigBlocksItems.enablePaleMoss, new BlockPaleMossCarpet()),
-	RESIN_CLUMP(ConfigBlocksItems.enableResin, new BlockResinClump(), ItemBlockGlowLichen.class)
+	RESIN_CLUMP(ConfigBlocksItems.enableResin, new BlockResinClump(), ItemBlockGlowLichen.class),
+
+	SULFUR_SPIKE(ConfigBlocksItems.enableSulfur, new BlockSulfurSpike()),
+	POTENT_SULFUR(ConfigBlocksItems.enableSulfur, new BlockPotentSulfur()),
+	ICICLE(ConfigBlocksItems.enableIceCaveBlocks, new BlockIcicle()),
+	BRITTLE_ICE(ConfigBlocksItems.enableIceCaveBlocks, new BlockBrittleIce()),
+	ICE_CRYSTAL(ConfigBlocksItems.enableIceCaveBlocks, new BlockIceCrystal())
 	;
 
 	public static final ModBlocks[] DOORS = new ModBlocks[]{DOOR_SPRUCE, DOOR_BIRCH, DOOR_JUNGLE, DOOR_ACACIA, DOOR_DARK_OAK, CRIMSON_DOOR, WARPED_DOOR, MANGROVE_DOOR, CHERRY_DOOR, BAMBOO_DOOR, PALE_OAK_DOOR, POPLAR_DOOR};

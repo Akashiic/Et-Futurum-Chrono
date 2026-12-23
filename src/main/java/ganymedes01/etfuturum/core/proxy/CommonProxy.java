@@ -76,6 +76,7 @@ import ganymedes01.etfuturum.tileentities.TileEntityGlowLichen;
 import ganymedes01.etfuturum.tileentities.TileEntityLightningRod;
 import ganymedes01.etfuturum.tileentities.TileEntityNewBeacon;
 import ganymedes01.etfuturum.tileentities.TileEntityNewBrewingStand;
+import ganymedes01.etfuturum.tileentities.TileEntityPotentSulfur;
 import ganymedes01.etfuturum.tileentities.TileEntitySculkCatalyst;
 import ganymedes01.etfuturum.tileentities.TileEntitySculkSensor;
 import ganymedes01.etfuturum.tileentities.TileEntitySculkShrieker;
@@ -188,6 +189,9 @@ public class CommonProxy implements IGuiHandler {
 		if (ModBlocks.GLOW_LICHEN.isEnabled() || ModBlocks.RESIN_CLUMP.isEnabled()) {
 			GameRegistry.registerTileEntity(TileEntityGlowLichen.class, Utils.getUnlocalisedName("glow_lichen"));
 		}
+		if (ModBlocks.POTENT_SULFUR.isEnabled()) {
+			GameRegistry.registerTileEntity(TileEntityPotentSulfur.class, Utils.getUnlocalisedName("potent_sulfur"));
+		}
 		if (ModBlocks.CAVE_VINE.isEnabled()) {
 			GameRegistry.registerTileEntity(TileEntityCaveVines.class, Utils.getUnlocalisedName("cave_vines"));
 		}
@@ -295,7 +299,7 @@ public class CommonProxy implements IGuiHandler {
 			}
 		}
 
-		if (ModBlocks.POINTED_DRIPSTONE.isEnabled()) {
+		if (ModBlocks.POINTED_DRIPSTONE.isEnabled() || ModBlocks.SULFUR_SPIKE.isEnabled() || ModBlocks.ICICLE.isEnabled()) {
 			ModEntityList.registerEntity(EntityFallingDripstone.class, "falling_dripstone", 18, EtFuturum.instance, 64, 1, true);
 		}
 

@@ -1,9 +1,7 @@
 package ganymedes01.etfuturum.entities;
 
 import cpw.mods.fml.common.registry.IEntityAdditionalSpawnData;
-import ganymedes01.etfuturum.ModBlocks;
-import ganymedes01.etfuturum.blocks.BlockPointedDripstone;
-import ganymedes01.etfuturum.lib.Reference;
+import ganymedes01.etfuturum.blocks.BaseSpeleothem;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.block.Block;
 import net.minecraft.entity.Entity;
@@ -17,7 +15,7 @@ import net.minecraft.world.World;
 import java.util.List;
 
 /**
- * One block of a falling stalactite. It always breaks when it lands, only the tip does damage.
+ * One block of a falling stalactite, which can be any kind of {@link BaseSpeleothem}. It always breaks when it lands, only the tip does damage.
  */
 public class EntityFallingDripstone extends EntityFallingBlock implements IEntityAdditionalSpawnData {
 
@@ -29,8 +27,8 @@ public class EntityFallingDripstone extends EntityFallingBlock implements IEntit
 		super(world);
 	}
 
-	public EntityFallingDripstone(World world, double x, double y, double z, int meta) {
-		super(world, x, y, z, ModBlocks.POINTED_DRIPSTONE.get(), meta);
+	public EntityFallingDripstone(World world, double x, double y, double z, BaseSpeleothem block, int meta) {
+		super(world, x, y, z, block, meta);
 	}
 
 	public void setDamagePerBlock(float damagePerBlock) {
@@ -52,7 +50,9 @@ public class EntityFallingDripstone extends EntityFallingBlock implements IEntit
 		if (!this.worldObj.isRemote) {
 			int y = MathHelper.floor_double(this.posY);
 			if (this.onGround) {
-				this.playSound(Reference.MCAssetVer + ":block.pointed_dripstone.land", 1.0F, 1.0F);
+				if (this.func_145805_f()/*getBlock*/ instanceof BaseSpeleothem) {
+					this.playSound(((BaseSpeleothem) this.func_145805_f()).getLandingSound(), 1.0F, 1.0F);
+				}
 				dropAndDie();
 			} else if ((this.field_145812_b > 100 && (y < 1 || y > 256)) || this.field_145812_b > 600) {
 				dropAndDie();
@@ -62,7 +62,7 @@ public class EntityFallingDripstone extends EntityFallingBlock implements IEntit
 
 	private void dropAndDie() {
 		if (this.field_145813_c) { // shouldDropItem
-			Block block = ModBlocks.POINTED_DRIPSTONE.get();
+			Block block = this.func_145805_f()/*getBlock*/;
 			this.entityDropItem(new ItemStack(block, 1, block.damageDropped(this.field_145814_a/*metadata*/)), 0.0F);
 		}
 		this.setDead();
@@ -78,7 +78,7 @@ public class EntityFallingDripstone extends EntityFallingBlock implements IEntit
 		List<Entity> entities = this.worldObj.getEntitiesWithinAABBExcludingEntity(this, this.boundingBox);
 		for (Entity entity : entities) {
 			if (entity instanceof EntityLivingBase) {
-				entity.attackEntityFrom(BlockPointedDripstone.STALACTITE_DAMAGE, damage);
+				entity.attackEntityFrom(BaseSpeleothem.STALACTITE_DAMAGE, damage);
 			}
 		}
 	}
@@ -97,11 +97,13 @@ public class EntityFallingDripstone extends EntityFallingBlock implements IEntit
 
 	@Override
 	public void writeSpawnData(ByteBuf buffer) {
+		buffer.writeInt(Block.getIdFromBlock(this.func_145805_f()/*getBlock*/));
 		buffer.writeByte(this.field_145814_a/*metadata*/);
 	}
 
 	@Override
 	public void readSpawnData(ByteBuf buffer) {
+		this.field_145811_e/*block*/ = Block.getBlockById(buffer.readInt());
 		this.field_145814_a/*metadata*/ = buffer.readByte();
 	}
 }
