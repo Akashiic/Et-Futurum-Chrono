@@ -24,7 +24,7 @@ public class DryFoliageColors implements IResourceManagerReloadListener {
 
 	private static final int DARK_FOREST = 0x7B5334;
 
-	private static final ResourceLocation TEXTURE = new ResourceLocation("textures/colormap/dry_foliage.png");
+	private static final ResourceLocation TEXTURE = new ResourceLocation("textures/colormaps/dry_foliage.png");
 	private static final int SIZE = 256;
 
 	private static int[] colors;

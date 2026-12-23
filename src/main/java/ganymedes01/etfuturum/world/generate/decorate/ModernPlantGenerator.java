@@ -145,8 +145,12 @@ public final class ModernPlantGenerator {
 		GenerationWindow window = new GenerationWindow(chunkX, chunkZ);
 		for (int x = window.minX; x <= window.maxX; x++) {
 			for (int z = window.minZ; z <= window.maxZ; z++) {
-				int y = world.getHeightValue(x, z);
-				if (y > 0 && world.getBlock(x, y - 1, z) == Blocks.cactus && world.isAirBlock(x, y, z) && rand.nextInt(4) == 0) {
+				int ground = world.getHeightValue(x, z); //Cacti let light through, so they do not count for the height
+				int y = ground;
+				while (world.getBlock(x, y, z) == Blocks.cactus) {
+					y++;
+				}
+				if (y > ground && world.isAirBlock(x, y, z) && rand.nextInt(4) == 0) {
 					world.setBlock(x, y, z, ModBlocks.CACTUS_FLOWER.get(), 0, 2);
 				}
 			}

@@ -253,4 +253,4 @@ particles/noxious_gas_4 = particle/noxious_gas_05
 particles/noxious_gas_5 = particle/noxious_gas_06
 particles/noxious_gas_6 = particle/noxious_gas_07
 particles/noxious_gas_7 = particle/noxious_gas_08
-colormap/dry_foliage = colormap/dry_foliage
+colormaps/dry_foliage = colormap/dry_foliage

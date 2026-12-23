@@ -210,6 +210,7 @@ import ganymedes01.etfuturum.blocks.itemblocks.ItemBlockNewDoor;
 import ganymedes01.etfuturum.blocks.itemblocks.ItemBlockRedSandstone;
 import ganymedes01.etfuturum.blocks.itemblocks.ItemBlockShulkerBox;
 import ganymedes01.etfuturum.blocks.itemblocks.ItemBlockSign;
+import ganymedes01.etfuturum.blocks.itemblocks.ItemBlockTinted;
 import ganymedes01.etfuturum.blocks.ores.BlockCopperOre;
 import ganymedes01.etfuturum.blocks.ores.BlockDeepslateCopperOre;
 import ganymedes01.etfuturum.blocks.ores.BlockDeepslateOre;
@@ -1112,7 +1113,7 @@ public enum ModBlocks {
 	CAVE_VINE_PLANT(ConfigBlocksItems.enableGlowBerries, new BlockCaveVinesPlant()),
 	CAVE_VINE(ConfigBlocksItems.enableGlowBerries, new BlockCaveVines()),
 	HANGING_PROPAGULE(ConfigExperiments.enableMangroveBlocks, new BlockHangingPropagule(), null),
-	BUSH(ConfigBlocksItems.enableBush, new BlockModernBush()),
+	BUSH(ConfigBlocksItems.enableBush, new BlockModernBush(), ItemBlockTinted.class),
 	FIREFLY_BUSH(ConfigBlocksItems.enableFireflyBush, new BlockFireflyBush()),
 	CACTUS_FLOWER(ConfigBlocksItems.enableCactusFlower, new BlockCactusFlower()),
 	SHORT_DRY_GRASS(ConfigBlocksItems.enableDryGrass, new BlockDryGrass(false)),

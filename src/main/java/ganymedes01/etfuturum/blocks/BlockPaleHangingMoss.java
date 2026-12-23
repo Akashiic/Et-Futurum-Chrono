@@ -33,7 +33,8 @@ public class BlockPaleHangingMoss extends BlockHangingPlant implements IGrowable
 
 	@Override
 	public boolean canBlockStay(World world, int x, int y, int z) {
-		return world.getBlock(x, y + 1, z) == this || super.canBlockStay(world, x, y, z);
+		Block above = world.getBlock(x, y + 1, z);
+		return above == this || above.isLeaves(world, x, y + 1, z) || super.canBlockStay(world, x, y, z);
 	}
 
 	@Override
