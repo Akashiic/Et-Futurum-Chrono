@@ -69,7 +69,7 @@ public class EntityFrog extends EntityAnimal implements EntityAILongJump.Jumper 
 		setSize(0.5F, 0.5F);
 		stepHeight = 1;
 		moveHelper = swimming = new SwimmingMoveHelper(this, 85, 10, 0.02F, 0.1F);
-		navigator = new AquaticPathNavigator(this, world, true);
+		navigator = new AquaticPathNavigator(this, world, AquaticPathNavigator.Movement.WALK);
 		tasks.addTask(0, new EntityAIPanic(this, 2));
 		tasks.addTask(1, new EntityAIBreed(this, 1, mate -> pregnant = true));
 		tasks.addTask(2, new EntityAITemptWith(this, 1.25D, this::isBreedingItem));

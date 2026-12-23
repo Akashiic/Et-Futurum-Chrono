@@ -43,6 +43,8 @@ import ganymedes01.etfuturum.entities.EntityEndermite;
 import ganymedes01.etfuturum.entities.EntityFallingDripstone;
 import ganymedes01.etfuturum.entities.EntityFox;
 import ganymedes01.etfuturum.entities.EntityFrog;
+import ganymedes01.etfuturum.entities.EntityHappyGhast;
+import ganymedes01.etfuturum.entities.EntityHappyGhastSeat;
 import ganymedes01.etfuturum.entities.EntityHusk;
 import ganymedes01.etfuturum.entities.EntityItemUninflammable;
 import ganymedes01.etfuturum.entities.EntityLingeringEffect;
@@ -443,6 +445,11 @@ public class CommonProxy implements IGuiHandler {
 
 		if (ConfigEntities.enableSniffers) {
 			ModEntityList.registerEntity(EntitySniffer.class, "sniffer", 26, EtFuturum.instance, 80, 3, true, 0x871E09, 0x25AB70);
+		}
+
+		if (ConfigEntities.enableHappyGhasts) {
+			ModEntityList.registerEntity(EntityHappyGhast.class, "happy_ghast", 27, EtFuturum.instance, 128, 3, true, 0xF9F9F9, 0xB08A6B);
+			ModEntityList.registerEntity(EntityHappyGhastSeat.class, "happy_ghast_seat", 28, EtFuturum.instance, 128, 3, false);
 		}
 
 		//make magmas slightly more common, hopefully.

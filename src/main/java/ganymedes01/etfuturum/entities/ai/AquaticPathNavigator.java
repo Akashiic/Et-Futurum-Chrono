@@ -16,15 +16,14 @@ public class AquaticPathNavigator extends ExtendedPathNavigator {
 	private static final int MAX_SKIPPED_POINTS = 5;
 
 	private final PathFinder pathFinder;
+	private final boolean canFly;
 	private Vec3 lastPosition;
 	private int lastCheck;
 
-	/**
-	 * @param canWalk False for mobs that can only move in water
-	 */
-	public AquaticPathNavigator(EntityLiving entity, World world, boolean canWalk) {
+	public AquaticPathNavigator(EntityLiving entity, World world, Movement movement) {
 		super(entity, world);
-		pathFinder = new AquaticPathFinder(world, canWalk);
+		pathFinder = new AquaticPathFinder(world, movement);
+		canFly = movement == Movement.FLY;
 	}
 
 	@Override
@@ -72,9 +71,9 @@ public class AquaticPathNavigator extends ExtendedPathNavigator {
 		double reach = theEntity.width > 0.75F ? theEntity.width / 2 : 0.75D - theEntity.width / 2;
 		if (Math.abs(point.xCoord - theEntity.posX) < reach && Math.abs(point.zCoord - theEntity.posZ) < reach && Math.abs(point.yCoord - theEntity.boundingBox.minY) < 1) {
 			currentPath.incrementPathIndex();
-		} else if (theEntity.isInWater()) {
+		} else if (canFly || theEntity.isInWater()) {
 			for (int next = Math.min(index + MAX_SKIPPED_POINTS, currentPath.getCurrentPathLength() - 1); next > index; next--) {
-				if (canSwimTo(currentPath.getVectorFromIndex(theEntity, next))) {
+				if (canGoStraightTo(currentPath.getVectorFromIndex(theEntity, next))) {
 					currentPath.setCurrentPathIndex(next);
 					break;
 				}
@@ -83,11 +82,21 @@ public class AquaticPathNavigator extends ExtendedPathNavigator {
 		checkForStuck();
 	}
 
-	private boolean canSwimTo(Vec3 point) {
+	private boolean canGoStraightTo(Vec3 point) {
+		if (canFly) {
+			double size = theEntity.width / 2;
+			return isClear(point, -size, -size) && isClear(point, -size, size) && isClear(point, size, -size) && isClear(point, size, size);
+		}
 		Vec3 start = Vec3.createVectorHelper(theEntity.posX, theEntity.boundingBox.minY + theEntity.height / 2, theEntity.posZ);
 		Vec3 end = Vec3.createVectorHelper(point.xCoord, point.yCoord + theEntity.height / 2, point.zCoord);
 		return worldObj.getBlock((int) Math.floor(end.xCoord), (int) Math.floor(end.yCoord), (int) Math.floor(end.zCoord)).getMaterial().isLiquid()
 				&& worldObj.rayTraceBlocks(start, end) == null;
+	}
+
+	private boolean isClear(Vec3 point, double xOffset, double zOffset) {
+		double y = theEntity.height / 2;
+		return worldObj.rayTraceBlocks(Vec3.createVectorHelper(theEntity.posX + xOffset, theEntity.boundingBox.minY + y, theEntity.posZ + zOffset),
+				Vec3.createVectorHelper(point.xCoord + xOffset, point.yCoord + y, point.zCoord + zOffset)) == null;
 	}
 
 	private void checkForStuck() {
@@ -98,5 +107,14 @@ public class AquaticPathNavigator extends ExtendedPathNavigator {
 			lastPosition = Vec3.createVectorHelper(theEntity.posX, theEntity.posY, theEntity.posZ);
 			lastCheck = totalTicks;
 		}
+	}
+
+	/**
+	 * How a mob moves outside of water. All of them can swim.
+	 */
+	public enum Movement {
+		SWIM,
+		WALK,
+		FLY
 	}
 }

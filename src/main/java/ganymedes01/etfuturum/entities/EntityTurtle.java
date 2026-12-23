@@ -59,7 +59,7 @@ public class EntityTurtle extends EntityAnimal {
 		setSize(1.2F, 0.4F);
 		stepHeight = 1;
 		moveHelper = new TurtleMoveHelper();
-		navigator = new AquaticPathNavigator(this, world, true);
+		navigator = new AquaticPathNavigator(this, world, AquaticPathNavigator.Movement.WALK);
 		tasks.addTask(0, new EntityAIPanicToWater(this, 1.2D));
 		tasks.addTask(1, new EntityAIBreed(this, 1, mate -> setHasEgg(true)));
 		tasks.addTask(1, new LayEggTask());

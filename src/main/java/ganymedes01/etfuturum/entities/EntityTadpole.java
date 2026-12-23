@@ -39,7 +39,7 @@ public class EntityTadpole extends EntityWaterMob {
 		setSize(0.4F, 0.3F);
 		moveHelper = swimming = new SwimmingMoveHelper(this, 85, 10, 0.02F, 0.1F);
 		lookHelper = new LookAheadHelper();
-		navigator = new AquaticPathNavigator(this, world, false);
+		navigator = new AquaticPathNavigator(this, world, AquaticPathNavigator.Movement.SWIM);
 		tasks.addTask(0, new SwimTask(2, true));
 		tasks.addTask(1, new EntityAITemptWith(this, 1.25D, EntityTadpole::isFood));
 		tasks.addTask(2, new SwimTask(0.5D, false));

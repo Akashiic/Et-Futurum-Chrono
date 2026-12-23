@@ -86,6 +86,7 @@ public class BlockDriedGhast extends BlockQuadModel {
 				world.setBlockMetadataWithNotify(x, y, z, meta + HYDRATION_STEP, 2);
 			} else if (HatchedMob.HAPPY_GHAST.isAvailable()) {
 				world.setBlockToAir(x, y, z);
+				world.playSoundEffect(x + 0.5D, y + 0.5D, z + 0.5D, Reference.MCAssetVer + ":entity.ghastling.spawn", 1, 1);
 				HatchedMob.HAPPY_GHAST.spawn(world, x + 0.5D, y, z + 0.5D, (meta & 3) * 90 + 180);
 				return;
 			}

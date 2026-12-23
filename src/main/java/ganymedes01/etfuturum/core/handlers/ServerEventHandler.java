@@ -59,6 +59,7 @@ import ganymedes01.etfuturum.entities.EntityBrownMooshroom;
 import ganymedes01.etfuturum.entities.EntityEndermite;
 import ganymedes01.etfuturum.entities.EntityFox;
 import ganymedes01.etfuturum.entities.EntityFrog;
+import ganymedes01.etfuturum.entities.EntityHappyGhast;
 import ganymedes01.etfuturum.entities.EntityHusk;
 import ganymedes01.etfuturum.entities.EntityLingeringEffect;
 import ganymedes01.etfuturum.entities.EntityNewBoat;
@@ -2130,6 +2131,13 @@ public class ServerEventHandler {
 	}
 
 	private final Map<EntityPlayer, MutableFloat> lastAttackedAtYaw = new WeakHashMap<>();
+
+	@SubscribeEvent
+	public void onPlayerLogout(cpw.mods.fml.common.gameevent.PlayerEvent.PlayerLoggedOutEvent event) {
+		if (event.player.ridingEntity instanceof EntityHappyGhast ghast) {
+			ghast.onRiderLogout(event.player);
+		}
+	}
 
 	@SubscribeEvent
 	public void postPlayerTick(TickEvent.PlayerTickEvent e) {

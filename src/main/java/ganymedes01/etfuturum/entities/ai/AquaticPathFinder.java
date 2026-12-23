@@ -10,7 +10,7 @@ import net.minecraft.pathfinding.PathPoint;
 import net.minecraft.world.World;
 
 /**
- * Finds paths that go up and down in water, and also over land if the mob can walk.
+ * Finds paths that go up and down in water, and also over land or through the air if the mob can walk or fly.
  */
 public class AquaticPathFinder extends PathFinder {
 
@@ -21,12 +21,14 @@ public class AquaticPathFinder extends PathFinder {
 
 	private final World world;
 	private final boolean canWalk;
+	private final boolean canFly;
 	private int visitedPoints;
 
-	public AquaticPathFinder(World world, boolean canWalk) {
+	public AquaticPathFinder(World world, AquaticPathNavigator.Movement movement) {
 		super(world, false, false, false, false);
 		this.world = world;
-		this.canWalk = canWalk;
+		canWalk = movement == AquaticPathNavigator.Movement.WALK;
+		canFly = movement == AquaticPathNavigator.Movement.FLY;
 	}
 
 	@Override
@@ -57,7 +59,7 @@ public class AquaticPathFinder extends PathFinder {
 			}
 		}
 		for (int offset = -1; offset <= 1; offset += 2) {
-			if (getSpace(x, y + offset, z, size) == Space.WATER) {
+			if (getSpace(x, y + offset, z, size) == Space.OPEN) {
 				count = add(openPoint(x, y + offset, z), target, maxDistance, count);
 			}
 		}
@@ -73,14 +75,14 @@ public class AquaticPathFinder extends PathFinder {
 
 	private PathPoint getSidePoint(int x, int y, int z, PathPoint size, boolean canStepUp) {
 		Space space = getSpace(x, y, z, size);
-		if (space == Space.WATER) {
+		if (space == Space.OPEN) {
 			return openPoint(x, y, z);
 		}
 		if (!canWalk) {
 			return null;
 		}
 		if (space == Space.BLOCKED) {
-			if (canStepUp && (getSpace(x, y + 1, z, size) == Space.WATER || getSpace(x, y + 1, z, size) == Space.AIR && canStandOn(x, y, z, size))) {
+			if (canStepUp && (getSpace(x, y + 1, z, size) == Space.OPEN || getSpace(x, y + 1, z, size) == Space.AIR && canStandOn(x, y, z, size))) {
 				return openPoint(x, y + 1, z);
 			}
 			return null;
@@ -91,7 +93,7 @@ public class AquaticPathFinder extends PathFinder {
 			}
 			space = getSpace(x, y - fall - 1, z, size);
 			if (space != Space.AIR) {
-				return space == Space.WATER ? openPoint(x, y - fall - 1, z) : null;
+				return space == Space.OPEN ? openPoint(x, y - fall - 1, z) : null;
 			}
 		}
 		return null;
@@ -110,10 +112,10 @@ public class AquaticPathFinder extends PathFinder {
 	}
 
 	/**
-	 * @return What the mob would be in, there is only water if it covers the whole mob
+	 * @return What the mob would be in, it is only open if the whole mob fits in
 	 */
 	private Space getSpace(int x, int y, int z, PathPoint size) {
-		Space space = Space.WATER;
+		Space space = Space.OPEN;
 		for (int i = x; i < x + size.xCoord; i++) {
 			for (int k = z; k < z + size.zCoord; k++) {
 				if (!world.blockExists(i, y, k)) {
@@ -122,10 +124,12 @@ public class AquaticPathFinder extends PathFinder {
 				for (int j = y; j < y + size.yCoord; j++) {
 					Block block = world.getBlock(i, j, k);
 					if (block.getMaterial() == Material.air) {
-						space = Space.AIR;
+						if (!canFly) {
+							space = Space.AIR;
+						}
 					} else if (isHarmful(block) || !block.getBlocksMovement(world, i, j, k)) {
 						return Space.BLOCKED;
-					} else if (!CompatWater.isWater(world, i, j, k)) {
+					} else if (!canFly && !CompatWater.isWater(world, i, j, k)) {
 						space = Space.AIR;
 					}
 				}
@@ -140,7 +144,9 @@ public class AquaticPathFinder extends PathFinder {
 	}
 
 	private enum Space {
-		WATER,
+		/** The mob can go up and down in it. */
+		OPEN,
+		/** The mob falls in it. */
 		AIR,
 		BLOCKED
 	}

@@ -1182,7 +1182,9 @@ public class EtFuturum {
 				"entity.turtle.lay_egg", "entity.turtle.shamble", "entity.turtle.shamble_baby", "entity.turtle.swim",
 				"entity.frog.ambient", "entity.frog.death", "entity.frog.eat", "entity.frog.hurt", "entity.frog.lay_spawn", "entity.frog.long_jump", "entity.frog.step",
 				"entity.frog.tongue", "entity.tadpole.death", "entity.tadpole.flop", "entity.tadpole.grow_up", "entity.tadpole.hurt", "entity.sniffer.death", "entity.sniffer.digging", "entity.sniffer.digging_stop", "entity.sniffer.drop_seed", "entity.sniffer.eat",
-				"entity.sniffer.happy", "entity.sniffer.hurt", "entity.sniffer.idle", "entity.sniffer.scenting", "entity.sniffer.searching", "entity.sniffer.sniffing", "entity.sniffer.step"}) {
+				"entity.sniffer.happy", "entity.sniffer.hurt", "entity.sniffer.idle", "entity.sniffer.scenting", "entity.sniffer.searching", "entity.sniffer.sniffing", "entity.sniffer.step",
+				"entity.happy_ghast.ambient", "entity.happy_ghast.death", "entity.happy_ghast.equip", "entity.happy_ghast.harness_goggles_down", "entity.happy_ghast.harness_goggles_up",
+				"entity.happy_ghast.hurt", "entity.happy_ghast.unequip", "entity.ghastling.ambient", "entity.ghastling.death", "entity.ghastling.hurt", "entity.ghastling.spawn"}) {
 			config.addSoundEvent(ver, sound, "neutral");
 		}
 		for (String sound : new String[]{"item.book.put", "item.bucket.empty_powder_snow", "item.bucket.fill_powder_snow", "item.bucket.empty_tadpole", "item.bucket.fill_tadpole", "item.dye.use", "item.brush.brushing.generic",
