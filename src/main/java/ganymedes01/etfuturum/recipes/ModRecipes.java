@@ -1197,8 +1197,8 @@ public class ModRecipes {
 				addShapelessRecipe(ModBlocks.WAXED_WEATHERED_COPPER_TRAPDOOR.newItemStack(), waxString, ModBlocks.WEATHERED_COPPER_TRAPDOOR.newItemStack());
 				addShapelessRecipe(ModBlocks.WAXED_OXIDIZED_COPPER_TRAPDOOR.newItemStack(), waxString, ModBlocks.OXIDIZED_COPPER_TRAPDOOR.newItemStack());
 
-				//Copper bars, chains and lanterns to their waxed variants
-				for (ModBlocks[] stages : new ModBlocks[][]{ModBlocks.COPPER_BARS_STAGES, ModBlocks.COPPER_CHAIN_STAGES, ModBlocks.COPPER_LANTERN_STAGES}) {
+				//Copper bars, chains, lanterns and lightning rods to their waxed variants
+				for (ModBlocks[] stages : new ModBlocks[][]{ModBlocks.COPPER_BARS_STAGES, ModBlocks.COPPER_CHAIN_STAGES, ModBlocks.COPPER_LANTERN_STAGES, ModBlocks.LIGHTNING_ROD_STAGES}) {
 					for (int stage = 0; stage < 4; stage++) {
 						addShapelessRecipe(stages[stage + 4].newItemStack(), waxString, stages[stage].newItemStack());
 					}

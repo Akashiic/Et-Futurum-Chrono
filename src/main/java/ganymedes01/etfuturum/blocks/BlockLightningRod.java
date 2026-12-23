@@ -32,7 +32,7 @@ public class BlockLightningRod extends BaseBlock {
 	public BlockLightningRod(String name) {
 		super(Material.iron);
 		setHardness(3);
-		setResistance(6);
+		setResistance(10);
 		setHarvestLevel("pickaxe", 1);
 		setNames(name);
 		setBlockSound(ModSounds.soundCopper);
