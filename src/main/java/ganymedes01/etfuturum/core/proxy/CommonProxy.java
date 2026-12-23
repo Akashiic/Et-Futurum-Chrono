@@ -56,6 +56,7 @@ import ganymedes01.etfuturum.entities.EntityRabbit;
 import ganymedes01.etfuturum.entities.EntityRespawnedDragon;
 import ganymedes01.etfuturum.entities.EntityShulker;
 import ganymedes01.etfuturum.entities.EntityShulkerBullet;
+import ganymedes01.etfuturum.entities.EntitySniffer;
 import ganymedes01.etfuturum.entities.EntityStray;
 import ganymedes01.etfuturum.entities.EntityTadpole;
 import ganymedes01.etfuturum.entities.EntityTippedArrow;
@@ -438,6 +439,10 @@ public class CommonProxy implements IGuiHandler {
 			ModEntityList.registerEntity(EntityFrog.class, "frog", 24, EtFuturum.instance, 80, 3, true, 0xD07444, 0xFFC77C);
 			ModEntityList.registerEntity(EntityTadpole.class, "tadpole", 25, EtFuturum.instance, 80, 3, true, 0x6D533D, 0x160A00);
 			EntityRegistry.addSpawn(EntityFrog.class, 10, 2, 5, EnumCreatureType.creature, BiomeDictionary.getBiomesForType(Type.SWAMP));
+		}
+
+		if (ConfigEntities.enableSniffers) {
+			ModEntityList.registerEntity(EntitySniffer.class, "sniffer", 26, EtFuturum.instance, 80, 3, true, 0x871E09, 0x25AB70);
 		}
 
 		//make magmas slightly more common, hopefully.

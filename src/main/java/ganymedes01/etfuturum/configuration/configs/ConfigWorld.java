@@ -76,6 +76,7 @@ public class ConfigWorld extends ConfigBase {
 	public static int ancientSeedChestWeight;
 	public static int potterySherdChestWeight;
 	public static int bellChestWeight;
+	public static int snifferEggChestWeight;
 	public static int heavyCoreChestWeight;
 	public static int heartOfTheSeaChestWeight;
 	public static boolean zombiePigmanPiglinHead;
@@ -233,6 +234,7 @@ public class ConfigWorld extends ConfigBase {
 		ancientSeedChestWeight = getInt("ancientSeedChestWeight", catSurvivalSources, 5, 0, 100, "How often torchflower seeds and pitcher pods are in the chests of dungeons, desert pyramids and jungle pyramids. 0 = never.");
 		potterySherdChestWeight = getInt("potterySherdChestWeight", catSurvivalSources, 10, 0, 100, "How often a random pottery sherd is in the chests of dungeons, desert pyramids and jungle pyramids. 0 = never.");
 		bellChestWeight = getInt("bellChestWeight", catSurvivalSources, 5, 0, 100, "How often bells are in the chests of blacksmiths. 0 = never.");
+		snifferEggChestWeight = getInt("snifferEggChestWeight", catSurvivalSources, 3, 0, 100, "How often sniffer eggs are in the treasure chests of shipwrecks and in the chests of desert pyramids. 0 = never.");
 		heavyCoreChestWeight = getInt("heavyCoreChestWeight", catSurvivalSources, 1, 0, 100, "How often heavy cores are in the chests of strongholds. 0 = never.");
 		heartOfTheSeaChestWeight = getInt("heartOfTheSeaChestWeight", catSurvivalSources, 5, 0, 100, "How often the heart of the sea is in the treasure chests of shipwrecks and in the chests of dungeons. 0 = never.");
 		zombiePigmanPiglinHead = getBoolean("zombiePigmanPiglinHead", catSurvivalSources, true, "Zombie pigmen drop a piglin head when they are killed by a charged creeper. Requires enableSkullDrop.");

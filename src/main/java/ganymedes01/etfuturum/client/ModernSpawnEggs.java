@@ -54,6 +54,7 @@ public final class ModernSpawnEggs {
 			.put("etfuturum.husk", "husk")
 			.put("etfuturum.rabbit", "rabbit")
 			.put("etfuturum.shulker", "shulker")
+			.put("etfuturum.sniffer", "sniffer")
 			.put("etfuturum.stray", "stray")
 			.put("etfuturum.frog", "frog")
 			.put("etfuturum.tadpole", "tadpole")

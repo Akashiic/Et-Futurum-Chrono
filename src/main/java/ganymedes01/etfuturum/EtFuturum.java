@@ -1170,7 +1170,7 @@ public class EtFuturum {
 			config.addSoundEvent(ver, sound, "block");
 		}
 		for (String sound : new String[]{"block.creaking_heart.idle", "block.dried_ghast.ambient", "block.dried_ghast.ambient_water", "block.dried_ghast.place_in_water",
-				"block.dried_ghast.transition", "block.frogspawn.hatch", "block.sniffer_egg.crack", "block.sniffer_egg.hatch", "block.trial_spawner.ambient",
+				"block.dried_ghast.transition", "block.frogspawn.hatch", "block.sniffer_egg.crack", "block.sniffer_egg.hatch", "block.sniffer_egg.plop", "block.trial_spawner.ambient",
 				"block.trial_spawner.ambient_ominous", "block.trial_spawner.close_shutter", "block.trial_spawner.detect_player", "block.trial_spawner.eject_item",
 				"block.trial_spawner.ominous_activate", "block.trial_spawner.open_shutter", "block.trial_spawner.spawn_mob", "block.vault.activate",
 				"block.vault.ambient", "block.vault.close_shutter", "block.vault.deactivate", "block.vault.eject_item", "block.vault.insert_item",
@@ -1181,7 +1181,8 @@ public class EtFuturum {
 		for (String sound : new String[]{"entity.turtle.ambient_land", "entity.turtle.death", "entity.turtle.death_baby", "entity.turtle.hurt", "entity.turtle.hurt_baby",
 				"entity.turtle.lay_egg", "entity.turtle.shamble", "entity.turtle.shamble_baby", "entity.turtle.swim",
 				"entity.frog.ambient", "entity.frog.death", "entity.frog.eat", "entity.frog.hurt", "entity.frog.lay_spawn", "entity.frog.long_jump", "entity.frog.step",
-				"entity.frog.tongue", "entity.tadpole.death", "entity.tadpole.flop", "entity.tadpole.grow_up", "entity.tadpole.hurt"}) {
+				"entity.frog.tongue", "entity.tadpole.death", "entity.tadpole.flop", "entity.tadpole.grow_up", "entity.tadpole.hurt", "entity.sniffer.death", "entity.sniffer.digging", "entity.sniffer.digging_stop", "entity.sniffer.drop_seed", "entity.sniffer.eat",
+				"entity.sniffer.happy", "entity.sniffer.hurt", "entity.sniffer.idle", "entity.sniffer.scenting", "entity.sniffer.searching", "entity.sniffer.sniffing", "entity.sniffer.step"}) {
 			config.addSoundEvent(ver, sound, "neutral");
 		}
 		for (String sound : new String[]{"item.book.put", "item.bucket.empty_powder_snow", "item.bucket.fill_powder_snow", "item.bucket.empty_tadpole", "item.bucket.fill_tadpole", "item.dye.use", "item.brush.brushing.generic",

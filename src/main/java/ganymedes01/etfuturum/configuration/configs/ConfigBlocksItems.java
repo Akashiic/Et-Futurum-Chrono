@@ -356,7 +356,7 @@ public class ConfigBlocksItems extends ConfigBase {
 		enableConduit = getBoolean("enableConduit", catBlockFunc, true, "Also enables nautilus shells, the heart of the sea and the effect conduit power. Requires enablePrismarine for the frame.");
 		enableFrogspawn = getBoolean("enableFrogspawn", catBlockNatural, true, "Can be placed on water. It hatches if frogspawnMob in the entity config is set.");
 		enableDriedGhast = getBoolean("enableDriedGhast", catBlockNatural, true, "Becomes hydrated in water. It turns into a mob if driedGhastMob in the entity config is set.");
-		enableSnifferEgg = getBoolean("enableSnifferEgg", catBlockNatural, true, "It hatches if snifferEggMob in the entity config is set.");
+		enableSnifferEgg = getBoolean("enableSnifferEgg", catBlockNatural, true, "A sniffer hatches from it, unless snifferEggMob in the entity config is another mob.");
 		enableTurtleEgg = getBoolean("enableTurtleEgg", catBlockNatural, true, "They hatch if turtleEggMob in the entity config is set.");
 		enableSuspiciousBlocks = getBoolean("enableSuspiciousBlocks", catBlockNatural, true, "Enables suspicious sand, suspicious gravel and the brush.");
 		enableCreakingHeart = getBoolean("enableCreakingHeart", catBlockNatural, true, "Requires enablePaleOakBlocks to wake up.");

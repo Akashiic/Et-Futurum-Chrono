@@ -9,3 +9,5 @@ entity/frog_warm = entity/frog/frog_warm
 entity/frog_cold = entity/frog/frog_cold
 entity/tadpole = entity/tadpole/tadpole
 tadpole_bucket = tadpole_bucket
+entity/sniffer_adult = entity/sniffer/sniffer
+entity/sniffer_baby = entity/sniffer/snifflet

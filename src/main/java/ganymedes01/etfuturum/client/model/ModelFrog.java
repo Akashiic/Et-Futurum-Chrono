@@ -8,7 +8,7 @@ import java.util.Map;
 
 public class ModelFrog extends AnimatedModel<EntityFrog> {
 
-	private final Map<String, KeyframeAnimation> animations = KeyframeAnimation.load("frog");
+	private static final Map<String, KeyframeAnimation> ANIMATIONS = KeyframeAnimation.load("frog");
 
 	public ModelFrog() {
 		super(48, 48);
@@ -32,15 +32,15 @@ public class ModelFrog extends AnimatedModel<EntityFrog> {
 
 	@Override
 	protected void animate(EntityFrog frog, float limbSwing, float limbSwingAmount, float age, float headYaw, float headPitch) {
-		animations.get("jump").apply(root, frog.jumpAnimation, age);
-		animations.get("croak").apply(root, frog.croakAnimation, age);
-		animations.get("tongue").apply(root, frog.tongueAnimation, age);
+		ANIMATIONS.get("jump").apply(root, frog.jumpAnimation, age);
+		ANIMATIONS.get("croak").apply(root, frog.croakAnimation, age);
+		ANIMATIONS.get("tongue").apply(root, frog.tongueAnimation, age);
 		if (frog.isInWater()) {
-			animations.get("swim").applyWalk(root, limbSwing, limbSwingAmount, 1, 2.5F);
+			ANIMATIONS.get("swim").applyWalk(root, limbSwing, limbSwingAmount, 1, 2.5F);
 		} else {
-			animations.get("walk").applyWalk(root, limbSwing, limbSwingAmount, 1.5F, 2.5F);
+			ANIMATIONS.get("walk").applyWalk(root, limbSwing, limbSwingAmount, 1.5F, 2.5F);
 		}
-		animations.get("idle_water").apply(root, frog.swimIdleAnimation, age);
+		ANIMATIONS.get("idle_water").apply(root, frog.swimIdleAnimation, age);
 		root.get("croaking_body").showModel = frog.croakAnimation.isStarted();
 	}
 }
