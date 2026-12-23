@@ -43,6 +43,7 @@ import ganymedes01.etfuturum.client.renderer.block.BlockSculkSensorRenderer;
 import ganymedes01.etfuturum.client.renderer.block.BlockSculkShriekerRenderer;
 import ganymedes01.etfuturum.client.renderer.block.BlockStonecutterRenderer;
 import ganymedes01.etfuturum.client.renderer.block.BlockTrapDoorRenderer;
+import ganymedes01.etfuturum.client.renderer.block.BlockWaterPlantRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.ArmourStandRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.BeeRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.BrownMooshroomRenderer;
@@ -70,6 +71,7 @@ import ganymedes01.etfuturum.client.renderer.item.ItemSkullRenderer;
 import ganymedes01.etfuturum.client.renderer.tileentity.TileEntityBannerRenderer;
 import ganymedes01.etfuturum.client.renderer.tileentity.TileEntityBellRenderer;
 import ganymedes01.etfuturum.client.renderer.tileentity.TileEntityCampfireRenderer;
+import ganymedes01.etfuturum.client.renderer.tileentity.TileEntityConduitRenderer;
 import ganymedes01.etfuturum.client.renderer.tileentity.TileEntityCopperChestRenderer;
 import ganymedes01.etfuturum.client.renderer.tileentity.TileEntityDecoratedPotRenderer;
 import ganymedes01.etfuturum.client.renderer.tileentity.TileEntityFancySkullRenderer;
@@ -114,6 +116,7 @@ import ganymedes01.etfuturum.spectator.SpectatorModeClient;
 import ganymedes01.etfuturum.tileentities.TileEntityBanner;
 import ganymedes01.etfuturum.tileentities.TileEntityBell;
 import ganymedes01.etfuturum.tileentities.TileEntityCampfire;
+import ganymedes01.etfuturum.tileentities.TileEntityConduit;
 import ganymedes01.etfuturum.tileentities.TileEntityCopperChest;
 import ganymedes01.etfuturum.tileentities.TileEntityDecoratedPot;
 import ganymedes01.etfuturum.tileentities.TileEntityGateway;
@@ -206,6 +209,7 @@ public class ClientProxy extends CommonProxy {
 		ClientRegistry.bindTileEntitySpecialRenderer(TileEntityCampfire.class, new TileEntityCampfireRenderer());
 		ClientRegistry.bindTileEntitySpecialRenderer(TileEntityLectern.class, new TileEntityLecternRenderer());
 		registerTileEntityItemRenderer(TileEntityDecoratedPot.class, new TileEntityDecoratedPotRenderer(), ModBlocks.DECORATED_POT);
+		registerTileEntityItemRenderer(TileEntityConduit.class, new TileEntityConduitRenderer(), ModBlocks.CONDUIT);
 		registerTileEntityItemRenderer(TileEntityMobHead.class, new TileEntityMobHeadRenderer(), ModBlocks.DRAGON_HEAD, ModBlocks.PIGLIN_HEAD);
 		registerTileEntityItemRenderer(TileEntityCopperChest.class, new TileEntityCopperChestRenderer(), ModBlocks.COPPER_CHEST_STAGES);
 
@@ -244,6 +248,7 @@ public class ClientProxy extends CommonProxy {
 		RenderingRegistry.registerBlockHandler(new BlockHangingPropaguleRenderer(RenderIDs.HANGING_PROPAGULE));
 		RenderingRegistry.registerBlockHandler(new BlockQuadModelRenderer(RenderIDs.QUAD_MODEL));
 		RenderingRegistry.registerBlockHandler(new BlockQuadModelRenderer(RenderIDs.QUAD_MODEL_2D_ITEM).set2DInventory());
+		RenderingRegistry.registerBlockHandler(new BlockWaterPlantRenderer(RenderIDs.WATER_PLANT));
 	}
 
 	/**

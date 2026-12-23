@@ -62,6 +62,7 @@ import ganymedes01.etfuturum.blocks.BlockCalibratedSculkSensor;
 import ganymedes01.etfuturum.blocks.BlockColoredSlab;
 import ganymedes01.etfuturum.blocks.BlockComposter;
 import ganymedes01.etfuturum.blocks.BlockConcretePowder;
+import ganymedes01.etfuturum.blocks.BlockConduit;
 import ganymedes01.etfuturum.blocks.BlockCopper;
 import ganymedes01.etfuturum.blocks.BlockCopperBars;
 import ganymedes01.etfuturum.blocks.BlockCopperBulb;
@@ -74,6 +75,9 @@ import ganymedes01.etfuturum.blocks.BlockCopperLantern;
 import ganymedes01.etfuturum.blocks.BlockCopperLightningRod;
 import ganymedes01.etfuturum.blocks.BlockCopperTorch;
 import ganymedes01.etfuturum.blocks.BlockCopperTrapdoor;
+import ganymedes01.etfuturum.blocks.BlockCoral;
+import ganymedes01.etfuturum.blocks.BlockCoralBlock;
+import ganymedes01.etfuturum.blocks.BlockCoralFan;
 import ganymedes01.etfuturum.blocks.BlockCrafter;
 import ganymedes01.etfuturum.blocks.BlockCutCopperSlab;
 import ganymedes01.etfuturum.blocks.BlockCutCopperStairs;
@@ -103,6 +107,7 @@ import ganymedes01.etfuturum.blocks.BlockIcicle;
 import ganymedes01.etfuturum.blocks.BlockInfestedDeepslate;
 import ganymedes01.etfuturum.blocks.BlockInvertedDaylightDetector;
 import ganymedes01.etfuturum.blocks.BlockIronTrapdoor;
+import ganymedes01.etfuturum.blocks.BlockKelp;
 import ganymedes01.etfuturum.blocks.BlockLantern;
 import ganymedes01.etfuturum.blocks.BlockLavaCauldron;
 import ganymedes01.etfuturum.blocks.BlockLeafLitter;
@@ -171,6 +176,8 @@ import ganymedes01.etfuturum.blocks.BlockSculkSensor;
 import ganymedes01.etfuturum.blocks.BlockSculkShrieker;
 import ganymedes01.etfuturum.blocks.BlockSculkVein;
 import ganymedes01.etfuturum.blocks.BlockSeaLantern;
+import ganymedes01.etfuturum.blocks.BlockSeaPickle;
+import ganymedes01.etfuturum.blocks.BlockSeagrass;
 import ganymedes01.etfuturum.blocks.BlockShelf;
 import ganymedes01.etfuturum.blocks.BlockShelfMushroom;
 import ganymedes01.etfuturum.blocks.BlockShroomlight;
@@ -197,6 +204,7 @@ import ganymedes01.etfuturum.blocks.BlockStrippedNewWood;
 import ganymedes01.etfuturum.blocks.BlockStrippedOldLog;
 import ganymedes01.etfuturum.blocks.BlockStrippedOldWood;
 import ganymedes01.etfuturum.blocks.BlockSulfurSpike;
+import ganymedes01.etfuturum.blocks.BlockTallSeagrass;
 import ganymedes01.etfuturum.blocks.BlockTarget;
 import ganymedes01.etfuturum.blocks.BlockTintedGlass;
 import ganymedes01.etfuturum.blocks.BlockTorchflowerCrop;
@@ -212,6 +220,7 @@ import ganymedes01.etfuturum.blocks.BlockWoodFence;
 import ganymedes01.etfuturum.blocks.BlockWoodFenceGate;
 import ganymedes01.etfuturum.blocks.BlockWoodPressurePlate;
 import ganymedes01.etfuturum.blocks.BlockWoodSign;
+import ganymedes01.etfuturum.blocks.CoralTypes;
 import ganymedes01.etfuturum.blocks.ISubBlocksBlock;
 import ganymedes01.etfuturum.blocks.itemblocks.BaseItemBlock;
 import ganymedes01.etfuturum.blocks.itemblocks.BaseLeavesItemBlock;
@@ -1262,7 +1271,27 @@ public enum ModBlocks {
 	WAXED_COPPER_GOLEM_STATUE(ConfigBlocksItems.enableCopper, new BlockCopperGolemStatue(4)),
 	WAXED_EXPOSED_COPPER_GOLEM_STATUE(ConfigBlocksItems.enableCopper, new BlockCopperGolemStatue(5)),
 	WAXED_WEATHERED_COPPER_GOLEM_STATUE(ConfigBlocksItems.enableCopper, new BlockCopperGolemStatue(6)),
-	WAXED_OXIDIZED_COPPER_GOLEM_STATUE(ConfigBlocksItems.enableCopper, new BlockCopperGolemStatue(7))
+	WAXED_OXIDIZED_COPPER_GOLEM_STATUE(ConfigBlocksItems.enableCopper, new BlockCopperGolemStatue(7)),
+
+	CORAL_BLOCK(ConfigBlocksItems.enableCorals, new BlockCoralBlock(false)),
+	DEAD_CORAL_BLOCK(ConfigBlocksItems.enableCorals, new BlockCoralBlock(true)),
+	CORAL(ConfigBlocksItems.enableCorals, new BlockCoral(false)),
+	DEAD_CORAL(ConfigBlocksItems.enableCorals, new BlockCoral(true)),
+	TUBE_CORAL_FAN(ConfigBlocksItems.enableCorals, new BlockCoralFan(0, false)),
+	BRAIN_CORAL_FAN(ConfigBlocksItems.enableCorals, new BlockCoralFan(1, false)),
+	BUBBLE_CORAL_FAN(ConfigBlocksItems.enableCorals, new BlockCoralFan(2, false)),
+	FIRE_CORAL_FAN(ConfigBlocksItems.enableCorals, new BlockCoralFan(3, false)),
+	HORN_CORAL_FAN(ConfigBlocksItems.enableCorals, new BlockCoralFan(4, false)),
+	DEAD_TUBE_CORAL_FAN(ConfigBlocksItems.enableCorals, new BlockCoralFan(0, true)),
+	DEAD_BRAIN_CORAL_FAN(ConfigBlocksItems.enableCorals, new BlockCoralFan(1, true)),
+	DEAD_BUBBLE_CORAL_FAN(ConfigBlocksItems.enableCorals, new BlockCoralFan(2, true)),
+	DEAD_FIRE_CORAL_FAN(ConfigBlocksItems.enableCorals, new BlockCoralFan(3, true)),
+	DEAD_HORN_CORAL_FAN(ConfigBlocksItems.enableCorals, new BlockCoralFan(4, true)),
+	KELP(ConfigBlocksItems.enableKelp, new BlockKelp()),
+	SEAGRASS(ConfigBlocksItems.enableSeagrass, new BlockSeagrass()),
+	TALL_SEAGRASS(ConfigBlocksItems.enableSeagrass, new BlockTallSeagrass(), null),
+	SEA_PICKLE(ConfigBlocksItems.enableSeaPickle, new BlockSeaPickle()),
+	CONDUIT(ConfigBlocksItems.enableConduit, new BlockConduit())
 	;
 
 	public static final ModBlocks[] DOORS = new ModBlocks[]{DOOR_SPRUCE, DOOR_BIRCH, DOOR_JUNGLE, DOOR_ACACIA, DOOR_DARK_OAK, CRIMSON_DOOR, WARPED_DOOR, MANGROVE_DOOR, CHERRY_DOOR, BAMBOO_DOOR, PALE_OAK_DOOR, POPLAR_DOOR};
@@ -1286,6 +1315,10 @@ public enum ModBlocks {
 
 	public static final ModBlocks[] COPPER_CHEST_STAGES = new ModBlocks[]{COPPER_CHEST, EXPOSED_COPPER_CHEST, WEATHERED_COPPER_CHEST, OXIDIZED_COPPER_CHEST, WAXED_COPPER_CHEST, WAXED_EXPOSED_COPPER_CHEST, WAXED_WEATHERED_COPPER_CHEST, WAXED_OXIDIZED_COPPER_CHEST};
 	public static final ModBlocks[] COPPER_GOLEM_STATUE_STAGES = new ModBlocks[]{COPPER_GOLEM_STATUE, EXPOSED_COPPER_GOLEM_STATUE, WEATHERED_COPPER_GOLEM_STATUE, OXIDIZED_COPPER_GOLEM_STATUE, WAXED_COPPER_GOLEM_STATUE, WAXED_EXPOSED_COPPER_GOLEM_STATUE, WAXED_WEATHERED_COPPER_GOLEM_STATUE, WAXED_OXIDIZED_COPPER_GOLEM_STATUE};
+
+	/** In the order of the types in {@link CoralTypes}. */
+	public static final ModBlocks[] CORAL_FANS = new ModBlocks[]{TUBE_CORAL_FAN, BRAIN_CORAL_FAN, BUBBLE_CORAL_FAN, FIRE_CORAL_FAN, HORN_CORAL_FAN};
+	public static final ModBlocks[] DEAD_CORAL_FANS = new ModBlocks[]{DEAD_TUBE_CORAL_FAN, DEAD_BRAIN_CORAL_FAN, DEAD_BUBBLE_CORAL_FAN, DEAD_FIRE_CORAL_FAN, DEAD_HORN_CORAL_FAN};
 
 	/** The one without a color comes first, the others have the same order as wool. */
 	public static final ModBlocks[] CANDLES = new ModBlocks[]{CANDLE, WHITE_CANDLE, ORANGE_CANDLE, MAGENTA_CANDLE, LIGHT_BLUE_CANDLE, YELLOW_CANDLE, LIME_CANDLE, PINK_CANDLE, GRAY_CANDLE, LIGHT_GRAY_CANDLE, CYAN_CANDLE, PURPLE_CANDLE, BLUE_CANDLE, BROWN_CANDLE, GREEN_CANDLE, RED_CANDLE, BLACK_CANDLE};

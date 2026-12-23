@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.potion;
 
+import ganymedes01.etfuturum.configuration.configs.ConfigBlocksItems;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import ganymedes01.etfuturum.configuration.configs.ConfigEnchantsPotions;
@@ -26,10 +27,14 @@ public class ModPotions extends Potion {
 	}
 
 	public static Potion levitation;
+	public static Potion conduitPower;
 
 	public static void init() {
 		if (ConfigEntities.enableShulker) {
 			levitation = new PotionLevitation("levitation", ConfigEnchantsPotions.levitationID, true, 0xFFFFFF);
+		}
+		if (ConfigBlocksItems.enableConduit) {
+			conduitPower = new PotionConduitPower("conduit_power", ConfigEnchantsPotions.conduitPowerID);
 		}
 	}
 

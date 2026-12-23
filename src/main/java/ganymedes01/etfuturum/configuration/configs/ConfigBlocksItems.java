@@ -205,6 +205,11 @@ public class ConfigBlocksItems extends ConfigBase {
 	public static boolean enableRespawnAnchor;
 	public static boolean enableScaffolding;
 	public static boolean enableStrawBed;
+	public static boolean enableCorals;
+	public static boolean enableKelp;
+	public static boolean enableSeagrass;
+	public static boolean enableSeaPickle;
+	public static boolean enableConduit;
 	/**
 	 * True if any enabled block takes its textures from Reference.MODERN_TEXTURES_VERSION, even if the vanilla textures are not replaced.
 	 */
@@ -334,6 +339,11 @@ public class ConfigBlocksItems extends ConfigBase {
 		enableRespawnAnchor = getBoolean("enableRespawnAnchor", catBlockFunc, true, "Sets the spawn point in the Nether. Requires enableCryingObsidian to be craftable.");
 		enableScaffolding = getBoolean("enableScaffolding", catBlockMisc, true, "Requires enableBambooBlocks to be craftable.");
 		enableStrawBed = getBoolean("enableStrawBed", catBlockFunc, true, "A bed that can only be used once.");
+		enableCorals = getBoolean("enableCorals", catBlockNatural, true, "Enables corals, coral fans and coral blocks. They die without water.");
+		enableKelp = getBoolean("enableKelp", catBlockNatural, true, "Also enables dried kelp.");
+		enableSeagrass = getBoolean("enableSeagrass", catBlockNatural, true, "Bone meal on the ground below water grows it.");
+		enableSeaPickle = getBoolean("enableSeaPickle", catBlockNatural, true, "");
+		enableConduit = getBoolean("enableConduit", catBlockFunc, true, "Also enables nautilus shells, the heart of the sea and the effect conduit power. Requires enablePrismarine for the frame.");
 		enableUncarvedPumpkin = getBoolean("enableUncarvedPumpkin", catBlockNatural, true, "The pumpkin without a face. Shears carve it.");
 		enableReinforcedDeepslate = getBoolean("enableReinforcedDeepslate", catBlockNatural, true, "");
 		enableInfestedDeepslate = getBoolean("enableInfestedDeepslate", catBlockNatural, true, "Requires enableDeepslate.");
@@ -498,7 +508,8 @@ public class ConfigBlocksItems extends ConfigBase {
 				|| enableBush || enableFireflyBush || enableCactusFlower || enableDryGrass || enableLeafLitter || enableWildflowers || enableGoldenDandelion || enableEyeblossoms
 				|| enableTorchflower || enablePitcherPlant || enableRedShrub || enableShelfMushroom || enableDripleaf || enableSporeBlossom || enableHangingRoots || enableIceCaveBlocks
 				|| enableCandles || enableHangingSigns || enableShelves || enableBell || enableCampfires || enableChiseledBookshelf || enableCrafter || enableDecoratedPot
-				|| enableMobHeads || enableGrindstone || enableHeavyCore || enableLectern || enablePowderSnow || enableRespawnAnchor || enableScaffolding || enableStrawBed;
+				|| enableMobHeads || enableGrindstone || enableHeavyCore || enableLectern || enablePowderSnow || enableRespawnAnchor || enableScaffolding || enableStrawBed
+				|| enableCorals || enableKelp || enableSeagrass || enableSeaPickle || enableConduit;
 	}
 
 	@Override

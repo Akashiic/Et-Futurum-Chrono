@@ -24,6 +24,7 @@ import ganymedes01.etfuturum.items.ItemBarrelUpgrade;
 import ganymedes01.etfuturum.items.ItemBeetrootSeeds;
 import ganymedes01.etfuturum.items.ItemBeetrootSoup;
 import ganymedes01.etfuturum.items.ItemChorusFruit;
+import ganymedes01.etfuturum.items.ItemDriedKelp;
 import ganymedes01.etfuturum.items.ItemEndCrystal;
 import ganymedes01.etfuturum.items.ItemEtFuturumRecord;
 import ganymedes01.etfuturum.items.ItemGlowBerries;
@@ -187,6 +188,10 @@ public enum ModItems {
 
 	POTTERY_SHERD(ConfigBlocksItems.enableDecoratedPot, new ItemPotterySherd()),
 	POWDER_SNOW_BUCKET(ConfigBlocksItems.enablePowderSnow, new ItemPowderSnowBucket()),
+
+	DRIED_KELP(ConfigBlocksItems.enableKelp, new ItemDriedKelp()),
+	NAUTILUS_SHELL(ConfigBlocksItems.enableConduit, new BaseItem("nautilus_shell")),
+	HEART_OF_THE_SEA(ConfigBlocksItems.enableConduit, new BaseItem("heart_of_the_sea")),
 
 	//Debug Item
 	DEBUGGING_TOOL(Reference.DEV_ENVIRONMENT, new DebugTestItem());

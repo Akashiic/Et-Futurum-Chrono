@@ -52,7 +52,9 @@ import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
 import net.minecraft.potion.PotionHelper;
 import net.minecraft.util.WeightedRandomChestContent;
+import net.minecraft.util.WeightedRandomFishable;
 import net.minecraftforge.common.ChestGenHooks;
+import net.minecraftforge.common.FishingHooks;
 import net.minecraftforge.oredict.OreDictionary;
 import net.minecraftforge.oredict.RecipeSorter;
 import net.minecraftforge.oredict.RecipeSorter.Category;
@@ -542,6 +544,15 @@ public class ModRecipes {
 		addShapedRecipe(ModBlocks.RESIN_BLOCK.newItemStack(), "xxx", "xxx", "xxx", 'x', ModBlocks.RESIN_CLUMP.newItemStack());
 		addShapelessRecipe(ModBlocks.RESIN_CLUMP.newItemStack(9), ModBlocks.RESIN_BLOCK.newItemStack());
 		addSmelting(ModBlocks.RESIN_CLUMP.newItemStack(), ModItems.RESIN_BRICK.newItemStack(), 0.1F);
+		addShapedRecipe(ModBlocks.DRIED_KELP_BLOCK.newItemStack(), "xxx", "xxx", "xxx", 'x', ModItems.DRIED_KELP.newItemStack());
+		addShapelessRecipe(ModItems.DRIED_KELP.newItemStack(9), ModBlocks.DRIED_KELP_BLOCK.newItemStack());
+		addSmelting(ModBlocks.KELP.newItemStack(), ModItems.DRIED_KELP.newItemStack(), 0.1F);
+		addSmelting(ModBlocks.SEA_PICKLE.newItemStack(), new ItemStack(Items.dye, 1, 10), 0.1F);
+		addShapedRecipe(ModBlocks.CONDUIT.newItemStack(), "xxx", "xhx", "xxx", 'x', ModItems.NAUTILUS_SHELL.newItemStack(), 'h', ModItems.HEART_OF_THE_SEA.newItemStack());
+		if (ModItems.NAUTILUS_SHELL.isEnabled()) {
+			FishingHooks.addTreasure(new WeightedRandomFishable(ModItems.NAUTILUS_SHELL.newItemStack(), 1));
+		}
+
 		addShapedRecipe(ModBlocks.RESIN_BRICKS.newItemStack(), "xx", "xx", 'x', ModItems.RESIN_BRICK.newItemStack());
 
 		addShapedRecipe(ModBlocks.SULFUR.newItemStack(), "xx", "xx", 'x', ModBlocks.SULFUR_SPIKE.newItemStack());

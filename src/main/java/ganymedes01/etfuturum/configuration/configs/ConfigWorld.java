@@ -77,6 +77,7 @@ public class ConfigWorld extends ConfigBase {
 	public static int potterySherdChestWeight;
 	public static int bellChestWeight;
 	public static int heavyCoreChestWeight;
+	public static int heartOfTheSeaChestWeight;
 	public static boolean zombiePigmanPiglinHead;
 	public static boolean bambooWorldgen;
 
@@ -233,6 +234,7 @@ public class ConfigWorld extends ConfigBase {
 		potterySherdChestWeight = getInt("potterySherdChestWeight", catSurvivalSources, 10, 0, 100, "How often a random pottery sherd is in the chests of dungeons, desert pyramids and jungle pyramids. 0 = never.");
 		bellChestWeight = getInt("bellChestWeight", catSurvivalSources, 5, 0, 100, "How often bells are in the chests of blacksmiths. 0 = never.");
 		heavyCoreChestWeight = getInt("heavyCoreChestWeight", catSurvivalSources, 1, 0, 100, "How often heavy cores are in the chests of strongholds. 0 = never.");
+		heartOfTheSeaChestWeight = getInt("heartOfTheSeaChestWeight", catSurvivalSources, 5, 0, 100, "How often the heart of the sea is in the treasure chests of shipwrecks and in the chests of dungeons. 0 = never.");
 		zombiePigmanPiglinHead = getBoolean("zombiePigmanPiglinHead", catSurvivalSources, true, "Zombie pigmen drop a piglin head when they are killed by a charged creeper. Requires enableSkullDrop.");
 
 		tileReplacementMode = getInt("tileReplacementMode", catMisc, 0, -1, 1, "Replace old Brewing Stands/Enchanting Tables/Daylight Sensors/Beacons with new one on the fly.\n-1 = Disabled, no conversion even if the replacement tile entities are on\n0 = Convert the vanilla tile entities to their Et Futurum versions\n1 = Convert Et Futurum replacement tile entities back to default ones. Useful if you want to turn those off.");

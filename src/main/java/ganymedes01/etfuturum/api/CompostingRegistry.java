@@ -53,7 +53,10 @@ public class CompostingRegistry {
 				ModBlocks.HANGING_ROOTS.newItemStack(),
 				ModBlocks.SMALL_DRIPLEAF.newItemStack(),
 				ModItems.TORCHFLOWER_SEEDS.newItemStack(),
-				ModItems.PITCHER_POD.newItemStack()
+				ModItems.PITCHER_POD.newItemStack(),
+				ModBlocks.KELP.newItemStack(),
+				ModItems.DRIED_KELP.newItemStack(),
+				ModBlocks.SEAGRASS.newItemStack()
 		), 30);
 
 		remove(ModBlocks.AZALEA.newItemStack(1, OreDictionary.WILDCARD_VALUE));
@@ -108,7 +111,8 @@ public class CompostingRegistry {
 				ModBlocks.CLOSED_EYEBLOSSOM.newItemStack(),
 				ModBlocks.SPORE_BLOSSOM.newItemStack(),
 				ModBlocks.SHELF_MUSHROOM.newItemStack(),
-				ModBlocks.BIG_DRIPLEAF.newItemStack()
+				ModBlocks.BIG_DRIPLEAF.newItemStack(),
+				ModBlocks.SEA_PICKLE.newItemStack()
 		), 65);
 
 		registerCompostable(ImmutableList.of(

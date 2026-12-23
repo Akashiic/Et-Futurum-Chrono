@@ -45,6 +45,7 @@ public enum ModsList {
     BATTLEGEAR_2("battlegear2"),
 	BACKHAND("backhand"),
 	LIQUIDLOGGED("liquidlogged"),
+	NEOSTATES("neostates"),
 	DASHBOARD("dashboard"),
 
 	NOTFINE("notfine"),

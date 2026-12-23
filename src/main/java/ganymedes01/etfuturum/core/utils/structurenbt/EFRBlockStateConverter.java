@@ -159,9 +159,11 @@ public class EFRBlockStateConverter extends BlockStateConverter {
 				return ModBlocks.SOUL_LANTERN.isEnabled() ? ModBlocks.SOUL_LANTERN.get() : Blocks.torch;
 			case "kelp":
 			case "kelp_plant":
+				return ModBlocks.KELP.isEnabled() ? ModBlocks.KELP.get() : Blocks.air;
 			case "seagrass":
+				return ModBlocks.SEAGRASS.isEnabled() ? ModBlocks.SEAGRASS.get() : Blocks.air;
 			case "tall_seagrass":
-				return Blocks.air;
+				return ModBlocks.TALL_SEAGRASS.isEnabled() ? ModBlocks.TALL_SEAGRASS.get() : Blocks.air;
 		}
 
 		Block efrBlock = GameRegistry.findBlock("etfuturum", nameToFind);

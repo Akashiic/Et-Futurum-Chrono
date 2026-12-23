@@ -1154,7 +1154,8 @@ public class EtFuturum {
 		}
 
 		for (String sound : new String[]{"block.bell.use", "block.cake.add_candle", "block.campfire.crackle", "block.candle.ambient", "block.candle.extinguish", "block.chiseled_bookshelf.insert",
-				"block.chiseled_bookshelf.insert.enchanted", "block.chiseled_bookshelf.pickup", "block.chiseled_bookshelf.pickup.enchanted", "block.copper_chest.open",
+				"block.chiseled_bookshelf.insert.enchanted", "block.chiseled_bookshelf.pickup", "block.chiseled_bookshelf.pickup.enchanted", "block.conduit.activate", "block.conduit.ambient",
+				"block.conduit.ambient.short", "block.conduit.attack.target", "block.conduit.deactivate", "block.copper_chest.open",
 				"block.copper_chest.close", "block.copper_chest_weathered.open", "block.copper_chest_weathered.close", "block.copper_chest_oxidized.open",
 				"block.copper_chest_oxidized.close", "block.crafter.craft", "block.crafter.fail", "block.decorated_pot.insert", "block.decorated_pot.insert_fail",
 				"block.decorated_pot.shatter", "block.grindstone.use", "block.respawn_anchor.ambient", "block.respawn_anchor.charge", "block.respawn_anchor.deplete",

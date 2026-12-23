@@ -81,6 +81,7 @@ import ganymedes01.etfuturum.tileentities.TileEntityCampfire;
 import ganymedes01.etfuturum.tileentities.TileEntityCauldronPotion;
 import ganymedes01.etfuturum.tileentities.TileEntityCaveVines;
 import ganymedes01.etfuturum.tileentities.TileEntityChiseledBookshelf;
+import ganymedes01.etfuturum.tileentities.TileEntityConduit;
 import ganymedes01.etfuturum.tileentities.TileEntityCopperChest;
 import ganymedes01.etfuturum.tileentities.TileEntityCrafter;
 import ganymedes01.etfuturum.tileentities.TileEntityDecoratedPot;
@@ -244,6 +245,9 @@ public class CommonProxy implements IGuiHandler {
 		}
 		if (ModBlocks.DECORATED_POT.isEnabled()) {
 			GameRegistry.registerTileEntity(TileEntityDecoratedPot.class, Utils.getUnlocalisedName("decorated_pot"));
+		}
+		if (ModBlocks.CONDUIT.isEnabled()) {
+			GameRegistry.registerTileEntity(TileEntityConduit.class, Utils.getUnlocalisedName("conduit"));
 		}
 		if (ConfigBlocksItems.enableMobHeads) {
 			GameRegistry.registerTileEntity(TileEntityMobHead.class, Utils.getUnlocalisedName("mob_head"));

@@ -6,8 +6,7 @@ import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.client.model.quad.FurnitureModels;
 import ganymedes01.etfuturum.client.model.quad.QuadModel;
 import ganymedes01.etfuturum.client.particle.CustomParticles;
-import ganymedes01.etfuturum.compat.CompatLiquidLogged;
-import ganymedes01.etfuturum.compat.ModsList;
+import ganymedes01.etfuturum.compat.CompatWater;
 import ganymedes01.etfuturum.core.utils.HorizontalFacing;
 import ganymedes01.etfuturum.core.utils.Lighters;
 import ganymedes01.etfuturum.lib.Reference;
@@ -59,7 +58,7 @@ public class BlockCampfire extends BlockQuadModel {
 	}
 
 	private static boolean isInWater(World world, int x, int y, int z) {
-		return ModsList.LIQUIDLOGGED.isLoaded() && CompatLiquidLogged.isWaterlogged(world, x, y, z);
+		return CompatWater.isWaterlogged(world, x, y, z);
 	}
 
 	/**
