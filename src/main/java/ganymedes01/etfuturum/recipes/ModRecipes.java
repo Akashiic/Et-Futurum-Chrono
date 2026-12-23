@@ -1376,6 +1376,7 @@ public class ModRecipes {
 
 		addShapedRecipe(ModBlocks.AMETHYST_BLOCK.newItemStack(), "AA", "AA", 'A', "gemAmethyst");
 		addShapedRecipe(ModBlocks.TINTED_GLASS.newItemStack(2, 0), " A ", "AGA", " A ", 'A', "gemAmethyst", 'G', "blockGlassColorless");
+		addShapedRecipe(ModBlocks.CALIBRATED_SCULK_SENSOR.newItemStack(), " A ", "ASA", 'A', "gemAmethyst", 'S', ModBlocks.SCULK_SENSOR.newItemStack());
 
 		if (!ModsList.GTNH.isLoaded()) {
 			addShapedRecipe(ModBlocks.TARGET.newItemStack(), " R ", "RHR", " R ", 'R', "dustRedstone", 'H', Blocks.hay_block);

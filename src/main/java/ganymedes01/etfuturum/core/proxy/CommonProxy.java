@@ -68,6 +68,7 @@ import ganymedes01.etfuturum.tileentities.TileEntityBanner;
 import ganymedes01.etfuturum.tileentities.TileEntityBarrel;
 import ganymedes01.etfuturum.tileentities.TileEntityBeeHive;
 import ganymedes01.etfuturum.tileentities.TileEntityBlastFurnace;
+import ganymedes01.etfuturum.tileentities.TileEntityCalibratedSculkSensor;
 import ganymedes01.etfuturum.tileentities.TileEntityCauldronPotion;
 import ganymedes01.etfuturum.tileentities.TileEntityCaveVines;
 import ganymedes01.etfuturum.tileentities.TileEntityGateway;
@@ -76,9 +77,13 @@ import ganymedes01.etfuturum.tileentities.TileEntityLightningRod;
 import ganymedes01.etfuturum.tileentities.TileEntityNewBeacon;
 import ganymedes01.etfuturum.tileentities.TileEntityNewBrewingStand;
 import ganymedes01.etfuturum.tileentities.TileEntitySculkCatalyst;
+import ganymedes01.etfuturum.tileentities.TileEntitySculkSensor;
+import ganymedes01.etfuturum.tileentities.TileEntitySculkShrieker;
+import ganymedes01.etfuturum.tileentities.TileEntitySculkVein;
 import ganymedes01.etfuturum.tileentities.TileEntityShulkerBox;
 import ganymedes01.etfuturum.tileentities.TileEntitySmoker;
 import ganymedes01.etfuturum.tileentities.TileEntityWoodSign;
+import ganymedes01.etfuturum.vibration.VibrationEventHandler;
 import net.minecraft.entity.EnumCreatureType;
 import net.minecraft.entity.monster.EntityEnderman;
 import net.minecraft.entity.monster.EntityMagmaCube;
@@ -117,6 +122,11 @@ public class CommonProxy implements IGuiHandler {
 			MinecraftForge.EVENT_BUS.register(SculkEventHandler.INSTANCE);
 		}
 
+		if (ModBlocks.SCULK_SENSOR.isEnabled()) {
+			FMLCommonHandler.instance().bus().register(VibrationEventHandler.INSTANCE);
+			MinecraftForge.EVENT_BUS.register(VibrationEventHandler.INSTANCE);
+		}
+
 		if (ModItems.DEBUGGING_TOOL.isEnabled()) {
 			MinecraftForge.EVENT_BUS.register(ModItems.DEBUGGING_TOOL.get());
 		}
@@ -143,6 +153,18 @@ public class CommonProxy implements IGuiHandler {
 		}
 		if (ModBlocks.SCULK_CATALYST.isEnabled()) {
 			GameRegistry.registerTileEntity(TileEntitySculkCatalyst.class, Utils.getUnlocalisedName("sculk_catalyst"));
+		}
+		if (ModBlocks.SCULK_VEIN.isEnabled()) {
+			GameRegistry.registerTileEntity(TileEntitySculkVein.class, Utils.getUnlocalisedName("sculk_vein"));
+		}
+		if (ModBlocks.SCULK_SENSOR.isEnabled()) {
+			GameRegistry.registerTileEntity(TileEntitySculkSensor.class, Utils.getUnlocalisedName("sculk_sensor"));
+		}
+		if (ModBlocks.CALIBRATED_SCULK_SENSOR.isEnabled()) {
+			GameRegistry.registerTileEntity(TileEntityCalibratedSculkSensor.class, Utils.getUnlocalisedName("calibrated_sculk_sensor"));
+		}
+		if (ModBlocks.SCULK_SHRIEKER.isEnabled()) {
+			GameRegistry.registerTileEntity(TileEntitySculkShrieker.class, Utils.getUnlocalisedName("sculk_shrieker"));
 		}
 		if (ModBlocks.LIGHTNING_ROD.isEnabled()) {
 			GameRegistry.registerTileEntity(TileEntityLightningRod.class, Utils.getUnlocalisedName("lightning_rod"));

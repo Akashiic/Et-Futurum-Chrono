@@ -690,6 +690,10 @@ tile.etfuturum.twisting_vines.name=Twisting Vines
 
 tile.etfuturum.sculk.name=Sculk
 tile.etfuturum.sculk_catalyst.name=Sculk Catalyst
+tile.etfuturum.sculk_vein.name=Sculk Vein
+tile.etfuturum.sculk_sensor.name=Sculk Sensor
+tile.etfuturum.calibrated_sculk_sensor.name=Calibrated Sculk Sensor
+tile.etfuturum.sculk_shrieker.name=Sculk Shrieker
 
 tile.etfuturum.magma.name=Magma Block
 tile.etfuturum.bone.name=Bone Block

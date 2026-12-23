@@ -116,3 +116,17 @@ items/weathered_copper_lantern = item/weathered_copper_lantern
 items/oxidized_copper_lantern = item/oxidized_copper_lantern
 items/copper_nugget = item/copper_nugget
 particles/copper_fire_flame = particle/copper_fire_flame
+
+# Sculk
+calibrated_sculk_sensor_amethyst = calibrated_sculk_sensor_amethyst
+calibrated_sculk_sensor_input_side = calibrated_sculk_sensor_input_side
+calibrated_sculk_sensor_top = calibrated_sculk_sensor_top
+particles/vibration = particle/vibration
+particles/shriek = particle/shriek
+particles/sculk_charge_0 = particle/sculk_charge_0
+particles/sculk_charge_1 = particle/sculk_charge_1
+particles/sculk_charge_2 = particle/sculk_charge_2
+particles/sculk_charge_3 = particle/sculk_charge_3
+particles/sculk_charge_4 = particle/sculk_charge_4
+particles/sculk_charge_5 = particle/sculk_charge_5
+particles/sculk_charge_6 = particle/sculk_charge_6

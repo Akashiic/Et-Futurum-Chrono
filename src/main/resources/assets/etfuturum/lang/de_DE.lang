@@ -557,6 +557,10 @@ tile.etfuturum.twisting_vines.name=Zwirbelranken
 
 tile.etfuturum.sculk.name=Sculk
 tile.etfuturum.sculk_catalyst.name=Sculk-Katalysator
+tile.etfuturum.sculk_vein.name=Sculk-Ader
+tile.etfuturum.sculk_sensor.name=Sculk-Sensor
+tile.etfuturum.calibrated_sculk_sensor.name=Kalibrierter Sculk-Sensor
+tile.etfuturum.sculk_shrieker.name=Sculk-Kreischer
 
 tile.etfuturum.magma.name=Magmablock
 tile.etfuturum.bone.name=Knochenblock

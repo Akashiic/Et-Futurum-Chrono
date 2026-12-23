@@ -117,6 +117,13 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("closedrops.MixinEntityPlayerMP");
 		}
 
+		if (ConfigExperiments.enableSculk) {
+			mixins.add("vibrations.MixinEntity");
+			mixins.add("vibrations.MixinEntityPlayer");
+			mixins.add("vibrations.MixinItemBucket");
+			mixins.add("vibrations.MixinProjectile");
+		}
+
 		if (ConfigMixins.enableElytra) {
 			mixins.add("backlytra.MixinEntityPlayer");
 			mixins.add("backlytra.MixinEntityLivingBase");
