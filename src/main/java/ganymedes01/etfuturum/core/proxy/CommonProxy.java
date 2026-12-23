@@ -57,6 +57,7 @@ import ganymedes01.etfuturum.entities.EntityShulker;
 import ganymedes01.etfuturum.entities.EntityShulkerBullet;
 import ganymedes01.etfuturum.entities.EntityStray;
 import ganymedes01.etfuturum.entities.EntityTippedArrow;
+import ganymedes01.etfuturum.entities.EntityTurtle;
 import ganymedes01.etfuturum.entities.EntityZombieVillager;
 import ganymedes01.etfuturum.entities.ModEntityList;
 import ganymedes01.etfuturum.inventory.ContainerAnvil;
@@ -119,6 +120,7 @@ import net.minecraft.entity.monster.EntityMagmaCube;
 import net.minecraft.entity.monster.EntitySkeleton;
 import net.minecraft.entity.monster.EntityZombie;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.init.Blocks;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraftforge.common.BiomeDictionary;
@@ -419,6 +421,15 @@ public class CommonProxy implements IGuiHandler {
 		if (ConfigEntities.enableFoxes) {
 			ModEntityList.registerEntity(EntityFox.class, "fox", 22, EtFuturum.instance, 64, 1, true, 0xD5B69F, 0xCC6920);
 			EntityRegistry.addSpawn(EntityFox.class, 8, 2, 4, EnumCreatureType.creature, BiomeDictionary.getBiomesForType(Type.CONIFEROUS));
+		}
+
+		if (ConfigEntities.enableTurtles) {
+			ModEntityList.registerEntity(EntityTurtle.class, "turtle", 23, EtFuturum.instance, 80, 3, true, 0xE7E7E7, 0x00AFAF);
+			BiomeGenBase[] beaches = Arrays.stream(BiomeDictionary.getBiomesForType(Type.BEACH)).filter(biome -> biome.topBlock == Blocks.sand && !biome.getEnableSnow())
+					.toArray(BiomeGenBase[]::new);
+			if (beaches.length > 0) {
+				EntityRegistry.addSpawn(EntityTurtle.class, 5, 2, 5, EnumCreatureType.creature, beaches);
+			}
 		}
 
 		//make magmas slightly more common, hopefully.

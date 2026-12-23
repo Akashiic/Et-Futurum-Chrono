@@ -48,6 +48,7 @@ import ganymedes01.etfuturum.items.equipment.ItemEFRHoe;
 import ganymedes01.etfuturum.items.equipment.ItemEFRPickaxe;
 import ganymedes01.etfuturum.items.equipment.ItemEFRSpade;
 import ganymedes01.etfuturum.items.equipment.ItemEFRSword;
+import ganymedes01.etfuturum.items.equipment.ItemTurtleHelmet;
 import ganymedes01.etfuturum.items.rawore.modded.BaseRawOre;
 import ganymedes01.etfuturum.items.rawore.modded.ItemGeneralModdedRawOre;
 import ganymedes01.etfuturum.lib.Reference;
@@ -82,6 +83,8 @@ public enum ModItems {
 	//modded_raw_ore(true, new ItemRawOre(true)),
 	NETHERITE_SCRAP(ConfigBlocksItems.enableNetherite, new BaseItem("netherite_scrap")),
 	NETHERITE_INGOT(ConfigBlocksItems.enableNetherite, new ItemNetheriteIngot()),
+	TURTLE_HELMET(ConfigEntities.enableTurtles, new ItemTurtleHelmet(ModMaterials.TURTLE_ARMOUR)),
+	TURTLE_SCUTE(ConfigEntities.enableTurtles, new BaseItem("turtle_scute")),
 	NETHERITE_HELMET(ConfigBlocksItems.enableNetherite, new ItemEFRArmour(ModMaterials.NETHERITE_ARMOUR, 0, ConfigBlocksItems.netheriteHelmetDurability)),
 	NETHERITE_CHESTPLATE(ConfigBlocksItems.enableNetherite, new ItemEFRArmour(ModMaterials.NETHERITE_ARMOUR, 1, ConfigBlocksItems.netheriteChestplateDurability)),
 	NETHERITE_LEGGINGS(ConfigBlocksItems.enableNetherite, new ItemEFRArmour(ModMaterials.NETHERITE_ARMOUR, 2, ConfigBlocksItems.netheriteLeggingsDurability)),

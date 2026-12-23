@@ -249,7 +249,7 @@ public class EtFuturum {
 
 		getSounds(config);
 
-		if (ConfigFunctions.enableNewTextures || ConfigBlocksItems.needsModernTextures) {
+		if (ConfigFunctions.enableNewTextures || ConfigBlocksItems.needsModernTextures || ConfigEntities.needsModernTextures) {
 			config.addJar(Reference.MODERN_TEXTURES_VERSION);
 		}
 
@@ -1177,6 +1177,10 @@ public class EtFuturum {
 				"block.vault.insert_item_fail", "block.vault.open_shutter", "block.vault.reject_rewarded_player", "entity.turtle.egg_break",
 				"entity.turtle.egg_crack", "entity.turtle.egg_hatch"}) {
 			config.addSoundEvent(ver, sound, "block");
+		}
+		for (String sound : new String[]{"entity.turtle.ambient_land", "entity.turtle.death", "entity.turtle.death_baby", "entity.turtle.hurt", "entity.turtle.hurt_baby",
+				"entity.turtle.lay_egg", "entity.turtle.shamble", "entity.turtle.shamble_baby", "entity.turtle.swim"}) {
+			config.addSoundEvent(ver, sound, "neutral");
 		}
 		for (String sound : new String[]{"item.book.put", "item.bucket.empty_powder_snow", "item.bucket.fill_powder_snow", "item.dye.use", "item.brush.brushing.generic",
 				"item.brush.brushing.gravel", "item.brush.brushing.gravel.complete", "item.brush.brushing.sand", "item.brush.brushing.sand.complete", "item.ominous_bottle.dispose"}) {

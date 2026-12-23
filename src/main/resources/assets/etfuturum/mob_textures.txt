@@ -1,0 +1,6 @@
+# Textures of the newer version for the mobs that 1.7.10 does not have, and for their items. Same format as modern_item_textures.txt.
+entity/turtle_adult = entity/turtle/turtle
+entity/turtle_baby = entity/turtle/turtle_baby
+models/armor/turtle_layer_1 = entity/equipment/humanoid/turtle_scute
+turtle_helmet = turtle_helmet
+turtle_scute = turtle_scute

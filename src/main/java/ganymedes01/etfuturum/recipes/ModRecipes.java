@@ -552,6 +552,7 @@ public class ModRecipes {
 		addShapedRecipe(ModBlocks.DRIED_GHAST.newItemStack(), "xxx", "xsx", "xxx", 'x', Items.ghast_tear, 's', Blocks.soul_sand);
 		addShapedRecipe(ModBlocks.CREAKING_HEART.newItemStack(), "l", "r", "l", 'l', ModBlocks.PALE_OAK_LOG.newItemStack(), 'r', ModBlocks.RESIN_BLOCK.newItemStack());
 		addShapedRecipe(ModItems.BRUSH.newItemStack(), "f", "c", "s", 'f', Items.feather, 'c', "ingotCopper", 's', "stickWood");
+		addShapedRecipe(ModItems.TURTLE_HELMET.newItemStack(), "xxx", "x x", 'x', ModItems.TURTLE_SCUTE.newItemStack());
 		if (ModItems.NAUTILUS_SHELL.isEnabled()) {
 			FishingHooks.addTreasure(new WeightedRandomFishable(ModItems.NAUTILUS_SHELL.newItemStack(), 1));
 		}

@@ -268,6 +268,7 @@ slime_spawn_egg = slime_spawn_egg
 spider_spawn_egg = spider_spawn_egg
 squid_spawn_egg = squid_spawn_egg
 stray_spawn_egg = stray_spawn_egg
+turtle_spawn_egg = turtle_spawn_egg
 villager_spawn_egg = villager_spawn_egg
 witch_spawn_egg = witch_spawn_egg
 wolf_spawn_egg = wolf_spawn_egg

@@ -1,0 +1,93 @@
+package ganymedes01.etfuturum.entities.ai;
+
+import net.minecraft.block.material.Material;
+import net.minecraft.entity.EntityCreature;
+import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.util.MathHelper;
+import net.minecraft.util.Vec3;
+import net.minecraft.world.World;
+
+import java.util.Random;
+import java.util.function.Predicate;
+
+/**
+ * Movement shared by the mobs that swim like they do in newer versions, without sinking.
+ */
+public final class AquaticMovement {
+
+	private static final double WATER_DRAG = 0.9D;
+	private static final int TARGET_TRIES = 10;
+
+	private AquaticMovement() {
+	}
+
+	/**
+	 * Moves a mob that is in water, call it instead of moveEntityWithHeading.
+	 */
+	public static void swim(EntityLivingBase entity, float strafe, float vertical, float forward, float acceleration) {
+		entity.moveFlying(strafe, forward, acceleration);
+		entity.motionY += vertical * acceleration;
+		entity.moveEntity(entity.motionX, entity.motionY, entity.motionZ);
+		entity.motionX *= WATER_DRAG;
+		entity.motionY *= WATER_DRAG;
+		entity.motionZ *= WATER_DRAG;
+		updateLimbs(entity);
+	}
+
+	public static void updateLimbs(EntityLivingBase entity) {
+		double x = entity.posX - entity.prevPosX;
+		double z = entity.posZ - entity.prevPosZ;
+		entity.prevLimbSwingAmount = entity.limbSwingAmount;
+		float amount = Math.min(MathHelper.sqrt_double(x * x + z * z) * 4, 1);
+		entity.limbSwingAmount += (amount - entity.limbSwingAmount) * 0.4F;
+		entity.limbSwing += entity.limbSwingAmount;
+	}
+
+	/**
+	 * Finds the best of a few random positions around the mob.
+	 *
+	 * @param towards  Where the position should be nearer to, or null for any direction
+	 * @param maxAngle How far the direction can be from that, in radians
+	 */
+	public static Vec3 findTarget(EntityCreature entity, int range, int height, Vec3 towards, double maxAngle, Predicate<Vec3> condition) {
+		Random random = entity.getRNG();
+		Vec3 best = null;
+		float bestWeight = Float.NEGATIVE_INFINITY;
+		for (int i = 0; i < TARGET_TRIES; i++) {
+			double angle = towards == null ? random.nextDouble() * Math.PI * 2
+					: Math.atan2(towards.zCoord - entity.posZ, towards.xCoord - entity.posX) + (random.nextDouble() * 2 - 1) * maxAngle;
+			double distance = Math.sqrt(random.nextDouble()) * range;
+			int x = MathHelper.floor_double(entity.posX + Math.cos(angle) * distance);
+			int y = MathHelper.floor_double(entity.boundingBox.minY) + random.nextInt(2 * height + 1) - height;
+			int z = MathHelper.floor_double(entity.posZ + Math.sin(angle) * distance);
+			if (y < 1 || !entity.worldObj.blockExists(x, y, z)) {
+				continue;
+			}
+			Vec3 target = Vec3.createVectorHelper(x + 0.5D, y, z + 0.5D);
+			float weight = entity.getBlockPathWeight(x, y, z);
+			if (weight > bestWeight && condition.test(target)) {
+				best = target;
+				bestWeight = weight;
+			}
+		}
+		return best;
+	}
+
+	/**
+	 * @return If a mob could be there, on the ground or in water
+	 */
+	public static boolean isReachable(World world, Vec3 target) {
+		int x = MathHelper.floor_double(target.xCoord);
+		int y = MathHelper.floor_double(target.yCoord);
+		int z = MathHelper.floor_double(target.zCoord);
+		if (isWater(world, target)) {
+			return true;
+		}
+		return world.getBlock(x, y, z).getBlocksMovement(world, x, y, z) && !world.getBlock(x, y, z).getMaterial().isLiquid()
+				&& world.getBlock(x, y - 1, z).getMaterial().isSolid();
+	}
+
+	public static boolean isWater(World world, Vec3 target) {
+		return world.getBlock(MathHelper.floor_double(target.xCoord), MathHelper.floor_double(target.yCoord), MathHelper.floor_double(target.zCoord)).getMaterial() == Material.water;
+	}
+}

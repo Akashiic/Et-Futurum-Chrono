@@ -26,6 +26,8 @@ public class ConfigEntities extends ConfigBase {
 	public static boolean enableBees;
 	public static boolean enableSquidInk;
 	public static boolean enableFoxes;
+	public static boolean enableTurtles;
+	public static boolean needsModernTextures;
 
 	static final String catHostile = "hostile";
 	static final String catNeutral = "neutral";
@@ -54,12 +56,13 @@ public class ConfigEntities extends ConfigBase {
 		enableRabbit = getBoolean("enableRabbits", catPassive, true, "");
 		enableBrownMooshroom = getBoolean("enableBrownMooshroom", catPassive, true, "Brown mooshroom variant, the red mooshrooms turn into then when they are hit by lightning.");
 		enableFoxes = getBoolean("enableFoxes", catPassive, true, "");
+		enableTurtles = getBoolean("enableTurtles", catPassive, true, "Also enables turtle scutes and turtle shells. They spawn on beaches, eat seagrass and lay turtle eggs, so those blocks have to be enabled as well for that.");
 
 		//neutral
 		enableBees = getBoolean("enableBees", catNeutral, true, "");
 
 		frogspawnMob = getString("frogspawnMob", catMisc, "", "The name of the mob that comes out of frogspawn, as in the command /summon. If it is empty or the mob doesn't exist, nothing hatches.");
-		turtleEggMob = getString("turtleEggMob", catMisc, "", "The name of the mob that comes out of turtle eggs, as in the command /summon. If it is empty or the mob doesn't exist, nothing hatches.");
+		turtleEggMob = getString("turtleEggMob", catMisc, "etfuturum.turtle", "The name of the mob that comes out of turtle eggs, as in the command /summon. If it is empty or the mob doesn't exist, nothing hatches.");
 		snifferEggMob = getString("snifferEggMob", catMisc, "", "The name of the mob that comes out of sniffer eggs, as in the command /summon. If it is empty or the mob doesn't exist, nothing hatches.");
 		driedGhastMob = getString("driedGhastMob", catMisc, "", "The name of the mob that comes out of a dried ghast in water, as in the command /summon. If it is empty or the mob doesn't exist, nothing hatches.");
 
@@ -78,6 +81,8 @@ public class ConfigEntities extends ConfigBase {
 		enableDragonRespawn = getBoolean("enableDragonRespawn", catMisc, true, "Crude implementation of respawning the dragon using four End crystals.");
 		enableNetherEndermen = getBoolean("enableNetherEndermen", catMisc, true, "Allow endermen to rarely spawn in the Nether");
 		enableSquidInk = getBoolean("enableSquidInk", catMisc, true, "Squid now produce a cloud of floating black ink particles when attacked.");
+
+		needsModernTextures = enableTurtles;
 	}
 
 }
