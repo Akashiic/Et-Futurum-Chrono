@@ -24,6 +24,7 @@ import ganymedes01.etfuturum.configuration.configs.ConfigMixins;
 import ganymedes01.etfuturum.configuration.configs.ConfigTweaks;
 import ganymedes01.etfuturum.configuration.configs.ConfigWorld;
 import ganymedes01.etfuturum.core.handlers.EntityEventHandler;
+import ganymedes01.etfuturum.core.handlers.GoldenDandelionHandler;
 import ganymedes01.etfuturum.core.handlers.SculkEventHandler;
 import ganymedes01.etfuturum.core.handlers.ServerEventHandler;
 import ganymedes01.etfuturum.core.handlers.WorldEventHandler;
@@ -85,6 +86,7 @@ import ganymedes01.etfuturum.tileentities.TileEntityShulkerBox;
 import ganymedes01.etfuturum.tileentities.TileEntitySmoker;
 import ganymedes01.etfuturum.tileentities.TileEntityWoodSign;
 import ganymedes01.etfuturum.vibration.VibrationEventHandler;
+import ganymedes01.etfuturum.world.SurvivalSources;
 import net.minecraft.entity.EnumCreatureType;
 import net.minecraft.entity.monster.EntityEnderman;
 import net.minecraft.entity.monster.EntityMagmaCube;
@@ -127,6 +129,12 @@ public class CommonProxy implements IGuiHandler {
 			FMLCommonHandler.instance().bus().register(VibrationEventHandler.INSTANCE);
 			MinecraftForge.EVENT_BUS.register(VibrationEventHandler.INSTANCE);
 		}
+
+		if (ModBlocks.GOLDEN_DANDELION.isEnabled()) {
+			MinecraftForge.EVENT_BUS.register(GoldenDandelionHandler.INSTANCE);
+		}
+
+		MinecraftForge.EVENT_BUS.register(SurvivalSources.INSTANCE);
 
 		if (ModItems.DEBUGGING_TOOL.isEnabled()) {
 			MinecraftForge.EVENT_BUS.register(ModItems.DEBUGGING_TOOL.get());

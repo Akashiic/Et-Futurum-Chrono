@@ -92,6 +92,7 @@ import ganymedes01.etfuturum.recipes.SmithingTableRecipes;
 import ganymedes01.etfuturum.spectator.SpectatorMode;
 import ganymedes01.etfuturum.world.EtFuturumLateWorldGenerator;
 import ganymedes01.etfuturum.world.EtFuturumWorldGenerator;
+import ganymedes01.etfuturum.world.SurvivalSources;
 import ganymedes01.etfuturum.world.end.dimension.DimensionProviderEFREnd;
 import ganymedes01.etfuturum.world.nether.biome.utils.NetherBiomeManager;
 import ganymedes01.etfuturum.world.nether.dimension.DimensionProviderEFRNether;
@@ -454,6 +455,7 @@ public class EtFuturum {
 		}
 
 		EtFuturumLootTables.init();
+		SurvivalSources.initLoot();
 
 		ModRecipes.postInit();
 		DeepslateOreRegistry.init();
@@ -827,6 +829,22 @@ public class EtFuturum {
 
 		if (item == Item.getItemFromBlock(ModBlocks.WITHER_ROSE.get())) {
 			return new PotionEffect(Potion.wither.id, 160, 0);
+		}
+
+		if (item == Item.getItemFromBlock(ModBlocks.GOLDEN_DANDELION.get())) {
+			return new PotionEffect(Potion.field_76443_y.id, 7, 0); // saturation
+		}
+
+		if (item == Item.getItemFromBlock(ModBlocks.TORCHFLOWER.get())) {
+			return new PotionEffect(Potion.nightVision.id, 100, 0);
+		}
+
+		if (item == Item.getItemFromBlock(ModBlocks.CLOSED_EYEBLOSSOM.get())) {
+			return new PotionEffect(Potion.confusion.id, 140, 0);
+		}
+
+		if (item == Item.getItemFromBlock(ModBlocks.OPEN_EYEBLOSSOM.get())) {
+			return new PotionEffect(Potion.blindness.id, 220, 0);
 		}
 		return null;
 	}
