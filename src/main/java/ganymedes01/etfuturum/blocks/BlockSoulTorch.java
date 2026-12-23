@@ -12,12 +12,20 @@ import java.util.Random;
 public class BlockSoulTorch extends BlockTorch {
 
 	public BlockSoulTorch() {
+		this("soul_torch", 0.666F);
+	}
+
+	protected BlockSoulTorch(String name, float lightLevel) {
 		super();
 		setStepSound(Block.soundTypeWood);
-		setLightLevel(0.666F);
-		setBlockName(Utils.getUnlocalisedName("soul_torch"));
-		setBlockTextureName("soul_torch");
+		setLightLevel(lightLevel);
+		setBlockName(Utils.getUnlocalisedName(name));
+		setBlockTextureName(name);
 		setCreativeTab(EtFuturum.creativeTabBlocks);
+	}
+
+	protected void spawnFlame(World world, double x, double y, double z) {
+		CustomParticles.spawnSoulFlame(world, x, y, z);
 	}
 
 	/**
@@ -35,23 +43,23 @@ public class BlockSoulTorch extends BlockTorch {
 		switch (l) {
 			case 1:
 				world.spawnParticle("smoke", d0 - d4, d1 + d3, d2, 0.0D, 0.0D, 0.0D);
-				CustomParticles.spawnSoulFlame(world, d0 - d4, d1 + d3, d2);
+				spawnFlame(world, d0 - d4, d1 + d3, d2);
 				break;
 			case 2:
 				world.spawnParticle("smoke", d0 + d4, d1 + d3, d2, 0.0D, 0.0D, 0.0D);
-				CustomParticles.spawnSoulFlame(world, d0 + d4, d1 + d3, d2);
+				spawnFlame(world, d0 + d4, d1 + d3, d2);
 				break;
 			case 3:
 				world.spawnParticle("smoke", d0, d1 + d3, d2 - d4, 0.0D, 0.0D, 0.0D);
-				CustomParticles.spawnSoulFlame(world, d0, d1 + d3, d2 - d4);
+				spawnFlame(world, d0, d1 + d3, d2 - d4);
 				break;
 			case 4:
 				world.spawnParticle("smoke", d0, d1 + d3, d2 + d4, 0.0D, 0.0D, 0.0D);
-				CustomParticles.spawnSoulFlame(world, d0, d1 + d3, d2 + d4);
+				spawnFlame(world, d0, d1 + d3, d2 + d4);
 				break;
 			default:
 				world.spawnParticle("smoke", d0, d1, d2, 0.0D, 0.0D, 0.0D);
-				CustomParticles.spawnSoulFlame(world, d0, d1, d2);
+				spawnFlame(world, d0, d1, d2);
 				break;
 		}
 	}

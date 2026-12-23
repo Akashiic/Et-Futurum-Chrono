@@ -18,8 +18,10 @@ with blocks and textures.
 
 ## Status
 
-The fork has just started. So far it replaces the 1.7.10 block textures with the newer ones (see below). The rest of the
-code is still that of Et Futurum Requiem, and the mod still identifies itself in game as
+The fork has just started. So far it replaces the 1.7.10 block textures with the newer ones, and adds blocks of up to
+Minecraft 26.4.1 that Et Futurum Requiem doesn't have: pale oak and poplar, sulfur, cinnabar, calcite, packed ice, snow and
+resin variants, concrete and wool stairs and slabs, copper bars, chains, lanterns and torches, froglights and some others. The
+rest of the code is still that of Et Futurum Requiem, and the mod still identifies itself in game as
 *Et Futurum Requiem* (mod ID `etfuturum`). There are no Et Futurum Chrono releases yet.
 
 ## Dependencies
@@ -34,6 +36,9 @@ The vanilla block textures are replaced with the ones of Minecraft 26.4.1. They 
 is opened, AssetDirector downloads that version from Mojang (about 42 MB). Which texture replaces which is listed in
 [modern_block_textures.txt](src/main/resources/assets/etfuturum/modern_block_textures.txt). Resource packs still go over
 them, and `enableNewTextures` in `config/etfuturum/functions.cfg` turns them off.
+
+The textures of the blocks added by this fork come from the same download, and are listed in
+[new_block_textures.txt](src/main/resources/assets/etfuturum/new_block_textures.txt).
 
 ## Contributing
 

@@ -55,7 +55,8 @@ public class CompostingRegistry {
 				ModBlocks.NETHER_SPROUTS.newItemStack(1, OreDictionary.WILDCARD_VALUE),
 				ModBlocks.TWISTING_VINES.newItemStack(),
 				ModBlocks.WEEPING_VINES.newItemStack(),
-				ModBlocks.AZALEA_LEAVES.newItemStack(1, 1)
+				ModBlocks.AZALEA_LEAVES.newItemStack(1, 1),
+				ModBlocks.DRIED_KELP_BLOCK.newItemStack()
 		), 50);
 
 		registerCompostable(ImmutableList.of(
@@ -86,7 +87,9 @@ public class CompostingRegistry {
 				ModBlocks.NETHER_FUNGUS.newItemStack(1, OreDictionary.WILDCARD_VALUE),
 				ModBlocks.SHROOMLIGHT.newItemStack(),
 				ModBlocks.AZALEA.newItemStack(1, 0),
-				ModBlocks.MOSS_BLOCK.newItemStack()
+				ModBlocks.MOSS_BLOCK.newItemStack(),
+				ModBlocks.PALE_MOSS_BLOCK.newItemStack(),
+				ModBlocks.PUMPKIN.newItemStack()
 		), 65);
 
 		registerCompostable(ImmutableList.of(

@@ -6,6 +6,8 @@ import ganymedes01.etfuturum.EtFuturum;
 import ganymedes01.etfuturum.configuration.configs.ConfigBlocksItems;
 import ganymedes01.etfuturum.configuration.configs.ConfigExperiments;
 import ganymedes01.etfuturum.world.generate.decorate.WorldGenCherryTrees;
+import ganymedes01.etfuturum.world.generate.decorate.WorldGenPaleOakTrees;
+import ganymedes01.etfuturum.world.generate.decorate.WorldGenPoplarTrees;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockSapling;
 import net.minecraft.client.renderer.texture.IIconRegister;
@@ -22,7 +24,10 @@ import java.util.List;
 import java.util.Random;
 
 public class BlockModernSapling extends BlockSapling implements ISubBlocksBlock {
-	private final String[] types = new String[]{"mangrove_propagule", "cherry_sapling"};
+	public static final int PALE_OAK = 2;
+	public static final int POPLAR = 3;
+
+	private final String[] types = new String[]{"mangrove_propagule", "cherry_sapling", "pale_oak_sapling", "poplar_sapling"};
 	private final IIcon[] icons = new IIcon[types.length];
 
 	public BlockModernSapling() {
@@ -37,6 +42,12 @@ public class BlockModernSapling extends BlockSapling implements ISubBlocksBlock 
 		}
 		if (ConfigBlocksItems.enableCherryBlocks) {
 			list.add(new ItemStack(itemIn, 1, 1));
+		}
+		if (ConfigBlocksItems.enablePaleOakBlocks) {
+			list.add(new ItemStack(itemIn, 1, PALE_OAK));
+		}
+		if (ConfigBlocksItems.enablePoplarBlocks) {
+			list.add(new ItemStack(itemIn, 1, POPLAR));
 		}
 	}
 
@@ -54,6 +65,8 @@ public class BlockModernSapling extends BlockSapling implements ISubBlocksBlock 
 	}
 
 	private static final WorldGenAbstractTree cherry = new WorldGenCherryTrees(true);
+	private static final WorldGenAbstractTree paleOak = new WorldGenPaleOakTrees(true);
+	private static final WorldGenAbstractTree poplar = new WorldGenPoplarTrees(true);
 
 	/**
 	 * MCP name: {@code growTree}
@@ -73,6 +86,16 @@ public class BlockModernSapling extends BlockSapling implements ISubBlocksBlock 
 					tree = cherry;
 				}
 				break;
+			case PALE_OAK:
+				if (ConfigBlocksItems.enablePaleOakBlocks) {
+					growPaleOak(p_149878_1_, p_149878_2_, p_149878_3_, p_149878_4_, p_149878_5_);
+				}
+				return;
+			case POPLAR:
+				if (ConfigBlocksItems.enablePoplarBlocks) {
+					tree = poplar;
+				}
+				break;
 		}
 
 		if (tree != null) {
@@ -83,6 +106,35 @@ public class BlockModernSapling extends BlockSapling implements ISubBlocksBlock 
 			if (!success) {
 				p_149878_1_.setBlock(p_149878_2_, p_149878_3_, p_149878_4_, block, meta, 2);
 			}
+		}
+	}
+
+	/**
+	 * Like dark oak, it only grows from 4 saplings in a square.
+	 */
+	private void growPaleOak(World world, int x, int y, int z, Random random) {
+		for (int cornerX = x; cornerX >= x - 1; cornerX--) {
+			for (int cornerZ = z; cornerZ >= z - 1; cornerZ--) {
+				if (!isPaleOakSquare(world, cornerX, y, cornerZ)) {
+					continue;
+				}
+				setSquare(world, cornerX, y, cornerZ, Blocks.air, 0);
+				if (!paleOak.generate(world, random, cornerX, y, cornerZ)) {
+					setSquare(world, cornerX, y, cornerZ, this, PALE_OAK);
+				}
+				return;
+			}
+		}
+	}
+
+	private boolean isPaleOakSquare(World world, int x, int y, int z) {
+		return func_149880_a(world, x, y, z, PALE_OAK) && func_149880_a(world, x + 1, y, z, PALE_OAK)
+				&& func_149880_a(world, x, y, z + 1, PALE_OAK) && func_149880_a(world, x + 1, y, z + 1, PALE_OAK);
+	}
+
+	private static void setSquare(World world, int x, int y, int z, Block block, int meta) {
+		for (int i = 0; i < 4; i++) {
+			world.setBlock(x + (i & 1), y, z + (i >> 1), block, meta, 4);
 		}
 	}
 

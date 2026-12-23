@@ -233,7 +233,7 @@ public class EtFuturum {
 
 		getSounds(config);
 
-		if (ConfigFunctions.enableNewTextures) {
+		if (ConfigFunctions.enableNewTextures || ConfigBlocksItems.needsModernTextures) {
 			config.addJar(Reference.MODERN_TEXTURES_VERSION);
 		}
 
@@ -1106,14 +1106,16 @@ public class EtFuturum {
 		//Then we remove the mc version prefix and register that sound.
 
 		for (ModSounds.CustomSound sound : ModSounds.getSounds()) {
-			if (sound.getStepResourcePath().startsWith(Reference.MCAssetVer)) { //Step sound
-				config.addSoundEvent(ver, sound.getStepResourcePath().substring(Reference.MCAssetVer.length() + 1), "neutral");
-			}
-			if (sound.func_150496_b/*getPlaceSound*/().startsWith(Reference.MCAssetVer)) { //Place sound
-				config.addSoundEvent(ver, sound.func_150496_b/*getPlaceSound*/().substring(Reference.MCAssetVer.length() + 1), "block");
-			}
-			if (sound.getBreakSound().startsWith(Reference.MCAssetVer)) { //Break sound
-				config.addSoundEvent(ver, sound.getBreakSound().substring(Reference.MCAssetVer.length() + 1), "block");
+			addBlockSound(config, sound.getStepResourcePath(), "neutral");
+			addBlockSound(config, sound.func_150496_b/*getPlaceSound*/(), "block");
+			addBlockSound(config, sound.getBreakSound(), "block");
+		}
+	}
+
+	private static void addBlockSound(ADConfig config, String sound, String category) {
+		for (String assetVer : new String[]{Reference.MCAssetVer, Reference.MODERN_ASSET_VER}) {
+			if (sound.startsWith(assetVer + ":")) {
+				config.addSoundEvent(assetVer.split("_")[1], sound.substring(assetVer.length() + 1), category);
 			}
 		}
 	}
