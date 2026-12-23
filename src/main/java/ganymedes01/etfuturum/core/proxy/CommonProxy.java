@@ -42,6 +42,7 @@ import ganymedes01.etfuturum.entities.EntityBrownMooshroom;
 import ganymedes01.etfuturum.entities.EntityEndermite;
 import ganymedes01.etfuturum.entities.EntityFallingDripstone;
 import ganymedes01.etfuturum.entities.EntityFox;
+import ganymedes01.etfuturum.entities.EntityFrog;
 import ganymedes01.etfuturum.entities.EntityHusk;
 import ganymedes01.etfuturum.entities.EntityItemUninflammable;
 import ganymedes01.etfuturum.entities.EntityLingeringEffect;
@@ -56,6 +57,7 @@ import ganymedes01.etfuturum.entities.EntityRespawnedDragon;
 import ganymedes01.etfuturum.entities.EntityShulker;
 import ganymedes01.etfuturum.entities.EntityShulkerBullet;
 import ganymedes01.etfuturum.entities.EntityStray;
+import ganymedes01.etfuturum.entities.EntityTadpole;
 import ganymedes01.etfuturum.entities.EntityTippedArrow;
 import ganymedes01.etfuturum.entities.EntityTurtle;
 import ganymedes01.etfuturum.entities.EntityZombieVillager;
@@ -430,6 +432,12 @@ public class CommonProxy implements IGuiHandler {
 			if (beaches.length > 0) {
 				EntityRegistry.addSpawn(EntityTurtle.class, 5, 2, 5, EnumCreatureType.creature, beaches);
 			}
+		}
+
+		if (ConfigEntities.enableFrogs) {
+			ModEntityList.registerEntity(EntityFrog.class, "frog", 24, EtFuturum.instance, 80, 3, true, 0xD07444, 0xFFC77C);
+			ModEntityList.registerEntity(EntityTadpole.class, "tadpole", 25, EtFuturum.instance, 80, 3, true, 0x6D533D, 0x160A00);
+			EntityRegistry.addSpawn(EntityFrog.class, 10, 2, 5, EnumCreatureType.creature, BiomeDictionary.getBiomesForType(Type.SWAMP));
 		}
 
 		//make magmas slightly more common, hopefully.

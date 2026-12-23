@@ -3,6 +3,7 @@ package ganymedes01.etfuturum.world;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.ModItems;
+import ganymedes01.etfuturum.configuration.configs.ConfigEntities;
 import ganymedes01.etfuturum.configuration.configs.ConfigWorld;
 import ganymedes01.etfuturum.core.utils.HorizontalFacing;
 import ganymedes01.etfuturum.items.ItemPotterySherd;
@@ -25,7 +26,7 @@ import java.util.Random;
  * so each one can be removed together with its config option when the real source is added:
  * <ul>
  * <li>Resin: from the creaking</li>
- * <li>Froglights: from frogs that eat magma cubes</li>
+ * <li>Froglights: from frogs that eat magma cubes, so only if frogs are disabled</li>
  * <li>Sculk catalyst: from the warden and ancient cities</li>
  * <li>Torchflower seeds and pitcher pods: from the sniffer</li>
  * <li>Pottery sherds: from archaeology</li>
@@ -90,7 +91,7 @@ public final class SurvivalSources {
 	@SubscribeEvent
 	public void onLivingDrops(LivingDropsEvent event) {
 		World world = event.entity.worldObj;
-		if (world.isRemote || !event.recentlyHit || !ModBlocks.FROGLIGHT.isEnabled() || !(event.entity instanceof EntityMagmaCube)
+		if (world.isRemote || ConfigEntities.enableFrogs || !event.recentlyHit || !ModBlocks.FROGLIGHT.isEnabled() || !(event.entity instanceof EntityMagmaCube)
 				|| ((EntityMagmaCube) event.entity).getSlimeSize() != 1 || !world.getGameRules().getGameRuleBooleanValue("doMobLoot")) {
 			return;
 		}

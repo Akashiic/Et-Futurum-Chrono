@@ -16,6 +16,7 @@ import java.util.function.Predicate;
 public final class AquaticMovement {
 
 	private static final double WATER_DRAG = 0.9D;
+	private static final double CLIMB_OUT_SPEED = 0.3D;
 	private static final int TARGET_TRIES = 10;
 
 	private AquaticMovement() {
@@ -31,14 +32,20 @@ public final class AquaticMovement {
 		entity.motionX *= WATER_DRAG;
 		entity.motionY *= WATER_DRAG;
 		entity.motionZ *= WATER_DRAG;
-		updateLimbs(entity);
+		if (entity.isCollidedHorizontally && forward != 0 && entity.isOffsetPositionInLiquid(entity.motionX, entity.motionY + 0.6D, entity.motionZ)) {
+			entity.motionY = CLIMB_OUT_SPEED;
+		}
+		updateLimbs(entity, 4);
 	}
 
-	public static void updateLimbs(EntityLivingBase entity) {
+	/**
+	 * @param strength How much the limbs swing for the distance the mob moves
+	 */
+	public static void updateLimbs(EntityLivingBase entity, float strength) {
 		double x = entity.posX - entity.prevPosX;
 		double z = entity.posZ - entity.prevPosZ;
 		entity.prevLimbSwingAmount = entity.limbSwingAmount;
-		float amount = Math.min(MathHelper.sqrt_double(x * x + z * z) * 4, 1);
+		float amount = Math.min(MathHelper.sqrt_double(x * x + z * z) * strength, 1);
 		entity.limbSwingAmount += (amount - entity.limbSwingAmount) * 0.4F;
 		entity.limbSwing += entity.limbSwingAmount;
 	}

@@ -40,6 +40,7 @@ import ganymedes01.etfuturum.items.ItemRabbitStew;
 import ganymedes01.etfuturum.items.ItemShulkerBoxUpgrade;
 import ganymedes01.etfuturum.items.ItemSuspiciousStew;
 import ganymedes01.etfuturum.items.ItemSweetBerries;
+import ganymedes01.etfuturum.items.ItemTadpoleBucket;
 import ganymedes01.etfuturum.items.ItemWoodSign;
 import ganymedes01.etfuturum.items.equipment.ItemArmorElytra;
 import ganymedes01.etfuturum.items.equipment.ItemEFRArmour;
@@ -192,6 +193,7 @@ public enum ModItems {
 	RAW_ADAMANTIUM(Utils.enableModdedRawOres(ModsList.SIMPLEORES), new BaseRawOre("simpleores", "adamantium")),
 
 	POTTERY_SHERD(ConfigBlocksItems.enableDecoratedPot, new ItemPotterySherd()),
+	TADPOLE_BUCKET(ConfigEntities.enableFrogs, new ItemTadpoleBucket()),
 	POWDER_SNOW_BUCKET(ConfigBlocksItems.enablePowderSnow, new ItemPowderSnowBucket()),
 
 	DRIED_KELP(ConfigBlocksItems.enableKelp, new ItemDriedKelp()),

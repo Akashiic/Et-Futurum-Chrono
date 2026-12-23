@@ -228,7 +228,7 @@ public class ConfigWorld extends ConfigBase {
 		basaltDeltasWeight = getInt("basaltDeltasWeight", catBiomes, 10, 1, Byte.MAX_VALUE, "How likely the Basalt Deltas biome should generate compared to other Nether biomes.");
 
 		paleOakResin = getBoolean("paleOakResin", catSurvivalSources, true, "Pale oaks that grow from saplings have resin clumps on their trunk.");
-		magmaCubeFroglightChance = getInt("magmaCubeFroglightChance", catSurvivalSources, 10, 0, 100, "The chance in percent that the smallest magma cubes drop a random froglight when a player kills them. 0 = never.");
+		magmaCubeFroglightChance = getInt("magmaCubeFroglightChance", catSurvivalSources, 10, 0, 100, "The chance in percent that the smallest magma cubes drop a random froglight when a player kills them. 0 = never. Only used if frogs are disabled, they get froglights by eating magma cubes.");
 		sculkCatalystChestWeight = getInt("sculkCatalystChestWeight", catSurvivalSources, 3, 0, 100, "How often sculk catalysts are in the chests of dungeons and strongholds. For comparison, a saddle in a dungeon chest has a weight of 10. 0 = never.");
 		ancientSeedChestWeight = getInt("ancientSeedChestWeight", catSurvivalSources, 5, 0, 100, "How often torchflower seeds and pitcher pods are in the chests of dungeons, desert pyramids and jungle pyramids. 0 = never.");
 		potterySherdChestWeight = getInt("potterySherdChestWeight", catSurvivalSources, 10, 0, 100, "How often a random pottery sherd is in the chests of dungeons, desert pyramids and jungle pyramids. 0 = never.");

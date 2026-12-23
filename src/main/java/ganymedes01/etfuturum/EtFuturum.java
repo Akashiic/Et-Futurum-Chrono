@@ -1179,10 +1179,12 @@ public class EtFuturum {
 			config.addSoundEvent(ver, sound, "block");
 		}
 		for (String sound : new String[]{"entity.turtle.ambient_land", "entity.turtle.death", "entity.turtle.death_baby", "entity.turtle.hurt", "entity.turtle.hurt_baby",
-				"entity.turtle.lay_egg", "entity.turtle.shamble", "entity.turtle.shamble_baby", "entity.turtle.swim"}) {
+				"entity.turtle.lay_egg", "entity.turtle.shamble", "entity.turtle.shamble_baby", "entity.turtle.swim",
+				"entity.frog.ambient", "entity.frog.death", "entity.frog.eat", "entity.frog.hurt", "entity.frog.lay_spawn", "entity.frog.long_jump", "entity.frog.step",
+				"entity.frog.tongue", "entity.tadpole.death", "entity.tadpole.flop", "entity.tadpole.grow_up", "entity.tadpole.hurt"}) {
 			config.addSoundEvent(ver, sound, "neutral");
 		}
-		for (String sound : new String[]{"item.book.put", "item.bucket.empty_powder_snow", "item.bucket.fill_powder_snow", "item.dye.use", "item.brush.brushing.generic",
+		for (String sound : new String[]{"item.book.put", "item.bucket.empty_powder_snow", "item.bucket.fill_powder_snow", "item.bucket.empty_tadpole", "item.bucket.fill_tadpole", "item.dye.use", "item.brush.brushing.generic",
 				"item.brush.brushing.gravel", "item.brush.brushing.gravel.complete", "item.brush.brushing.sand", "item.brush.brushing.sand.complete", "item.ominous_bottle.dispose"}) {
 			config.addSoundEvent(ver, sound, "player");
 		}

@@ -58,6 +58,7 @@ import ganymedes01.etfuturum.entities.EntityBoostingFireworkRocket;
 import ganymedes01.etfuturum.entities.EntityBrownMooshroom;
 import ganymedes01.etfuturum.entities.EntityEndermite;
 import ganymedes01.etfuturum.entities.EntityFox;
+import ganymedes01.etfuturum.entities.EntityFrog;
 import ganymedes01.etfuturum.entities.EntityHusk;
 import ganymedes01.etfuturum.entities.EntityLingeringEffect;
 import ganymedes01.etfuturum.entities.EntityNewBoat;
@@ -1430,6 +1431,8 @@ public class ServerEventHandler {
 	public void dropEvent(LivingDropsEvent event) {
 		if (event.entityLiving.worldObj.isRemote)
 			return;
+
+		EntityFrog.replaceDrops(event);
 
 		if (ConfigFunctions.enableSkullDrop && event.entityLiving.worldObj.getGameRules().getGameRuleBooleanValue("doMobLoot")) {
 			dropHead(event.entityLiving, event.source, event.lootingLevel, event.drops);

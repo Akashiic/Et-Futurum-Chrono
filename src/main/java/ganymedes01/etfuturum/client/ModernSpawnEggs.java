@@ -55,6 +55,8 @@ public final class ModernSpawnEggs {
 			.put("etfuturum.rabbit", "rabbit")
 			.put("etfuturum.shulker", "shulker")
 			.put("etfuturum.stray", "stray")
+			.put("etfuturum.frog", "frog")
+			.put("etfuturum.tadpole", "tadpole")
 			.put("etfuturum.turtle", "turtle")
 			.put("etfuturum.villager_zombie", "zombie_villager")
 			.build();
