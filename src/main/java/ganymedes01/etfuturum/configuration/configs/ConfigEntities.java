@@ -38,6 +38,7 @@ public class ConfigEntities extends ConfigBase {
 	public static boolean enableStriders;
 	public static int striderSpawnWeight;
 	public static boolean enablePhantoms;
+	public static boolean enableEvokers;
 	public static boolean enableBogged;
 	public static boolean enableHoglins;
 	public static int hoglinSpawnWeight;
@@ -102,6 +103,7 @@ public class ConfigEntities extends ConfigBase {
 		enableHusk = getBoolean("enableHusks", catHostile, true, "Desert zombie variant");
 		enableCreakings = getBoolean("enableCreakings", catHostile, true, "Creaking hearts spawn them at night, they only move while nobody looks at them.");
 		enablePhantoms = getBoolean("enablePhantoms", catHostile, true, "Also enables phantom membranes and the potion of slow falling. They spawn at night above players who have not slept for three days, unless the gamerule doInsomnia is false.");
+		enableEvokers = getBoolean("enableEvokers", catHostile, true, "Also enables vexes and evoker fangs. Illagers that only live in structures, so without a mod that generates those they need a spawn egg, a spawner or a command.");
 		enableBogged = getBoolean("enableBogged", catHostile, true, "Skeletons with mushrooms and poisonous arrows, which spawn in swamps");
 		enableVindicators = getBoolean("enableVindicators", catHostile, true, "Illagers that attack players, villagers and iron golems with an axe. They don't spawn by themselves, only from spawn eggs, spawners, commands and structures of other mods.");
 		enableStray = getBoolean("enableStrays", catHostile, true, "Tundra skeleton variant");
@@ -118,7 +120,7 @@ public class ConfigEntities extends ConfigBase {
 		enableNetherEndermen = getBoolean("enableNetherEndermen", catMisc, true, "Allow endermen to rarely spawn in the Nether");
 		enableSquidInk = getBoolean("enableSquidInk", catMisc, true, "Squid now produce a cloud of floating black ink particles when attacked.");
 
-		hasRaiders = enableVindicators;
+		hasRaiders = enableVindicators || enableEvokers;
 		needsModernTextures = enablePandas || enablePolarBears || enableTurtles || enableFrogs || enableFish || enableSniffers || enableHappyGhasts || enableCreakings || enableStriders || enableHoglins || enablePhantoms || enableBogged || enableStray || enableHusk || hasRaiders;
 	}
 

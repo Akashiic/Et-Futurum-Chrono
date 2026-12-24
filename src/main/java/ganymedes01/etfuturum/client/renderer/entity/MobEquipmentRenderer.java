@@ -96,12 +96,21 @@ public final class MobEquipmentRenderer {
 	}
 
 	public static void renderInHand(EntityLivingBase entity, ItemStack stack, ModelRenderer arm) {
+		GL11.glPushMatrix();
+		arm.postRender(PIXEL);
+		renderInHand(entity, stack);
+		GL11.glPopMatrix();
+	}
+
+	/**
+	 * The current position has to be the shoulder of an arm that is 12 pixels long.
+	 */
+	public static void renderInHand(EntityLivingBase entity, ItemStack stack) {
 		if (stack == null || stack.getItem() == null) {
 			return;
 		}
 		Item item = stack.getItem();
 		GL11.glPushMatrix();
-		arm.postRender(PIXEL);
 		GL11.glTranslatef(-PIXEL, 0.4375F, PIXEL);
 		if (isBlock3D(stack)) {
 			GL11.glTranslatef(0, 0.1875F, -0.3125F);

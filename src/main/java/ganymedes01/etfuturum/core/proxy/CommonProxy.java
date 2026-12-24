@@ -76,6 +76,7 @@ import ganymedes01.etfuturum.entities.EntityTadpole;
 import ganymedes01.etfuturum.entities.EntityTippedArrow;
 import ganymedes01.etfuturum.entities.EntityTropicalFish;
 import ganymedes01.etfuturum.entities.EntityTurtle;
+import ganymedes01.etfuturum.entities.EntityVex;
 import ganymedes01.etfuturum.entities.EntityZoglin;
 import ganymedes01.etfuturum.entities.EntityVindicator;
 import ganymedes01.etfuturum.entities.EntityZombieVillager;
@@ -512,6 +513,10 @@ public class CommonProxy implements IGuiHandler {
 			ModEntityList.registerEntity(EntityPhantom.class, "phantom", 60, EtFuturum.instance, 128, 3, true, 0x43518A, 0x88FF00);
 			MinecraftForge.EVENT_BUS.register(PhantomSpawner.INSTANCE);
 			FMLCommonHandler.instance().bus().register(PhantomSpawner.INSTANCE);
+		}
+
+		if (ConfigEntities.enableEvokers) {
+			ModEntityList.registerEntity(EntityVex.class, "vex", 73, EtFuturum.instance, 128, 3, true, 0x7A90A4, 0xE8EDF1);
 		}
 
 		if (ConfigEntities.enableBogged) {
