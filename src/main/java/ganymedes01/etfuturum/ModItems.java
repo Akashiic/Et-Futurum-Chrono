@@ -52,6 +52,7 @@ import ganymedes01.etfuturum.items.ItemSuspiciousStew;
 import ganymedes01.etfuturum.items.ItemSweetBerries;
 import ganymedes01.etfuturum.items.ItemTrident;
 import ganymedes01.etfuturum.items.ItemTropicalFishBucket;
+import ganymedes01.etfuturum.items.ItemWindCharge;
 import ganymedes01.etfuturum.items.ItemWoodSign;
 import ganymedes01.etfuturum.items.equipment.ItemArmorElytra;
 import ganymedes01.etfuturum.items.equipment.ItemEFRArmour;
@@ -102,6 +103,8 @@ public enum ModItems {
 	GOAT_HORN(ConfigEntities.enableGoats, new ItemGoatHorn()),
 	TURTLE_SCUTE(ConfigEntities.enableTurtles, new BaseItem("turtle_scute")),
 	GLOW_INK_SAC(ConfigEntities.enableGlowSquids, new BaseItem("glow_ink_sac")),
+	BREEZE_ROD(ConfigEntities.enableBreezes, new BaseItem("breeze_rod")),
+	WIND_CHARGE(ConfigEntities.enableBreezes, new ItemWindCharge()),
 	PHANTOM_MEMBRANE(ConfigEntities.enablePhantoms, new BaseItem("phantom_membrane").setPotionEffect(PotionSlowFalling.INGREDIENT)),
 	NETHERITE_HELMET(ConfigBlocksItems.enableNetherite, new ItemEFRArmour(ModMaterials.NETHERITE_ARMOUR, 0, ConfigBlocksItems.netheriteHelmetDurability)),
 	NETHERITE_CHESTPLATE(ConfigBlocksItems.enableNetherite, new ItemEFRArmour(ModMaterials.NETHERITE_ARMOUR, 1, ConfigBlocksItems.netheriteChestplateDurability)),

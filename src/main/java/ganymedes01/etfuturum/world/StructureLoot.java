@@ -21,7 +21,7 @@ import java.util.Random;
 
 /**
  * The loot of suspicious blocks, trial spawners and vaults. All of it is in categories of {@link ChestGenHooks}. Items that don't exist in this
- * version are left out: wind charges, crossbows, shields, templates for smithing and patterns for banners.
+ * version are left out: crossbows, shields, templates for smithing and patterns for banners.
  */
 public final class StructureLoot {
 
@@ -126,6 +126,10 @@ public final class StructureLoot {
 		}
 		add(common, new ItemStack(Items.emerald), 2, 4, 4);
 		add(common, new ItemStack(Items.iron_ingot), 1, 4, 3);
+		if (ModItems.WIND_CHARGE.isEnabled()) {
+			add(common, ModItems.WIND_CHARGE.newItemStack(), 1, 3, 3);
+			add(common, ModItems.WIND_CHARGE.newItemStack(), 4, 12, 1);
+		}
 		if (ModItems.HONEY_BOTTLE.isEnabled()) {
 			add(common, ModItems.HONEY_BOTTLE.newItemStack(), 1, 2, 3);
 		}
@@ -152,6 +156,9 @@ public final class StructureLoot {
 	private static void initOminousVault() {
 		String common = VAULT_OMINOUS + COMMON;
 		add(common, new ItemStack(Items.emerald), 4, 10, 15);
+		if (ModItems.WIND_CHARGE.isEnabled()) {
+			add(common, ModItems.WIND_CHARGE.newItemStack(), 8, 12, 12);
+		}
 		if (ModItems.TIPPED_ARROW.isEnabled()) {
 			add(common, ModItems.TIPPED_ARROW.newItemStack(1, 8234), 4, 12, 9); //Slowness
 		}

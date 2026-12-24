@@ -108,6 +108,8 @@ import ganymedes01.etfuturum.network.TotemHandler;
 import ganymedes01.etfuturum.network.TotemMessage;
 import ganymedes01.etfuturum.network.VibrationParticleHandler;
 import ganymedes01.etfuturum.network.VibrationParticleMessage;
+import ganymedes01.etfuturum.network.WindBurstHandler;
+import ganymedes01.etfuturum.network.WindBurstMessage;
 import ganymedes01.etfuturum.network.WoodSignOpenHandler;
 import ganymedes01.etfuturum.network.WoodSignOpenMessage;
 import ganymedes01.etfuturum.potion.ModPotions;
@@ -354,6 +356,7 @@ public class EtFuturum {
 		networkWrapper.registerMessage(SonicBoomHandler.class, SonicBoomMessage.class, 16, Side.CLIENT);
 		networkWrapper.registerMessage(SpinAttackHandler.class, SpinAttackMessage.class, 20, Side.CLIENT);
 		networkWrapper.registerMessage(ElderGuardianCurseHandler.class, ElderGuardianCurseMessage.class, 21, Side.CLIENT);
+		networkWrapper.registerMessage(WindBurstHandler.class, WindBurstMessage.class, 30, Side.CLIENT);
 
 		if (!Reference.SNAPSHOT_BUILD && !Reference.DEV_ENVIRONMENT) {
 			MCLibModules.updateCheckAPI.submitModTask(MOD_ID, Reference.VERSION_NUMBER, Reference.VERSION_URL);
@@ -1473,6 +1476,12 @@ public class EtFuturum {
 					"entity.warden.emerge", "entity.warden.heartbeat", "entity.warden.hurt", "entity.warden.listening", "entity.warden.listening_angry", "entity.warden.nearby_close",
 					"entity.warden.nearby_closer", "entity.warden.nearby_closest", "entity.warden.roar", "entity.warden.sniff", "entity.warden.sonic_boom", "entity.warden.sonic_charge",
 					"entity.warden.step", "entity.warden.tendril_clicks");
+		}
+		if (ConfigEntities.enableBreezes) {
+			config.addModernSoundEvents("entity.breeze.wind_burst", "entity.wind_charge.throw");
+		}
+		if (ConfigEntities.enableBreezes) {
+			config.addModernSoundEvents("entity.wind_charge.wind_burst");
 		}
 		if (ConfigEntities.enableEvokers) {
 			config.addModernSoundEvents("entity.evoker.ambient", "entity.evoker.cast_spell", "entity.evoker.death", "entity.evoker.hurt", "entity.evoker.prepare_attack",

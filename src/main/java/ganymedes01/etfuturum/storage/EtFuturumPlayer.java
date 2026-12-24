@@ -16,6 +16,8 @@ public final class EtFuturumPlayer implements IExtendedEntityProperties {
 	private static final String TAG_ENCHANTMENT_SEED = "EnchantmentSeed";
 	private static final String TAG_TIME_SINCE_REST = "TimeSinceRest";
 	private static final String TAG_WARDEN_WARNINGS = "WardenWarnings";
+	private static final String TAG_IMPULSE_HEIGHT = "ImpulseHeight";
+	private static final String TAG_IMPULSE_GRACE_END = "ImpulseGraceEnd";
 	private static final String[] TAG_SHOULDER_PARROTS = {"ShoulderParrotLeft", "ShoulderParrotRight"};
 
 	public static final int LEFT_SHOULDER = 0;
@@ -42,6 +44,13 @@ public final class EtFuturumPlayer implements IExtendedEntityProperties {
 	private double spinAttackY;
 	private double spinAttackZ;
 
+	/** The world time, it is not saved. */
+	private long windChargeReadyTime;
+	/** Falls only count below this height, after wind or a mace has thrown the player. */
+	private double impulseHeight = Double.NaN;
+	/** Until this world time the height stays when the player lands. */
+	private long impulseGraceEnd;
+
 	private EtFuturumPlayer() {
 		// NO-OP
 	}
@@ -60,6 +69,11 @@ public final class EtFuturumPlayer implements IExtendedEntityProperties {
 
 		if (!wardenWarnings.isEmpty()) {
 			tag.setTag(TAG_WARDEN_WARNINGS, wardenWarnings.write());
+		}
+
+		if (hasFallImpulse()) {
+			tag.setDouble(TAG_IMPULSE_HEIGHT, impulseHeight);
+			tag.setLong(TAG_IMPULSE_GRACE_END, impulseGraceEnd);
 		}
 
 		for (int i = 0; i < SHOULDERS; i++) {
@@ -83,6 +97,8 @@ public final class EtFuturumPlayer implements IExtendedEntityProperties {
 		}
 		timeSinceRest = tag.getInteger(TAG_TIME_SINCE_REST);
 		wardenWarnings.read(tag.getCompoundTag(TAG_WARDEN_WARNINGS));
+		impulseHeight = tag.hasKey(TAG_IMPULSE_HEIGHT) ? tag.getDouble(TAG_IMPULSE_HEIGHT) : Double.NaN;
+		impulseGraceEnd = tag.getLong(TAG_IMPULSE_GRACE_END);
 		for (int i = 0; i < SHOULDERS; i++) {
 			shoulderParrots[i] = tag.hasKey(TAG_SHOULDER_PARROTS[i], Constants.NBT.TAG_COMPOUND) ? (NBTTagCompound) tag.getCompoundTag(TAG_SHOULDER_PARROTS[i]).copy() : null;
 		}
@@ -116,12 +132,51 @@ public final class EtFuturumPlayer implements IExtendedEntityProperties {
 	 * @return false if the last goat horn was played too recently
 	 */
 	public boolean startGoatHornCooldown(long time, int duration) {
-		//A time too far ahead comes from another world
-		if (time < goatHornReadyTime && goatHornReadyTime - time <= duration) {
+		if (isCoolingDown(goatHornReadyTime, time, duration)) {
 			return false;
 		}
 		goatHornReadyTime = time + duration;
 		return true;
+	}
+
+	/**
+	 * @return false if the last wind charge was thrown too recently
+	 */
+	public boolean startWindChargeCooldown(long time, int duration) {
+		if (isCoolingDown(windChargeReadyTime, time, duration)) {
+			return false;
+		}
+		windChargeReadyTime = time + duration;
+		return true;
+	}
+
+	/**
+	 * A time too far ahead comes from another world.
+	 */
+	private static boolean isCoolingDown(long readyTime, long time, int duration) {
+		return time < readyTime && readyTime - time <= duration;
+	}
+
+	public boolean hasFallImpulse() {
+		return !Double.isNaN(impulseHeight);
+	}
+
+	public double getImpulseHeight() {
+		return impulseHeight;
+	}
+
+	public long getImpulseGraceEnd() {
+		return impulseGraceEnd;
+	}
+
+	public void setFallImpulse(double height, long graceEnd) {
+		impulseHeight = height;
+		impulseGraceEnd = graceEnd;
+	}
+
+	public void clearFallImpulse() {
+		impulseHeight = Double.NaN;
+		impulseGraceEnd = 0;
 	}
 
 	public boolean hasShoulderParrots() {

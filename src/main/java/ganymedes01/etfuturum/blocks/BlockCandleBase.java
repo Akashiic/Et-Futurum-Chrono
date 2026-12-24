@@ -15,6 +15,7 @@ import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
+import net.minecraft.world.WorldServer;
 
 import java.util.Random;
 
@@ -55,6 +56,22 @@ public abstract class BlockCandleBase extends BlockQuadModel {
 		setMetadataAndLight(world, x, y, z, withLit(meta, false));
 		world.playSoundEffect(x + 0.5D, y + 0.5D, z + 0.5D, Reference.MCAssetVer + ":block.candle.extinguish", 1, 1);
 		VibrationManager.emit(world, VibrationEvent.BLOCK_CHANGE, x + 0.5D, y + 0.5D, z + 0.5D, source, this);
+	}
+
+	/**
+	 * Wind puts it out. Only for the server.
+	 */
+	public void blowOut(World world, int x, int y, int z) {
+		int meta = world.getBlockMetadata(x, y, z);
+		if (!isLit(meta)) {
+			return;
+		}
+		if (world instanceof WorldServer server) {
+			for (float[] flame : getFlames(meta)) {
+				server.func_147487_a/*spawnParticle*/("smoke", x + flame[0] / 16, y + flame[1] / 16, z + flame[2] / 16, 1, 0, 0, 0, 0);
+			}
+		}
+		extinguish(world, x, y, z, null);
 	}
 
 	/**

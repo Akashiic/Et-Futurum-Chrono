@@ -295,6 +295,17 @@ public class CustomParticles {
 		return spawnParticle(world, new TotemFX(world, x, y, z, mX, mY, mZ));
 	}
 
+	/**
+	 * A burst of wind.
+	 */
+	public static EntityFX spawnGustEmitter(World world, double x, double y, double z, boolean large) {
+		return spawnParticle(world, large ? new GustEmitterFX(world, x, y, z, 3, 7, 0) : new GustEmitterFX(world, x, y, z, 1, 3, 2));
+	}
+
+	public static EntityFX spawnGust(World world, double x, double y, double z) {
+		return spawnParticle(world, new AnimatedFX(world, x, y, z, 0, 0, 0, 12 + rand.nextInt(4), 10, "textures/particles/gust.png", 12));
+	}
+
 	protected static EntityFX spawnParticle(World world, EntityFX entityFX) {
 		if (world.isRemote) {
 			Minecraft.getMinecraft().effectRenderer.addEffect(entityFX);

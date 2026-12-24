@@ -28,6 +28,7 @@ import ganymedes01.etfuturum.configuration.configs.ConfigMixins;
 import ganymedes01.etfuturum.configuration.configs.ConfigTweaks;
 import ganymedes01.etfuturum.configuration.configs.ConfigWorld;
 import ganymedes01.etfuturum.core.handlers.EntityEventHandler;
+import ganymedes01.etfuturum.core.handlers.FallImpulseHandler;
 import ganymedes01.etfuturum.core.handlers.FishSpawnHandler;
 import ganymedes01.etfuturum.core.handlers.GoldenDandelionHandler;
 import ganymedes01.etfuturum.core.handlers.MobSoundHandler;
@@ -47,6 +48,7 @@ import ganymedes01.etfuturum.entities.EntityAxolotl;
 import ganymedes01.etfuturum.entities.EntityBee;
 import ganymedes01.etfuturum.entities.EntityBoostingFireworkRocket;
 import ganymedes01.etfuturum.entities.EntityBogged;
+import ganymedes01.etfuturum.entities.EntityBreezeWindCharge;
 import ganymedes01.etfuturum.entities.EntityBrownMooshroom;
 import ganymedes01.etfuturum.entities.EntityCod;
 import ganymedes01.etfuturum.entities.EntityCrossbowArrow;
@@ -108,6 +110,7 @@ import ganymedes01.etfuturum.entities.EntityWarden;
 import ganymedes01.etfuturum.entities.EntityWanderingTrader;
 import ganymedes01.etfuturum.entities.EntityZoglin;
 import ganymedes01.etfuturum.entities.EntityVindicator;
+import ganymedes01.etfuturum.entities.EntityWindCharge;
 import ganymedes01.etfuturum.entities.EntityZombieVillager;
 import ganymedes01.etfuturum.entities.ModEntityList;
 import ganymedes01.etfuturum.entities.WaterSpawner;
@@ -237,6 +240,9 @@ public class CommonProxy implements IGuiHandler {
 		if (ModItems.TRIDENT.isEnabled()) {
 			FMLCommonHandler.instance().bus().register(TridentEventHandler.INSTANCE);
 			MinecraftForge.EVENT_BUS.register(TridentEventHandler.INSTANCE);
+		}
+		if (ConfigEntities.enableBreezes) {
+			MinecraftForge.EVENT_BUS.register(FallImpulseHandler.INSTANCE);
 		}
 		if (ConfigEntities.enableParrots) {
 			FMLCommonHandler.instance().bus().register(ParrotShoulderHandler.INSTANCE);
@@ -632,6 +638,11 @@ public class CommonProxy implements IGuiHandler {
 				MinecraftForge.EVENT_BUS.register(WardenSummoner.INSTANCE);
 				FMLCommonHandler.instance().bus().register(WardenSummoner.INSTANCE);
 			}
+		}
+
+		if (ConfigEntities.enableBreezes) {
+			ModEntityList.registerEntity(EntityWindCharge.class, "wind_charge", 88, EtFuturum.instance, 64, 10, true);
+			ModEntityList.registerEntity(EntityBreezeWindCharge.class, "breeze_wind_charge", 89, EtFuturum.instance, 64, 10, true);
 		}
 
 		if (ConfigEntities.enableEvokers) {

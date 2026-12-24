@@ -137,6 +137,13 @@ public class BlockBell extends BlockQuadModel {
 		};
 	}
 
+	/**
+	 * Rings it without anything that has hit it.
+	 */
+	public void ring(World world, int x, int y, int z) {
+		ring(world, x, y, z, null, HorizontalFacing.getDirection(world.getBlockMetadata(x, y, z)));
+	}
+
 	private void ring(World world, int x, int y, int z, Entity source, ForgeDirection side) {
 		if (world.isRemote) {
 			return;
@@ -178,7 +185,7 @@ public class BlockBell extends BlockQuadModel {
 
 	@Override
 	public void onBlockExploded(World world, int x, int y, int z, Explosion explosion) {
-		ring(world, x, y, z, null, HorizontalFacing.getDirection(world.getBlockMetadata(x, y, z)));
+		ring(world, x, y, z);
 		super.onBlockExploded(world, x, y, z, explosion);
 	}
 
