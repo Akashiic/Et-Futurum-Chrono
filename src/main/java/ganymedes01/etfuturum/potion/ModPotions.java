@@ -98,6 +98,10 @@ public class ModPotions extends Potion {
 			if (potion == null) {
 				continue;
 			}
+			int storedID = new PotionEffect(potion.id, 0).getPotionID();
+			if (storedID != potion.id) {
+				Logger.error("Potion ID " + potion.id + " of " + potion.getName() + " is too high, it turns into " + storedID + ". Use a lower one in the configs, on the server and on all clients!");
+			}
 			Potion other = potionTypes[potion.id] == potion ? REPLACED.get(potion.id) : potionTypes[potion.id];
 			if (other != null) {
 				Logger.error("Potion ID " + potion.id + " is used by both " + potion.getName() + " and " + other.getName() + " (" + other.getClass().getName() + "). Change one of them in the configs, on the server and on all clients!");

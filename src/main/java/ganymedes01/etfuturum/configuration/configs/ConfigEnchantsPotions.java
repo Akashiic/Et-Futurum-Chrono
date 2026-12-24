@@ -51,7 +51,7 @@ public class ConfigEnchantsPotions extends ConfigBase {
 	public ConfigEnchantsPotions(File file) {
 		super(file);
 		setCategoryComment(catEnchants, "Settings for enchantments.\nBy default, only IDs up to 255 are allowed, only assign a larger value if an ID extension is present.");
-		setCategoryComment(catPotions, "Settings for potions.\nIDs up to 127 work without an ID extension, only assign a larger value if one is present. Two effects can not have the same one: the log has an error if another mod uses it.");
+		setCategoryComment(catPotions, "Settings for potions.\nIDs up to 127 work without an ID extension, only assign a larger value if one is present. With Hodgepodge the limit is 255 even then. Two effects can not have the same one: the log has an error if another mod uses it.");
 
 		configCats.add(getCategory(catEnchants));
 		configCats.add(getCategory(catPotions));
@@ -67,46 +67,59 @@ public class ConfigEnchantsPotions extends ConfigBase {
 		enableSwiftSneak = getBoolean("swiftSneak", catEnchants, true, "");
 		swiftSneakID = getInt("swiftSneakID", catEnchants, 202, 0, Short.MAX_VALUE, "");
 		enableQuickCharge = getBoolean("quickCharge", catEnchants, true, "Only used if crossbows are enabled.");
-		quickChargeID = getInt("quickChargeID", catEnchants, getDefaultID(232), 0, Short.MAX_VALUE, "");
+		quickChargeID = getInt("quickChargeID", catEnchants, getDefaultEnchantmentID(232), 0, Short.MAX_VALUE, "");
 		enableMultishot = getBoolean("multishot", catEnchants, true, "Only used if crossbows are enabled.");
-		multishotID = getInt("multishotID", catEnchants, getDefaultID(233), 0, Short.MAX_VALUE, "");
+		multishotID = getInt("multishotID", catEnchants, getDefaultEnchantmentID(233), 0, Short.MAX_VALUE, "");
 		enablePiercing = getBoolean("piercing", catEnchants, true, "Only used if crossbows are enabled.");
-		piercingID = getInt("piercingID", catEnchants, getDefaultID(234), 0, Short.MAX_VALUE, "");
+		piercingID = getInt("piercingID", catEnchants, getDefaultEnchantmentID(234), 0, Short.MAX_VALUE, "");
 		enableLoyalty = getBoolean("loyalty", catEnchants, true, "Only used if tridents are enabled.");
-		loyaltyID = getInt("loyaltyID", catEnchants, getDefaultID(235), 0, Short.MAX_VALUE, "");
+		loyaltyID = getInt("loyaltyID", catEnchants, getDefaultEnchantmentID(235), 0, Short.MAX_VALUE, "");
 		enableRiptide = getBoolean("riptide", catEnchants, true, "Only used if tridents are enabled.");
-		riptideID = getInt("riptideID", catEnchants, getDefaultID(236), 0, Short.MAX_VALUE, "");
+		riptideID = getInt("riptideID", catEnchants, getDefaultEnchantmentID(236), 0, Short.MAX_VALUE, "");
 		enableChanneling = getBoolean("channeling", catEnchants, true, "Only used if tridents are enabled.");
-		channelingID = getInt("channelingID", catEnchants, getDefaultID(237), 0, Short.MAX_VALUE, "");
+		channelingID = getInt("channelingID", catEnchants, getDefaultEnchantmentID(237), 0, Short.MAX_VALUE, "");
 		enableImpaling = getBoolean("impaling", catEnchants, true, "Only used if tridents are enabled.");
-		impalingID = getInt("impalingID", catEnchants, getDefaultID(238), 0, Short.MAX_VALUE, "");
+		impalingID = getInt("impalingID", catEnchants, getDefaultEnchantmentID(238), 0, Short.MAX_VALUE, "");
 		enableDensity = getBoolean("density", catEnchants, true, "Only used if maces are enabled.");
-		densityID = getInt("densityID", catEnchants, getDefaultID(239), 0, Short.MAX_VALUE, "");
+		densityID = getInt("densityID", catEnchants, getDefaultEnchantmentID(239), 0, Short.MAX_VALUE, "");
 		enableBreach = getBoolean("breach", catEnchants, true, "Only used if maces are enabled.");
-		breachID = getInt("breachID", catEnchants, getDefaultID(240), 0, Short.MAX_VALUE, "");
+		breachID = getInt("breachID", catEnchants, getDefaultEnchantmentID(240), 0, Short.MAX_VALUE, "");
 		enableWindBurst = getBoolean("windBurst", catEnchants, true, "Only used if maces are enabled.");
-		windBurstID = getInt("windBurstID", catEnchants, getDefaultID(241), 0, Short.MAX_VALUE, "");
+		windBurstID = getInt("windBurstID", catEnchants, getDefaultEnchantmentID(241), 0, Short.MAX_VALUE, "");
 
 		//potions
 		modernEffectColors = getBoolean("modernEffectColors", catPotions, true, "Potion effects have the colors of newer versions, and the particles around someone with many effects show one of them at a time instead of a mix. Trial omen and freezing have particles of their own.");
-		levitationID = getInt("levitationID", catPotions, getDefaultID(111), 0, Short.MAX_VALUE, "Since this is essential for Shulkers, this is tied to Shulkers being enabled instead of having its own option.");
-		conduitPowerID = getInt("conduitPowerID", catPotions, getDefaultID(112), 0, Short.MAX_VALUE, "Only used if conduits are enabled.");
-		badOmenID = getInt("badOmenID", catPotions, getDefaultID(113), 0, Short.MAX_VALUE, "Only used if trial chamber blocks are enabled.");
-		trialOmenID = getInt("trialOmenID", catPotions, getDefaultID(114), 0, Short.MAX_VALUE, "Only used if trial chamber blocks are enabled.");
-		slowFallingID = getInt("slowFallingID", catPotions, getDefaultID(115), 0, Short.MAX_VALUE, "Only used if phantoms are enabled.");
-		dolphinsGraceID = getInt("dolphinsGraceID", catPotions, getDefaultID(116), 0, Short.MAX_VALUE, "Only used if dolphins are enabled.");
-		darknessID = getInt("darknessID", catPotions, getDefaultID(117), 0, Short.MAX_VALUE, "Only used if wardens are enabled.");
-		breathOfTheNautilusID = getInt("breathOfTheNautilusID", catPotions, getDefaultID(118), 0, Short.MAX_VALUE, "Only used if nautiluses are enabled.");
-		glowingID = getInt("glowingID", catPotions, getDefaultID(119), 0, Short.MAX_VALUE, "Only used if spectral arrows are enabled.");
-		freezingID = getInt("freezingID", catPotions, getDefaultID(120), 0, Short.MAX_VALUE, "Only used if frostbites are enabled.");
+		levitationID = getInt("levitationID", catPotions, getDefaultPotionID(111), 0, Short.MAX_VALUE, "Since this is essential for Shulkers, this is tied to Shulkers being enabled instead of having its own option.");
+		conduitPowerID = getInt("conduitPowerID", catPotions, getDefaultPotionID(112), 0, Short.MAX_VALUE, "Only used if conduits are enabled.");
+		badOmenID = getInt("badOmenID", catPotions, getDefaultPotionID(113), 0, Short.MAX_VALUE, "Only used if trial chamber blocks are enabled.");
+		trialOmenID = getInt("trialOmenID", catPotions, getDefaultPotionID(114), 0, Short.MAX_VALUE, "Only used if trial chamber blocks are enabled.");
+		slowFallingID = getInt("slowFallingID", catPotions, getDefaultPotionID(115), 0, Short.MAX_VALUE, "Only used if phantoms are enabled.");
+		dolphinsGraceID = getInt("dolphinsGraceID", catPotions, getDefaultPotionID(116), 0, Short.MAX_VALUE, "Only used if dolphins are enabled.");
+		darknessID = getInt("darknessID", catPotions, getDefaultPotionID(117), 0, Short.MAX_VALUE, "Only used if wardens are enabled.");
+		breathOfTheNautilusID = getInt("breathOfTheNautilusID", catPotions, getDefaultPotionID(118), 0, Short.MAX_VALUE, "Only used if nautiluses are enabled.");
+		glowingID = getInt("glowingID", catPotions, getDefaultPotionID(119), 0, Short.MAX_VALUE, "Only used if spectral arrows are enabled.");
+		freezingID = getInt("freezingID", catPotions, getDefaultPotionID(120), 0, Short.MAX_VALUE, "Only used if frostbites are enabled.");
 	}
 
 	/**
-	 * Big modpacks can use all the IDs of the game, so the defaults are far above them if EndlessIDs is there. The configs are read before Forge knows which mods are loaded.
+	 * Big modpacks can use all the IDs of the game, so the defaults are above them if EndlessIDs is there.
 	 */
-	private static int getDefaultID(int id) {
-		boolean hasMoreIDs = ConfigEnchantsPotions.class.getClassLoader().getResource("com/falsepattern/endlessids/EndlessIDs.class") != null;
-		return hasMoreIDs ? id + 4000 : id;
+	private static int getDefaultEnchantmentID(int id) {
+		return hasMoreIDs() ? id + 4000 : id;
+	}
+
+	/**
+	 * Hodgepodge cuts the IDs of effects down to 8 bits even if EndlessIDs is there, so they have to stay below 256.
+	 */
+	private static int getDefaultPotionID(int id) {
+		return hasMoreIDs() ? id + 100 : id;
+	}
+
+	/**
+	 * The configs are read before Forge knows which mods are loaded.
+	 */
+	private static boolean hasMoreIDs() {
+		return ConfigEnchantsPotions.class.getClassLoader().getResource("com/falsepattern/endlessids/EndlessIDs.class") != null;
 	}
 
 }
