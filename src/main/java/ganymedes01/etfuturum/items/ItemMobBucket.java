@@ -5,11 +5,13 @@ import ganymedes01.etfuturum.ModItems;
 import ganymedes01.etfuturum.dispenser.DispenserBehaviourMobBucket;
 import ganymedes01.etfuturum.entities.IBucketable;
 import ganymedes01.etfuturum.lib.Reference;
+import net.minecraft.block.Block;
 import net.minecraft.block.BlockDispenser;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
+import net.minecraft.item.Item;
 import net.minecraft.item.ItemBucket;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
@@ -20,18 +22,27 @@ import net.minecraftforge.common.util.ForgeDirection;
 import java.util.function.Function;
 
 /**
- * A bucket of water with a mob in it, which has to be {@link IBucketable}.
+ * A bucket with a mob in it, which has to be {@link IBucketable}. Most of them also have water.
  */
 public class ItemMobBucket extends ItemBucket {
 
 	private final Function<World, ? extends EntityLiving> mob;
 	private final String soundSuffix;
+	private final boolean water;
 
 	/**
 	 * @param soundSuffix The end of the names of the sounds for filling and emptying the bucket
 	 */
 	public ItemMobBucket(boolean enabled, String name, String soundSuffix, Function<World, ? extends EntityLiving> mob) {
-		super(Blocks.flowing_water);
+		this(enabled, name, soundSuffix, true, mob);
+	}
+
+	/**
+	 * @param water If the bucket also has water, else an empty one catches the mob
+	 */
+	public ItemMobBucket(boolean enabled, String name, String soundSuffix, boolean water, Function<World, ? extends EntityLiving> mob) {
+		super(water ? Blocks.flowing_water : Blocks.air);
+		this.water = water;
 		this.mob = mob;
 		this.soundSuffix = soundSuffix;
 		setUnlocalizedName(Reference.MOD_ID + "." + name);
@@ -46,11 +57,15 @@ public class ItemMobBucket extends ItemBucket {
 	/**
 	 * Call it when a player interacts with the mob.
 	 *
-	 * @return If the player holds a bucket of water, so the mob is in it now
+	 * @return If the player holds the right bucket, so the mob is in it now
 	 */
 	public static <T extends EntityLiving & IBucketable> boolean catchMob(EntityPlayer player, T mob, ModItems bucket) {
 		ItemStack held = player.getHeldItem();
-		if (held == null || held.getItem() != Items.water_bucket || !bucket.isEnabled() || !mob.isEntityAlive()) {
+		if (held == null || !bucket.isEnabled() || !mob.isEntityAlive()) {
+			return false;
+		}
+		Item empty = ((ItemMobBucket) bucket.get()).water ? Items.water_bucket : Items.bucket;
+		if (held.getItem() != empty) {
 			return false;
 		}
 		if (!mob.worldObj.isRemote) {
@@ -74,10 +89,10 @@ public class ItemMobBucket extends ItemBucket {
 	}
 
 	/**
-	 * @return If there was space for the water
+	 * @return If there was space
 	 */
 	public boolean empty(World world, int x, int y, int z, ItemStack stack) {
-		if (y < 0 || y >= world.getHeight() || !tryPlaceContainedLiquid(world, x, y, z)) {
+		if (y < 0 || y >= world.getHeight() || !(water ? tryPlaceContainedLiquid(world, x, y, z) : !world.getBlock(x, y, z).getMaterial().isSolid())) {
 			return false;
 		}
 		if (!world.isRemote) {

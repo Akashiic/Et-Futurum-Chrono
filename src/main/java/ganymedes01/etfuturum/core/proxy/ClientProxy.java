@@ -119,6 +119,7 @@ import ganymedes01.etfuturum.client.renderer.entity.SpectralArrowRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.SpinAttackRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.StrayRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.StriderRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.SulfurCubeRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.TadpoleRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.TechnobladeCrownRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.TextDisplayRenderer;
@@ -240,6 +241,7 @@ import ganymedes01.etfuturum.entities.EntitySniffer;
 import ganymedes01.etfuturum.entities.EntitySpectralArrow;
 import ganymedes01.etfuturum.entities.EntityStray;
 import ganymedes01.etfuturum.entities.EntityStrider;
+import ganymedes01.etfuturum.entities.EntitySulfurCube;
 import ganymedes01.etfuturum.entities.EntityTadpole;
 import ganymedes01.etfuturum.entities.EntityTextDisplay;
 import ganymedes01.etfuturum.entities.EntityThrownTrident;
@@ -543,6 +545,7 @@ public class ClientProxy extends CommonProxy {
 		RenderingRegistry.registerEntityRenderingHandler(EntityBogged.class, new BoggedRenderer());
 		RenderingRegistry.registerEntityRenderingHandler(EntityDrowned.class, new DrownedRenderer());
 		RenderingRegistry.registerEntityRenderingHandler(EntityFrostbite.class, new FrostbiteRenderer());
+		RenderingRegistry.registerEntityRenderingHandler(EntitySulfurCube.class, new SulfurCubeRenderer());
 		if (ConfigEntities.enableFrostbites) {
 			RenderingRegistry.registerEntityRenderingHandler(EntityIceBall.class, new RenderSnowball(ModItems.ICE_BALL.get()));
 		}

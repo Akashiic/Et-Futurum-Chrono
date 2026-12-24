@@ -99,8 +99,10 @@ public class EtFuturumFXParticle extends EntityFX {
 			f8 = this.particleTextureIndexY / 16.0D;
 			f9 = f8 + 0.0624375D;
 		} else {
-			f7 = f9 = 1.0D;
-			f6 = f8 = 0.0D;
+			f6 = getMinU();
+			f7 = getMaxU();
+			f8 = getMinV();
+			f9 = getMaxV();
 		}
 
 		tessellator.startDrawingQuads();
@@ -116,6 +118,25 @@ public class EtFuturumFXParticle extends EntityFX {
 
 		OpenGLHelper.disableBlend();
 		GL11.glBindTexture(GL11.GL_TEXTURE_2D, prevTex);
+	}
+
+	/**
+	 * Override these to use only a part of the texture.
+	 */
+	protected float getMinU() {
+		return 0;
+	}
+
+	protected float getMaxU() {
+		return 1;
+	}
+
+	protected float getMinV() {
+		return 0;
+	}
+
+	protected float getMaxV() {
+		return 1;
 	}
 
 	@Override

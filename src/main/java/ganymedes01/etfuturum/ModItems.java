@@ -45,6 +45,7 @@ import ganymedes01.etfuturum.items.ItemIceBall;
 import ganymedes01.etfuturum.items.ItemLingeringPotion;
 import ganymedes01.etfuturum.items.ItemMace;
 import ganymedes01.etfuturum.items.ItemMobBucket;
+import ganymedes01.etfuturum.items.ItemSulfurCubeBucket;
 import ganymedes01.etfuturum.items.ItemNautilusArmor;
 import ganymedes01.etfuturum.items.ItemNetheriteIngot;
 import ganymedes01.etfuturum.items.ItemNewBoat;
@@ -242,6 +243,7 @@ public enum ModItems {
 	TROPICAL_FISH_BUCKET(ConfigEntities.enableFish, new ItemTropicalFishBucket(ConfigEntities.enableFish)),
 	AXOLOTL_BUCKET(ConfigEntities.enableAxolotls, new ItemMobBucket(ConfigEntities.enableAxolotls, "axolotl_bucket", "axolotl", EntityAxolotl::new)),
 	PUFFERFISH_BUCKET(ConfigEntities.enableFish, new ItemMobBucket(ConfigEntities.enableFish, "pufferfish_bucket", "fish", EntityPufferfish::new)),
+	SULFUR_CUBE_BUCKET(ConfigEntities.enableSulfurCubes, new ItemSulfurCubeBucket(ConfigEntities.enableSulfurCubes)),
 	POWDER_SNOW_BUCKET(ConfigBlocksItems.enablePowderSnow, new ItemPowderSnowBucket()),
 
 	DRIED_KELP(ConfigBlocksItems.enableKelp, new ItemDriedKelp()),

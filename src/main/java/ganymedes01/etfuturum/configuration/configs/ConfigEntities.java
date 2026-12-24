@@ -73,6 +73,7 @@ public class ConfigEntities extends ConfigBase {
 	public static boolean enableZombieHorses;
 	public static boolean enableDrowned;
 	public static boolean enableFrostbites;
+	public static boolean enableSulfurCubes;
 	public static boolean enableGuardians;
 	public static boolean enableHoglins;
 	public static int hoglinSpawnWeight;
@@ -189,6 +190,7 @@ public class ConfigEntities extends ConfigBase {
 		enableZombieHorses = getBoolean("enableZombieHorses", catHostile, true, "Some zombies of plains and savannas ride on a zombie horse. Without its rider it can be tamed like a horse, likes red mushrooms and burns in the sun until it is tame. Uses the zombie horses that this version already has.");
 		enableDrowned = getBoolean("enableDrowned", catHostile, true, "Zombies that live in oceans and rivers, some of them throw tridents. Zombies sink in water and turn into them if they stay under it for a while.");
 		enableFrostbites = getBoolean("enableFrostbites", catHostile, true, "Also enables ice balls and the potion of freezing. Zombies of snowy plains and frozen rivers and oceans, their hits freeze and some of them throw ice balls. Zombies turn into them in powder snow.");
+		enableSulfurCubes = getBoolean("enableSulfurCubes", catHostile, true, "Cubes that hop around and absorb a block, then players can push and hit them like a ball. How they move depends on the block. They are harmless and also live in peaceful worlds. They only spawn from spawn eggs, spawners, commands and in the sulfur caves of other mods, by the name etfuturum.sulfur_cube.");
 		enableGuardians = getBoolean("enableGuardians", catHostile, true, "Fish that shoot with a beam, and their elders. They live in ocean monuments: new ones have three elder guardians, and guardians spawn in the water of old and new ones.");
 		enableVindicators = getBoolean("enableVindicators", catHostile, true, "Illagers that attack players, villagers and iron golems with an axe. They don't spawn by themselves, only from spawn eggs, spawners, commands and structures of other mods.");
 		enablePillagers = getBoolean("enablePillagers", catHostile, true, "Illagers that shoot with a crossbow. Without enableCrossbow in blocksitems.cfg they fight with their hands. They only spawn in patrols (see enablePatrols), from spawn eggs, spawners, commands and in structures of other mods.");
@@ -216,7 +218,7 @@ public class ConfigEntities extends ConfigBase {
 		enableMannequins = getBoolean("enableMannequins", catMisc, true, "Things that look like players, for map makers and other mods, only by commands.");
 		hasLlamas = enableLlamas || enableWanderingTraders;
 		hasRaiders = enableVindicators || enablePillagers || enableRavagers || enableEvokers || enableIllusioners;
-		needsModernTextures = enableMannequins || enableCowVariants || enablePigVariants || enableChickenVariants || enableCopperGolems || enableAllays || enableArmadillos || enableCats || hasLlamas || enableParrots || enableGoats || enablePandas || enablePolarBears || enableTurtles || enableFrogs || enableFish || enableAxolotls || enableDolphins || enableNautilus || enableGlowSquids || enableBabySquids || enableSniffers || enableHappyGhasts || enableCreakings || enableStriders || enableHoglins || enablePiglins || enableZombifiedPiglinLook || enablePhantoms || enableWardens || enableBreezes || enableEndermite || enableBogged || enableDrowned || enableFrostbites || enableGuardians || enableStray || enableHusk || hasRaiders || enableCamels || enableParched || enableWolfVariants || enableDragonFireball;
+		needsModernTextures = enableMannequins || enableCowVariants || enablePigVariants || enableChickenVariants || enableCopperGolems || enableAllays || enableArmadillos || enableCats || hasLlamas || enableParrots || enableGoats || enablePandas || enablePolarBears || enableTurtles || enableFrogs || enableFish || enableAxolotls || enableDolphins || enableNautilus || enableGlowSquids || enableBabySquids || enableSniffers || enableHappyGhasts || enableCreakings || enableStriders || enableHoglins || enablePiglins || enableZombifiedPiglinLook || enablePhantoms || enableWardens || enableBreezes || enableEndermite || enableBogged || enableDrowned || enableSulfurCubes || enableFrostbites || enableGuardians || enableStray || enableHusk || hasRaiders || enableCamels || enableParched || enableWolfVariants || enableDragonFireball;
 	}
 
 }

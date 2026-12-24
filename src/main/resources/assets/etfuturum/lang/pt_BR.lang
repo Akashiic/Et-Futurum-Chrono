@@ -1711,6 +1711,26 @@ subtitle.entity.guardian.death=Guardião morre
 subtitle.entity.guardian.flop=Guardião saltita
 subtitle.entity.guardian.hurt=Guardião ferido
 
+entity.etfuturum.sulfur_cube.name=Cubo de Enxofre
+entity.etfuturum.sulfur_cube.content=Contém: %s
+item.etfuturum.sulfur_cube_bucket.name=Balde com Cubo de Enxofre
+death.attack.sulfurCubeHot=%1$s morreu porque nem só o chão era lava
+death.attack.sulfurCubeHot.player=%2$s mostrou a %1$s que nem só o chão era lava
+subtitle.entity.small_sulfur_cube.death=Cubo de Enxofre Pequeno morre
+subtitle.entity.small_sulfur_cube.eat=Cubo de Enxofre Pequeno absorve
+subtitle.entity.small_sulfur_cube.hurt=Cubo de Enxofre Pequeno ferido
+subtitle.entity.small_sulfur_cube.jump=Cubo de Enxofre Pequeno salta
+subtitle.entity.sulfur_cube.absorb=Cubo de Enxofre cheio
+subtitle.entity.sulfur_cube.bounce=Cubo de Enxofre quica
+subtitle.entity.sulfur_cube.death=Cubo de Enxofre morre
+subtitle.entity.sulfur_cube.eject=Bloco removido
+subtitle.entity.sulfur_cube.hit=Cubo de Enxofre atingido
+subtitle.entity.sulfur_cube.hurt=Cubo de Enxofre ferido
+subtitle.entity.sulfur_cube.jump=Cubo de Enxofre salta
+subtitle.entity.sulfur_cube.push=Cubo de Enxofre empurrado
+subtitle.entity.sulfur_cube.squish=Cubo de Enxofre quica
+subtitle.item.bucket.fill_sulfur_cube=Cubo de Enxofre capturado
+
 entity.etfuturum.phantom.name=Espectro
 item.etfuturum.phantom_membrane.name=Membrana de Espectro
 potion.slow_falling=Queda Lenta

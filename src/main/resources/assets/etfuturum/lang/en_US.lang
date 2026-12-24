@@ -3181,6 +3181,26 @@ subtitle.entity.guardian.death=Guardian dies
 subtitle.entity.guardian.flop=Guardian flops
 subtitle.entity.guardian.hurt=Guardian is hurt
 
+entity.etfuturum.sulfur_cube.name=Sulfur Cube
+entity.etfuturum.sulfur_cube.content=Contains: %s
+item.etfuturum.sulfur_cube_bucket.name=Bucket of Sulfur Cube
+death.attack.sulfurCubeHot=%1$s died because not just the floor is lava
+death.attack.sulfurCubeHot.player=%2$s showed %1$s that not just the floor is lava
+subtitle.entity.small_sulfur_cube.death=Small Sulfur Cube dies
+subtitle.entity.small_sulfur_cube.eat=Small Sulfur Cube puts on mass
+subtitle.entity.small_sulfur_cube.hurt=Small Sulfur Cube is hurt
+subtitle.entity.small_sulfur_cube.jump=Small Sulfur Cube bounces
+subtitle.entity.sulfur_cube.absorb=Sulfur Cube full
+subtitle.entity.sulfur_cube.bounce=Sulfur Cube bounces
+subtitle.entity.sulfur_cube.death=Sulfur Cube dies
+subtitle.entity.sulfur_cube.eject=Block removed
+subtitle.entity.sulfur_cube.hit=Sulfur Cube hit
+subtitle.entity.sulfur_cube.hurt=Sulfur Cube is hurt
+subtitle.entity.sulfur_cube.jump=Sulfur Cube bounces
+subtitle.entity.sulfur_cube.push=Sulfur Cube pushed
+subtitle.entity.sulfur_cube.squish=Sulfur Cube bounces
+subtitle.item.bucket.fill_sulfur_cube=Sulfur Cube is scooped
+
 entity.etfuturum.phantom.name=Phantom
 item.etfuturum.phantom_membrane.name=Phantom Membrane
 potion.slow_falling=Slow Falling

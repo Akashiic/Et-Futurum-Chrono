@@ -8,6 +8,7 @@ import ganymedes01.etfuturum.client.model.quad.QuadModel;
 import ganymedes01.etfuturum.client.sound.ModSounds;
 import ganymedes01.etfuturum.entities.EntityFrostbite;
 import ganymedes01.etfuturum.entities.EntityPolarBear;
+import ganymedes01.etfuturum.entities.EntitySulfurCube;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.Entity;
@@ -106,6 +107,9 @@ public class BlockPowderSnow extends BlockQuadModel {
 
 	public static boolean canFreeze(EntityLivingBase entity) {
 		if (entity instanceof EntitySnowman || entity instanceof EntityPolarBear || entity.getCreatureAttribute() == EnumCreatureAttribute.UNDEAD || entity instanceof EntityPlayer player && player.capabilities.isCreativeMode) {
+			return false;
+		}
+		if (entity instanceof EntitySulfurCube cube && cube.hasBlock()) {
 			return false;
 		}
 		return !hasWarmArmor(entity);

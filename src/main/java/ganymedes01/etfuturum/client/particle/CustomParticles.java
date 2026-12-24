@@ -73,6 +73,10 @@ public class CustomParticles {
 		return spawnParticle(world, particle);
 	}
 
+	public static EntityFX spawnSulfurCubeGoo(World world, double x, double y, double z) {
+		return spawnParticle(world, new SulfurCubeGooFX(world, x, y, z));
+	}
+
 	public static EntityFX spawnSneeze(World world, double x, double y, double z, double mX, double mY, double mZ) {
 		EntityFX particle = new EntityCloudFX(world, x, y, z, mX, mY, mZ);
 		particle.setRBGColorF(200 / 255F, 50 / 255F, 120 / 255F);

@@ -122,6 +122,7 @@ import ganymedes01.etfuturum.entities.EntitySniffer;
 import ganymedes01.etfuturum.entities.EntitySpectralArrow;
 import ganymedes01.etfuturum.entities.EntityStray;
 import ganymedes01.etfuturum.entities.EntityStrider;
+import ganymedes01.etfuturum.entities.EntitySulfurCube;
 import ganymedes01.etfuturum.entities.EntityTadpole;
 import ganymedes01.etfuturum.entities.EntityTextDisplay;
 import ganymedes01.etfuturum.entities.EntityThrownTrident;
@@ -788,6 +789,10 @@ public class CommonProxy implements IGuiHandler {
 			EntityRegistry.addSpawn(EntityFrostbite.class, 10, 4, 4, EnumCreatureType.monster, BiomeGenBase.icePlains, BiomeGenBase.iceMountains);
 			EntityRegistry.addSpawn(EntityFrostbite.class, 25, 4, 4, EnumCreatureType.monster,
 					Stream.concat(Stream.of(BiomeGenBase.frozenRiver, BiomeGenBase.frozenOcean), getIceSpikes()).toArray(BiomeGenBase[]::new));
+		}
+
+		if (ConfigEntities.enableSulfurCubes) {
+			ModEntityList.registerEntity(EntitySulfurCube.class, "sulfur_cube", 65, EtFuturum.instance, 160, 2, true, 0xD8C832, 0x8A7D16);
 		}
 
 		if (ConfigEntities.enableGuardians) {

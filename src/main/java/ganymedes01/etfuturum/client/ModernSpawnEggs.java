@@ -62,6 +62,7 @@ public final class ModernSpawnEggs {
 			.put("etfuturum.parched", "parched")
 			.put("etfuturum.drowned", "drowned")
 			.put("etfuturum.frostbite", "frostbite")
+			.put("etfuturum.sulfur_cube", "sulfur_cube")
 			.put("etfuturum.guardian", "guardian")
 			.put("etfuturum.elder_guardian", "elder_guardian")
 			.put("etfuturum.goat", "goat")

@@ -4,7 +4,7 @@ import ganymedes01.etfuturum.items.ItemMobBucket;
 import net.minecraft.nbt.NBTTagCompound;
 
 /**
- * A mob that can be carried in a bucket of water, see {@link ItemMobBucket}. The bucket keeps the name and the health of each mob.
+ * A mob that can be carried in a bucket, see {@link ItemMobBucket}. The bucket keeps the name and the health of each mob.
  */
 public interface IBucketable {
 

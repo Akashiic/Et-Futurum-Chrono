@@ -67,6 +67,7 @@ import ganymedes01.etfuturum.core.handlers.WorldEventHandler;
 import ganymedes01.etfuturum.core.proxy.CommonProxy;
 import ganymedes01.etfuturum.core.utils.IInitAction;
 import ganymedes01.etfuturum.core.utils.Logger;
+import ganymedes01.etfuturum.dispenser.DispenserBehaviourSulfurCube;
 import ganymedes01.etfuturum.dispenser.DispenserBehaviourWitherSpawning;
 import ganymedes01.etfuturum.entities.EntityParrot;
 import ganymedes01.etfuturum.entities.ModEntityList;
@@ -550,6 +551,10 @@ public class EtFuturum {
 			if (item.isEnabled() && item.get() instanceof IInitAction) {
 				((IInitAction) item.get()).onLoadAction();
 			}
+		}
+
+		if (ConfigEntities.enableSulfurCubes) {
+			DispenserBehaviourSulfurCube.registerAll();
 		}
 
 		ConfigBase.postInit();
@@ -1517,6 +1522,17 @@ public class EtFuturum {
 		if (ConfigEntities.enableFrostbites) {
 			config.addModernSoundEvents("entity.frostbite.ambient", "entity.frostbite.converted_to_zombie", "entity.frostbite.death", "entity.frostbite.hurt", "entity.frostbite.step",
 					"entity.frostbite.throw", "entity.ice_ball.break", "entity.ice_ball.throw", "entity.zombie.converted_to_frostbite", "event.mob_effect.freezing");
+		}
+		if (ConfigEntities.enableSulfurCubes) {
+			config.addModernSoundEvents("entity.sulfur_cube.absorb", "entity.sulfur_cube.bounce", "entity.sulfur_cube.death", "entity.sulfur_cube.eject", "entity.sulfur_cube.hurt",
+					"entity.sulfur_cube.jump", "entity.sulfur_cube.squish", "entity.small_sulfur_cube.death", "entity.small_sulfur_cube.eat", "entity.small_sulfur_cube.hurt",
+					"entity.small_sulfur_cube.jump", "entity.small_sulfur_cube.squish", "item.bucket.fill_sulfur_cube", "item.bucket.empty_sulfur_cube",
+					"entity.sulfur_cube.bouncy.hit", "entity.sulfur_cube.bouncy.push", "entity.sulfur_cube.explosive.hit", "entity.sulfur_cube.explosive.push",
+					"entity.sulfur_cube.fast_flat.hit", "entity.sulfur_cube.fast_flat.push", "entity.sulfur_cube.fast_sliding.hit", "entity.sulfur_cube.fast_sliding.push",
+					"entity.sulfur_cube.high_resistance.hit", "entity.sulfur_cube.high_resistance.push", "entity.sulfur_cube.hot.hit", "entity.sulfur_cube.hot.push",
+					"entity.sulfur_cube.light.hit", "entity.sulfur_cube.light.push", "entity.sulfur_cube.regular.hit", "entity.sulfur_cube.regular.push",
+					"entity.sulfur_cube.slow_bouncy.hit", "entity.sulfur_cube.slow_bouncy.push", "entity.sulfur_cube.slow_flat.hit", "entity.sulfur_cube.slow_flat.push",
+					"entity.sulfur_cube.slow_sliding.hit", "entity.sulfur_cube.slow_sliding.push", "entity.sulfur_cube.sticky.hit", "entity.sulfur_cube.sticky.push");
 		}
 		if (ConfigEntities.enableGuardians) {
 			config.addModernSoundEvents("entity.guardian.ambient", "entity.guardian.ambient_land", "entity.guardian.attack", "entity.guardian.death", "entity.guardian.death_land",
