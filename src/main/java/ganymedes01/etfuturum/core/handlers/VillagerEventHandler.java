@@ -6,9 +6,11 @@ import ganymedes01.etfuturum.EtFuturum;
 import ganymedes01.etfuturum.configuration.configs.ConfigMechanics;
 import ganymedes01.etfuturum.entities.EntityZombieVillager;
 import ganymedes01.etfuturum.entities.villager.EntityAIFindWork;
+import ganymedes01.etfuturum.entities.villager.EntityAIGiveGift;
 import ganymedes01.etfuturum.entities.villager.EntityAIWork;
 import ganymedes01.etfuturum.entities.villager.Gossips;
 import ganymedes01.etfuturum.entities.villager.VillagerData;
+import ganymedes01.etfuturum.potion.ModPotions;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.passive.EntityVillager;
 import net.minecraft.entity.player.EntityPlayer;
@@ -28,6 +30,7 @@ public class VillagerEventHandler {
 	public static final VillagerEventHandler INSTANCE = new VillagerEventHandler();
 
 	private static final int WORK_PRIORITY = 4;
+	private static final int GIFT_PRIORITY = 3;
 	private static final int ANGER = 25;
 	private static final double WITNESS_DISTANCE = 16;
 
@@ -48,6 +51,9 @@ public class VillagerEventHandler {
 			EntityVillager villager = (EntityVillager) event.entity;
 			villager.tasks.addTask(WORK_PRIORITY, new EntityAIFindWork(villager));
 			villager.tasks.addTask(WORK_PRIORITY, new EntityAIWork(villager));
+			if (ModPotions.heroOfTheVillage != null) {
+				villager.tasks.addTask(GIFT_PRIORITY, new EntityAIGiveGift(villager));
+			}
 		}
 	}
 

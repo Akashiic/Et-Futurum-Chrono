@@ -5,7 +5,7 @@ import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.ai.attributes.BaseAttributeMap;
 
 /**
- * Does nothing by itself, trial spawners react to it. There are no raids in this version.
+ * Does nothing by itself: trial spawners and villages react to it, and raids start when their omen ends.
  */
 public class PotionOmen extends ModPotions {
 

@@ -5,6 +5,7 @@ import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import ganymedes01.etfuturum.configuration.configs.ConfigEnchantsPotions;
 import ganymedes01.etfuturum.configuration.configs.ConfigEntities;
+import ganymedes01.etfuturum.configuration.configs.ConfigMechanics;
 import ganymedes01.etfuturum.core.utils.Logger;
 import ganymedes01.etfuturum.mixins.early.glowing.PotionAccessor;
 import net.minecraft.client.Minecraft;
@@ -56,8 +57,14 @@ public class ModPotions extends Potion {
 		if (ConfigBlocksItems.enableConduit) {
 			conduitPower = new PotionConduitPower("conduit_power", ConfigEnchantsPotions.conduitPowerID);
 		}
-		if (ConfigBlocksItems.enableTrialChamberBlocks) {
+		if (ConfigBlocksItems.enableTrialChamberBlocks || ConfigMechanics.enableRaids) {
 			badOmen = new PotionOmen("bad_omen", "bad_omen", ConfigEnchantsPotions.badOmenID, 0x0B6138);
+		}
+		if (ConfigMechanics.enableRaids) {
+			raidOmen = new PotionOmen("raid_omen", "raid_omen_icon", ConfigEnchantsPotions.raidOmenID, 0xDE4058);
+			heroOfTheVillage = new PotionHeroOfTheVillage("hero_of_the_village", ConfigEnchantsPotions.heroOfTheVillageID);
+		}
+		if (ConfigBlocksItems.enableTrialChamberBlocks) {
 			trialOmen = new PotionOmen("trial_omen", "trial_omen_icon", ConfigEnchantsPotions.trialOmenID, 0x16A6A6);
 		}
 		if (ConfigEntities.enablePhantoms) {
@@ -105,7 +112,7 @@ public class ModPotions extends Potion {
 	 * Tells about conflicts, which the game doesn't notice: the last mod to register an ID gets it, and the other effect does nothing or turns into that one.
 	 */
 	public static void checkConflicts() {
-		for (Potion potion : new Potion[]{levitation, conduitPower, badOmen, trialOmen, slowFalling, dolphinsGrace, darkness, breathOfTheNautilus, glowing, freezing}) {
+		for (Potion potion : new Potion[]{levitation, conduitPower, badOmen, trialOmen, slowFalling, dolphinsGrace, darkness, breathOfTheNautilus, glowing, freezing, raidOmen, heroOfTheVillage}) {
 			if (potion == null) {
 				continue;
 			}

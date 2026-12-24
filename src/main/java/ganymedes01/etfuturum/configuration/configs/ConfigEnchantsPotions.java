@@ -38,6 +38,8 @@ public class ConfigEnchantsPotions extends ConfigBase {
 	public static int levitationID;
 	public static int conduitPowerID;
 	public static int badOmenID;
+	public static int raidOmenID;
+	public static int heroOfTheVillageID;
 	public static int trialOmenID;
 	public static int slowFallingID;
 	public static int dolphinsGraceID;
@@ -95,7 +97,7 @@ public class ConfigEnchantsPotions extends ConfigBase {
 		modernEffectColors = getBoolean("modernEffectColors", catPotions, true, "Potion effects have the colors of newer versions, and the particles around someone with many effects show one of them at a time instead of a mix. Trial omen and freezing have particles of their own.");
 		levitationID = getInt("levitationID", catPotions, getDefaultPotionID(111), 0, Short.MAX_VALUE, "Since this is essential for Shulkers, this is tied to Shulkers being enabled instead of having its own option.");
 		conduitPowerID = getInt("conduitPowerID", catPotions, getDefaultPotionID(112), 0, Short.MAX_VALUE, "Only used if conduits are enabled.");
-		badOmenID = getInt("badOmenID", catPotions, getDefaultPotionID(113), 0, Short.MAX_VALUE, "Only used if trial chamber blocks are enabled.");
+		badOmenID = getInt("badOmenID", catPotions, getDefaultPotionID(113), 0, Short.MAX_VALUE, "Only used if trial chamber blocks or raids are enabled.");
 		trialOmenID = getInt("trialOmenID", catPotions, getDefaultPotionID(114), 0, Short.MAX_VALUE, "Only used if trial chamber blocks are enabled.");
 		slowFallingID = getInt("slowFallingID", catPotions, getDefaultPotionID(115), 0, Short.MAX_VALUE, "Only used if phantoms are enabled.");
 		dolphinsGraceID = getInt("dolphinsGraceID", catPotions, getDefaultPotionID(116), 0, Short.MAX_VALUE, "Only used if dolphins are enabled.");
@@ -103,6 +105,8 @@ public class ConfigEnchantsPotions extends ConfigBase {
 		breathOfTheNautilusID = getInt("breathOfTheNautilusID", catPotions, getDefaultPotionID(118), 0, Short.MAX_VALUE, "Only used if nautiluses are enabled.");
 		glowingID = getInt("glowingID", catPotions, getDefaultPotionID(119), 0, Short.MAX_VALUE, "Only used if spectral arrows are enabled.");
 		freezingID = getInt("freezingID", catPotions, getDefaultPotionID(120), 0, Short.MAX_VALUE, "Only used if frostbites are enabled.");
+		raidOmenID = getInt("raidOmenID", catPotions, getDefaultPotionID(110), 0, Short.MAX_VALUE, "Only used if raids are enabled.");
+		heroOfTheVillageID = getInt("heroOfTheVillageID", catPotions, getDefaultPotionID(127), 0, Short.MAX_VALUE, "Only used if raids are enabled.");
 	}
 
 	/**
