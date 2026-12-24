@@ -41,6 +41,7 @@ import ganymedes01.etfuturum.items.ItemFungusOnAStick;
 import ganymedes01.etfuturum.items.ItemGlowBerries;
 import ganymedes01.etfuturum.items.ItemHarness;
 import ganymedes01.etfuturum.items.ItemHoneyBottle;
+import ganymedes01.etfuturum.items.ItemIceBall;
 import ganymedes01.etfuturum.items.ItemLingeringPotion;
 import ganymedes01.etfuturum.items.ItemMace;
 import ganymedes01.etfuturum.items.ItemMobBucket;
@@ -119,6 +120,7 @@ public enum ModItems {
 	WIND_CHARGE(ConfigEntities.enableBreezes, new ItemWindCharge()),
 	BROWN_EGG(ConfigEntities.enableChickenVariants, new ItemVariantEgg("brown_egg", false)),
 	BLUE_EGG(ConfigEntities.enableChickenVariants, new ItemVariantEgg("blue_egg", true)),
+	ICE_BALL(ConfigEntities.enableFrostbites, new ItemIceBall()),
 	PHANTOM_MEMBRANE(ConfigEntities.enablePhantoms, new BaseItem("phantom_membrane").setPotionEffect(PotionSlowFalling.INGREDIENT)),
 	NETHERITE_HELMET(ConfigBlocksItems.enableNetherite, new ItemEFRArmour(ModMaterials.NETHERITE_ARMOUR, 0, ConfigBlocksItems.netheriteHelmetDurability)),
 	NETHERITE_CHESTPLATE(ConfigBlocksItems.enableNetherite, new ItemEFRArmour(ModMaterials.NETHERITE_ARMOUR, 1, ConfigBlocksItems.netheriteChestplateDurability)),

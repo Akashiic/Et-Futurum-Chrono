@@ -38,6 +38,7 @@ public class ModPotions extends Potion {
 	public static Potion darkness;
 	public static Potion breathOfTheNautilus;
 	public static Potion glowing;
+	public static Potion freezing;
 
 	public static void init() {
 		if (ConfigEntities.enableShulker) {
@@ -65,6 +66,10 @@ public class ModPotions extends Potion {
 		if (ConfigBlocksItems.enableSpectralArrows) {
 			makeRoomFor(ConfigEnchantsPotions.glowingID);
 			glowing = new PotionGlowing("glowing", ConfigEnchantsPotions.glowingID);
+		}
+		if (ConfigEntities.enableFrostbites) {
+			makeRoomFor(ConfigEnchantsPotions.freezingID);
+			freezing = new PotionFreezing("freezing", ConfigEnchantsPotions.freezingID);
 		}
 	}
 

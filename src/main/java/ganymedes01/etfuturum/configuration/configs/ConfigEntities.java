@@ -66,6 +66,7 @@ public class ConfigEntities extends ConfigBase {
 	public static boolean enableSkeletonHorseTraps;
 	public static boolean enableZombieHorses;
 	public static boolean enableDrowned;
+	public static boolean enableFrostbites;
 	public static boolean enableGuardians;
 	public static boolean enableHoglins;
 	public static int hoglinSpawnWeight;
@@ -179,6 +180,7 @@ public class ConfigEntities extends ConfigBase {
 		enableSkeletonHorseTraps = getBoolean("enableSkeletonHorseTraps", catHostile, true, "In thunderstorms, lightning rarely leaves a skeleton horse behind. When a player comes close, it turns into four of them with armed skeletons on them. Without their riders the horses are tame. Uses the skeleton horses that this version already has.");
 		enableZombieHorses = getBoolean("enableZombieHorses", catHostile, true, "Some zombies of plains and savannas ride on a zombie horse. Without its rider it can be tamed like a horse, likes red mushrooms and burns in the sun until it is tame. Uses the zombie horses that this version already has.");
 		enableDrowned = getBoolean("enableDrowned", catHostile, true, "Zombies that live in oceans and rivers, some of them throw tridents. Zombies sink in water and turn into them if they stay under it for a while.");
+		enableFrostbites = getBoolean("enableFrostbites", catHostile, true, "Also enables ice balls and the potion of freezing. Zombies of snowy plains and frozen rivers and oceans, their hits freeze and some of them throw ice balls. Zombies turn into them in powder snow.");
 		enableGuardians = getBoolean("enableGuardians", catHostile, true, "Fish that shoot with a beam, and their elders. They live in ocean monuments: new ones have three elder guardians, and guardians spawn in the water of old and new ones.");
 		enableVindicators = getBoolean("enableVindicators", catHostile, true, "Illagers that attack players, villagers and iron golems with an axe. They don't spawn by themselves, only from spawn eggs, spawners, commands and structures of other mods.");
 		enablePillagers = getBoolean("enablePillagers", catHostile, true, "Illagers that shoot with a crossbow. Without enableCrossbow in blocksitems.cfg they fight with their hands. They only spawn in patrols (see enablePatrols), from spawn eggs, spawners, commands and in structures of other mods.");
@@ -200,7 +202,7 @@ public class ConfigEntities extends ConfigBase {
 
 		hasLlamas = enableLlamas || enableWanderingTraders;
 		hasRaiders = enableVindicators || enablePillagers || enableRavagers || enableEvokers || enableIllusioners;
-		needsModernTextures = enableCowVariants || enablePigVariants || enableChickenVariants || enableCopperGolems || enableAllays || enableArmadillos || enableCats || hasLlamas || enableParrots || enableGoats || enablePandas || enablePolarBears || enableTurtles || enableFrogs || enableFish || enableAxolotls || enableDolphins || enableNautilus || enableGlowSquids || enableBabySquids || enableSniffers || enableHappyGhasts || enableCreakings || enableStriders || enableHoglins || enablePiglins || enableZombifiedPiglinLook || enablePhantoms || enableWardens || enableBreezes || enableEndermite || enableBogged || enableDrowned || enableGuardians || enableStray || enableHusk || hasRaiders || enableCamels || enableParched;
+		needsModernTextures = enableCowVariants || enablePigVariants || enableChickenVariants || enableCopperGolems || enableAllays || enableArmadillos || enableCats || hasLlamas || enableParrots || enableGoats || enablePandas || enablePolarBears || enableTurtles || enableFrogs || enableFish || enableAxolotls || enableDolphins || enableNautilus || enableGlowSquids || enableBabySquids || enableSniffers || enableHappyGhasts || enableCreakings || enableStriders || enableHoglins || enablePiglins || enableZombifiedPiglinLook || enablePhantoms || enableWardens || enableBreezes || enableEndermite || enableBogged || enableDrowned || enableFrostbites || enableGuardians || enableStray || enableHusk || hasRaiders || enableCamels || enableParched;
 	}
 
 }

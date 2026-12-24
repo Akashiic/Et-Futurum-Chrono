@@ -8,7 +8,7 @@ import net.minecraft.entity.monster.EntityZombie;
 import net.minecraftforge.client.event.RenderLivingEvent;
 
 /**
- * Lets the zombies of vanilla shake before they turn into drowned, without a renderer of their own.
+ * Lets the zombies of vanilla shake before they turn into drowned or frostbites, without a renderer of their own.
  */
 public class DrowningZombieShaker {
 
@@ -16,7 +16,7 @@ public class DrowningZombieShaker {
 
 	@SubscribeEvent(priority = EventPriority.LOWEST)
 	public void beforeRender(RenderLivingEvent.Pre event) {
-		if (event.entity instanceof EntityZombie zombie && ZombieDrowning.isTurningIntoDrowned(zombie)) {
+		if (event.entity instanceof EntityZombie zombie && ZombieDrowning.isTurningIntoMonster(zombie)) {
 			angle = (float) (Math.cos(zombie.ticksExisted * 3.25D) * Math.PI * 0.4D);
 			turn(zombie, angle);
 		}

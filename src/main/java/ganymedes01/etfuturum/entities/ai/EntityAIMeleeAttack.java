@@ -11,7 +11,7 @@ import net.minecraft.util.DamageSource;
 import net.minecraft.util.MathHelper;
 
 /**
- * Follows the target and hits it once per second, with the reach of newer versions.
+ * Follows the target and hits it once per second if nothing else is given, with the reach of newer versions.
  */
 public class EntityAIMeleeAttack extends EntityAIBase {
 
@@ -21,13 +21,19 @@ public class EntityAIMeleeAttack extends EntityAIBase {
 
 	protected final EntityCreature mob;
 	private final double speed;
+	private final int attackInterval;
 	private PathEntity path;
 	private int pathDelay;
 	private int attackDelay;
 
 	public EntityAIMeleeAttack(EntityCreature mob, double speed) {
+		this(mob, speed, ATTACK_INTERVAL);
+	}
+
+	public EntityAIMeleeAttack(EntityCreature mob, double speed, int attackInterval) {
 		this.mob = mob;
 		this.speed = speed;
+		this.attackInterval = attackInterval;
 		setMutexBits(3);
 	}
 
@@ -70,7 +76,7 @@ public class EntityAIMeleeAttack extends EntityAIBase {
 		}
 		pathDelay = mob.ticksExisted + PATH_INTERVAL + mob.getRNG().nextInt(7);
 		path = mob.getNavigator().getPathToEntityLiving(mob.getAttackTarget());
-		return path != null || isInReach(mob.getAttackTarget());
+		return path != null || isInReach(mob, mob.getAttackTarget());
 	}
 
 	@Override
@@ -117,10 +123,10 @@ public class EntityAIMeleeAttack extends EntityAIBase {
 	}
 
 	protected final boolean canAttack(EntityLivingBase target) {
-		return attackDelay == 0 && isInReach(target) && mob.getEntitySenses().canSee(target);
+		return attackDelay == 0 && isInReach(mob, target) && mob.getEntitySenses().canSee(target);
 	}
 
-	private boolean isInReach(EntityLivingBase target) {
+	public static boolean isInReach(Entity mob, Entity target) {
 		return mob.boundingBox.expand(REACH, 0, REACH).intersectsWith(target.boundingBox);
 	}
 
@@ -129,6 +135,6 @@ public class EntityAIMeleeAttack extends EntityAIBase {
 	}
 
 	protected final void resetAttackDelay() {
-		attackDelay = ATTACK_INTERVAL;
+		attackDelay = attackInterval;
 	}
 }

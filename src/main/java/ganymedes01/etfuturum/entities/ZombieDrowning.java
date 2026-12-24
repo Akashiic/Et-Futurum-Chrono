@@ -9,14 +9,14 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * What the zombies of vanilla need to turn into drowned, see {@link MobConversion}.
+ * What the zombies of vanilla need to turn into drowned and frostbites, see {@link MobConversion}.
  */
 public final class ZombieDrowning {
 
 	/** The game only uses it for zombies that turn into villagers, with the value 1. */
 	private static final int CONVERTING = 14;
 	private static final byte NOTHING = 0;
-	private static final byte INTO_DROWNED = 2;
+	private static final byte INTO_MONSTER = 2;
 
 	private ZombieDrowning() {
 	}
@@ -26,12 +26,12 @@ public final class ZombieDrowning {
 	 */
 	public static void update(EntityZombie zombie) {
 		if (!zombie.isConverting()) {
-			zombie.getDataWatcher().updateObject(CONVERTING, MobConversion.DROWNING.isConverting(zombie) ? INTO_DROWNED : NOTHING);
+			zombie.getDataWatcher().updateObject(CONVERTING, MobConversion.DROWNING.isConverting(zombie) || MobConversion.FREEZING.isConverting(zombie) ? INTO_MONSTER : NOTHING);
 		}
 	}
 
-	public static boolean isTurningIntoDrowned(EntityZombie zombie) {
-		return zombie.getDataWatcher().getWatchableObjectByte(CONVERTING) == INTO_DROWNED;
+	public static boolean isTurningIntoMonster(EntityZombie zombie) {
+		return zombie.getDataWatcher().getWatchableObjectByte(CONVERTING) == INTO_MONSTER;
 	}
 
 	/**

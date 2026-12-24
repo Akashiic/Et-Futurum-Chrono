@@ -316,6 +316,7 @@ goat_spawn_egg = goat_spawn_egg
 elder_guardian_spawn_egg = elder_guardian_spawn_egg
 guardian_spawn_egg = guardian_spawn_egg
 drowned_spawn_egg = drowned_spawn_egg
+frostbite_spawn_egg = frostbite_spawn_egg
 warden_spawn_egg = warden_spawn_egg
 ravager_spawn_egg = ravager_spawn_egg
 pillager_spawn_egg = pillager_spawn_egg

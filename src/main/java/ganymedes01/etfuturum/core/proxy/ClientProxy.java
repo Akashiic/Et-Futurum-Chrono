@@ -77,6 +77,7 @@ import ganymedes01.etfuturum.client.renderer.entity.EndermiteRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.FallingDripstoneRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.FoxRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.FrogRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.FrostbiteRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.GuardianRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.CushionRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.GlowItemFrameRenderer;
@@ -188,6 +189,7 @@ import ganymedes01.etfuturum.entities.EntityEndermite;
 import ganymedes01.etfuturum.entities.EntityFallingDripstone;
 import ganymedes01.etfuturum.entities.EntityFox;
 import ganymedes01.etfuturum.entities.EntityFrog;
+import ganymedes01.etfuturum.entities.EntityFrostbite;
 import ganymedes01.etfuturum.entities.EntityGuardian;
 import ganymedes01.etfuturum.entities.EntityCushion;
 import ganymedes01.etfuturum.entities.EntityGlowItemFrame;
@@ -195,6 +197,7 @@ import ganymedes01.etfuturum.entities.EntityGlowSquid;
 import ganymedes01.etfuturum.entities.EntityHappyGhast;
 import ganymedes01.etfuturum.entities.EntityHoglin;
 import ganymedes01.etfuturum.entities.EntityHusk;
+import ganymedes01.etfuturum.entities.EntityIceBall;
 import ganymedes01.etfuturum.entities.EntityLingeringEffect;
 import ganymedes01.etfuturum.entities.EntityLingeringPotion;
 import ganymedes01.etfuturum.entities.EntityNautilus;
@@ -267,6 +270,7 @@ import ganymedes01.etfuturum.world.nether.biome.utils.BiomeFogEventHandler;
 import net.minecraft.block.BlockBed;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.entity.RenderManager;
+import net.minecraft.client.renderer.entity.RenderSnowball;
 import net.minecraft.client.renderer.texture.TextureManager;
 import net.minecraft.client.renderer.tileentity.TileEntitySpecialRenderer;
 import net.minecraft.client.resources.IReloadableResourceManager;
@@ -523,7 +527,11 @@ public class ClientProxy extends CommonProxy {
 		RenderingRegistry.registerEntityRenderingHandler(EntityParched.class, new ParchedRenderer());
 		RenderingRegistry.registerEntityRenderingHandler(EntityBogged.class, new BoggedRenderer());
 		RenderingRegistry.registerEntityRenderingHandler(EntityDrowned.class, new DrownedRenderer());
-		if (ConfigEntities.enableDrowned) {
+		RenderingRegistry.registerEntityRenderingHandler(EntityFrostbite.class, new FrostbiteRenderer());
+		if (ConfigEntities.enableFrostbites) {
+			RenderingRegistry.registerEntityRenderingHandler(EntityIceBall.class, new RenderSnowball(ModItems.ICE_BALL.get()));
+		}
+		if (ConfigEntities.enableDrowned || ConfigEntities.enableFrostbites) {
 			MinecraftForge.EVENT_BUS.register(new DrowningZombieShaker());
 		}
 

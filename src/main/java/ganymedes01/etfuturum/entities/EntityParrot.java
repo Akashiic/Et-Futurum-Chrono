@@ -105,6 +105,7 @@ public class EntityParrot extends EntityTameable implements INoGravityEntity {
 		IMITATIONS.put(EntityDrowned.class, "drowned");
 		IMITATIONS.put(EntityElderGuardian.class, "elder_guardian");
 		IMITATIONS.put(EntityEndermite.class, "endermite");
+		IMITATIONS.put(EntityFrostbite.class, "frostbite");
 		IMITATIONS.put(EntityGuardian.class, "guardian");
 		IMITATIONS.put(EntityHoglin.class, "hoglin");
 		IMITATIONS.put(EntityHusk.class, "husk");
@@ -129,7 +130,7 @@ public class EntityParrot extends EntityTameable implements INoGravityEntity {
 	/**
 	 * The sounds of parrots that imitate a mob, without the part that all of them have in common.
 	 */
-	public static final String[] IMITATED_MOBS = {"blaze", "bogged", "breeze", "camel_husk", "creaking", "creeper", "drowned", "elder_guardian", "ender_dragon", "endermite", "evoker", "ghast", "guardian", "hoglin", "husk", "illusioner", "magma_cube", "parched", "phantom",
+	public static final String[] IMITATED_MOBS = {"blaze", "bogged", "breeze", "camel_husk", "creaking", "creeper", "drowned", "elder_guardian", "ender_dragon", "endermite", "evoker", "frostbite", "ghast", "guardian", "hoglin", "husk", "illusioner", "magma_cube", "parched", "phantom",
 			"piglin", "piglin_brute", "pillager", "ravager", "shulker", "silverfish", "skeleton", "slime", "spider", "stray", "vex", "vindicator", "warden", "witch", "wither", "wither_skeleton", "zoglin", "zombie", "zombie_horse", "zombie_nautilus", "zombie_villager"};
 
 	private final SlowMotion slowMotion = new SlowMotion();

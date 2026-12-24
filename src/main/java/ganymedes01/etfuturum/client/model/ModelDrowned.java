@@ -9,7 +9,7 @@ import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.util.MathHelper;
 
 /**
- * A zombie that can swim and throw tridents. The left arm and leg have textures of their own.
+ * A zombie whose left arm and leg have textures of their own. Drowned also swim and throw tridents.
  */
 public class ModelDrowned extends ModelZombie {
 
@@ -34,13 +34,15 @@ public class ModelDrowned extends ModelZombie {
 
 	@Override
 	public void setLivingAnimations(EntityLivingBase entity, float limbSwing, float limbSwingAmount, float partialTicks) {
-		swimAmount = ((EntityDrowned) entity).getSwimAmount(partialTicks);
+		swimAmount = entity instanceof EntityDrowned drowned ? drowned.getSwimAmount(partialTicks) : 0;
 	}
 
 	@Override
 	public void setRotationAngles(float limbSwing, float limbSwingAmount, float age, float headYaw, float headPitch, float scale, Entity entity) {
 		super.setRotationAngles(limbSwing, limbSwingAmount, age, headYaw, headPitch, scale, entity);
-		animateDrowned(this, (EntityDrowned) entity, swimAmount, limbSwing, limbSwingAmount, age);
+		if (entity instanceof EntityDrowned drowned) {
+			animateDrowned(this, drowned, swimAmount, limbSwing, limbSwingAmount, age);
+		}
 	}
 
 	static void animateDrowned(ModelBiped model, EntityDrowned drowned, float swimAmount, float limbSwing, float limbSwingAmount, float age) {

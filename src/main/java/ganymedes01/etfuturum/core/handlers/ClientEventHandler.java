@@ -51,6 +51,7 @@ import ganymedes01.etfuturum.entities.EntityNewBoatWithChest;
 import ganymedes01.etfuturum.items.ItemHoneyBottle;
 import ganymedes01.etfuturum.lib.Reference;
 import ganymedes01.etfuturum.network.ChestBoatOpenInventoryMessage;
+import ganymedes01.etfuturum.potion.ModPotions;
 import ganymedes01.etfuturum.tileentities.TileEntityShulkerBox;
 import ganymedes01.etfuturum.world.nether.biome.utils.NetherBiomeManager;
 import ganymedes01.etfuturum.world.nether.dimension.WorldProviderEFRNether;
@@ -971,7 +972,7 @@ public class ClientEventHandler {
 
 	@SubscribeEvent
 	public void renderPowderSnowOverlay(RenderGameOverlayEvent.Pre event) {
-		if (event.type != RenderGameOverlayEvent.ElementType.HELMET || !ConfigBlocksItems.enablePowderSnow) {
+		if (event.type != RenderGameOverlayEvent.ElementType.HELMET || !ConfigBlocksItems.enablePowderSnow && ModPotions.freezing == null) {
 			return;
 		}
 		int frozenTicks = BlockPowderSnow.getFrozenTicks(mc.thePlayer);

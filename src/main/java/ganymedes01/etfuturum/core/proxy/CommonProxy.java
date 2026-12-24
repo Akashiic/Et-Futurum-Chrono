@@ -73,6 +73,7 @@ import ganymedes01.etfuturum.entities.EntityEndermite;
 import ganymedes01.etfuturum.entities.EntityFallingDripstone;
 import ganymedes01.etfuturum.entities.EntityFox;
 import ganymedes01.etfuturum.entities.EntityFrog;
+import ganymedes01.etfuturum.entities.EntityFrostbite;
 import ganymedes01.etfuturum.entities.EntityGuardian;
 import ganymedes01.etfuturum.entities.EntityCushion;
 import ganymedes01.etfuturum.entities.EntityGlowItemFrame;
@@ -80,6 +81,7 @@ import ganymedes01.etfuturum.entities.EntityGlowSquid;
 import ganymedes01.etfuturum.entities.EntityHappyGhast;
 import ganymedes01.etfuturum.entities.EntityHoglin;
 import ganymedes01.etfuturum.entities.EntityHusk;
+import ganymedes01.etfuturum.entities.EntityIceBall;
 import ganymedes01.etfuturum.entities.EntityItemUninflammable;
 import ganymedes01.etfuturum.entities.EntityLingeringEffect;
 import ganymedes01.etfuturum.entities.EntityLingeringPotion;
@@ -567,10 +569,8 @@ public class CommonProxy implements IGuiHandler {
 			ModEntityList.registerEntity(EntityPolarBear.class, "polar_bear", 40, EtFuturum.instance, 160, 3, true, 0xEEEEDE, 0xD5D6CD);
 			Stream<BiomeGenBase> snowyBiomes = Arrays.stream(BiomeDictionary.getBiomesForType(Type.SNOWY)).filter(biome -> !BiomeDictionary.isBiomeOfType(biome, Type.FOREST)
 					&& !BiomeDictionary.isBiomeOfType(biome, Type.CONIFEROUS) && !BiomeDictionary.isBiomeOfType(biome, Type.BEACH) && !BiomeDictionary.isBiomeOfType(biome, Type.RIVER));
-			//The ice spikes have no types of their own
-			Stream<BiomeGenBase> iceSpikes = Stream.of(BiomeGenBase.getBiomeGenArray()).skip(BiomeGenBase.icePlains.biomeID + 128).limit(1).filter(BiomeGenSnow.class::isInstance);
 			EntityRegistry.addSpawn(EntityPolarBear.class, 1, 1, 2, EnumCreatureType.creature,
-					Stream.concat(snowyBiomes, iceSpikes).distinct().toArray(BiomeGenBase[]::new));
+					Stream.concat(snowyBiomes, getIceSpikes()).distinct().toArray(BiomeGenBase[]::new));
 		}
 
 		if (ConfigEntities.enablePandas) {
@@ -758,6 +758,14 @@ public class CommonProxy implements IGuiHandler {
 			WaterSpawner.register(EntityDrowned.class, EntityDrowned::createNatural, 8, 1, 1, 0, 62, false, EntityDrowned::isHome, EntityDrowned::canSpawnNaturally);
 		}
 
+		if (ConfigEntities.enableFrostbites) {
+			ModEntityList.registerEntity(EntityFrostbite.class, "frostbite", 63, EtFuturum.instance, 80, 3, true, 0x9EC4D8, 0x4F6F86);
+			ModEntityList.registerEntity(EntityIceBall.class, "ice_ball", 64, EtFuturum.instance, 64, 10, true);
+			EntityRegistry.addSpawn(EntityFrostbite.class, 10, 4, 4, EnumCreatureType.monster, BiomeGenBase.icePlains, BiomeGenBase.iceMountains);
+			EntityRegistry.addSpawn(EntityFrostbite.class, 25, 4, 4, EnumCreatureType.monster,
+					Stream.concat(Stream.of(BiomeGenBase.frozenRiver, BiomeGenBase.frozenOcean), getIceSpikes()).toArray(BiomeGenBase[]::new));
+		}
+
 		if (ConfigEntities.enableGuardians) {
 			ModEntityList.registerEntity(EntityGuardian.class, "guardian", 45, EtFuturum.instance, 80, 3, true, 0x5A8272, 0xF17D30);
 			ModEntityList.registerEntity(EntityElderGuardian.class, "elder_guardian", 46, EtFuturum.instance, 80, 3, true, 0xCECCBA, 0x747693);
@@ -819,6 +827,13 @@ public class CommonProxy implements IGuiHandler {
 	 */
 	private static BiomeGenBase[] getDeserts() {
 		return Arrays.stream(BiomeDictionary.getBiomesForType(Type.SANDY)).filter(CamelSpawner::isDesert).toArray(BiomeGenBase[]::new);
+	}
+
+	/**
+	 * They have no types of their own.
+	 */
+	private static Stream<BiomeGenBase> getIceSpikes() {
+		return Stream.of(BiomeGenBase.getBiomeGenArray()).skip(BiomeGenBase.icePlains.biomeID + 128).limit(1).filter(BiomeGenSnow.class::isInstance);
 	}
 
 	private static BiomeGenBase[] withMutations(BiomeGenBase... biomes) {

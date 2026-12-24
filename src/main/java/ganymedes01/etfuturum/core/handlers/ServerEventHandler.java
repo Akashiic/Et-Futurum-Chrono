@@ -61,6 +61,7 @@ import ganymedes01.etfuturum.entities.EntityDrowned;
 import ganymedes01.etfuturum.entities.EntityEndermite;
 import ganymedes01.etfuturum.entities.EntityFox;
 import ganymedes01.etfuturum.entities.EntityFrog;
+import ganymedes01.etfuturum.entities.EntityFrostbite;
 import ganymedes01.etfuturum.entities.EntityHusk;
 import ganymedes01.etfuturum.entities.EntityLingeringEffect;
 import ganymedes01.etfuturum.entities.EntityNewBoat;
@@ -324,7 +325,7 @@ public class ServerEventHandler {
 			}
 		}
 
-		if (ModBlocks.BRITTLE_ICE.isEnabled() && entity.onGround && !entity.worldObj.isRemote) {
+		if (ModBlocks.BRITTLE_ICE.isEnabled() && entity.onGround && !entity.worldObj.isRemote && !(entity instanceof EntityFrostbite)) {
 			int blockX = MathHelper.floor_double(x);
 			int blockY = MathHelper.floor_double(entity.boundingBox.minY - .2D);
 			int blockZ = MathHelper.floor_double(z);
@@ -341,12 +342,18 @@ public class ServerEventHandler {
 			}
 		}
 
-		if (ConfigEntities.enableDrowned && !entity.worldObj.isRemote && entity.getClass() == EntityZombie.class) {
+		if ((ConfigEntities.enableDrowned || ConfigEntities.enableFrostbites) && !entity.worldObj.isRemote && entity.getClass() == EntityZombie.class) {
 			EntityZombie zombie = (EntityZombie) entity;
-			// Undead mobs don't need air in newer versions, here it would kill them before they change
-			zombie.setAir(300);
-			if (!zombie.isVillager() && MobConversion.DROWNING.tick(zombie)) {
-				MobConversion.convert(zombie, new EntityDrowned(entity.worldObj), "entity.zombie.converted_to_drowned");
+			if (ConfigEntities.enableDrowned) {
+				// Undead mobs don't need air in newer versions, here it would kill them before they change
+				zombie.setAir(300);
+				if (!zombie.isVillager() && MobConversion.DROWNING.tick(zombie)) {
+					MobConversion.convert(zombie, new EntityDrowned(entity.worldObj), "entity.zombie.converted_to_drowned");
+					return;
+				}
+			}
+			if (ConfigEntities.enableFrostbites && !zombie.isVillager() && MobConversion.FREEZING.tick(zombie)) {
+				MobConversion.convert(zombie, new EntityFrostbite(entity.worldObj), "entity.zombie.converted_to_frostbite");
 				return;
 			}
 			ZombieDrowning.update(zombie);
