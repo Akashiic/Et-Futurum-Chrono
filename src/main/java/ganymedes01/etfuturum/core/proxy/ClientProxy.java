@@ -57,6 +57,7 @@ import ganymedes01.etfuturum.client.renderer.entity.ArmadilloRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.ArmourStandRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.AxolotlRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.BeeRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.BlockDisplayRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.BoggedRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.BreezeRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.BrownMooshroomRenderer;
@@ -82,6 +83,7 @@ import ganymedes01.etfuturum.client.renderer.entity.GlowItemFrameRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.GlowSquidRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.HappyGhastRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.HoglinRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.ItemDisplayEntityRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.NautilusRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.OminousItemSpawnerRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.PigVariantRenderer;
@@ -116,6 +118,7 @@ import ganymedes01.etfuturum.client.renderer.entity.StrayRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.StriderRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.TadpoleRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.TechnobladeCrownRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.TextDisplayRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.TridentRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.TropicalFishRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.TurtleRenderer;
@@ -173,6 +176,7 @@ import ganymedes01.etfuturum.entities.EntityArmadillo;
 import ganymedes01.etfuturum.entities.EntityArmourStand;
 import ganymedes01.etfuturum.entities.EntityAxolotl;
 import ganymedes01.etfuturum.entities.EntityBee;
+import ganymedes01.etfuturum.entities.EntityBlockDisplay;
 import ganymedes01.etfuturum.entities.EntityBogged;
 import ganymedes01.etfuturum.entities.EntityBreeze;
 import ganymedes01.etfuturum.entities.EntityBreezeWindCharge;
@@ -199,6 +203,7 @@ import ganymedes01.etfuturum.entities.EntityHappyGhast;
 import ganymedes01.etfuturum.entities.EntityHoglin;
 import ganymedes01.etfuturum.entities.EntityHusk;
 import ganymedes01.etfuturum.entities.EntityIceBall;
+import ganymedes01.etfuturum.entities.EntityItemDisplay;
 import ganymedes01.etfuturum.entities.EntityLingeringEffect;
 import ganymedes01.etfuturum.entities.EntityLingeringPotion;
 import ganymedes01.etfuturum.entities.EntityNautilus;
@@ -229,6 +234,7 @@ import ganymedes01.etfuturum.entities.EntitySpectralArrow;
 import ganymedes01.etfuturum.entities.EntityStray;
 import ganymedes01.etfuturum.entities.EntityStrider;
 import ganymedes01.etfuturum.entities.EntityTadpole;
+import ganymedes01.etfuturum.entities.EntityTextDisplay;
 import ganymedes01.etfuturum.entities.EntityThrownTrident;
 import ganymedes01.etfuturum.entities.EntityTropicalFish;
 import ganymedes01.etfuturum.entities.EntityTurtle;
@@ -554,6 +560,10 @@ public class ClientProxy extends CommonProxy {
 			RenderingRegistry.registerEntityRenderingHandler(EntityChicken.class, new ChickenVariantRenderer());
 			RenderingRegistry.registerEntityRenderingHandler(EntityVariantEgg.class, new VariantEggRenderer());
 		}
+
+		RenderingRegistry.registerEntityRenderingHandler(EntityBlockDisplay.class, new BlockDisplayRenderer());
+		RenderingRegistry.registerEntityRenderingHandler(EntityItemDisplay.class, new ItemDisplayEntityRenderer());
+		RenderingRegistry.registerEntityRenderingHandler(EntityTextDisplay.class, new TextDisplayRenderer());
 
 		RenderingRegistry.registerEntityRenderingHandler(EntityFallingDripstone.class, new FallingDripstoneRenderer());
 

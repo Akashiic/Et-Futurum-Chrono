@@ -43,6 +43,7 @@ public class ConfigEntities extends ConfigBase {
 	public static int maxFish;
 	public static boolean enableGlowSquids;
 	public static boolean enableBabySquids;
+	public static boolean enableDisplayEntities;
 	public static boolean enableDolphins;
 	public static boolean enableNautilus;
 	public static boolean enableAxolotls;
@@ -202,6 +203,7 @@ public class ConfigEntities extends ConfigBase {
 		enableNetherEndermen = getBoolean("enableNetherEndermen", catMisc, true, "Allow endermen to rarely spawn in the Nether");
 		enableSquidInk = getBoolean("enableSquidInk", catMisc, true, "Squid now produce a cloud of floating black ink particles when attacked.");
 
+		enableDisplayEntities = getBoolean("enableDisplayEntities", catMisc, true, "Block, item and text displays for map makers and other mods, only by commands.");
 		hasLlamas = enableLlamas || enableWanderingTraders;
 		hasRaiders = enableVindicators || enablePillagers || enableRavagers || enableEvokers || enableIllusioners;
 		needsModernTextures = enableCowVariants || enablePigVariants || enableChickenVariants || enableCopperGolems || enableAllays || enableArmadillos || enableCats || hasLlamas || enableParrots || enableGoats || enablePandas || enablePolarBears || enableTurtles || enableFrogs || enableFish || enableAxolotls || enableDolphins || enableNautilus || enableGlowSquids || enableBabySquids || enableSniffers || enableHappyGhasts || enableCreakings || enableStriders || enableHoglins || enablePiglins || enableZombifiedPiglinLook || enablePhantoms || enableWardens || enableBreezes || enableEndermite || enableBogged || enableDrowned || enableFrostbites || enableGuardians || enableStray || enableHusk || hasRaiders || enableCamels || enableParched || enableWolfVariants;

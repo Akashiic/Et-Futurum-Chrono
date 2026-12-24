@@ -54,6 +54,7 @@ import ganymedes01.etfuturum.entities.EntityArmadillo;
 import ganymedes01.etfuturum.entities.EntityArmourStand;
 import ganymedes01.etfuturum.entities.EntityAxolotl;
 import ganymedes01.etfuturum.entities.EntityBee;
+import ganymedes01.etfuturum.entities.EntityBlockDisplay;
 import ganymedes01.etfuturum.entities.EntityBoostingFireworkRocket;
 import ganymedes01.etfuturum.entities.EntityBogged;
 import ganymedes01.etfuturum.entities.EntityBreeze;
@@ -82,6 +83,7 @@ import ganymedes01.etfuturum.entities.EntityHappyGhast;
 import ganymedes01.etfuturum.entities.EntityHoglin;
 import ganymedes01.etfuturum.entities.EntityHusk;
 import ganymedes01.etfuturum.entities.EntityIceBall;
+import ganymedes01.etfuturum.entities.EntityItemDisplay;
 import ganymedes01.etfuturum.entities.EntityItemUninflammable;
 import ganymedes01.etfuturum.entities.EntityLingeringEffect;
 import ganymedes01.etfuturum.entities.EntityLingeringPotion;
@@ -115,6 +117,7 @@ import ganymedes01.etfuturum.entities.EntitySpectralArrow;
 import ganymedes01.etfuturum.entities.EntityStray;
 import ganymedes01.etfuturum.entities.EntityStrider;
 import ganymedes01.etfuturum.entities.EntityTadpole;
+import ganymedes01.etfuturum.entities.EntityTextDisplay;
 import ganymedes01.etfuturum.entities.EntityThrownTrident;
 import ganymedes01.etfuturum.entities.EntityTippedArrow;
 import ganymedes01.etfuturum.entities.EntityTraderLlama;
@@ -817,6 +820,12 @@ public class CommonProxy implements IGuiHandler {
 
 		if (ConfigEntities.enableRavagers) {
 			ModEntityList.registerEntity(EntityRavager.class, "ravager", 72, EtFuturum.instance, 160, 3, true, 0x757470, 0x5B5049);
+		}
+
+		if (ConfigEntities.enableDisplayEntities) {
+			ModEntityList.registerEntity(EntityBlockDisplay.class, "block_display", 92, EtFuturum.instance, 160, 60, false);
+			ModEntityList.registerEntity(EntityItemDisplay.class, "item_display", 93, EtFuturum.instance, 160, 60, false);
+			ModEntityList.registerEntity(EntityTextDisplay.class, "text_display", 94, EtFuturum.instance, 160, 60, false);
 		}
 
 		//make magmas slightly more common, hopefully.

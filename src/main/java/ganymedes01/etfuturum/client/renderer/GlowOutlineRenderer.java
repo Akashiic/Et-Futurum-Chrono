@@ -3,6 +3,7 @@ package ganymedes01.etfuturum.client.renderer;
 import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
+import ganymedes01.etfuturum.entities.EntityDisplay;
 import ganymedes01.etfuturum.potion.PotionGlowing;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.OpenGlHelper;
@@ -12,6 +13,7 @@ import net.minecraft.client.renderer.culling.Frustrum;
 import net.minecraft.client.renderer.entity.Render;
 import net.minecraft.client.renderer.entity.RenderManager;
 import net.minecraft.client.shader.Framebuffer;
+import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.scoreboard.ScorePlayerTeam;
 import net.minecraft.util.Vec3;
@@ -29,7 +31,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Outlines what has the glowing effect. The glowing entities are drawn once more into a framebuffer of our own, whose edges then
+ * Outlines what has the glowing effect, and displays that glow. The glowing entities are drawn once more into a framebuffer of our own, whose edges then
  * go over the picture. So nothing but color is written to the framebuffer of the game, whose depth and stencil stay as they are.
  */
 public class GlowOutlineRenderer {
@@ -41,7 +43,7 @@ public class GlowOutlineRenderer {
 	private static final float MIN_WIDTH = 2;
 	private static final int DIRECTIONS = 8;
 
-	private final List<EntityLivingBase> glowing = new ArrayList<>();
+	private final List<Entity> glowing = new ArrayList<>();
 	private final IntBuffer viewport = BufferUtils.createIntBuffer(16);
 	private Framebuffer silhouette;
 	private Framebuffer outline;
@@ -77,8 +79,8 @@ public class GlowOutlineRenderer {
 		Minecraft mc = Minecraft.getMinecraft();
 		if (mc.theWorld != null) {
 			for (Object entity : mc.theWorld.loadedEntityList) {
-				if (entity instanceof EntityLivingBase living && PotionGlowing.isGlowing(living)) {
-					glowing.add(living);
+				if (entity instanceof EntityLivingBase living && PotionGlowing.isGlowing(living) || entity instanceof EntityDisplay display && display.isGlowing()) {
+					glowing.add((Entity) entity);
 				}
 			}
 		}
@@ -105,7 +107,7 @@ public class GlowOutlineRenderer {
 		if (glowing.isEmpty() || !OpenGlHelper.isFramebufferEnabled() || isShaderPackInUse()) {
 			return;
 		}
-		Map<Integer, List<EntityLivingBase>> visible = getVisible(event.partialTicks);
+		Map<Integer, List<Entity>> visible = getVisible(event.partialTicks);
 		if (visible.isEmpty()) {
 			return;
 		}
@@ -114,7 +116,7 @@ public class GlowOutlineRenderer {
 		GL11.glGetInteger(GL11.GL_VIEWPORT, viewport);
 		prepareFramebuffers(viewport.get(2), viewport.get(3));
 		try {
-			for (Map.Entry<Integer, List<EntityLivingBase>> entry : visible.entrySet()) {
+			for (Map.Entry<Integer, List<Entity>> entry : visible.entrySet()) {
 				drawSilhouettes(entry.getValue(), event.partialTicks);
 				beginScreen();
 				drawEdges(entry.getKey());
@@ -128,17 +130,17 @@ public class GlowOutlineRenderer {
 		}
 	}
 
-	private Map<Integer, List<EntityLivingBase>> getVisible(float partialTicks) {
+	private Map<Integer, List<Entity>> getVisible(float partialTicks) {
 		Minecraft mc = Minecraft.getMinecraft();
 		EntityLivingBase viewer = mc.renderViewEntity;
-		Map<Integer, List<EntityLivingBase>> visible = new HashMap<>();
+		Map<Integer, List<Entity>> visible = new HashMap<>();
 		if (viewer == null) {
 			return visible;
 		}
 		Vec3 eyes = viewer.getPosition(partialTicks);
 		Frustrum frustum = new Frustrum();
 		frustum.setPosition(RenderManager.renderPosX, RenderManager.renderPosY, RenderManager.renderPosZ);
-		for (EntityLivingBase entity : glowing) {
+		for (Entity entity : glowing) {
 			boolean isOwnView = entity == viewer && mc.gameSettings.thirdPersonView == 0 && !viewer.isPlayerSleeping();
 			if (!entity.isDead && !isOwnView && entity.isInRangeToRender3d(eyes.xCoord, eyes.yCoord, eyes.zCoord)
 					&& (entity.ignoreFrustumCheck || frustum.isBoundingBoxInFrustum(entity.boundingBox))) {
@@ -149,10 +151,13 @@ public class GlowOutlineRenderer {
 	}
 
 	/**
-	 * That of the team, if it has one.
+	 * That of the team or the display, if it has one.
 	 */
-	private static int getColor(EntityLivingBase entity) {
-		if (!(entity.getTeam() instanceof ScorePlayerTeam team)) {
+	private static int getColor(Entity entity) {
+		if (entity instanceof EntityDisplay display) {
+			return display.getGlowColor();
+		}
+		if (!(entity instanceof EntityLivingBase living) || !(living.getTeam() instanceof ScorePlayerTeam team)) {
 			return DEFAULT_COLOR;
 		}
 		String prefix = team.getColorPrefix();
@@ -184,7 +189,7 @@ public class GlowOutlineRenderer {
 		GL11.glViewport(viewport.get(0), viewport.get(1), viewport.get(2), viewport.get(3));
 	}
 
-	private void drawSilhouettes(List<EntityLivingBase> entities, float partialTicks) {
+	private void drawSilhouettes(List<Entity> entities, float partialTicks) {
 		Minecraft mc = Minecraft.getMinecraft();
 		GL11.glColorMask(true, true, true, true);
 		silhouette.framebufferClear();
@@ -194,7 +199,7 @@ public class GlowOutlineRenderer {
 		OpenGlHelper.setLightmapTextureCoords(OpenGlHelper.lightmapTexUnit, 240, 240);
 		drawing = true;
 		try {
-			for (EntityLivingBase entity : entities) {
+			for (Entity entity : entities) {
 				GL11.glColor4f(1, 1, 1, 1);
 				drawEntity(entity, partialTicks);
 			}
@@ -205,7 +210,7 @@ public class GlowOutlineRenderer {
 		}
 	}
 
-	private static void drawEntity(EntityLivingBase entity, float partialTicks) {
+	private static void drawEntity(Entity entity, float partialTicks) {
 		Render renderer = RenderManager.instance.getEntityRenderObject(entity);
 		if (renderer == null) {
 			return;
