@@ -158,6 +158,7 @@ import ganymedes01.etfuturum.inventory.ContainerNewBrewingStand;
 import ganymedes01.etfuturum.inventory.ContainerSmithingTable;
 import ganymedes01.etfuturum.inventory.ContainerSmoker;
 import ganymedes01.etfuturum.lib.GUIIDs;
+import ganymedes01.etfuturum.spear.SpearCombat;
 import ganymedes01.etfuturum.spectator.SpectatorMode;
 
 import ganymedes01.etfuturum.tileentities.TileEntityBanner;
@@ -280,6 +281,10 @@ public class CommonProxy implements IGuiHandler {
 		}
 		if (ModItems.MACE.isEnabled()) {
 			MinecraftForge.EVENT_BUS.register(MaceEventHandler.INSTANCE);
+		}
+		if (ConfigBlocksItems.enableSpears) {
+			FMLCommonHandler.instance().bus().register(SpearCombat.INSTANCE);
+			MinecraftForge.EVENT_BUS.register(SpearCombat.INSTANCE);
 		}
 		if (ConfigEntities.enableBreezes || ModItems.MACE.isEnabled()) {
 			MinecraftForge.EVENT_BUS.register(FallImpulseHandler.INSTANCE);

@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.recipes.crafting;
 
+import ganymedes01.etfuturum.items.ItemHorseArmor;
 import ganymedes01.etfuturum.items.ItemWolfArmor;
 import ganymedes01.etfuturum.recipes.ModRecipes;
 import net.minecraft.entity.passive.EntitySheep;
@@ -13,9 +14,13 @@ import org.apache.commons.lang3.ArrayUtils;
 /**
  * Mixes the colors in the same way as for leather armor.
  */
-public class RecipeWolfArmorDye implements IRecipe {
+public class RecipeArmorDye implements IRecipe {
 
 	private static final int NO_DYE = -1;
+
+	private static boolean isDyeable(ItemStack stack) {
+		return stack.getItem() instanceof ItemWolfArmor || ItemHorseArmor.isDyeable(stack.getItem());
+	}
 
 	private static int getDye(ItemStack stack) {
 		for (int id : OreDictionary.getOreIDs(stack)) {
@@ -36,7 +41,7 @@ public class RecipeWolfArmorDye implements IRecipe {
 			if (stack == null) {
 				continue;
 			}
-			if (stack.getItem() instanceof ItemWolfArmor) {
+			if (isDyeable(stack)) {
 				if (hasArmor) {
 					return false;
 				}
@@ -62,7 +67,7 @@ public class RecipeWolfArmorDye implements IRecipe {
 				continue;
 			}
 			float[] color;
-			if (stack.getItem() instanceof ItemWolfArmor) {
+			if (isDyeable(stack)) {
 				armor = stack.copy();
 				armor.stackSize = 1;
 				int old = ItemWolfArmor.getColor(stack);

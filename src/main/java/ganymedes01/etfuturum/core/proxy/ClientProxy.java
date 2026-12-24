@@ -160,6 +160,7 @@ import ganymedes01.etfuturum.client.renderer.item.ItemCrossbowRenderer;
 import ganymedes01.etfuturum.client.renderer.item.ItemMaceRenderer;
 import ganymedes01.etfuturum.client.renderer.item.ItemShulkerBoxRenderer;
 import ganymedes01.etfuturum.client.renderer.item.ItemSkullRenderer;
+import ganymedes01.etfuturum.client.renderer.item.ItemSpearRenderer;
 import ganymedes01.etfuturum.client.renderer.item.ItemTridentRenderer;
 import ganymedes01.etfuturum.client.renderer.tileentity.TileEntityBannerRenderer;
 import ganymedes01.etfuturum.client.renderer.tileentity.TileEntityBellRenderer;
@@ -276,6 +277,7 @@ import ganymedes01.etfuturum.entities.EntityVindicator;
 import ganymedes01.etfuturum.entities.EntityWindCharge;
 import ganymedes01.etfuturum.entities.EntityZombieNautilus;
 import ganymedes01.etfuturum.entities.EntityZombieVillager;
+import ganymedes01.etfuturum.items.ItemSpear;
 import ganymedes01.etfuturum.lib.RenderIDs;
 import ganymedes01.etfuturum.spectator.SpectatorModeClient;
 
@@ -388,6 +390,11 @@ public class ClientProxy extends CommonProxy {
 		}
 		if (ModItems.MACE.isEnabled()) {
 			MinecraftForgeClient.registerItemRenderer(ModItems.MACE.get(), new ItemMaceRenderer());
+		}
+		for (ModItems item : ModItems.values()) {
+			if (item.isEnabled() && item.get() instanceof ItemSpear) {
+				MinecraftForgeClient.registerItemRenderer(item.get(), new ItemSpearRenderer());
+			}
 		}
 		if (ModItems.TRIDENT.isEnabled()) {
 			MinecraftForgeClient.registerItemRenderer(ModItems.TRIDENT.get(), new ItemTridentRenderer());

@@ -29,6 +29,7 @@ public class EntityAIRiddenByMob extends EntityAIBase {
 	private EntityLiving rider;
 	private int pathDelay;
 	private int attackDelay;
+	private SpearCharge spearCharge;
 
 	public EntityAIRiddenByMob(EntityCreature mount, double attackSpeed, double wanderSpeed) {
 		this.mount = mount;
@@ -53,6 +54,7 @@ public class EntityAIRiddenByMob extends EntityAIBase {
 
 	@Override
 	public void resetTask() {
+		stopSpearCharge();
 		rider = null;
 		mount.getNavigator().clearPathEntity();
 	}
@@ -64,9 +66,18 @@ public class EntityAIRiddenByMob extends EntityAIBase {
 		pathDelay = Math.max(0, pathDelay - 1);
 		EntityLivingBase target = rider.getAttackTarget();
 		if (target == null || !target.isEntityAlive() || target == mount) {
+			stopSpearCharge();
 			wander();
 			return;
 		}
+		if (SpearCharge.canCharge(rider)) {
+			if (spearCharge == null) {
+				spearCharge = new SpearCharge(rider, mount, attackSpeed);
+			}
+			spearCharge.update();
+			return;
+		}
+		stopSpearCharge();
 		mount.getLookHelper().setLookPositionWithEntity(target, 30, 30);
 		boolean visible = rider.getEntitySenses().canSee(target);
 		if (visible && isShooting() && mount.getDistanceSqToEntity(target) < SHOT_RANGE * SHOT_RANGE) {
@@ -81,6 +92,13 @@ public class EntityAIRiddenByMob extends EntityAIBase {
 			attackDelay = ATTACK_INTERVAL;
 			rider.swingItem();
 			rider.attackEntityAsMob(target);
+		}
+	}
+
+	private void stopSpearCharge() {
+		if (spearCharge != null) {
+			spearCharge.stop();
+			spearCharge = null;
 		}
 	}
 

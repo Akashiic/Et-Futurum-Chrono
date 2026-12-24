@@ -90,6 +90,7 @@ import ganymedes01.etfuturum.gamerule.DoWeatherCycle;
 import ganymedes01.etfuturum.gamerule.PlayersSleepingPercentage;
 import ganymedes01.etfuturum.gamerule.RandomTickSpeed;
 import ganymedes01.etfuturum.items.ItemArrowTipped;
+import ganymedes01.etfuturum.items.equipment.ItemCopperArmour;
 import ganymedes01.etfuturum.lib.Reference;
 import ganymedes01.etfuturum.network.AttackYawMessage;
 import ganymedes01.etfuturum.network.BlackHeartParticlesMessage;
@@ -418,7 +419,7 @@ public class ServerEventHandler {
 									itemEquippedSound = "item.armor.equip_chain";
 								} else if (armorString.contains("diamond") || EtFuturum.stringListContainsPhrase(ConfigSounds.newArmorEquipCustomRulesDiamond, armorString)) {
 									itemEquippedSound = "item.armor.equip_diamond";
-								} else if (EtFuturum.stringListContainsPhrase(ConfigSounds.newArmorEquipCustomRulesCopper, armorString)) {
+								} else if (currentArmor.getItem() instanceof ItemCopperArmour || EtFuturum.stringListContainsPhrase(ConfigSounds.newArmorEquipCustomRulesCopper, armorString)) {
 									itemEquippedSound = "item.armor.equip_copper";
 								} else if (armorString.contains("gold") || EtFuturum.stringListContainsPhrase(ConfigSounds.newArmorEquipCustomRulesGold, armorString)) {
 									itemEquippedSound = "item.armor.equip_gold";

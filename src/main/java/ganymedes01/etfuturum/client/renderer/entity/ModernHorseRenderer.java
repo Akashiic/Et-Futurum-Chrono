@@ -4,6 +4,7 @@ import com.google.common.collect.ImmutableMap;
 import ganymedes01.etfuturum.client.model.ModelBabyDonkey;
 import ganymedes01.etfuturum.client.model.ModelEquine;
 import ganymedes01.etfuturum.client.model.ModelFoal;
+import ganymedes01.etfuturum.items.ItemHorseArmor;
 import net.minecraft.client.model.ModelBase;
 import net.minecraft.client.model.ModelHorse;
 import net.minecraft.client.renderer.entity.RenderHorse;
@@ -21,7 +22,7 @@ import java.util.Map;
 public class ModernHorseRenderer extends RenderHorse {
 
 	private static final int HORSE = 0, DONKEY = 1, MULE = 2;
-	private static final int ARMOR_PASS = 0, SADDLE_PASS = 1;
+	private static final int ARMOR_PASS = 0, SADDLE_PASS = 1, ARMOR_OVERLAY_PASS = 2;
 	private static final int ARMOR_LAYER = 2;
 	private static final String PREFIX = "horse_modern_";
 	private static final String[] COLORS = {"white", "creamy", "chestnut", "brown", "black", "gray", "darkbrown"};
@@ -33,6 +34,12 @@ public class ModernHorseRenderer extends RenderHorse {
 			"textures/entity/horse/armor/horse_armor_iron.png", getTexture("armor_iron"),
 			"textures/entity/horse/armor/horse_armor_gold.png", getTexture("armor_gold"),
 			"textures/entity/horse/armor/horse_armor_diamond.png", getTexture("armor_diamond"));
+	private static final Map<ItemHorseArmor.Type, ResourceLocation> NEW_ARMOR = ImmutableMap.of(
+			ItemHorseArmor.Type.LEATHER, getTexture("armor_leather"),
+			ItemHorseArmor.Type.COPPER, getTexture("armor_copper"),
+			ItemHorseArmor.Type.NETHERITE, getTexture("armor_netherite"));
+	private static final ResourceLocation LEATHER_OVERLAY = getTexture("armor_leather_overlay");
+	private static final int ARMOR_DATA = 22;
 
 	private final ModelBase vanillaModel = mainModel;
 	private final ModelBase horseModel = ModelEquine.createHorse();
@@ -94,16 +101,26 @@ public class ModernHorseRenderer extends RenderHorse {
 		if (horse.isChild() || !isModern(horse)) {
 			return -1;
 		}
+		ItemHorseArmor.Type newArmor = ItemHorseArmor.Type.fromIndex(horse.func_110241_cb());
+		GL11.glColor3f(1, 1, 1);
 		if (pass == ARMOR_PASS) {
 			String armor = horse.getVariantTexturePaths()[ARMOR_LAYER];
 			if (armor != null) {
-				bindTexture(ARMOR.get(armor));
+				bindTexture(newArmor == null ? ARMOR.get(armor) : NEW_ARMOR.get(newArmor));
+				if (newArmor == ItemHorseArmor.Type.LEATHER) {
+					int color = horse.getDataWatcher().getWatchableObjectInt(ARMOR_DATA) >>> 8;
+					GL11.glColor3ub((byte) (color >> 16), (byte) (color >> 8), (byte) color);
+				}
 				setRenderPassModel(armorModel);
 				return 1;
 			}
 		} else if (pass == SADDLE_PASS && horse.isHorseSaddled()) {
 			bindTexture(SADDLES[horse.getHorseType()]);
 			setRenderPassModel(saddleModel);
+			return 1;
+		} else if (pass == ARMOR_OVERLAY_PASS && newArmor == ItemHorseArmor.Type.LEATHER) {
+			bindTexture(LEATHER_OVERLAY);
+			setRenderPassModel(armorModel);
 			return 1;
 		}
 		return -1;

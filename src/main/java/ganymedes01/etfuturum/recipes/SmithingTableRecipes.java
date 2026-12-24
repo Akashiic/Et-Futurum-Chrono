@@ -38,6 +38,12 @@ public class SmithingTableRecipes {
 			SmithingTableRecipes.getInstance().addRecipe(new ItemStack(ModItems.NETHERITE_LEGGINGS.get()), "ingotNetherite", new ItemStack(Items.diamond_leggings, 1, OreDictionary.WILDCARD_VALUE));
 			SmithingTableRecipes.getInstance().addRecipe(new ItemStack(ModItems.NETHERITE_BOOTS.get()), "ingotNetherite", new ItemStack(Items.diamond_boots, 1, OreDictionary.WILDCARD_VALUE));
 
+			if (ModItems.NETHERITE_SPEAR.isEnabled()) {
+				SmithingTableRecipes.getInstance().addRecipe(ModItems.NETHERITE_SPEAR.newItemStack(), "ingotNetherite", ModItems.DIAMOND_SPEAR.newItemStack(1, OreDictionary.WILDCARD_VALUE));
+			}
+			if (ModItems.NETHERITE_HORSE_ARMOR.isEnabled()) {
+				SmithingTableRecipes.getInstance().addRecipe(ModItems.NETHERITE_HORSE_ARMOR.newItemStack(), "ingotNetherite", new ItemStack(Items.diamond_horse_armor));
+			}
 			if (ModItems.NAUTILUS_ARMOR.isEnabled()) {
 				SmithingTableRecipes.getInstance().addRecipe(ModItems.NAUTILUS_ARMOR.newItemStack(1, ItemNautilusArmor.Tier.NETHERITE.ordinal()), "ingotNetherite", ModItems.NAUTILUS_ARMOR.newItemStack(1, ItemNautilusArmor.Tier.DIAMOND.ordinal()));
 			}

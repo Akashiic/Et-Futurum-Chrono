@@ -4,6 +4,7 @@ import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
+import ganymedes01.etfuturum.ModItems;
 import ganymedes01.etfuturum.blocks.BlockLightningRod;
 import ganymedes01.etfuturum.configuration.configs.ConfigEntities;
 import ganymedes01.etfuturum.spectator.SpectatorMode;
@@ -309,7 +310,7 @@ public final class UndeadHorseHandler {
 			return;
 		}
 		UndeadHorseData.get(horse).setDespawns(true);
-		zombie.setCurrentItemOrArmor(0, new ItemStack(Items.iron_sword));
+		zombie.setCurrentItemOrArmor(0, ModItems.IRON_SPEAR.isEnabled() ? ModItems.IRON_SPEAR.newItemStack() : new ItemStack(Items.iron_sword));
 		if (world.spawnEntityInWorld(horse)) {
 			zombie.mountEntity(horse);
 		}

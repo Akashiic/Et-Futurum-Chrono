@@ -6,6 +6,7 @@ import ganymedes01.etfuturum.ModItems;
 import ganymedes01.etfuturum.entities.ai.EntityAICrossbowAttack;
 import ganymedes01.etfuturum.entities.ai.EntityAIMeleeAttack;
 import ganymedes01.etfuturum.entities.ai.EntityAIMoveAway;
+import ganymedes01.etfuturum.entities.ai.EntityAISpearAttack;
 import ganymedes01.etfuturum.entities.ai.NearbyBlocks;
 import ganymedes01.etfuturum.items.ItemCrossbow;
 import ganymedes01.etfuturum.lib.Reference;
@@ -53,6 +54,7 @@ public class EntityPiglin extends EntityAbstractPiglin implements ICrossbowUser 
 	private static final AttributeModifier BABY_SPEED = new AttributeModifier("Baby speed boost", 0.2D, 1).setSaved(false);
 
 	private static final float BABY_CHANCE = 0.2F;
+	private static final int SPEAR_CHANCE = 10;
 	private static final float ARMOR_CHANCE = 0.1F;
 	private static final float DANCE_CHANCE = 0.1F;
 	private static final int PIERCING_CHANCE = 300;
@@ -132,6 +134,9 @@ public class EntityPiglin extends EntityAbstractPiglin implements ICrossbowUser 
 					return activity == Activity.FIGHT && super.shouldExecute();
 				}
 			});
+		}
+		if (ModItems.GOLDEN_SPEAR.isEnabled()) {
+			tasks.addTask(2, new EntityAISpearAttack(this, 1));
 		}
 		tasks.addTask(3, new EntityAIMeleeAttack(this, 1) {
 			@Override
@@ -332,7 +337,8 @@ public class EntityPiglin extends EntityAbstractPiglin implements ICrossbowUser 
 
 	@Override
 	protected void addRandomArmor() {
-		setCurrentItemOrArmor(0, ModItems.CROSSBOW.isEnabled() && rand.nextBoolean() ? ModItems.CROSSBOW.newItemStack() : new ItemStack(Items.golden_sword));
+		setCurrentItemOrArmor(0, ModItems.CROSSBOW.isEnabled() && rand.nextBoolean() ? ModItems.CROSSBOW.newItemStack()
+				: ModItems.GOLDEN_SPEAR.isEnabled() && rand.nextInt(SPEAR_CHANCE) == 0 ? ModItems.GOLDEN_SPEAR.newItemStack() : new ItemStack(Items.golden_sword));
 		Item[] armor = {Items.golden_boots, Items.golden_leggings, Items.golden_chestplate, Items.golden_helmet};
 		for (int i = 0; i < armor.length; i++) {
 			if (rand.nextFloat() < ARMOR_CHANCE) {
