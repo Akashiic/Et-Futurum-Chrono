@@ -2,56 +2,41 @@ package ganymedes01.etfuturum.client.renderer.entity;
 
 import ganymedes01.etfuturum.client.model.ModelRabbit;
 import ganymedes01.etfuturum.entities.EntityRabbit;
-import net.minecraft.client.renderer.entity.RenderLiving;
-import net.minecraft.entity.Entity;
-import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.ResourceLocation;
-import org.lwjgl.opengl.GL11;
 
-public class RabbitRenderer extends RenderLiving {
+public class RabbitRenderer extends AnimatedMobRenderer<EntityRabbit> {
 
-	private static final ResourceLocation BROWN = new ResourceLocation("textures/entity/rabbit/brown.png");
-	private static final ResourceLocation WHITE = new ResourceLocation("textures/entity/rabbit/white.png");
-	private static final ResourceLocation BLACK = new ResourceLocation("textures/entity/rabbit/black.png");
-	private static final ResourceLocation GOLD = new ResourceLocation("textures/entity/rabbit/gold.png");
-	private static final ResourceLocation SALT = new ResourceLocation("textures/entity/rabbit/salt.png");
-	private static final ResourceLocation WHITE_SPLOTCHED = new ResourceLocation("textures/entity/rabbit/white_splotched.png");
-	private static final ResourceLocation KILLER = new ResourceLocation("textures/entity/rabbit/caerbannog.png");
-	private static final ResourceLocation TOAST = new ResourceLocation("textures/entity/rabbit/toast.png");
+	/** By the number of the type. */
+	private static final String[] NAMES = {"brown", "white", "black", "white_splotched", "gold", "salt"};
+	private static final ResourceLocation[] TEXTURES = new ResourceLocation[NAMES.length];
+	private static final ResourceLocation[] BABY_TEXTURES = new ResourceLocation[NAMES.length];
+	private static final ResourceLocation KILLER = getTexture("rabbit_caerbannog");
+	private static final ResourceLocation BABY_KILLER = getTexture("rabbit_caerbannog_baby");
+	private static final ResourceLocation TOAST = getTexture("rabbit_toast");
+	private static final ResourceLocation BABY_TOAST = getTexture("rabbit_toast_baby");
+
+	static {
+		for (int i = 0; i < NAMES.length; i++) {
+			TEXTURES[i] = getTexture("rabbit_" + NAMES[i]);
+			BABY_TEXTURES[i] = getTexture("rabbit_" + NAMES[i] + "_baby");
+		}
+	}
 
 	public RabbitRenderer() {
-		super(new ModelRabbit(), 0.3F);
+		super(ModelRabbit.createAdult(), ModelRabbit.createBaby(), 0.3F);
 	}
 
 	@Override
-	protected void preRenderCallback(EntityLivingBase entityliving, float patialTickTime) {
-		GL11.glScalef(0.65F, 0.65F, 0.65F);
-	}
-
-	@Override
-	protected ResourceLocation getEntityTexture(Entity entity) {
-		EntityRabbit rabbit = (EntityRabbit) entity;
-		String s = EnumChatFormatting.getTextWithoutFormattingCodes(rabbit.getCommandSenderName());
-
-		if (s != null && s.equals("Toast"))
-			return TOAST;
-		switch (rabbit.getRabbitType()) {
-			case 0:
-			default:
-				return BROWN;
-			case 1:
-				return WHITE;
-			case 2:
-				return BLACK;
-			case 3:
-				return WHITE_SPLOTCHED;
-			case 4:
-				return GOLD;
-			case 5:
-				return SALT;
-			case EntityRabbit.KILLER_TYPE:
-				return KILLER;
+	protected ResourceLocation getMobTexture(EntityRabbit rabbit) {
+		boolean baby = rabbit.isChild();
+		if ("Toast".equals(EnumChatFormatting.getTextWithoutFormattingCodes(rabbit.getCommandSenderName()))) {
+			return baby ? BABY_TOAST : TOAST;
 		}
+		if (rabbit.isKiller()) {
+			return baby ? BABY_KILLER : KILLER;
+		}
+		int type = rabbit.getRabbitType();
+		return (baby ? BABY_TEXTURES : TEXTURES)[type >= 0 && type < NAMES.length ? type : 0];
 	}
 }

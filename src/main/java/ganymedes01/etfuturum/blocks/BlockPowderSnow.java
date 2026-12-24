@@ -8,6 +8,7 @@ import ganymedes01.etfuturum.client.model.quad.QuadModel;
 import ganymedes01.etfuturum.client.sound.ModSounds;
 import ganymedes01.etfuturum.entities.EntityFrostbite;
 import ganymedes01.etfuturum.entities.EntityPolarBear;
+import ganymedes01.etfuturum.entities.EntityRabbit;
 import ganymedes01.etfuturum.entities.EntitySulfurCube;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
@@ -137,7 +138,7 @@ public class BlockPowderSnow extends BlockQuadModel {
 		if (!(entity instanceof EntityLivingBase living)) {
 			return false;
 		}
-		if (entity instanceof EntityFrostbite) {
+		if (entity instanceof EntityFrostbite || entity instanceof EntityRabbit) {
 			return true;
 		}
 		ItemStack boots = living.getEquipmentInSlot(1);
