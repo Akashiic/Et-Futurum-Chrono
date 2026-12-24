@@ -40,6 +40,7 @@ import ganymedes01.etfuturum.core.utils.Logger;
 import ganymedes01.etfuturum.core.utils.Utils;
 
 import ganymedes01.etfuturum.entities.EntityArmourStand;
+import ganymedes01.etfuturum.entities.EntityAxolotl;
 import ganymedes01.etfuturum.entities.EntityBee;
 import ganymedes01.etfuturum.entities.EntityBoostingFireworkRocket;
 import ganymedes01.etfuturum.entities.EntityBogged;
@@ -532,12 +533,17 @@ public class CommonProxy implements IGuiHandler {
 
 		if (ConfigEntities.enableGlowSquids) {
 			ModEntityList.registerEntity(EntityGlowSquid.class, "glow_squid", 34, EtFuturum.instance, 80, 3, true, 0x095656, 0x85F1BC);
-			WaterSpawner.register(EntityGlowSquid.class, EntityGlowSquid::new, 5, 4, 6, 0, 30, biome -> true);
+			WaterSpawner.register(EntityGlowSquid.class, EntityGlowSquid::new, 5, 4, 6, 0, 30, false, biome -> true);
 		}
 
 		if (ConfigEntities.enableDolphins) {
 			ModEntityList.registerEntity(EntityDolphin.class, "dolphin", 35, EtFuturum.instance, 80, 3, true, 0x223B4D, 0xF9F9F9);
-			WaterSpawner.register(EntityDolphin.class, EntityDolphin::new, 2, 1, 2, 50, 63, EntityDolphin::isHome);
+			WaterSpawner.register(EntityDolphin.class, EntityDolphin::new, 2, 1, 2, 50, 63, false, EntityDolphin::isHome);
+		}
+
+		if (ConfigEntities.enableAxolotls) {
+			ModEntityList.registerEntity(EntityAxolotl.class, "axolotl", 36, EtFuturum.instance, 80, 3, true, 0xFBC1E3, 0xA62D74);
+			WaterSpawner.register(EntityAxolotl.class, EntityAxolotl::new, 5, 4, 6, 0, 62, true, biome -> true);
 		}
 
 		if (ConfigEntities.enableSniffers) {

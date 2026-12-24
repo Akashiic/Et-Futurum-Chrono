@@ -37,6 +37,7 @@ public class ConfigEntities extends ConfigBase {
 	public static boolean enableGlowSquids;
 	public static boolean enableBabySquids;
 	public static boolean enableDolphins;
+	public static boolean enableAxolotls;
 	public static boolean enableSniffers;
 	public static boolean enableHappyGhasts;
 	public static boolean enableCreakings;
@@ -94,6 +95,7 @@ public class ConfigEntities extends ConfigBase {
 		enableGlowSquids = getBoolean("enableGlowSquids", catPassive, true, "Also enables the glow ink sac, which makes the text of hanging signs glow. They spawn in dark water below y = 30.");
 		enableBabySquids = getBoolean("enableBabySquids", catPassive, true, "Some squids spawn as babies, and spawn eggs create them when they are used on squids.\nModified Classes: net.minecraft.entity.passive.EntitySquid");
 		enableDolphins = getBoolean("enableDolphins", catNeutral, true, "Dolphins live in oceans that are not cold, and make players who swim near them faster.");
+		enableAxolotls = getBoolean("enableAxolotls", catPassive, true, "They spawn in underground water with clay below it, like in lush caves. They are bred with buckets of tropical fish, or with tropical fish if the fish of this mod are disabled.");
 		enableSniffers = getBoolean("enableSniffers", catPassive, true, "They hatch from sniffer eggs, and dig up torchflower seeds and pitcher pods.");
 		enableHappyGhasts = getBoolean("enableHappyGhasts", catPassive, true, "Also enables the harnesses. They hatch from dried ghasts in water, and carry up to four players once they are grown up.");
 		enableParrots = getBoolean("enableParrots", catPassive, true, "They live in jungles, are tamed with seeds, imitate monsters and sit on the shoulders of their owner. Parrots that sit on a player stay in the data of the player while this is off.");
@@ -139,7 +141,7 @@ public class ConfigEntities extends ConfigBase {
 		enableSquidInk = getBoolean("enableSquidInk", catMisc, true, "Squid now produce a cloud of floating black ink particles when attacked.");
 
 		hasRaiders = enableVindicators || enablePillagers || enableRavagers || enableEvokers || enableIllusioners;
-		needsModernTextures = enableParrots || enableGoats || enablePandas || enablePolarBears || enableTurtles || enableFrogs || enableFish || enableDolphins || enableGlowSquids || enableBabySquids || enableSniffers || enableHappyGhasts || enableCreakings || enableStriders || enableHoglins || enablePhantoms || enableBogged || enableStray || enableHusk || hasRaiders;
+		needsModernTextures = enableParrots || enableGoats || enablePandas || enablePolarBears || enableTurtles || enableFrogs || enableFish || enableAxolotls || enableDolphins || enableGlowSquids || enableBabySquids || enableSniffers || enableHappyGhasts || enableCreakings || enableStriders || enableHoglins || enablePhantoms || enableBogged || enableStray || enableHusk || hasRaiders;
 	}
 
 }

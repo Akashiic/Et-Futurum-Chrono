@@ -1369,6 +1369,10 @@ public class EtFuturum {
 			config.addModernSoundEvents("entity.dolphin.ambient", "entity.dolphin.ambient_water", "entity.dolphin.attack", "entity.dolphin.death", "entity.dolphin.eat",
 					"entity.dolphin.hurt", "entity.dolphin.jump", "entity.dolphin.play", "entity.dolphin.splash", "entity.dolphin.swim");
 		}
+		if (ConfigEntities.enableAxolotls) {
+			config.addModernSoundEvents("entity.axolotl.attack", "entity.axolotl.death", "entity.axolotl.hurt", "entity.axolotl.idle_air", "entity.axolotl.idle_water",
+					"entity.axolotl.splash", "entity.axolotl.swim", "item.bucket.fill_axolotl", "item.bucket.empty_axolotl");
+		}
 		if (ConfigEntities.enableSniffers) {
 			config.addModernSoundEvents("entity.sniffer.death", "entity.sniffer.digging", "entity.sniffer.digging_stop", "entity.sniffer.drop_seed", "entity.sniffer.eat",
 					"entity.sniffer.happy", "entity.sniffer.hurt", "entity.sniffer.idle", "entity.sniffer.scenting", "entity.sniffer.searching",

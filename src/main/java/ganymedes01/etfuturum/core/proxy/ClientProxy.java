@@ -48,6 +48,7 @@ import ganymedes01.etfuturum.client.renderer.block.BlockStonecutterRenderer;
 import ganymedes01.etfuturum.client.renderer.block.BlockTrapDoorRenderer;
 import ganymedes01.etfuturum.client.renderer.block.BlockWaterPlantRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.ArmourStandRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.AxolotlRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.BeeRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.BoggedRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.BrownMooshroomRenderer;
@@ -129,6 +130,7 @@ import ganymedes01.etfuturum.configuration.configs.ConfigMixins;
 import ganymedes01.etfuturum.core.handlers.ClientEventHandler;
 
 import ganymedes01.etfuturum.entities.EntityArmourStand;
+import ganymedes01.etfuturum.entities.EntityAxolotl;
 import ganymedes01.etfuturum.entities.EntityBee;
 import ganymedes01.etfuturum.entities.EntityBogged;
 import ganymedes01.etfuturum.entities.EntityBrownMooshroom;
@@ -380,6 +382,7 @@ public class ClientProxy extends CommonProxy {
 		RenderingRegistry.registerEntityRenderingHandler(EntityPufferfish.class, new PufferfishRenderer());
 		RenderingRegistry.registerEntityRenderingHandler(EntityGlowSquid.class, new GlowSquidRenderer());
 		RenderingRegistry.registerEntityRenderingHandler(EntityDolphin.class, new DolphinRenderer());
+		RenderingRegistry.registerEntityRenderingHandler(EntityAxolotl.class, new AxolotlRenderer());
 		if (ConfigEntities.enableBabySquids) {
 			RenderingRegistry.registerEntityRenderingHandler(EntitySquid.class, new SquidRenderer());
 		}

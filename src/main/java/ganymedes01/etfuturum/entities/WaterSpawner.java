@@ -43,13 +43,14 @@ public final class WaterSpawner {
 	}
 
 	/**
-	 * @param limit   How many of them there can be around one player
-	 * @param lowest  The lowest height, from the bottom of the world if it is lower than 0
-	 * @param highest The highest one
+	 * @param limit    How many of them there can be around one player
+	 * @param lowest   The lowest height, from the bottom of the world if it is lower than 0
+	 * @param highest  The highest one
+	 * @param onGround If they only spawn at the bottom of the water
 	 */
 	public static void register(Class<? extends EntityLiving> type, Function<WorldServer, EntityLiving> factory, int limit, int minGroup, int maxGroup, int lowest, int highest,
-			Predicate<BiomeGenBase> biomes) {
-		ENTRIES.add(new Entry(type, factory, limit, minGroup, maxGroup, lowest, highest, biomes));
+			boolean onGround, Predicate<BiomeGenBase> biomes) {
+		ENTRIES.add(new Entry(type, factory, limit, minGroup, maxGroup, lowest, highest, onGround, biomes));
 	}
 
 	/**
@@ -145,10 +146,11 @@ public final class WaterSpawner {
 		return bottom - 1;
 	}
 
-	private static int spawnGroup(WorldServer world, Entry entry, int startX, int y, int startZ) {
+	private static int spawnGroup(WorldServer world, Entry entry, int startX, int startY, int startZ) {
 		int size = MathHelper.getRandomIntegerInRange(world.rand, entry.minGroup, entry.maxGroup);
 		int spawned = 0;
 		int x = startX;
+		int y = startY;
 		int z = startZ;
 		IEntityLivingData data = null;
 		for (int i = 0; i < size * GROUP_TRIES && spawned < size; i++) {
@@ -156,7 +158,13 @@ public final class WaterSpawner {
 				x = startX + world.rand.nextInt(SPREAD) - world.rand.nextInt(SPREAD);
 				z = startZ + world.rand.nextInt(SPREAD) - world.rand.nextInt(SPREAD);
 			}
-			if (!world.getChunkProvider().chunkExists(x >> 4, z >> 4) || !isOpenWater(world, x, y, z) || isTooClose(world, x, y, z)) {
+			if (!world.getChunkProvider().chunkExists(x >> 4, z >> 4)) {
+				continue;
+			}
+			if (entry.onGround) {
+				y = findGround(world, x, startY, z);
+			}
+			if (!isOpenWater(world, x, y, z) || isTooClose(world, x, y, z)) {
 				continue;
 			}
 			EntityLiving entity = entry.factory.apply(world);
@@ -172,6 +180,13 @@ public final class WaterSpawner {
 		return spawned;
 	}
 
+	private static int findGround(WorldServer world, int x, int y, int z) {
+		for (int i = 0; i < MAX_DROP && world.getBlock(x, y - 1, z).getMaterial() == Material.water; i++) {
+			y--;
+		}
+		return y;
+	}
+
 	private static boolean isOpenWater(WorldServer world, int x, int y, int z) {
 		Block above = world.getBlock(x, y + 1, z);
 		return world.getBlock(x, y, z).getMaterial() == Material.water && !above.isNormalCube();
@@ -184,6 +199,6 @@ public final class WaterSpawner {
 
 	@Desugar
 	private record Entry(Class<? extends EntityLiving> type, Function<WorldServer, EntityLiving> factory, int limit, int minGroup, int maxGroup, int lowest, int highest,
-			Predicate<BiomeGenBase> biomes) {
+			boolean onGround, Predicate<BiomeGenBase> biomes) {
 	}
 }

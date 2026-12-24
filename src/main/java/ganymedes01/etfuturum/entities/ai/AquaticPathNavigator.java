@@ -101,12 +101,19 @@ public class AquaticPathNavigator extends ExtendedPathNavigator {
 
 	private void checkForStuck() {
 		if (lastPosition == null || totalTicks - lastCheck > STUCK_CHECK_TICKS) {
-			if (lastPosition != null && lastPosition.squareDistanceTo(theEntity.posX, theEntity.posY, theEntity.posZ) < STUCK_DISTANCE * STUCK_DISTANCE) {
+			if (lastPosition != null && lastPosition.distanceTo(Vec3.createVectorHelper(theEntity.posX, theEntity.posY, theEntity.posZ)) < getStuckDistance()) {
 				clearPathEntity();
 			}
 			lastPosition = Vec3.createVectorHelper(theEntity.posX, theEntity.posY, theEntity.posZ);
 			lastCheck = totalTicks;
 		}
+	}
+
+	/**
+	 * @return How far the mob has to get in five seconds, or it gives up
+	 */
+	protected double getStuckDistance() {
+		return STUCK_DISTANCE;
 	}
 
 	/**

@@ -11,6 +11,7 @@ import ganymedes01.etfuturum.configuration.configs.ConfigMixins;
 import ganymedes01.etfuturum.configuration.configs.ConfigModCompat;
 import ganymedes01.etfuturum.core.utils.Utils;
 
+import ganymedes01.etfuturum.entities.EntityAxolotl;
 import ganymedes01.etfuturum.entities.EntityCod;
 import ganymedes01.etfuturum.entities.EntityPufferfish;
 import ganymedes01.etfuturum.entities.EntitySalmon;
@@ -215,6 +216,7 @@ public enum ModItems {
 	COD_BUCKET(ConfigEntities.enableFish, new ItemMobBucket(ConfigEntities.enableFish, "cod_bucket", "fish", EntityCod::new)),
 	SALMON_BUCKET(ConfigEntities.enableFish, new ItemMobBucket(ConfigEntities.enableFish, "salmon_bucket", "fish", EntitySalmon::new)),
 	TROPICAL_FISH_BUCKET(ConfigEntities.enableFish, new ItemTropicalFishBucket(ConfigEntities.enableFish)),
+	AXOLOTL_BUCKET(ConfigEntities.enableAxolotls, new ItemMobBucket(ConfigEntities.enableAxolotls, "axolotl_bucket", "axolotl", EntityAxolotl::new)),
 	PUFFERFISH_BUCKET(ConfigEntities.enableFish, new ItemMobBucket(ConfigEntities.enableFish, "pufferfish_bucket", "fish", EntityPufferfish::new)),
 	POWDER_SNOW_BUCKET(ConfigBlocksItems.enablePowderSnow, new ItemPowderSnowBucket()),
 
