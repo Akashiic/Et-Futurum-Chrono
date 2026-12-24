@@ -34,6 +34,8 @@ public class ConfigEntities extends ConfigBase {
 	public static boolean enableFrogs;
 	public static boolean enableFish;
 	public static int maxFish;
+	public static boolean enableGlowSquids;
+	public static boolean enableBabySquids;
 	public static boolean enableSniffers;
 	public static boolean enableHappyGhasts;
 	public static boolean enableCreakings;
@@ -88,6 +90,8 @@ public class ConfigEntities extends ConfigBase {
 		enableTurtles = getBoolean("enableTurtles", catPassive, true, "Also enables turtle scutes and turtle shells. They spawn on beaches, eat seagrass and lay turtle eggs, so those blocks have to be enabled as well for that.");
 		enableFrogs = getBoolean("enableFrogs", catPassive, true, "Also enables tadpoles and the bucket of tadpole. Frogs spawn in swamps, lay frogspawn, and magma cubes drop a froglight when a frog eats them, so those blocks have to be enabled as well for that.");
 		enableFish = getBoolean("enableFish", catPassive, true, "Cod that swim in oceans, salmon that swim in cold oceans and rivers, tropical fish that are more common in warm oceans, pufferfish that poison what comes near, and buckets to carry them.");
+		enableGlowSquids = getBoolean("enableGlowSquids", catPassive, true, "Also enables the glow ink sac, which makes the text of hanging signs glow. They spawn in dark water below y = 30.");
+		enableBabySquids = getBoolean("enableBabySquids", catPassive, true, "Some squids spawn as babies, and spawn eggs create them when they are used on squids.\nModified Classes: net.minecraft.entity.passive.EntitySquid");
 		enableSniffers = getBoolean("enableSniffers", catPassive, true, "They hatch from sniffer eggs, and dig up torchflower seeds and pitcher pods.");
 		enableHappyGhasts = getBoolean("enableHappyGhasts", catPassive, true, "Also enables the harnesses. They hatch from dried ghasts in water, and carry up to four players once they are grown up.");
 		enableParrots = getBoolean("enableParrots", catPassive, true, "They live in jungles, are tamed with seeds, imitate monsters and sit on the shoulders of their owner. Parrots that sit on a player stay in the data of the player while this is off.");
@@ -133,7 +137,7 @@ public class ConfigEntities extends ConfigBase {
 		enableSquidInk = getBoolean("enableSquidInk", catMisc, true, "Squid now produce a cloud of floating black ink particles when attacked.");
 
 		hasRaiders = enableVindicators || enablePillagers || enableRavagers || enableEvokers || enableIllusioners;
-		needsModernTextures = enableParrots || enableGoats || enablePandas || enablePolarBears || enableTurtles || enableFrogs || enableFish || enableSniffers || enableHappyGhasts || enableCreakings || enableStriders || enableHoglins || enablePhantoms || enableBogged || enableStray || enableHusk || hasRaiders;
+		needsModernTextures = enableParrots || enableGoats || enablePandas || enablePolarBears || enableTurtles || enableFrogs || enableFish || enableGlowSquids || enableBabySquids || enableSniffers || enableHappyGhasts || enableCreakings || enableStriders || enableHoglins || enablePhantoms || enableBogged || enableStray || enableHusk || hasRaiders;
 	}
 
 }

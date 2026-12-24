@@ -72,6 +72,7 @@ import ganymedes01.etfuturum.entities.EntityTippedArrowSkeleton;
 import ganymedes01.etfuturum.entities.EntityRaider;
 import ganymedes01.etfuturum.entities.EntityZombieVillager;
 import ganymedes01.etfuturum.entities.LavaSpawner;
+import ganymedes01.etfuturum.entities.WaterSpawner;
 import ganymedes01.etfuturum.entities.MobConversion;
 import ganymedes01.etfuturum.entities.ai.EntityAICustomAvoidEntity;
 import ganymedes01.etfuturum.entities.ai.EntityAIOpenCustomDoor;
@@ -2220,6 +2221,9 @@ public class ServerEventHandler {
 	@SubscribeEvent
 	@SuppressWarnings("unchecked")
 	public void onPostWorldTick(TickEvent.WorldTickEvent e) {
+		if (e.phase == TickEvent.Phase.END && e.world instanceof WorldServer world) {
+			WaterSpawner.tick(world);
+		}
 		if (ConfigEntities.enableStriders && e.phase == TickEvent.Phase.END && e.world instanceof WorldServer world) {
 			LavaSpawner.tick(world);
 		}

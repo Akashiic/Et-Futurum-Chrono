@@ -52,6 +52,7 @@ import ganymedes01.etfuturum.entities.EntityEndermite;
 import ganymedes01.etfuturum.entities.EntityFallingDripstone;
 import ganymedes01.etfuturum.entities.EntityFox;
 import ganymedes01.etfuturum.entities.EntityFrog;
+import ganymedes01.etfuturum.entities.EntityGlowSquid;
 import ganymedes01.etfuturum.entities.EntityHappyGhast;
 import ganymedes01.etfuturum.entities.EntityHappyGhastSeat;
 import ganymedes01.etfuturum.entities.EntityHoglin;
@@ -92,6 +93,7 @@ import ganymedes01.etfuturum.entities.EntityZoglin;
 import ganymedes01.etfuturum.entities.EntityVindicator;
 import ganymedes01.etfuturum.entities.EntityZombieVillager;
 import ganymedes01.etfuturum.entities.ModEntityList;
+import ganymedes01.etfuturum.entities.WaterSpawner;
 import ganymedes01.etfuturum.inventory.ContainerAnvil;
 import ganymedes01.etfuturum.inventory.ContainerBlastFurnace;
 import ganymedes01.etfuturum.inventory.ContainerChestGeneric;
@@ -525,6 +527,11 @@ public class CommonProxy implements IGuiHandler {
 			ModEntityList.registerEntity(EntityTropicalFish.class, "tropical_fish", 32, EtFuturum.instance, 64, 3, true, 0xEF6915, 0xFFF9EF);
 			ModEntityList.registerEntity(EntityPufferfish.class, "pufferfish", 33, EtFuturum.instance, 64, 3, true, 0xF6B201, 0x37C3F2);
 			FishSpawnHandler.INSTANCE.register();
+		}
+
+		if (ConfigEntities.enableGlowSquids) {
+			ModEntityList.registerEntity(EntityGlowSquid.class, "glow_squid", 34, EtFuturum.instance, 80, 3, true, 0x095656, 0x85F1BC);
+			WaterSpawner.register(EntityGlowSquid.class, EntityGlowSquid::new, 5, 4, 6, 0, 30, biome -> true);
 		}
 
 		if (ConfigEntities.enableSniffers) {

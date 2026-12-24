@@ -99,6 +99,7 @@ public enum ModItems {
 	WARPED_FUNGUS_ON_A_STICK(ConfigEntities.enableStriders, new ItemFungusOnAStick()),
 	GOAT_HORN(ConfigEntities.enableGoats, new ItemGoatHorn()),
 	TURTLE_SCUTE(ConfigEntities.enableTurtles, new BaseItem("turtle_scute")),
+	GLOW_INK_SAC(ConfigEntities.enableGlowSquids, new BaseItem("glow_ink_sac")),
 	PHANTOM_MEMBRANE(ConfigEntities.enablePhantoms, new BaseItem("phantom_membrane").setPotionEffect(PotionSlowFalling.INGREDIENT)),
 	NETHERITE_HELMET(ConfigBlocksItems.enableNetherite, new ItemEFRArmour(ModMaterials.NETHERITE_ARMOUR, 0, ConfigBlocksItems.netheriteHelmetDurability)),
 	NETHERITE_CHESTPLATE(ConfigBlocksItems.enableNetherite, new ItemEFRArmour(ModMaterials.NETHERITE_ARMOUR, 1, ConfigBlocksItems.netheriteChestplateDurability)),

@@ -239,6 +239,14 @@ public class CustomParticles {
 		return spawnParticle(world, particle);
 	}
 
+	public static EntityFX spawnGlow(World world, double x, double y, double z) {
+		return spawnParticle(world, new GlowSquidFX(world, x, y, z));
+	}
+
+	public static EntityFX spawnGlowInk(World world, double x, double y, double z, double mX, double mY, double mZ) {
+		return spawnParticle(world, new GlowInkFX(world, x, y, z, mX, mY, mZ));
+	}
+
 	public static EntityFX spawnFirefly(World world, double x, double y, double z) {
 		return spawnParticle(world, new FireflyFX(world, x, y, z));
 	}

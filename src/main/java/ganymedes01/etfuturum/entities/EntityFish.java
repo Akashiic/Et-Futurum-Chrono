@@ -165,15 +165,7 @@ public abstract class EntityFish extends EntityCreature implements IAnimals, IBu
 	public void onEntityUpdate() {
 		int air = getAir();
 		super.onEntityUpdate();
-		if (!isEntityAlive() || isInWater()) {
-			setAir(FULL_AIR);
-			return;
-		}
-		setAir(--air);
-		if (air <= -20) {
-			setAir(0);
-			attackEntityFrom(DamageSource.drown, 2);
-		}
+		AquaticMovement.updateAir(this, air, FULL_AIR, isInWater(), DamageSource.drown);
 	}
 
 	@Override

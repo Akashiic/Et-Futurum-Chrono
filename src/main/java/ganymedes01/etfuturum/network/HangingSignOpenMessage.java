@@ -17,6 +17,7 @@ public class HangingSignOpenMessage implements IMessage {
 	public int side;
 	public int wood;
 	public int color;
+	public boolean glowing;
 	public final String[] lines = new String[TileEntityHangingSign.LINES];
 
 	public HangingSignOpenMessage() {
@@ -29,6 +30,7 @@ public class HangingSignOpenMessage implements IMessage {
 		this.side = side;
 		wood = ((BlockHangingSign) sign.getBlockType()).getWood().ordinal();
 		color = sign.getColor(side);
+		glowing = sign.isGlowing(side);
 		System.arraycopy(sign.getText(side), 0, lines, 0, lines.length);
 	}
 
@@ -40,6 +42,7 @@ public class HangingSignOpenMessage implements IMessage {
 		side = buf.readByte();
 		wood = buf.readByte();
 		color = buf.readByte();
+		glowing = buf.readBoolean();
 		for (int i = 0; i < lines.length; i++) {
 			lines[i] = ByteBufUtils.readUTF8String(buf);
 		}
@@ -53,6 +56,7 @@ public class HangingSignOpenMessage implements IMessage {
 		buf.writeByte(side);
 		buf.writeByte(wood);
 		buf.writeByte(color);
+		buf.writeBoolean(glowing);
 		for (String line : lines) {
 			ByteBufUtils.writeUTF8String(buf, line);
 		}

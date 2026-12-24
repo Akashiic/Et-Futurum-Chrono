@@ -3,6 +3,7 @@ package ganymedes01.etfuturum.entities.ai;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.EntityCreature;
 import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.util.DamageSource;
 import net.minecraft.util.MathHelper;
 import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
@@ -62,6 +63,25 @@ public final class AquaticMovement {
 		entity.onGround = false;
 		entity.isAirBorne = true;
 		return true;
+	}
+
+	/**
+	 * Lets a mob that breathes water lose its air on land. Call it after onEntityUpdate, which fills it up again.
+	 *
+	 * @param air    How much air it had before
+	 * @param isWet  If the mob gets its air back
+	 * @param damage What hurts the mob once it has no air left
+	 */
+	public static void updateAir(EntityLivingBase entity, int air, int fullAir, boolean isWet, DamageSource damage) {
+		if (!entity.isEntityAlive() || isWet) {
+			entity.setAir(fullAir);
+			return;
+		}
+		entity.setAir(--air);
+		if (air <= -20) {
+			entity.setAir(0);
+			entity.attackEntityFrom(damage, 2);
+		}
 	}
 
 	/**
