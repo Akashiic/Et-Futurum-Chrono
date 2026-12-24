@@ -10,6 +10,7 @@ import ganymedes01.etfuturum.mixins.early.glowing.PotionAccessor;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Gui;
 import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.attributes.BaseAttributeMap;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.network.play.server.S1DPacketEntityEffect;
@@ -75,6 +76,14 @@ public class ModPotions extends Potion {
 		if (ConfigEntities.enableFrostbites) {
 			freezing = new PotionFreezing("freezing", ConfigEnchantsPotions.freezingID);
 		}
+	}
+
+	/**
+	 * Replaces the modifiers of vanilla, they have the same IDs so that the ones that were saved go away.
+	 */
+	public static void updateStrength() {
+		Potion.damageBoost.func_111184_a(SharedMonsterAttributes.attackDamage, "648D7064-6A60-4F59-8ABE-C2C23A6DD7A9", 3, 0);
+		Potion.weakness.func_111184_a(SharedMonsterAttributes.attackDamage, "22653B89-116E-49DC-9B6B-9971489B5BE5", -4, 0);
 	}
 
 	/**

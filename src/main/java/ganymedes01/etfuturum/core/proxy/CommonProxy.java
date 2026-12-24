@@ -25,6 +25,7 @@ import ganymedes01.etfuturum.client.gui.inventory.GuiSmithingTable;
 import ganymedes01.etfuturum.client.gui.inventory.GuiSmoker;
 import ganymedes01.etfuturum.configuration.configs.ConfigBlocksItems;
 import ganymedes01.etfuturum.configuration.configs.ConfigEntities;
+import ganymedes01.etfuturum.configuration.configs.ConfigMechanics;
 import ganymedes01.etfuturum.configuration.configs.ConfigMixins;
 import ganymedes01.etfuturum.configuration.configs.ConfigTweaks;
 import ganymedes01.etfuturum.configuration.configs.ConfigWorld;
@@ -41,6 +42,7 @@ import ganymedes01.etfuturum.core.handlers.PiglinEventHandler;
 import ganymedes01.etfuturum.core.handlers.RespawnEventHandler;
 import ganymedes01.etfuturum.core.handlers.SculkEventHandler;
 import ganymedes01.etfuturum.core.handlers.ServerEventHandler;
+import ganymedes01.etfuturum.core.handlers.SweepAttackHandler;
 import ganymedes01.etfuturum.core.handlers.TotemEventHandler;
 import ganymedes01.etfuturum.core.handlers.TridentEventHandler;
 import ganymedes01.etfuturum.core.handlers.UndeadHorseHandler;
@@ -280,6 +282,9 @@ public class CommonProxy implements IGuiHandler {
 		}
 		if (ModItems.MACE.isEnabled()) {
 			MinecraftForge.EVENT_BUS.register(MaceEventHandler.INSTANCE);
+		}
+		if (ConfigMechanics.enableSweepAttack) {
+			MinecraftForge.EVENT_BUS.register(SweepAttackHandler.INSTANCE);
 		}
 		if (ConfigEntities.enableBreezes || ModItems.MACE.isEnabled()) {
 			MinecraftForge.EVENT_BUS.register(FallImpulseHandler.INSTANCE);

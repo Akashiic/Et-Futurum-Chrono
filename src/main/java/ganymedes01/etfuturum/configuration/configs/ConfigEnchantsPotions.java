@@ -19,6 +19,7 @@ public class ConfigEnchantsPotions extends ConfigBase {
 	public static boolean enableDensity;
 	public static boolean enableBreach;
 	public static boolean enableWindBurst;
+	public static boolean enableSweepingEdge;
 	public static int mendingID;
 	public static int frostWalkerID;
 	public static int swiftSneakID;
@@ -32,6 +33,7 @@ public class ConfigEnchantsPotions extends ConfigBase {
 	public static int densityID;
 	public static int breachID;
 	public static int windBurstID;
+	public static int sweepingEdgeID;
 	public static boolean modernEffectColors;
 	public static int levitationID;
 	public static int conduitPowerID;
@@ -86,6 +88,8 @@ public class ConfigEnchantsPotions extends ConfigBase {
 		breachID = getInt("breachID", catEnchants, getDefaultEnchantmentID(240), 0, Short.MAX_VALUE, "");
 		enableWindBurst = getBoolean("windBurst", catEnchants, true, "Only used if maces are enabled.");
 		windBurstID = getInt("windBurstID", catEnchants, getDefaultEnchantmentID(241), 0, Short.MAX_VALUE, "");
+		enableSweepingEdge = getBoolean("sweepingEdge", catEnchants, true, "Only used if sweep attacks are enabled.");
+		sweepingEdgeID = getInt("sweepingEdgeID", catEnchants, getDefaultEnchantmentID(247), 0, Short.MAX_VALUE, "");
 
 		//potions
 		modernEffectColors = getBoolean("modernEffectColors", catPotions, true, "Potion effects have the colors of newer versions, and the particles around someone with many effects show one of them at a time instead of a mix. Trial omen and freezing have particles of their own.");

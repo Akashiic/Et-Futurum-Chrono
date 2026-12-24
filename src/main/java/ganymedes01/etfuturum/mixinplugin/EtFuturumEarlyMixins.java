@@ -10,6 +10,7 @@ import ganymedes01.etfuturum.configuration.configs.ConfigEnchantsPotions;
 import ganymedes01.etfuturum.configuration.configs.ConfigEntities;
 import ganymedes01.etfuturum.configuration.configs.ConfigExperiments;
 import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
+import ganymedes01.etfuturum.configuration.configs.ConfigMechanics;
 import ganymedes01.etfuturum.configuration.configs.ConfigMixins;
 import ganymedes01.etfuturum.configuration.configs.ConfigSounds;
 import ganymedes01.etfuturum.configuration.configs.ConfigTweaks;
@@ -354,6 +355,14 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 
 		if (ConfigBlocksItems.enableMace) {
 			mixins.add("mace.MixinEnchantment");
+		}
+
+		if (ConfigMechanics.enableModernStrength) {
+			mixins.add("combat.MixinPotionAttackDamage");
+		}
+
+		if (ConfigMechanics.enableSweepAttack) {
+			mixins.add("combat.MixinEntityPlayer");
 		}
 
 		if (side == MixinEnvironment.Side.CLIENT) {
