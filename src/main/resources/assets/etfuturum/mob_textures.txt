@@ -189,6 +189,7 @@ entity/drowned_baby = entity/zombie/drowned_baby
 entity/drowned_overlay = entity/zombie/drowned_outer_layer
 entity/drowned_baby_overlay = entity/zombie/drowned_outer_layer_baby
 entity/guardian = entity/guardian/guardian
+entity/guardian_elder = entity/guardian/guardian_elder
 entity/guardian_beam = entity/guardian/guardian_beam
 entity/evoker = entity/illager/evoker
 entity/evoker_fangs = entity/illager/evoker_fangs

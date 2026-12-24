@@ -26,6 +26,8 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Items;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.util.ChunkCoordinates;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.EntityDamageSourceIndirect;
 import net.minecraft.util.MathHelper;
@@ -120,6 +122,24 @@ public class EntityGuardian extends EntityMob {
 	 */
 	protected int getSwimInterval() {
 		return 80;
+	}
+
+	@Override
+	public void writeEntityToNBT(NBTTagCompound nbt) {
+		super.writeEntityToNBT(nbt);
+		if (hasHome()) {
+			ChunkCoordinates home = getHomePosition();
+			nbt.setIntArray("HomePos", new int[]{home.posX, home.posY, home.posZ, (int) func_110174_bM/*getMaximumHomeDistance*/()});
+		}
+	}
+
+	@Override
+	public void readEntityFromNBT(NBTTagCompound nbt) {
+		super.readEntityFromNBT(nbt);
+		int[] home = nbt.getIntArray("HomePos");
+		if (home.length == 4) {
+			setHomeArea(home[0], home[1], home[2], home[3]);
+		}
 	}
 
 	/**

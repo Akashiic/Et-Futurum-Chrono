@@ -88,6 +88,8 @@ import ganymedes01.etfuturum.network.BoatMoveHandler;
 import ganymedes01.etfuturum.network.BoatMoveMessage;
 import ganymedes01.etfuturum.network.ChestBoatOpenInventoryHandler;
 import ganymedes01.etfuturum.network.ChestBoatOpenInventoryMessage;
+import ganymedes01.etfuturum.network.ElderGuardianCurseHandler;
+import ganymedes01.etfuturum.network.ElderGuardianCurseMessage;
 import ganymedes01.etfuturum.network.HangingSignOpenHandler;
 import ganymedes01.etfuturum.network.HangingSignOpenMessage;
 import ganymedes01.etfuturum.network.HangingSignUpdateHandler;
@@ -351,6 +353,7 @@ public class EtFuturum {
 		networkWrapper.registerMessage(ShoulderParrotsHandler.class, ShoulderParrotsMessage.class, 15, Side.CLIENT);
 		networkWrapper.registerMessage(SonicBoomHandler.class, SonicBoomMessage.class, 16, Side.CLIENT);
 		networkWrapper.registerMessage(SpinAttackHandler.class, SpinAttackMessage.class, 20, Side.CLIENT);
+		networkWrapper.registerMessage(ElderGuardianCurseHandler.class, ElderGuardianCurseMessage.class, 21, Side.CLIENT);
 
 		if (!Reference.SNAPSHOT_BUILD && !Reference.DEV_ENVIRONMENT) {
 			MCLibModules.updateCheckAPI.submitModTask(MOD_ID, Reference.VERSION_NUMBER, Reference.VERSION_URL);
@@ -1456,6 +1459,8 @@ public class EtFuturum {
 		if (ConfigEntities.enableGuardians) {
 			config.addModernSoundEvents("entity.guardian.ambient", "entity.guardian.ambient_land", "entity.guardian.attack", "entity.guardian.death", "entity.guardian.death_land",
 					"entity.guardian.flop", "entity.guardian.hurt", "entity.guardian.hurt_land");
+			config.addModernSoundEvents("entity.elder_guardian.ambient", "entity.elder_guardian.ambient_land", "entity.elder_guardian.curse", "entity.elder_guardian.death",
+					"entity.elder_guardian.death_land", "entity.elder_guardian.flop", "entity.elder_guardian.hurt", "entity.elder_guardian.hurt_land");
 		}
 		if (ConfigEntities.enablePhantoms) {
 			config.addModernSoundEvents("entity.phantom.ambient", "entity.phantom.bite", "entity.phantom.death", "entity.phantom.flap", "entity.phantom.hurt", "entity.phantom.swoop");

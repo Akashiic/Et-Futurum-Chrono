@@ -54,6 +54,7 @@ import ganymedes01.etfuturum.entities.EntityCrossbowFirework;
 import ganymedes01.etfuturum.entities.EntityCreaking;
 import ganymedes01.etfuturum.entities.EntityDolphin;
 import ganymedes01.etfuturum.entities.EntityDrowned;
+import ganymedes01.etfuturum.entities.EntityElderGuardian;
 import ganymedes01.etfuturum.entities.EntityEndermite;
 import ganymedes01.etfuturum.entities.EntityFallingDripstone;
 import ganymedes01.etfuturum.entities.EntityFox;
@@ -655,6 +656,7 @@ public class CommonProxy implements IGuiHandler {
 
 		if (ConfigEntities.enableGuardians) {
 			ModEntityList.registerEntity(EntityGuardian.class, "guardian", 45, EtFuturum.instance, 80, 3, true, 0x5A8272, 0xF17D30);
+			ModEntityList.registerEntity(EntityElderGuardian.class, "elder_guardian", 46, EtFuturum.instance, 80, 3, true, 0xCECCBA, 0x747693);
 		}
 
 		if (ConfigEntities.enableHoglins) {
