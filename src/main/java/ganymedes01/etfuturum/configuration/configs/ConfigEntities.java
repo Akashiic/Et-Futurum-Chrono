@@ -56,6 +56,7 @@ public class ConfigEntities extends ConfigBase {
 	public static boolean enableEvokers;
 	public static boolean enableIllusioners;
 	public static boolean enableBogged;
+	public static boolean enableParched;
 	public static boolean enableDrowned;
 	public static boolean enableGuardians;
 	public static boolean enableHoglins;
@@ -156,6 +157,7 @@ public class ConfigEntities extends ConfigBase {
 		enableEvokers = getBoolean("enableEvokers", catHostile, true, "Also enables vexes and evoker fangs. Illagers that only live in structures, so without a mod that generates those they need a spawn egg, a spawner or a command.");
 		enableIllusioners = getBoolean("enableIllusioners", catHostile, true, "Illagers with a bow that turn invisible and show images of themselves. Newer versions don't spawn them either, only spawn eggs, spawners and commands do.");
 		enableBogged = getBoolean("enableBogged", catHostile, true, "Skeletons with mushrooms and poisonous arrows, which spawn in swamps");
+		enableParched = getBoolean("enableParched", catHostile, true, "The skeletons of the desert. They spawn on the surface, don't burn in the sun, and their arrows give weakness.");
 		enableDrowned = getBoolean("enableDrowned", catHostile, true, "Zombies that live in oceans and rivers, some of them throw tridents. Zombies sink in water and turn into them if they stay under it for a while.");
 		enableGuardians = getBoolean("enableGuardians", catHostile, true, "Fish that shoot with a beam, and their elders. They only live in ocean monuments, which don't have them yet, so they need a spawn egg, a spawner or a command.");
 		enableVindicators = getBoolean("enableVindicators", catHostile, true, "Illagers that attack players, villagers and iron golems with an axe. They don't spawn by themselves, only from spawn eggs, spawners, commands and structures of other mods.");
@@ -178,7 +180,7 @@ public class ConfigEntities extends ConfigBase {
 
 		hasLlamas = enableLlamas || enableWanderingTraders;
 		hasRaiders = enableVindicators || enablePillagers || enableRavagers || enableEvokers || enableIllusioners;
-		needsModernTextures = enableAllays || enableArmadillos || enableCats || hasLlamas || enableParrots || enableGoats || enablePandas || enablePolarBears || enableTurtles || enableFrogs || enableFish || enableAxolotls || enableDolphins || enableGlowSquids || enableBabySquids || enableSniffers || enableHappyGhasts || enableCreakings || enableStriders || enableHoglins || enablePiglins || enableZombifiedPiglinLook || enablePhantoms || enableWardens || enableBreezes || enableEndermite || enableBogged || enableDrowned || enableGuardians || enableStray || enableHusk || hasRaiders || enableCamels;
+		needsModernTextures = enableAllays || enableArmadillos || enableCats || hasLlamas || enableParrots || enableGoats || enablePandas || enablePolarBears || enableTurtles || enableFrogs || enableFish || enableAxolotls || enableDolphins || enableGlowSquids || enableBabySquids || enableSniffers || enableHappyGhasts || enableCreakings || enableStriders || enableHoglins || enablePiglins || enableZombifiedPiglinLook || enablePhantoms || enableWardens || enableBreezes || enableEndermite || enableBogged || enableDrowned || enableGuardians || enableStray || enableHusk || hasRaiders || enableCamels || enableParched;
 	}
 
 }

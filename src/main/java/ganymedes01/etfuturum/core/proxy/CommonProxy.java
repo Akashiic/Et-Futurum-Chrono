@@ -109,6 +109,7 @@ import ganymedes01.etfuturum.entities.EntityEvoker;
 import ganymedes01.etfuturum.entities.EntityEvokerFangs;
 import ganymedes01.etfuturum.entities.EntityIllusioner;
 import ganymedes01.etfuturum.entities.EntityMobSeat;
+import ganymedes01.etfuturum.entities.EntityParched;
 import ganymedes01.etfuturum.entities.EntityVex;
 import ganymedes01.etfuturum.entities.EntityWarden;
 import ganymedes01.etfuturum.entities.EntityWanderingTrader;
@@ -567,9 +568,8 @@ public class CommonProxy implements IGuiHandler {
 		}
 
 		if (ConfigEntities.enableCamels) {
-			BiomeGenBase[] deserts = Arrays.stream(BiomeDictionary.getBiomesForType(Type.SANDY)).filter(CamelSpawner::isDesert).toArray(BiomeGenBase[]::new);
 			ModEntityList.registerEntity(EntityCamel.class, "camel", 83, EtFuturum.instance, 160, 3, true, 0xFCC369, 0xCB9337);
-			EntityRegistry.addSpawn(EntityCamel.class, 1, 1, 1, EnumCreatureType.creature, deserts);
+			EntityRegistry.addSpawn(EntityCamel.class, 1, 1, 1, EnumCreatureType.creature, getDeserts());
 			FMLCommonHandler.instance().bus().register(CamelSpawner.INSTANCE);
 		}
 
@@ -684,6 +684,11 @@ public class CommonProxy implements IGuiHandler {
 			ModEntityList.registerEntity(EntityIllusioner.class, "illusioner", 76, EtFuturum.instance, 80, 3, true, 0x135A97, 0x9C9C9C);
 		}
 
+		if (ConfigEntities.enableParched) {
+			ModEntityList.registerEntity(EntityParched.class, "parched", 62, EtFuturum.instance, 80, 3, true, 0xAA9F7E, 0xDCD0A3);
+			EntityRegistry.addSpawn(EntityParched.class, 50, 4, 4, EnumCreatureType.monster, getDeserts());
+		}
+
 		if (ConfigEntities.enableBogged) {
 			ModEntityList.registerEntity(EntityBogged.class, "bogged", 61, EtFuturum.instance, 80, 3, true, 0x8A9C72, 0x314D1B);
 			EntityRegistry.addSpawn(EntityBogged.class, 30, 4, 4, EnumCreatureType.monster, BiomeDictionary.getBiomesForType(Type.SWAMP));
@@ -753,6 +758,10 @@ public class CommonProxy implements IGuiHandler {
 	/**
 	 * @return These biomes and their rare variants, as far as they exist
 	 */
+	private static BiomeGenBase[] getDeserts() {
+		return Arrays.stream(BiomeDictionary.getBiomesForType(Type.SANDY)).filter(CamelSpawner::isDesert).toArray(BiomeGenBase[]::new);
+	}
+
 	private static BiomeGenBase[] withMutations(BiomeGenBase... biomes) {
 		return Arrays.stream(biomes).flatMap(biome -> Stream.of(biome, BiomeGenBase.getBiomeGenArray()[biome.biomeID + 128])).filter(Objects::nonNull).toArray(BiomeGenBase[]::new);
 	}

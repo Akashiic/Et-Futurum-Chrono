@@ -3021,6 +3021,7 @@ subtitle.entity.creaking.spawn=Creaking manifests
 subtitle.entity.creaking.sway=Creaking is hit
 subtitle.entity.creaking.twitch=Creaking twitches
 subtitle.entity.creaking.unfreeze=Creaking moves
+entity.etfuturum.parched.name=Parched
 entity.etfuturum.bogged.name=Bogged
 subtitle.entity.bogged.ambient=Bogged rattles
 subtitle.entity.bogged.death=Bogged dies

@@ -107,6 +107,7 @@ import ganymedes01.etfuturum.client.renderer.entity.TropicalFishRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.TurtleRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.EvokerFangsRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.IllusionerRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.ParchedRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.VexRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.WanderingTraderRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.VillagerZombieRenderer;
@@ -204,6 +205,7 @@ import ganymedes01.etfuturum.entities.EntityTurtle;
 import ganymedes01.etfuturum.entities.EntityEvoker;
 import ganymedes01.etfuturum.entities.EntityEvokerFangs;
 import ganymedes01.etfuturum.entities.EntityIllusioner;
+import ganymedes01.etfuturum.entities.EntityParched;
 import ganymedes01.etfuturum.entities.EntityVex;
 import ganymedes01.etfuturum.entities.EntityWarden;
 import ganymedes01.etfuturum.entities.EntityWanderingTrader;
@@ -465,6 +467,7 @@ public class ClientProxy extends CommonProxy {
 		RenderingRegistry.registerEntityRenderingHandler(EntityEvoker.class, new IllagerRenderer<EntityEvoker>("evoker"));
 		RenderingRegistry.registerEntityRenderingHandler(EntityEvokerFangs.class, new EvokerFangsRenderer());
 		RenderingRegistry.registerEntityRenderingHandler(EntityIllusioner.class, new IllusionerRenderer());
+		RenderingRegistry.registerEntityRenderingHandler(EntityParched.class, new ParchedRenderer());
 		RenderingRegistry.registerEntityRenderingHandler(EntityBogged.class, new BoggedRenderer());
 		RenderingRegistry.registerEntityRenderingHandler(EntityDrowned.class, new DrownedRenderer());
 		if (ConfigEntities.enableDrowned) {

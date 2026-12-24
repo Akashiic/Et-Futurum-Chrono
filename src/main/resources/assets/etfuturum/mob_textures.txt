@@ -196,6 +196,7 @@ entity/endermite = entity/endermite/endermite
 entity/husk = entity/zombie/husk
 entity/stray = entity/skeleton/stray
 entity/stray_overlay = entity/skeleton/stray_overlay
+entity/parched = entity/skeleton/parched
 entity/bogged = entity/skeleton/bogged
 entity/bogged_overlay = entity/skeleton/bogged_overlay
 entity/drowned = entity/zombie/drowned

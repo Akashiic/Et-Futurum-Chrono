@@ -1471,6 +1471,9 @@ public class EtFuturum {
 		if (ConfigEntities.enableBogged) {
 			config.addModernSoundEvents("entity.bogged.ambient", "entity.bogged.death", "entity.bogged.hurt", "entity.bogged.shear", "entity.bogged.step");
 		}
+		if (ConfigEntities.enableParched) {
+			config.addModernSoundEvents("entity.parched.ambient", "entity.parched.death", "entity.parched.hurt", "entity.parched.step");
+		}
 		if (ConfigEntities.enableDrowned) {
 			config.addModernSoundEvents("entity.drowned.ambient", "entity.drowned.ambient_water", "entity.drowned.converted_to_zombie", "entity.drowned.death",
 					"entity.drowned.death_water", "entity.drowned.hurt", "entity.drowned.hurt_water", "entity.drowned.shoot", "entity.drowned.step", "entity.drowned.swim",

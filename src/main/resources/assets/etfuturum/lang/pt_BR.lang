@@ -1534,6 +1534,7 @@ subtitle.entity.creaking.spawn=Rangente se manifesta
 subtitle.entity.creaking.sway=Rangente atacado
 subtitle.entity.creaking.twitch=Rangente se contrai
 subtitle.entity.creaking.unfreeze=Rangente se move
+entity.etfuturum.parched.name=Ressecado
 entity.etfuturum.bogged.name=Pantanoso
 subtitle.entity.bogged.ambient=Pantanoso chacoalha
 subtitle.entity.bogged.death=Pantanoso morre
