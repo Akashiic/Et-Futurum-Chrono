@@ -86,6 +86,7 @@ entity/zoglin_adult = entity/hoglin/zoglin
 entity/zoglin_baby = entity/hoglin/zoglin_baby
 entity/piglin_adult = entity/piglin/piglin
 entity/piglin_baby = entity/piglin/piglin_baby
+entity/piglin_brute = entity/piglin/piglin_brute
 entity/happy_ghast = entity/ghast/happy_ghast
 entity/happy_ghast_baby = entity/ghast/happy_ghast_baby
 entity/happy_ghast_white_harness = entity/equipment/happy_ghast_body/white_harness

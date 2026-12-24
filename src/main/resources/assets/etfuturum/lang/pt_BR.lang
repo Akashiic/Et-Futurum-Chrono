@@ -1418,6 +1418,7 @@ item.etfuturum.warped_fungus_on_a_stick.name=Vara com Fungo Distorcido
 entity.etfuturum.hoglin.name=Hoglin
 entity.etfuturum.vindicator.name=Vindicador
 entity.etfuturum.piglin.name=Piglin
+entity.etfuturum.piglin_brute.name=Piglin Bárbaro
 entity.etfuturum.pillager.name=Saqueador
 entity.etfuturum.ravager.name=Devastador
 entity.etfuturum.zoglin.name=Zoglin

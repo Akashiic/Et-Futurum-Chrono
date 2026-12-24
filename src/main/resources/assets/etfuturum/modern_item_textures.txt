@@ -261,6 +261,7 @@ ocelot_spawn_egg = ocelot_spawn_egg
 phantom_spawn_egg = phantom_spawn_egg
 pig_spawn_egg = pig_spawn_egg
 piglin_spawn_egg = piglin_spawn_egg
+piglin_brute_spawn_egg = piglin_brute_spawn_egg
 rabbit_spawn_egg = rabbit_spawn_egg
 sheep_spawn_egg = sheep_spawn_egg
 shulker_spawn_egg = shulker_spawn_egg

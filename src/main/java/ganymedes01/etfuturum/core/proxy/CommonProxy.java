@@ -72,6 +72,7 @@ import ganymedes01.etfuturum.entities.EntityPanda;
 import ganymedes01.etfuturum.entities.EntityParrot;
 import ganymedes01.etfuturum.entities.EntityPhantom;
 import ganymedes01.etfuturum.entities.EntityPiglin;
+import ganymedes01.etfuturum.entities.EntityPiglinBrute;
 import ganymedes01.etfuturum.entities.EntityPillager;
 import ganymedes01.etfuturum.entities.EntityPlacedEndCrystal;
 import ganymedes01.etfuturum.entities.EntityPolarBear;
@@ -618,6 +619,7 @@ public class CommonProxy implements IGuiHandler {
 
 		if (ConfigEntities.enablePiglins) {
 			ModEntityList.registerEntity(EntityPiglin.class, "piglin", 53, EtFuturum.instance, 80, 3, true, 0x995F40, 0xF9F3A4);
+			ModEntityList.registerEntity(EntityPiglinBrute.class, "piglin_brute", 54, EtFuturum.instance, 80, 3, true, 0x592A10, 0xF9F3A4);
 			BiomeGenBase[] crimsonForests = getCrimsonForests();
 			if (ConfigEntities.piglinSpawnWeight > 0 && crimsonForests.length > 0) {
 				EntityRegistry.addSpawn(EntityPiglin.class, ConfigEntities.piglinSpawnWeight, 3, 4, EnumCreatureType.monster, crimsonForests);

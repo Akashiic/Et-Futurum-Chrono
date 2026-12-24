@@ -158,6 +158,7 @@ import ganymedes01.etfuturum.entities.EntityPanda;
 import ganymedes01.etfuturum.entities.EntityParrot;
 import ganymedes01.etfuturum.entities.EntityPhantom;
 import ganymedes01.etfuturum.entities.EntityPiglin;
+import ganymedes01.etfuturum.entities.EntityPiglinBrute;
 import ganymedes01.etfuturum.entities.EntityPillager;
 import ganymedes01.etfuturum.entities.EntityPlacedEndCrystal;
 import ganymedes01.etfuturum.entities.EntityPolarBear;
@@ -400,6 +401,7 @@ public class ClientProxy extends CommonProxy {
 		RenderingRegistry.registerEntityRenderingHandler(EntityHoglin.class, new HoglinRenderer<EntityHoglin>("hoglin"));
 		RenderingRegistry.registerEntityRenderingHandler(EntityZoglin.class, new HoglinRenderer<EntityZoglin>("zoglin"));
 		RenderingRegistry.registerEntityRenderingHandler(EntityPiglin.class, new PiglinRenderer("piglin_adult", "piglin_baby"));
+		RenderingRegistry.registerEntityRenderingHandler(EntityPiglinBrute.class, new PiglinRenderer("piglin_brute", null));
 		RenderingRegistry.registerEntityRenderingHandler(EntityHappyGhast.class, new HappyGhastRenderer());
 		RenderingRegistry.registerEntityRenderingHandler(EntityCreaking.class, new CreakingRenderer());
 		RenderingRegistry.registerEntityRenderingHandler(EntityPhantom.class, new PhantomRenderer());

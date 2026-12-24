@@ -109,6 +109,7 @@ public class EntityParrot extends EntityTameable implements INoGravityEntity {
 		IMITATIONS.put(EntityEvoker.class, "evoker");
 		IMITATIONS.put(EntityIllusioner.class, "illusioner");
 		IMITATIONS.put(EntityPiglin.class, "piglin");
+		IMITATIONS.put(EntityPiglinBrute.class, "piglin_brute");
 		IMITATIONS.put(EntityPillager.class, "pillager");
 		IMITATIONS.put(EntityRavager.class, "ravager");
 		IMITATIONS.put(EntityVex.class, "vex");
@@ -122,7 +123,7 @@ public class EntityParrot extends EntityTameable implements INoGravityEntity {
 	 * The sounds of parrots that imitate a mob, without the part that all of them have in common.
 	 */
 	public static final String[] IMITATED_MOBS = {"blaze", "bogged", "creaking", "creeper", "ender_dragon", "endermite", "evoker", "ghast", "hoglin", "husk", "illusioner", "magma_cube", "phantom",
-			"piglin", "pillager", "ravager", "shulker", "silverfish", "skeleton", "slime", "spider", "stray", "vex", "vindicator", "warden", "witch", "wither", "wither_skeleton", "zoglin", "zombie", "zombie_horse", "zombie_villager"};
+			"piglin", "piglin_brute", "pillager", "ravager", "shulker", "silverfish", "skeleton", "slime", "spider", "stray", "vex", "vindicator", "warden", "witch", "wither", "wither_skeleton", "zoglin", "zombie", "zombie_horse", "zombie_villager"};
 
 	private final SlowMotion slowMotion = new SlowMotion();
 	private float moveVertical;
