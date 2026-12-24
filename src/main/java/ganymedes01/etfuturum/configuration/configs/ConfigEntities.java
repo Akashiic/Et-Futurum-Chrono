@@ -46,6 +46,7 @@ public class ConfigEntities extends ConfigBase {
 	public static boolean enableDisplayEntities;
 	public static boolean enableDolphins;
 	public static boolean enableInteractionEntities;
+	public static boolean enableMarkers;
 	public static boolean enableNautilus;
 	public static boolean enableAxolotls;
 	public static boolean enableAllays;
@@ -206,6 +207,7 @@ public class ConfigEntities extends ConfigBase {
 
 		enableDisplayEntities = getBoolean("enableDisplayEntities", catMisc, true, "Block, item and text displays for map makers and other mods, only by commands.");
 		enableInteractionEntities = getBoolean("enableInteractionEntities", catMisc, true, "Invisible boxes that remember who hit or used them, for map makers and other mods, only by commands.");
+		enableMarkers = getBoolean("enableMarkers", catMisc, true, "Places with data for map makers and other mods, only by commands. Clients never know about them.");
 		hasLlamas = enableLlamas || enableWanderingTraders;
 		hasRaiders = enableVindicators || enablePillagers || enableRavagers || enableEvokers || enableIllusioners;
 		needsModernTextures = enableCowVariants || enablePigVariants || enableChickenVariants || enableCopperGolems || enableAllays || enableArmadillos || enableCats || hasLlamas || enableParrots || enableGoats || enablePandas || enablePolarBears || enableTurtles || enableFrogs || enableFish || enableAxolotls || enableDolphins || enableNautilus || enableGlowSquids || enableBabySquids || enableSniffers || enableHappyGhasts || enableCreakings || enableStriders || enableHoglins || enablePiglins || enableZombifiedPiglinLook || enablePhantoms || enableWardens || enableBreezes || enableEndermite || enableBogged || enableDrowned || enableFrostbites || enableGuardians || enableStray || enableHusk || hasRaiders || enableCamels || enableParched || enableWolfVariants;

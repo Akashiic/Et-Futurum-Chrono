@@ -31,9 +31,24 @@ public class ModEntityList {
 		registerEntity(entityClass, entityName, id, mod, trackingRange, updateFrequency, sendsVelocityUpdates, eggColour1, eggColour2, true);
 	}
 
+	/**
+	 * Registers an entity that is saved and can be summoned, but that is never tracked, so nothing about it is sent to clients.
+	 */
+	@SuppressWarnings("unchecked")
+	public static void registerServerEntity(Class<? extends Entity> entityClass, String entityName, int id) {
+		reserve(entityClass, entityName, id, -1, -1, false);
+		EntityList.classToStringMapping.put(entityClass, getName(id));
+		EntityList.stringToClassMapping.put(getName(id), entityClass);
+	}
+
 	private static void registerEntity(Class<? extends Entity> entityClass, String entityName, int id, Object mod, int trackingRange, int updateFrequency, boolean sendsVelocityUpdates, int eggColour1, int eggColour2, boolean hasEgg) {
 		EntityRegistry.registerModEntity(entityClass, entityName, id, mod, trackingRange, updateFrequency, sendsVelocityUpdates);
+		reserve(entityClass, entityName, id, eggColour1, eggColour2, hasEgg);
+		if (eggColour1 != -1)
+			registerEntityEgg(entityClass, eggColour1, eggColour2);
+	}
 
+	private static void reserve(Class<? extends Entity> entityClass, String entityName, int id, int eggColour1, int eggColour2, boolean hasEgg) {
 		if (id >= array.length) {
 			EntityData[] newArray = new EntityData[id + 5];
 			System.arraycopy(array, 0, newArray, 0, array.length);
@@ -43,8 +58,6 @@ public class ModEntityList {
 			throw new IllegalArgumentException("ID " + id + " is already being used! Please report this error!");
 		array[id] = new EntityData(entityName, id, eggColour1, eggColour2, hasEgg);
 		map.put(id, entityClass);
-		if (eggColour1 != -1)
-			registerEntityEgg(entityClass, eggColour1, eggColour2);
 	}
 
 	public static String getName(int id) {

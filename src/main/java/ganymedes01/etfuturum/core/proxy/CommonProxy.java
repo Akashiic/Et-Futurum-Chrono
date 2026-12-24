@@ -88,6 +88,7 @@ import ganymedes01.etfuturum.entities.EntityItemDisplay;
 import ganymedes01.etfuturum.entities.EntityItemUninflammable;
 import ganymedes01.etfuturum.entities.EntityLingeringEffect;
 import ganymedes01.etfuturum.entities.EntityLingeringPotion;
+import ganymedes01.etfuturum.entities.EntityMarker;
 import ganymedes01.etfuturum.entities.EntityNautilus;
 import ganymedes01.etfuturum.entities.EntityNewBoat;
 import ganymedes01.etfuturum.entities.EntityNewBoatSeat;
@@ -831,6 +832,10 @@ public class CommonProxy implements IGuiHandler {
 
 		if (ConfigEntities.enableInteractionEntities) {
 			ModEntityList.registerEntity(EntityInteraction.class, "interaction", 95, EtFuturum.instance, 160, 3, false);
+		}
+
+		if (ConfigEntities.enableMarkers) {
+			ModEntityList.registerServerEntity(EntityMarker.class, "marker", 96);
 		}
 
 		//make magmas slightly more common, hopefully.
