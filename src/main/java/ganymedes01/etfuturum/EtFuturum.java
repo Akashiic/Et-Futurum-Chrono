@@ -1418,6 +1418,10 @@ public class EtFuturum {
 					"entity.nautilus.hurt", "entity.nautilus.hurt_land", "entity.nautilus.riding", "entity.nautilus.swim");
 			config.addModernSoundEvents("entity.baby_nautilus.ambient", "entity.baby_nautilus.ambient_land", "entity.baby_nautilus.death",
 					"entity.baby_nautilus.death_land", "entity.baby_nautilus.eat", "entity.baby_nautilus.hurt", "entity.baby_nautilus.hurt_land", "entity.baby_nautilus.swim");
+			config.addModernSoundEvents("entity.zombie_nautilus.ambient", "entity.zombie_nautilus.ambient_land", "entity.zombie_nautilus.dash",
+					"entity.zombie_nautilus.dash_land", "entity.zombie_nautilus.dash_ready", "entity.zombie_nautilus.dash_ready_land", "entity.zombie_nautilus.death",
+					"entity.zombie_nautilus.death_land", "entity.zombie_nautilus.eat", "entity.zombie_nautilus.hurt", "entity.zombie_nautilus.hurt_land",
+					"entity.zombie_nautilus.riding", "entity.zombie_nautilus.swim");
 			config.addModernSoundEvents("item.armor.equip_nautilus", "item.armor.unequip_nautilus", "item.nautilus_saddle_equip",
 					"item.nautilus_saddle_underwater_equip", "item.saddle.unequip");
 		}

@@ -768,7 +768,7 @@ public abstract class EntityAbstractNautilus extends EntityAnimal {
 		if (!super.attackEntityFrom(source, amount)) {
 			return false;
 		}
-		if (!worldObj.isRemote && source.getEntity() instanceof EntityLivingBase living && living != this && isAttackable(living)) {
+		if (!worldObj.isRemote && source.getEntity() instanceof EntityLivingBase living && living != this && living != riddenByEntity && isAttackable(living)) {
 			attacker = living;
 			angerTicks = ANGER_TICKS;
 		}

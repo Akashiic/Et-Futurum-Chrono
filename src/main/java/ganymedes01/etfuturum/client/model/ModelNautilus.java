@@ -11,8 +11,10 @@ public class ModelNautilus extends AnimatedModel<EntityAbstractNautilus> {
 	private static final float ARMOR_GROWTH = 0.01F;
 	private static final float SADDLE_GROWTH = 0.2F;
 	private static final float MAX_ANGLE = 10;
+	private static final float CORAL_ANGLE = (float) Math.PI / 4;
 
 	private final boolean hasBody;
+	private AnimatedPart corals;
 
 	private ModelNautilus(int textureSize, boolean hasBody) {
 		super(textureSize, textureSize);
@@ -34,6 +36,26 @@ public class ModelNautilus extends AnimatedModel<EntityAbstractNautilus> {
 		body.child("upper_mouth", 0, -2.51F, 7).box(54, 54, -5, -2, 0, 10, 4, 4, -0.001F);
 		body.child("inner_mouth", 0, -0.51F, 7.5F).box(54, 70, -3, -2, -0.5F, 6, 4, 4);
 		body.child("lower_mouth", 0, 1.49F, 7).box(54, 62, -5, -1.98F, 0, 10, 4, 4, -0.001F);
+		return model;
+	}
+
+	/**
+	 * Has corals on its shell, which armor hides.
+	 */
+	public static ModelNautilus createCoral() {
+		ModelNautilus model = createAdult();
+		model.corals = model.root.get("shell").child("corals", 8, 4.5F, -8);
+		AnimatedPart yellow = model.corals.child("yellow_coral", 0, -11, 11);
+		yellow.child("yellow_coral_second", 0, 0, 2, 0, -CORAL_ANGLE, 0).box(0, 85, -4.5F, -3.5F, 0, 6, 8, 0);
+		yellow.child("yellow_coral_first", 0, 0, 0, 0, CORAL_ANGLE, 0).box(0, 85, -4.5F, -3.5F, 0, 6, 8, 0);
+		AnimatedPart pink = model.corals.child("pink_coral", -12.5F, -18, 11).box(-8, 94, -4.5F, 4.5F, 0, 6, 0, 8);
+		pink.child("pink_coral_second", -1.5F, 4.5F, 4, 0, 0, CORAL_ANGLE * 2).box(-8, 94, -3, 0, -4, 6, 0, 8);
+		AnimatedPart blue = model.corals.child("blue_coral", -14, 0, 5.5F);
+		blue.child("blue_coral_second", 0, 0, -2, 0, CORAL_ANGLE, 0).box(0, 102, -3.5F, -5.5F, 0, 5, 10, 0);
+		blue.child("blue_coral_first", 0, 0, 0, 0, -CORAL_ANGLE, 0).box(0, 102, -3.5F, -5.5F, 0, 5, 10, 0);
+		AnimatedPart red = model.corals.child("red_coral", 0, 0, 0);
+		red.child("red_coral_second", -0.5F, -1, 1.5F, 0, -0.829F, 0).box(0, 112, -2.5F, -5.5F, 0, 4, 10, 0);
+		red.child("red_coral_first", 0, 0, 0, 0, CORAL_ANGLE, 0).box(0, 112, -4.5F, -5.5F, 0, 6, 10, 0);
 		return model;
 	}
 
@@ -62,6 +84,9 @@ public class ModelNautilus extends AnimatedModel<EntityAbstractNautilus> {
 
 	@Override
 	protected void animate(EntityAbstractNautilus nautilus, float limbSwing, float limbSwingAmount, float age, float headYaw, float headPitch) {
+		if (corals != null) {
+			corals.showModel = nautilus.getArmor() == null;
+		}
 		if (hasBody) {
 			AnimatedPart body = root.get("body");
 			body.rotateAngleX = MathHelper.clamp_float(headPitch, -MAX_ANGLE, MAX_ANGLE) * RADIANS;

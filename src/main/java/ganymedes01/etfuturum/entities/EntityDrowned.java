@@ -2,6 +2,7 @@ package ganymedes01.etfuturum.entities;
 
 import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.ModItems;
+import ganymedes01.etfuturum.configuration.configs.ConfigEntities;
 import ganymedes01.etfuturum.core.utils.helpers.BlockPos;
 import ganymedes01.etfuturum.entities.ai.AquaticMovement;
 import ganymedes01.etfuturum.entities.ai.AquaticPathNavigator;
@@ -77,6 +78,7 @@ public class EntityDrowned extends EntityZombie implements IRangedAttackMob, ITr
 	private boolean goingAshore;
 	private float swimAmount;
 	private float prevSwimAmount;
+	private boolean isNatural;
 
 	public EntityDrowned(World world) {
 		super(world);
@@ -109,6 +111,15 @@ public class EntityDrowned extends EntityZombie implements IRangedAttackMob, ITr
 		addTarget(3, EntityIronGolem.class, 0, true, target -> true);
 		addTarget(3, EntityAxolotl.class, 0, true, target -> true);
 		addTarget(5, EntityTurtle.class, 10, true, target -> ((EntityTurtle) target).isChild() && !target.isInWater());
+	}
+
+	/**
+	 * Creates one that comes from neither a spawn egg nor a mob spawner, so it can have a mount.
+	 */
+	public static EntityDrowned createNatural(World world) {
+		EntityDrowned drowned = new EntityDrowned(world);
+		drowned.isNatural = true;
+		return drowned;
 	}
 
 	private void addTarget(int priority, Class<? extends EntityLivingBase> type, int chance, boolean needsSight, IEntitySelector selector) {
@@ -191,7 +202,20 @@ public class EntityDrowned extends EntityZombie implements IRangedAttackMob, ITr
 		if (ModItems.NAUTILUS_SHELL.isEnabled() && rand.nextFloat() < NAUTILUS_SHELL_CHANCE) {
 			setHasNautilusShell(true);
 		}
+		if (isNatural && ConfigEntities.enableNautilus && !isChild() && getHeldItem() != null && getHeldItem().getItem() instanceof ItemTrident && rand.nextInt(2) == 0
+				&& !isRiver(worldObj.getBiomeGenForCoords(MathHelper.floor_double(posX), MathHelper.floor_double(posZ)))) {
+			mountZombieNautilus();
+		}
 		return data;
+	}
+
+	private void mountZombieNautilus() {
+		EntityZombieNautilus nautilus = new EntityZombieNautilus(worldObj);
+		nautilus.setLocationAndAngles(posX, posY, posZ, rotationYaw, 0);
+		nautilus.onSpawnWithEgg(null);
+		if (worldObj.spawnEntityInWorld(nautilus)) {
+			mountEntity(nautilus);
+		}
 	}
 
 	/**
@@ -250,6 +274,11 @@ public class EntityDrowned extends EntityZombie implements IRangedAttackMob, ITr
 	@Override
 	public boolean canBreatheUnderwater() {
 		return true;
+	}
+
+	@Override
+	public double getYOffset() {
+		return super.getYOffset() - (isChild() ? 0 : 0.6D);
 	}
 
 	@Override

@@ -1,6 +1,5 @@
 package ganymedes01.etfuturum.client.renderer.entity;
 
-import ganymedes01.etfuturum.client.model.AnimatedModel;
 import ganymedes01.etfuturum.client.model.ModelNautilus;
 import ganymedes01.etfuturum.entities.EntityAbstractNautilus;
 import ganymedes01.etfuturum.items.ItemNautilusArmor;
@@ -28,11 +27,7 @@ public class NautilusRenderer extends AnimatedMobRenderer<EntityAbstractNautilus
 	private final ModelBase saddleModel = ModelNautilus.createSaddle();
 
 	public NautilusRenderer() {
-		this(ModelNautilus.createAdult(), ModelNautilus.createBaby());
-	}
-
-	protected NautilusRenderer(AnimatedModel<EntityAbstractNautilus> adultModel, AnimatedModel<EntityAbstractNautilus> babyModel) {
-		super(adultModel, babyModel, 0.7F);
+		super(ModelNautilus.createAdult(), ModelNautilus.createBaby(), 0.7F);
 		setRenderPassModel(armorModel);
 	}
 

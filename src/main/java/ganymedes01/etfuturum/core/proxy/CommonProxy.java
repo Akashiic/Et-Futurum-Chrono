@@ -125,6 +125,7 @@ import ganymedes01.etfuturum.entities.EntityWanderingTrader;
 import ganymedes01.etfuturum.entities.EntityZoglin;
 import ganymedes01.etfuturum.entities.EntityVindicator;
 import ganymedes01.etfuturum.entities.EntityWindCharge;
+import ganymedes01.etfuturum.entities.EntityZombieNautilus;
 import ganymedes01.etfuturum.entities.EntityZombieVillager;
 import ganymedes01.etfuturum.entities.ModEntityList;
 import ganymedes01.etfuturum.entities.WaterSpawner;
@@ -642,6 +643,7 @@ public class CommonProxy implements IGuiHandler {
 		if (ConfigEntities.enableNautilus) {
 			ModEntityList.registerEntity(EntityNautilus.class, "nautilus", 81, EtFuturum.instance, 160, 3, true, 0xE8D8C0, 0xC8452E);
 			WaterSpawner.register(EntityNautilus.class, EntityNautilus::new, 2, 1, 1, 38, 58, false, biome -> BiomeDictionary.isBiomeOfType(biome, Type.OCEAN));
+			ModEntityList.registerEntity(EntityZombieNautilus.class, "zombie_nautilus", 82, EtFuturum.instance, 160, 3, true, 0x5B6B34, 0x2F3A1E);
 		}
 
 		if (ConfigEntities.enableAxolotls) {
@@ -731,7 +733,7 @@ public class CommonProxy implements IGuiHandler {
 
 		if (ConfigEntities.enableDrowned) {
 			ModEntityList.registerEntity(EntityDrowned.class, "drowned", 38, EtFuturum.instance, 80, 3, true, 0x8FF1D7, 0x799C65);
-			WaterSpawner.register(EntityDrowned.class, EntityDrowned::new, 8, 1, 1, 0, 62, false, EntityDrowned::isHome, EntityDrowned::canSpawnNaturally);
+			WaterSpawner.register(EntityDrowned.class, EntityDrowned::createNatural, 8, 1, 1, 0, 62, false, EntityDrowned::isHome, EntityDrowned::canSpawnNaturally);
 		}
 
 		if (ConfigEntities.enableGuardians) {

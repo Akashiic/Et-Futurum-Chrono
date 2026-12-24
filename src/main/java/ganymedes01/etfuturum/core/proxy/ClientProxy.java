@@ -119,6 +119,7 @@ import ganymedes01.etfuturum.client.renderer.entity.WanderingTraderRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.VillagerZombieRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.WardenRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.WindChargeRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.ZombieNautilusRenderer;
 import ganymedes01.etfuturum.client.renderer.item.Item3DBedRenderer;
 import ganymedes01.etfuturum.client.renderer.item.ItemBannerRenderer;
 import ganymedes01.etfuturum.client.renderer.item.ItemBowRenderer;
@@ -224,6 +225,7 @@ import ganymedes01.etfuturum.entities.EntityWanderingTrader;
 import ganymedes01.etfuturum.entities.EntityZoglin;
 import ganymedes01.etfuturum.entities.EntityVindicator;
 import ganymedes01.etfuturum.entities.EntityWindCharge;
+import ganymedes01.etfuturum.entities.EntityZombieNautilus;
 import ganymedes01.etfuturum.entities.EntityZombieVillager;
 import ganymedes01.etfuturum.lib.RenderIDs;
 import ganymedes01.etfuturum.spectator.SpectatorModeClient;
@@ -448,6 +450,7 @@ public class ClientProxy extends CommonProxy {
 		RenderingRegistry.registerEntityRenderingHandler(EntityGlowSquid.class, new GlowSquidRenderer());
 		RenderingRegistry.registerEntityRenderingHandler(EntityDolphin.class, new DolphinRenderer());
 		RenderingRegistry.registerEntityRenderingHandler(EntityNautilus.class, new NautilusRenderer());
+		RenderingRegistry.registerEntityRenderingHandler(EntityZombieNautilus.class, new ZombieNautilusRenderer());
 		RenderingRegistry.registerEntityRenderingHandler(EntityAxolotl.class, new AxolotlRenderer());
 		if (ConfigEntities.enableBabySquids) {
 			RenderingRegistry.registerEntityRenderingHandler(EntitySquid.class, new SquidRenderer());

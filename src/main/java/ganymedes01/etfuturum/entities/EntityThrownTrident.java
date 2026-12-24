@@ -154,7 +154,8 @@ public class EntityThrownTrident extends EntityArrow {
 	}
 
 	private boolean canHit(Entity entity) {
-		if (owner.isOwner(entity) && ticksExisted < TICKS_WITHOUT_HITTING_OWNER) {
+		boolean isOwnerOrMount = owner.isOwner(entity) || entity.riddenByEntity != null && owner.isOwner(entity.riddenByEntity);
+		if (isOwnerOrMount && ticksExisted < TICKS_WITHOUT_HITTING_OWNER) {
 			return false;
 		}
 		return !(entity instanceof EntityPlayer player) || !player.capabilities.disableDamage && !(shootingEntity instanceof EntityPlayer thrower && !thrower.canAttackPlayer(player));
