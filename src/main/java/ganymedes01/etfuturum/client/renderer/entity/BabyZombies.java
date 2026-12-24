@@ -18,7 +18,7 @@ final class BabyZombies {
 	}
 
 	static <T extends EntityLiving> BabyZombieRenderer<T> createVillager(Predicate<T> isShaking) {
-		VillagerClothes clothes = new VillagerClothes("zombie_villager_baby");
+		VillagerClothes clothes = new VillagerClothes("zombie_villager_baby", false);
 		return new BabyZombieRenderer<>(new ModelBabyZombieVillager(0, false), new ModelBabyZombieVillager(1, true), new ModelBabyZombieVillager(0.5F, true), clothes::getTexture, isShaking);
 	}
 }

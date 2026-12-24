@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.client.renderer.entity;
 
+import ganymedes01.etfuturum.client.model.ModelModernZombieVillager;
 import ganymedes01.etfuturum.client.model.ModelVillagerZombie;
 import ganymedes01.etfuturum.configuration.configs.ConfigEntities;
 import ganymedes01.etfuturum.entities.EntityZombieVillager;
@@ -8,6 +9,7 @@ import net.minecraft.client.renderer.entity.RenderManager;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.monster.EntityZombie;
 import net.minecraft.util.ResourceLocation;
 
 public class VillagerZombieRenderer extends RenderBiped {
@@ -19,10 +21,27 @@ public class VillagerZombieRenderer extends RenderBiped {
 	private static final ResourceLocation SMITH = new ResourceLocation("textures/entity/zombie_villager/zombie_smith.png");
 	private static final ResourceLocation VILLAGER = new ResourceLocation("textures/entity/zombie_villager/zombie_villager.png");
 
-	private final BabyZombieRenderer<EntityZombieVillager> babyRenderer = BabyZombies.createVillager(EntityZombieVillager::isConverting);
+	/** Zombies that only know that they were villagers. */
+	private static final int NO_PROFESSION = 5;
+
+	private final BabyZombieRenderer<EntityZombie> babyRenderer = BabyZombies.createVillager(EntityZombie::isConverting);
+	private final VillagerClothes clothes = new VillagerClothes("zombie_villager_adult", false);
 
 	public VillagerZombieRenderer() {
-		super(new ModelVillagerZombie(0), 0.5F);
+		super(ConfigEntities.enableModernVillagers ? new ModelModernZombieVillager() : new ModelVillagerZombie(0), 0.5F);
+	}
+
+	/**
+	 * MCP name: {@code createArmorModels}
+	 */
+	@Override
+	protected void func_82421_b() {
+		if (ConfigEntities.enableModernVillagers) {
+			field_82423_g = ModelModernZombieVillager.createArmor(1);
+			field_82425_h = ModelModernZombieVillager.createArmor(0.5F);
+		} else {
+			super.func_82421_b();
+		}
 	}
 
 	@Override
@@ -45,7 +64,7 @@ public class VillagerZombieRenderer extends RenderBiped {
 	 */
 	@Override
 	protected void rotateCorpse(EntityLivingBase entity, float age, float yaw, float partialTicks) {
-		if (((EntityZombieVillager) entity).isConverting()) {
+		if (((EntityZombie) entity).isConverting()) {
 			yaw += (float) (Math.cos(entity.ticksExisted * 3.25D) * Math.PI * 0.25D);
 		}
 		super.rotateCorpse(entity, age, yaw, partialTicks);
@@ -53,8 +72,11 @@ public class VillagerZombieRenderer extends RenderBiped {
 
 	@Override
 	protected ResourceLocation getEntityTexture(Entity entity) {
-		EntityZombieVillager zombie = (EntityZombieVillager) entity;
-		switch (zombie.getType()) {
+		int type = entity instanceof EntityZombieVillager villager ? villager.getType() : NO_PROFESSION;
+		if (ConfigEntities.enableModernVillagers) {
+			return clothes.getTexture(entity, type);
+		}
+		switch (type) {
 			case 0:
 				return FARMER;
 			case 1:

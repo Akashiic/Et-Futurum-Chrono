@@ -536,6 +536,8 @@ public class ClientProxy extends CommonProxy {
 			RenderingRegistry.registerEntityRenderingHandler(EntitySheep.class, new ModernSheepRenderer());
 			RenderingRegistry.registerEntityRenderingHandler(EntityOcelot.class, new ModernOcelotRenderer());
 			RenderingRegistry.registerEntityRenderingHandler(EntityMooshroom.class, new MooshroomRenderer("red"));
+		}
+		if (ConfigEntities.enableModernBabies || ConfigEntities.enableModernVillagers) {
 			RenderingRegistry.registerEntityRenderingHandler(EntityVillager.class, new ModernVillagerRenderer());
 			RenderingRegistry.registerEntityRenderingHandler(EntityZombie.class, new ModernZombieRenderer());
 		}
