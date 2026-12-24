@@ -4,6 +4,7 @@ import ganymedes01.etfuturum.client.model.ModelVillagerZombie;
 import ganymedes01.etfuturum.entities.EntityZombieVillager;
 import net.minecraft.client.renderer.entity.RenderBiped;
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.util.ResourceLocation;
 
 public class VillagerZombieRenderer extends RenderBiped {
@@ -17,6 +18,17 @@ public class VillagerZombieRenderer extends RenderBiped {
 
 	public VillagerZombieRenderer() {
 		super(new ModelVillagerZombie(0), 0.5F);
+	}
+
+	/**
+	 * It shakes while it is being cured.
+	 */
+	@Override
+	protected void rotateCorpse(EntityLivingBase entity, float age, float yaw, float partialTicks) {
+		if (((EntityZombieVillager) entity).isConverting()) {
+			yaw += (float) (Math.cos(entity.ticksExisted * 3.25D) * Math.PI * 0.25D);
+		}
+		super.rotateCorpse(entity, age, yaw, partialTicks);
 	}
 
 	@Override

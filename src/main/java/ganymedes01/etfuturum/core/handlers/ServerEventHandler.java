@@ -206,6 +206,7 @@ import net.minecraftforge.event.entity.EntityJoinWorldEvent;
 import net.minecraftforge.event.entity.EntityStruckByLightningEvent;
 import net.minecraftforge.event.entity.item.ItemTossEvent;
 
+import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.EnderTeleportEvent;
 import net.minecraftforge.event.entity.living.LivingAttackEvent;
 import net.minecraftforge.event.entity.living.LivingDropsEvent;
@@ -237,6 +238,7 @@ import org.apache.commons.lang3.mutable.MutableFloat;
 
 import java.io.BufferedReader;
 import java.io.IOException;
+import java.lang.ref.WeakReference;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.nio.charset.StandardCharsets;
@@ -340,6 +342,12 @@ public class ServerEventHandler {
 				MobConversion.convert(skeleton, new EntityStray(entity.worldObj), "entity.skeleton.converted_to_stray");
 				return;
 			}
+		}
+
+		// It is decided after the zombie has been added to the world
+		if (ConfigEntities.enableVillagerZombies && !entity.worldObj.isRemote && entity.getClass() == EntityZombie.class && entity.isEntityAlive() && ((EntityZombie) entity).isVillager()) {
+			EntityZombieVillager.replace((EntityZombie) entity);
+			return;
 		}
 
 		if ((ConfigEntities.enableDrowned || ConfigEntities.enableFrostbites) && !entity.worldObj.isRemote && entity.getClass() == EntityZombie.class) {
@@ -467,6 +475,16 @@ public class ServerEventHandler {
 		return Reference.MCAssetVer + (frame instanceof EntityGlowItemFrame ? ":entity.glow_item_frame." : ":entity.item_frame.") + sound;
 	}
 
+	/** Just before a zombie makes another zombie out of it. */
+	private WeakReference<EntityVillager> killedVillager = new WeakReference<>(null);
+
+	@SubscribeEvent(priority = EventPriority.LOWEST)
+	public void onVillagerKilled(LivingDeathEvent event) {
+		if (event.entity instanceof EntityVillager villager && !villager.worldObj.isRemote && event.source.getEntity() instanceof EntityZombie) {
+			killedVillager = new WeakReference<>(villager);
+		}
+	}
+
 	@SubscribeEvent
 	public void entityAdded(EntityJoinWorldEvent event) {
 		if (event.world.isRemote) return;
@@ -497,7 +515,14 @@ public class ServerEventHandler {
 		}
 
 		if (ConfigEntities.enableVillagerZombies && event.entity.getClass() == EntityZombie.class && ((EntityZombie) event.entity).isVillager()) {
-			replaceEntity(event.entity, new EntityZombieVillager(event.world), event.world, event);
+			EntityZombieVillager zombie = new EntityZombieVillager(event.world);
+			replaceEntity(event.entity, zombie, event.world, event);
+			EntityVillager villager = killedVillager.get();
+			// The new zombie is at exactly the same place
+			if (villager != null && villager.worldObj == event.world && villager.getDistanceSqToEntity(event.entity) == 0) {
+				zombie.copyFromVillager(villager);
+				killedVillager.clear();
+			}
 			return;
 		}
 

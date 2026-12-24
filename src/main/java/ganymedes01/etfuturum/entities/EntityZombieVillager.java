@@ -2,6 +2,7 @@ package ganymedes01.etfuturum.entities;
 
 import ganymedes01.etfuturum.lib.Reference;
 import net.minecraft.block.Block;
+import net.minecraft.entity.Entity;
 import net.minecraft.entity.IEntityLivingData;
 import net.minecraft.entity.monster.EntityZombie;
 import net.minecraft.entity.passive.EntityVillager;
@@ -11,8 +12,15 @@ import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.world.World;
+import net.minecraftforge.common.util.Constants;
 
 public class EntityZombieVillager extends EntityZombie {
+
+	/** The professions of the game and one without a profession. */
+	private static final int TYPES = 6;
+
+	/** What the villager sold, empty if nobody asked for it. */
+	private final NBTTagCompound trades = new NBTTagCompound();
 
 	public EntityZombieVillager(World world) {
 		super(world);
@@ -37,13 +45,53 @@ public class EntityZombieVillager extends EntityZombie {
 		return true;
 	}
 
-	@Override
-	public void setChild(boolean isChild) {
+	/**
+	 * A zombie of the game that became a villager, with everything it has.
+	 */
+	public static void replace(EntityZombie zombie) {
+		EntityZombieVillager villager = new EntityZombieVillager(zombie.worldObj);
+		villager.copyDataFrom(zombie, true);
+		villager.rotationYawHead = zombie.rotationYawHead;
+		villager.renderYawOffset = zombie.renderYawOffset;
+		Entity mount = zombie.ridingEntity;
+		if (mount != null) {
+			zombie.mountEntity(null);
+			villager.setLocationAndAngles(mount.posX, mount.posY, mount.posZ, zombie.rotationYaw, zombie.rotationPitch);
+		}
+		zombie.setDead();
+		if (zombie.worldObj.spawnEntityInWorld(villager) && mount != null) {
+			villager.mountEntity(mount);
+		}
 	}
 
+	/**
+	 * Takes over what makes this villager different from others, so it can get it back.
+	 */
+	public void copyFromVillager(EntityVillager villager) {
+		setType(villager.getProfession());
+		setChild(villager.isChild());
+		if (villager.hasCustomNameTag()) {
+			setCustomNameTag(villager.getCustomNameTag());
+			setAlwaysRenderNameTag(villager.getAlwaysRenderNameTag());
+		}
+		NBTTagCompound nbt = new NBTTagCompound();
+		villager.writeEntityToNBT(nbt);
+		copyTrades(nbt, trades);
+	}
+
+	private static void copyTrades(NBTTagCompound from, NBTTagCompound to) {
+		if (from.hasKey("Offers", Constants.NBT.TAG_COMPOUND)) {
+			to.setTag("Offers", from.getCompoundTag("Offers").copy());
+			to.setInteger("Riches", from.getInteger("Riches"));
+		}
+	}
+
+	/**
+	 * Once a player has seen the trades, the villager must not vanish.
+	 */
 	@Override
-	public boolean isChild() {
-		return false;
+	protected boolean canDespawn() {
+		return super.canDespawn() && !trades.hasKey("Offers");
 	}
 
 	@Override
@@ -53,9 +101,28 @@ public class EntityZombieVillager extends EntityZombie {
 		villager.onSpawnWithEgg(null);
 		villager.setLookingForHome();
 		villager.setProfession(getType());
-
-		if (isChild())
+		if (trades.hasKey("Offers")) {
+			NBTTagCompound nbt = new NBTTagCompound();
+			villager.writeEntityToNBT(nbt);
+			copyTrades(trades, nbt);
+			villager.readEntityFromNBT(nbt);
+		}
+		if (hasCustomNameTag()) {
+			villager.setCustomNameTag(getCustomNameTag());
+			villager.setAlwaysRenderNameTag(getAlwaysRenderNameTag());
+		}
+		if (isChild()) {
 			villager.setGrowingAge(-24000);
+		}
+
+		// What it picked up from the ground
+		for (int slot = 0; slot < equipmentDropChances.length; slot++) {
+			ItemStack stack = getEquipmentInSlot(slot);
+			if (stack != null && equipmentDropChances[slot] > 1) {
+				entityDropItem(stack, 0);
+				setCurrentItemOrArmor(slot, null);
+			}
+		}
 
 		worldObj.removeEntity(this);
 		worldObj.spawnEntityInWorld(villager);
@@ -67,17 +134,20 @@ public class EntityZombieVillager extends EntityZombie {
 	public void writeEntityToNBT(NBTTagCompound nbt) {
 		super.writeEntityToNBT(nbt);
 		nbt.setInteger("VillagerType", getType());
+		copyTrades(trades, nbt);
 	}
 
 	@Override
 	public void readEntityFromNBT(NBTTagCompound nbt) {
 		super.readEntityFromNBT(nbt);
-		setType(nbt.getInteger("VillagerType"));
+		// Zombies of the game don't know what kind of villager they were
+		setType(nbt.hasKey("VillagerType") ? nbt.getInteger("VillagerType") : rand.nextInt(TYPES));
+		copyTrades(nbt, trades);
 	}
 
 	@Override
 	public IEntityLivingData onSpawnWithEgg(IEntityLivingData data) {
-		setType(worldObj.rand.nextInt(6));
+		setType(worldObj.rand.nextInt(TYPES));
 		return super.onSpawnWithEgg(data);
 	}
 
