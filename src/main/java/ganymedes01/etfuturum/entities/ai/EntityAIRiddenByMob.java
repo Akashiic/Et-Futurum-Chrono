@@ -39,7 +39,7 @@ public class EntityAIRiddenByMob extends EntityAIBase {
 
 	@Override
 	public boolean shouldExecute() {
-		return mount.riddenByEntity instanceof EntityLiving;
+		return mount.riddenByEntity instanceof EntityLiving && mount.riddenByEntity.isEntityAlive();
 	}
 
 	@Override

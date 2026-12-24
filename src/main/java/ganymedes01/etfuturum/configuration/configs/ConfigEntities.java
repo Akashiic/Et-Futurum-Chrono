@@ -62,6 +62,8 @@ public class ConfigEntities extends ConfigBase {
 	public static boolean enableIllusioners;
 	public static boolean enableBogged;
 	public static boolean enableParched;
+	public static boolean enableSkeletonHorseTraps;
+	public static boolean enableZombieHorses;
 	public static boolean enableDrowned;
 	public static boolean enableGuardians;
 	public static boolean enableHoglins;
@@ -165,6 +167,8 @@ public class ConfigEntities extends ConfigBase {
 		enableIllusioners = getBoolean("enableIllusioners", catHostile, true, "Illagers with a bow that turn invisible and show images of themselves. Newer versions don't spawn them either, only spawn eggs, spawners and commands do.");
 		enableBogged = getBoolean("enableBogged", catHostile, true, "Skeletons with mushrooms and poisonous arrows, which spawn in swamps");
 		enableParched = getBoolean("enableParched", catHostile, true, "The skeletons of the desert. They spawn on the surface, don't burn in the sun, and their arrows give weakness.");
+		enableSkeletonHorseTraps = getBoolean("enableSkeletonHorseTraps", catHostile, true, "In thunderstorms, lightning rarely leaves a skeleton horse behind. When a player comes close, it turns into four of them with armed skeletons on them. Without their riders the horses are tame. Uses the skeleton horses that this version already has.");
+		enableZombieHorses = getBoolean("enableZombieHorses", catHostile, true, "Some zombies of plains and savannas ride on a zombie horse. Without its rider it can be tamed like a horse, likes red mushrooms and burns in the sun until it is tame. Uses the zombie horses that this version already has.");
 		enableDrowned = getBoolean("enableDrowned", catHostile, true, "Zombies that live in oceans and rivers, some of them throw tridents. Zombies sink in water and turn into them if they stay under it for a while.");
 		enableGuardians = getBoolean("enableGuardians", catHostile, true, "Fish that shoot with a beam, and their elders. They only live in ocean monuments, which don't have them yet, so they need a spawn egg, a spawner or a command.");
 		enableVindicators = getBoolean("enableVindicators", catHostile, true, "Illagers that attack players, villagers and iron golems with an axe. They don't spawn by themselves, only from spawn eggs, spawners, commands and structures of other mods.");

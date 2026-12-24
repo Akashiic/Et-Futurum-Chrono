@@ -40,6 +40,7 @@ import ganymedes01.etfuturum.core.handlers.SculkEventHandler;
 import ganymedes01.etfuturum.core.handlers.ServerEventHandler;
 import ganymedes01.etfuturum.core.handlers.TotemEventHandler;
 import ganymedes01.etfuturum.core.handlers.TridentEventHandler;
+import ganymedes01.etfuturum.core.handlers.UndeadHorseHandler;
 import ganymedes01.etfuturum.core.handlers.WolfArmorHandler;
 import ganymedes01.etfuturum.core.handlers.WorldEventHandler;
 import ganymedes01.etfuturum.core.utils.Logger;
@@ -583,6 +584,10 @@ public class CommonProxy implements IGuiHandler {
 			EntityRegistry.addSpawn(EntityCamel.class, 1, 1, 1, EnumCreatureType.creature, getDeserts());
 			ModEntityList.registerEntity(EntityCamelHusk.class, "camel_husk", 84, EtFuturum.instance, 160, 3, true, 0x988457, 0x5F4A2E);
 			FMLCommonHandler.instance().bus().register(CamelSpawner.INSTANCE);
+		}
+
+		if (ConfigEntities.enableSkeletonHorseTraps || ConfigEntities.enableZombieHorses) {
+			UndeadHorseHandler.INSTANCE.register();
 		}
 
 		if (ConfigEntities.enableWanderingTraders) {

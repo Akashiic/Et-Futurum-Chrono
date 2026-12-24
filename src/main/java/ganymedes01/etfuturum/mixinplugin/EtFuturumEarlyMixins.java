@@ -205,6 +205,10 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("babysquids.MixinEntitySquid");
 		}
 
+		if (ConfigEntities.enableZombieHorses) {
+			mixins.add("zombiehorse.MixinEntityZombie");
+		}
+
 		if (ConfigSounds.mobInteractionSounds) {
 			mixins.add("sounds.MixinEntityAnimal");
 			mixins.add("sounds.MixinEntityHorse");
