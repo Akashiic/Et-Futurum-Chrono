@@ -1,8 +1,6 @@
 package ganymedes01.etfuturum.entities;
 
 import ganymedes01.etfuturum.ModItems;
-import net.minecraft.enchantment.Enchantment;
-import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.IEntityLivingData;
 import net.minecraft.entity.SharedMonsterAttributes;
@@ -79,8 +77,7 @@ public abstract class EntityTippedArrowSkeleton extends EntitySkeleton {
 
 	@Override
 	public void attackEntityWithRangedAttack(EntityLivingBase target, float power) {
-		int difficulty = worldObj.difficultySetting.getDifficultyId();
-		float inaccuracy = 14 - difficulty * 4;
+		float inaccuracy = 14 - worldObj.difficultySetting.getDifficultyId() * 4;
 		EntityArrow arrow;
 		if (ModItems.TIPPED_ARROW.isEnabled()) {
 			EntityTippedArrow tippedArrow = new EntityTippedArrow(worldObj, this, target, 1.6F, inaccuracy);
@@ -89,18 +86,7 @@ public abstract class EntityTippedArrowSkeleton extends EntitySkeleton {
 		} else {
 			arrow = new EntityArrow(worldObj, this, target, 1.6F, inaccuracy);
 		}
-		arrow.setDamage(power * 2 + rand.nextGaussian() * 0.25D + difficulty * 0.11F);
-		int powerLevel = EnchantmentHelper.getEnchantmentLevel(Enchantment.power.effectId, getHeldItem());
-		if (powerLevel > 0) {
-			arrow.setDamage(arrow.getDamage() + powerLevel * 0.5D + 0.5D);
-		}
-		int punchLevel = EnchantmentHelper.getEnchantmentLevel(Enchantment.punch.effectId, getHeldItem());
-		if (punchLevel > 0) {
-			arrow.setKnockbackStrength(punchLevel);
-		}
-		if (EnchantmentHelper.getEnchantmentLevel(Enchantment.flame.effectId, getHeldItem()) > 0) {
-			arrow.setFire(100);
-		}
+		MobArrows.applyBow(arrow, this, power);
 		playSound("random.bow", 1, 1 / (rand.nextFloat() * 0.4F + 0.8F));
 		worldObj.spawnEntityInWorld(arrow);
 	}

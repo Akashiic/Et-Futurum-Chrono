@@ -101,6 +101,7 @@ entity/bogged = entity/skeleton/bogged
 entity/bogged_overlay = entity/skeleton/bogged_overlay
 entity/evoker = entity/illager/evoker
 entity/evoker_fangs = entity/illager/evoker_fangs
+entity/illusioner = entity/illager/illusioner
 entity/vex = entity/illager/vex
 entity/vex_charging = entity/illager/vex_charging
 entity/phantom = entity/phantom/phantom

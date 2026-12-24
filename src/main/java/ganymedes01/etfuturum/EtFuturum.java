@@ -1374,6 +1374,10 @@ public class EtFuturum {
 					"entity.evoker.prepare_summon", "entity.evoker.prepare_wololo", "entity.evoker_fangs.attack");
 			config.addModernSoundEvents("entity.vex.ambient", "entity.vex.charge", "entity.vex.death", "entity.vex.hurt");
 		}
+		if (ConfigEntities.enableIllusioners) {
+			config.addModernSoundEvents("entity.illusioner.ambient", "entity.illusioner.cast_spell", "entity.illusioner.death", "entity.illusioner.hurt",
+					"entity.illusioner.mirror_move", "entity.illusioner.prepare_blindness", "entity.illusioner.prepare_mirror");
+		}
 		if (ConfigSounds.registerAllModernSounds) {
 			config.addModernSoundEvents(ModernSoundEvents.getAll().toArray(new String[0]));
 		}

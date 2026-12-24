@@ -65,10 +65,12 @@ public class ExtendedEntityMoveHelper extends EntityMoveHelper {
 			PathNavigate pathnavigate = this.entity.getNavigator();
 
 			if (pathnavigate != null) {
-				int width = MathHelper.ceiling_float_int(entity.width);
+				float sin = MathHelper.sin(this.entity.rotationYaw * (float) Math.PI / 180.0F);
+				float cos = MathHelper.cos(this.entity.rotationYaw * (float) Math.PI / 180.0F);
+				int width = MathHelper.ceiling_float_int(this.entity.width);
 				Vec3 entityOrigin = pathnavigate.getEntityPosition();
-				if (pathnavigate.isSafeToStandAt(MathHelper.floor_double(entity.posX), MathHelper.floor_double(entity.posY), MathHelper.floor_double(entity.posZ),
-						width, MathHelper.ceiling_float_int(entity.height), width, entityOrigin, entityOrigin.xCoord, entityOrigin.zCoord)) {
+				if (this.entity.onGround && !pathnavigate.isSafeToStandAt(MathHelper.floor_double(this.entity.posX + f3 * cos - f2 * sin), MathHelper.floor_double(this.entity.posY),
+						MathHelper.floor_double(this.entity.posZ + f2 * cos + f3 * sin), width, MathHelper.ceiling_float_int(this.entity.height), width, entityOrigin, 0, 0)) {
 					this.moveForward = 1.0F;
 					this.moveStrafe = 0.0F;
 					f1 = f;
