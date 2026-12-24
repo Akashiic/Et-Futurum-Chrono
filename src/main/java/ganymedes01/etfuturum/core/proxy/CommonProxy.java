@@ -106,6 +106,7 @@ import ganymedes01.etfuturum.entities.EntitySalmon;
 import ganymedes01.etfuturum.entities.EntityShulker;
 import ganymedes01.etfuturum.entities.EntityShulkerBullet;
 import ganymedes01.etfuturum.entities.EntitySniffer;
+import ganymedes01.etfuturum.entities.EntitySpectralArrow;
 import ganymedes01.etfuturum.entities.EntityStray;
 import ganymedes01.etfuturum.entities.EntityStrider;
 import ganymedes01.etfuturum.entities.EntityTadpole;
@@ -435,6 +436,9 @@ public class CommonProxy implements IGuiHandler {
 
 		if (ConfigBlocksItems.enableTippedArrows) {
 			ModEntityList.registerEntity(EntityTippedArrow.class, "tipped_arrow", 2, EtFuturum.instance, 64, 20, true);
+		}
+		if (ConfigBlocksItems.enableSpectralArrows) {
+			ModEntityList.registerEntity(EntitySpectralArrow.class, "spectral_arrow", 66, EtFuturum.instance, 64, 20, true);
 		}
 
 		if (ConfigBlocksItems.enableCrossbow) {

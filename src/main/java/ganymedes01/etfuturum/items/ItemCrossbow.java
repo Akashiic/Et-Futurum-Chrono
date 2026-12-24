@@ -118,7 +118,8 @@ public class ItemCrossbow extends BaseItem {
 	}
 
 	private static boolean isArrow(ItemStack stack) {
-		return stack != null && (stack.getItem() == Items.arrow || ModItems.TIPPED_ARROW.isEnabled() && stack.getItem() == ModItems.TIPPED_ARROW.get());
+		return stack != null && (stack.getItem() == Items.arrow || ModItems.TIPPED_ARROW.isEnabled() && stack.getItem() == ModItems.TIPPED_ARROW.get()
+				|| ModItems.SPECTRAL_ARROW.isEnabled() && stack.getItem() == ModItems.SPECTRAL_ARROW.get());
 	}
 
 	private static boolean isFirework(ItemStack stack) {

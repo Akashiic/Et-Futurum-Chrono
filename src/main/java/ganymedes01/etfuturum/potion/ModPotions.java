@@ -5,6 +5,7 @@ import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import ganymedes01.etfuturum.configuration.configs.ConfigEnchantsPotions;
 import ganymedes01.etfuturum.configuration.configs.ConfigEntities;
+import ganymedes01.etfuturum.mixins.early.glowing.PotionAccessor;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Gui;
 import net.minecraft.entity.EntityLivingBase;
@@ -16,6 +17,8 @@ import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.ResourceLocation;
+
+import java.util.Arrays;
 
 public class ModPotions extends Potion {
 
@@ -34,6 +37,7 @@ public class ModPotions extends Potion {
 	public static Potion dolphinsGrace;
 	public static Potion darkness;
 	public static Potion breathOfTheNautilus;
+	public static Potion glowing;
 
 	public static void init() {
 		if (ConfigEntities.enableShulker) {
@@ -57,6 +61,19 @@ public class ModPotions extends Potion {
 		}
 		if (ConfigEntities.enableNautilus) {
 			breathOfTheNautilus = new PotionBreathOfTheNautilus("breath_of_the_nautilus", ConfigEnchantsPotions.breathOfTheNautilusID);
+		}
+		if (ConfigBlocksItems.enableSpectralArrows) {
+			makeRoomFor(ConfigEnchantsPotions.glowingID);
+			glowing = new PotionGlowing("glowing", ConfigEnchantsPotions.glowingID);
+		}
+	}
+
+	/**
+	 * Does nothing if a mod that adds more IDs is present.
+	 */
+	private static void makeRoomFor(int id) {
+		if (id >= potionTypes.length) {
+			PotionAccessor.etfuturum$setPotionTypes(Arrays.copyOf(potionTypes, id + 1));
 		}
 	}
 

@@ -51,6 +51,7 @@ import ganymedes01.etfuturum.client.renderer.block.BlockSculkShriekerRenderer;
 import ganymedes01.etfuturum.client.renderer.block.BlockStonecutterRenderer;
 import ganymedes01.etfuturum.client.renderer.block.BlockTrapDoorRenderer;
 import ganymedes01.etfuturum.client.renderer.block.BlockWaterPlantRenderer;
+import ganymedes01.etfuturum.client.renderer.GlowOutlineRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.AllayRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.ArmadilloRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.ArmourStandRenderer;
@@ -103,6 +104,7 @@ import ganymedes01.etfuturum.client.renderer.entity.ShulkerBulletRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.ShulkerRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.SnifferRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.SquidRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.SpectralArrowRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.SpinAttackRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.StrayRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.StriderRenderer;
@@ -152,6 +154,7 @@ import ganymedes01.etfuturum.client.skins.NewSkinManager;
 import ganymedes01.etfuturum.client.subtitle.GuiSubtitles;
 import ganymedes01.etfuturum.compat.CompatDashboard;
 import ganymedes01.etfuturum.compat.ModsList;
+import ganymedes01.etfuturum.configuration.configs.ConfigBlocksItems;
 import ganymedes01.etfuturum.configuration.configs.ConfigEntities;
 import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
 import ganymedes01.etfuturum.configuration.configs.ConfigMixins;
@@ -171,6 +174,7 @@ import ganymedes01.etfuturum.entities.EntityCamelHusk;
 import ganymedes01.etfuturum.entities.EntityCod;
 import ganymedes01.etfuturum.entities.EntityCopperGolem;
 import ganymedes01.etfuturum.entities.EntityCreaking;
+import ganymedes01.etfuturum.entities.EntityCrossbowArrow;
 import ganymedes01.etfuturum.entities.EntityDolphin;
 import ganymedes01.etfuturum.entities.EntityDrowned;
 import ganymedes01.etfuturum.entities.EntityElderGuardian;
@@ -209,6 +213,7 @@ import ganymedes01.etfuturum.entities.EntitySalmon;
 import ganymedes01.etfuturum.entities.EntityShulker;
 import ganymedes01.etfuturum.entities.EntityShulkerBullet;
 import ganymedes01.etfuturum.entities.EntitySniffer;
+import ganymedes01.etfuturum.entities.EntitySpectralArrow;
 import ganymedes01.etfuturum.entities.EntityStray;
 import ganymedes01.etfuturum.entities.EntityStrider;
 import ganymedes01.etfuturum.entities.EntityTadpole;
@@ -302,6 +307,10 @@ public class ClientProxy extends CommonProxy {
 		if (ConfigEntities.enableWardens) {
 			FMLCommonHandler.instance().bus().register(DarknessFog.INSTANCE);
 			MinecraftForge.EVENT_BUS.register(DarknessFog.INSTANCE);
+		}
+		if (ConfigBlocksItems.enableSpectralArrows && ConfigFunctions.enableGlowingOutline) {
+			FMLCommonHandler.instance().bus().register(GlowOutlineRenderer.INSTANCE);
+			MinecraftForge.EVENT_BUS.register(GlowOutlineRenderer.INSTANCE);
 		}
 		if (ConfigEntities.enableParrots) {
 			MinecraftForge.EVENT_BUS.register(new ShoulderParrotRenderer());
@@ -476,6 +485,8 @@ public class ClientProxy extends CommonProxy {
 		}
 		RenderingRegistry.registerEntityRenderingHandler(EntityHappyGhast.class, new HappyGhastRenderer());
 		RenderingRegistry.registerEntityRenderingHandler(EntityCreaking.class, new CreakingRenderer());
+		RenderingRegistry.registerEntityRenderingHandler(EntitySpectralArrow.class, new SpectralArrowRenderer());
+		RenderingRegistry.registerEntityRenderingHandler(EntityCrossbowArrow.class, new SpectralArrowRenderer());
 		RenderingRegistry.registerEntityRenderingHandler(EntityThrownTrident.class, new TridentRenderer());
 		RenderingRegistry.registerEntityRenderingHandler(EntityPhantom.class, new PhantomRenderer());
 		RenderingRegistry.registerEntityRenderingHandler(EntityWarden.class, new WardenRenderer());

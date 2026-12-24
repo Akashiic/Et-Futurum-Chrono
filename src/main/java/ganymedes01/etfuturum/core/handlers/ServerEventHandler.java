@@ -69,6 +69,7 @@ import ganymedes01.etfuturum.entities.EntityPiglin;
 import ganymedes01.etfuturum.entities.EntityRabbit;
 import ganymedes01.etfuturum.entities.EntityShulker;
 import ganymedes01.etfuturum.entities.EntityStray;
+import ganymedes01.etfuturum.entities.EntitySpectralArrow;
 import ganymedes01.etfuturum.entities.EntityTippedArrow;
 import ganymedes01.etfuturum.entities.EntityTippedArrowSkeleton;
 import ganymedes01.etfuturum.entities.EntityRaider;
@@ -611,7 +612,7 @@ public class ServerEventHandler {
 				continue;
 			if (stack.getItem() == Items.arrow)
 				return;
-			if (stack.getItem() == ModItems.TIPPED_ARROW.get()) {
+			if (stack.getItem() == ModItems.TIPPED_ARROW.get() || stack.getItem() == ModItems.SPECTRAL_ARROW.get()) {
 				event.setCanceled(true);
 				event.entityPlayer.setItemInUse(event.result, event.result.getItem().getMaxItemUseDuration(event.result));
 				return;
@@ -625,9 +626,12 @@ public class ServerEventHandler {
 			return;
 
 		IInventory invt = event.entityPlayer.inventory;
+		boolean hasPlainArrow = false;
 		for (int i = 0; i < invt.getSizeInventory(); i++) {
 			ItemStack arrow = invt.getStackInSlot(i);
-			if (arrow != null && arrow.stackSize > 0 && arrow.getItem() == ModItems.TIPPED_ARROW.get()) {
+			hasPlainArrow |= arrow != null && arrow.getItem() == Items.arrow;
+			boolean spectral = arrow != null && !hasPlainArrow && arrow.getItem() == ModItems.SPECTRAL_ARROW.get();
+			if (arrow != null && arrow.stackSize > 0 && (spectral || arrow.getItem() == ModItems.TIPPED_ARROW.get())) {
 				float charge = event.charge / 20.0F;
 				charge = (charge * charge + charge * 2.0F) / 3.0F;
 
@@ -636,8 +640,15 @@ public class ServerEventHandler {
 				if (charge > 1.0F)
 					charge = 1.0F;
 
-				EntityTippedArrow arrowEntity = new EntityTippedArrow(event.entityPlayer.worldObj, event.entityPlayer, charge * 2.0F);
-				arrowEntity.setArrow(arrow);
+				EntityTippedArrow arrowEntity;
+				if (spectral) {
+					arrowEntity = new EntitySpectralArrow(event.entityPlayer.worldObj, event.entityPlayer, charge * 2.0F);
+					if (event.entityPlayer.capabilities.isCreativeMode)
+						arrowEntity.canBePickedUp = 2;
+				} else {
+					arrowEntity = new EntityTippedArrow(event.entityPlayer.worldObj, event.entityPlayer, charge * 2.0F);
+					arrowEntity.setArrow(arrow);
+				}
 
 				if (charge == 1.0F)
 					arrowEntity.setIsCritical(true);
@@ -1982,6 +1993,9 @@ public class ServerEventHandler {
 	public void livingHurtEvent(LivingHurtEvent event) {
 		EntityLivingBase targetEntity = event.entityLiving;
 		if (targetEntity == null) return;
+		if (ModPotions.glowing != null && !targetEntity.worldObj.isRemote && event.source.getSourceOfDamage() instanceof EntityTippedArrow arrow && arrow.isSpectral()) {
+			targetEntity.addPotionEffect(new PotionEffect(ModPotions.glowing.id, arrow.getGlowTicks()));
+		}
 		if (ConfigFunctions.enableHayBaleFalls
 				&& targetEntity.worldObj.getBlock(MathHelper.floor_double(targetEntity.posX), MathHelper.floor_double(targetEntity.posY - 0.20000000298023224D - targetEntity.yOffset), MathHelper.floor_double(targetEntity.posZ)) == Blocks.hay_block
 				&& event.source == DamageSource.fall) {

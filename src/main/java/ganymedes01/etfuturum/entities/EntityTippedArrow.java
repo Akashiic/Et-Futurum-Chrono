@@ -18,6 +18,8 @@ import java.io.IOException;
 
 public class EntityTippedArrow extends EntityArrow implements IEntityAdditionalSpawnData {
 
+	protected static final int GLOW_TICKS = 200;
+
 	private ItemStack arrow;
 
 	public EntityTippedArrow(World world) {
@@ -49,7 +51,21 @@ public class EntityTippedArrow extends EntityArrow implements IEntityAdditionalS
 	}
 
 	public boolean hasPotion() {
-		return isEffectValid();
+		return isEffectValid() && !isSpectral();
+	}
+
+	/**
+	 * Crossbows can shoot these as well.
+	 */
+	public boolean isSpectral() {
+		return isEffectValid() && ModItems.SPECTRAL_ARROW.isEnabled() && arrow.getItem() == ModItems.SPECTRAL_ARROW.get();
+	}
+
+	/**
+	 * For how long spectral arrows make their target glow.
+	 */
+	public int getGlowTicks() {
+		return GLOW_TICKS;
 	}
 
 	@Override
@@ -63,6 +79,9 @@ public class EntityTippedArrow extends EntityArrow implements IEntityAdditionalS
 				}
 			} else {
 				this.spawnPotionParticles(2);
+				if (isSpectral()) {
+					worldObj.spawnParticle("spell", posX, posY, posZ, 0, 0, 0);
+				}
 			}
 		}
 	}

@@ -53,6 +53,7 @@ public class ConfigBlocksItems extends ConfigBase {
 	public static boolean enableChorusFruit;
 	public static boolean enableGrassPath;
 	public static boolean enableTippedArrows;
+	public static boolean enableSpectralArrows;
 	public static boolean enableCrossbow;
 	public static boolean enableTrident;
 	public static boolean enableMace;
@@ -476,6 +477,7 @@ public class ConfigBlocksItems extends ConfigBase {
 		enableBeetroot = getBoolean("enableBeetroot", catItemMisc, true, "");
 		enableIronNugget = getBoolean("enableIronNugget", catItemMisc, true, "");
 		enableTippedArrows = getBoolean("enableTippedArrows", catItemMisc, true, "");
+		enableSpectralArrows = getBoolean("enableSpectralArrows", catItemMisc, true, "Arrows that make what they hit glow for ten seconds. Also enables the glowing effect, which shows an outline that can be seen through walls.");
 		enableCrossbow = getBoolean("enableCrossbow", catItemMisc, true, "It takes arrows from the inventory. To load it with a firework, put this in the offhand (Backhand mod) or in the hotbar slot beside the crossbow. Pillagers use it.");
 		enableTrident = getBoolean("enableTrident", catItemMisc, true, "A weapon that can also be thrown. There is no recipe, only drowned have it.");
 		enableMace = getBoolean("enableMace", catItemMisc, true, "A weapon that does more damage the further its user falls before the hit. It is made of a heavy core and a breeze rod, so the recipe needs breezes and heavy cores.");
@@ -544,7 +546,7 @@ public class ConfigBlocksItems extends ConfigBase {
 				|| enableCorals || enableKelp || enableSeagrass || enableSeaPickle || enableConduit
 				|| enableFrogspawn || enableDriedGhast || enableSnifferEgg || enableTurtleEgg || enableSuspiciousBlocks || enableCrossbow || enableTrident || enableMace || enableCreakingHeart || enableTrialChamberBlocks
 				|| enableNewCommandBlocks || enableStructureBlocks || enableTestBlocks
-				|| enableBounce || enableFlurry;
+				|| enableSpectralArrows || enableBounce || enableFlurry;
 	}
 
 	@Override

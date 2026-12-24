@@ -40,6 +40,7 @@ public class ConfigEnchantsPotions extends ConfigBase {
 	public static int dolphinsGraceID;
 	public static int darknessID;
 	public static int breathOfTheNautilusID;
+	public static int glowingID;
 
 	static final String catEnchants = "enchantments";
 	static final String catPotions = "potions";
@@ -93,6 +94,7 @@ public class ConfigEnchantsPotions extends ConfigBase {
 		dolphinsGraceID = getInt("dolphinsGraceID", catPotions, 25, 0, Short.MAX_VALUE, "Only used if dolphins are enabled.");
 		darknessID = getInt("darknessID", catPotions, 24, 0, Short.MAX_VALUE, "Only used if wardens are enabled.");
 		breathOfTheNautilusID = getInt("breathOfTheNautilusID", catPotions, 31, 0, Short.MAX_VALUE, "Only used if nautiluses are enabled.");
+		glowingID = getInt("glowingID", catPotions, 32, 0, Byte.MAX_VALUE, "Only used if spectral arrows are enabled. The IDs up to 31 are all taken, so for this effect there is one more if needed, even without an ID extension.");
 	}
 
 }

@@ -88,8 +88,7 @@ public final class PiglinItems {
 		addBarter(new ItemStack(Items.leather), 2, 4, COMMON);
 		addBarter(new ItemStack(Blocks.soul_sand), 2, 8, COMMON);
 		addBarter(new ItemStack(Items.netherbrick), 2, 8, COMMON);
-		//In place of spectral arrows
-		addBarter(new ItemStack(Items.arrow), 6, 12, COMMON);
+		addBarter(ModItems.SPECTRAL_ARROW.isEnabled() ? ModItems.SPECTRAL_ARROW.newItemStack() : new ItemStack(Items.arrow), 6, 12, COMMON);
 		addBarter(new ItemStack(Blocks.gravel), 8, 16, COMMON);
 		if (ModBlocks.BLACKSTONE.isEnabled()) {
 			addBarter(ModBlocks.BLACKSTONE.newItemStack(), 8, 16, COMMON);
