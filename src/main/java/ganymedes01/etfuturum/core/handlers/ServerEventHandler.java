@@ -364,6 +364,8 @@ public class ServerEventHandler {
 									itemEquippedSound = "item.armor.equip_chain";
 								} else if (armorString.contains("diamond") || EtFuturum.stringListContainsPhrase(ConfigSounds.newArmorEquipCustomRulesDiamond, armorString)) {
 									itemEquippedSound = "item.armor.equip_diamond";
+								} else if (EtFuturum.stringListContainsPhrase(ConfigSounds.newArmorEquipCustomRulesCopper, armorString)) {
+									itemEquippedSound = "item.armor.equip_copper";
 								} else if (armorString.contains("gold") || EtFuturum.stringListContainsPhrase(ConfigSounds.newArmorEquipCustomRulesGold, armorString)) {
 									itemEquippedSound = "item.armor.equip_gold";
 								} else if (armorString.contains("iron") || EtFuturum.stringListContainsPhrase(ConfigSounds.newArmorEquipCustomRulesIron, armorString)) {
@@ -410,7 +412,7 @@ public class ServerEventHandler {
 			} else if (ConfigSounds.paintingItemFramePlacing && event.target instanceof EntityPainting) { // --- Break a painting --- //
 				event.target.playSound(Reference.MCAssetVer + ":entity.painting.break", 1.0F, 1.0F);
 			} else if (ConfigSounds.leashSounds && event.target instanceof EntityLeashKnot) { // --- Break a lead knot --- //
-				event.target.playSound(Reference.MCAssetVer + ":entity.leash_knot.break", 1.0F, 1.0F);
+				event.target.playSound(Reference.MCAssetVer + ":item.lead.untied", 1.0F, 1.0F);
 			}
 		}
 	}
@@ -426,7 +428,8 @@ public class ServerEventHandler {
 		} else if (ConfigSounds.paintingItemFramePlacing && event.entity instanceof EntityPainting) {
 			sound = "painting";
 		} else if (ConfigSounds.leashSounds && event.entity instanceof EntityLeashKnot) {
-			sound = "leash_knot";
+			event.world.playSoundAtEntity(event.entity, Reference.MCAssetVer + ":item.lead.tied", 1.0F, 1.0F);
+			return;
 		}
 		if (!sound.equals("")) {
 			event.world.playSoundAtEntity(event.entity, Reference.MCAssetVer + ":entity." + sound + ".place", 1.0F, 1.0F);
@@ -1520,6 +1523,10 @@ public class ServerEventHandler {
 	public void teleportEvent(EnderTeleportEvent event) {
 		EntityLivingBase entity = event.entityLiving;
 		if (entity instanceof EntityPlayerMP) {
+			//Ender pearls hurt, unlike chorus fruit, which has its own sound
+			if (event.attackDamage > 0) {
+				entity.worldObj.playSoundEffect(event.targetX, event.targetY, event.targetZ, Reference.MCAssetVer + ":entity.player.teleport", 1.0F, 1.0F);
+			}
 			if (ConfigEntities.enableEndermite) {
 				if (entity.getRNG().nextFloat() < 0.05F && entity.worldObj.getGameRules().getGameRuleBooleanValue("doMobSpawning")) {
 					EntityEndermite entityendermite = new EntityEndermite(entity.worldObj);
@@ -1781,7 +1788,7 @@ public class ServerEventHandler {
 		}
 
 		if (ConfigSounds.leashSounds && target instanceof EntityLeashKnot) { // --- Remove a Lead Knot --- //
-			world.playSoundEffect(target.posX + 0.5, target.posY + 0.5, target.posZ + 0.5, Reference.MCAssetVer + ":entity.leash_knot.break", 1.0F, 1.0F);
+			world.playSoundEffect(target.posX + 0.5, target.posY + 0.5, target.posZ + 0.5, Reference.MCAssetVer + ":item.lead.untied", 1.0F, 1.0F);
 		}
 	}
 
@@ -1799,6 +1806,7 @@ public class ServerEventHandler {
 		int age = (int) (-currentAge * 0.1F);
 		animal.setGrowingAge(currentAge + age);
 		player.swingItem();
+		MobSoundHandler.playEatSound(animal);
 
 		Random itemRand = animal.worldObj.rand;
 		for (int i = 0; i < 3; i++) {

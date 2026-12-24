@@ -53,8 +53,15 @@ public class BlockDryGrass extends BlockSpreadingPlant {
 	@Override
 	@SideOnly(Side.CLIENT)
 	public void randomDisplayTick(World world, int x, int y, int z, Random random) {
-		if (random.nextInt(SOUND_CHANCE) == 0 && isDryGround(world.getBlock(x, y - 1, z)) && isDryGround(world.getBlock(x, y - 2, z))) {
+		if (random.nextInt(SOUND_CHANCE) == 0 && isOnDryGround(world, x, y, z)) {
 			world.playSound(x + 0.5D, y + 0.5D, z + 0.5D, Reference.MCAssetVer + ":block.dry_grass.ambient", 1.0F, 1.0F, false);
 		}
+	}
+
+	/**
+	 * Plants of the desert only make sounds with two blocks of dry ground below them.
+	 */
+	public static boolean isOnDryGround(World world, int x, int y, int z) {
+		return isDryGround(world.getBlock(x, y - 1, z)) && isDryGround(world.getBlock(x, y - 2, z));
 	}
 }

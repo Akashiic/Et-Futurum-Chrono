@@ -1,11 +1,15 @@
 package ganymedes01.etfuturum.blocks;
 
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import ganymedes01.etfuturum.EtFuturum;
 import ganymedes01.etfuturum.ModBlocks;
+import ganymedes01.etfuturum.client.sound.AmbientBlockSounds;
 import ganymedes01.etfuturum.client.sound.ModSounds;
 import ganymedes01.etfuturum.core.utils.Utils;
 import net.minecraft.item.Item;
 import net.minecraft.world.IBlockAccess;
+import net.minecraft.world.World;
 
 import java.util.Random;
 
@@ -43,5 +47,12 @@ public class BlockPoplarLeaves extends BaseLeaves {
 	@Override
 	public int getRenderColor(int meta) {
 		return 0xFFFFFF;
+	}
+
+	@Override
+	@SideOnly(Side.CLIENT)
+	public void randomDisplayTick(World world, int x, int y, int z, Random random) {
+		super.randomDisplayTick(world, x, y, z, random);
+		AmbientBlockSounds.playPoplarLeaves(this, world, x, y, z, random);
 	}
 }

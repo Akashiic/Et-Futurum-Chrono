@@ -4,7 +4,9 @@ import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.ModItems;
+import ganymedes01.etfuturum.client.sound.ModSounds;
 import ganymedes01.etfuturum.core.utils.Utils;
+import ganymedes01.etfuturum.lib.Reference;
 import net.minecraft.block.Block;
 import net.minecraft.block.IGrowable;
 import net.minecraft.block.material.Material;
@@ -32,8 +34,8 @@ public class BaseCaveVines extends Block implements IGrowable
     public BaseCaveVines(String[] iconNames)
     {
         super(Material.vine);
-        this.setStepSound(soundTypeGrass)
-                .setHardness(0.2F)
+        Utils.setBlockSound(this, ModSounds.soundCaveVines);
+        this.setHardness(0.2F)
                 .setBlockName(Utils.getUnlocalisedName("cave_vines"))
                 .setBlockTextureName("cave_vines")
                 .setBlockBounds(0.0625F, 0, 0.0625F, 0.9375F, 1, 0.9375F);
@@ -100,6 +102,7 @@ public class BaseCaveVines extends Block implements IGrowable
             if (!world.isRemote)
             {
                 world.spawnEntityInWorld(new EntityItem(world, x, y, z, ModItems.GLOW_BERRIES_ITEM.newItemStack(1)));
+                world.playSoundEffect(x + 0.5D, y + 0.5D, z + 0.5D, Reference.MCAssetVer + ":block.cave_vines.pick_berries", 1.0F, 0.8F + world.rand.nextFloat() * 0.4F);
             }
             return true;
         }

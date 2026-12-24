@@ -4,6 +4,7 @@ import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import ganymedes01.etfuturum.compat.CompatDashboard;
 import ganymedes01.etfuturum.compat.ModsList;
 import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
+import ganymedes01.etfuturum.lib.Reference;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.audio.ISound;
 import net.minecraft.client.gui.Gui;
@@ -72,6 +73,8 @@ public class GuiSubtitles extends Gui {
 	private String getSubtitleText(ISound sound, String name) {
 		if (subtitleBlacklistPattern.matcher(name).matches())
 			return null;
+		if (sound.getPositionedSoundLocation().getResourceDomain().equals(Reference.MCAssetVer))
+			return ModernSubtitles.getText(name);
 		if (name.startsWith("step.") || name.endsWith(".step"))
 			name = "footsteps";
 		if (name.endsWith(".place"))

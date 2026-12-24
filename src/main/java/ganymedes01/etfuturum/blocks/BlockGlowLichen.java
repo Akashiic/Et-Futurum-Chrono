@@ -1,6 +1,8 @@
 package ganymedes01.etfuturum.blocks;
 
 import ganymedes01.etfuturum.ModBlocks;
+import ganymedes01.etfuturum.client.sound.ModSounds;
+import ganymedes01.etfuturum.core.utils.Utils;
 import ganymedes01.etfuturum.core.utils.helpers.BlockPos;
 import ganymedes01.etfuturum.tileentities.TileEntityGlowLichen;
 import net.minecraft.block.IGrowable;
@@ -26,8 +28,8 @@ public class BlockGlowLichen extends BlockMultiface implements IShearable, IGrow
     public BlockGlowLichen() {
         super(Material.vine, "glow_lichen");
         this.lightValue = 7;
-        this.setStepSound(soundTypeGrass)
-                .setHardness(0.2F);
+        Utils.setBlockSound(this, ModSounds.soundGlowLichen);
+        this.setHardness(0.2F);
     }
 
     @Override

@@ -2,6 +2,7 @@ package ganymedes01.etfuturum.blocks;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
+import ganymedes01.etfuturum.client.sound.ModSounds;
 import ganymedes01.etfuturum.core.utils.Utils;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockIce;
@@ -23,7 +24,7 @@ public class BlockFrostedIce extends BlockIce {
 		setHardness(0.5F);
 		setLightOpacity(3);
 		setCreativeTab(null);
-		setStepSound(soundTypeGlass);
+		Utils.setBlockSound(this, ModSounds.soundFrostedIce);
 		setBlockTextureName("frosted_ice");
 		setBlockName(Utils.getUnlocalisedName("frosted_ice"));
 	}

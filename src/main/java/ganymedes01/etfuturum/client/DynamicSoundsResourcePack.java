@@ -2,36 +2,95 @@ package ganymedes01.etfuturum.client;
 
 import com.google.common.collect.ImmutableSet;
 import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonPrimitive;
+import ganymedes01.etfuturum.client.sound.ModernSoundEvents;
 import ganymedes01.etfuturum.configuration.configs.ConfigSounds;
 import ganymedes01.etfuturum.lib.Reference;
-import makamys.mclib.json.JsonUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.IResourceManager;
 import net.minecraft.client.resources.IResourcePack;
 import net.minecraft.client.resources.SimpleReloadableResourceManager;
 import net.minecraft.client.resources.data.IMetadataSection;
 import net.minecraft.client.resources.data.IMetadataSerializer;
-import net.minecraft.util.MathHelper;
 import net.minecraft.util.ResourceLocation;
 
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
+import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Set;
 
+/**
+ * Changes and adds sound events depending on the config. The files are downloaded, see {@link ModernSoundEvents}.
+ */
 public class DynamicSoundsResourcePack implements IResourcePack {
 
-	@Override
-	public Set<String> getResourceDomains() {
-		// No modded namespace support for now
-		return ImmutableSet.of("minecraft");
+	/**
+	 * Caves had 13 sounds in 1.7.10.
+	 */
+	public static final int FIRST_NEW_CAVE_SOUND = 14;
+	public static final int LAST_NEW_CAVE_SOUND = 23;
+
+	/**
+	 * The contents of sounds.json for each domain that has something in it.
+	 */
+	private final Map<String, JsonObject> sounds = new HashMap<>();
+
+	private DynamicSoundsResourcePack() {
+		if (ConfigSounds.caveAmbience) {
+			JsonArray caveSounds = new JsonArray();
+			for (int i = FIRST_NEW_CAVE_SOUND; i <= LAST_NEW_CAVE_SOUND; i++) {
+				caveSounds.add(new JsonPrimitive(Reference.MCAssetVer + ":ambient/cave/cave" + i));
+			}
+			JsonObject cave = new JsonObject();
+			cave.add("sounds", caveSounds);
+			getSounds("minecraft").add("ambient.cave.cave", cave);
+		}
+		if (ConfigSounds.modernVanillaSounds) {
+			addAll("minecraft", ModernSoundEvents.REPLACEMENTS);
+		}
+		if (ConfigSounds.modernMusic) {
+			addAll("minecraft", ModernSoundEvents.MUSIC);
+		}
+		if (ConfigSounds.biomeMusic) {
+			addAll(Reference.MOD_ID, ModernSoundEvents.BIOME_MUSIC);
+		}
+		if (!ModernSoundEvents.getRegisteredNestedEvents().isEmpty()) {
+			addAll(Reference.MCAssetVer, ModernSoundEvents.getRegisteredNestedEvents());
+		}
+	}
+
+	private JsonObject getSounds(String domain) {
+		return sounds.computeIfAbsent(domain, k -> new JsonObject());
+	}
+
+	private void addAll(String domain, String file) {
+		JsonObject target = getSounds(domain);
+		for (Map.Entry<String, JsonElement> event : ModernSoundEvents.readSounds(file).entrySet()) {
+			target.add(event.getKey(), event.getValue());
+		}
+	}
+
+	private void addAll(String domain, Map<String, JsonElement> events) {
+		JsonObject target = getSounds(domain);
+		for (Map.Entry<String, JsonElement> event : events.entrySet()) {
+			target.add(event.getKey(), event.getValue());
+		}
 	}
 
 	@Override
-	public IMetadataSection getPackMetadata(IMetadataSerializer p_135058_1_, String p_135058_2_) throws IOException {
+	public Set<String> getResourceDomains() {
+		return ImmutableSet.copyOf(sounds.keySet());
+	}
+
+	@Override
+	public IMetadataSection getPackMetadata(IMetadataSerializer p_135058_1_, String p_135058_2_) {
 		return null;
 	}
 
@@ -45,92 +104,29 @@ public class DynamicSoundsResourcePack implements IResourcePack {
 		return "Et Futurum Requiem dynamic sounds.json";
 	}
 
-	public InputStream getInputStream(ResourceLocation resLoc) {
-		if (resLoc.getResourcePath().equals("sounds.json")) {
-			return new ByteArrayInputStream(new JsonCreator().getJson().toString().getBytes());
+	@Override
+	public InputStream getInputStream(ResourceLocation resLoc) throws IOException {
+		if (!resourceExists(resLoc)) {
+			throw new FileNotFoundException(resLoc.toString());
 		}
-		return null;
+		return new ByteArrayInputStream(sounds.get(resLoc.getResourceDomain()).toString().getBytes(StandardCharsets.UTF_8));
 	}
 
+	@Override
 	public boolean resourceExists(ResourceLocation resLoc) {
-		return resLoc.getResourcePath().equals("sounds.json")/* || resLoc.getResourcePath().endsWith("lang")*/;
+		return resLoc.getResourcePath().equals("sounds.json") && sounds.containsKey(resLoc.getResourceDomain());
 	}
 
 	@SuppressWarnings("unchecked")
 	public static void inject() {
-		if (ConfigSounds.caveAmbience) {
-			IResourcePack dynamicResourcePack = new DynamicSoundsResourcePack();
-			Minecraft.getMinecraft().defaultResourcePacks.add(dynamicResourcePack);
-			IResourceManager resMan = Minecraft.getMinecraft().getResourceManager();
-			if (resMan instanceof SimpleReloadableResourceManager) {
-				((SimpleReloadableResourceManager) resMan).reloadResourcePack(dynamicResourcePack);
-			}
+		DynamicSoundsResourcePack dynamicResourcePack = new DynamicSoundsResourcePack();
+		if (dynamicResourcePack.sounds.isEmpty()) {
+			return;
 		}
-	}
-
-	public static boolean shouldGenerateJson() {
-		return ConfigSounds.caveAmbience;
-	}
-
-	public class JsonCreator {
-		private final JsonObject rootObject = new JsonObject();
-
-		private void addSoundsToCategory(String cat, String... sounds) {
-			JsonObject soundCat = JsonUtil.getOrCreateObject(rootObject, cat);
-			JsonArray soundList = JsonUtil.getOrCreateArray(soundCat, "sounds");
-			for (String sound : sounds) {
-				soundList.add(new JsonPrimitive(sound));
-			}
-		}
-
-		private void addSoundEventsToCategory(String cat, String... sounds) {
-			addSoundsToCategoryWithSettings(cat, 1.0F, 1.0F, 1, false, true, sounds);
-		}
-
-		private void addSoundsToCategoryWithSettings(String cat, float volume, float pitch, String... sounds) {
-			addSoundsToCategoryWithSettings(cat, volume, pitch, 1, false, false, sounds);
-		}
-
-		private void addSoundsToCategoryWithSettings(String cat, float volume, float pitch, int weight, String... sounds) {
-			addSoundsToCategoryWithSettings(cat, volume, pitch, weight, false, false, sounds);
-		}
-
-		private void addSoundsToCategoryWithSettings(String cat, float volume, float pitch, int weight, boolean stream, boolean isEvent, String... sounds) {
-			JsonObject soundCat = JsonUtil.getOrCreateObject(rootObject, cat);
-			JsonArray soundList = JsonUtil.getOrCreateArray(soundCat, "sounds");
-			for (String sound : sounds) {
-				JsonObject soundObj = new JsonObject();
-				soundObj.add("name", new JsonPrimitive(sound));
-				if (volume != 1.0F) {
-					soundObj.add("volume", new JsonPrimitive(MathHelper.clamp_float(volume, 0, 1)));
-				}
-				if (pitch != 1.0F) {
-					soundObj.add("pitch", new JsonPrimitive(pitch));
-				}
-				if (weight > 1) {
-					soundObj.add("weight", new JsonPrimitive(weight));
-				}
-				if (stream) {
-					soundObj.add("stream", new JsonPrimitive(true));
-				}
-				if (isEvent) {
-					soundObj.add("type", new JsonPrimitive("event"));
-				}
-				soundList.add(soundObj);
-			}
-		}
-
-		public JsonObject getJson() {
-			if (ConfigSounds.caveAmbience) {
-				addSoundsToCategory("ambient.cave.cave",
-						Reference.MCAssetVer + ":ambient/cave/cave14",
-						Reference.MCAssetVer + ":ambient/cave/cave15",
-						Reference.MCAssetVer + ":ambient/cave/cave16",
-						Reference.MCAssetVer + ":ambient/cave/cave17",
-						Reference.MCAssetVer + ":ambient/cave/cave18",
-						Reference.MCAssetVer + ":ambient/cave/cave19");
-			}
-			return rootObject;
+		Minecraft.getMinecraft().defaultResourcePacks.add(dynamicResourcePack);
+		IResourceManager resMan = Minecraft.getMinecraft().getResourceManager();
+		if (resMan instanceof SimpleReloadableResourceManager) {
+			((SimpleReloadableResourceManager) resMan).reloadResourcePack(dynamicResourcePack);
 		}
 	}
 }

@@ -1,6 +1,7 @@
 package ganymedes01.etfuturum.blocks;
 
 import ganymedes01.etfuturum.EtFuturum;
+import ganymedes01.etfuturum.client.sound.ModSounds;
 import ganymedes01.etfuturum.core.utils.Utils;
 import net.minecraft.block.BlockPackedIce;
 
@@ -10,7 +11,7 @@ public class BlockBlueIce extends BlockPackedIce {
 		super();
 		this.slipperiness = 0.989F;
 		this.setHarvestLevel("pickaxe", 0);
-		this.setStepSound(soundTypeGlass);
+		Utils.setBlockSound(this, ModSounds.soundBlueIce);
 		this.setHardness(2.8F);
 		this.setResistance(2.8F);
 		this.setBlockName(Utils.getUnlocalisedName("blue_ice"));

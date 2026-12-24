@@ -1,6 +1,7 @@
 package ganymedes01.etfuturum.mixins.early.sounds;
 
 import ganymedes01.etfuturum.lib.Reference;
+import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.monster.EntityMob;
 import net.minecraft.entity.monster.EntityWitch;
 import net.minecraft.world.World;
@@ -20,6 +21,11 @@ public class MixinEntityWitch extends EntityMob {
 	@Inject(method = "onLivingUpdate", at = @At(value = "INVOKE", target = "Lnet/minecraft/item/ItemPotion;getEffects(Lnet/minecraft/item/ItemStack;)Ljava/util/List;"))
 	public void playDrinkSound(CallbackInfo ci) {
 		this.playSound(Reference.MCAssetVer + ":entity.witch.drink", getSoundVolume(), getSoundPitch());
+	}
+
+	@Inject(method = "attackEntityWithRangedAttack", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/World;spawnEntityInWorld(Lnet/minecraft/entity/Entity;)Z"))
+	private void playThrowSound(EntityLivingBase target, float distance, CallbackInfo ci) {
+		this.playSound(Reference.MCAssetVer + ":entity.witch.throw", 1.0F, 0.8F + this.rand.nextFloat() * 0.4F);
 	}
 
 	@Inject(method = "getHurtSound", at = @At(value = "HEAD"), cancellable = true)

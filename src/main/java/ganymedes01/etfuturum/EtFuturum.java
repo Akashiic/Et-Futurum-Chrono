@@ -42,6 +42,8 @@ import ganymedes01.etfuturum.client.DynamicSoundsResourcePack;
 import ganymedes01.etfuturum.client.GrayscaleWaterResourcePack;
 import ganymedes01.etfuturum.client.ModernBlockTexturesResourcePack;
 import ganymedes01.etfuturum.client.sound.ModSounds;
+import ganymedes01.etfuturum.client.sound.ModernSoundEvents;
+import ganymedes01.etfuturum.client.subtitle.ModernSubtitles;
 import ganymedes01.etfuturum.command.CommandFill;
 import ganymedes01.etfuturum.command.CommandLocate;
 
@@ -245,12 +247,16 @@ public class EtFuturum {
 
 		MCLib.init();
 
-		ADConfig config = new ADConfig();
+		ModernSoundEvents.Config config = new ModernSoundEvents.Config();
 
 		getSounds(config);
 
 		if (ConfigFunctions.enableNewTextures || ConfigBlocksItems.needsModernTextures || ConfigEntities.needsModernTextures) {
 			config.addJar(Reference.MODERN_TEXTURES_VERSION);
+		}
+
+		if (ConfigFunctions.enableSubtitles && event.getSide().isClient()) {
+			ModernSubtitles.addFiles(config);
 		}
 
 		AssetDirectorAPI.register(config);
@@ -426,6 +432,21 @@ public class EtFuturum {
 			ChestGenHooks.addItem(ChestGenHooks.DUNGEON_CHEST, new WeightedRandomChestContent(ModItems.CREATOR_RECORD.get(), 0, 1, 1, 1));
 		}
 
+		if (ConfigBlocksItems.enableRelic) {
+			ChestGenHooks.addItem(ChestGenHooks.STRONGHOLD_CORRIDOR, new WeightedRandomChestContent(ModItems.RELIC_RECORD.get(), 0, 1, 1, 1));
+			ChestGenHooks.addItem(ChestGenHooks.DUNGEON_CHEST, new WeightedRandomChestContent(ModItems.RELIC_RECORD.get(), 0, 1, 1, 1));
+		}
+
+		if (ConfigBlocksItems.enableBounce) {
+			ChestGenHooks.addItem(ChestGenHooks.STRONGHOLD_CORRIDOR, new WeightedRandomChestContent(ModItems.BOUNCE_RECORD.get(), 0, 1, 1, 1));
+			ChestGenHooks.addItem(ChestGenHooks.DUNGEON_CHEST, new WeightedRandomChestContent(ModItems.BOUNCE_RECORD.get(), 0, 1, 1, 1));
+		}
+
+		if (ConfigBlocksItems.enableFlurry) {
+			ChestGenHooks.addItem(ChestGenHooks.STRONGHOLD_CORRIDOR, new WeightedRandomChestContent(ModItems.FLURRY_RECORD.get(), 0, 1, 1, 1));
+			ChestGenHooks.addItem(ChestGenHooks.DUNGEON_CHEST, new WeightedRandomChestContent(ModItems.FLURRY_RECORD.get(), 0, 1, 1, 1));
+		}
+
 		if (ConfigBlocksItems.enable5) {
 			ChestGenHooks.addItem(ChestGenHooks.STRONGHOLD_CORRIDOR, new WeightedRandomChestContent(ModItems.DISC_FRAGMENT_5.get(), 0, 1, 1, 1));
 			ChestGenHooks.addItem(ChestGenHooks.DUNGEON_CHEST, new WeightedRandomChestContent(ModItems.DISC_FRAGMENT_5.get(), 0, 1, 1, 1));
@@ -508,7 +529,7 @@ public class EtFuturum {
 		if (ConfigSounds.newBlockSounds) {
 			Blocks.jukebox.setStepSound(Block.soundTypeWood);
 			Blocks.noteblock.setStepSound(Block.soundTypeWood);
-			Blocks.heavy_weighted_pressure_plate.setStepSound(Block.soundTypeMetal);
+			Blocks.heavy_weighted_pressure_plate.setStepSound(ModSounds.soundIron);
 			Blocks.light_weighted_pressure_plate.setStepSound(Block.soundTypeMetal);
 			Blocks.tripwire_hook.setStepSound(Block.soundTypeWood);
 			Blocks.lever.setStepSound(Block.soundTypeStone);
@@ -517,6 +538,14 @@ public class EtFuturum {
 			Blocks.powered_comparator.setStepSound(Block.soundTypeStone);
 			Blocks.unpowered_comparator.setStepSound(Block.soundTypeStone);
 			Blocks.sponge.setStepSound(ModSounds.soundSponge);
+			Blocks.web.setStepSound(ModSounds.soundCobweb);
+			Blocks.iron_block.setStepSound(ModSounds.soundIron);
+			Blocks.iron_bars.setStepSound(ModSounds.soundIron);
+			Blocks.iron_door.setStepSound(ModSounds.soundIron);
+			Blocks.mob_spawner.setStepSound(ModSounds.soundSpawner);
+			Blocks.ice.setStepSound(ModSounds.soundIce);
+			Blocks.packed_ice.setStepSound(ModSounds.soundPackedIce);
+			Blocks.end_portal_frame.setStepSound(Block.soundTypeGlass);
 		}
 		if (ConfigSounds.paintingItemFramePlacing) {
 			Block block = GameRegistry.findBlock("torchLevers", "paintingDoor");
@@ -551,9 +580,10 @@ public class EtFuturum {
 				if (sound != null) {
 					block.setStepSound(sound);
 				}
-
-				setupMultiBlockSoundRegistry();
 			}
+		}
+		if (ConfigSounds.newBlockSounds) {
+			setupMultiBlockSoundRegistry();
 		}
 
 		CompatMisc.runModHooksLoadComplete();
@@ -580,6 +610,12 @@ public class EtFuturum {
 		MultiBlockSoundRegistry.addBasic(ModBlocks.DEEPSLATE_BRICKS.get(), ModSounds.soundDeepslateTiles, 2, 3);
 		MultiBlockSoundRegistry.addBasic(ModBlocks.DEEPSLATE_BRICK_SLAB.get(), ModSounds.soundDeepslateTiles, 1, 9);
 
+		MultiBlockSoundRegistry.addBasic(ModBlocks.DEEPSLATE_SLAB.get(), ModSounds.soundPolishedDeepslate, 1, 9);
+		MultiBlockSoundRegistry.addBasic(ModBlocks.DOUBLE_DEEPSLATE_SLAB.get(), ModSounds.soundPolishedDeepslate, 1, 9);
+		MultiBlockSoundRegistry.addBasic(ModBlocks.DEEPSLATE_WALL.get(), ModSounds.soundPolishedDeepslate, 1);
+
+		MultiBlockSoundRegistry.addBasic(ModBlocks.AZALEA.get(), ModSounds.soundFloweringAzalea, 1, 9);
+
 		MultiBlockSoundRegistry.addBasic(ModBlocks.TUFF.get(), ModSounds.soundPolishedTuff, 1);
 		MultiBlockSoundRegistry.addBasic(ModBlocks.TUFF.get(), ModSounds.soundTuffBricks, 2, 4);
 		MultiBlockSoundRegistry.addBasic(ModBlocks.TUFF_WALL.get(), ModSounds.soundPolishedTuff, 1);
@@ -589,8 +625,8 @@ public class EtFuturum {
 		MultiBlockSoundRegistry.addBasic(ModBlocks.DOUBLE_TUFF_SLAB.get(), ModSounds.soundPolishedTuff, 1, 9);
 		MultiBlockSoundRegistry.addBasic(ModBlocks.DOUBLE_TUFF_SLAB.get(), ModSounds.soundTuffBricks, 2, 10);
 
-		MultiBlockSoundRegistry.addBasic(ModBlocks.AMETHYST_CLUSTER_1.get(), ModSounds.soundAmethystBudSmall, 0, 1, 2, 3, 4, 5, 6);
-		MultiBlockSoundRegistry.addBasic(ModBlocks.AMETHYST_CLUSTER_2.get(), ModSounds.soundAmethystBudLrg, 0, 1, 2, 3, 4, 5, 6);
+		MultiBlockSoundRegistry.addBasic(ModBlocks.AMETHYST_CLUSTER_1.get(), ModSounds.soundAmethystBudSmall, 0, 1, 2, 3, 4, 5);
+		MultiBlockSoundRegistry.addBasic(ModBlocks.AMETHYST_CLUSTER_2.get(), ModSounds.soundAmethystBudLrg, 0, 1, 2, 3, 4, 5);
 
 		MultiBlockSoundRegistry.addBasic(ModBlocks.SPONGE.get(), ModSounds.soundWetSponge, 1);
 		MultiBlockSoundRegistry.addBasic(Blocks.sponge, ModSounds.soundWetSponge, 1);
@@ -693,11 +729,15 @@ public class EtFuturum {
 			}
 
 			if (block instanceof BlockLilyPad) {
-				return ModSounds.soundWetGrass;
+				return ModSounds.soundLilyPad;
 			}
 		}
 
-		if (block instanceof BlockCrops || block instanceof BlockStem) {
+		if (block instanceof BlockStem) {
+			return ModSounds.soundHardCrops;
+		}
+
+		if (block instanceof BlockCrops) {
 			return ModSounds.soundCrops;
 		}
 
@@ -705,7 +745,7 @@ public class EtFuturum {
 			return ModSounds.soundSoulSand;
 		}
 
-		if (block.stepSound == Block.soundTypeMetal && (namespace.contains("copper") || namespace.contains("tin"))) {
+		if (block.stepSound == Block.soundTypeMetal && (namespace.contains("copper") || (namespace.contains("tin") && !namespace.contains("repeating")))) {
 			return ModSounds.soundCopper;
 		}
 
@@ -864,14 +904,22 @@ public class EtFuturum {
 		return null;
 	}
 
-	private static void getSounds(ADConfig config) {
-		String ver = Reference.MCAssetVer.split("_")[1];
-		config.addObject(ver, "minecraft/sounds/ambient/cave/cave14.ogg");
-		config.addObject(ver, "minecraft/sounds/ambient/cave/cave15.ogg");
-		config.addObject(ver, "minecraft/sounds/ambient/cave/cave16.ogg");
-		config.addObject(ver, "minecraft/sounds/ambient/cave/cave17.ogg");
-		config.addObject(ver, "minecraft/sounds/ambient/cave/cave18.ogg");
-		config.addObject(ver, "minecraft/sounds/ambient/cave/cave19.ogg");
+	private static void getSounds(ModernSoundEvents.Config config) {
+		String ver = Reference.MODERN_TEXTURES_VERSION;
+		if (ConfigSounds.caveAmbience) {
+			for (int i = DynamicSoundsResourcePack.FIRST_NEW_CAVE_SOUND; i <= DynamicSoundsResourcePack.LAST_NEW_CAVE_SOUND; i++) {
+				config.addObject(ver, "minecraft/sounds/ambient/cave/cave" + i + ".ogg");
+			}
+		}
+		if (ConfigSounds.modernVanillaSounds) {
+			config.addFilesOf(ModernSoundEvents.REPLACEMENTS);
+		}
+		if (ConfigSounds.modernMusic) {
+			config.addFilesOf(ModernSoundEvents.MUSIC);
+		}
+		if (ConfigSounds.biomeMusic) {
+			config.addFilesOf(ModernSoundEvents.BIOME_MUSIC);
+		}
 
 		config.addSoundEvent(ver, "weather.rain", "weather");
 		config.addSoundEvent(ver, "weather.rain.above", "weather");
@@ -1194,14 +1242,13 @@ public class EtFuturum {
 			config.addSoundEvent(ver, sound, "player");
 		}
 
-		String modernVer = Reference.MODERN_ASSET_VER.split("_")[1];
-		config.addSoundEvent(modernVer, "block.straw_bed.break_leave", "block");
+		config.addSoundEvent(ver, "block.straw_bed.break_leave", "block");
 		for (String sound : new String[]{"block.shelf_mushroom.bounce", "block.sulfur_spike.land", "block.icicle.land", "block.brittle_ice.crack", "block.ice_crystal.ambient", "block.potent_sulfur.noxious_gas",
 				"block.potent_sulfur.geyser_eruption", "block.potent_sulfur.geyser_eruption_active", "block.potent_sulfur.geyser_continuous_eruption", "block.potent_sulfur.geyser_continuous_eruption_active"}) {
-			config.addSoundEvent(modernVer, sound, "block");
+			config.addSoundEvent(ver, sound, "block");
 		}
-		config.addSoundEvent(modernVer, "item.golden_dandelion.use", "player");
-		config.addSoundEvent(modernVer, "item.golden_dandelion.unuse", "player");
+		config.addSoundEvent(ver, "item.golden_dandelion.use", "player");
+		config.addSoundEvent(ver, "item.golden_dandelion.unuse", "player");
 
 		//Automatically register block sounds for AssetDirector, but only if they contain the MC version (which means it needs to be registered here)
 		//Then we remove the mc version prefix and register that sound.
@@ -1210,14 +1257,75 @@ public class EtFuturum {
 			addBlockSound(config, sound.getStepResourcePath(), "neutral");
 			addBlockSound(config, sound.func_150496_b/*getPlaceSound*/(), "block");
 			addBlockSound(config, sound.getBreakSound(), "block");
+			addBlockSound(config, ModSounds.getHitSound(sound), "block");
+			addBlockSound(config, ModSounds.getFallSound(sound), "neutral");
+		}
+
+		if (ConfigSounds.mobSoundVariants) {
+			for (String cat : new String[]{"ambient", "death", "hiss", "hurt", "purr", "purreow"}) {
+				config.addModernSoundEvents("entity.cat_royal." + cat);
+			}
+			for (String animal : new String[]{"ambient", "death", "hurt", "step"}) {
+				config.addModernSoundEvents("entity.chicken_picky." + animal, "entity.cow_moody." + animal);
+			}
+			for (String pig : new String[]{"ambient", "death", "hurt"}) {
+				config.addModernSoundEvents("entity.pig_big." + pig, "entity.pig_mini." + pig);
+			}
+			for (String wolf : new String[]{"angry", "big", "cute", "grumpy", "puglin", "sad"}) {
+				for (String action : new String[]{"ambient", "death", "growl", "hurt", "pant", "whine"}) {
+					config.addModernSoundEvents("entity.wolf_" + wolf + "." + action);
+				}
+			}
+		}
+		if (ConfigSounds.babyMobSounds) {
+			for (String action : new String[]{"ambient", "death", "hiss", "hurt", "purr", "purreow"}) {
+				config.addModernSoundEvents("entity.baby_cat." + action);
+			}
+			for (String action : new String[]{"ambient", "death", "growl", "hurt", "pant", "step", "whine"}) {
+				config.addModernSoundEvents("entity.baby_wolf." + action);
+			}
+			for (String action : new String[]{"ambient", "death", "hurt", "step"}) {
+				config.addModernSoundEvents("entity.baby_chicken." + action, "entity.baby_pig." + action);
+			}
+			for (String action : new String[]{"ambient", "angry", "breathe", "death", "eat", "hurt", "land", "step"}) {
+				config.addModernSoundEvents("entity.baby_horse." + action);
+			}
+		}
+		if (ConfigSounds.mobInteractionSounds) {
+			for (String cat : new String[]{"cat", "cat_royal", "baby_cat"}) {
+				config.addModernSoundEvents("entity." + cat + ".beg_for_food", "entity." + cat + ".eat");
+			}
+			config.addModernSoundEvents("entity.pig.eat", "entity.pig_big.eat", "entity.pig_mini.eat", "entity.baby_pig.eat", "entity.ocelot.ambient", "entity.ocelot.death",
+					"entity.iron_golem.damage", "entity.zombie_horse.angry", "entity.skeleton_horse.ambient_water", "entity.skeleton_horse.gallop_water",
+					"entity.skeleton_horse.jump_water", "entity.skeleton_horse.step_water");
+		}
+		if (ConfigSounds.underwaterAmbience) {
+			config.addModernSoundEvents("ambient.underwater.enter", "ambient.underwater.exit", "ambient.underwater.loop", "ambient.underwater.loop.additions",
+					"ambient.underwater.loop.additions.rare", "ambient.underwater.loop.additions.ultra_rare", "entity.minecart.inside.underwater");
+		}
+		if (ConfigSounds.blockAmbience) {
+			config.addModernSoundEvents("block.deadbush.idle", "block.ice.ambient", "block.poplar_leaves.ambient", "block.sand.idle");
+		}
+		if (ConfigSounds.interfaceSounds) {
+			config.addModernSoundEvents("ui.cartography_table.take_result", "ui.hud.bubble_pop", "ui.toast.challenge_complete", "ui.toast.in", "ui.toast.out");
+		}
+		config.addModernSoundEvents("block.bamboo_wood_pressure_plate.click_off", "block.bamboo_wood_pressure_plate.click_on", "block.cave_vines.pick_berries", "block.chest.open",
+				"block.hanging_sign.waxed_interact_fail", "block.note_block.imitate.creeper", "block.note_block.imitate.ender_dragon", "block.note_block.imitate.piglin",
+				"block.note_block.imitate.skeleton", "block.note_block.imitate.wither_skeleton",
+				"block.note_block.imitate.zombie", "block.note_block.trumpet", "block.note_block.trumpet_exposed", "block.note_block.trumpet_oxidized",
+				"block.note_block.trumpet_weathered", "block.pumpkin.carve", "entity.armor_stand.break", "entity.armor_stand.fall", "entity.armor_stand.hit",
+				"entity.armor_stand.place", "entity.donkey.eat", "entity.mooshroom.eat", "entity.mooshroom.suspicious_milk", "entity.mule.eat", "entity.player.hurt_freeze",
+				"entity.player.teleport", "entity.witch.throw", "entity.zombie_horse.eat", "event.mob_effect.bad_omen", "event.mob_effect.trial_omen", "item.armor.equip_copper",
+				"item.lead.break", "item.lead.tied", "item.lead.untied", "music_disc.bounce", "music_disc.flurry", "music_disc.relic");
+
+		if (ConfigSounds.registerAllModernSounds) {
+			config.addModernSoundEvents(ModernSoundEvents.getAll().toArray(new String[0]));
 		}
 	}
 
 	private static void addBlockSound(ADConfig config, String sound, String category) {
-		for (String assetVer : new String[]{Reference.MCAssetVer, Reference.MODERN_ASSET_VER}) {
-			if (sound.startsWith(assetVer + ":")) {
-				config.addSoundEvent(assetVer.split("_")[1], sound.substring(assetVer.length() + 1), category);
-			}
+		if (sound.startsWith(Reference.MCAssetVer + ":")) {
+			config.addSoundEvent(Reference.MODERN_TEXTURES_VERSION, sound.substring(Reference.MCAssetVer.length() + 1), category);
 		}
 	}
 }

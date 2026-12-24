@@ -64,7 +64,7 @@ public class BlockSponge extends BaseSubtypesBlock {
 				}
 			}
 		} else if (wet) {
-			worldIn.playSoundEffect(x + .5D, y + .5D, z + .5D, "random.fizz", 1, 1);
+			worldIn.playSoundEffect(x + .5D, y + .5D, z + .5D, "random.fizz", 1, (1 + worldIn.rand.nextFloat() * 0.2F) * 0.7F);
 			worldIn.setBlockMetadataWithNotify(x, y, z, 0, 2);
 		}
 	}

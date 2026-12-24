@@ -1,6 +1,7 @@
 package ganymedes01.etfuturum.blocks;
 
 import ganymedes01.etfuturum.EtFuturum;
+import ganymedes01.etfuturum.client.sound.ModSounds;
 import ganymedes01.etfuturum.core.utils.Utils;
 import net.minecraft.block.BlockTrapDoor;
 import net.minecraft.block.material.Material;
@@ -12,7 +13,7 @@ public class BlockIronTrapdoor extends BlockTrapDoor {
 	public BlockIronTrapdoor() {
 		super(Material.iron);
 		setHardness(5.0F);
-		setStepSound(soundTypeMetal);
+		Utils.setBlockSound(this, ModSounds.soundIron);
 		setBlockTextureName("iron_trapdoor");
 		setBlockName(Utils.getUnlocalisedName("iron_trapdoor"));
 		setCreativeTab(EtFuturum.creativeTabBlocks);

@@ -2,6 +2,7 @@ package ganymedes01.etfuturum.entities;
 
 import ganymedes01.etfuturum.EtFuturum;
 import ganymedes01.etfuturum.ModItems;
+import ganymedes01.etfuturum.lib.Reference;
 import ganymedes01.etfuturum.network.ArmourStandInteractMessage;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLiving;
@@ -292,6 +293,7 @@ public class EntityArmourStand extends EntityLiving {
 				return false;
 			else if (source.isExplosion()) {
 				dropequipment();
+				playStandSound("break");
 				setDead();
 				return false;
 			} else if (DamageSource.inFire.equals(source)) {
@@ -317,16 +319,19 @@ public class EntityArmourStand extends EntityLiving {
 					return false;
 				else if (source.getEntity() instanceof EntityPlayer && ((EntityPlayer) source.getEntity()).capabilities.isCreativeMode) {
 					playParticles();
+					playStandSound("break");
 					setDead();
 					return false;
 				} else {
 					long i = worldObj.getTotalWorldTime();
 
-					if (i - punchCooldown > 5L && !flag)
+					if (i - punchCooldown > 5L && !flag) {
 						punchCooldown = i;
-					else {
+						playStandSound("hit");
+					} else {
 						dropBlock();
 						playParticles();
+						playStandSound("break");
 						setDead();
 					}
 
@@ -335,6 +340,18 @@ public class EntityArmourStand extends EntityLiving {
 			}
 		}
 		return false;
+	}
+
+	private void playStandSound(String sound) {
+		worldObj.playSoundEffect(posX, posY, posZ, Reference.MCAssetVer + ":entity.armor_stand." + sound, sound.equals("hit") ? 0.3F : 1.0F, 1.0F);
+	}
+
+	/**
+	 * MCP name: {@code getFallSoundString}
+	 */
+	@Override
+	protected String func_146067_o(int damage) {
+		return Reference.MCAssetVer + ":entity.armor_stand.fall";
 	}
 
 	private void playParticles() {
@@ -348,6 +365,7 @@ public class EntityArmourStand extends EntityLiving {
 
 		if (f1 <= 0.5F) {
 			dropequipment();
+			playStandSound("break");
 			setDead();
 		} else
 			setHealth(f1);

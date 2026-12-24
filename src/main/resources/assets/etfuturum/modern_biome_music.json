@@ -1,0 +1,374 @@
+{
+	"music.overworld.badlands": {
+		"category": "music",
+		"replace": true,
+		"sounds": [
+			{"name": "minecraft_26.4.1:music/game/crescent_dunes", "volume": 0.4, "stream": true},
+			{"name": "minecraft:music/game/hal4", "stream": true},
+			{"name": "minecraft:music/game/piano1", "stream": true},
+			{"name": "minecraft_26.4.1:music/game/echo_in_the_wind", "volume": 0.4, "stream": true},
+			{"name": "minecraft_26.4.1:music/game/featherfall", "volume": 0.4, "stream": true},
+			{"name": "minecraft:music/game/hal3", "stream": true},
+			{"name": "minecraft:music/game/nuance1", "stream": true},
+			{"name": "minecraft:music/game/hal2", "stream": true},
+			{"name": "minecraft_26.4.1:music/game/memories", "volume": 0.4, "weight": 2, "stream": true},
+			{"name": "minecraft:music/game/piano3", "stream": true},
+			{"name": "minecraft_26.4.1:music/game/one_more_day", "volume": 0.4, "stream": true},
+			{"name": "minecraft:music/game/nuance2", "stream": true},
+			{"name": "minecraft:music/game/hal1", "stream": true},
+			{"name": "minecraft:music/game/piano2", "stream": true}
+		]
+	},
+	"music.overworld.bamboo_jungle": {
+		"category": "music",
+		"replace": true,
+		"sounds": [
+			{"name": "minecraft_26.4.1:music/game/bromeliad", "volume": 0.4, "stream": true},
+			{"name": "minecraft:music/game/hal4", "stream": true},
+			{"name": "minecraft:music/game/piano1", "stream": true},
+			{"name": "minecraft:music/game/hal3", "stream": true},
+			{"name": "minecraft_26.4.1:music/game/home", "volume": 0.4, "weight": 2, "stream": true},
+			{"name": "minecraft:music/game/nuance1", "stream": true},
+			{"name": "minecraft_26.4.1:music/game/left_to_bloom", "volume": 0.4, "stream": true},
+			{"name": "minecraft:music/game/hal2", "stream": true},
+			{"name": "minecraft:music/game/piano3", "stream": true},
+			{"name": "minecraft:music/game/nuance2", "stream": true},
+			{"name": "minecraft:music/game/hal1", "stream": true},
+			{"name": "minecraft:music/game/piano2", "stream": true}
+		]
+	},
+	"music.overworld.cherry_grove": {
+		"category": "music",
+		"replace": true,
+		"sounds": [
+			{"name": "minecraft_26.4.1:music/game/below_and_above", "volume": 0.4, "stream": true},
+			{"name": "minecraft_26.4.1:music/game/bromeliad", "volume": 0.4, "stream": true},
+			{"name": "minecraft:music/game/calm2", "stream": true},
+			{"name": "minecraft_26.4.1:music/game/echo_in_the_wind", "volume": 0.4, "stream": true},
+			{"name": "minecraft_26.4.1:music/game/featherfall", "volume": 0.4, "stream": true},
+			{"name": "minecraft_26.4.1:music/game/home", "volume": 0.4, "weight": 2, "stream": true},
+			{"name": "minecraft_26.4.1:music/game/left_to_bloom", "volume": 0.4, "stream": true},
+			{"name": "minecraft_26.4.1:music/game/memories", "volume": 0.4, "weight": 2, "stream": true},
+			{"name": "minecraft:music/game/calm1", "stream": true},
+			{"name": "minecraft_26.4.1:music/game/nightly", "volume": 0.4, "weight": 2, "stream": true},
+			{"name": "minecraft:music/game/calm3", "stream": true}
+		]
+	},
+	"music.overworld.deep_dark": {
+		"category": "music",
+		"replace": true,
+		"sounds": [
+			{"name": "minecraft_26.4.1:music/game/ancestry", "stream": true},
+			{"name": "minecraft_26.4.1:music/game/deeper", "volume": 0.4, "stream": true}
+		]
+	},
+	"music.overworld.desert": {
+		"category": "music",
+		"replace": true,
+		"sounds": [
+			{"name": "minecraft_26.4.1:music/game/crescent_dunes", "volume": 0.4, "stream": true},
+			{"name": "minecraft:music/game/hal4", "stream": true},
+			{"name": "minecraft_26.4.1:music/game/fireflies", "volume": 0.4, "stream": true},
+			{"name": "minecraft:music/game/hal3", "stream": true},
+			{"name": "minecraft:music/game/nuance1", "stream": true},
+			{"name": "minecraft:music/game/hal2", "stream": true},
+			{"name": "minecraft_26.4.1:music/game/memories", "volume": 0.4, "weight": 2, "stream": true},
+			{"name": "minecraft_26.4.1:music/game/one_more_day", "volume": 0.4, "stream": true},
+			{"name": "minecraft:music/game/nuance2", "stream": true},
+			{"name": "minecraft:music/game/hal1", "stream": true}
+		]
+	},
+	"music.overworld.dripstone_caves": {
+		"category": "music",
+		"replace": true,
+		"sounds": [
+			{"name": "minecraft_26.4.1:music/game/an_ordinary_day", "stream": true},
+			{"name": "minecraft:music/game/hal4", "stream": true},
+			{"name": "minecraft_26.4.1:music/game/deeper", "volume": 0.4, "stream": true},
+			{"name": "minecraft_26.4.1:music/game/ebb", "volume": 0.4, "weight": 2, "stream": true},
+			{"name": "minecraft_26.4.1:music/game/eld_unknown", "volume": 0.4, "stream": true},
+			{"name": "minecraft_26.4.1:music/game/endless", "volume": 0.4, "stream": true},
+			{"name": "minecraft_26.4.1:music/game/infinite_amethyst", "volume": 0.4, "stream": true},
+			{"name": "minecraft:music/game/nuance1", "stream": true},
+			{"name": "minecraft_26.4.1:music/game/nightly", "weight": 2, "stream": true},
+			{"name": "minecraft:music/game/nuance2", "stream": true},
+			{"name": "minecraft_26.4.1:music/game/pokopoko", "volume": 0.8, "stream": true},
+			{"name": "minecraft_26.4.1:music/game/shores", "volume": 0.4, "weight": 2, "stream": true},
+			{"name": "minecraft:music/game/hal1", "stream": true},
+			{"name": "minecraft_26.4.1:music/game/wending", "volume": 0.4, "stream": true}
+		]
+	},
+	"music.overworld.flower_forest": {
+		"category": "music",
+		"replace": true,
+		"sounds": [
+			{"name": "minecraft_26.4.1:music/game/bromeliad", "volume": 0.4, "stream": true},
+			{"name": "minecraft:music/game/hal4", "stream": true},
+			{"name": "minecraft_26.4.1:music/game/echo_in_the_wind", "volume": 0.4, "stream": true},
+			{"name": "minecraft_26.4.1:music/game/featherfall", "volume": 0.4, "stream": true},
+			{"name": "minecraft:music/game/hal3", "stream": true},
+			{"name": "minecraft:music/game/nuance1", "stream": true},
+			{"name": "minecraft_26.4.1:music/game/left_to_bloom", "volume": 0.4, "stream": true},
+			{"name": "minecraft:music/game/hal2", "stream": true},
+			{"name": "minecraft_26.4.1:music/game/memories", "volume": 0.4, "weight": 2, "stream": true},
+			{"name": "minecraft:music/game/nuance2", "stream": true},
+			{"name": "minecraft_26.4.1:music/game/shores", "volume": 0.4, "weight": 2, "stream": true},
+			{"name": "minecraft:music/game/hal1", "stream": true}
+		]
+	},
+	"music.overworld.forest": {
+		"category": "music",
+		"replace": true,
+		"sounds": [
+			{"name": "minecraft_26.4.1:music/game/broken_clocks", "volume": 0.4, "stream": true},
+			{"name": "minecraft_26.4.1:music/game/bromeliad", "volume": 0.4, "stream": true},
+			{"name": "minecraft:music/game/calm2", "stream": true},
+			{"name": "minecraft_26.4.1:music/game/comforting_memories", "volume": 0.4, "stream": true},
+			{"name": "minecraft:music/game/hal4", "stream": true},
+			{"name": "minecraft:music/game/piano1", "stream": true},
+			{"name": "minecraft_26.4.1:music/game/floating_dream", "volume": 0.4, "stream": true},
+			{"name": "minecraft:music/game/hal3", "stream": true},
+			{"name": "minecraft:music/game/nuance1", "stream": true},
+			{"name": "minecraft_26.4.1:music/game/left_to_bloom", "volume": 0.4, "stream": true},
+			{"name": "minecraft:music/game/hal2", "stream": true},
+			{"name": "minecraft_26.4.1:music/game/memories", "volume": 0.4, "weight": 2, "stream": true},
+			{"name": "minecraft:music/game/piano3", "stream": true},
+			{"name": "minecraft:music/game/calm1", "stream": true},
+			{"name": "minecraft_26.4.1:music/game/one_more_day", "volume": 0.4, "stream": true},
+			{"name": "minecraft:music/game/nuance2", "stream": true},
+			{"name": "minecraft_26.4.1:music/game/shores", "volume": 0.4, "weight": 2, "stream": true},
+			{"name": "minecraft:music/game/hal1", "stream": true},
+			{"name": "minecraft_26.4.1:music/game/swamp/aerie", "volume": 0.4, "stream": true},
+			{"name": "minecraft_26.4.1:music/game/swamp/firebugs", "volume": 0.4, "stream": true},
+			{"name": "minecraft_26.4.1:music/game/swamp/labyrinthine", "volume": 0.4, "stream": true},
+			{"name": "minecraft:music/game/calm3", "stream": true},
+			{"name": "minecraft:music/game/piano2", "stream": true}
+		]
+	},
+	"music.overworld.frozen_peaks": {
+		"category": "music",
+		"replace": true,
+		"sounds": [
+			{"name": "minecraft:music/game/hal4", "stream": true},
+			{"name": "minecraft:music/game/piano1", "stream": true},
+			{"name": "minecraft_26.4.1:music/game/ebb", "volume": 0.4, "weight": 2, "stream": true},
+			{"name": "minecraft:music/game/hal3", "stream": true},
+			{"name": "minecraft_26.4.1:music/game/home", "volume": 0.4, "weight": 2, "stream": true},
+			{"name": "minecraft_26.4.1:music/game/lilypad", "volume": 0.4, "stream": true},
+			{"name": "minecraft:music/game/hal2", "stream": true},
+			{"name": "minecraft:music/game/piano3", "stream": true},
+			{"name": "minecraft_26.4.1:music/game/nightly", "volume": 0.4, "weight": 2, "stream": true},
+			{"name": "minecraft_26.4.1:music/game/stand_tall", "volume": 0.4, "stream": true},
+			{"name": "minecraft:music/game/hal1", "stream": true},
+			{"name": "minecraft:music/game/piano2", "stream": true}
+		]
+	},
+	"music.overworld.grove": {
+		"category": "music",
+		"replace": true,
+		"sounds": [
+			{"name": "minecraft:music/game/calm2", "stream": true},
+			{"name": "minecraft_26.4.1:music/game/comforting_memories", "volume": 0.4, "stream": true},
+			{"name": "minecraft_26.4.1:music/game/eld_unknown", "volume": 0.4, "stream": true},
+			{"name": "minecraft_26.4.1:music/game/endless", "volume": 0.4, "stream": true},
+			{"name": "minecraft_26.4.1:music/game/infinite_amethyst", "volume": 0.4, "stream": true},
+			{"name": "minecraft:music/game/nuance1", "stream": true},
+			{"name": "minecraft_26.4.1:music/game/lilypad", "volume": 0.4, "stream": true},
+			{"name": "minecraft:music/game/piano3", "stream": true},
+			{"name": "minecraft:music/game/calm1", "stream": true},
+			{"name": "minecraft:music/game/nuance2", "stream": true},
+			{"name": "minecraft_26.4.1:music/game/pokopoko", "volume": 0.8, "stream": true},
+			{"name": "minecraft_26.4.1:music/game/shores", "volume": 0.4, "weight": 2, "stream": true},
+			{"name": "minecraft:music/game/calm3", "stream": true},
+			{"name": "minecraft_26.4.1:music/game/wending", "volume": 0.4, "stream": true}
+		]
+	},
+	"music.overworld.jagged_peaks": {
+		"category": "music",
+		"replace": true,
+		"sounds": [
+			{"name": "minecraft:music/game/piano1", "stream": true},
+			{"name": "minecraft_26.4.1:music/game/ebb", "volume": 0.4, "weight": 2, "stream": true},
+			{"name": "minecraft_26.4.1:music/game/eld_unknown", "volume": 0.4, "stream": true},
+			{"name": "minecraft_26.4.1:music/game/endless", "volume": 0.4, "stream": true},
+			{"name": "minecraft_26.4.1:music/game/floating_dream", "volume": 0.4, "stream": true},
+			{"name": "minecraft:music/game/nuance1", "stream": true},
+			{"name": "minecraft:music/game/hal2", "stream": true},
+			{"name": "minecraft:music/game/piano3", "stream": true},
+			{"name": "minecraft_26.4.1:music/game/nightly", "volume": 0.4, "weight": 2, "stream": true},
+			{"name": "minecraft:music/game/nuance2", "stream": true},
+			{"name": "minecraft_26.4.1:music/game/pokopoko", "volume": 0.8, "stream": true},
+			{"name": "minecraft_26.4.1:music/game/stand_tall", "volume": 0.4, "stream": true},
+			{"name": "minecraft:music/game/hal1", "stream": true},
+			{"name": "minecraft_26.4.1:music/game/wending", "volume": 0.4, "stream": true},
+			{"name": "minecraft:music/game/piano2", "stream": true}
+		]
+	},
+	"music.overworld.jungle": {
+		"category": "music",
+		"replace": true,
+		"sounds": [
+			{"name": "minecraft_26.4.1:music/game/bromeliad", "volume": 0.4, "stream": true},
+			{"name": "minecraft:music/game/hal4", "stream": true},
+			{"name": "minecraft:music/game/piano1", "stream": true},
+			{"name": "minecraft:music/game/hal3", "stream": true},
+			{"name": "minecraft_26.4.1:music/game/home", "volume": 0.4, "weight": 2, "stream": true},
+			{"name": "minecraft:music/game/nuance1", "stream": true},
+			{"name": "minecraft_26.4.1:music/game/left_to_bloom", "volume": 0.4, "stream": true},
+			{"name": "minecraft:music/game/hal2", "stream": true},
+			{"name": "minecraft:music/game/piano3", "stream": true},
+			{"name": "minecraft:music/game/nuance2", "stream": true},
+			{"name": "minecraft:music/game/hal1", "stream": true},
+			{"name": "minecraft:music/game/piano2", "stream": true}
+		]
+	},
+	"music.overworld.lush_caves": {
+		"category": "music",
+		"replace": true,
+		"sounds": [
+			{"name": "minecraft_26.4.1:music/game/an_ordinary_day", "volume": 0.8, "stream": true},
+			{"name": "minecraft:music/game/calm2", "stream": true},
+			{"name": "minecraft_26.4.1:music/game/echo_in_the_wind", "volume": 0.4, "stream": true},
+			{"name": "minecraft_26.4.1:music/game/featherfall", "volume": 0.4, "stream": true},
+			{"name": "minecraft_26.4.1:music/game/floating_dream", "volume": 0.5, "stream": true},
+			{"name": "minecraft_26.4.1:music/game/left_to_bloom", "volume": 0.4, "stream": true},
+			{"name": "minecraft:music/game/piano3", "stream": true},
+			{"name": "minecraft:music/game/calm1", "stream": true},
+			{"name": "minecraft_26.4.1:music/game/one_more_day", "volume": 0.4, "stream": true},
+			{"name": "minecraft_26.4.1:music/game/os_piano", "volume": 0.4, "stream": true},
+			{"name": "minecraft_26.4.1:music/game/shores", "volume": 0.4, "weight": 2, "stream": true},
+			{"name": "minecraft_26.4.1:music/game/swamp/aerie", "volume": 0.4, "stream": true},
+			{"name": "minecraft_26.4.1:music/game/swamp/firebugs", "volume": 0.4, "stream": true},
+			{"name": "minecraft_26.4.1:music/game/swamp/labyrinthine", "volume": 0.4, "stream": true},
+			{"name": "minecraft:music/game/calm3", "stream": true}
+		]
+	},
+	"music.overworld.meadow": {
+		"category": "music",
+		"replace": true,
+		"sounds": [
+			{"name": "minecraft:music/game/hal4", "stream": true},
+			{"name": "minecraft:music/game/hal3", "stream": true},
+			{"name": "minecraft_26.4.1:music/game/home", "volume": 0.4, "weight": 2, "stream": true},
+			{"name": "minecraft_26.4.1:music/game/left_to_bloom", "volume": 0.4, "stream": true},
+			{"name": "minecraft:music/game/hal2", "stream": true},
+			{"name": "minecraft_26.4.1:music/game/one_more_day", "volume": 0.4, "weight": 2, "stream": true},
+			{"name": "minecraft:music/game/hal1", "stream": true}
+		]
+	},
+	"music.overworld.old_growth_taiga": {
+		"category": "music",
+		"replace": true,
+		"sounds": [
+			{"name": "minecraft:music/game/calm2", "stream": true},
+			{"name": "minecraft_26.4.1:music/game/comforting_memories", "volume": 0.4, "stream": true},
+			{"name": "minecraft:music/game/hal4", "stream": true},
+			{"name": "minecraft:music/game/piano1", "stream": true},
+			{"name": "minecraft_26.4.1:music/game/floating_dream", "volume": 0.4, "stream": true},
+			{"name": "minecraft:music/game/hal3", "stream": true},
+			{"name": "minecraft:music/game/nuance1", "stream": true},
+			{"name": "minecraft_26.4.1:music/game/left_to_bloom", "volume": 0.4, "stream": true},
+			{"name": "minecraft:music/game/hal2", "stream": true},
+			{"name": "minecraft:music/game/piano3", "stream": true},
+			{"name": "minecraft:music/game/calm1", "stream": true},
+			{"name": "minecraft_26.4.1:music/game/one_more_day", "volume": 0.4, "stream": true},
+			{"name": "minecraft:music/game/nuance2", "stream": true},
+			{"name": "minecraft_26.4.1:music/game/shores", "volume": 0.4, "weight": 2, "stream": true},
+			{"name": "minecraft:music/game/hal1", "stream": true},
+			{"name": "minecraft_26.4.1:music/game/swamp/aerie", "volume": 0.4, "stream": true},
+			{"name": "minecraft_26.4.1:music/game/swamp/firebugs", "volume": 0.4, "stream": true},
+			{"name": "minecraft_26.4.1:music/game/swamp/labyrinthine", "volume": 0.4, "stream": true},
+			{"name": "minecraft:music/game/calm3", "stream": true},
+			{"name": "minecraft:music/game/piano2", "stream": true}
+		]
+	},
+	"music.overworld.snowy_slopes": {
+		"category": "music",
+		"replace": true,
+		"sounds": [
+			{"name": "minecraft_26.4.1:music/game/an_ordinary_day", "volume": 0.4, "stream": true},
+			{"name": "minecraft:music/game/hal3", "stream": true},
+			{"name": "minecraft:music/game/hal2", "stream": true},
+			{"name": "minecraft_26.4.1:music/game/nightly", "volume": 0.4, "weight": 2, "stream": true},
+			{"name": "minecraft_26.4.1:music/game/one_more_day", "volume": 0.4, "stream": true},
+			{"name": "minecraft_26.4.1:music/game/pokopoko", "volume": 0.8, "stream": true},
+			{"name": "minecraft_26.4.1:music/game/stand_tall", "volume": 0.4, "stream": true},
+			{"name": "minecraft:music/game/hal1", "stream": true}
+		]
+	},
+	"music.overworld.sparse_jungle": {
+		"category": "music",
+		"replace": true,
+		"sounds": [
+			{"name": "minecraft_26.4.1:music/game/bromeliad", "volume": 0.4, "stream": true},
+			{"name": "minecraft:music/game/hal4", "stream": true},
+			{"name": "minecraft:music/game/piano1", "stream": true},
+			{"name": "minecraft:music/game/hal3", "stream": true},
+			{"name": "minecraft_26.4.1:music/game/home", "volume": 0.4, "weight": 2, "stream": true},
+			{"name": "minecraft:music/game/nuance1", "stream": true},
+			{"name": "minecraft_26.4.1:music/game/left_to_bloom", "volume": 0.4, "stream": true},
+			{"name": "minecraft:music/game/hal2", "stream": true},
+			{"name": "minecraft:music/game/piano3", "stream": true},
+			{"name": "minecraft:music/game/nuance2", "stream": true},
+			{"name": "minecraft:music/game/hal1", "stream": true},
+			{"name": "minecraft:music/game/piano2", "stream": true}
+		]
+	},
+	"music.overworld.stony_peaks": {
+		"category": "music",
+		"replace": true,
+		"sounds": [
+			{"name": "minecraft:music/game/hal4", "stream": true},
+			{"name": "minecraft:music/game/piano1", "stream": true},
+			{"name": "minecraft_26.4.1:music/game/eld_unknown", "volume": 0.4, "stream": true},
+			{"name": "minecraft_26.4.1:music/game/endless", "volume": 0.4, "stream": true},
+			{"name": "minecraft:music/game/hal3", "stream": true},
+			{"name": "minecraft:music/game/hal2", "stream": true},
+			{"name": "minecraft:music/game/piano3", "stream": true},
+			{"name": "minecraft_26.4.1:music/game/nightly", "volume": 0.4, "weight": 2, "stream": true},
+			{"name": "minecraft_26.4.1:music/game/stand_tall", "volume": 0.4, "stream": true},
+			{"name": "minecraft:music/game/hal1", "stream": true},
+			{"name": "minecraft_26.4.1:music/game/wending", "volume": 0.4, "stream": true},
+			{"name": "minecraft:music/game/piano2", "stream": true}
+		]
+	},
+	"music.overworld.sulfur_caves": {
+		"category": "music",
+		"replace": true,
+		"sounds": [
+			{"name": "minecraft_26.4.1:music/game/an_ordinary_day", "stream": true},
+			{"name": "minecraft:music/game/hal4", "stream": true},
+			{"name": "minecraft_26.4.1:music/game/deeper", "volume": 0.4, "stream": true},
+			{"name": "minecraft_26.4.1:music/game/ebb", "volume": 0.4, "weight": 2, "stream": true},
+			{"name": "minecraft_26.4.1:music/game/eld_unknown", "volume": 0.4, "stream": true},
+			{"name": "minecraft_26.4.1:music/game/endless", "volume": 0.4, "stream": true},
+			{"name": "minecraft_26.4.1:music/game/infinite_amethyst", "volume": 0.4, "stream": true},
+			{"name": "minecraft:music/game/nuance1", "stream": true},
+			{"name": "minecraft_26.4.1:music/game/nightly", "weight": 2, "stream": true},
+			{"name": "minecraft:music/game/nuance2", "stream": true},
+			{"name": "minecraft_26.4.1:music/game/pokopoko", "volume": 0.8, "stream": true},
+			{"name": "minecraft_26.4.1:music/game/shores", "volume": 0.4, "weight": 2, "stream": true},
+			{"name": "minecraft:music/game/hal1", "stream": true},
+			{"name": "minecraft_26.4.1:music/game/wending", "volume": 0.4, "stream": true}
+		]
+	},
+	"music.overworld.swamp": {
+		"category": "music",
+		"replace": true,
+		"sounds": [
+			{"name": "minecraft_26.4.1:music/game/ebb", "volume": 0.4, "stream": true},
+			{"name": "minecraft_26.4.1:music/game/swamp/aerie", "volume": 0.4, "stream": true},
+			{"name": "minecraft_26.4.1:music/game/swamp/firebugs", "volume": 0.4, "stream": true},
+			{"name": "minecraft_26.4.1:music/game/swamp/labyrinthine", "volume": 0.4, "stream": true}
+		]
+	},
+	"music.under_water": {
+		"category": "music",
+		"replace": true,
+		"sounds": [
+			{"name": "minecraft_26.4.1:music/game/water/axolotl", "volume": 0.4, "stream": true},
+			{"name": "minecraft_26.4.1:music/game/water/dragon_fish", "volume": 0.4, "stream": true},
+			{"name": "minecraft_26.4.1:music/game/water/shuniji", "volume": 0.4, "stream": true}
+		]
+	}
+}

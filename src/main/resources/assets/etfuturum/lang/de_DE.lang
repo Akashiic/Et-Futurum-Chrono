@@ -49,6 +49,9 @@ item.record.creator_music_box.desc=Lena Raine - Creator (Music Box)
 item.record.creator.desc=Lena Raine - Creator
 item.record.tears.desc=Amos Roddy - Tears
 item.record.lava_chicken.desc=Hyper Potions - Lava Chicken
+item.record.relic.desc=Aaron Cherof - Relic
+item.record.bounce.desc=fingerspit - Bounce
+item.record.flurry.desc=Hyper Potions - Flurry
 item.record.5.desc=Samuel Åberg - 5
 
 gui.smithing.upgrade=Ausrüstung aufwerten

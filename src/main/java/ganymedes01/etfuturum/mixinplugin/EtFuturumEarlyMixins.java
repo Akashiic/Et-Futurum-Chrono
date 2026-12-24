@@ -11,6 +11,7 @@ import ganymedes01.etfuturum.configuration.configs.ConfigEntities;
 import ganymedes01.etfuturum.configuration.configs.ConfigExperiments;
 import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
 import ganymedes01.etfuturum.configuration.configs.ConfigMixins;
+import ganymedes01.etfuturum.configuration.configs.ConfigSounds;
 import ganymedes01.etfuturum.configuration.configs.ConfigTweaks;
 import ganymedes01.etfuturum.configuration.configs.ConfigWorld;
 import ganymedes01.etfuturum.lib.Reference;
@@ -196,6 +197,26 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("sounds.MixinEntityWitch");
 		}
 
+		if (ConfigSounds.mobInteractionSounds) {
+			mixins.add("sounds.MixinEntityAnimal");
+			mixins.add("sounds.MixinEntityHorse");
+		}
+
+		if (ConfigSounds.leashSounds) {
+			mixins.add("sounds.MixinEntityLiving");
+		}
+
+		if (ConfigSounds.noteBlockNotes) {
+			mixins.add("sounds.MixinTileEntityNote");
+		}
+
+		if (ConfigSounds.interfaceSounds) {
+			mixins.add("sounds.MixinItemEmptyMap");
+			if (side == MixinEnvironment.Side.CLIENT) {
+				mixins.add("sounds.client.MixinGuiAchievement");
+			}
+		}
+
 		if (ConfigMixins.floorCeilingButtons) {
 			mixins.add("floorceilbutton.MixinBlockButton");
 		}
@@ -301,6 +322,14 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 
 			if (ConfigMixins.adjustedAttenuation) {
 				mixins.add("sounds.client.MixinSoundManager_Attenuation");
+			}
+
+			if (ConfigSounds.blockAmbience) {
+				mixins.add("sounds.client.MixinBlock");
+			}
+
+			if (ConfigSounds.biomeMusic) {
+				mixins.add("sounds.client.MixinMusicTicker");
 			}
 
 			if (ConfigMixins.boundedBlockBreakingParticles) {
