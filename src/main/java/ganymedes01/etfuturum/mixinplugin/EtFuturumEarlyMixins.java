@@ -371,6 +371,13 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("villagers.MixinMerchantRecipe");
 		}
 
+		if (ConfigMechanics.enableDragonPhases) {
+			mixins.add("dragon.MixinEntityDragon");
+			if (side == MixinEnvironment.Side.CLIENT) {
+				mixins.add("dragon.client.MixinModelDragon");
+			}
+		}
+
 		if (side == MixinEnvironment.Side.CLIENT) {
 			if (ConfigMixins.dustUnderFallingBlocks) {
 				mixins.add("blockfallingparticles.client.MixinBlockFalling");

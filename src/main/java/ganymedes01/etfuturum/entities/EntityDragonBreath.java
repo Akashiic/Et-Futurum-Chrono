@@ -20,6 +20,7 @@ public class EntityDragonBreath extends Entity {
 	private static final int RADIUS_WATCHER = 16;
 	private static final String TAG_AGE = "Age";
 	private static final String TAG_RADIUS = "Radius";
+	private static final String TAG_DURATION = "Duration";
 
 	private static final float START_RADIUS = 3;
 	private static final float END_RADIUS = 7;
@@ -35,6 +36,9 @@ public class EntityDragonBreath extends Entity {
 	private final Map<Entity, Integer> victims = new HashMap<>();
 	private EntityLivingBase owner;
 	private int age;
+	/** How long it hurts. */
+	private int duration = DURATION;
+	private boolean isFlame;
 
 	public EntityDragonBreath(World world) {
 		super(world);
@@ -45,6 +49,17 @@ public class EntityDragonBreath extends Entity {
 	public EntityDragonBreath(World world, EntityLivingBase owner) {
 		this(world);
 		this.owner = owner;
+	}
+
+	/**
+	 * What a dragon breathes on the ground, which doesn't grow and is weaker.
+	 */
+	public static EntityDragonBreath createFlame(World world, EntityLivingBase owner, float radius, int duration) {
+		EntityDragonBreath flame = new EntityDragonBreath(world, owner);
+		flame.setRadius(radius);
+		flame.duration = duration;
+		flame.isFlame = true;
+		return flame;
 	}
 
 	@Override
@@ -85,14 +100,16 @@ public class EntityDragonBreath extends Entity {
 			return;
 		}
 		age++;
-		if (age >= WAITING_TIME + DURATION || getRadius() < MINIMUM_RADIUS) {
+		if (age >= WAITING_TIME + duration || getRadius() < MINIMUM_RADIUS) {
 			setDead();
 			return;
 		}
 		if (age < WAITING_TIME) {
 			return;
 		}
-		setRadius(getRadius() + (END_RADIUS - START_RADIUS) / DURATION);
+		if (!isFlame) {
+			setRadius(getRadius() + (END_RADIUS - START_RADIUS) / DURATION);
+		}
 		if (age % CHECK_INTERVAL == 0) {
 			hurtVictims();
 		}
@@ -105,7 +122,7 @@ public class EntityDragonBreath extends Entity {
 			double z = entity.posZ - posZ;
 			if (entity.isEntityAlive() && !(entity instanceof EntityDragon) && x * x + z * z <= getRadius() * getRadius() && !victims.containsKey(entity)) {
 				victims.put(entity, age + HURT_INTERVAL);
-				Potion.harm.affectEntity(owner, entity, 1, 0.5D);
+				Potion.harm.affectEntity(owner, entity, isFlame ? 0 : 1, 0.5D);
 			}
 		}
 	}
@@ -151,6 +168,8 @@ public class EntityDragonBreath extends Entity {
 	@Override
 	protected void readEntityFromNBT(NBTTagCompound compound) {
 		age = compound.getInteger(TAG_AGE);
+		isFlame = compound.hasKey(TAG_DURATION);
+		duration = isFlame ? compound.getInteger(TAG_DURATION) : DURATION;
 		if (compound.hasKey(TAG_RADIUS)) {
 			setRadius(compound.getFloat(TAG_RADIUS));
 		}
@@ -159,6 +178,9 @@ public class EntityDragonBreath extends Entity {
 	@Override
 	protected void writeEntityToNBT(NBTTagCompound compound) {
 		compound.setInteger(TAG_AGE, age);
+		if (isFlame) {
+			compound.setInteger(TAG_DURATION, duration);
+		}
 		compound.setFloat(TAG_RADIUS, getRadius());
 	}
 }
