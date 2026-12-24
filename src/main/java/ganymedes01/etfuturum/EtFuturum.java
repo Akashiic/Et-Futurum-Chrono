@@ -1453,6 +1453,10 @@ public class EtFuturum {
 					"entity.drowned.death_water", "entity.drowned.hurt", "entity.drowned.hurt_water", "entity.drowned.shoot", "entity.drowned.step", "entity.drowned.swim",
 					"entity.zombie.destroy_egg");
 		}
+		if (ConfigEntities.enableGuardians) {
+			config.addModernSoundEvents("entity.guardian.ambient", "entity.guardian.ambient_land", "entity.guardian.attack", "entity.guardian.death", "entity.guardian.death_land",
+					"entity.guardian.flop", "entity.guardian.hurt", "entity.guardian.hurt_land");
+		}
 		if (ConfigEntities.enablePhantoms) {
 			config.addModernSoundEvents("entity.phantom.ambient", "entity.phantom.bite", "entity.phantom.death", "entity.phantom.flap", "entity.phantom.hurt", "entity.phantom.swoop");
 		}

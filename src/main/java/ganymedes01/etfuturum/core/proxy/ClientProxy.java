@@ -63,6 +63,7 @@ import ganymedes01.etfuturum.client.renderer.entity.EndermiteRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.FallingDripstoneRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.FoxRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.FrogRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.GuardianRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.GlowSquidRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.HappyGhastRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.HoglinRenderer;
@@ -154,6 +155,7 @@ import ganymedes01.etfuturum.entities.EntityEndermite;
 import ganymedes01.etfuturum.entities.EntityFallingDripstone;
 import ganymedes01.etfuturum.entities.EntityFox;
 import ganymedes01.etfuturum.entities.EntityFrog;
+import ganymedes01.etfuturum.entities.EntityGuardian;
 import ganymedes01.etfuturum.entities.EntityGlowSquid;
 import ganymedes01.etfuturum.entities.EntityHappyGhast;
 import ganymedes01.etfuturum.entities.EntityHoglin;
@@ -447,6 +449,7 @@ public class ClientProxy extends CommonProxy {
 			MinecraftForge.EVENT_BUS.register(new DrowningZombieShaker());
 		}
 
+		RenderingRegistry.registerEntityRenderingHandler(EntityGuardian.class, new GuardianRenderer());
 		RenderingRegistry.registerEntityRenderingHandler(EntityPig.class, new TechnobladeCrownRenderer());
 
 		RenderingRegistry.registerEntityRenderingHandler(EntityFallingDripstone.class, new FallingDripstoneRenderer());

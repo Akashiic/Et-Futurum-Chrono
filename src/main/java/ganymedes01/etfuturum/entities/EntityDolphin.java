@@ -7,6 +7,7 @@ import ganymedes01.etfuturum.entities.ai.AquaticMovement;
 import ganymedes01.etfuturum.entities.ai.AquaticPathNavigator;
 import ganymedes01.etfuturum.entities.ai.EntityAIMeleeAttack;
 import ganymedes01.etfuturum.entities.ai.EntityAISwim;
+import ganymedes01.etfuturum.entities.ai.EntityAISwimAway;
 import ganymedes01.etfuturum.entities.ai.SlowMotion;
 import ganymedes01.etfuturum.entities.ai.SwimmingLookHelper;
 import ganymedes01.etfuturum.entities.ai.SwimmingMoveHelper;
@@ -90,6 +91,7 @@ public class EntityDolphin extends EntityAgeable implements IAnimals {
 		tasks.addTask(7, new FetchItemTask());
 		tasks.addTask(8, new PlayWithItemTask());
 		tasks.addTask(8, new FollowBoatTask());
+		tasks.addTask(9, new EntityAISwimAway(this, EntityGuardian.class, 8, 1, 1));
 		targetTasks.addTask(1, new EntityAIHurtByTarget(this, true));
 	}
 

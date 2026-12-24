@@ -5,7 +5,7 @@ import ganymedes01.etfuturum.ModItems;
 import ganymedes01.etfuturum.entities.ai.AquaticMovement;
 import ganymedes01.etfuturum.entities.ai.AquaticPathNavigator;
 import ganymedes01.etfuturum.entities.ai.EntityAISwim;
-import ganymedes01.etfuturum.entities.ai.EntityAISwimAwayFromPlayer;
+import ganymedes01.etfuturum.entities.ai.EntityAISwimAway;
 import ganymedes01.etfuturum.entities.ai.FishMoveHelper;
 import ganymedes01.etfuturum.entities.ai.SlowMotion;
 import ganymedes01.etfuturum.items.ItemMobBucket;
@@ -51,7 +51,7 @@ public abstract class EntityFish extends EntityCreature implements IAnimals, IBu
 		moveHelper = new FishMoveHelper(this);
 		navigator = new AquaticPathNavigator(this, world, AquaticPathNavigator.Movement.SWIM);
 		tasks.addTask(0, new EntityAISwim.Panic(this, 1.25D));
-		tasks.addTask(2, new EntityAISwimAwayFromPlayer(this, 8, 1.6D, 1.4D));
+		tasks.addTask(2, new EntityAISwimAway(this, EntityPlayer.class, 8, 1.6D, 1.4D));
 		tasks.addTask(4, new EntityAISwim(this, 1) {
 			@Override
 			public boolean shouldExecute() {

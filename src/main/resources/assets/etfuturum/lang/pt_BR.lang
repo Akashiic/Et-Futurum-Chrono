@@ -1520,6 +1520,13 @@ subtitle.entity.drowned.step=Afogado anda
 subtitle.entity.drowned.swim=Afogado nada
 subtitle.entity.zombie.converted_to_drowned=Zumbi se transforma em Afogado
 subtitle.entity.zombie.destroy_egg=Ovo de Tartaruga pisoteado
+entity.etfuturum.guardian.name=Guardião
+subtitle.entity.guardian.ambient=Guardião geme
+subtitle.entity.guardian.ambient_land=Guardião bate
+subtitle.entity.guardian.attack=Guardião atira
+subtitle.entity.guardian.death=Guardião morre
+subtitle.entity.guardian.flop=Guardião saltita
+subtitle.entity.guardian.hurt=Guardião ferido
 
 entity.etfuturum.phantom.name=Espectro
 item.etfuturum.phantom_membrane.name=Membrana de Espectro

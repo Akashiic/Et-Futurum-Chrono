@@ -7,6 +7,7 @@ import ganymedes01.etfuturum.entities.EntityAxolotl;
 import ganymedes01.etfuturum.entities.EntityDolphin;
 import ganymedes01.etfuturum.entities.EntityFish;
 import ganymedes01.etfuturum.entities.EntityGlowSquid;
+import ganymedes01.etfuturum.entities.EntityGuardian;
 import ganymedes01.etfuturum.entities.EntityTurtle;
 import ganymedes01.etfuturum.items.ItemTrident;
 import ganymedes01.etfuturum.lib.Reference;
@@ -39,7 +40,7 @@ public final class TridentEventHandler {
 
 	public static boolean isAquatic(EntityLivingBase entity) {
 		return entity instanceof EntityWaterMob || entity instanceof EntityFish || entity instanceof EntityGlowSquid || entity instanceof EntityAxolotl || entity instanceof EntityDolphin
-				|| entity instanceof EntityTurtle;
+				|| entity instanceof EntityGuardian || entity instanceof EntityTurtle;
 	}
 
 	/**

@@ -58,6 +58,7 @@ import ganymedes01.etfuturum.entities.EntityEndermite;
 import ganymedes01.etfuturum.entities.EntityFallingDripstone;
 import ganymedes01.etfuturum.entities.EntityFox;
 import ganymedes01.etfuturum.entities.EntityFrog;
+import ganymedes01.etfuturum.entities.EntityGuardian;
 import ganymedes01.etfuturum.entities.EntityGlowSquid;
 import ganymedes01.etfuturum.entities.EntityHappyGhast;
 import ganymedes01.etfuturum.entities.EntityHappyGhastSeat;
@@ -650,6 +651,10 @@ public class CommonProxy implements IGuiHandler {
 		if (ConfigEntities.enableDrowned) {
 			ModEntityList.registerEntity(EntityDrowned.class, "drowned", 38, EtFuturum.instance, 80, 3, true, 0x8FF1D7, 0x799C65);
 			WaterSpawner.register(EntityDrowned.class, EntityDrowned::new, 8, 1, 1, 0, 62, false, EntityDrowned::isHome, EntityDrowned::canSpawnNaturally);
+		}
+
+		if (ConfigEntities.enableGuardians) {
+			ModEntityList.registerEntity(EntityGuardian.class, "guardian", 45, EtFuturum.instance, 80, 3, true, 0x5A8272, 0xF17D30);
 		}
 
 		if (ConfigEntities.enableHoglins) {
