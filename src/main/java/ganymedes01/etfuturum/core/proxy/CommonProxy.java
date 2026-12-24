@@ -30,6 +30,7 @@ import ganymedes01.etfuturum.client.gui.inventory.GuiStonecutter;
 import ganymedes01.etfuturum.configuration.configs.ConfigBlocksItems;
 import ganymedes01.etfuturum.configuration.configs.ConfigEntities;
 import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
+import ganymedes01.etfuturum.configuration.configs.ConfigMechanics;
 import ganymedes01.etfuturum.configuration.configs.ConfigMixins;
 import ganymedes01.etfuturum.configuration.configs.ConfigTweaks;
 import ganymedes01.etfuturum.configuration.configs.ConfigWorld;
@@ -43,17 +44,20 @@ import ganymedes01.etfuturum.core.handlers.GoldenDandelionHandler;
 import ganymedes01.etfuturum.core.handlers.MobSoundHandler;
 import ganymedes01.etfuturum.core.handlers.ParrotShoulderHandler;
 import ganymedes01.etfuturum.core.handlers.PiglinEventHandler;
+import ganymedes01.etfuturum.core.handlers.RaidEventHandler;
 import ganymedes01.etfuturum.core.handlers.RecoveryCompassHandler;
 import ganymedes01.etfuturum.core.handlers.RespawnEventHandler;
 import ganymedes01.etfuturum.core.handlers.SculkEventHandler;
 import ganymedes01.etfuturum.core.handlers.ServerEventHandler;
 import ganymedes01.etfuturum.core.handlers.ShieldEventHandler;
+import ganymedes01.etfuturum.core.handlers.SweepAttackHandler;
 import ganymedes01.etfuturum.core.handlers.TotemEventHandler;
 import ganymedes01.etfuturum.core.handlers.TridentEventHandler;
 import ganymedes01.etfuturum.core.handlers.EffectHandler;
 import ganymedes01.etfuturum.core.handlers.UndeadHorseHandler;
 import ganymedes01.etfuturum.core.handlers.WolfArmorHandler;
 import ganymedes01.etfuturum.core.handlers.WorldEventHandler;
+import ganymedes01.etfuturum.core.handlers.VillagerEventHandler;
 import ganymedes01.etfuturum.core.utils.Logger;
 import ganymedes01.etfuturum.core.utils.Utils;
 
@@ -323,6 +327,9 @@ public class CommonProxy implements IGuiHandler {
 			FMLCommonHandler.instance().bus().register(SpearCombat.INSTANCE);
 			MinecraftForge.EVENT_BUS.register(SpearCombat.INSTANCE);
 		}
+		if (ConfigMechanics.enableSweepAttack) {
+			MinecraftForge.EVENT_BUS.register(SweepAttackHandler.INSTANCE);
+		}
 		if (ConfigEntities.enableBreezes || ModItems.MACE.isEnabled()) {
 			MinecraftForge.EVENT_BUS.register(FallImpulseHandler.INSTANCE);
 		}
@@ -331,6 +338,9 @@ public class CommonProxy implements IGuiHandler {
 		}
 
 		MinecraftForge.EVENT_BUS.register(AnimalVariantEvents.INSTANCE);
+		MinecraftForge.EVENT_BUS.register(VillagerEventHandler.INSTANCE);
+		MinecraftForge.EVENT_BUS.register(RaidEventHandler.INSTANCE);
+		FMLCommonHandler.instance().bus().register(RaidEventHandler.INSTANCE);
 		if (ConfigEntities.enableDragonFireball) {
 			MinecraftForge.EVENT_BUS.register(DragonFireballHandler.INSTANCE);
 		}

@@ -28,6 +28,7 @@ public class ModelBabyVillager extends AnimatedModel<EntityVillager> {
 	protected void animate(EntityVillager villager, float limbSwing, float limbSwingAmount, float age, float headYaw, float headPitch) {
 		head.rotateAngleX = headPitch * RADIANS;
 		head.rotateAngleY = headYaw * RADIANS;
+		ModelModernVillager.shakeHead(head, villager, age);
 		float step = MathHelper.cos(limbSwing * 0.6662F) * 0.7F * limbSwingAmount;
 		rightLeg.rotateAngleX = step;
 		leftLeg.rotateAngleX = -step;
