@@ -16,6 +16,7 @@ public class ConfigEnchantsPotions extends ConfigBase {
 	public static int conduitPowerID;
 	public static int badOmenID;
 	public static int trialOmenID;
+	public static int slowFallingID;
 
 	static final String catEnchants = "enchantments";
 	static final String catPotions = "potions";
@@ -45,6 +46,7 @@ public class ConfigEnchantsPotions extends ConfigBase {
 		conduitPowerID = getInt("conduitPowerID", catPotions, 28, 0, Short.MAX_VALUE, "Only used if conduits are enabled.");
 		badOmenID = getInt("badOmenID", catPotions, 29, 0, Short.MAX_VALUE, "Only used if trial chamber blocks are enabled.");
 		trialOmenID = getInt("trialOmenID", catPotions, 30, 0, Short.MAX_VALUE, "Only used if trial chamber blocks are enabled.");
+		slowFallingID = getInt("slowFallingID", catPotions, 26, 0, Short.MAX_VALUE, "Only used if phantoms are enabled.");
 	}
 
 }

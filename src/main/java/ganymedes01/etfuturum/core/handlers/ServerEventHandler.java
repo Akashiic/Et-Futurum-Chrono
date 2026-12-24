@@ -285,6 +285,9 @@ public class ServerEventHandler {
 		if (event.entity instanceof EntityFox fox) {
 			event.distance = fox.computeFallDistance(event.distance);
 		}
+		if (ModPotions.slowFalling != null && event.entityLiving.isPotionActive(ModPotions.slowFalling)) {
+			event.distance = 0;
+		}
 	}
 
 	@SubscribeEvent

@@ -13,8 +13,11 @@ public final class EtFuturumPlayer implements IExtendedEntityProperties {
 	private static final String PROPERTIES_NAME = Reference.MOD_ID;
 
 	private static final String TAG_ENCHANTMENT_SEED = "EnchantmentSeed";
+	private static final String TAG_TIME_SINCE_REST = "TimeSinceRest";
 
 	private int enchantmentSeed = 0;
+	/** In ticks. */
+	private int timeSinceRest;
 
 	private EtFuturumPlayer() {
 		// NO-OP
@@ -26,6 +29,10 @@ public final class EtFuturumPlayer implements IExtendedEntityProperties {
 
 		if (ConfigBlocksItems.enableEnchantingTable) {
 			tag.setInteger(TAG_ENCHANTMENT_SEED, enchantmentSeed);
+		}
+
+		if (timeSinceRest > 0) {
+			tag.setInteger(TAG_TIME_SINCE_REST, timeSinceRest);
 		}
 
 		if (!tag.hasNoTags()) {
@@ -41,6 +48,7 @@ public final class EtFuturumPlayer implements IExtendedEntityProperties {
 		if (tag.hasKey(TAG_ENCHANTMENT_SEED, Constants.NBT.TAG_INT)) {
 			enchantmentSeed = tag.getInteger(TAG_ENCHANTMENT_SEED);
 		}
+		timeSinceRest = tag.getInteger(TAG_TIME_SINCE_REST);
 	}
 
 	@Override
@@ -74,5 +82,13 @@ public final class EtFuturumPlayer implements IExtendedEntityProperties {
 
 	public void setEnchantmentSeed(int enchantmentSeed) {
 		this.enchantmentSeed = enchantmentSeed;
+	}
+
+	public int getTimeSinceRest() {
+		return timeSinceRest;
+	}
+
+	public void setTimeSinceRest(int timeSinceRest) {
+		this.timeSinceRest = timeSinceRest;
 	}
 }

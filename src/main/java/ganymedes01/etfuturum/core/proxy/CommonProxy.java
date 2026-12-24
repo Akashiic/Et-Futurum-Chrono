@@ -57,6 +57,7 @@ import ganymedes01.etfuturum.entities.EntityNewBoat;
 import ganymedes01.etfuturum.entities.EntityNewBoatSeat;
 import ganymedes01.etfuturum.entities.EntityNewBoatWithChest;
 import ganymedes01.etfuturum.entities.EntityNewSnowGolem;
+import ganymedes01.etfuturum.entities.EntityPhantom;
 import ganymedes01.etfuturum.entities.EntityPlacedEndCrystal;
 import ganymedes01.etfuturum.entities.EntityPufferfish;
 import ganymedes01.etfuturum.entities.EntityRabbit;
@@ -126,6 +127,7 @@ import ganymedes01.etfuturum.tileentities.TileEntityTrialSpawner;
 import ganymedes01.etfuturum.tileentities.TileEntityVault;
 import ganymedes01.etfuturum.tileentities.TileEntityWoodSign;
 import ganymedes01.etfuturum.vibration.VibrationEventHandler;
+import ganymedes01.etfuturum.world.PhantomSpawner;
 import ganymedes01.etfuturum.world.SurvivalSources;
 import net.minecraft.entity.EnumCreatureType;
 import net.minecraft.entity.monster.EntityEnderman;
@@ -479,6 +481,12 @@ public class CommonProxy implements IGuiHandler {
 			if (ConfigEntities.striderSpawnWeight > 0) {
 				EntityRegistry.addSpawn(EntityStrider.class, ConfigEntities.striderSpawnWeight, 1, 2, EnumCreatureType.creature, BiomeDictionary.getBiomesForType(Type.NETHER));
 			}
+		}
+
+		if (ConfigEntities.enablePhantoms) {
+			ModEntityList.registerEntity(EntityPhantom.class, "phantom", 60, EtFuturum.instance, 128, 3, true, 0x43518A, 0x88FF00);
+			MinecraftForge.EVENT_BUS.register(PhantomSpawner.INSTANCE);
+			FMLCommonHandler.instance().bus().register(PhantomSpawner.INSTANCE);
 		}
 
 		//make magmas slightly more common, hopefully.

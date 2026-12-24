@@ -1341,6 +1341,9 @@ public class EtFuturum {
 					"entity.creaking.freeze", "entity.creaking.spawn", "entity.creaking.step", "entity.creaking.sway", "entity.creaking.twitch",
 					"entity.creaking.unfreeze", "block.creaking_heart.hurt", "block.creaking_heart.spawn");
 		}
+		if (ConfigEntities.enablePhantoms) {
+			config.addModernSoundEvents("entity.phantom.ambient", "entity.phantom.bite", "entity.phantom.death", "entity.phantom.flap", "entity.phantom.hurt", "entity.phantom.swoop");
+		}
 		if (ConfigSounds.registerAllModernSounds) {
 			config.addModernSoundEvents(ModernSoundEvents.getAll().toArray(new String[0]));
 		}

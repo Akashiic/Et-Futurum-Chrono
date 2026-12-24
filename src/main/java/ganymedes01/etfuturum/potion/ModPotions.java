@@ -30,6 +30,7 @@ public class ModPotions extends Potion {
 	public static Potion conduitPower;
 	public static Potion badOmen;
 	public static Potion trialOmen;
+	public static Potion slowFalling;
 
 	public static void init() {
 		if (ConfigEntities.enableShulker) {
@@ -41,6 +42,9 @@ public class ModPotions extends Potion {
 		if (ConfigBlocksItems.enableTrialChamberBlocks) {
 			badOmen = new PotionOmen("bad_omen", "bad_omen", ConfigEnchantsPotions.badOmenID, 0x0B6138);
 			trialOmen = new PotionOmen("trial_omen", "trial_omen_icon", ConfigEnchantsPotions.trialOmenID, 0x16A6A6);
+		}
+		if (ConfigEntities.enablePhantoms) {
+			slowFalling = new PotionSlowFalling("slow_falling", ConfigEnchantsPotions.slowFallingID);
 		}
 	}
 

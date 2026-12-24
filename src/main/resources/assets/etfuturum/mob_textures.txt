@@ -74,3 +74,7 @@ entity/happy_ghast_black_harness = entity/equipment/happy_ghast_body/black_harne
 black_harness = black_harness
 entity/creaking = entity/creaking/creaking
 entity/creaking_eyes = entity/creaking/creaking_eyes
+entity/phantom = entity/phantom/phantom
+entity/phantom_eyes = entity/phantom/phantom_eyes
+phantom_membrane = phantom_membrane
+mob_effect/slow_falling_icon = mob_effect/slow_falling
