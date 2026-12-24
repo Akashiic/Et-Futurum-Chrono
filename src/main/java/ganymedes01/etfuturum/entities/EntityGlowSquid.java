@@ -17,7 +17,6 @@ import net.minecraft.item.Item;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.MathHelper;
-import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
 
 /**
@@ -33,7 +32,7 @@ public class EntityGlowSquid extends EntityAgeable implements IAnimals {
 	private static final float RADIANS = PI / 180F;
 	private static final int FULL_AIR = 300;
 	private static final int SPAWN_DEPTH = 33;
-	private static final int INK_PARTICLES = 30;
+	private static final int INK_COLOR = 0xFF33CC99;
 	private static final byte STATE_SYNC_TENTACLES = 19;
 	private static final byte STATE_INK = 20;
 	private static final double FLEE_DISTANCE = 10;
@@ -289,28 +288,10 @@ public class EntityGlowSquid extends EntityAgeable implements IAnimals {
 		if (state == STATE_SYNC_TENTACLES) {
 			tentacleMovement = 0;
 		} else if (state == STATE_INK) {
-			spawnInk();
+			CustomParticles.spawnSquidInk(this, prevBodyPitch, INK_COLOR);
 		} else {
 			super.handleHealthUpdate(state);
 		}
-	}
-
-	@SideOnly(Side.CLIENT)
-	private void spawnInk() {
-		Vec3 start = rotate(0, -1, 0);
-		for (int i = 0; i < INK_PARTICLES; i++) {
-			Vec3 direction = rotate(rand.nextFloat() * 0.6D - 0.3D, -1, rand.nextFloat() * 0.6D - 0.3D);
-			double speed = ((isChild() ? 0.1D : 0.3D) + rand.nextFloat() * 2) * 0.1D;
-			CustomParticles.spawnGlowInk(worldObj, posX + start.xCoord, boundingBox.minY + start.yCoord + 0.5D, posZ + start.zCoord,
-					direction.xCoord * speed, direction.yCoord * speed, direction.zCoord * speed);
-		}
-	}
-
-	private Vec3 rotate(double x, double y, double z) {
-		Vec3 vector = Vec3.createVectorHelper(x, y, z);
-		vector.rotateAroundX(prevBodyPitch * RADIANS);
-		vector.rotateAroundY(-prevRenderYawOffset * RADIANS);
-		return vector;
 	}
 
 	@Override

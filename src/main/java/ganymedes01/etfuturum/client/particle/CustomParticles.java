@@ -10,7 +10,9 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.particle.EntityCloudFX;
 import net.minecraft.client.particle.EntityFX;
 import net.minecraft.client.particle.EntityFlameFX;
+import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.util.MathHelper;
+import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
 
@@ -19,6 +21,7 @@ import java.util.Random;
 public class CustomParticles {
 
 	private static final double SMASH_RADIUS = 3.5D;
+	private static final int SQUID_INK_PARTICLES = 30;
 
 	protected static Random rand = new RandomXoshiro256StarStar();
 
@@ -324,8 +327,25 @@ public class CustomParticles {
 		return spawnParticle(world, new GlowSquidFX(world, x, y, z));
 	}
 
-	public static EntityFX spawnGlowInk(World world, double x, double y, double z, double mX, double mY, double mZ) {
-		return spawnParticle(world, new GlowInkFX(world, x, y, z, mX, mY, mZ));
+	/**
+	 * A cloud that leaves the squid between its tentacles.
+	 */
+	public static void spawnSquidInk(EntityLivingBase squid, float pitch, int color) {
+		Random rand = squid.getRNG();
+		Vec3 start = rotateLikeSquid(squid, pitch, 0, -1, 0);
+		for (int i = 0; i < SQUID_INK_PARTICLES; i++) {
+			Vec3 direction = rotateLikeSquid(squid, pitch, rand.nextFloat() * 0.6D - 0.3D, -1, rand.nextFloat() * 0.6D - 0.3D);
+			double speed = ((squid.isChild() ? 0.1D : 0.3D) + rand.nextFloat() * 2) * 0.1D;
+			spawnParticle(squid.worldObj, new SquidInkFX(squid.worldObj, squid.posX + start.xCoord, squid.boundingBox.minY + start.yCoord + 0.5D, squid.posZ + start.zCoord,
+					direction.xCoord * speed, direction.yCoord * speed, direction.zCoord * speed, color));
+		}
+	}
+
+	private static Vec3 rotateLikeSquid(EntityLivingBase squid, float pitch, double x, double y, double z) {
+		Vec3 vector = Vec3.createVectorHelper(x, y, z);
+		vector.rotateAroundX(pitch * (float) Math.PI / 180);
+		vector.rotateAroundY(-squid.prevRenderYawOffset * (float) Math.PI / 180);
+		return vector;
 	}
 
 	public static EntityFX spawnDolphinTrail(World world, double x, double y, double z) {
