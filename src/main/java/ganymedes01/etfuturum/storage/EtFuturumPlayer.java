@@ -18,6 +18,8 @@ public final class EtFuturumPlayer implements IExtendedEntityProperties {
 	private int enchantmentSeed = 0;
 	/** In ticks. */
 	private int timeSinceRest;
+	/** The world time, it is not saved. */
+	private long goatHornReadyTime;
 
 	private EtFuturumPlayer() {
 		// NO-OP
@@ -73,6 +75,18 @@ public final class EtFuturumPlayer implements IExtendedEntityProperties {
 			get(original).saveNBTData(nbt);
 			get(current).loadNBTData(nbt);
 		}
+	}
+
+	/**
+	 * @return false if the last goat horn was played too recently
+	 */
+	public boolean startGoatHornCooldown(long time, int duration) {
+		//A time too far ahead comes from another world
+		if (time < goatHornReadyTime && goatHornReadyTime - time <= duration) {
+			return false;
+		}
+		goatHornReadyTime = time + duration;
+		return true;
 	}
 
 	// Generated shit...

@@ -31,6 +31,7 @@ import ganymedes01.etfuturum.items.ItemBrush;
 import ganymedes01.etfuturum.items.ItemCrossbow;
 import ganymedes01.etfuturum.items.ItemChorusFruit;
 import ganymedes01.etfuturum.items.ItemDriedKelp;
+import ganymedes01.etfuturum.items.ItemGoatHorn;
 import ganymedes01.etfuturum.items.ItemEndCrystal;
 import ganymedes01.etfuturum.items.ItemEtFuturumRecord;
 import ganymedes01.etfuturum.items.ItemFungusOnAStick;
@@ -96,6 +97,7 @@ public enum ModItems {
 	TURTLE_HELMET(ConfigEntities.enableTurtles, new ItemTurtleHelmet(ModMaterials.TURTLE_ARMOUR)),
 	HARNESS(ConfigEntities.enableHappyGhasts, new ItemHarness()),
 	WARPED_FUNGUS_ON_A_STICK(ConfigEntities.enableStriders, new ItemFungusOnAStick()),
+	GOAT_HORN(ConfigEntities.enableGoats, new ItemGoatHorn()),
 	TURTLE_SCUTE(ConfigEntities.enableTurtles, new BaseItem("turtle_scute")),
 	PHANTOM_MEMBRANE(ConfigEntities.enablePhantoms, new BaseItem("phantom_membrane").setPotionEffect(PotionSlowFalling.INGREDIENT)),
 	NETHERITE_HELMET(ConfigBlocksItems.enableNetherite, new ItemEFRArmour(ModMaterials.NETHERITE_ARMOUR, 0, ConfigBlocksItems.netheriteHelmetDurability)),

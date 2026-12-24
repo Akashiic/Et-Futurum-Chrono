@@ -62,6 +62,7 @@ import ganymedes01.etfuturum.entities.EntityNewBoat;
 import ganymedes01.etfuturum.entities.EntityNewBoatSeat;
 import ganymedes01.etfuturum.entities.EntityNewBoatWithChest;
 import ganymedes01.etfuturum.entities.EntityNewSnowGolem;
+import ganymedes01.etfuturum.entities.EntityGoat;
 import ganymedes01.etfuturum.entities.EntityPanda;
 import ganymedes01.etfuturum.entities.EntityPhantom;
 import ganymedes01.etfuturum.entities.EntityPillager;
@@ -482,6 +483,13 @@ public class CommonProxy implements IGuiHandler {
 			ModEntityList.registerEntity(EntityPanda.class, "panda", 41, EtFuturum.instance, 160, 3, true, 0xE7E7E7, 0x1B1B22);
 			EntityRegistry.addSpawn(EntityPanda.class, 1, 1, 2, EnumCreatureType.creature,
 					Arrays.stream(BiomeDictionary.getBiomesForType(Type.JUNGLE)).filter(biome -> biome != BiomeGenBase.jungleEdge).toArray(BiomeGenBase[]::new));
+		}
+
+		if (ConfigEntities.enableGoats) {
+			ModEntityList.registerEntity(EntityGoat.class, "goat", 42, EtFuturum.instance, 160, 3, true, 0xA5947C, 0x55493E);
+			BiomeGenBase[] mountains = Arrays.stream(BiomeDictionary.getBiomesForType(Type.MOUNTAIN)).filter(biome -> biome.temperature <= 0.5F
+					&& !BiomeDictionary.isBiomeOfType(biome, Type.NETHER) && !BiomeDictionary.isBiomeOfType(biome, Type.END)).toArray(BiomeGenBase[]::new);
+			EntityRegistry.addSpawn(EntityGoat.class, 5, 1, 3, EnumCreatureType.creature, mountains);
 		}
 
 		if (ConfigEntities.enableTurtles) {

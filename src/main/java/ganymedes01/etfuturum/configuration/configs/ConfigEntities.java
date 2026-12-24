@@ -26,6 +26,7 @@ public class ConfigEntities extends ConfigBase {
 	public static boolean enableBees;
 	public static boolean enablePolarBears;
 	public static boolean enablePandas;
+	public static boolean enableGoats;
 	public static boolean enableSquidInk;
 	public static boolean enableFoxes;
 	public static boolean enableTurtles;
@@ -96,6 +97,7 @@ public class ConfigEntities extends ConfigBase {
 		enableBees = getBoolean("enableBees", catNeutral, true, "");
 		enablePolarBears = getBoolean("enablePolarBears", catNeutral, true, "They live in snowy plains and on frozen oceans, protect their cubs and hunt foxes.");
 		enablePandas = getBoolean("enablePandas", catNeutral, true, "They live in jungles, mostly where bamboo grows. They eat bamboo and only breed near it, so it has to be enabled as well for that.");
+		enableGoats = getBoolean("enableGoats", catNeutral, true, "Also enables goat horns. Goats live in the mountains, jump far and ram what stands still near them. They lose a horn when they hit stone or a tree.");
 
 		frogspawnMob = getString("frogspawnMob", catMisc, "etfuturum.tadpole", "The name of the mob that comes out of frogspawn, as in the command /summon. If it is empty or the mob doesn't exist, nothing hatches.");
 		turtleEggMob = getString("turtleEggMob", catMisc, "etfuturum.turtle", "The name of the mob that comes out of turtle eggs, as in the command /summon. If it is empty or the mob doesn't exist, nothing hatches.");
@@ -129,7 +131,7 @@ public class ConfigEntities extends ConfigBase {
 		enableSquidInk = getBoolean("enableSquidInk", catMisc, true, "Squid now produce a cloud of floating black ink particles when attacked.");
 
 		hasRaiders = enableVindicators || enablePillagers || enableRavagers || enableEvokers || enableIllusioners;
-		needsModernTextures = enablePandas || enablePolarBears || enableTurtles || enableFrogs || enableFish || enableSniffers || enableHappyGhasts || enableCreakings || enableStriders || enableHoglins || enablePhantoms || enableBogged || enableStray || enableHusk || hasRaiders;
+		needsModernTextures = enableGoats || enablePandas || enablePolarBears || enableTurtles || enableFrogs || enableFish || enableSniffers || enableHappyGhasts || enableCreakings || enableStriders || enableHoglins || enablePhantoms || enableBogged || enableStray || enableHusk || hasRaiders;
 	}
 
 }

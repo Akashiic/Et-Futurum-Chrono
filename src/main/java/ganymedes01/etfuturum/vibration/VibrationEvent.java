@@ -40,6 +40,7 @@ public enum VibrationEvent {
 	TELEPORT(14),
 	ENTITY_DIE(15),
 	EXPLODE(15),
+	INSTRUMENT_PLAY(15),
 	RESONATE_1(1),
 	RESONATE_2(2),
 	RESONATE_3(3),

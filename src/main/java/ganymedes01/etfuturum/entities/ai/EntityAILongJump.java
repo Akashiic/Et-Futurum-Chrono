@@ -86,7 +86,7 @@ public class EntityAILongJump<T extends EntityCreature & EntityAILongJump.Jumper
 		return false;
 	}
 
-	private static boolean canLandOn(World world, int x, int y, int z) {
+	public static boolean canLandOn(World world, int x, int y, int z) {
 		return world.isAirBlock(x, y, z) && world.isAirBlock(x, y + 1, z) && world.getBlock(x, y - 1, z).isNormalCube();
 	}
 

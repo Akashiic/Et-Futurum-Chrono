@@ -1325,6 +1325,17 @@ public class EtFuturum {
 			config.addModernSoundEvents("entity.panda.aggressive_ambient", "entity.panda.ambient", "entity.panda.bite", "entity.panda.cant_breed", "entity.panda.death",
 					"entity.panda.eat", "entity.panda.hurt", "entity.panda.pre_sneeze", "entity.panda.sneeze", "entity.panda.step", "entity.panda.worried_ambient");
 		}
+		if (ConfigEntities.enableGoats) {
+			config.addModernSoundEvents("entity.goat.horn_break", "entity.goat.step");
+			for (String goat : new String[]{"entity.goat.", "entity.goat.screaming."}) {
+				for (String sound : new String[]{"ambient", "death", "eat", "hurt", "long_jump", "milk", "prepare_ram", "ram_impact"}) {
+					config.addModernSoundEvents(goat + sound);
+				}
+			}
+			for (int i = 0; i < 8; i++) {
+				config.addModernSoundEvents("item.goat_horn.sound." + i);
+			}
+		}
 		if (ConfigEntities.enableTurtles) {
 			config.addModernSoundEvents("entity.turtle.ambient_land", "entity.turtle.death", "entity.turtle.death_baby", "entity.turtle.hurt", "entity.turtle.hurt_baby",
 					"entity.turtle.lay_egg", "entity.turtle.shamble", "entity.turtle.shamble_baby", "entity.turtle.swim");
