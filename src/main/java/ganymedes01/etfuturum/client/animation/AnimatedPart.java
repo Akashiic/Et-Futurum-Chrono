@@ -45,7 +45,11 @@ public class AnimatedPart extends ModelRenderer {
 	}
 
 	public AnimatedPart child(String name, float x, float y, float z, float angleX) {
-		AnimatedPart part = new AnimatedPart(model, parts, x, y, z, angleX, 0, 0);
+		return child(name, x, y, z, angleX, 0, 0);
+	}
+
+	public AnimatedPart child(String name, float x, float y, float z, float angleX, float angleY, float angleZ) {
+		AnimatedPart part = new AnimatedPart(model, parts, x, y, z, angleX, angleY, angleZ);
 		addChild(part);
 		parts.put(name, part);
 		return part;
@@ -57,6 +61,16 @@ public class AnimatedPart extends ModelRenderer {
 
 	public AnimatedPart box(int u, int v, float x, float y, float z, int width, int height, int depth, float grow) {
 		setTextureOffset(u, v).addBox(x, y, z, width, height, depth, grow);
+		return this;
+	}
+
+	/**
+	 * Adds a box whose texture is flipped.
+	 */
+	public AnimatedPart mirroredBox(int u, int v, float x, float y, float z, int width, int height, int depth, float grow) {
+		mirror = true;
+		box(u, v, x, y, z, width, height, depth, grow);
+		mirror = false;
 		return this;
 	}
 
