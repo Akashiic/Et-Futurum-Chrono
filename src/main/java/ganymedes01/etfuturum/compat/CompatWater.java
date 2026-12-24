@@ -21,12 +21,13 @@ import ganymedes01.etfuturum.blocks.BlockCopperGrate;
 import ganymedes01.etfuturum.blocks.BlockCoralPlant;
 import ganymedes01.etfuturum.blocks.BlockDecoratedPot;
 import ganymedes01.etfuturum.blocks.BlockDriedGhast;
-import ganymedes01.etfuturum.blocks.BlockHangingPlant;
+import ganymedes01.etfuturum.blocks.BlockHangingPropagule;
 import ganymedes01.etfuturum.blocks.BlockHangingSign;
 import ganymedes01.etfuturum.blocks.BlockHeavyCore;
 import ganymedes01.etfuturum.blocks.BlockIceCrystal;
 import ganymedes01.etfuturum.blocks.BlockIronTrapdoor;
 import ganymedes01.etfuturum.blocks.BlockLantern;
+import ganymedes01.etfuturum.blocks.BlockLight;
 import ganymedes01.etfuturum.blocks.BlockLightningRod;
 import ganymedes01.etfuturum.blocks.BlockMangroveRoots;
 import ganymedes01.etfuturum.blocks.BlockModernWoodFence;
@@ -39,6 +40,7 @@ import ganymedes01.etfuturum.blocks.BlockShelf;
 import ganymedes01.etfuturum.blocks.BlockSmallDripleaf;
 import ganymedes01.etfuturum.blocks.BlockWoodFence;
 import ganymedes01.etfuturum.blocks.BlockWoodSign;
+import ganymedes01.etfuturum.core.utils.HorizontalFacing;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.init.Blocks;
@@ -52,6 +54,10 @@ import java.util.function.Consumer;
  * Water in the same place as a block. It needs Neo States or LiquidLogged, without them only the water around a block counts.
  */
 public final class CompatWater {
+
+	private static final int[] ALL_FACES = {63};
+	private static final int[] BOTTOM = {1 << ForgeDirection.DOWN.ordinal()};
+	private static final int[] TOP = {1 << ForgeDirection.UP.ordinal()};
 
 	private CompatWater() {
 	}
@@ -137,6 +143,15 @@ public final class CompatWater {
 	}
 
 	/**
+	 * For blocks that disappear without {@link World#setBlockToAir}.
+	 *
+	 * @return What is left at this position without the block: its water, or air
+	 */
+	public static Block getBlockLeftBehind(IBlockAccess world, int x, int y, int z) {
+		return isWaterlogged(world, x, y, z) ? Blocks.flowing_water : Blocks.air;
+	}
+
+	/**
 	 * Calls it for each enabled block that can be filled with water in newer versions.
 	 */
 	static void forEachWaterloggable(Consumer<Block> action) {
@@ -145,6 +160,32 @@ public final class CompatWater {
 				action.accept(entry.get());
 			}
 		}
+	}
+
+	/**
+	 * Water can't flow out of a block through a side that is completely closed.
+	 *
+	 * @return A bit for each closed side, for each metadata. The last value is also for each higher metadata. Null if the sides are open, or
+	 * already known because of the vanilla class of the block.
+	 */
+	static int[] getClosedFaces(Block block) {
+		if (block instanceof BlockCopperGrate || block instanceof BlockMangroveRoots || block instanceof BlockBarrier && !(block instanceof BlockLight)) {
+			return ALL_FACES;
+		}
+		if (block instanceof BlockSculkSensor || block instanceof BlockSculkShrieker || block instanceof BlockCampfire) {
+			return BOTTOM;
+		}
+		if (block instanceof BlockScaffolding) {
+			return TOP;
+		}
+		if (block instanceof BlockShelf) {
+			int[] back = new int[16];
+			for (int meta = 0; meta < back.length; meta++) {
+				back[meta] = 1 << HorizontalFacing.getDirection(meta + 2).ordinal();
+			}
+			return back;
+		}
+		return null;
 	}
 
 	private static boolean isWaterloggable(Block block) {
@@ -165,7 +206,8 @@ public final class CompatWater {
 				|| block instanceof BlockLightningRod
 				|| block instanceof BaseSpeleothem
 				|| block instanceof BlockIceCrystal
-				|| block instanceof BlockHangingPlant
+				|| block == ModBlocks.HANGING_ROOTS.get()
+				|| block instanceof BlockHangingPropagule
 				|| block instanceof BlockSmallDripleaf
 				|| block instanceof BlockBigDripleaf
 				|| block instanceof BlockBigDripleafStem
