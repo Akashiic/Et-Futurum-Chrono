@@ -1317,7 +1317,8 @@ public class EtFuturum {
 					"item.bucket.empty_tadpole", "item.bucket.fill_tadpole");
 		}
 		if (ConfigEntities.enableFish) {
-			config.addModernSoundEvents("entity.fish.swim", "item.bucket.empty_fish", "item.bucket.fill_fish", "entity.cod.death", "entity.cod.flop", "entity.cod.hurt");
+			config.addModernSoundEvents("entity.fish.swim", "item.bucket.empty_fish", "item.bucket.fill_fish", "entity.cod.death", "entity.cod.flop", "entity.cod.hurt",
+					"entity.salmon.death", "entity.salmon.flop", "entity.salmon.hurt");
 		}
 		if (ConfigEntities.enableSniffers) {
 			config.addModernSoundEvents("entity.sniffer.death", "entity.sniffer.digging", "entity.sniffer.digging_stop", "entity.sniffer.drop_seed", "entity.sniffer.eat",

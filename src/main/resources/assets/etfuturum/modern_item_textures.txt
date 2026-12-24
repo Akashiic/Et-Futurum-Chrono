@@ -274,6 +274,7 @@ stray_spawn_egg = stray_spawn_egg
 frog_spawn_egg = frog_spawn_egg
 tadpole_spawn_egg = tadpole_spawn_egg
 cod_spawn_egg = cod_spawn_egg
+salmon_spawn_egg = salmon_spawn_egg
 turtle_spawn_egg = turtle_spawn_egg
 villager_spawn_egg = villager_spawn_egg
 witch_spawn_egg = witch_spawn_egg

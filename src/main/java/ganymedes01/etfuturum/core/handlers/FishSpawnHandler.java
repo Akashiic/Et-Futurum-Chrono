@@ -4,6 +4,7 @@ import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import ganymedes01.etfuturum.configuration.configs.ConfigEntities;
 import ganymedes01.etfuturum.entities.EntityCod;
 import ganymedes01.etfuturum.entities.EntityFish;
+import ganymedes01.etfuturum.entities.EntitySalmon;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.EnumCreatureType;
 import net.minecraft.world.biome.BiomeGenBase;
@@ -71,6 +72,11 @@ public class FishSpawnHandler {
 			if (!frozen && (cold || !warm)) {
 				entries.add(new SpawnListEntry(EntityCod.class, cold ? 15 : 13, 3, 6));
 			}
+			if (frozen || cold || !warm) {
+				entries.add(new SpawnListEntry(EntitySalmon.class, frozen || cold ? 15 : 5, 1, 5));
+			}
+		} else if (BiomeDictionary.isBiomeOfType(biome, Type.RIVER)) {
+			entries.add(new SpawnListEntry(EntitySalmon.class, 5, 1, 5));
 		}
 		return entries;
 	}

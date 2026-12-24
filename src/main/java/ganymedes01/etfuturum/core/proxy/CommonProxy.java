@@ -60,6 +60,7 @@ import ganymedes01.etfuturum.entities.EntityNewSnowGolem;
 import ganymedes01.etfuturum.entities.EntityPlacedEndCrystal;
 import ganymedes01.etfuturum.entities.EntityRabbit;
 import ganymedes01.etfuturum.entities.EntityRespawnedDragon;
+import ganymedes01.etfuturum.entities.EntitySalmon;
 import ganymedes01.etfuturum.entities.EntityShulker;
 import ganymedes01.etfuturum.entities.EntityShulkerBullet;
 import ganymedes01.etfuturum.entities.EntitySniffer;
@@ -451,6 +452,7 @@ public class CommonProxy implements IGuiHandler {
 
 		if (ConfigEntities.enableFish) {
 			ModEntityList.registerEntity(EntityCod.class, "cod", 30, EtFuturum.instance, 64, 3, true, 0xC1A76A, 0xE5C48B);
+			ModEntityList.registerEntity(EntitySalmon.class, "salmon", 31, EtFuturum.instance, 64, 3, true, 0xA00F10, 0x0E8474);
 			FishSpawnHandler.INSTANCE.register();
 		}
 
