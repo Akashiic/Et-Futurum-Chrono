@@ -27,6 +27,7 @@ public class ConfigEntities extends ConfigBase {
 	public static boolean enablePolarBears;
 	public static boolean enablePandas;
 	public static boolean enableGoats;
+	public static boolean enableParrots;
 	public static boolean enableSquidInk;
 	public static boolean enableFoxes;
 	public static boolean enableTurtles;
@@ -89,6 +90,7 @@ public class ConfigEntities extends ConfigBase {
 		enableFish = getBoolean("enableFish", catPassive, true, "Cod that swim in oceans, salmon that swim in cold oceans and rivers, tropical fish that are more common in warm oceans, pufferfish that poison what comes near, and buckets to carry them.");
 		enableSniffers = getBoolean("enableSniffers", catPassive, true, "They hatch from sniffer eggs, and dig up torchflower seeds and pitcher pods.");
 		enableHappyGhasts = getBoolean("enableHappyGhasts", catPassive, true, "Also enables the harnesses. They hatch from dried ghasts in water, and carry up to four players once they are grown up.");
+		enableParrots = getBoolean("enableParrots", catPassive, true, "They live in jungles, are tamed with seeds, imitate monsters and sit on the shoulders of their owner. Parrots that sit on a player stay in the data of the player while this is off.");
 
 		enableStriders = getBoolean("enableStriders", catPassive, true, "Also enables the warped fungus on a stick. Striders walk on the lava of the Nether, and can be ridden with a saddle. They eat warped fungus, so enableWarpedBlocks in experiments.cfg has to be enabled as well for that.");
 		striderSpawnWeight = getInt("striderSpawnWeight", catPassive, 60, 0, 1000, "How often striders spawn on the lava of Nether biomes, compared to other animals there. There are never more of them than of the animals in other dimensions. 0 = they don't spawn by themselves.");
@@ -131,7 +133,7 @@ public class ConfigEntities extends ConfigBase {
 		enableSquidInk = getBoolean("enableSquidInk", catMisc, true, "Squid now produce a cloud of floating black ink particles when attacked.");
 
 		hasRaiders = enableVindicators || enablePillagers || enableRavagers || enableEvokers || enableIllusioners;
-		needsModernTextures = enableGoats || enablePandas || enablePolarBears || enableTurtles || enableFrogs || enableFish || enableSniffers || enableHappyGhasts || enableCreakings || enableStriders || enableHoglins || enablePhantoms || enableBogged || enableStray || enableHusk || hasRaiders;
+		needsModernTextures = enableParrots || enableGoats || enablePandas || enablePolarBears || enableTurtles || enableFrogs || enableFish || enableSniffers || enableHappyGhasts || enableCreakings || enableStriders || enableHoglins || enablePhantoms || enableBogged || enableStray || enableHusk || hasRaiders;
 	}
 
 }

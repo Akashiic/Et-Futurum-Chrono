@@ -30,6 +30,7 @@ import ganymedes01.etfuturum.core.handlers.EntityEventHandler;
 import ganymedes01.etfuturum.core.handlers.FishSpawnHandler;
 import ganymedes01.etfuturum.core.handlers.GoldenDandelionHandler;
 import ganymedes01.etfuturum.core.handlers.MobSoundHandler;
+import ganymedes01.etfuturum.core.handlers.ParrotShoulderHandler;
 import ganymedes01.etfuturum.core.handlers.RespawnEventHandler;
 import ganymedes01.etfuturum.core.handlers.SculkEventHandler;
 import ganymedes01.etfuturum.core.handlers.ServerEventHandler;
@@ -64,6 +65,7 @@ import ganymedes01.etfuturum.entities.EntityNewBoatWithChest;
 import ganymedes01.etfuturum.entities.EntityNewSnowGolem;
 import ganymedes01.etfuturum.entities.EntityGoat;
 import ganymedes01.etfuturum.entities.EntityPanda;
+import ganymedes01.etfuturum.entities.EntityParrot;
 import ganymedes01.etfuturum.entities.EntityPhantom;
 import ganymedes01.etfuturum.entities.EntityPillager;
 import ganymedes01.etfuturum.entities.EntityPlacedEndCrystal;
@@ -206,6 +208,10 @@ public class CommonProxy implements IGuiHandler {
 
 		if (ModItems.TOTEM_OF_UNDYING.isEnabled()) {
 			MinecraftForge.EVENT_BUS.register(TotemEventHandler.INSTANCE);
+		}
+		if (ConfigEntities.enableParrots) {
+			FMLCommonHandler.instance().bus().register(ParrotShoulderHandler.INSTANCE);
+			MinecraftForge.EVENT_BUS.register(ParrotShoulderHandler.INSTANCE);
 		}
 
 		MinecraftForge.EVENT_BUS.register(SurvivalSources.INSTANCE);
@@ -490,6 +496,12 @@ public class CommonProxy implements IGuiHandler {
 			BiomeGenBase[] mountains = Arrays.stream(BiomeDictionary.getBiomesForType(Type.MOUNTAIN)).filter(biome -> biome.temperature <= 0.5F
 					&& !BiomeDictionary.isBiomeOfType(biome, Type.NETHER) && !BiomeDictionary.isBiomeOfType(biome, Type.END)).toArray(BiomeGenBase[]::new);
 			EntityRegistry.addSpawn(EntityGoat.class, 5, 1, 3, EnumCreatureType.creature, mountains);
+		}
+
+		if (ConfigEntities.enableParrots) {
+			ModEntityList.registerEntity(EntityParrot.class, "parrot", 43, EtFuturum.instance, 128, 3, true, 0x0DA70B, 0xFF0000);
+			EntityRegistry.addSpawn(EntityParrot.class, 40, 1, 2, EnumCreatureType.creature,
+					Arrays.stream(BiomeDictionary.getBiomesForType(Type.JUNGLE)).filter(biome -> biome != BiomeGenBase.jungleEdge).toArray(BiomeGenBase[]::new));
 		}
 
 		if (ConfigEntities.enableTurtles) {

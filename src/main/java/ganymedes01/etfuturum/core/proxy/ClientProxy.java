@@ -68,10 +68,12 @@ import ganymedes01.etfuturum.client.renderer.entity.NewBoatRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.NewSnowGolemRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.GoatRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.PandaRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.ParrotRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.PhantomRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.RavagerRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.PlacedEndCrystalRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.PolarBearRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.ShoulderParrotRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.PufferfishRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.RabbitRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.SalmonRenderer;
@@ -118,6 +120,7 @@ import ganymedes01.etfuturum.client.skins.NewSkinManager;
 import ganymedes01.etfuturum.client.subtitle.GuiSubtitles;
 import ganymedes01.etfuturum.compat.CompatDashboard;
 import ganymedes01.etfuturum.compat.ModsList;
+import ganymedes01.etfuturum.configuration.configs.ConfigEntities;
 import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
 import ganymedes01.etfuturum.configuration.configs.ConfigMixins;
 import ganymedes01.etfuturum.core.handlers.ClientEventHandler;
@@ -142,6 +145,7 @@ import ganymedes01.etfuturum.entities.EntityNewBoatWithChest;
 import ganymedes01.etfuturum.entities.EntityNewSnowGolem;
 import ganymedes01.etfuturum.entities.EntityGoat;
 import ganymedes01.etfuturum.entities.EntityPanda;
+import ganymedes01.etfuturum.entities.EntityParrot;
 import ganymedes01.etfuturum.entities.EntityPhantom;
 import ganymedes01.etfuturum.entities.EntityPillager;
 import ganymedes01.etfuturum.entities.EntityPlacedEndCrystal;
@@ -235,6 +239,9 @@ public class ClientProxy extends CommonProxy {
 		}
 		MinecraftForge.EVENT_BUS.register(new GlowLichenHighlightEvent());
 		MinecraftForge.EVENT_BUS.register(BiomeFogEventHandler.INSTANCE);
+		if (ConfigEntities.enableParrots) {
+			MinecraftForge.EVENT_BUS.register(new ShoulderParrotRenderer());
+		}
 	}
 
 	@Override
@@ -357,6 +364,7 @@ public class ClientProxy extends CommonProxy {
 		RenderingRegistry.registerEntityRenderingHandler(EntityPolarBear.class, new PolarBearRenderer());
 		RenderingRegistry.registerEntityRenderingHandler(EntityPanda.class, new PandaRenderer());
 		RenderingRegistry.registerEntityRenderingHandler(EntityGoat.class, new GoatRenderer());
+		RenderingRegistry.registerEntityRenderingHandler(EntityParrot.class, new ParrotRenderer());
 		RenderingRegistry.registerEntityRenderingHandler(EntityTurtle.class, new TurtleRenderer());
 		RenderingRegistry.registerEntityRenderingHandler(EntityFrog.class, new FrogRenderer());
 		RenderingRegistry.registerEntityRenderingHandler(EntityTadpole.class, new TadpoleRenderer());

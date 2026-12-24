@@ -68,6 +68,7 @@ import ganymedes01.etfuturum.core.proxy.CommonProxy;
 import ganymedes01.etfuturum.core.utils.IInitAction;
 import ganymedes01.etfuturum.core.utils.Logger;
 import ganymedes01.etfuturum.dispenser.DispenserBehaviourWitherSpawning;
+import ganymedes01.etfuturum.entities.EntityParrot;
 import ganymedes01.etfuturum.entities.ModEntityList;
 import ganymedes01.etfuturum.items.ItemWoodSign;
 import ganymedes01.etfuturum.lib.Reference;
@@ -92,6 +93,8 @@ import ganymedes01.etfuturum.network.HangingSignUpdateHandler;
 import ganymedes01.etfuturum.network.HangingSignUpdateMessage;
 import ganymedes01.etfuturum.network.LecternHandler;
 import ganymedes01.etfuturum.network.LecternMessage;
+import ganymedes01.etfuturum.network.ShoulderParrotsHandler;
+import ganymedes01.etfuturum.network.ShoulderParrotsMessage;
 import ganymedes01.etfuturum.network.StartElytraFlyingHandler;
 import ganymedes01.etfuturum.network.StartElytraFlyingMessage;
 import ganymedes01.etfuturum.network.TotemHandler;
@@ -340,6 +343,7 @@ public class EtFuturum {
 		networkWrapper.registerMessage(BlockEditorOpenHandler.class, BlockEditorOpenMessage.class, 12, Side.CLIENT);
 		networkWrapper.registerMessage(BlockEditorUpdateHandler.class, BlockEditorUpdateMessage.class, 13, Side.SERVER);
 		networkWrapper.registerMessage(TotemHandler.class, TotemMessage.class, 14, Side.CLIENT);
+		networkWrapper.registerMessage(ShoulderParrotsHandler.class, ShoulderParrotsMessage.class, 15, Side.CLIENT);
 
 		if (!Reference.SNAPSHOT_BUILD && !Reference.DEV_ENVIRONMENT) {
 			MCLibModules.updateCheckAPI.submitModTask(MOD_ID, Reference.VERSION_NUMBER, Reference.VERSION_URL);
@@ -1334,6 +1338,12 @@ public class EtFuturum {
 			}
 			for (int i = 0; i < 8; i++) {
 				config.addModernSoundEvents("item.goat_horn.sound." + i);
+			}
+		}
+		if (ConfigEntities.enableParrots) {
+			config.addModernSoundEvents("entity.parrot.ambient", "entity.parrot.death", "entity.parrot.eat", "entity.parrot.fly", "entity.parrot.hurt", "entity.parrot.step");
+			for (String mob : EntityParrot.IMITATED_MOBS) {
+				config.addModernSoundEvents("entity.parrot.imitate." + mob);
 			}
 		}
 		if (ConfigEntities.enableTurtles) {

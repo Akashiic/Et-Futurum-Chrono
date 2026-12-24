@@ -14,12 +14,24 @@ public final class EtFuturumPlayer implements IExtendedEntityProperties {
 
 	private static final String TAG_ENCHANTMENT_SEED = "EnchantmentSeed";
 	private static final String TAG_TIME_SINCE_REST = "TimeSinceRest";
+	private static final String[] TAG_SHOULDER_PARROTS = {"ShoulderParrotLeft", "ShoulderParrotRight"};
+
+	public static final int LEFT_SHOULDER = 0;
+	public static final int RIGHT_SHOULDER = 1;
+	public static final int SHOULDERS = 2;
+	public static final int NO_PARROT = -1;
 
 	private int enchantmentSeed = 0;
 	/** In ticks. */
 	private int timeSinceRest;
 	/** The world time, it is not saved. */
 	private long goatHornReadyTime;
+	/** The parrots that sit on the player, only on the server. */
+	private final NBTTagCompound[] shoulderParrots = new NBTTagCompound[SHOULDERS];
+	/** When a parrot has sat down, it is not saved. */
+	private long shoulderTime;
+	/** What a client knows about the parrots. */
+	private final int[] shoulderVariants = {NO_PARROT, NO_PARROT};
 
 	private EtFuturumPlayer() {
 		// NO-OP
@@ -37,6 +49,12 @@ public final class EtFuturumPlayer implements IExtendedEntityProperties {
 			tag.setInteger(TAG_TIME_SINCE_REST, timeSinceRest);
 		}
 
+		for (int i = 0; i < SHOULDERS; i++) {
+			if (shoulderParrots[i] != null) {
+				tag.setTag(TAG_SHOULDER_PARROTS[i], shoulderParrots[i].copy());
+			}
+		}
+
 		if (!tag.hasNoTags()) {
 			compound.setTag(PROPERTIES_NAME, tag);
 		}
@@ -51,6 +69,9 @@ public final class EtFuturumPlayer implements IExtendedEntityProperties {
 			enchantmentSeed = tag.getInteger(TAG_ENCHANTMENT_SEED);
 		}
 		timeSinceRest = tag.getInteger(TAG_TIME_SINCE_REST);
+		for (int i = 0; i < SHOULDERS; i++) {
+			shoulderParrots[i] = tag.hasKey(TAG_SHOULDER_PARROTS[i], Constants.NBT.TAG_COMPOUND) ? (NBTTagCompound) tag.getCompoundTag(TAG_SHOULDER_PARROTS[i]).copy() : null;
+		}
 	}
 
 	@Override
@@ -87,6 +108,34 @@ public final class EtFuturumPlayer implements IExtendedEntityProperties {
 		}
 		goatHornReadyTime = time + duration;
 		return true;
+	}
+
+	public boolean hasShoulderParrots() {
+		return shoulderParrots[LEFT_SHOULDER] != null || shoulderParrots[RIGHT_SHOULDER] != null;
+	}
+
+	public NBTTagCompound getShoulderParrot(int shoulder) {
+		return shoulderParrots[shoulder];
+	}
+
+	public void setShoulderParrot(int shoulder, NBTTagCompound parrot) {
+		shoulderParrots[shoulder] = parrot;
+	}
+
+	public long getShoulderTime() {
+		return shoulderTime;
+	}
+
+	public void setShoulderTime(long shoulderTime) {
+		this.shoulderTime = shoulderTime;
+	}
+
+	public int getShoulderVariant(int shoulder) {
+		return shoulderVariants[shoulder];
+	}
+
+	public void setShoulderVariant(int shoulder, int variant) {
+		shoulderVariants[shoulder] = variant;
 	}
 
 	// Generated shit...
