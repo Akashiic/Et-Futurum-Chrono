@@ -48,14 +48,17 @@ import ganymedes01.etfuturum.recipes.crafting.ShapelessEtFuturumRecipe;
 import ganymedes01.etfuturum.spear.SpearType;
 import ganymedes01.etfuturum.trim.TrimPattern;
 import net.minecraft.block.Block;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
+import net.minecraft.inventory.Container;
+import net.minecraft.inventory.IInventory;
+import net.minecraft.inventory.InventoryCrafting;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.crafting.CraftingManager;
 import net.minecraft.item.crafting.FurnaceRecipes;
 import net.minecraft.item.crafting.IRecipe;
-import net.minecraft.item.crafting.ShapedRecipes;
 import net.minecraft.item.crafting.RecipeFireworks;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
@@ -76,7 +79,6 @@ import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.tuple.Pair;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
@@ -2076,10 +2078,24 @@ public class ModRecipes {
 	 * Other mods have recipes for leads too, which can come first.
 	 */
 	private static void removeOldLeadRecipe() {
+		InventoryCrafting grid = new InventoryCrafting(new Container() {
+			@Override
+			public boolean canInteractWith(EntityPlayer player) {
+				return false;
+			}
+
+			@Override
+			public void onCraftMatrixChanged(IInventory inventory) {
+			}
+		}, 3, 3);
+		for (int slot : new int[]{0, 1, 3, 8}) {
+			grid.setInventorySlotContents(slot, new ItemStack(Items.string));
+		}
+		grid.setInventorySlotContents(4, new ItemStack(Items.slime_ball));
 		Iterator<IRecipe> iterator = CraftingManager.getInstance().getRecipeList().iterator();
 		while (iterator.hasNext()) {
-			if (iterator.next() instanceof ShapedRecipes recipe && recipe.getRecipeOutput() != null && recipe.getRecipeOutput().getItem() == Items.lead
-					&& Arrays.stream(recipe.recipeItems).anyMatch(stack -> stack != null && stack.getItem() == Items.slime_ball)) {
+			IRecipe recipe = iterator.next();
+			if (recipe != null && recipe.getRecipeOutput() != null && recipe.getRecipeOutput().getItem() == Items.lead && recipe.matches(grid, null)) {
 				iterator.remove();
 				return;
 			}
