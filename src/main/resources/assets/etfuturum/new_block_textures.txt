@@ -68,6 +68,9 @@ stripped_pale_oak_log_top = stripped_pale_oak_log_top
 entity/signs/pale_oak = block/pale_oak_sign sign_layout
 items/pale_oak_door = item/pale_oak_door
 items/pale_oak_sign = item/pale_oak_sign
+entity/new_boat/pale_oak = entity/boat/pale_oak
+items/pale_oak_boat = item/pale_oak_boat
+items/pale_oak_chest_boat = item/pale_oak_chest_boat
 
 # Poplar
 orange_poplar_leaves = orange_poplar_leaves
@@ -88,6 +91,9 @@ stripped_poplar_log_top = stripped_poplar_log_top
 entity/signs/poplar = block/poplar_sign sign_layout
 items/poplar_door = item/poplar_door
 items/poplar_sign = item/poplar_sign
+entity/new_boat/poplar = entity/boat/poplar
+items/poplar_boat = item/poplar_boat
+items/poplar_chest_boat = item/poplar_chest_boat
 
 # Copper
 copper_bars = copper_bars

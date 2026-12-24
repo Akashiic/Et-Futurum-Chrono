@@ -1,8 +1,11 @@
 package ganymedes01.etfuturum.items;
 
 import com.google.common.collect.Maps;
+import ganymedes01.etfuturum.configuration.configs.ConfigBlocksItems;
+import ganymedes01.etfuturum.dispenser.DispenserBehaviourNewBoat;
 import ganymedes01.etfuturum.entities.EntityNewBoat;
 import ganymedes01.etfuturum.entities.EntityNewBoatWithChest;
+import net.minecraft.block.BlockDispenser;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
@@ -51,6 +54,18 @@ public class ItemNewBoat extends BaseItem {
 		setTextureName(domain + ":" + name + (isChest ? "_chest" : "") + (isRaft ? "_raft" : "_boat"));
 		BOAT_INFO.put(domain + ":" + name + (isChest ? "_chest" : ""), new BoatInfo(new ItemStack(this), plank, plankMeta, isRaft));
 		setMaxStackSize(1);
+		if (ConfigBlocksItems.enableNewBoats) {
+			BlockDispenser.dispenseBehaviorRegistry.putObject(this, new DispenserBehaviourNewBoat());
+		}
+	}
+
+	public EntityNewBoat createBoat(World world, ItemStack stack) {
+		EntityNewBoat boat = isChest ? new EntityNewBoatWithChest(world) : new EntityNewBoat(world);
+		boat.setBoatType(domain, name);
+		if (stack.hasDisplayName()) {
+			boat.setBoatName(stack.getDisplayName());
+		}
+		return boat;
 	}
 
 	@Override
@@ -106,19 +121,10 @@ public class ItemNewBoat extends BaseItem {
 				--j;
 			}
 
-			EntityNewBoat entityboat;
-			if (isChest) {
-				entityboat = new EntityNewBoatWithChest(worldIn);
-			} else {
-				entityboat = new EntityNewBoat(worldIn);
-			}
+			EntityNewBoat entityboat = createBoat(worldIn, itemStackIn);
 			boolean isWater = worldIn.getBlock(i, j, k).getMaterial() == Material.water;
 			entityboat.setPositionAndRotation(movingobjectposition.hitVec.xCoord, movingobjectposition.hitVec.yCoord + (isWater ? -0.12 : 0), movingobjectposition.hitVec.zCoord, player.rotationYaw, 0);
 			entityboat.motionX = entityboat.motionY = entityboat.motionZ = 0;
-			entityboat.setBoatType(domain, name);
-			if (itemStackIn.hasDisplayName()) {
-				entityboat.setBoatName(itemStackIn.getDisplayName());
-			}
 
 			if (!worldIn.getCollidingBoundingBoxes(entityboat, entityboat.boundingBox.expand(-0.1D, -0.1D, -0.1D)).isEmpty()) {
 				return itemStackIn;

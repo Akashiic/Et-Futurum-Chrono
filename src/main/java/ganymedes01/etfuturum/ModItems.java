@@ -169,6 +169,10 @@ public enum ModItems {
 	CHERRY_CHEST_BOAT(ConfigBlocksItems.enableNewBoats && ConfigBlocksItems.enableCherryBlocks, new ItemNewBoat("minecraft", "cherry", ModBlocks.WOOD_PLANKS::getItem, 3, true, false)),
 	BAMBOO_RAFT(ConfigBlocksItems.enableNewBoats, new ItemNewBoat("minecraft", "bamboo", ModBlocks.WOOD_PLANKS::getItem, 4, false, true)),
 	BAMBOO_CHEST_RAFT(ConfigBlocksItems.enableNewBoats, new ItemNewBoat("minecraft", "bamboo", ModBlocks.WOOD_PLANKS::getItem, 4, true, true)),
+	PALE_OAK_BOAT(ConfigBlocksItems.enableNewBoats && ConfigBlocksItems.enablePaleOakBlocks, new ItemNewBoat("minecraft", "pale_oak", ModBlocks.WOOD_PLANKS::getItem, 5, false, false)),
+	PALE_OAK_CHEST_BOAT(ConfigBlocksItems.enableNewBoats && ConfigBlocksItems.enablePaleOakBlocks, new ItemNewBoat("minecraft", "pale_oak", ModBlocks.WOOD_PLANKS::getItem, 5, true, false)),
+	POPLAR_BOAT(ConfigBlocksItems.enableNewBoats && ConfigBlocksItems.enablePoplarBlocks, new ItemNewBoat("minecraft", "poplar", ModBlocks.WOOD_PLANKS::getItem, 6, false, false)),
+	POPLAR_CHEST_BOAT(ConfigBlocksItems.enableNewBoats && ConfigBlocksItems.enablePoplarBlocks, new ItemNewBoat("minecraft", "poplar", ModBlocks.WOOD_PLANKS::getItem, 6, true, false)),
 
 	BOP_SACREDOAK_BOAT(ConfigBlocksItems.enableNewBoats && ModsList.BIOMES_O_PLENTY.isLoaded(), new ItemNewBoat("biomesoplenty", "sacredoak", () -> GameRegistry.findItem("BiomesOPlenty", "planks"), 0, false, false)),
 	BOP_SACREDOAK_CHEST_BOAT(ConfigBlocksItems.enableNewBoats && ModsList.BIOMES_O_PLENTY.isLoaded(), new ItemNewBoat("biomesoplenty", "sacredoak", () -> GameRegistry.findItem("BiomesOPlenty", "planks"), 0, true, false)),
@@ -244,8 +248,8 @@ public enum ModItems {
 	NAUTILUS_ARMOR(ConfigEntities.enableNautilus, new ItemNautilusArmor()),
 	DEBUGGING_TOOL(Reference.DEV_ENVIRONMENT, new DebugTestItem());
 
-	public static final ModItems[] CHEST_BOATS = new ModItems[]{OAK_CHEST_BOAT, SPRUCE_CHEST_BOAT, BIRCH_CHEST_BOAT, JUNGLE_CHEST_BOAT, ACACIA_CHEST_BOAT, DARK_OAK_CHEST_BOAT, CHERRY_CHEST_BOAT, BAMBOO_CHEST_RAFT};
-	public static final ModItems[] BOATS = new ModItems[]{OAK_BOAT, SPRUCE_BOAT, BIRCH_BOAT, JUNGLE_BOAT, ACACIA_BOAT, DARK_OAK_BOAT, CHERRY_BOAT, BAMBOO_RAFT};
+	public static final ModItems[] CHEST_BOATS = new ModItems[]{OAK_CHEST_BOAT, SPRUCE_CHEST_BOAT, BIRCH_CHEST_BOAT, JUNGLE_CHEST_BOAT, ACACIA_CHEST_BOAT, DARK_OAK_CHEST_BOAT, MANGROVE_CHEST_BOAT, CHERRY_CHEST_BOAT, BAMBOO_CHEST_RAFT, PALE_OAK_CHEST_BOAT, POPLAR_CHEST_BOAT};
+	public static final ModItems[] BOATS = new ModItems[]{OAK_BOAT, SPRUCE_BOAT, BIRCH_BOAT, JUNGLE_BOAT, ACACIA_BOAT, DARK_OAK_BOAT, MANGROVE_OAK_BOAT, CHERRY_BOAT, BAMBOO_RAFT, PALE_OAK_BOAT, POPLAR_BOAT};
 	public static final ModItems[] OLD_SIGN_ITEMS = new ModItems[]{ITEM_SIGN_SPRUCE, ITEM_SIGN_BIRCH, ITEM_SIGN_JUNGLE, ITEM_SIGN_ACACIA, ITEM_SIGN_DARK_OAK};
 
 	/*

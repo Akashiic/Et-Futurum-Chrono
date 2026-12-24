@@ -1123,7 +1123,14 @@ public class EntityNewBoat extends Entity {
 			getDataWatcher().updateObject(DATA_ID_TYPE, "oak");
 		}
 		getDataWatcher().updateObject(DATA_ID_RAFT, boatInfo.isRaft() ? (byte) 1 : (byte) 0);
-		getDataWatcher().updateObject(DATA_ID_RESOURCELOCATION, resourceDomain + ":textures/entity/boat/" + getBoatType() + ".png");
+		getDataWatcher().updateObject(DATA_ID_RESOURCELOCATION, resourceDomain + ":textures/entity/" + (isTextureDownloaded() ? "new_boat/" : "boat/") + getBoatType() + ".png");
+	}
+
+	/**
+	 * A texture that comes from the files of a newer version can't have the same path as it has there.
+	 */
+	private boolean isTextureDownloaded() {
+		return resourceDomain.equals("minecraft") && (getBoatType().equals("pale_oak") || getBoatType().equals("poplar"));
 	}
 
 	public String getBoatType() {
