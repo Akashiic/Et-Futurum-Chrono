@@ -331,8 +331,8 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("darkspawns.MixinEntityMob");
 		}
 
+		mixins.add("glowing.PotionAccessor");
 		if (ConfigBlocksItems.enableSpectralArrows) {
-			mixins.add("glowing.PotionAccessor");
 			mixins.add("glowing.EntityFlagInvoker");
 		}
 

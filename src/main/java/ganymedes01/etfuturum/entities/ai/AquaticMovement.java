@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.entities.ai;
 
+import ganymedes01.etfuturum.compat.CompatBelowCore;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.EntityCreature;
 import net.minecraft.entity.Entity;
@@ -124,6 +125,7 @@ public final class AquaticMovement {
 	 */
 	public static Vec3 findTarget(EntityCreature entity, int range, int height, Vec3 towards, double maxAngle, Predicate<Vec3> condition) {
 		Random random = entity.getRNG();
+		int minY = CompatBelowCore.getMinY(entity.worldObj);
 		Vec3 best = null;
 		float bestWeight = Float.NEGATIVE_INFINITY;
 		for (int i = 0; i < TARGET_TRIES; i++) {
@@ -133,7 +135,7 @@ public final class AquaticMovement {
 			int x = MathHelper.floor_double(entity.posX + Math.cos(angle) * distance);
 			int y = MathHelper.floor_double(entity.boundingBox.minY) + random.nextInt(2 * height + 1) - height;
 			int z = MathHelper.floor_double(entity.posZ + Math.sin(angle) * distance);
-			if (y < 1 || !entity.worldObj.blockExists(x, y, z)) {
+			if (y <= minY || !entity.worldObj.blockExists(x, y, z)) {
 				continue;
 			}
 			Vec3 target = Vec3.createVectorHelper(x + 0.5D, y, z + 0.5D);

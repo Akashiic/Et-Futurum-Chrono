@@ -2,6 +2,7 @@ package ganymedes01.etfuturum.items;
 
 import ganymedes01.etfuturum.EtFuturum;
 import ganymedes01.etfuturum.ModItems;
+import ganymedes01.etfuturum.compat.CompatBelowCore;
 import ganymedes01.etfuturum.dispenser.DispenserBehaviourMobBucket;
 import ganymedes01.etfuturum.entities.IBucketable;
 import ganymedes01.etfuturum.lib.Reference;
@@ -17,7 +18,9 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.world.World;
+import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.common.util.ForgeDirection;
+import net.minecraftforge.event.entity.player.FillBucketEvent;
 
 import java.util.function.Function;
 
@@ -92,7 +95,7 @@ public class ItemMobBucket extends ItemBucket {
 	 * @return If there was space
 	 */
 	public boolean empty(World world, int x, int y, int z, ItemStack stack) {
-		if (y < 0 || y >= world.getHeight() || !(water ? tryPlaceContainedLiquid(world, x, y, z) : !world.getBlock(x, y, z).getMaterial().isSolid())) {
+		if (y < CompatBelowCore.getMinY(world) || y >= world.getHeight() || !(water ? tryPlaceContainedLiquid(world, x, y, z) : !world.getBlock(x, y, z).getMaterial().isSolid())) {
 			return false;
 		}
 		if (!world.isRemote) {
@@ -123,6 +126,10 @@ public class ItemMobBucket extends ItemBucket {
 	public ItemStack onItemRightClick(ItemStack stack, World world, EntityPlayer player) {
 		MovingObjectPosition hit = getMovingObjectPositionFromPlayer(world, player, false);
 		if (hit == null || hit.typeOfHit != MovingObjectPosition.MovingObjectType.BLOCK || !world.canMineBlock(player, hit.blockX, hit.blockY, hit.blockZ)) {
+			return stack;
+		}
+		//For mods that protect areas. Its result is what another bucket would have, and the mob would be lost.
+		if (MinecraftForge.EVENT_BUS.post(new FillBucketEvent(player, stack, world, hit))) {
 			return stack;
 		}
 		ForgeDirection side = ForgeDirection.getOrientation(hit.sideHit);

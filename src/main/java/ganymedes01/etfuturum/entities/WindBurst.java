@@ -59,7 +59,7 @@ public final class WindBurst {
 		VibrationManager.emit(world, VibrationEvent.EXPLODE, x, y, z, source, null);
 		Map<Entity, Vec3> pushed = pushEntities(world, source, x, y, z, radius * 2, knockback, affectsObjects);
 		if (movesBlocks) {
-			moveBlocks(world, x, y, z, radius);
+			moveBlocks(world, source instanceof EntityAbstractWindCharge charge && charge.getThrower() instanceof EntityPlayer player ? player : null, x, y, z, radius);
 		}
 		world.playSoundEffect(x, y, z, sound, 4, (1 + (world.rand.nextFloat() - world.rand.nextFloat()) * 0.2F) * 0.7F);
 		for (Object player : world.playerEntities) {
@@ -108,13 +108,13 @@ public final class WindBurst {
 		return !(entity instanceof EntityPlayer player && player.capabilities.isFlying);
 	}
 
-	private static void moveBlocks(World world, double centerX, double centerY, double centerZ, float radius) {
+	private static void moveBlocks(World world, EntityPlayer player, double centerX, double centerY, double centerZ, float radius) {
 		double maxDistance = radius * REACH * 1.3D;
 		for (int x = MathHelper.floor_double(centerX - maxDistance); x <= MathHelper.floor_double(centerX + maxDistance); x++) {
 			for (int y = MathHelper.floor_double(centerY - maxDistance); y <= MathHelper.floor_double(centerY + maxDistance); y++) {
 				for (int z = MathHelper.floor_double(centerZ - maxDistance); z <= MathHelper.floor_double(centerZ + maxDistance); z++) {
 					Block block = world.getBlock(x, y, z);
-					if (canMove(block) && isReached(world, centerX - x, centerY - y, centerZ - z, radius)) {
+					if (canMove(block) && (player == null || world.canMineBlock(player, x, y, z)) && isReached(world, centerX - x, centerY - y, centerZ - z, radius)) {
 						moveBlock(world, x, y, z, block);
 					}
 				}

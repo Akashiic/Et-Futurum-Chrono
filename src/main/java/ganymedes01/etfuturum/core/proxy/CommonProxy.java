@@ -271,6 +271,7 @@ public class CommonProxy implements IGuiHandler {
 
 		if (ModItems.TOTEM_OF_UNDYING.isEnabled()) {
 			MinecraftForge.EVENT_BUS.register(TotemEventHandler.INSTANCE);
+			FMLCommonHandler.instance().bus().register(TotemEventHandler.INSTANCE);
 		}
 
 		if (ModItems.TRIDENT.isEnabled()) {

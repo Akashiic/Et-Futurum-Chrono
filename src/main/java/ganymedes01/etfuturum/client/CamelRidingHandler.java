@@ -41,6 +41,10 @@ public class CamelRidingHandler {
 		boolean sprinting = player.isSprinting() && player.ridingEntity instanceof EntityCamel;
 		if (sprinting != toldSprinting) {
 			toldSprinting = sprinting;
+			if (!sprinting && player.isSprinting()) {
+				//It got off and still sprints
+				return;
+			}
 			player.sendQueue.addToSendQueue(new C0BPacketEntityAction(player, sprinting ? START_SPRINTING : STOP_SPRINTING));
 		}
 	}

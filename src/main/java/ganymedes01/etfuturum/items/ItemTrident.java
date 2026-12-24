@@ -85,27 +85,38 @@ public class ItemTrident extends BaseItem {
 		}
 		stack.damageItem(1, player);
 		player.addStat(StatList.objectUseStats[Item.getIdFromItem(this)], 1);
+		ItemStack thrown = stack.copy();
+		if (!player.capabilities.isCreativeMode && !removeFromInventory(player, stack)) {
+			return;
+		}
 		if (!world.isRemote) {
-			EntityThrownTrident trident = new EntityThrownTrident(world, player, stack.copy(), THROW_SPEED);
+			EntityThrownTrident trident = new EntityThrownTrident(world, player, thrown, THROW_SPEED);
 			if (player.capabilities.isCreativeMode) {
 				trident.canBePickedUp = 2;
 			}
 			world.spawnEntityInWorld(trident);
 			world.playSoundAtEntity(trident, Reference.MCAssetVer + ":item.trident.throw", 1, 1);
 		}
-		if (!player.capabilities.isCreativeMode) {
-			removeFromHand(player, stack);
-		}
 	}
 
-	private static void removeFromHand(EntityPlayer player, ItemStack stack) {
-		if (player.inventory.getCurrentItem() == stack) {
-			player.inventory.setInventorySlotContents(player.inventory.currentItem, null);
-		} else if (ModsList.BACKHAND.isLoaded() && CompatBackhand.getOffhandItem(player) == stack) {
-			CompatBackhand.setOffhandItem(player, null);
-		} else {
-			stack.stackSize = 0;
+	/**
+	 * It is not always in the selected slot, as that one can change in the same tick.
+	 *
+	 * @return If the player still had it
+	 */
+	private static boolean removeFromInventory(EntityPlayer player, ItemStack stack) {
+		ItemStack[] slots = player.inventory.mainInventory;
+		for (int slot = 0; slot < slots.length; slot++) {
+			if (slots[slot] == stack) {
+				player.inventory.setInventorySlotContents(slot, null);
+				return true;
+			}
 		}
+		if (ModsList.BACKHAND.isLoaded() && CompatBackhand.getOffhandItem(player) == stack) {
+			CompatBackhand.setOffhandItem(player, null);
+			return true;
+		}
+		return false;
 	}
 
 	@Override

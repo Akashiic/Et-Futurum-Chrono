@@ -15,6 +15,8 @@ public final class FallImpulseHandler {
 	public static final FallImpulseHandler INSTANCE = new FallImpulseHandler();
 
 	private static final int GRACE_TICKS = 40;
+	/** Who landed in water, for example, does not fall anymore, but there is no event for it. */
+	private static final int MAX_FALL_TICKS = 600;
 
 	private FallImpulseHandler() {
 	}
@@ -42,9 +44,13 @@ public final class FallImpulseHandler {
 		if (!data.hasFallImpulse()) {
 			return;
 		}
-		event.distance = (float) Math.min(event.distance, data.getImpulseHeight() - player.boundingBox.minY);
 		long graceLeft = data.getImpulseGraceEnd() - player.worldObj.getTotalWorldTime();
-		if (event.distance <= 0 || event.distance > 3 || graceLeft <= 0 || graceLeft > GRACE_TICKS) {
+		if (graceLeft > GRACE_TICKS || graceLeft < -MAX_FALL_TICKS) {
+			data.clearFallImpulse();
+			return;
+		}
+		event.distance = (float) Math.min(event.distance, data.getImpulseHeight() - player.boundingBox.minY);
+		if (event.distance <= 0 || event.distance > 3 || graceLeft <= 0) {
 			data.clearFallImpulse();
 		}
 	}

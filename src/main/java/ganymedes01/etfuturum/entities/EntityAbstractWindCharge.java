@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.entities;
 
+import ganymedes01.etfuturum.compat.CompatBelowCore;
 import cpw.mods.fml.common.registry.IThrowableEntity;
 import ganymedes01.etfuturum.core.utils.Utils;
 import ganymedes01.etfuturum.spectator.SpectatorMode;
@@ -38,6 +39,7 @@ public abstract class EntityAbstractWindCharge extends Entity implements IProjec
 	private static final double RENDER_DISTANCE = SIZE * 4 * 64;
 	/** How far above the world it can get. */
 	private static final int MAX_HEIGHT_ABOVE_WORLD = 30;
+	private static final int MAX_DEPTH_BELOW_WORLD = 64;
 	private static final double BLOCK_DISTANCE = 0.25D;
 
 	private final OwnerReference owner = new OwnerReference();
@@ -129,7 +131,7 @@ public abstract class EntityAbstractWindCharge extends Entity implements IProjec
 				setDead();
 				return;
 			}
-			if (posY > worldObj.getHeight() + MAX_HEIGHT_ABOVE_WORLD || posY < -64) {
+			if (posY > worldObj.getHeight() + MAX_HEIGHT_ABOVE_WORLD || posY < CompatBelowCore.getMinY(worldObj) - MAX_DEPTH_BELOW_WORLD) {
 				burst(posX, posY, posZ);
 				setDead();
 				return;

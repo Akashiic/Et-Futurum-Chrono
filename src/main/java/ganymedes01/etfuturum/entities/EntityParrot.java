@@ -581,7 +581,7 @@ public class EntityParrot extends EntityTameable implements INoGravityEntity {
 				return false;
 			}
 			owner = getOwner();
-			return owner != null && getDistanceSqToEntity(owner) >= START_DISTANCE * START_DISTANCE && !(owner instanceof EntityPlayer player && ParrotShoulderHandler.isSpectating(player));
+			return owner != null && owner.worldObj == worldObj && getDistanceSqToEntity(owner) >= START_DISTANCE * START_DISTANCE && !(owner instanceof EntityPlayer player && ParrotShoulderHandler.isSpectating(player));
 		}
 
 		@Override
@@ -593,7 +593,7 @@ public class EntityParrot extends EntityTameable implements INoGravityEntity {
 
 		@Override
 		public boolean continueExecuting() {
-			if (isSitting() || getLeashed() || !owner.isEntityAlive()) {
+			if (isSitting() || getLeashed() || !owner.isEntityAlive() || owner.worldObj != worldObj) {
 				return false;
 			}
 			return canReachShoulder() || !getNavigator().noPath() && getDistanceSqToEntity(owner) > STOP_DISTANCE * STOP_DISTANCE;

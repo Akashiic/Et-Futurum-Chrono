@@ -277,6 +277,7 @@ public abstract class EntityAbstractPiglin extends EntityMob implements IHoglinH
 	}
 
 	protected void convert() {
+		timeInOverworld = 0;
 		EntityPigZombie pigman = new EntityPigZombie(worldObj);
 		addPotionEffect(new PotionEffect(Potion.confusion.id, NAUSEA_TIME));
 		MobConversion.convert(this, pigman, getSound("converted_to_zombified").substring(Reference.MCAssetVer.length() + 1));

@@ -87,7 +87,7 @@ public abstract class EntityAICustomDoorInteract extends EntityAIBase {
 		return block instanceof BlockDoor && canOpen((BlockDoor) block, x, y, z) ? (BlockDoor) block : null;
 	}
 
-	private boolean canOpen(BlockDoor door, int x, int y, int z) {
+	protected boolean canOpen(BlockDoor door, int x, int y, int z) {
 		return door != Blocks.iron_door;
 	}
 }

@@ -87,8 +87,11 @@ public class PhantomSpawner {
 		x += random.nextInt(21) - 10;
 		y += 20 + random.nextInt(15);
 		z += random.nextInt(21) - 10;
+		if (!world.blockExists(x, 0, z)) {
+			return;
+		}
 		Block block = world.getBlock(x, y, z);
-		if (!world.blockExists(x, 0, z) || block.isNormalCube() || block.getMaterial().isLiquid()) {
+		if (block.isNormalCube() || block.getMaterial().isLiquid()) {
 			return;
 		}
 		for (int i = random.nextInt(world.difficultySetting.getDifficultyId() + 1); i >= 0; i--) {

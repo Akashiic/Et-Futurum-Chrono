@@ -1,6 +1,8 @@
 package ganymedes01.etfuturum.entities.ai;
 
 import net.minecraft.block.Block;
+import net.minecraft.block.BlockDoor;
+import net.minecraft.block.material.Material;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.world.EnumDifficulty;
 
@@ -19,6 +21,11 @@ public class EntityAIBreakCustomDoor extends EntityAICustomDoorInteract {
 	public EntityAIBreakCustomDoor(EntityLiving mob) {
 		super(mob);
 		setMutexBits(1);
+	}
+
+	@Override
+	protected boolean canOpen(BlockDoor door, int x, int y, int z) {
+		return door.getMaterial() == Material.wood;
 	}
 
 	private boolean isOpen() {

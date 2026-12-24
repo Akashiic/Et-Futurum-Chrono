@@ -4,7 +4,6 @@ import ganymedes01.etfuturum.client.model.ModelPanda;
 import ganymedes01.etfuturum.entities.EntityPanda;
 import net.minecraft.client.renderer.ItemRenderer;
 import net.minecraft.client.renderer.Tessellator;
-import net.minecraft.client.renderer.texture.TextureMap;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.IIcon;
@@ -109,7 +108,7 @@ public class PandaRenderer extends AnimatedMobRenderer<EntityPanda> {
 		GL11.glTranslatef(0.1F, y, z);
 		GL11.glScalef(0.5F, 0.5F, 0.5F);
 		GL11.glTranslatef(-0.5F, -0.25F, ITEM_THICKNESS / 2);
-		bindTexture(TextureMap.locationItemsTexture);
+		bindTexture(renderManager.renderEngine.getResourceLocation(stack.getItemSpriteNumber()));
 		for (int pass = 0; pass < stack.getItem().getRenderPasses(stack.getItemDamage()); pass++) {
 			IIcon icon = stack.getItem().getIcon(stack, pass);
 			if (icon != null) {

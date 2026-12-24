@@ -157,6 +157,10 @@ public class EntityWanderingTrader extends EntityCreature implements IMerchant, 
 	@Override
 	public void onLivingUpdate() {
 		super.onLivingUpdate();
+		//The container is not opened if a plugin forbids it, and nobody tells the trader
+		if (customer != null && !worldObj.isRemote && (!customer.isEntityAlive() || customer.worldObj != worldObj || !(customer.openContainer instanceof ContainerMerchant))) {
+			setCustomer(null);
+		}
 		if (!worldObj.isRemote && despawnDelay > 0 && !isTrading() && --despawnDelay == 0) {
 			setDead();
 		}
@@ -347,6 +351,9 @@ public class EntityWanderingTrader extends EntityCreature implements IMerchant, 
 
 		private static final double STOP_DISTANCE = 2;
 		private static final double STEP_DISTANCE = 10;
+		private static final int PATH_INTERVAL = 10;
+
+		private int nextPath;
 
 		private WanderToTargetTask() {
 			setMutexBits(1);
@@ -363,9 +370,10 @@ public class EntityWanderingTrader extends EntityCreature implements IMerchant, 
 
 		@Override
 		public void updateTask() {
-			if (!getNavigator().noPath()) {
+			if (!getNavigator().noPath() || --nextPath > 0) {
 				return;
 			}
+			nextPath = PATH_INTERVAL;
 			double x = wanderTarget.getX();
 			double y = wanderTarget.getY();
 			double z = wanderTarget.getZ();

@@ -67,8 +67,9 @@ public enum MobConversion {
 	 * The new mob has the equipment, name, effects and age of the old one, but all of its health.
 	 *
 	 * @param sound Without the version
+	 * @return If it worked. A mod can forbid the new mob, then the old one stays and its time starts again.
 	 */
-	public static void convert(EntityLiving mob, EntityLiving newMob, String sound) {
+	public static boolean convert(EntityLiving mob, EntityLiving newMob, String sound) {
 		NBTTagCompound nbt = new NBTTagCompound();
 		mob.writeToNBT(nbt);
 		for (String name : NOT_COPIED) {
@@ -90,8 +91,21 @@ public enum MobConversion {
 		if (rider != null) {
 			rider.mountEntity(null);
 		}
+		boolean spawned = mob.worldObj.spawnEntityInWorld(newMob);
+		if (!spawned && !isReplaced(newMob)) {
+			for (MobConversion conversion : values()) {
+				mob.getEntityData().removeTag(conversion.tag);
+			}
+			if (mount != null) {
+				mob.mountEntity(mount);
+			}
+			if (rider != null) {
+				rider.mountEntity(mob);
+			}
+			return false;
+		}
 		mob.setDead();
-		if (mob.worldObj.spawnEntityInWorld(newMob)) {
+		if (spawned) {
 			if (mount != null) {
 				newMob.mountEntity(mount);
 			}
@@ -100,5 +114,18 @@ public enum MobConversion {
 			}
 			newMob.worldObj.playSoundAtEntity(newMob, Reference.MCAssetVer + ":" + sound, 2, 1 + (newMob.getRNG().nextFloat() - newMob.getRNG().nextFloat()) * 0.2F);
 		}
+		return true;
+	}
+
+	/**
+	 * @return If there is another mob for it, which has its UUID
+	 */
+	private static boolean isReplaced(EntityLiving mob) {
+		for (Object entity : mob.worldObj.loadedEntityList) {
+			if (((Entity) entity).getUniqueID().equals(mob.getUniqueID())) {
+				return true;
+			}
+		}
+		return false;
 	}
 }

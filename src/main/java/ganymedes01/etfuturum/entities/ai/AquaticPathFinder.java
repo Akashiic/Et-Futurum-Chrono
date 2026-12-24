@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.entities.ai;
 
+import ganymedes01.etfuturum.compat.CompatBelowCore;
 import ganymedes01.etfuturum.compat.CompatWater;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
@@ -20,6 +21,7 @@ public class AquaticPathFinder extends PathFinder {
 	private static final int[][] CORNERS = {{0, 1}, {0, 2}, {3, 1}, {3, 2}};
 
 	private final World world;
+	private final int minY;
 	private final boolean canWalk;
 	private final boolean canFly;
 	private int visitedPoints;
@@ -27,6 +29,7 @@ public class AquaticPathFinder extends PathFinder {
 	public AquaticPathFinder(World world, AquaticPathNavigator.Movement movement) {
 		super(world, false, false, false, false);
 		this.world = world;
+		minY = CompatBelowCore.getMinY(world);
 		canWalk = movement == AquaticPathNavigator.Movement.WALK;
 		canFly = movement == AquaticPathNavigator.Movement.FLY;
 	}
@@ -94,7 +97,7 @@ public class AquaticPathFinder extends PathFinder {
 			}
 			return null;
 		}
-		for (int fall = 0; fall <= MAX_FALL && y - fall > 0; fall++) {
+		for (int fall = 0; fall <= MAX_FALL && y - fall > minY; fall++) {
 			if (canStandOn(x, y - fall - 1, z, size)) {
 				return openPoint(x, y - fall, z);
 			}

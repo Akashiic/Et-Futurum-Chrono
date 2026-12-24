@@ -42,6 +42,8 @@ public class EntityAITransportItems extends EntityAIBase {
 	private static final int MIN_START_COOLDOWN = 60;
 	private static final int MAX_START_COOLDOWN = 100;
 	private static final int COOLDOWN = 140;
+	private static final int LONG_COOLDOWN = 1200;
+	private static final int MANY_UNREACHABLE = 8;
 	private static final int MEMORY_TICKS = 6000;
 	private static final int MAX_VISITED = 10;
 	private static final int MAX_UNREACHABLE = 50;
@@ -142,8 +144,9 @@ public class EntityAITransportItems extends EntityAIBase {
 		target = visited.size() > MAX_VISITED || unreachable.size() > MAX_UNREACHABLE ? null : findNearest();
 		paths = 0;
 		if (target == null) {
+			//Paths to chests that it can't get to are expensive
+			nextSearch = golem.ticksExisted + (unreachable.size() > MANY_UNREACHABLE ? LONG_COOLDOWN : COOLDOWN);
 			forget();
-			nextSearch = golem.ticksExisted + COOLDOWN;
 		}
 		return target != null;
 	}

@@ -35,6 +35,9 @@ public class WardenRenderer extends AnimatedMobRenderer<EntityWarden> {
 	@Override
 	protected int shouldRenderPass(EntityLivingBase entity, int pass, float partialTicks) {
 		EntityWarden warden = (EntityWarden) entity;
+		if (warden.isInvisible()) {
+			return -1;
+		}
 		GL11.glAlphaFunc(GL11.GL_GREATER, DEFAULT_ALPHA_LIMIT);
 		return switch (pass) {
 			case 0 -> glow(glowModel, GLOW_TEXTURE, 1);

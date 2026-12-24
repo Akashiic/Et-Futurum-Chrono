@@ -2,6 +2,7 @@ package ganymedes01.etfuturum.core.handlers;
 
 import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
+import cpw.mods.fml.common.gameevent.TickEvent;
 import cpw.mods.fml.common.network.NetworkRegistry.TargetPoint;
 import ganymedes01.etfuturum.EtFuturum;
 import ganymedes01.etfuturum.ModItems;
@@ -18,6 +19,9 @@ import net.minecraft.potion.PotionEffect;
 import net.minecraft.stats.StatList;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  * Totems of undying save who holds them. It uses the event of the death, so that armor and other mods can lower the damage first.
  */
@@ -27,7 +31,26 @@ public final class TotemEventHandler {
 
 	private static final int EFFECT_RANGE = 64;
 
+	/** They get the effects at the end of the tick, as the damage can come from an effect while the game goes through all of them. */
+	private final List<EntityLivingBase> saved = new ArrayList<>();
+
 	private TotemEventHandler() {
+	}
+
+	@SubscribeEvent
+	public void onServerTick(TickEvent.ServerTickEvent event) {
+		if (event.phase != TickEvent.Phase.END || saved.isEmpty()) {
+			return;
+		}
+		for (EntityLivingBase entity : saved) {
+			if (entity.isEntityAlive()) {
+				entity.clearActivePotions();
+				entity.addPotionEffect(new PotionEffect(Potion.regeneration.id, 900, 1));
+				entity.addPotionEffect(new PotionEffect(Potion.field_76444_x/*absorption*/.id, 100, 1));
+				entity.addPotionEffect(new PotionEffect(Potion.fireResistance.id, 800));
+			}
+		}
+		saved.clear();
 	}
 
 	@SubscribeEvent(priority = EventPriority.HIGHEST)
@@ -38,10 +61,7 @@ public final class TotemEventHandler {
 		}
 		event.setCanceled(true);
 		entity.setHealth(Math.max(entity.getMaxHealth() * ConfigFunctions.totemHealPercent / 100F, 0.5F));
-		entity.clearActivePotions();
-		entity.addPotionEffect(new PotionEffect(Potion.regeneration.id, 900, 1));
-		entity.addPotionEffect(new PotionEffect(Potion.field_76444_x/*absorption*/.id, 100, 1));
-		entity.addPotionEffect(new PotionEffect(Potion.fireResistance.id, 800));
+		saved.add(entity);
 		EtFuturum.networkWrapper.sendToAllAround(new TotemMessage(entity.getEntityId()), new TargetPoint(entity.dimension, entity.posX, entity.posY, entity.posZ, EFFECT_RANGE));
 	}
 

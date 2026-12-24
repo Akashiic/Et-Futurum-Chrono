@@ -74,7 +74,7 @@ public class BlockDisplayRenderer extends DisplayRenderer<EntityBlockDisplay> {
 			ForgeHooksClient.setRenderPass(previousPass);
 		}
 		GL11.glDisable(GL11.GL_BLEND);
-		RenderHelper.enableStandardItemLighting();
+		enableLighting();
 		return isDrawn;
 	}
 

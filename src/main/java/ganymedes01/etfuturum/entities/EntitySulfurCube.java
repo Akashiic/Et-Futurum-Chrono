@@ -154,7 +154,7 @@ public class EntitySulfurCube extends EntityAgeable implements IBucketable {
 	 */
 	@Override
 	public boolean isCreatureType(EnumCreatureType type, boolean forSpawnCount) {
-		return type == EnumCreatureType.monster;
+		return type == EnumCreatureType.monster && !(forSpawnCount && (hasBlock() || isNoDespawnRequired()));
 	}
 
 	@Override
@@ -597,7 +597,7 @@ public class EntitySulfurCube extends EntityAgeable implements IBucketable {
 
 	private void hit(DamageSource source, float damage) {
 		Entity attacker = source.getEntity();
-		Entity direct = source.getSourceOfDamage();
+		Entity direct = source.getSourceOfDamage() == null ? attacker : source.getSourceOfDamage();
 		double x = direct.posX - posX;
 		double z = direct.posZ - posZ;
 		if (direct instanceof IProjectile || direct != attacker && direct.motionX * direct.motionX + direct.motionZ * direct.motionZ > 0) {

@@ -12,6 +12,7 @@ import net.minecraft.item.ItemBow;
 public class EntityAIBowAttack<T extends EntityCreature & IRangedAttackMob> extends EntityAIBase {
 
 	private static final int DRAW_TIME = 20;
+	private static final int PATH_INTERVAL = 10;
 	private static final int AIM_TIME = 20;
 	private static final int MEMORY = 60;
 	private static final int STRAFE_INTERVAL = 20;
@@ -24,6 +25,7 @@ public class EntityAIBowAttack<T extends EntityCreature & IRangedAttackMob> exte
 	private final float rangeSq;
 	/** For how long it has seen the target, or negative if it has not. */
 	private int sightTicks;
+	private int pathTicks;
 	private int restTicks;
 	/** -1 if the bow is not drawn. */
 	private int drawTicks = -1;
@@ -54,6 +56,7 @@ public class EntityAIBowAttack<T extends EntityCreature & IRangedAttackMob> exte
 		mob.getNavigator().clearPathEntity();
 		mob.moveStrafing = 0;
 		sightTicks = 0;
+		pathTicks = 0;
 		restTicks = 0;
 		drawTicks = -1;
 		strafeTicks = -1;
@@ -88,13 +91,17 @@ public class EntityAIBowAttack<T extends EntityCreature & IRangedAttackMob> exte
 	private void move(EntityLivingBase target) {
 		double distance = mob.getDistanceSqToEntity(target);
 		if (distance > rangeSq || sightTicks < AIM_TIME) {
-			mob.getNavigator().tryMoveToEntityLiving(target, speed);
+			if (--pathTicks <= 0) {
+				pathTicks = PATH_INTERVAL;
+				mob.getNavigator().tryMoveToEntityLiving(target, speed);
+			}
 			mob.getLookHelper().setLookPositionWithEntity(target, 30, 30);
 			mob.moveStrafing = 0;
 			strafeTicks = -1;
 			return;
 		}
 		mob.getNavigator().clearPathEntity();
+		pathTicks = 0;
 		if (++strafeTicks >= STRAFE_INTERVAL) {
 			strafeTicks = 0;
 			strafesLeft ^= mob.getRNG().nextFloat() < STRAFE_CHANGE_CHANCE;

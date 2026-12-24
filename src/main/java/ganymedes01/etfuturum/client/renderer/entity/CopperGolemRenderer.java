@@ -59,6 +59,11 @@ public class CopperGolemRenderer extends AnimatedMobRenderer<EntityCopperGolem> 
 	}
 
 	@Override
+	protected int inheritRenderPass(EntityLivingBase entity, int pass, float partialTicks) {
+		return -1;
+	}
+
+	@Override
 	protected void renderEquippedItems(EntityLivingBase entity, float partialTicks) {
 		super.renderEquippedItems(entity, partialTicks);
 		// The eyes glow, the items don't

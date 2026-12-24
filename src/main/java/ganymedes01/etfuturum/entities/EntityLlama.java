@@ -729,6 +729,7 @@ public class EntityLlama extends EntityAnimal implements IRangedAttackMob {
 	 */
 	private class FollowCaravanTask extends EntityAIBase {
 
+		private static final int PATH_INTERVAL = 5;
 		private static final int MAX_LENGTH = 8;
 		private static final double SPEED = 2.1D;
 		private static final double MAX_SPEED = 3;
@@ -815,7 +816,7 @@ public class EntityLlama extends EntityAnimal implements IRangedAttackMob {
 			}
 			double distance = getDistanceToEntity(caravanHead);
 			double step = Math.max(distance - MIN_DISTANCE, 0) / Math.max(distance, 0.01D);
-			if (step > 0) {
+			if (step > 0 && (ticksExisted + getEntityId()) % PATH_INTERVAL == 0) {
 				getNavigator().tryMoveToXYZ(posX + (caravanHead.posX - posX) * step, posY + (caravanHead.posY - posY) * step, posZ + (caravanHead.posZ - posZ) * step, speed);
 			}
 		}

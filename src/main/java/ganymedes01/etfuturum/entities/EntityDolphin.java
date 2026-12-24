@@ -399,6 +399,9 @@ public class EntityDolphin extends EntityAgeable implements IAnimals {
 	@Override
 	public void onDeath(DamageSource source) {
 		dropsCooked = isBurning() || source.getSourceOfDamage() instanceof EntityLivingBase attacker && EnchantmentHelper.getFireAspectModifier(attacker) > 0;
+		if (!worldObj.isRemote) {
+			throwItem();
+		}
 		super.onDeath(source);
 	}
 

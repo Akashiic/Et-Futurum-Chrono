@@ -21,6 +21,7 @@ import net.minecraft.util.MathHelper;
 import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
+import net.minecraftforge.common.util.FakePlayer;
 
 import java.util.List;
 
@@ -207,7 +208,7 @@ public class EntityCushion extends Entity implements IEntityAdditionalSpawnData 
 
 	@Override
 	public boolean interactFirst(EntityPlayer player) {
-		if (player.isSneaking() || riddenByEntity != null) {
+		if (player.isSneaking() || riddenByEntity != null || player instanceof FakePlayer) {
 			return false;
 		}
 		if (!worldObj.isRemote) {

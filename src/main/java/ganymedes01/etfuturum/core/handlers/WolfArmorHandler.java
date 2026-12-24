@@ -21,6 +21,7 @@ import net.minecraftforge.event.entity.PlaySoundAtEntityEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.player.EntityInteractEvent;
 
+import java.lang.ref.WeakReference;
 import java.util.Set;
 
 /**
@@ -38,7 +39,7 @@ public class WolfArmorHandler {
 	private static final Set<String> BYPASSING_DAMAGE = ImmutableSet.of("inWall", "drown", "starve", "thorns", "wither", "dryout", BlockPowderSnow.FREEZE.getDamageType());
 
 	/** The one whose armor has just been hit, its next sound is the one of the armor. */
-	private EntityWolf hitWolf;
+	private WeakReference<EntityWolf> hitWolf;
 
 	private WolfArmorHandler() {
 	}
@@ -157,7 +158,7 @@ public class WolfArmorHandler {
 			wolf.setCurrentItemOrArmor(ARMOR_SLOT, null);
 			playSound(wolf, "item.wolf_armor.break");
 		} else {
-			hitWolf = wolf;
+			hitWolf = new WeakReference<>(wolf);
 		}
 		if (broke || getCracks(armor) != cracks) {
 			if (!broke) {
@@ -169,7 +170,7 @@ public class WolfArmorHandler {
 
 	@SubscribeEvent(priority = EventPriority.HIGHEST)
 	public void onHurtSound(PlaySoundAtEntityEvent event) {
-		if (hitWolf != null && event.entity == hitWolf && "mob.wolf.hurt".equals(event.name)) {
+		if (hitWolf != null && event.entity == hitWolf.get() && "mob.wolf.hurt".equals(event.name)) {
 			event.name = Reference.MCAssetVer + ":item.wolf_armor.damage";
 			hitWolf = null;
 		}

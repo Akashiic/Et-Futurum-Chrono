@@ -782,7 +782,9 @@ public class EntityCamel extends EntityHorse implements SeatedMount {
 	@Override
 	public void readEntityFromNBT(NBTTagCompound nbt) {
 		super.readEntityFromNBT(nbt);
-		setPoseTick((int) nbt.getLong("LastPoseTick"));
+		//The time of another world can be lower, and it would not move until then
+		int now = Math.max(1, (int) worldObj.getTotalWorldTime());
+		setPoseTick((int) MathHelper.clamp_double(nbt.getLong("LastPoseTick"), -now, now));
 		if (nbt.hasKey("Passenger")) {
 			try {
 				passengerId = UUID.fromString(nbt.getString("Passenger"));

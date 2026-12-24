@@ -107,9 +107,9 @@ public class EntityDrowned extends EntityZombie implements IRangedAttackMob, ITr
 			}
 		});
 		addTarget(2, EntityPlayer.class, 10, true, this::isRightTarget);
-		addTarget(3, EntityVillager.class, 0, false, target -> true);
-		addTarget(3, EntityIronGolem.class, 0, true, target -> true);
-		addTarget(3, EntityAxolotl.class, 0, true, target -> true);
+		addTarget(3, EntityVillager.class, 10, false, target -> true);
+		addTarget(3, EntityIronGolem.class, 10, true, target -> true);
+		addTarget(3, EntityAxolotl.class, 10, true, target -> true);
 		addTarget(5, EntityTurtle.class, 10, true, target -> ((EntityTurtle) target).isChild() && !target.isInWater());
 	}
 
@@ -310,7 +310,9 @@ public class EntityDrowned extends EntityZombie implements IRangedAttackMob, ITr
 			return;
 		}
 		if (MobConversion.FREEZING.tick(this)) {
-			MobConversion.convert(this, new EntityZombie(worldObj), "entity.drowned.converted_to_zombie");
+			if (MobConversion.convert(this, new EntityZombie(worldObj), "entity.drowned.converted_to_zombie") && hasNautilusShell() && ModItems.NAUTILUS_SHELL.isEnabled()) {
+				dropItem(ModItems.NAUTILUS_SHELL.get(), 1);
+			}
 			return;
 		}
 		setMobFlag(FLAG_CONVERTING, MobConversion.FREEZING.isConverting(this));
@@ -589,11 +591,14 @@ public class EntityDrowned extends EntityZombie implements IRangedAttackMob, ITr
 
 	private class SwimUpTask extends EntityAIBase {
 
+		private static final int COOLDOWN = 40;
+
 		private boolean stuck;
+		private int nextTry;
 
 		@Override
 		public boolean shouldExecute() {
-			return !goingAshore && !worldObj.isDaytime() && isInWater() && boundingBox.minY < getSeaLevel(worldObj) - 2;
+			return ticksExisted >= nextTry && !goingAshore && !worldObj.isDaytime() && isInWater() && boundingBox.minY < getSeaLevel(worldObj) - 2;
 		}
 
 		@Override
@@ -619,10 +624,9 @@ public class EntityDrowned extends EntityZombie implements IRangedAttackMob, ITr
 			}
 			Vec3 next = AquaticMovement.findTarget(EntityDrowned.this, 4, 8, null, Math.PI,
 					target -> target.yCoord > boundingBox.minY && target.yCoord < getSeaLevel(worldObj) && AquaticMovement.isWater(worldObj, target));
-			if (next == null) {
+			if (next == null || !getNavigator().tryMoveToXYZ(next.xCoord, next.yCoord, next.zCoord, 1)) {
 				stuck = true;
-			} else {
-				getNavigator().tryMoveToXYZ(next.xCoord, next.yCoord, next.zCoord, 1);
+				nextTry = ticksExisted + COOLDOWN;
 			}
 		}
 

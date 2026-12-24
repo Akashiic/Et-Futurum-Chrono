@@ -177,7 +177,7 @@ public class EntityZombieNautilus extends EntityAbstractNautilus {
 				getNavigator().clearPathEntity();
 				// Mobs that swim float up slowly while they rest
 				motionY *= 0.5D;
-			} else if (ticksExisted % PATH_INTERVAL == 0 || getNavigator().noPath()) {
+			} else if (ticksExisted % PATH_INTERVAL == 0) {
 				getNavigator().tryMoveToEntityLiving(target, 1);
 			}
 		}
