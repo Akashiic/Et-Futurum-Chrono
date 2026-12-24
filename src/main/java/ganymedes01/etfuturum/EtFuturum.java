@@ -1416,6 +1416,9 @@ public class EtFuturum {
 		if (ConfigEntities.enablePhantoms) {
 			config.addModernSoundEvents("entity.phantom.ambient", "entity.phantom.bite", "entity.phantom.death", "entity.phantom.flap", "entity.phantom.hurt", "entity.phantom.swoop");
 		}
+		if (ConfigEntities.enableEndermite) {
+			config.addModernSoundEvents("entity.endermite.ambient", "entity.endermite.death", "entity.endermite.hurt", "entity.endermite.step");
+		}
 		if (ConfigEntities.enableWardens) {
 			config.addModernSoundEvents("entity.warden.agitated", "entity.warden.ambient", "entity.warden.angry", "entity.warden.attack_impact", "entity.warden.death", "entity.warden.dig",
 					"entity.warden.emerge", "entity.warden.heartbeat", "entity.warden.hurt", "entity.warden.listening", "entity.warden.listening_angry", "entity.warden.nearby_close",

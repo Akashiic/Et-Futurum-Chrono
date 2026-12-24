@@ -117,7 +117,7 @@ public class ConfigEntities extends ConfigBase {
 		driedGhastMob = getString("driedGhastMob", catMisc, "etfuturum.happy_ghast", "The name of the mob that comes out of a dried ghast in water, as in the command /summon. If it is empty or the mob doesn't exist, nothing hatches.");
 
 		//hostile
-		enableEndermite = getBoolean("enableEndermite", catHostile, true, "Rarely spawns when the player lands from Ender Pearl throws");
+		enableEndermite = getBoolean("enableEndermite", catHostile, true, "Rarely left behind by players who teleport with ender pearls. Endermen attack them.");
 		enableHusk = getBoolean("enableHusks", catHostile, true, "Desert zombie variant");
 		enableCreakings = getBoolean("enableCreakings", catHostile, true, "Creaking hearts spawn them at night, they only move while nobody looks at them.");
 		enablePhantoms = getBoolean("enablePhantoms", catHostile, true, "Also enables phantom membranes and the potion of slow falling. They spawn at night above players who have not slept for three days, unless the gamerule doInsomnia is false.");
@@ -145,7 +145,7 @@ public class ConfigEntities extends ConfigBase {
 		enableSquidInk = getBoolean("enableSquidInk", catMisc, true, "Squid now produce a cloud of floating black ink particles when attacked.");
 
 		hasRaiders = enableVindicators || enablePillagers || enableRavagers || enableEvokers || enableIllusioners;
-		needsModernTextures = enableParrots || enableGoats || enablePandas || enablePolarBears || enableTurtles || enableFrogs || enableFish || enableAxolotls || enableDolphins || enableGlowSquids || enableBabySquids || enableSniffers || enableHappyGhasts || enableCreakings || enableStriders || enableHoglins || enablePhantoms || enableWardens || enableBogged || enableStray || enableHusk || hasRaiders;
+		needsModernTextures = enableParrots || enableGoats || enablePandas || enablePolarBears || enableTurtles || enableFrogs || enableFish || enableAxolotls || enableDolphins || enableGlowSquids || enableBabySquids || enableSniffers || enableHappyGhasts || enableCreakings || enableStriders || enableHoglins || enablePhantoms || enableWardens || enableEndermite || enableBogged || enableStray || enableHusk || hasRaiders;
 	}
 
 }

@@ -114,7 +114,6 @@ import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.EntityTrackerEntry;
 import net.minecraft.entity.SharedMonsterAttributes;
-import net.minecraft.entity.ai.EntityAINearestAttackableTarget;
 import net.minecraft.entity.ai.EntityAIOpenDoor;
 import net.minecraft.entity.ai.EntityAITargetNonTamed;
 import net.minecraft.entity.ai.EntityAITasks.EntityAITaskEntry;
@@ -127,7 +126,6 @@ import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.item.EntityItemFrame;
 import net.minecraft.entity.item.EntityPainting;
 import net.minecraft.entity.monster.EntityCreeper;
-import net.minecraft.entity.monster.EntityEnderman;
 import net.minecraft.entity.monster.EntityPigZombie;
 import net.minecraft.entity.monster.EntitySkeleton;
 import net.minecraft.entity.monster.EntitySnowman;
@@ -177,6 +175,7 @@ import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.util.MovingObjectPosition.MovingObjectType;
 import net.minecraft.util.Vec3;
 import net.minecraft.world.ChunkCoordIntPair;
+import net.minecraft.world.EnumDifficulty;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldProviderHell;
 import net.minecraft.world.WorldServer;
@@ -1545,16 +1544,6 @@ public class ServerEventHandler {
 			if (event.attackDamage > 0) {
 				entity.worldObj.playSoundEffect(event.targetX, event.targetY, event.targetZ, Reference.MCAssetVer + ":entity.player.teleport", 1.0F, 1.0F);
 			}
-			if (ConfigEntities.enableEndermite) {
-				if (entity.getRNG().nextFloat() < 0.05F && entity.worldObj.getGameRules().getGameRuleBooleanValue("doMobSpawning")) {
-					EntityEndermite entityendermite = new EntityEndermite(entity.worldObj);
-					entityendermite.setLocationAndAngles(event.targetX, event.targetY, event.targetZ, entity.rotationYaw, entity.rotationPitch);
-					entity.worldObj.spawnEntityInWorld(entityendermite);
-					entityendermite.setSpawnedByPlayer(true);
-					entityendermite.aggroEndermen(64);
-				}
-			}
-
 			ForgeDirection[] horizontal = {ForgeDirection.NORTH, ForgeDirection.SOUTH, ForgeDirection.WEST, ForgeDirection.EAST};
 
 			for (ForgeDirection enumfacing : horizontal) {
@@ -1565,6 +1554,13 @@ public class ServerEventHandler {
 					event.setCanceled(true);
 					break;
 				}
+			}
+			//It appears where the player was
+			if (ConfigEntities.enableEndermite && event.attackDamage > 0 && !event.isCanceled() && entity.getRNG().nextFloat() < 0.05F
+					&& entity.worldObj.difficultySetting != EnumDifficulty.PEACEFUL && entity.worldObj.getGameRules().getGameRuleBooleanValue("doMobSpawning")) {
+				EntityEndermite endermite = new EntityEndermite(entity.worldObj);
+				endermite.setLocationAndAngles(entity.posX, entity.boundingBox.minY, entity.posZ, entity.rotationYaw, entity.rotationPitch);
+				entity.worldObj.spawnEntityInWorld(endermite);
 			}
 		}
 	}
@@ -1731,8 +1727,6 @@ public class ServerEventHandler {
 			}
 		} else if (ConfigEntities.enableRabbit && event.entity instanceof EntityWolf wolf) {
 			wolf.targetTasks.addTask(4, new EntityAITargetNonTamed(wolf, EntityRabbit.class, 200, false));
-		} else if (ConfigEntities.enableEndermite && event.entity instanceof EntityEnderman enderman) {
-			enderman.targetTasks.addTask(3, new EntityAINearestAttackableTarget(enderman, EntityEndermite.class, 100, false));
 		} else if (event.entity instanceof EntityVillager villager) {
 			for (Object obj : villager.tasks.taskEntries) {
 				EntityAITaskEntry entry = (EntityAITaskEntry) obj;

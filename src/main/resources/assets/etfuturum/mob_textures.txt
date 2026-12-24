@@ -120,6 +120,7 @@ entity/happy_ghast_black_harness = entity/equipment/happy_ghast_body/black_harne
 black_harness = black_harness
 entity/creaking = entity/creaking/creaking
 entity/creaking_eyes = entity/creaking/creaking_eyes
+entity/endermite = entity/endermite/endermite
 entity/husk = entity/zombie/husk
 entity/stray = entity/skeleton/stray
 entity/stray_overlay = entity/skeleton/stray_overlay
