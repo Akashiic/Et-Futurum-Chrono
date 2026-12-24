@@ -2003,26 +2003,27 @@ public class ServerEventHandler {
 				villager.setDead();
 			}
 		} else if (ConfigEntities.enableBrownMooshroom && event.entity.ticksExisted > 40 && event.entity.getClass() == EntityMooshroom.class) {
-			EntityMooshroom mooshroom = (EntityMooshroom) event.entity;
-			if (!mooshroom.worldObj.isRemote) {
-				EntityBrownMooshroom brownmooshroom = new EntityBrownMooshroom(mooshroom.worldObj);
-				brownmooshroom.copyLocationAndAnglesFrom(mooshroom);
-				brownmooshroom.onSpawnWithEgg(null);
-				mooshroom.worldObj.spawnEntityInWorld(brownmooshroom);
-				brownmooshroom.playSound(Reference.MCAssetVer + ":entity.mooshroom.convert", 1, 1);
-				mooshroom.setDead();
+			if (!event.entity.worldObj.isRemote) {
+				convertMooshroom((EntityMooshroom) event.entity, new EntityBrownMooshroom(event.entity.worldObj));
 			}
 		} else if (ConfigEntities.enableBrownMooshroom && event.entity.ticksExisted > 40 && event.entity.getClass() == EntityBrownMooshroom.class) {
-			EntityBrownMooshroom brownmooshroom = (EntityBrownMooshroom) event.entity;
-			if (!brownmooshroom.worldObj.isRemote) {
-				EntityMooshroom mooshroom = new EntityMooshroom(brownmooshroom.worldObj);
-				mooshroom.copyLocationAndAnglesFrom(brownmooshroom);
-				mooshroom.onSpawnWithEgg(null);
-				brownmooshroom.worldObj.spawnEntityInWorld(mooshroom);
-				mooshroom.playSound(Reference.MCAssetVer + ":entity.mooshroom.convert", 1, 1);
-				brownmooshroom.setDead();
+			if (!event.entity.worldObj.isRemote) {
+				convertMooshroom((EntityMooshroom) event.entity, new EntityMooshroom(event.entity.worldObj));
 			}
 		}
+	}
+
+	/**
+	 * It is still the same animal, so it keeps its age, name, health and lead.
+	 */
+	private static void convertMooshroom(EntityMooshroom mooshroom, EntityMooshroom converted) {
+		converted.copyDataFrom(mooshroom, true);
+		converted.rotationYawHead = mooshroom.rotationYawHead;
+		converted.renderYawOffset = mooshroom.renderYawOffset;
+		mooshroom.clearLeashed(true, false);
+		mooshroom.setDead();
+		converted.worldObj.spawnEntityInWorld(converted);
+		converted.playSound(Reference.MCAssetVer + ":entity.mooshroom.convert", 1, 1);
 	}
 
 	@SubscribeEvent
