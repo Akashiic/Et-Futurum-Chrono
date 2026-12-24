@@ -44,6 +44,7 @@ public class ConfigEntities extends ConfigBase {
 	public static boolean enableStriders;
 	public static int striderSpawnWeight;
 	public static boolean enablePhantoms;
+	public static boolean enableWardens;
 	public static boolean enableEvokers;
 	public static boolean enableIllusioners;
 	public static boolean enableBogged;
@@ -119,6 +120,7 @@ public class ConfigEntities extends ConfigBase {
 		enableHusk = getBoolean("enableHusks", catHostile, true, "Desert zombie variant");
 		enableCreakings = getBoolean("enableCreakings", catHostile, true, "Creaking hearts spawn them at night, they only move while nobody looks at them.");
 		enablePhantoms = getBoolean("enablePhantoms", catHostile, true, "Also enables phantom membranes and the potion of slow falling. They spawn at night above players who have not slept for three days, unless the gamerule doInsomnia is false.");
+		enableWardens = getBoolean("enableWardens", catHostile, true, "Also enables the darkness effect. Blind mobs that hunt by vibrations and smell, hit very hard and dig themselves in if nothing disturbs them for a minute. They don't spawn by themselves.");
 		enableEvokers = getBoolean("enableEvokers", catHostile, true, "Also enables vexes and evoker fangs. Illagers that only live in structures, so without a mod that generates those they need a spawn egg, a spawner or a command.");
 		enableIllusioners = getBoolean("enableIllusioners", catHostile, true, "Illagers with a bow that turn invisible and show images of themselves. Newer versions don't spawn them either, only spawn eggs, spawners and commands do.");
 		enableBogged = getBoolean("enableBogged", catHostile, true, "Skeletons with mushrooms and poisonous arrows, which spawn in swamps");
@@ -141,7 +143,7 @@ public class ConfigEntities extends ConfigBase {
 		enableSquidInk = getBoolean("enableSquidInk", catMisc, true, "Squid now produce a cloud of floating black ink particles when attacked.");
 
 		hasRaiders = enableVindicators || enablePillagers || enableRavagers || enableEvokers || enableIllusioners;
-		needsModernTextures = enableParrots || enableGoats || enablePandas || enablePolarBears || enableTurtles || enableFrogs || enableFish || enableAxolotls || enableDolphins || enableGlowSquids || enableBabySquids || enableSniffers || enableHappyGhasts || enableCreakings || enableStriders || enableHoglins || enablePhantoms || enableBogged || enableStray || enableHusk || hasRaiders;
+		needsModernTextures = enableParrots || enableGoats || enablePandas || enablePolarBears || enableTurtles || enableFrogs || enableFish || enableAxolotls || enableDolphins || enableGlowSquids || enableBabySquids || enableSniffers || enableHappyGhasts || enableCreakings || enableStriders || enableHoglins || enablePhantoms || enableWardens || enableBogged || enableStray || enableHusk || hasRaiders;
 	}
 
 }

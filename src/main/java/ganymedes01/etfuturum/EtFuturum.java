@@ -95,6 +95,8 @@ import ganymedes01.etfuturum.network.LecternHandler;
 import ganymedes01.etfuturum.network.LecternMessage;
 import ganymedes01.etfuturum.network.ShoulderParrotsHandler;
 import ganymedes01.etfuturum.network.ShoulderParrotsMessage;
+import ganymedes01.etfuturum.network.SonicBoomHandler;
+import ganymedes01.etfuturum.network.SonicBoomMessage;
 import ganymedes01.etfuturum.network.StartElytraFlyingHandler;
 import ganymedes01.etfuturum.network.StartElytraFlyingMessage;
 import ganymedes01.etfuturum.network.TotemHandler;
@@ -344,6 +346,7 @@ public class EtFuturum {
 		networkWrapper.registerMessage(BlockEditorUpdateHandler.class, BlockEditorUpdateMessage.class, 13, Side.SERVER);
 		networkWrapper.registerMessage(TotemHandler.class, TotemMessage.class, 14, Side.CLIENT);
 		networkWrapper.registerMessage(ShoulderParrotsHandler.class, ShoulderParrotsMessage.class, 15, Side.CLIENT);
+		networkWrapper.registerMessage(SonicBoomHandler.class, SonicBoomMessage.class, 16, Side.CLIENT);
 
 		if (!Reference.SNAPSHOT_BUILD && !Reference.DEV_ENVIRONMENT) {
 			MCLibModules.updateCheckAPI.submitModTask(MOD_ID, Reference.VERSION_NUMBER, Reference.VERSION_URL);
@@ -1412,6 +1415,12 @@ public class EtFuturum {
 		}
 		if (ConfigEntities.enablePhantoms) {
 			config.addModernSoundEvents("entity.phantom.ambient", "entity.phantom.bite", "entity.phantom.death", "entity.phantom.flap", "entity.phantom.hurt", "entity.phantom.swoop");
+		}
+		if (ConfigEntities.enableWardens) {
+			config.addModernSoundEvents("entity.warden.agitated", "entity.warden.ambient", "entity.warden.angry", "entity.warden.attack_impact", "entity.warden.death", "entity.warden.dig",
+					"entity.warden.emerge", "entity.warden.heartbeat", "entity.warden.hurt", "entity.warden.listening", "entity.warden.listening_angry", "entity.warden.nearby_close",
+					"entity.warden.nearby_closer", "entity.warden.nearby_closest", "entity.warden.roar", "entity.warden.sniff", "entity.warden.sonic_boom", "entity.warden.sonic_charge",
+					"entity.warden.step", "entity.warden.tendril_clicks");
 		}
 		if (ConfigEntities.enableEvokers) {
 			config.addModernSoundEvents("entity.evoker.ambient", "entity.evoker.cast_spell", "entity.evoker.death", "entity.evoker.hurt", "entity.evoker.prepare_attack",

@@ -91,6 +91,7 @@ import ganymedes01.etfuturum.entities.EntityEvoker;
 import ganymedes01.etfuturum.entities.EntityEvokerFangs;
 import ganymedes01.etfuturum.entities.EntityIllusioner;
 import ganymedes01.etfuturum.entities.EntityVex;
+import ganymedes01.etfuturum.entities.EntityWarden;
 import ganymedes01.etfuturum.entities.EntityZoglin;
 import ganymedes01.etfuturum.entities.EntityVindicator;
 import ganymedes01.etfuturum.entities.EntityZombieVillager;
@@ -196,7 +197,7 @@ public class CommonProxy implements IGuiHandler {
 			MinecraftForge.EVENT_BUS.register(SculkEventHandler.INSTANCE);
 		}
 
-		if (ModBlocks.SCULK_SENSOR.isEnabled()) {
+		if (ModBlocks.SCULK_SENSOR.isEnabled() || ConfigEntities.enableWardens) {
 			FMLCommonHandler.instance().bus().register(VibrationEventHandler.INSTANCE);
 			MinecraftForge.EVENT_BUS.register(VibrationEventHandler.INSTANCE);
 		}
@@ -570,6 +571,10 @@ public class CommonProxy implements IGuiHandler {
 			ModEntityList.registerEntity(EntityPhantom.class, "phantom", 60, EtFuturum.instance, 128, 3, true, 0x43518A, 0x88FF00);
 			MinecraftForge.EVENT_BUS.register(PhantomSpawner.INSTANCE);
 			FMLCommonHandler.instance().bus().register(PhantomSpawner.INSTANCE);
+		}
+
+		if (ConfigEntities.enableWardens) {
+			ModEntityList.registerEntity(EntityWarden.class, "warden", 80, EtFuturum.instance, 128, 3, true, 0x0F4649, 0x39D6E0);
 		}
 
 		if (ConfigEntities.enableEvokers) {

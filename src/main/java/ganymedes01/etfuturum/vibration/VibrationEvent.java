@@ -59,7 +59,11 @@ public enum VibrationEvent {
 	/**
 	 * A sculk sensor that activates. Other sensors can not hear it, only sculk shriekers do.
 	 */
-	SCULK_SENSOR_CLICKING(0);
+	SCULK_SENSOR_CLICKING(0),
+	/**
+	 * A sculk shrieker, only wardens hear it.
+	 */
+	SHRIEK(0);
 
 	private static final VibrationEvent[] VALUES = values();
 

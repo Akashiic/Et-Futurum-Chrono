@@ -9,6 +9,7 @@ import ganymedes01.etfuturum.ModItems;
 import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.ModItems;
 import ganymedes01.etfuturum.api.event.GlowLichenHighlightEvent;
+import ganymedes01.etfuturum.client.DarknessFog;
 import ganymedes01.etfuturum.client.DryFoliageColors;
 import ganymedes01.etfuturum.client.TotemAnimation;
 import ganymedes01.etfuturum.client.model.ModelShulker;
@@ -94,6 +95,7 @@ import ganymedes01.etfuturum.client.renderer.entity.EvokerFangsRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.IllusionerRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.VexRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.VillagerZombieRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.WardenRenderer;
 import ganymedes01.etfuturum.client.renderer.item.Item3DBedRenderer;
 import ganymedes01.etfuturum.client.renderer.item.ItemBannerRenderer;
 import ganymedes01.etfuturum.client.renderer.item.ItemBowRenderer;
@@ -173,6 +175,7 @@ import ganymedes01.etfuturum.entities.EntityEvoker;
 import ganymedes01.etfuturum.entities.EntityEvokerFangs;
 import ganymedes01.etfuturum.entities.EntityIllusioner;
 import ganymedes01.etfuturum.entities.EntityVex;
+import ganymedes01.etfuturum.entities.EntityWarden;
 import ganymedes01.etfuturum.entities.EntityZoglin;
 import ganymedes01.etfuturum.entities.EntityVindicator;
 import ganymedes01.etfuturum.entities.EntityZombieVillager;
@@ -247,6 +250,10 @@ public class ClientProxy extends CommonProxy {
 		}
 		MinecraftForge.EVENT_BUS.register(new GlowLichenHighlightEvent());
 		MinecraftForge.EVENT_BUS.register(BiomeFogEventHandler.INSTANCE);
+		if (ConfigEntities.enableWardens) {
+			FMLCommonHandler.instance().bus().register(DarknessFog.INSTANCE);
+			MinecraftForge.EVENT_BUS.register(DarknessFog.INSTANCE);
+		}
 		if (ConfigEntities.enableParrots) {
 			MinecraftForge.EVENT_BUS.register(new ShoulderParrotRenderer());
 		}
@@ -393,6 +400,7 @@ public class ClientProxy extends CommonProxy {
 		RenderingRegistry.registerEntityRenderingHandler(EntityHappyGhast.class, new HappyGhastRenderer());
 		RenderingRegistry.registerEntityRenderingHandler(EntityCreaking.class, new CreakingRenderer());
 		RenderingRegistry.registerEntityRenderingHandler(EntityPhantom.class, new PhantomRenderer());
+		RenderingRegistry.registerEntityRenderingHandler(EntityWarden.class, new WardenRenderer());
 		RenderingRegistry.registerEntityRenderingHandler(EntityVindicator.class, new IllagerRenderer<EntityVindicator>("vindicator"));
 		RenderingRegistry.registerEntityRenderingHandler(EntityPillager.class, new IllagerRenderer<EntityPillager>("pillager"));
 		RenderingRegistry.registerEntityRenderingHandler(EntityRavager.class, new RavagerRenderer());

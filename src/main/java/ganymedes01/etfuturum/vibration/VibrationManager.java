@@ -1,7 +1,7 @@
 package ganymedes01.etfuturum.vibration;
 
+import ganymedes01.etfuturum.entities.EntityWarden;
 import ganymedes01.etfuturum.spectator.SpectatorMode;
-import ganymedes01.etfuturum.tileentities.TileEntityVibrationListener;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockCarpet;
 import net.minecraft.block.material.Material;
@@ -15,13 +15,14 @@ import net.minecraftforge.common.util.ForgeDirection;
 
 import java.util.ArrayList;
 import java.util.IdentityHashMap;
+import java.util.Iterator;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
 /**
- * Passes vibrations on to the blocks that listen to them. Only does something on the server.
+ * Passes vibrations on to the blocks and entities that listen to them. Only does something on the server.
  * Other mods can call {@link #emit} for their own actions.
  */
 public final class VibrationManager {
@@ -29,17 +30,17 @@ public final class VibrationManager {
 	/**
 	 * Worlds are removed when they unload
 	 */
-	private static final Map<World, Set<TileEntityVibrationListener>> LISTENERS = new IdentityHashMap<>();
+	private static final Map<World, Set<VibrationListener>> LISTENERS = new IdentityHashMap<>();
 
 	private VibrationManager() {
 	}
 
-	public static void addListener(World world, TileEntityVibrationListener listener) {
+	public static void addListener(World world, VibrationListener listener) {
 		LISTENERS.computeIfAbsent(world, key -> new LinkedHashSet<>()).add(listener);
 	}
 
-	public static void removeListener(World world, TileEntityVibrationListener listener) {
-		Set<TileEntityVibrationListener> listeners = LISTENERS.get(world);
+	public static void removeListener(World world, VibrationListener listener) {
+		Set<VibrationListener> listeners = LISTENERS.get(world);
 		if (listeners != null && listeners.remove(listener) && listeners.isEmpty()) {
 			LISTENERS.remove(world);
 		}
@@ -72,7 +73,7 @@ public final class VibrationManager {
 			return;
 		}
 		VibrationEventHandler.INSTANCE.onVibration(world, x, y, z);
-		Set<TileEntityVibrationListener> listeners = LISTENERS.get(world);
+		Set<VibrationListener> listeners = LISTENERS.get(world);
 		if (listeners == null || !isAudible(event, source, affectedBlock)) {
 			return;
 		}
@@ -80,11 +81,16 @@ public final class VibrationManager {
 		int blockX = MathHelper.floor_double(x);
 		int blockY = MathHelper.floor_double(y);
 		int blockZ = MathHelper.floor_double(z);
-		List<TileEntityVibrationListener> inRange = null;
-		for (TileEntityVibrationListener listener : listeners) {
-			int distanceX = listener.xCoord - blockX;
-			int distanceY = listener.yCoord - blockY;
-			int distanceZ = listener.zCoord - blockZ;
+		List<VibrationListener> inRange = null;
+		for (Iterator<VibrationListener> iterator = listeners.iterator(); iterator.hasNext(); ) {
+			VibrationListener listener = iterator.next();
+			if (!listener.isListening()) {
+				iterator.remove();
+				continue;
+			}
+			int distanceX = MathHelper.floor_double(listener.getListenerX()) - blockX;
+			int distanceY = MathHelper.floor_double(listener.getListenerY()) - blockY;
+			int distanceZ = MathHelper.floor_double(listener.getListenerZ()) - blockZ;
 			int radius = listener.getListenerRadius();
 			if (distanceX * distanceX + distanceY * distanceY + distanceZ * distanceZ <= radius * radius) {
 				if (inRange == null) {
@@ -94,9 +100,10 @@ public final class VibrationManager {
 			}
 		}
 		if (inRange != null) {
-			for (TileEntityVibrationListener listener : inRange) {
+			for (VibrationListener listener : inRange) {
 				if (listener.canReceiveVibration(event, blockX, blockY, blockZ, source)
-						&& !isOccluded(world, blockX, blockY, blockZ, listener.xCoord, listener.yCoord, listener.zCoord)) {
+						&& !isOccluded(world, blockX, blockY, blockZ, MathHelper.floor_double(listener.getListenerX()),
+						MathHelper.floor_double(listener.getListenerY()), MathHelper.floor_double(listener.getListenerZ()))) {
 					listener.scheduleVibration(event, x, y, z, source);
 				}
 			}
@@ -111,6 +118,9 @@ public final class VibrationManager {
 			return true;
 		}
 		if (source instanceof EntityPlayer && SpectatorMode.isSpectator((EntityPlayer) source)) {
+			return false;
+		}
+		if (source instanceof EntityWarden) {
 			return false;
 		}
 		if (event.isIgnoredWhileSneaking() && source.isSneaking()) {

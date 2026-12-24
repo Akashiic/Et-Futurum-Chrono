@@ -183,6 +183,11 @@ public class CustomParticles {
 		return spawnParticle(world, particle);
 	}
 
+	public static EntityFX spawnSonicBoom(World world, double x, double y, double z) {
+		EntityFX particle = new AnimatedFX(world, x, y, z, 0, 0, 0, 16, 15, "textures/particles/sonic_boom.png", 16);
+		return spawnParticle(world, particle);
+	}
+
 	public static EntityFX spawnSculkToRedstoneDust(World world, double x, double y, double z, double speedY) {
 		EntityFX particle = new DustTransitionFX(world, x, y, z, speedY, 0x39D6E0, 0xFF0000);
 		return spawnParticle(world, particle);

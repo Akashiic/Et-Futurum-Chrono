@@ -32,6 +32,7 @@ public class ModPotions extends Potion {
 	public static Potion trialOmen;
 	public static Potion slowFalling;
 	public static Potion dolphinsGrace;
+	public static Potion darkness;
 
 	public static void init() {
 		if (ConfigEntities.enableShulker) {
@@ -49,6 +50,9 @@ public class ModPotions extends Potion {
 		}
 		if (ConfigEntities.enableDolphins) {
 			dolphinsGrace = new PotionDolphinsGrace("dolphins_grace", ConfigEnchantsPotions.dolphinsGraceID);
+		}
+		if (ConfigEntities.enableWardens) {
+			darkness = new PotionDarkness("darkness", ConfigEnchantsPotions.darknessID);
 		}
 	}
 
