@@ -217,6 +217,36 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("skeletons.MixinEntitySkeleton");
 		}
 
+		if (ConfigEnchantsPotions.enableDepthStrider) {
+			mixins.add("depthstrider.MixinEntityLivingBase");
+		}
+
+		if (ConfigEnchantsPotions.enableSoulSpeed) {
+			mixins.add("soulspeed.MixinBlockSoulSand");
+		}
+
+		if (ConfigEnchantsPotions.enableBindingCurse) {
+			mixins.add("curses.MixinSlot");
+		}
+
+		if (ConfigEnchantsPotions.enableBindingCurse || ConfigEnchantsPotions.enableVanishingCurse) {
+			mixins.add("curses.MixinItemEnchantedBook");
+		}
+
+		if (ConfigEnchantsPotions.enableTrialEffects) {
+			mixins.add("weaving.MixinEntity");
+			mixins.add("weaving.MixinEntityCreeper");
+		}
+
+		if (ConfigEnchantsPotions.enableLuck) {
+			mixins.add("luck.MixinEntityFishHook");
+		}
+
+		if (ConfigEnchantsPotions.enableTrialEffects || ConfigEnchantsPotions.enableTurtleMaster || ConfigEnchantsPotions.enableLuck) {
+			mixins.add("modernpotions.MixinPotionHelper");
+			mixins.add("modernpotions.MixinItemPotion");
+		}
+
 		if (ConfigEnchantsPotions.modernEffectColors) {
 			mixins.add("effectparticles.MixinEntityLivingBase");
 		}
@@ -414,6 +444,10 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 
 			if (ConfigEnchantsPotions.enableSwiftSneak) {
 				mixins.add("swiftsneak.client.MixinMovementInputFromOptions");
+			}
+
+			if (ConfigEnchantsPotions.enableTrialEffects || ConfigEnchantsPotions.enableTurtleMaster || ConfigEnchantsPotions.enableLuck) {
+				mixins.add("modernpotions.client.MixinItemPotion");
 			}
 
 			if (ConfigMixins.flowerPotFixes) {
