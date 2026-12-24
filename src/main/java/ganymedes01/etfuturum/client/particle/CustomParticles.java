@@ -274,6 +274,10 @@ public class CustomParticles {
 		return spawnParticle(world, new NoxiousGasFX(world, x, y, z));
 	}
 
+	public static EntityFX spawnTotemParticle(World world, double x, double y, double z, double mX, double mY, double mZ) {
+		return spawnParticle(world, new TotemFX(world, x, y, z, mX, mY, mZ));
+	}
+
 	protected static EntityFX spawnParticle(World world, EntityFX entityFX) {
 		if (world.isRemote) {
 			Minecraft.getMinecraft().effectRenderer.addEffect(entityFX);

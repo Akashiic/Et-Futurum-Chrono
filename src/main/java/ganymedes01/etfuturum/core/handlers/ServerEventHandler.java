@@ -166,7 +166,6 @@ import net.minecraft.tileentity.TileEntity;
 import net.minecraft.tileentity.TileEntityMobSpawner;
 
 import net.minecraft.util.AxisAlignedBB;
-import net.minecraft.util.ChatComponentText;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.Direction;
 import net.minecraft.util.EntityDamageSource;
@@ -175,7 +174,6 @@ import net.minecraft.util.EnumFacing;
 import net.minecraft.util.MathHelper;
 import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.util.MovingObjectPosition.MovingObjectType;
-import net.minecraft.util.StatCollector;
 import net.minecraft.util.Vec3;
 import net.minecraft.world.ChunkCoordIntPair;
 import net.minecraft.world.World;
@@ -2008,10 +2006,6 @@ public class ServerEventHandler {
 			}
 		}
 
-		if (ConfigBlocksItems.enableTotemUndying) {
-			handleTotemCheck(targetEntity, event);
-		}
-
 		if (EntitySquid.class.equals(targetEntity.getClass())) {
 			World w = targetEntity.worldObj;
 			Random r = w.rand;
@@ -2078,38 +2072,6 @@ public class ServerEventHandler {
 			}
 			if (ConfigSounds.thornsSounds && event.source.getDamageType().equals("thorns")) {
 				event.entity.worldObj.playSoundAtEntity(event.entity, Reference.MCAssetVer + ":enchant.thorns.hit", 1, 1);
-			}
-		}
-	}
-
-	public void handleTotemCheck(final EntityLivingBase entity, final LivingHurtEvent event) {
-		if (entity.getHealth() > Math.round(event.ammount)) {
-			return;
-		}
-		if (entity.getHeldItem() == null || entity.getHeldItem().getItem() != ModItems.TOTEM_OF_UNDYING.get()) {
-			return;
-		}
-
-		if (entity instanceof EntityLiving || entity instanceof EntityPlayer) {
-			//this.spawnTotemParticles(player);
-			entity.worldObj.playSoundEffect(entity.posX + 0.5, entity.posY + 0.5, entity.posZ + 0.5, Reference.MCAssetVer + ":item.totem.use", 1.0f, entity.worldObj.rand.nextFloat() * 0.1f + 0.9f);
-
-			entity.clearActivePotions();
-			float healpercent = (float) ConfigFunctions.totemHealPercent / 100;
-			float sethp = entity.getMaxHealth() * healpercent;
-			entity.setHealth(Math.max(sethp, .5F));
-			event.ammount = 0;
-			entity.addPotionEffect(new PotionEffect(Potion.regeneration.id, 900, 1));
-			entity.addPotionEffect(new PotionEffect(Potion.fireResistance.id, 800, 1));
-			entity.addPotionEffect(new PotionEffect(Potion.field_76444_x.id, 100, 1)); // absorption
-			//TODO: Make it respect a stack size
-
-			if (entity instanceof EntityLiving) {
-				entity.setCurrentItemOrArmor(0, null);
-			}
-			if (entity instanceof EntityPlayer) {
-				((EntityPlayer) entity).addChatMessage(new ChatComponentText(StatCollector.translateToLocal("util.totemBreak")));
-				((EntityPlayer) entity).destroyCurrentEquippedItem();
 			}
 		}
 	}

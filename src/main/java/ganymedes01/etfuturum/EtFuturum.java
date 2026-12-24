@@ -94,6 +94,8 @@ import ganymedes01.etfuturum.network.LecternHandler;
 import ganymedes01.etfuturum.network.LecternMessage;
 import ganymedes01.etfuturum.network.StartElytraFlyingHandler;
 import ganymedes01.etfuturum.network.StartElytraFlyingMessage;
+import ganymedes01.etfuturum.network.TotemHandler;
+import ganymedes01.etfuturum.network.TotemMessage;
 import ganymedes01.etfuturum.network.VibrationParticleHandler;
 import ganymedes01.etfuturum.network.VibrationParticleMessage;
 import ganymedes01.etfuturum.network.WoodSignOpenHandler;
@@ -337,6 +339,7 @@ public class EtFuturum {
 		networkWrapper.registerMessage(LecternHandler.class, LecternMessage.class, 11, Side.SERVER);
 		networkWrapper.registerMessage(BlockEditorOpenHandler.class, BlockEditorOpenMessage.class, 12, Side.CLIENT);
 		networkWrapper.registerMessage(BlockEditorUpdateHandler.class, BlockEditorUpdateMessage.class, 13, Side.SERVER);
+		networkWrapper.registerMessage(TotemHandler.class, TotemMessage.class, 14, Side.CLIENT);
 
 		if (!Reference.SNAPSHOT_BUILD && !Reference.DEV_ENVIRONMENT) {
 			MCLibModules.updateCheckAPI.submitModTask(MOD_ID, Reference.VERSION_NUMBER, Reference.VERSION_URL);

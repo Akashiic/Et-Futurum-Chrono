@@ -33,6 +33,7 @@ import ganymedes01.etfuturum.core.handlers.MobSoundHandler;
 import ganymedes01.etfuturum.core.handlers.RespawnEventHandler;
 import ganymedes01.etfuturum.core.handlers.SculkEventHandler;
 import ganymedes01.etfuturum.core.handlers.ServerEventHandler;
+import ganymedes01.etfuturum.core.handlers.TotemEventHandler;
 import ganymedes01.etfuturum.core.handlers.WorldEventHandler;
 import ganymedes01.etfuturum.core.utils.Logger;
 import ganymedes01.etfuturum.core.utils.Utils;
@@ -194,6 +195,10 @@ public class CommonProxy implements IGuiHandler {
 		if (ModBlocks.RESPAWN_ANCHOR.isEnabled()) {
 			FMLCommonHandler.instance().bus().register(RespawnEventHandler.INSTANCE);
 			MinecraftForge.EVENT_BUS.register(RespawnEventHandler.INSTANCE);
+		}
+
+		if (ModItems.TOTEM_OF_UNDYING.isEnabled()) {
+			MinecraftForge.EVENT_BUS.register(TotemEventHandler.INSTANCE);
 		}
 
 		MinecraftForge.EVENT_BUS.register(SurvivalSources.INSTANCE);
