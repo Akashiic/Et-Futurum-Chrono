@@ -366,6 +366,7 @@ public class EntityPhantom extends EntityFlying implements IMob {
 		@Override
 		public void resetTask() {
 			setAttackTarget(null);
+			nextSearch = ticksExisted + SEARCH_INTERVAL; //Gives the player some time after each swoop
 		}
 	}
 
