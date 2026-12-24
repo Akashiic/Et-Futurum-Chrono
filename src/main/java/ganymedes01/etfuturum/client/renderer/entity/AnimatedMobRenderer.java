@@ -30,9 +30,14 @@ public abstract class AnimatedMobRenderer<T extends EntityLiving> extends Render
 
 	protected abstract ResourceLocation getMobTexture(T entity);
 
+	protected AnimatedModel<T> getModel(T entity) {
+		return entity.isChild() ? babyModel : adultModel;
+	}
+
 	@Override
+	@SuppressWarnings("unchecked")
 	public void doRender(EntityLiving entity, double x, double y, double z, float yaw, float partialTicks) {
-		mainModel = entity.isChild() ? babyModel : adultModel;
+		mainModel = getModel((T) entity);
 		super.doRender(entity, x, y, z, yaw, partialTicks);
 	}
 

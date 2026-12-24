@@ -45,6 +45,7 @@ import ganymedes01.etfuturum.items.ItemRabbitStew;
 import ganymedes01.etfuturum.items.ItemShulkerBoxUpgrade;
 import ganymedes01.etfuturum.items.ItemSuspiciousStew;
 import ganymedes01.etfuturum.items.ItemSweetBerries;
+import ganymedes01.etfuturum.items.ItemTropicalFishBucket;
 import ganymedes01.etfuturum.items.ItemWoodSign;
 import ganymedes01.etfuturum.items.equipment.ItemArmorElytra;
 import ganymedes01.etfuturum.items.equipment.ItemEFRArmour;
@@ -204,6 +205,7 @@ public enum ModItems {
 	TADPOLE_BUCKET(ConfigEntities.enableFrogs, new ItemMobBucket(ConfigEntities.enableFrogs, "tadpole_bucket", "tadpole", EntityTadpole::new)),
 	COD_BUCKET(ConfigEntities.enableFish, new ItemMobBucket(ConfigEntities.enableFish, "cod_bucket", "fish", EntityCod::new)),
 	SALMON_BUCKET(ConfigEntities.enableFish, new ItemMobBucket(ConfigEntities.enableFish, "salmon_bucket", "fish", EntitySalmon::new)),
+	TROPICAL_FISH_BUCKET(ConfigEntities.enableFish, new ItemTropicalFishBucket(ConfigEntities.enableFish)),
 	POWDER_SNOW_BUCKET(ConfigBlocksItems.enablePowderSnow, new ItemPowderSnowBucket()),
 
 	DRIED_KELP(ConfigBlocksItems.enableKelp, new ItemDriedKelp()),

@@ -5,6 +5,7 @@ import ganymedes01.etfuturum.configuration.configs.ConfigEntities;
 import ganymedes01.etfuturum.entities.EntityCod;
 import ganymedes01.etfuturum.entities.EntityFish;
 import ganymedes01.etfuturum.entities.EntitySalmon;
+import ganymedes01.etfuturum.entities.EntityTropicalFish;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.EnumCreatureType;
 import net.minecraft.world.biome.BiomeGenBase;
@@ -66,17 +67,22 @@ public class FishSpawnHandler {
 	private static List<SpawnListEntry> createSpawns(BiomeGenBase biome) {
 		List<SpawnListEntry> entries = new ArrayList<>();
 		if (BiomeDictionary.isBiomeOfType(biome, Type.OCEAN)) {
-			boolean frozen = biome.getEnableSnow() || biome.temperature < FROZEN || BiomeDictionary.isBiomeOfType(biome, Type.SNOWY);
-			boolean cold = biome.temperature < COLD || BiomeDictionary.isBiomeOfType(biome, Type.COLD);
-			boolean warm = biome.temperature >= WARM || BiomeDictionary.isBiomeOfType(biome, Type.HOT);
-			if (!frozen && (cold || !warm)) {
-				entries.add(new SpawnListEntry(EntityCod.class, cold ? 15 : 13, 3, 6));
-			}
-			if (frozen || cold || !warm) {
-				entries.add(new SpawnListEntry(EntitySalmon.class, frozen || cold ? 15 : 5, 1, 5));
+			if (biome.getEnableSnow() || biome.temperature < FROZEN || BiomeDictionary.isBiomeOfType(biome, Type.SNOWY)) {
+				entries.add(new SpawnListEntry(EntitySalmon.class, 15, 1, 5));
+			} else if (biome.temperature < COLD || BiomeDictionary.isBiomeOfType(biome, Type.COLD)) {
+				entries.add(new SpawnListEntry(EntityCod.class, 15, 3, 6));
+				entries.add(new SpawnListEntry(EntitySalmon.class, 15, 1, 5));
+			} else if (biome.temperature >= WARM || BiomeDictionary.isBiomeOfType(biome, Type.HOT)) {
+				entries.add(new SpawnListEntry(EntityTropicalFish.class, 25, 8, 8));
+			} else {
+				entries.add(new SpawnListEntry(EntityCod.class, 13, 3, 6));
+				entries.add(new SpawnListEntry(EntitySalmon.class, 5, 1, 5));
+				entries.add(new SpawnListEntry(EntityTropicalFish.class, 8, 8, 8));
 			}
 		} else if (BiomeDictionary.isBiomeOfType(biome, Type.RIVER)) {
 			entries.add(new SpawnListEntry(EntitySalmon.class, 5, 1, 5));
+		} else if (BiomeDictionary.isBiomeOfType(biome, Type.SWAMP) && BiomeDictionary.isBiomeOfType(biome, Type.HOT)) {
+			entries.add(new SpawnListEntry(EntityTropicalFish.class, 25, 8, 8));
 		}
 		return entries;
 	}
