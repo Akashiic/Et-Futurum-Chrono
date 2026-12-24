@@ -44,6 +44,13 @@ public class EntityAITemptWith extends EntityAIBase {
 		return isTempting() && player.isEntityAlive() && entity.getDistanceSqToEntity(player) < RANGE * RANGE;
 	}
 
+	/**
+	 * @return How close it gets to the player
+	 */
+	protected double getStopDistance() {
+		return STOP_DISTANCE;
+	}
+
 	private boolean isTempting() {
 		return player != null && player.getHeldItem() != null && food.test(player.getHeldItem());
 	}
@@ -51,7 +58,7 @@ public class EntityAITemptWith extends EntityAIBase {
 	@Override
 	public void updateTask() {
 		entity.getLookHelper().setLookPositionWithEntity(player, 30, entity.getVerticalFaceSpeed());
-		if (entity.getDistanceSqToEntity(player) < STOP_DISTANCE * STOP_DISTANCE) {
+		if (entity.getDistanceSqToEntity(player) < getStopDistance() * getStopDistance()) {
 			entity.getNavigator().clearPathEntity();
 		} else if (entity.ticksExisted % 5 == 0 || entity.getNavigator().noPath()) {
 			entity.getNavigator().tryMoveToEntityLiving(player, speed);

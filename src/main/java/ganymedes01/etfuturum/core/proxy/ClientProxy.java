@@ -14,6 +14,7 @@ import ganymedes01.etfuturum.client.DarknessFog;
 import ganymedes01.etfuturum.client.DrowningZombieShaker;
 import ganymedes01.etfuturum.client.DryFoliageColors;
 import ganymedes01.etfuturum.client.TotemAnimation;
+import ganymedes01.etfuturum.client.gui.NautilusDashBar;
 import ganymedes01.etfuturum.client.model.ModelShulker;
 
 import ganymedes01.etfuturum.client.renderer.block.BlockAmethystClusterRenderer;
@@ -75,6 +76,7 @@ import ganymedes01.etfuturum.client.renderer.entity.GuardianRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.GlowSquidRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.HappyGhastRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.HoglinRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.NautilusRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.OminousItemSpawnerRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.PiglinRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.HuskRenderer;
@@ -182,6 +184,7 @@ import ganymedes01.etfuturum.entities.EntityHoglin;
 import ganymedes01.etfuturum.entities.EntityHusk;
 import ganymedes01.etfuturum.entities.EntityLingeringEffect;
 import ganymedes01.etfuturum.entities.EntityLingeringPotion;
+import ganymedes01.etfuturum.entities.EntityNautilus;
 import ganymedes01.etfuturum.entities.EntityNewBoat;
 import ganymedes01.etfuturum.entities.EntityNewBoatWithChest;
 import ganymedes01.etfuturum.entities.EntityNewSnowGolem;
@@ -444,6 +447,7 @@ public class ClientProxy extends CommonProxy {
 		RenderingRegistry.registerEntityRenderingHandler(EntityPufferfish.class, new PufferfishRenderer());
 		RenderingRegistry.registerEntityRenderingHandler(EntityGlowSquid.class, new GlowSquidRenderer());
 		RenderingRegistry.registerEntityRenderingHandler(EntityDolphin.class, new DolphinRenderer());
+		RenderingRegistry.registerEntityRenderingHandler(EntityNautilus.class, new NautilusRenderer());
 		RenderingRegistry.registerEntityRenderingHandler(EntityAxolotl.class, new AxolotlRenderer());
 		if (ConfigEntities.enableBabySquids) {
 			RenderingRegistry.registerEntityRenderingHandler(EntitySquid.class, new SquidRenderer());
@@ -488,6 +492,10 @@ public class ClientProxy extends CommonProxy {
 		RenderingRegistry.registerEntityRenderingHandler(EntityDrowned.class, new DrownedRenderer());
 		if (ConfigEntities.enableDrowned) {
 			MinecraftForge.EVENT_BUS.register(new DrowningZombieShaker());
+		}
+
+		if (ConfigEntities.enableNautilus) {
+			MinecraftForge.EVENT_BUS.register(NautilusDashBar.INSTANCE);
 		}
 
 		RenderingRegistry.registerEntityRenderingHandler(EntityGuardian.class, new GuardianRenderer());

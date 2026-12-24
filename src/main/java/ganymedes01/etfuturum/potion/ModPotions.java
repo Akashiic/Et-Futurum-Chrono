@@ -33,6 +33,7 @@ public class ModPotions extends Potion {
 	public static Potion slowFalling;
 	public static Potion dolphinsGrace;
 	public static Potion darkness;
+	public static Potion breathOfTheNautilus;
 
 	public static void init() {
 		if (ConfigEntities.enableShulker) {
@@ -53,6 +54,9 @@ public class ModPotions extends Potion {
 		}
 		if (ConfigEntities.enableWardens) {
 			darkness = new PotionDarkness("darkness", ConfigEnchantsPotions.darknessID);
+		}
+		if (ConfigEntities.enableNautilus) {
+			breathOfTheNautilus = new PotionBreathOfTheNautilus("breath_of_the_nautilus", ConfigEnchantsPotions.breathOfTheNautilusID);
 		}
 	}
 

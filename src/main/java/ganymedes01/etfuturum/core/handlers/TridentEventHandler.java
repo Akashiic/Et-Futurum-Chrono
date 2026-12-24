@@ -3,6 +3,7 @@ package ganymedes01.etfuturum.core.handlers;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 import ganymedes01.etfuturum.EtFuturum;
+import ganymedes01.etfuturum.entities.EntityAbstractNautilus;
 import ganymedes01.etfuturum.entities.EntityAxolotl;
 import ganymedes01.etfuturum.entities.EntityDolphin;
 import ganymedes01.etfuturum.entities.EntityFish;
@@ -40,7 +41,7 @@ public final class TridentEventHandler {
 
 	public static boolean isAquatic(EntityLivingBase entity) {
 		return entity instanceof EntityWaterMob || entity instanceof EntityFish || entity instanceof EntityGlowSquid || entity instanceof EntityAxolotl || entity instanceof EntityDolphin
-				|| entity instanceof EntityGuardian || entity instanceof EntityTurtle;
+				|| entity instanceof EntityGuardian || entity instanceof EntityAbstractNautilus || entity instanceof EntityTurtle;
 	}
 
 	/**

@@ -18,6 +18,7 @@ import ganymedes01.etfuturum.client.gui.inventory.GuiEnchantment;
 import ganymedes01.etfuturum.client.gui.inventory.GuiGrindstone;
 import ganymedes01.etfuturum.client.gui.inventory.GuiLectern;
 import ganymedes01.etfuturum.client.gui.inventory.GuiLlama;
+import ganymedes01.etfuturum.client.gui.inventory.GuiNautilus;
 import ganymedes01.etfuturum.client.gui.inventory.GuiNewBrewingStand;
 import ganymedes01.etfuturum.client.gui.inventory.GuiShulkerBox;
 import ganymedes01.etfuturum.client.gui.inventory.GuiSmithingTable;
@@ -46,6 +47,7 @@ import ganymedes01.etfuturum.core.handlers.WorldEventHandler;
 import ganymedes01.etfuturum.core.utils.Logger;
 import ganymedes01.etfuturum.core.utils.Utils;
 
+import ganymedes01.etfuturum.entities.EntityAbstractNautilus;
 import ganymedes01.etfuturum.entities.EntityAllay;
 import ganymedes01.etfuturum.entities.EntityArmadillo;
 import ganymedes01.etfuturum.entities.EntityArmourStand;
@@ -78,6 +80,7 @@ import ganymedes01.etfuturum.entities.EntityHusk;
 import ganymedes01.etfuturum.entities.EntityItemUninflammable;
 import ganymedes01.etfuturum.entities.EntityLingeringEffect;
 import ganymedes01.etfuturum.entities.EntityLingeringPotion;
+import ganymedes01.etfuturum.entities.EntityNautilus;
 import ganymedes01.etfuturum.entities.EntityNewBoat;
 import ganymedes01.etfuturum.entities.EntityNewBoatSeat;
 import ganymedes01.etfuturum.entities.EntityNewBoatWithChest;
@@ -132,6 +135,7 @@ import ganymedes01.etfuturum.inventory.ContainerCrafter;
 import ganymedes01.etfuturum.inventory.ContainerEnchantment;
 import ganymedes01.etfuturum.inventory.ContainerGrindstone;
 import ganymedes01.etfuturum.inventory.ContainerLlama;
+import ganymedes01.etfuturum.inventory.ContainerNautilus;
 import ganymedes01.etfuturum.inventory.ContainerNewBrewingStand;
 import ganymedes01.etfuturum.inventory.ContainerSmithingTable;
 import ganymedes01.etfuturum.inventory.ContainerSmoker;
@@ -635,6 +639,11 @@ public class CommonProxy implements IGuiHandler {
 			WaterSpawner.register(EntityDolphin.class, EntityDolphin::new, 2, 1, 2, 50, 63, false, EntityDolphin::isHome);
 		}
 
+		if (ConfigEntities.enableNautilus) {
+			ModEntityList.registerEntity(EntityNautilus.class, "nautilus", 81, EtFuturum.instance, 160, 3, true, 0xE8D8C0, 0xC8452E);
+			WaterSpawner.register(EntityNautilus.class, EntityNautilus::new, 2, 1, 1, 38, 58, false, biome -> BiomeDictionary.isBiomeOfType(biome, Type.OCEAN));
+		}
+
 		if (ConfigEntities.enableAxolotls) {
 			ModEntityList.registerEntity(EntityAxolotl.class, "axolotl", 36, EtFuturum.instance, 80, 3, true, 0xFBC1E3, 0xA62D74);
 			WaterSpawner.register(EntityAxolotl.class, EntityAxolotl::new, 5, 4, 6, 0, 62, true, biome -> true);
@@ -810,6 +819,7 @@ public class CommonProxy implements IGuiHandler {
 			case GUIIDs.SMITHING_TABLE -> new ContainerSmithingTable(player.inventory, world);
 			case GUIIDs.GRINDSTONE -> new ContainerGrindstone(player.inventory, world, x, y, z);
 			case GUIIDs.LLAMA -> world.getEntityByID(x) instanceof EntityLlama llama ? new ContainerLlama(player.inventory, llama, y) : null;
+			case GUIIDs.NAUTILUS -> world.getEntityByID(x) instanceof EntityAbstractNautilus nautilus ? new ContainerNautilus(player.inventory, nautilus) : null;
 			case GUIIDs.CRAFTER -> new ContainerCrafter(player.inventory, (TileEntityCrafter) world.getTileEntity(x, y, z));
 			default -> null;
 		};
@@ -832,6 +842,7 @@ public class CommonProxy implements IGuiHandler {
 			case GUIIDs.GRINDSTONE -> new GuiGrindstone(new ContainerGrindstone(player.inventory, world, x, y, z));
 			case GUIIDs.LECTERN -> new GuiLectern(player, (TileEntityLectern) world.getTileEntity(x, y, z));
 			case GUIIDs.LLAMA -> world.getEntityByID(x) instanceof EntityLlama llama ? new GuiLlama(new ContainerLlama(player.inventory, llama, y)) : null;
+			case GUIIDs.NAUTILUS -> world.getEntityByID(x) instanceof EntityAbstractNautilus nautilus ? new GuiNautilus(new ContainerNautilus(player.inventory, nautilus)) : null;
 			case GUIIDs.CRAFTER -> new GuiCrafter(new ContainerCrafter(player.inventory, (TileEntityCrafter) world.getTileEntity(x, y, z)));
 			default -> null;
 		};

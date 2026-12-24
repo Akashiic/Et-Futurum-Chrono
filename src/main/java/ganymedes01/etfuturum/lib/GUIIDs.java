@@ -14,4 +14,5 @@ public class GUIIDs {
 	public static final int LECTERN = 9;
 	public static final int CRAFTER = 10;
 	public static final int LLAMA = 11;
+	public static final int NAUTILUS = 12;
 }

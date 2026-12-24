@@ -1412,6 +1412,15 @@ public class EtFuturum {
 			config.addModernSoundEvents("entity.glow_squid.ambient", "entity.glow_squid.death", "entity.glow_squid.hurt", "entity.glow_squid.squirt", "item.glow_ink_sac.use",
 					"item.ink_sac.use");
 		}
+		if (ConfigEntities.enableNautilus) {
+			config.addModernSoundEvents("entity.nautilus.ambient", "entity.nautilus.ambient_land", "entity.nautilus.dash", "entity.nautilus.dash_land",
+					"entity.nautilus.dash_ready", "entity.nautilus.dash_ready_land", "entity.nautilus.death", "entity.nautilus.death_land", "entity.nautilus.eat",
+					"entity.nautilus.hurt", "entity.nautilus.hurt_land", "entity.nautilus.riding", "entity.nautilus.swim");
+			config.addModernSoundEvents("entity.baby_nautilus.ambient", "entity.baby_nautilus.ambient_land", "entity.baby_nautilus.death",
+					"entity.baby_nautilus.death_land", "entity.baby_nautilus.eat", "entity.baby_nautilus.hurt", "entity.baby_nautilus.hurt_land", "entity.baby_nautilus.swim");
+			config.addModernSoundEvents("item.armor.equip_nautilus", "item.armor.unequip_nautilus", "item.nautilus_saddle_equip",
+					"item.nautilus_saddle_underwater_equip", "item.saddle.unequip");
+		}
 		if (ConfigEntities.enableDolphins) {
 			config.addModernSoundEvents("entity.dolphin.ambient", "entity.dolphin.ambient_water", "entity.dolphin.attack", "entity.dolphin.death", "entity.dolphin.eat",
 					"entity.dolphin.hurt", "entity.dolphin.jump", "entity.dolphin.play", "entity.dolphin.splash", "entity.dolphin.swim");

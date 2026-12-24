@@ -39,6 +39,7 @@ public class ConfigEnchantsPotions extends ConfigBase {
 	public static int slowFallingID;
 	public static int dolphinsGraceID;
 	public static int darknessID;
+	public static int breathOfTheNautilusID;
 
 	static final String catEnchants = "enchantments";
 	static final String catPotions = "potions";
@@ -91,6 +92,7 @@ public class ConfigEnchantsPotions extends ConfigBase {
 		slowFallingID = getInt("slowFallingID", catPotions, 26, 0, Short.MAX_VALUE, "Only used if phantoms are enabled.");
 		dolphinsGraceID = getInt("dolphinsGraceID", catPotions, 25, 0, Short.MAX_VALUE, "Only used if dolphins are enabled.");
 		darknessID = getInt("darknessID", catPotions, 24, 0, Short.MAX_VALUE, "Only used if wardens are enabled.");
+		breathOfTheNautilusID = getInt("breathOfTheNautilusID", catPotions, 31, 0, Short.MAX_VALUE, "Only used if nautiluses are enabled.");
 	}
 
 }

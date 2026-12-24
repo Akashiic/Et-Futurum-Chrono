@@ -95,6 +95,7 @@ public final class ModernSpawnEggs {
 			.put("etfuturum.pufferfish", "pufferfish")
 			.put("etfuturum.glow_squid", "glow_squid")
 			.put("etfuturum.dolphin", "dolphin")
+			.put("etfuturum.nautilus", "nautilus")
 			.put("etfuturum.axolotl", "axolotl")
 			.put("etfuturum.turtle", "turtle")
 			.put("etfuturum.vex", "vex")

@@ -26,6 +26,11 @@ public class OwnerReference {
 		id = owner == null ? null : owner.getUniqueID();
 	}
 
+	public void copyFrom(OwnerReference other) {
+		owner = other.owner;
+		id = other.id;
+	}
+
 	public boolean isEmpty() {
 		return id == null;
 	}

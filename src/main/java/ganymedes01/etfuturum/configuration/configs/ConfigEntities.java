@@ -44,6 +44,7 @@ public class ConfigEntities extends ConfigBase {
 	public static boolean enableGlowSquids;
 	public static boolean enableBabySquids;
 	public static boolean enableDolphins;
+	public static boolean enableNautilus;
 	public static boolean enableAxolotls;
 	public static boolean enableAllays;
 	public static boolean enableArmadillos;
@@ -124,6 +125,7 @@ public class ConfigEntities extends ConfigBase {
 		enableGlowSquids = getBoolean("enableGlowSquids", catPassive, true, "Also enables the glow ink sac, which makes the text of hanging signs glow. They spawn in dark water below y = 30.");
 		enableBabySquids = getBoolean("enableBabySquids", catPassive, true, "Some squids spawn as babies, and spawn eggs create them when they are used on squids.\nModified Classes: net.minecraft.entity.passive.EntitySquid");
 		enableDolphins = getBoolean("enableDolphins", catNeutral, true, "Dolphins live in oceans that are not cold, and make players who swim near them faster.");
+		enableNautilus = getBoolean("enableNautilus", catNeutral, true, "Nautiluses live in oceans, also enables their armor. They are tamed with pufferfish and let their rider keep their breath under water. With a saddle they can be steered, and dash with the jump key.");
 		enableAxolotls = getBoolean("enableAxolotls", catPassive, true, "They spawn in underground water with clay below it, like in lush caves. They are bred with buckets of tropical fish, or with tropical fish if the fish of this mod are disabled.");
 		enableAllays = getBoolean("enableAllays", catPassive, true, "They collect more of the item that a player gives them, bring it to that player or to a note block they have heard, and dance to records, which is when an amethyst shard duplicates them. Newer versions only have them in structures, so they don't spawn by themselves.");
 		enableArmadillos = getBoolean("enableArmadillos", catPassive, true, "Also enables armadillo scutes and wolf armor. They live in savannas and mesas, roll up when they are scared, and scare spiders. Scutes fall off now and then, or are brushed off, for which enableSuspiciousBlocks in blocksitems.cfg has to be enabled as well.\nModified Classes: net.minecraft.entity.monster.EntitySpider net.minecraft.client.renderer.entity.RenderWolf");
@@ -191,7 +193,7 @@ public class ConfigEntities extends ConfigBase {
 
 		hasLlamas = enableLlamas || enableWanderingTraders;
 		hasRaiders = enableVindicators || enablePillagers || enableRavagers || enableEvokers || enableIllusioners;
-		needsModernTextures = enableCopperGolems || enableAllays || enableArmadillos || enableCats || hasLlamas || enableParrots || enableGoats || enablePandas || enablePolarBears || enableTurtles || enableFrogs || enableFish || enableAxolotls || enableDolphins || enableGlowSquids || enableBabySquids || enableSniffers || enableHappyGhasts || enableCreakings || enableStriders || enableHoglins || enablePiglins || enableZombifiedPiglinLook || enablePhantoms || enableWardens || enableBreezes || enableEndermite || enableBogged || enableDrowned || enableGuardians || enableStray || enableHusk || hasRaiders || enableCamels || enableParched;
+		needsModernTextures = enableCopperGolems || enableAllays || enableArmadillos || enableCats || hasLlamas || enableParrots || enableGoats || enablePandas || enablePolarBears || enableTurtles || enableFrogs || enableFish || enableAxolotls || enableDolphins || enableNautilus || enableGlowSquids || enableBabySquids || enableSniffers || enableHappyGhasts || enableCreakings || enableStriders || enableHoglins || enablePiglins || enableZombifiedPiglinLook || enablePhantoms || enableWardens || enableBreezes || enableEndermite || enableBogged || enableDrowned || enableGuardians || enableStray || enableHusk || hasRaiders || enableCamels || enableParched;
 	}
 
 }

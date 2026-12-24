@@ -44,6 +44,7 @@ import ganymedes01.etfuturum.core.utils.Logger;
 import ganymedes01.etfuturum.core.utils.RandomXoshiro256StarStar;
 import ganymedes01.etfuturum.core.utils.Utils;
 import ganymedes01.etfuturum.elytra.IElytraPlayer;
+import ganymedes01.etfuturum.entities.EntityAbstractNautilus;
 import ganymedes01.etfuturum.entities.EntityBee;
 import ganymedes01.etfuturum.entities.EntityLlama;
 import ganymedes01.etfuturum.entities.EntityNewBoatWithChest;
@@ -918,6 +919,9 @@ public class ClientEventHandler {
 		} else if (event.gui instanceof GuiInventory && mc.thePlayer != null && mc.thePlayer.ridingEntity instanceof EntityLlama llama && llama.isTamed()) {
 			event.setCanceled(true);
 			mc.playerController.interactWithEntitySendPacket(mc.thePlayer, llama);
+		} else if (event.gui instanceof GuiInventory && mc.thePlayer != null && mc.thePlayer.ridingEntity instanceof EntityAbstractNautilus nautilus && nautilus.isTamed()) {
+			event.setCanceled(true);
+			mc.playerController.interactWithEntitySendPacket(mc.thePlayer, nautilus);
 		} else if (ConfigBlocksItems.enableNewBoats && event.gui instanceof GuiInventory) {
 			if (mc.thePlayer.ridingEntity instanceof EntityNewBoatWithChest) {
 				event.setCanceled(true);
