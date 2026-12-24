@@ -1,0 +1,31 @@
+# Icons of effects that are replaced with the ones of a newer Minecraft version (Reference.MODERN_TEXTURES_VERSION).
+# Read by ModernBlockTexturesResourcePack, in the format explained in modern_block_textures.txt. Names without a
+# folder are relative to textures/mob_effect.
+#
+# 1.7.10 has the icons in the texture of the inventory, which the beacon uses too. They are put over it:
+#   <1.7.10 name> += <new name> at=X,Y    replace a part of the 1.7.10 texture, starting at that pixel
+
+# Health boost uses the icon of absorption in 1.7.10
+gui/container/inventory += speed at=0,198
+gui/container/inventory += slowness at=18,198
+gui/container/inventory += haste at=36,198
+gui/container/inventory += mining_fatigue at=54,198
+gui/container/inventory += strength at=72,198
+gui/container/inventory += weakness at=90,198
+gui/container/inventory += poison at=108,198
+gui/container/inventory += regeneration at=126,198
+gui/container/inventory += invisibility at=0,216
+gui/container/inventory += hunger at=18,216
+gui/container/inventory += jump_boost at=36,216
+gui/container/inventory += nausea at=54,216
+gui/container/inventory += night_vision at=72,216
+gui/container/inventory += blindness at=90,216
+gui/container/inventory += resistance at=108,216
+gui/container/inventory += fire_resistance at=126,216
+gui/container/inventory += water_breathing at=0,234
+gui/container/inventory += wither at=18,234
+gui/container/inventory += absorption at=36,234
+
+# Effects of this mod
+bad_omen = bad_omen
+levitation = levitation
