@@ -82,6 +82,9 @@ public class ConfigEntities extends ConfigBase {
 	public static boolean hasRaiders;
 	/** Also if only the llamas of wandering traders exist. */
 	public static boolean hasLlamas;
+	public static boolean enableCowVariants;
+	public static boolean enablePigVariants;
+	public static boolean enableChickenVariants;
 	public static boolean needsModernTextures;
 
 	static final String catHostile = "hostile";
@@ -118,6 +121,10 @@ public class ConfigEntities extends ConfigBase {
 		//passive
 		enableRabbit = getBoolean("enableRabbits", catPassive, true, "");
 		enableBrownMooshroom = getBoolean("enableBrownMooshroom", catPassive, true, "Brown mooshroom variant, the red mooshrooms turn into then when they are hit by lightning.");
+		String variants = " with the models of newer versions, also for their babies. New ones look like the place where they spawn or like one of their parents, those that are already in a world stay normal. Animals of other mods don't change.";
+		enableCowVariants = getBoolean("enableCowVariants", catPassive, true, "Warm, cold and normal cows," + variants);
+		enablePigVariants = getBoolean("enablePigVariants", catPassive, true, "Warm, cold and normal pigs," + variants);
+		enableChickenVariants = getBoolean("enableChickenVariants", catPassive, true, "Warm, cold and normal chickens," + variants + " Warm ones lay brown eggs and cold ones lay blue eggs, whose chicks look like them.");
 		enableFoxes = getBoolean("enableFoxes", catPassive, true, "");
 		enableTurtles = getBoolean("enableTurtles", catPassive, true, "Also enables turtle scutes and turtle shells. They spawn on beaches, eat seagrass and lay turtle eggs, so those blocks have to be enabled as well for that.");
 		enableFrogs = getBoolean("enableFrogs", catPassive, true, "Also enables tadpoles and the bucket of tadpole. Frogs spawn in swamps, lay frogspawn, and magma cubes drop a froglight when a frog eats them, so those blocks have to be enabled as well for that.");
@@ -193,7 +200,7 @@ public class ConfigEntities extends ConfigBase {
 
 		hasLlamas = enableLlamas || enableWanderingTraders;
 		hasRaiders = enableVindicators || enablePillagers || enableRavagers || enableEvokers || enableIllusioners;
-		needsModernTextures = enableCopperGolems || enableAllays || enableArmadillos || enableCats || hasLlamas || enableParrots || enableGoats || enablePandas || enablePolarBears || enableTurtles || enableFrogs || enableFish || enableAxolotls || enableDolphins || enableNautilus || enableGlowSquids || enableBabySquids || enableSniffers || enableHappyGhasts || enableCreakings || enableStriders || enableHoglins || enablePiglins || enableZombifiedPiglinLook || enablePhantoms || enableWardens || enableBreezes || enableEndermite || enableBogged || enableDrowned || enableGuardians || enableStray || enableHusk || hasRaiders || enableCamels || enableParched;
+		needsModernTextures = enableCowVariants || enablePigVariants || enableChickenVariants || enableCopperGolems || enableAllays || enableArmadillos || enableCats || hasLlamas || enableParrots || enableGoats || enablePandas || enablePolarBears || enableTurtles || enableFrogs || enableFish || enableAxolotls || enableDolphins || enableNautilus || enableGlowSquids || enableBabySquids || enableSniffers || enableHappyGhasts || enableCreakings || enableStriders || enableHoglins || enablePiglins || enableZombifiedPiglinLook || enablePhantoms || enableWardens || enableBreezes || enableEndermite || enableBogged || enableDrowned || enableGuardians || enableStray || enableHusk || hasRaiders || enableCamels || enableParched;
 	}
 
 }

@@ -28,6 +28,7 @@ import ganymedes01.etfuturum.configuration.configs.ConfigEntities;
 import ganymedes01.etfuturum.configuration.configs.ConfigMixins;
 import ganymedes01.etfuturum.configuration.configs.ConfigTweaks;
 import ganymedes01.etfuturum.configuration.configs.ConfigWorld;
+import ganymedes01.etfuturum.core.handlers.AnimalVariantEvents;
 import ganymedes01.etfuturum.core.handlers.EntityEventHandler;
 import ganymedes01.etfuturum.core.handlers.FallImpulseHandler;
 import ganymedes01.etfuturum.core.handlers.MaceEventHandler;
@@ -122,6 +123,7 @@ import ganymedes01.etfuturum.entities.EntityEvokerFangs;
 import ganymedes01.etfuturum.entities.EntityIllusioner;
 import ganymedes01.etfuturum.entities.EntityMobSeat;
 import ganymedes01.etfuturum.entities.EntityParched;
+import ganymedes01.etfuturum.entities.EntityVariantEgg;
 import ganymedes01.etfuturum.entities.EntityVex;
 import ganymedes01.etfuturum.entities.EntityWarden;
 import ganymedes01.etfuturum.entities.EntityWanderingTrader;
@@ -271,6 +273,8 @@ public class CommonProxy implements IGuiHandler {
 		if (ConfigEntities.enableArmadillos) {
 			MinecraftForge.EVENT_BUS.register(WolfArmorHandler.INSTANCE);
 		}
+
+		MinecraftForge.EVENT_BUS.register(AnimalVariantEvents.INSTANCE);
 
 		if (ConfigEntities.enableParrots) {
 			FMLCommonHandler.instance().bus().register(ParrotShoulderHandler.INSTANCE);
@@ -604,6 +608,10 @@ public class CommonProxy implements IGuiHandler {
 			EntityRegistry.addSpawn(EntityCamel.class, 1, 1, 1, EnumCreatureType.creature, getDeserts());
 			ModEntityList.registerEntity(EntityCamelHusk.class, "camel_husk", 84, EtFuturum.instance, 160, 3, true, 0x988457, 0x5F4A2E);
 			FMLCommonHandler.instance().bus().register(CamelSpawner.INSTANCE);
+		}
+
+		if (ConfigEntities.enableChickenVariants) {
+			ModEntityList.registerEntity(EntityVariantEgg.class, "variant_egg", 56, EtFuturum.instance, 64, 10, true);
 		}
 
 		if (ConfigEntities.enableSkeletonHorseTraps || ConfigEntities.enableZombieHorses) {

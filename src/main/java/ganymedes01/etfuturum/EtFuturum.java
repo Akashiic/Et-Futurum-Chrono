@@ -74,6 +74,8 @@ import ganymedes01.etfuturum.entities.PiglinItems;
 import ganymedes01.etfuturum.items.ItemWoodSign;
 import ganymedes01.etfuturum.lib.Reference;
 
+import ganymedes01.etfuturum.network.AnimalVariantHandler;
+import ganymedes01.etfuturum.network.AnimalVariantMessage;
 import ganymedes01.etfuturum.network.ArmourStandInteractHandler;
 import ganymedes01.etfuturum.network.ArmourStandInteractMessage;
 import ganymedes01.etfuturum.network.AttackYawHandler;
@@ -358,6 +360,7 @@ public class EtFuturum {
 		networkWrapper.registerMessage(SonicBoomHandler.class, SonicBoomMessage.class, 16, Side.CLIENT);
 		networkWrapper.registerMessage(SpinAttackHandler.class, SpinAttackMessage.class, 20, Side.CLIENT);
 		networkWrapper.registerMessage(ElderGuardianCurseHandler.class, ElderGuardianCurseMessage.class, 21, Side.CLIENT);
+		networkWrapper.registerMessage(AnimalVariantHandler.class, AnimalVariantMessage.class, 40, Side.CLIENT);
 		networkWrapper.registerMessage(WindBurstHandler.class, WindBurstMessage.class, 30, Side.CLIENT);
 		networkWrapper.registerMessage(SmashHandler.class, SmashMessage.class, 31, Side.CLIENT);
 

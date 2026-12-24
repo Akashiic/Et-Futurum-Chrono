@@ -548,6 +548,11 @@ public class ModRecipes {
 		addShapedRecipe(ModBlocks.LODESTONE.newItemStack(), "xxx", "xix", "xxx", 'x', new ItemStack(Blocks.stonebrick, 1, 3), 'i', "ingotIron");
 		addShapelessRecipe(new ItemStack(Items.pumpkin_seeds, 4), ModBlocks.PUMPKIN.newItemStack());
 		addShapelessRecipe(new ItemStack(Items.pumpkin_pie), ModBlocks.PUMPKIN.newItemStack(), Items.sugar, Items.egg);
+		for (ModItems egg : new ModItems[]{ModItems.BROWN_EGG, ModItems.BLUE_EGG}) {
+			addShapedRecipe(new ItemStack(Items.cake), "MMM", "SES", "WWW", 'M', Items.milk_bucket, 'S', Items.sugar, 'E', egg.newItemStack(), 'W', Items.wheat);
+			addShapelessRecipe(new ItemStack(Items.pumpkin_pie), Blocks.pumpkin, Items.sugar, egg.newItemStack());
+			addShapelessRecipe(new ItemStack(Items.pumpkin_pie), ModBlocks.PUMPKIN.newItemStack(), Items.sugar, egg.newItemStack());
+		}
 
 		addPlantAndCaveRecipes();
 	}

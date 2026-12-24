@@ -288,3 +288,25 @@ particles/gust_11 = particle/gust_11
 entity/breeze = entity/breeze/breeze
 entity/breeze_eyes = entity/breeze/breeze_eyes
 entity/breeze_wind = entity/breeze/breeze_wind
+
+# Animals that Minecraft already had
+entity/cow_temperate = entity/cow/cow_temperate
+entity/cow_temperate_baby = entity/cow/cow_temperate_baby
+entity/cow_warm = entity/cow/cow_warm
+entity/cow_warm_baby = entity/cow/cow_warm_baby
+entity/cow_cold = entity/cow/cow_cold
+entity/cow_cold_baby = entity/cow/cow_cold_baby
+entity/pig_temperate = entity/pig/pig_temperate
+entity/pig_temperate_baby = entity/pig/pig_temperate_baby
+entity/pig_warm = entity/pig/pig_warm
+entity/pig_warm_baby = entity/pig/pig_warm_baby
+entity/pig_cold = entity/pig/pig_cold
+entity/pig_cold_baby = entity/pig/pig_cold_baby
+entity/chicken_temperate = entity/chicken/chicken_temperate
+entity/chicken_temperate_baby = entity/chicken/chicken_temperate_baby
+entity/chicken_warm = entity/chicken/chicken_warm
+entity/chicken_warm_baby = entity/chicken/chicken_warm_baby
+entity/chicken_cold = entity/chicken/chicken_cold
+entity/chicken_cold_baby = entity/chicken/chicken_cold_baby
+brown_egg = brown_egg
+blue_egg = blue_egg

@@ -24,8 +24,7 @@ public class TechnobladeCrownRenderer extends RenderPig {
 		if ("Technoblade".equals(p_77032_1_.getCustomNameTag())) {
 			if (p_77032_2_ == 1) {
 				prevRenderPassModel = renderPassModel;
-				renderPassModel = crown;
-				crown.isChild = this.mainModel.isChild;
+				renderPassModel = getCrown(p_77032_1_);
 				this.bindTexture(crownTexture);
 				return 1;
 			}
@@ -34,6 +33,11 @@ public class TechnobladeCrownRenderer extends RenderPig {
 			}
 		}
 		return super.shouldRenderPass(p_77032_1_, p_77032_2_, p_77032_3_);
+	}
+
+	protected ModelBase getCrown(EntityPig pig) {
+		crown.isChild = this.mainModel.isChild;
+		return crown;
 	}
 
 	@Override

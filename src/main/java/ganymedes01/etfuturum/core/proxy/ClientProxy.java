@@ -52,6 +52,10 @@ import ganymedes01.etfuturum.client.renderer.block.BlockStonecutterRenderer;
 import ganymedes01.etfuturum.client.renderer.block.BlockTrapDoorRenderer;
 import ganymedes01.etfuturum.client.renderer.block.BlockWaterPlantRenderer;
 import ganymedes01.etfuturum.client.renderer.GlowOutlineRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.VariantEggRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.PigVariantRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.ChickenVariantRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.CowVariantRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.AllayRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.ArmadilloRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.ArmourStandRenderer;
@@ -228,6 +232,7 @@ import ganymedes01.etfuturum.entities.EntityEvoker;
 import ganymedes01.etfuturum.entities.EntityEvokerFangs;
 import ganymedes01.etfuturum.entities.EntityIllusioner;
 import ganymedes01.etfuturum.entities.EntityParched;
+import ganymedes01.etfuturum.entities.EntityVariantEgg;
 import ganymedes01.etfuturum.entities.EntityVex;
 import ganymedes01.etfuturum.entities.EntityWarden;
 import ganymedes01.etfuturum.entities.EntityWanderingTrader;
@@ -266,6 +271,8 @@ import net.minecraft.client.renderer.texture.TextureManager;
 import net.minecraft.client.renderer.tileentity.TileEntitySpecialRenderer;
 import net.minecraft.client.resources.IReloadableResourceManager;
 import net.minecraft.entity.monster.EntityPigZombie;
+import net.minecraft.entity.passive.EntityChicken;
+import net.minecraft.entity.passive.EntityCow;
 import net.minecraft.entity.passive.EntityPig;
 import net.minecraft.entity.passive.EntitySquid;
 import net.minecraft.entity.player.EntityPlayer;
@@ -526,7 +533,14 @@ public class ClientProxy extends CommonProxy {
 
 		RenderingRegistry.registerEntityRenderingHandler(EntityGuardian.class, new GuardianRenderer());
 		RenderingRegistry.registerEntityRenderingHandler(EntityElderGuardian.class, new ElderGuardianRenderer());
-		RenderingRegistry.registerEntityRenderingHandler(EntityPig.class, new TechnobladeCrownRenderer());
+		RenderingRegistry.registerEntityRenderingHandler(EntityPig.class, ConfigEntities.enablePigVariants ? new PigVariantRenderer() : new TechnobladeCrownRenderer());
+		if (ConfigEntities.enableCowVariants) {
+			RenderingRegistry.registerEntityRenderingHandler(EntityCow.class, new CowVariantRenderer());
+		}
+		if (ConfigEntities.enableChickenVariants) {
+			RenderingRegistry.registerEntityRenderingHandler(EntityChicken.class, new ChickenVariantRenderer());
+			RenderingRegistry.registerEntityRenderingHandler(EntityVariantEgg.class, new VariantEggRenderer());
+		}
 
 		RenderingRegistry.registerEntityRenderingHandler(EntityFallingDripstone.class, new FallingDripstoneRenderer());
 
