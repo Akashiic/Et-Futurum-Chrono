@@ -575,7 +575,9 @@ public class ServerEventHandler {
 
 		if (event.source instanceof EntityDamageSourceIndirect dmgSrc) {
 			if (dmgSrc.getSourceOfDamage() instanceof EntityTippedArrow tippedArrow) {
-				if (!tippedArrow.worldObj.isRemote && tippedArrow.hasPotion() && dmgSrc.getEntity() instanceof EntityLivingBase) {
+				if (!tippedArrow.worldObj.isRemote && tippedArrow.hasPotion()) {
+					//Dispensers and ominous trial spawners also shoot them
+					EntityLivingBase shooter = dmgSrc.getEntity() instanceof EntityLivingBase living ? living : null;
 
 					List<PotionEffect> list = ((ItemArrowTipped) ModItems.TIPPED_ARROW.get()).getEffects(tippedArrow.getArrow());
 					Iterator<PotionEffect> iterator1 = list.iterator();
@@ -585,7 +587,7 @@ public class ServerEventHandler {
 						int i = potioneffect.getPotionID();
 
 						if (Potion.potionTypes[i].isInstant()) {
-							Potion.potionTypes[i].affectEntity((EntityLivingBase) dmgSrc.getEntity(), event.entityLiving, potioneffect.getAmplifier(), 1D);
+							Potion.potionTypes[i].affectEntity(shooter, event.entityLiving, potioneffect.getAmplifier(), 1D);
 						} else {
 							event.entityLiving.addPotionEffect(new PotionEffect(i, potioneffect.getDuration(), potioneffect.getAmplifier()));
 						}

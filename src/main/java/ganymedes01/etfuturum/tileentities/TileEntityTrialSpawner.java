@@ -4,8 +4,10 @@ import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import ganymedes01.etfuturum.blocks.BlockTrialSpawner;
 import ganymedes01.etfuturum.client.particle.CustomParticles;
+import ganymedes01.etfuturum.configuration.configs.ConfigEntities;
 import ganymedes01.etfuturum.core.utils.helpers.EntityIds;
 import ganymedes01.etfuturum.core.utils.helpers.LootCategory;
+import ganymedes01.etfuturum.entities.EntityOminousItemSpawner;
 import ganymedes01.etfuturum.entities.TrialEquipment;
 import ganymedes01.etfuturum.lib.Reference;
 import ganymedes01.etfuturum.potion.ModPotions;
@@ -60,6 +62,11 @@ public class TileEntityTrialSpawner extends TileEntitySynced {
 	private static final int KEY_WEIGHT_OMINOUS = 3;
 	private static final int REWARD_WEIGHT_OMINOUS = 10;
 
+	private static final int ITEM_SPAWNER_INTERVAL = 160;
+	/** Spawners in the same part of the world drop the same items. */
+	private static final int LOOT_REGION_WIDTH = 30;
+	private static final int LOOT_REGION_HEIGHT = 20;
+
 	private static final int EVENT_SPAWN = 1;
 	private static final int EVENT_DETECT = 2;
 	private static final int EVENT_EJECT = 3;
@@ -82,9 +89,13 @@ public class TileEntityTrialSpawner extends TileEntitySynced {
 	private final Set<UUID> mobs = new LinkedHashSet<>();
 	private int spawnedMobs;
 	private long nextSpawnTime;
+	/** While it is active, this is when it can drop the next ominous item. */
 	private long cooldownEnd;
 	/** The loot for all players, or an empty string if it isn't chosen yet. */
 	private String rewardLoot = "";
+
+	/** What falls on players and mobs while it is ominous, each as often as it is likely. */
+	private List<ItemStack> ominousItems;
 
 	private Entity displayEntity;
 	private double spin;
@@ -207,6 +218,9 @@ public class TileEntityTrialSpawner extends TileEntitySynced {
 		}
 		int additionalPlayers = Math.max(0, players.size() - 1);
 		detectPlayers();
+		if (isOminous() && ConfigEntities.enableBreezes && time >= cooldownEnd) {
+			spawnOminousItem(time);
+		}
 		if (spawnedMobs >= MathHelper.floor_float(totalMobs + totalMobsPerPlayer * additionalPlayers)) {
 			if (mobs.isEmpty()) {
 				cooldownEnd = time + cooldownLength;
@@ -386,6 +400,58 @@ public class TileEntityTrialSpawner extends TileEntitySynced {
 		mobs.clear();
 		spawnedMobs = 0;
 		nextSpawnTime = worldObj.getTotalWorldTime() + ticksBetweenSpawn;
+		cooldownEnd = worldObj.getTotalWorldTime() + ITEM_SPAWNER_INTERVAL;
+	}
+
+	private void spawnOminousItem(long time) {
+		if (ominousItems == null) {
+			ominousItems = chooseOminousItems();
+		}
+		Random random = worldObj.rand;
+		List<EntityPlayer> nearbyPlayers = findPlayers(false);
+		nearbyPlayers.removeIf(player -> !players.contains(player.getUniqueID()));
+		if (ominousItems.isEmpty() || nearbyPlayers.isEmpty()) {
+			return;
+		}
+		List<? extends Entity> targets = nearbyPlayers;
+		if (random.nextBoolean()) {
+			targets = getMobsInRange();
+			targets.removeIf(mob -> mob.getDistanceSq(xCoord + 0.5D, yCoord + 0.5D, zCoord + 0.5D) > playerRange * playerRange);
+		}
+		if (targets.isEmpty()) {
+			return;
+		}
+		Entity target = targets.get(random.nextInt(targets.size()));
+		double feet = target.boundingBox.minY;
+		double top = feet + target.height + 2 + random.nextInt(4);
+		MovingObjectPosition hit = worldObj.func_147447_a/*rayTraceBlocks*/(Vec3.createVectorHelper(target.posX, feet, target.posZ), Vec3.createVectorHelper(target.posX, top, target.posZ), false, true, false);
+		int x = MathHelper.floor_double(target.posX);
+		int y = (hit == null ? MathHelper.floor_double(top) : hit.blockY) - 1;
+		int z = MathHelper.floor_double(target.posZ);
+		if (worldObj.getBlock(x, y, z).getCollisionBoundingBoxFromPool(worldObj, x, y, z) != null) {
+			return;
+		}
+		ItemStack item = ominousItems.get(random.nextInt(ominousItems.size())).copy();
+		item.stackSize = 1;
+		worldObj.spawnEntityInWorld(new EntityOminousItemSpawner(worldObj, x + 0.5D, y + 0.5D, z + 0.5D, item));
+		worldObj.playSoundEffect(x + 0.5D, y + 0.5D, z + 0.5D, Reference.MCAssetVer + ":block.trial_spawner.spawn_item_begin", 1, (random.nextFloat() - random.nextFloat()) * 0.2F + 1);
+		cooldownEnd = time + ITEM_SPAWNER_INTERVAL;
+		markDirty();
+	}
+
+	private List<ItemStack> chooseOminousItems() {
+		long region = MathHelper.floor_double((double) xCoord / LOOT_REGION_WIDTH) * 341873128712L + MathHelper.floor_double((double) yCoord / LOOT_REGION_HEIGHT) * 42317861L
+				+ MathHelper.floor_double((double) zCoord / LOOT_REGION_WIDTH) * 132897987541L;
+		Random random = new Random(worldObj.getSeed() + region);
+		List<ItemStack> items = LootCategory.roll(StructureLoot.OMINOUS_TRIAL_POTIONS, random);
+		items.addAll(LootCategory.roll(StructureLoot.OMINOUS_TRIAL_PROJECTILES, random));
+		List<ItemStack> result = new ArrayList<>();
+		for (ItemStack item : items) {
+			for (int i = 0; i < item.stackSize; i++) {
+				result.add(item);
+			}
+		}
+		return result;
 	}
 
 	private Entity spawnMob() {

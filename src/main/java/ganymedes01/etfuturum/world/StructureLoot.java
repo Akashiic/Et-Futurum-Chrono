@@ -6,6 +6,7 @@ import ganymedes01.etfuturum.ModItems;
 import ganymedes01.etfuturum.configuration.configs.ConfigBlocksItems;
 import ganymedes01.etfuturum.core.utils.helpers.LootCategory;
 import ganymedes01.etfuturum.items.ItemPotterySherd;
+import ganymedes01.etfuturum.potion.ModPotions;
 import net.minecraft.enchantment.Enchantment;
 import net.minecraft.enchantment.EnchantmentData;
 import net.minecraft.enchantment.EnchantmentHelper;
@@ -14,6 +15,10 @@ import net.minecraft.init.Items;
 import net.minecraft.inventory.IInventory;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.nbt.NBTTagList;
+import net.minecraft.potion.Potion;
+import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.MathHelper;
 import net.minecraft.util.WeightedRandomChestContent;
 import net.minecraftforge.common.ChestGenHooks;
@@ -41,6 +46,10 @@ public final class StructureLoot {
 	public static final String TRIAL_CONSUMABLES = TRIAL_SPAWNER + "consumables";
 	public static final String OMINOUS_TRIAL_KEY = TRIAL_SPAWNER + "ominous_key";
 	public static final String OMINOUS_TRIAL_CONSUMABLES = TRIAL_SPAWNER + "ominous_consumables";
+
+	/** The items that fall on players and mobs near an ominous spawner. */
+	public static final String OMINOUS_TRIAL_POTIONS = TRIAL_SPAWNER + "ominous_potions";
+	public static final String OMINOUS_TRIAL_PROJECTILES = TRIAL_SPAWNER + "ominous_projectiles";
 
 	private static final String VAULT = "etfuturum:vault/";
 	private static final String VAULT_OMINOUS = "etfuturum:ominous_vault/";
@@ -119,6 +128,34 @@ public final class StructureLoot {
 		add(OMINOUS_TRIAL_CONSUMABLES, new ItemStack(Items.golden_carrot), 1, 2, 2);
 		add(OMINOUS_TRIAL_CONSUMABLES, new ItemStack(Items.potionitem, 1, 8193), 1, 1, 1); //Regeneration
 		add(OMINOUS_TRIAL_CONSUMABLES, new ItemStack(Items.potionitem, 1, 8201), 1, 1, 1); //Strength
+
+		if (ModItems.LINGERING_POTION.isEnabled()) {
+			add(OMINOUS_TRIAL_POTIONS, ModItems.LINGERING_POTION.newItemStack(1, 8201), 1, 1, 1); //Strength
+			add(OMINOUS_TRIAL_POTIONS, ModItems.LINGERING_POTION.newItemStack(1, 8194), 1, 1, 1); //Swiftness
+			if (ModPotions.slowFalling != null) {
+				add(OMINOUS_TRIAL_POTIONS, ModItems.LINGERING_POTION.newItemStack(1, 8199), 1, 1, 1); //Slow falling
+			}
+		}
+		add(OMINOUS_TRIAL_PROJECTILES, new ItemStack(Items.arrow), 1, 1, 1);
+		if (ModItems.TIPPED_ARROW.isEnabled()) {
+			add(OMINOUS_TRIAL_PROJECTILES, ModItems.TIPPED_ARROW.newItemStack(1, 8196), 1, 1, 1); //Poison
+			add(OMINOUS_TRIAL_PROJECTILES, getStrongSlownessArrow(), 1, 1, 1);
+		}
+		add(OMINOUS_TRIAL_PROJECTILES, new ItemStack(Items.fire_charge), 1, 3, 1);
+		if (ModItems.WIND_CHARGE.isEnabled()) {
+			add(OMINOUS_TRIAL_PROJECTILES, ModItems.WIND_CHARGE.newItemStack(), 1, 3, 1);
+		}
+	}
+
+	/**
+	 * Potions of this strength don't exist in this version.
+	 */
+	private static ItemStack getStrongSlownessArrow() {
+		ItemStack arrow = ModItems.TIPPED_ARROW.newItemStack(1, 8234);
+		NBTTagList effects = new NBTTagList();
+		effects.appendTag(new PotionEffect(Potion.moveSlowdown.id, 50, 3).writeCustomPotionEffectToNBT(new NBTTagCompound()));
+		arrow.setTagInfo("CustomPotionEffects", effects);
+		return arrow;
 	}
 
 	private static void initVault() {

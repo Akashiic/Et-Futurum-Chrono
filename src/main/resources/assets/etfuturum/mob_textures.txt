@@ -253,6 +253,7 @@ entity/ravager = entity/illager/ravager
 breeze_rod = breeze_rod
 wind_charge = wind_charge
 entity/wind_charge = entity/projectiles/wind_charge
+particles/ominous_spawning = particle/ominous_spawning
 particles/gust_0 = particle/gust_0
 particles/gust_1 = particle/gust_1
 particles/gust_2 = particle/gust_2

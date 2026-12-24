@@ -1248,7 +1248,8 @@ public class EtFuturum {
 		for (String sound : new String[]{"block.creaking_heart.idle", "block.dried_ghast.ambient", "block.dried_ghast.ambient_water", "block.dried_ghast.place_in_water",
 				"block.dried_ghast.transition", "block.frogspawn.hatch", "block.sniffer_egg.crack", "block.sniffer_egg.hatch", "block.trial_spawner.ambient",
 				"block.trial_spawner.ambient_ominous", "block.trial_spawner.close_shutter", "block.trial_spawner.detect_player", "block.trial_spawner.eject_item",
-				"block.trial_spawner.ominous_activate", "block.trial_spawner.open_shutter", "block.trial_spawner.spawn_mob", "block.vault.activate",
+				"block.trial_spawner.ominous_activate", "block.trial_spawner.open_shutter", "block.trial_spawner.about_to_spawn_item",
+				"block.trial_spawner.spawn_item", "block.trial_spawner.spawn_item_begin", "block.trial_spawner.spawn_mob", "block.vault.activate",
 				"block.vault.ambient", "block.vault.close_shutter", "block.vault.deactivate", "block.vault.eject_item", "block.vault.insert_item",
 				"block.vault.insert_item_fail", "block.vault.open_shutter", "block.vault.reject_rewarded_player", "entity.turtle.egg_break",
 				"entity.turtle.egg_crack", "entity.turtle.egg_hatch"}) {

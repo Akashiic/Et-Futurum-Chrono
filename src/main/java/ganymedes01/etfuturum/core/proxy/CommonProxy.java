@@ -86,6 +86,7 @@ import ganymedes01.etfuturum.entities.EntityCat;
 import ganymedes01.etfuturum.entities.EntityGoat;
 import ganymedes01.etfuturum.entities.EntityLlama;
 import ganymedes01.etfuturum.entities.EntityLlamaSpit;
+import ganymedes01.etfuturum.entities.EntityOminousItemSpawner;
 import ganymedes01.etfuturum.entities.EntityPanda;
 import ganymedes01.etfuturum.entities.EntityParrot;
 import ganymedes01.etfuturum.entities.EntityPhantom;
@@ -694,6 +695,9 @@ public class CommonProxy implements IGuiHandler {
 			ModEntityList.registerEntity(EntityWindCharge.class, "wind_charge", 88, EtFuturum.instance, 64, 10, true);
 			ModEntityList.registerEntity(EntityBreezeWindCharge.class, "breeze_wind_charge", 89, EtFuturum.instance, 64, 10, true);
 			ModEntityList.registerEntity(EntityBreeze.class, "breeze", 90, EtFuturum.instance, 160, 3, true, 0xAF94DF, 0x9166DF);
+			if (ModBlocks.TRIAL_SPAWNER.isEnabled()) {
+				ModEntityList.registerEntity(EntityOminousItemSpawner.class, "ominous_item_spawner", 91, EtFuturum.instance, 128, 20, false);
+			}
 		}
 
 		if (ConfigEntities.enableEvokers) {

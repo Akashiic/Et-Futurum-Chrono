@@ -205,6 +205,10 @@ public class CustomParticles {
 		return spawnParticle(world, particle);
 	}
 
+	public static EntityFX spawnOminousTrail(World world, double x, double y, double z, double offsetX, double offsetY, double offsetZ) {
+		return spawnParticle(world, new OminousTrailFX(world, x, y, z, offsetX, offsetY, offsetZ));
+	}
+
 	public static EntityFX spawnElectricSpark(World world, double x, double y, double z, double mX, double mY, double mZ) {
 		EntityFX particle = new AnimatedFX(world, x, y, z, mX, mY, mZ, 2 + rand.nextInt(6), 0.75F, "textures/particle/spark.png", 8);
 		particle.setRBGColorF(1.0F, 0.9F, 1.0F);
