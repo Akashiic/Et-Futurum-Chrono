@@ -76,6 +76,7 @@ import ganymedes01.etfuturum.entities.LavaSpawner;
 import ganymedes01.etfuturum.entities.WaterSpawner;
 import ganymedes01.etfuturum.entities.MobConversion;
 import ganymedes01.etfuturum.entities.ai.EntityAICustomAvoidEntity;
+import ganymedes01.etfuturum.entities.ai.EntityAIAvoidLlama;
 import ganymedes01.etfuturum.entities.ai.EntityAIOpenCustomDoor;
 import ganymedes01.etfuturum.gamerule.DoWeatherCycle;
 import ganymedes01.etfuturum.gamerule.PlayersSleepingPercentage;
@@ -1722,6 +1723,9 @@ public class ServerEventHandler {
 
 	@SubscribeEvent
 	public void spawnEvent(EntityJoinWorldEvent event) {
+		if (ConfigEntities.enableLlamas && event.entity instanceof EntityWolf wolf) {
+			wolf.tasks.addTask(3, new EntityAIAvoidLlama(wolf));
+		}
 		if (event.entity instanceof EntityPig pig) {
 			if (ModItems.BEETROOT.isEnabled()) {
 				pig.tasks.addTask(4, new EntityAITempt(pig, 1.2, ModItems.BEETROOT.get(), false));

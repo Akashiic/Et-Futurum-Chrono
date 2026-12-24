@@ -1362,6 +1362,10 @@ public class EtFuturum {
 				config.addModernSoundEvents("entity.baby_cat.stray_ambient");
 			}
 		}
+		if (ConfigEntities.enableLlamas) {
+			config.addModernSoundEvents("entity.llama.ambient", "entity.llama.angry", "entity.llama.chest", "entity.llama.death", "entity.llama.eat",
+					"entity.llama.hurt", "entity.llama.spit", "entity.llama.step", "entity.llama.swag");
+		}
 		if (ConfigEntities.enableTurtles) {
 			config.addModernSoundEvents("entity.turtle.ambient_land", "entity.turtle.death", "entity.turtle.death_baby", "entity.turtle.hurt", "entity.turtle.hurt_baby",
 					"entity.turtle.lay_egg", "entity.turtle.shamble", "entity.turtle.shamble_baby", "entity.turtle.swim");

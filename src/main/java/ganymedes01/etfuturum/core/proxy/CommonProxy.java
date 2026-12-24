@@ -17,6 +17,7 @@ import ganymedes01.etfuturum.client.gui.inventory.GuiCrafter;
 import ganymedes01.etfuturum.client.gui.inventory.GuiEnchantment;
 import ganymedes01.etfuturum.client.gui.inventory.GuiGrindstone;
 import ganymedes01.etfuturum.client.gui.inventory.GuiLectern;
+import ganymedes01.etfuturum.client.gui.inventory.GuiLlama;
 import ganymedes01.etfuturum.client.gui.inventory.GuiNewBrewingStand;
 import ganymedes01.etfuturum.client.gui.inventory.GuiShulkerBox;
 import ganymedes01.etfuturum.client.gui.inventory.GuiSmithingTable;
@@ -69,6 +70,8 @@ import ganymedes01.etfuturum.entities.EntityNewBoatWithChest;
 import ganymedes01.etfuturum.entities.EntityNewSnowGolem;
 import ganymedes01.etfuturum.entities.EntityCat;
 import ganymedes01.etfuturum.entities.EntityGoat;
+import ganymedes01.etfuturum.entities.EntityLlama;
+import ganymedes01.etfuturum.entities.EntityLlamaSpit;
 import ganymedes01.etfuturum.entities.EntityPanda;
 import ganymedes01.etfuturum.entities.EntityParrot;
 import ganymedes01.etfuturum.entities.EntityPhantom;
@@ -107,6 +110,7 @@ import ganymedes01.etfuturum.inventory.ContainerChestGeneric;
 import ganymedes01.etfuturum.inventory.ContainerCrafter;
 import ganymedes01.etfuturum.inventory.ContainerEnchantment;
 import ganymedes01.etfuturum.inventory.ContainerGrindstone;
+import ganymedes01.etfuturum.inventory.ContainerLlama;
 import ganymedes01.etfuturum.inventory.ContainerNewBrewingStand;
 import ganymedes01.etfuturum.inventory.ContainerSmithingTable;
 import ganymedes01.etfuturum.inventory.ContainerSmoker;
@@ -178,6 +182,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
+import java.util.Objects;
 import java.util.stream.Stream;
 
 public class CommonProxy implements IGuiHandler {
@@ -524,6 +529,13 @@ public class CommonProxy implements IGuiHandler {
 			FMLCommonHandler.instance().bus().register(CatSpawner.INSTANCE);
 		}
 
+		if (ConfigEntities.enableLlamas) {
+			ModEntityList.registerEntity(EntityLlama.class, "llama", 47, EtFuturum.instance, 160, 3, true, 0xC09E7D, 0x995F40);
+			ModEntityList.registerEntity(EntityLlamaSpit.class, "llama_spit", 48, EtFuturum.instance, 64, 10, true);
+			EntityRegistry.addSpawn(EntityLlama.class, 5, 4, 6, EnumCreatureType.creature, withMutations(BiomeGenBase.extremeHills, BiomeGenBase.extremeHillsEdge, BiomeGenBase.extremeHillsPlus));
+			EntityRegistry.addSpawn(EntityLlama.class, 8, 4, 4, EnumCreatureType.creature, withMutations(BiomeGenBase.savannaPlateau));
+		}
+
 		if (ConfigEntities.enableTurtles) {
 			ModEntityList.registerEntity(EntityTurtle.class, "turtle", 23, EtFuturum.instance, 80, 3, true, 0xE7E7E7, 0x00AFAF);
 			BiomeGenBase[] beaches = Arrays.stream(BiomeDictionary.getBiomesForType(Type.BEACH)).filter(biome -> biome.topBlock == Blocks.sand && !biome.getEnableSnow())
@@ -662,6 +674,13 @@ public class CommonProxy implements IGuiHandler {
 	}
 
 
+	/**
+	 * @return These biomes and their rare variants, as far as they exist
+	 */
+	private static BiomeGenBase[] withMutations(BiomeGenBase... biomes) {
+		return Arrays.stream(biomes).flatMap(biome -> Stream.of(biome, BiomeGenBase.getBiomeGenArray()[biome.biomeID + 128])).filter(Objects::nonNull).toArray(BiomeGenBase[]::new);
+	}
+
 	@Override
 	public Object getServerGuiElement(int ID, EntityPlayer player, World world, int x, int y, int z) {
 		return switch (ID) {
@@ -679,6 +698,7 @@ public class CommonProxy implements IGuiHandler {
 					new ContainerChestGeneric(player.inventory, (TileEntityShulkerBox) world.getTileEntity(x, y, z), ((TileEntityShulkerBox) world.getTileEntity(x, y, z)).getRowSize(), ((TileEntityShulkerBox) world.getTileEntity(x, y, z)).getSizeInventory() != 27);
 			case GUIIDs.SMITHING_TABLE -> new ContainerSmithingTable(player.inventory, world);
 			case GUIIDs.GRINDSTONE -> new ContainerGrindstone(player.inventory, world, x, y, z);
+			case GUIIDs.LLAMA -> world.getEntityByID(x) instanceof EntityLlama llama ? new ContainerLlama(player.inventory, llama, y) : null;
 			case GUIIDs.CRAFTER -> new ContainerCrafter(player.inventory, (TileEntityCrafter) world.getTileEntity(x, y, z));
 			default -> null;
 		};
@@ -700,6 +720,7 @@ public class CommonProxy implements IGuiHandler {
 			case GUIIDs.SMITHING_TABLE -> new GuiSmithingTable(new ContainerSmithingTable(player.inventory, world));
 			case GUIIDs.GRINDSTONE -> new GuiGrindstone(new ContainerGrindstone(player.inventory, world, x, y, z));
 			case GUIIDs.LECTERN -> new GuiLectern(player, (TileEntityLectern) world.getTileEntity(x, y, z));
+			case GUIIDs.LLAMA -> world.getEntityByID(x) instanceof EntityLlama llama ? new GuiLlama(new ContainerLlama(player.inventory, llama, y)) : null;
 			case GUIIDs.CRAFTER -> new GuiCrafter(new ContainerCrafter(player.inventory, (TileEntityCrafter) world.getTileEntity(x, y, z)));
 			default -> null;
 		};
