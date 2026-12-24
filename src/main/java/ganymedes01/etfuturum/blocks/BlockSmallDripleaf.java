@@ -6,6 +6,7 @@ import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.client.model.quad.PlantModels;
 import ganymedes01.etfuturum.client.model.quad.QuadModel;
 import ganymedes01.etfuturum.client.sound.ModSounds;
+import ganymedes01.etfuturum.compat.CompatWater;
 import ganymedes01.etfuturum.core.utils.HorizontalFacing;
 import ganymedes01.etfuturum.lib.RenderIDs;
 import net.minecraft.block.Block;
@@ -81,7 +82,7 @@ public class BlockSmallDripleaf extends BlockTallPlant implements IGrowable, ISh
 	public void func_149853_b(World world, Random random, int x, int y, int z) {
 		int meta = world.getBlockMetadata(x, y, z);
 		int lowerY = isUpper(meta) ? y - 1 : y;
-		world.setBlock(x, lowerY + 1, z, Blocks.air, 0, 2);
+		world.setBlock(x, lowerY + 1, z, CompatWater.getBlockLeftBehind(world, x, lowerY + 1, z), 0, 2);
 		((BlockBigDripleaf) ModBlocks.BIG_DRIPLEAF.get()).placeWithRandomHeight(world, random, x, lowerY, z, meta & 3);
 	}
 

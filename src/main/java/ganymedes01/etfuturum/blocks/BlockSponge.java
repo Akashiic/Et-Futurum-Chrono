@@ -4,6 +4,7 @@ import com.google.common.collect.Lists;
 import ganymedes01.etfuturum.EtFuturum;
 import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.client.sound.ModSounds;
+import ganymedes01.etfuturum.compat.CompatWater;
 import ganymedes01.etfuturum.configuration.configs.ConfigSounds;
 import ganymedes01.etfuturum.configuration.configs.ConfigWorld;
 import ganymedes01.etfuturum.core.utils.Utils;
@@ -69,6 +70,14 @@ public class BlockSponge extends BaseSubtypesBlock {
 		}
 	}
 
+	private static boolean removeWater(World world, int x, int y, int z) {
+		if (world.getBlock(x, y, z).getMaterial() == Material.water) {
+			world.setBlockToAir(x, y, z);
+			return true;
+		}
+		return CompatWater.isWaterlogged(world, x, y, z) && CompatWater.removeWater(world, x, y, z);
+	}
+
 	private boolean absorb(World world, int x, int y, int z) {
 		LinkedList<Tuple> linkedlist = Lists.newLinkedList();
 		ArrayList<WorldCoord> arraylist = Lists.newArrayList();
@@ -84,8 +93,7 @@ public class BlockSponge extends BaseSubtypesBlock {
 			for (ForgeDirection dir : ForgeDirection.VALID_DIRECTIONS) {
 				WorldCoord blockpos2 = blockpos1.add(dir);
 
-				if (world.getBlock(blockpos2.x, blockpos2.y, blockpos2.z).getMaterial() == Material.water) {
-					world.setBlockToAir(blockpos2.x, blockpos2.y, blockpos2.z);
+				if (removeWater(world, blockpos2.x, blockpos2.y, blockpos2.z)) {
 					arraylist.add(blockpos2);
 					i++;
 					if (j < 6)

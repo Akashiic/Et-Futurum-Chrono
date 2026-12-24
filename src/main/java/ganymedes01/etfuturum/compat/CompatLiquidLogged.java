@@ -26,6 +26,15 @@ public final class CompatLiquidLogged {
 		}
 	}
 
+	public static boolean removeWater(World world, int x, int y, int z) {
+		if (!isWaterlogged(world, x, y, z)) {
+			return false;
+		}
+		// What setFluid returns does not tell if the fluid was removed
+		LiquidLoggedAPI.setFluid(world, x, y, z, null);
+		return !isWaterlogged(world, x, y, z);
+	}
+
 	public static boolean isWaterlogged(IBlockAccess world, int x, int y, int z) {
 		return LiquidLoggedAPI.getFluid(world, x, y, z) == FluidRegistry.WATER;
 	}
