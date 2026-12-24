@@ -40,6 +40,7 @@ import ganymedes01.etfuturum.items.ItemGlowBerries;
 import ganymedes01.etfuturum.items.ItemHarness;
 import ganymedes01.etfuturum.items.ItemHoneyBottle;
 import ganymedes01.etfuturum.items.ItemLingeringPotion;
+import ganymedes01.etfuturum.items.ItemMace;
 import ganymedes01.etfuturum.items.ItemMobBucket;
 import ganymedes01.etfuturum.items.ItemNetheriteIngot;
 import ganymedes01.etfuturum.items.ItemNewBoat;
@@ -233,6 +234,7 @@ public enum ModItems {
 	BRUSH(ConfigBlocksItems.enableSuspiciousBlocks, new ItemBrush()),
 	CROSSBOW(ConfigBlocksItems.enableCrossbow, new ItemCrossbow()),
 	TRIDENT(ConfigBlocksItems.enableTrident, new ItemTrident()),
+	MACE(ConfigBlocksItems.enableMace, new ItemMace()),
 	TRIAL_KEY(ConfigBlocksItems.enableTrialChamberBlocks, new BaseItem("trial_key")),
 	OMINOUS_TRIAL_KEY(ConfigBlocksItems.enableTrialChamberBlocks, new BaseItem("ominous_trial_key")),
 	OMINOUS_BOTTLE(ConfigBlocksItems.enableTrialChamberBlocks, new ItemOminousBottle()),

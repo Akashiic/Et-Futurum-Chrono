@@ -16,6 +16,9 @@ public class ConfigEnchantsPotions extends ConfigBase {
 	public static boolean enableRiptide;
 	public static boolean enableChanneling;
 	public static boolean enableImpaling;
+	public static boolean enableDensity;
+	public static boolean enableBreach;
+	public static boolean enableWindBurst;
 	public static int mendingID;
 	public static int frostWalkerID;
 	public static int swiftSneakID;
@@ -26,6 +29,9 @@ public class ConfigEnchantsPotions extends ConfigBase {
 	public static int riptideID;
 	public static int channelingID;
 	public static int impalingID;
+	public static int densityID;
+	public static int breachID;
+	public static int windBurstID;
 	public static int levitationID;
 	public static int conduitPowerID;
 	public static int badOmenID;
@@ -70,6 +76,12 @@ public class ConfigEnchantsPotions extends ConfigBase {
 		channelingID = getInt("channelingID", catEnchants, 208, 0, Short.MAX_VALUE, "");
 		enableImpaling = getBoolean("impaling", catEnchants, true, "Only used if tridents are enabled.");
 		impalingID = getInt("impalingID", catEnchants, 209, 0, Short.MAX_VALUE, "");
+		enableDensity = getBoolean("density", catEnchants, true, "Only used if maces are enabled.");
+		densityID = getInt("densityID", catEnchants, 210, 0, Short.MAX_VALUE, "");
+		enableBreach = getBoolean("breach", catEnchants, true, "Only used if maces are enabled.");
+		breachID = getInt("breachID", catEnchants, 211, 0, Short.MAX_VALUE, "");
+		enableWindBurst = getBoolean("windBurst", catEnchants, true, "Only used if maces are enabled.");
+		windBurstID = getInt("windBurstID", catEnchants, 212, 0, Short.MAX_VALUE, "");
 
 		//potions
 		levitationID = getInt("levitationID", catPotions, 27, 0, Short.MAX_VALUE, "Since this is essential for Shulkers, this is tied to Shulkers being enabled instead of having its own option.");

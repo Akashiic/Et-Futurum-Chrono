@@ -55,6 +55,7 @@ public class ConfigBlocksItems extends ConfigBase {
 	public static boolean enableTippedArrows;
 	public static boolean enableCrossbow;
 	public static boolean enableTrident;
+	public static boolean enableMace;
 	public static boolean enableLingeringPotions;
 	public static boolean enableCryingObsidian;
 	public static boolean enableBrewingStands;
@@ -477,6 +478,7 @@ public class ConfigBlocksItems extends ConfigBase {
 		enableTippedArrows = getBoolean("enableTippedArrows", catItemMisc, true, "");
 		enableCrossbow = getBoolean("enableCrossbow", catItemMisc, true, "It takes arrows from the inventory. To load it with a firework, put this in the offhand (Backhand mod) or in the hotbar slot beside the crossbow. Pillagers use it.");
 		enableTrident = getBoolean("enableTrident", catItemMisc, true, "A weapon that can also be thrown. There is no recipe, only drowned have it.");
+		enableMace = getBoolean("enableMace", catItemMisc, true, "A weapon that does more damage the further its user falls before the hit. It is made of a heavy core and a breeze rod, so the recipe needs breezes and heavy cores.");
 		enableLingeringPotions = getBoolean("enableLingeringPotions", catItemMisc, true, "");
 		enableRawOres = getBoolean("enableRawOres", catItemMisc, true, "If true, vanilla and Et Futurum copper ores will drop raw ore items.");
 
@@ -540,7 +542,7 @@ public class ConfigBlocksItems extends ConfigBase {
 				|| enableCandles || enableHangingSigns || enableShelves || enableBell || enableCampfires || enableChiseledBookshelf || enableCrafter || enableDecoratedPot
 				|| enableMobHeads || enableGrindstone || enableHeavyCore || enableLectern || enablePowderSnow || enableRespawnAnchor || enableScaffolding || enableStrawBed
 				|| enableCorals || enableKelp || enableSeagrass || enableSeaPickle || enableConduit
-				|| enableFrogspawn || enableDriedGhast || enableSnifferEgg || enableTurtleEgg || enableSuspiciousBlocks || enableCrossbow || enableTrident || enableCreakingHeart || enableTrialChamberBlocks
+				|| enableFrogspawn || enableDriedGhast || enableSnifferEgg || enableTurtleEgg || enableSuspiciousBlocks || enableCrossbow || enableTrident || enableMace || enableCreakingHeart || enableTrialChamberBlocks
 				|| enableNewCommandBlocks || enableStructureBlocks || enableTestBlocks
 				|| enableBounce || enableFlurry;
 	}

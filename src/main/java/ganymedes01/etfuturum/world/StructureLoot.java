@@ -1,10 +1,13 @@
 package ganymedes01.etfuturum.world;
 
 import ganymedes01.etfuturum.ModBlocks;
+import ganymedes01.etfuturum.ModEnchantments;
 import ganymedes01.etfuturum.ModItems;
 import ganymedes01.etfuturum.configuration.configs.ConfigBlocksItems;
 import ganymedes01.etfuturum.core.utils.helpers.LootCategory;
 import ganymedes01.etfuturum.items.ItemPotterySherd;
+import net.minecraft.enchantment.Enchantment;
+import net.minecraft.enchantment.EnchantmentData;
 import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
@@ -173,7 +176,16 @@ public final class StructureLoot {
 		add(rare, new ItemStack(Items.golden_apple), 1, 1, 3);
 		addEnchanted(rare, Items.diamond_axe, 10, 20, 3);
 		addEnchanted(rare, Items.diamond_chestplate, 10, 20, 3);
-		addEnchanted(rare, Items.book, 10, 20, 6);
+		addEnchanted(rare, Items.book, 10, 20, ModItems.MACE.isEnabled() ? 2 : 6);
+		if (ModEnchantments.density != null) {
+			addContent(rare, new BookContent(ModEnchantments.density, ModEnchantments.density.getMaxLevel(), 1));
+		}
+		if (ModEnchantments.breach != null) {
+			addContent(rare, new BookContent(ModEnchantments.breach, ModEnchantments.breach.getMaxLevel(), 1));
+		}
+		if (ModEnchantments.windBurst != null) {
+			addContent(rare, new BookContent(ModEnchantments.windBurst, 1, 2));
+		}
 		add(rare, new ItemStack(Blocks.diamond_block), 1, 1, 1);
 
 		String unique = VAULT_OMINOUS + UNIQUE;
@@ -257,6 +269,27 @@ public final class StructureLoot {
 				stacks[i] = EnchantmentHelper.addRandomEnchantment(random, stacks[i], MathHelper.getRandomIntegerInRange(random, minLevel, maxLevel));
 			}
 			return stacks;
+		}
+	}
+
+	/**
+	 * A book with a random level of one enchantment.
+	 */
+	private static class BookContent extends WeightedRandomChestContent {
+
+		private final Enchantment enchantment;
+		private final int maxLevel;
+
+		private BookContent(Enchantment enchantment, int maxLevel, int weight) {
+			//Forge gives entries for enchanted books a random enchantment
+			super(new ItemStack(Items.book), 1, 1, weight);
+			this.enchantment = enchantment;
+			this.maxLevel = maxLevel;
+		}
+
+		@Override
+		protected ItemStack[] generateChestContent(Random random, IInventory inventory) {
+			return new ItemStack[]{Items.enchanted_book.getEnchantedItemStack(new EnchantmentData(enchantment, 1 + random.nextInt(maxLevel)))};
 		}
 	}
 }

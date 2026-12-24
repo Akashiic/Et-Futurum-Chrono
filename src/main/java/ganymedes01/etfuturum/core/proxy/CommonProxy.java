@@ -29,6 +29,7 @@ import ganymedes01.etfuturum.configuration.configs.ConfigTweaks;
 import ganymedes01.etfuturum.configuration.configs.ConfigWorld;
 import ganymedes01.etfuturum.core.handlers.EntityEventHandler;
 import ganymedes01.etfuturum.core.handlers.FallImpulseHandler;
+import ganymedes01.etfuturum.core.handlers.MaceEventHandler;
 import ganymedes01.etfuturum.core.handlers.FishSpawnHandler;
 import ganymedes01.etfuturum.core.handlers.GoldenDandelionHandler;
 import ganymedes01.etfuturum.core.handlers.MobSoundHandler;
@@ -249,7 +250,10 @@ public class CommonProxy implements IGuiHandler {
 			FMLCommonHandler.instance().bus().register(TridentEventHandler.INSTANCE);
 			MinecraftForge.EVENT_BUS.register(TridentEventHandler.INSTANCE);
 		}
-		if (ConfigEntities.enableBreezes) {
+		if (ModItems.MACE.isEnabled()) {
+			MinecraftForge.EVENT_BUS.register(MaceEventHandler.INSTANCE);
+		}
+		if (ConfigEntities.enableBreezes || ModItems.MACE.isEnabled()) {
 			MinecraftForge.EVENT_BUS.register(FallImpulseHandler.INSTANCE);
 		}
 		if (ConfigEntities.enableArmadillos) {

@@ -656,6 +656,7 @@ items/crossbow_pulling_2 = item/crossbow_pulling_2
 items/crossbow_arrow = item/crossbow_arrow
 items/crossbow_firework = item/crossbow_firework
 items/trident = item/trident
+items/mace = item/mace
 entity/trident = entity/trident/trident
 entity/trident_riptide = entity/trident/trident_riptide
 items/trial_key = item/trial_key

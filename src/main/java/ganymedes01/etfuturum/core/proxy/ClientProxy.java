@@ -119,6 +119,7 @@ import ganymedes01.etfuturum.client.renderer.item.Item3DBedRenderer;
 import ganymedes01.etfuturum.client.renderer.item.ItemBannerRenderer;
 import ganymedes01.etfuturum.client.renderer.item.ItemBowRenderer;
 import ganymedes01.etfuturum.client.renderer.item.ItemCrossbowRenderer;
+import ganymedes01.etfuturum.client.renderer.item.ItemMaceRenderer;
 import ganymedes01.etfuturum.client.renderer.item.ItemShulkerBoxRenderer;
 import ganymedes01.etfuturum.client.renderer.item.ItemSkullRenderer;
 import ganymedes01.etfuturum.client.renderer.item.ItemTridentRenderer;
@@ -312,6 +313,9 @@ public class ClientProxy extends CommonProxy {
 		MinecraftForgeClient.registerItemRenderer(Items.bow, new ItemBowRenderer());
 		if (ModItems.CROSSBOW.isEnabled()) {
 			MinecraftForgeClient.registerItemRenderer(ModItems.CROSSBOW.get(), new ItemCrossbowRenderer());
+		}
+		if (ModItems.MACE.isEnabled()) {
+			MinecraftForgeClient.registerItemRenderer(ModItems.MACE.get(), new ItemMaceRenderer());
 		}
 		if (ModItems.TRIDENT.isEnabled()) {
 			MinecraftForgeClient.registerItemRenderer(ModItems.TRIDENT.get(), new ItemTridentRenderer());

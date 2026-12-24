@@ -95,7 +95,7 @@ public class ItemCrossbowRenderer extends ItemBowRenderer {
 		GL11.glScalef(0.68F, 0.68F, 0.68F);
 	}
 
-	private static void renderIcon(ItemStack stack, IIcon icon) {
+	static void renderIcon(ItemStack stack, IIcon icon) {
 		TextureManager textures = Minecraft.getMinecraft().getTextureManager();
 		ResourceLocation atlas = textures.getResourceLocation(stack.getItemSpriteNumber());
 		textures.bindTexture(atlas);

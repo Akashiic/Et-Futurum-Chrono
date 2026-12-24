@@ -2,6 +2,8 @@ package ganymedes01.etfuturum.client.particle;
 
 import ganymedes01.etfuturum.core.utils.RandomXoshiro256StarStar;
 import ganymedes01.etfuturum.lib.Reference;
+import net.minecraft.block.Block;
+import net.minecraft.block.material.Material;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.particle.EntityCloudFX;
 import net.minecraft.client.particle.EntityFX;
@@ -13,6 +15,8 @@ import net.minecraftforge.common.util.ForgeDirection;
 import java.util.Random;
 
 public class CustomParticles {
+
+	private static final double SMASH_RADIUS = 3.5D;
 
 	protected static Random rand = new RandomXoshiro256StarStar();
 
@@ -300,6 +304,25 @@ public class CustomParticles {
 	 */
 	public static EntityFX spawnGustEmitter(World world, double x, double y, double z, boolean large) {
 		return spawnParticle(world, large ? new GustEmitterFX(world, x, y, z, 3, 7, 0) : new GustEmitterFX(world, x, y, z, 1, 3, 2));
+	}
+
+	/**
+	 * A pillar and a ring of dust above a block.
+	 */
+	public static void spawnSmashDust(World world, int x, int y, int z) {
+		Block block = world.getBlock(x, y, z);
+		int setting = Minecraft.getMinecraft().gameSettings.particleSetting;
+		if (block.getMaterial() == Material.air || setting == 2) {
+			return;
+		}
+		int meta = world.getBlockMetadata(x, y, z);
+		int count = setting == 0 ? 250 : 125;
+		for (int i = 0; i < count * 3; i++) {
+			boolean ring = i >= count;
+			double particleX = x + 0.5D + rand.nextGaussian() / 2 + (ring ? SMASH_RADIUS * Math.cos(i) : 0);
+			double particleZ = z + 0.5D + rand.nextGaussian() / 2 + (ring ? SMASH_RADIUS * Math.sin(i) : 0);
+			spawnParticle(world, new DustPillarFX(world, particleX, y + 1, particleZ, rand.nextGaussian() * (ring ? 0.05D : 0.2D), block, meta));
+		}
 	}
 
 	public static EntityFX spawnGust(World world, double x, double y, double z) {

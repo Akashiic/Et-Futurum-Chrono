@@ -577,6 +577,7 @@ public class ModRecipes {
 		addShapedRecipe(ModBlocks.CREAKING_HEART.newItemStack(), "l", "r", "l", 'l', ModBlocks.PALE_OAK_LOG.newItemStack(), 'r', ModBlocks.RESIN_BLOCK.newItemStack());
 		addShapedRecipe(ModItems.BRUSH.newItemStack(), "f", "c", "s", 'f', Items.feather, 'c', "ingotCopper", 's', "stickWood");
 		addShapedRecipe(ModItems.CROSSBOW.newItemStack(), "#&#", "~$~", " # ", '#', "stickWood", '&', "ingotIron", '~', Items.string, '$', Blocks.tripwire_hook);
+		addShapedRecipe(ModItems.MACE.newItemStack(), "#", "I", '#', ModBlocks.HEAVY_CORE.newItemStack(), 'I', ModItems.BREEZE_ROD.newItemStack());
 		addShapelessRecipe(ModItems.WIND_CHARGE.newItemStack(4), ModItems.BREEZE_ROD.newItemStack());
 		addShapedRecipe(ModItems.TURTLE_HELMET.newItemStack(), "xxx", "x x", 'x', ModItems.TURTLE_SCUTE.newItemStack());
 		if (ConfigExperiments.enableWarpedBlocks) {

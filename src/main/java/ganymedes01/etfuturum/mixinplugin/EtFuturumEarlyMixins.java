@@ -323,6 +323,10 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("darkspawns.MixinEntityMob");
 		}
 
+		if (ConfigBlocksItems.enableMace) {
+			mixins.add("mace.MixinEnchantment");
+		}
+
 		if (side == MixinEnvironment.Side.CLIENT) {
 			if (ConfigMixins.dustUnderFallingBlocks) {
 				mixins.add("blockfallingparticles.client.MixinBlockFalling");

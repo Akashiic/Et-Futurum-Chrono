@@ -6,6 +6,7 @@ import ganymedes01.etfuturum.configuration.configs.ConfigEnchantsPotions;
 import ganymedes01.etfuturum.configuration.configs.ConfigModCompat;
 import ganymedes01.etfuturum.enchantment.CrossbowEnchantment;
 import ganymedes01.etfuturum.enchantment.FrostWalker;
+import ganymedes01.etfuturum.enchantment.MaceEnchantment;
 import ganymedes01.etfuturum.enchantment.Mending;
 import ganymedes01.etfuturum.enchantment.SwiftSneak;
 import ganymedes01.etfuturum.enchantment.TridentEnchantment;
@@ -39,6 +40,9 @@ public class ModEnchantments {
 	public static Enchantment riptide;
 	public static Enchantment channeling;
 	public static Enchantment impaling;
+	public static Enchantment density;
+	public static Enchantment breach;
+	public static Enchantment windBurst;
 
 	private static final Map<EntityLivingBase, double[]> prevMoveCache = new WeakHashMap<>();
 
@@ -66,6 +70,14 @@ public class ModEnchantments {
 				channeling = new TridentEnchantment(ConfigEnchantsPotions.channelingID, "channeling", 1, 1, 25, 0);
 			if (ConfigEnchantsPotions.enableImpaling)
 				impaling = new TridentEnchantment(ConfigEnchantsPotions.impalingID, "impaling", 2, 5, 1, 8);
+		}
+		if (ModItems.MACE.isEnabled()) {
+			if (ConfigEnchantsPotions.enableDensity)
+				density = new MaceEnchantment(ConfigEnchantsPotions.densityID, "density", 5, 5, 5, 8, 20, false);
+			if (ConfigEnchantsPotions.enableBreach)
+				breach = new MaceEnchantment(ConfigEnchantsPotions.breachID, "breach", 2, 4, 15, 9, 50, false);
+			if (ConfigEnchantsPotions.enableWindBurst)
+				windBurst = new MaceEnchantment(ConfigEnchantsPotions.windBurstID, "wind_burst", 2, 3, 15, 9, 50, true);
 		}
 	}
 

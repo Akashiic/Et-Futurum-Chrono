@@ -11,6 +11,9 @@ enchantment.loyalty=Lealdade
 enchantment.riptide=Correnteza
 enchantment.channeling=Condutividade
 enchantment.impaling=Empalamento
+enchantment.density=Densidade
+enchantment.breach=Ruptura
+enchantment.wind_burst=Rajada de Vento
 
 # Containers
 container.etfuturum.banner=Estandarte
@@ -1146,6 +1149,8 @@ death.attack.fireworks=%1$s se foi com um estouro
 death.attack.fireworks.player=%1$s se foi com um estouro enquanto lutava com %2$s
 death.attack.trident=%2$s empalou %1$s
 death.attack.trident.item=%2$s empalou %1$s com %3$s
+death.attack.mace_smash=%2$s esmagou %1$s
+death.attack.mace_smash.item=%2$s esmagou %1$s com %3$s
 death.attack.etfuturum.freeze=%1$s congelou até à morte
 death.attack.etfuturum.freeze.player=%2$s congelou %1$s até à morte
 
@@ -1203,6 +1208,7 @@ item.etfuturum.brush.name=Pincel
 item.etfuturum.crossbow.name=Besta
 item.etfuturum.crossbow.projectile=Projétil:
 item.etfuturum.trident.name=Tridente
+item.etfuturum.mace.name=Maça
 item.etfuturum.trial_key.name=Chave do Desafio
 item.etfuturum.ominous_trial_key.name=Chave Sombria do Desafio
 item.etfuturum.ominous_bottle.name=Frasco Sombrio
@@ -1653,6 +1659,9 @@ entity.etfuturum.breeze_wind_charge.name=Projétil de Vento
 subtitle.entity.breeze.wind_burst=Projétil de Vento estoura
 subtitle.entity.wind_charge.throw=Projétil de Vento voa
 subtitle.entity.wind_charge.wind_burst=Projétil de Vento estoura
+subtitle.item.mace.smash_air=Maça esmaga
+subtitle.item.mace.smash_ground=Maça esmaga
+subtitle.item.mace.smash_ground_heavy=Maça esmaga
 entity.etfuturum.breeze.name=Vórtice
 subtitle.entity.breeze.charge=Vórtice carrega
 subtitle.entity.breeze.death=Vórtice morre
