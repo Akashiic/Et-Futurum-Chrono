@@ -5,6 +5,7 @@ import ganymedes01.etfuturum.entities.ai.EntityAIHoldGround;
 import ganymedes01.etfuturum.entities.ai.EntityAIMeleeAttack;
 import ganymedes01.etfuturum.entities.ai.EntityAIOpenCustomDoor;
 import ganymedes01.etfuturum.lib.Reference;
+import net.minecraft.enchantment.Enchantment;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.SharedMonsterAttributes;
@@ -111,6 +112,13 @@ public class EntityVindicator extends EntityIllager {
 	@Override
 	protected void addEquipment() {
 		setCurrentItemOrArmor(0, new ItemStack(Items.iron_axe));
+	}
+
+	@Override
+	public void enchantForRaid(int stage) {
+		ItemStack axe = new ItemStack(Items.iron_axe);
+		axe.addEnchantment(Enchantment.sharpness, stage == 2 ? 2 : 1);
+		setCurrentItemOrArmor(0, axe);
 	}
 
 	@Override

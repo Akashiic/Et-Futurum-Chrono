@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.entities;
 
+import ganymedes01.etfuturum.entities.dragon.DragonBrain;
 import net.minecraft.entity.boss.EntityDragon;
 import net.minecraft.entity.item.EntityXPOrb;
 import net.minecraft.world.World;
@@ -26,7 +27,7 @@ public class EntityRespawnedDragon extends EntityDragon {
 
 		if (!worldObj.isRemote) {
 			if (deathTicks > 150 && deathTicks % 5 == 0) {
-				i = 1000;
+				i = DragonBrain.get(this) == null ? 1000 : 40;
 
 				while (i > 0) {
 					j = EntityXPOrb.getXPSplit(i);
@@ -43,7 +44,7 @@ public class EntityRespawnedDragon extends EntityDragon {
 		renderYawOffset = rotationYaw += 20.0F;
 
 		if (deathTicks == 200 && !worldObj.isRemote) {
-			i = 2000;
+			i = DragonBrain.get(this) == null ? 2000 : 100;
 
 			while (i > 0) {
 				j = EntityXPOrb.getXPSplit(i);
