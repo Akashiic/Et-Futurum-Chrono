@@ -7,6 +7,7 @@ import ganymedes01.etfuturum.configuration.configs.ConfigEnchantsPotions;
 import ganymedes01.etfuturum.configuration.configs.ConfigEntities;
 import ganymedes01.etfuturum.configuration.configs.ConfigExperiments;
 import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
+import ganymedes01.etfuturum.configuration.configs.ConfigMechanics;
 import ganymedes01.etfuturum.configuration.configs.ConfigMixins;
 import ganymedes01.etfuturum.configuration.configs.ConfigModCompat;
 import ganymedes01.etfuturum.configuration.configs.ConfigSounds;
@@ -38,6 +39,7 @@ public abstract class ConfigBase extends Configuration {
 	public static final ConfigBase BLOCKS_ITEMS = new ConfigBlocksItems(createConfigFile("blocksitems"));
 	public static final ConfigBase ENCHANTS_POTIONS = new ConfigEnchantsPotions(createConfigFile("enchantspotions"));
 	public static final ConfigBase FUNCTIONS = new ConfigFunctions(createConfigFile("functions"));
+	public static final ConfigBase MECHANICS = new ConfigMechanics(createConfigFile("mechanics"));
 	public static final ConfigBase TWEAKS = new ConfigTweaks(createConfigFile("tweaks"));
 	public static final ConfigBase WORLD = new ConfigWorld(createConfigFile("world"));
 	public static final ConfigBase ENTITIES = new ConfigEntities(createConfigFile("entities"));
