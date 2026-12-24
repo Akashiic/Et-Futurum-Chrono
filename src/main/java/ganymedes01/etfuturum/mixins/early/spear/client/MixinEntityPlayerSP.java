@@ -12,7 +12,7 @@ public class MixinEntityPlayerSP {
 	/**
 	 * Who holds a spear forward can run at full speed.
 	 */
-	@ModifyExpressionValue(method = "onLivingUpdate", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/entity/EntityPlayerSP;isUsingItem()Z"))
+	@ModifyExpressionValue(method = {"onLivingUpdate", "localOnLivingUpdate"}, at = @At(value = "INVOKE", target = "Lnet/minecraft/client/entity/EntityPlayerSP;isUsingItem()Z"))
 	private boolean runWithSpear(boolean isUsingItem) {
 		return isUsingItem && !ItemSpear.isSpear(((EntityPlayerSP) (Object) this).getItemInUse());
 	}
