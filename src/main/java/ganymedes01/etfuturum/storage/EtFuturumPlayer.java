@@ -6,6 +6,7 @@ import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.AxisAlignedBB;
+import net.minecraft.util.ChunkCoordinates;
 import net.minecraft.world.World;
 import net.minecraftforge.common.IExtendedEntityProperties;
 import net.minecraftforge.common.util.Constants;
@@ -18,6 +19,8 @@ public final class EtFuturumPlayer implements IExtendedEntityProperties {
 	private static final String TAG_WARDEN_WARNINGS = "WardenWarnings";
 	private static final String TAG_IMPULSE_HEIGHT = "ImpulseHeight";
 	private static final String TAG_IMPULSE_GRACE_END = "ImpulseGraceEnd";
+	private static final String TAG_DEATH_POSITION = "LastDeathPos";
+	private static final String TAG_DEATH_DIMENSION = "LastDeathDimension";
 	private static final String[] TAG_SHOULDER_PARROTS = {"ShoulderParrotLeft", "ShoulderParrotRight"};
 
 	public static final int LEFT_SHOULDER = 0;
@@ -25,12 +28,12 @@ public final class EtFuturumPlayer implements IExtendedEntityProperties {
 	public static final int SHOULDERS = 2;
 	public static final int NO_PARROT = -1;
 
+	private static final int BLOCK_REPEAT_TICKS = 10;
+
 	private int enchantmentSeed = 0;
 	/** In ticks. */
 	private int timeSinceRest;
 	private final WardenWarnings wardenWarnings = new WardenWarnings();
-	/** The world time, it is not saved. */
-	private long goatHornReadyTime;
 	/** The parrots that sit on the player, only on the server. */
 	private final NBTTagCompound[] shoulderParrots = new NBTTagCompound[SHOULDERS];
 	/** When a parrot has sat down, it is not saved. */
@@ -44,12 +47,17 @@ public final class EtFuturumPlayer implements IExtendedEntityProperties {
 	private double spinAttackY;
 	private double spinAttackZ;
 
-	/** The world time, it is not saved. */
-	private long windChargeReadyTime;
 	/** Falls only count below this height, after wind or a mace has thrown the player. */
 	private double impulseHeight = Double.NaN;
 	/** Until this world time the height stays when the player lands. */
 	private long impulseGraceEnd;
+
+	private final ItemCooldowns cooldowns = new ItemCooldowns();
+	/** The world time, it is not saved. */
+	private long lastBlockTime;
+	private float lastBlockedDamage;
+	private ChunkCoordinates deathPosition;
+	private int deathDimension;
 
 	private EtFuturumPlayer() {
 		// NO-OP
@@ -82,6 +90,11 @@ public final class EtFuturumPlayer implements IExtendedEntityProperties {
 			}
 		}
 
+		if (deathPosition != null) {
+			tag.setIntArray(TAG_DEATH_POSITION, new int[]{deathPosition.posX, deathPosition.posY, deathPosition.posZ});
+			tag.setInteger(TAG_DEATH_DIMENSION, deathDimension);
+		}
+
 		if (!tag.hasNoTags()) {
 			compound.setTag(PROPERTIES_NAME, tag);
 		}
@@ -99,6 +112,9 @@ public final class EtFuturumPlayer implements IExtendedEntityProperties {
 		wardenWarnings.read(tag.getCompoundTag(TAG_WARDEN_WARNINGS));
 		impulseHeight = tag.hasKey(TAG_IMPULSE_HEIGHT) ? tag.getDouble(TAG_IMPULSE_HEIGHT) : Double.NaN;
 		impulseGraceEnd = tag.getLong(TAG_IMPULSE_GRACE_END);
+		int[] death = tag.getIntArray(TAG_DEATH_POSITION);
+		deathPosition = death.length == 3 ? new ChunkCoordinates(death[0], death[1], death[2]) : null;
+		deathDimension = tag.getInteger(TAG_DEATH_DIMENSION);
 		for (int i = 0; i < SHOULDERS; i++) {
 			shoulderParrots[i] = tag.hasKey(TAG_SHOULDER_PARROTS[i], Constants.NBT.TAG_COMPOUND) ? (NBTTagCompound) tag.getCompoundTag(TAG_SHOULDER_PARROTS[i]).copy() : null;
 		}
@@ -129,32 +145,44 @@ public final class EtFuturumPlayer implements IExtendedEntityProperties {
 	}
 
 	/**
-	 * @return false if the last goat horn was played too recently
+	 * Many mobs attack in every tick and rely on the time in which players can't be hurt again.
+	 *
+	 * @return If a shield has just stopped an attack that was at least as strong
 	 */
-	public boolean startGoatHornCooldown(long time, int duration) {
-		if (isCoolingDown(goatHornReadyTime, time, duration)) {
-			return false;
+	public boolean hasJustBlocked(long time, float damage) {
+		if (time >= lastBlockTime && time - lastBlockTime < BLOCK_REPEAT_TICKS && damage <= lastBlockedDamage) {
+			return true;
 		}
-		goatHornReadyTime = time + duration;
-		return true;
+		lastBlockTime = time;
+		lastBlockedDamage = damage;
+		return false;
+	}
+
+	public ItemCooldowns getCooldowns() {
+		return cooldowns;
 	}
 
 	/**
-	 * @return false if the last wind charge was thrown too recently
+	 * @return Where the player last died in this dimension, or null. Clients only know this about their own player.
 	 */
-	public boolean startWindChargeCooldown(long time, int duration) {
-		if (isCoolingDown(windChargeReadyTime, time, duration)) {
-			return false;
-		}
-		windChargeReadyTime = time + duration;
-		return true;
+	public ChunkCoordinates getDeathPosition(int dimension) {
+		return dimension == deathDimension ? deathPosition : null;
 	}
 
 	/**
-	 * A time too far ahead comes from another world.
+	 * @return Where the player last died, or null
 	 */
-	private static boolean isCoolingDown(long readyTime, long time, int duration) {
-		return time < readyTime && readyTime - time <= duration;
+	public ChunkCoordinates getDeathPosition() {
+		return deathPosition;
+	}
+
+	public int getDeathDimension() {
+		return deathDimension;
+	}
+
+	public void setDeathPosition(ChunkCoordinates position, int dimension) {
+		deathPosition = position;
+		deathDimension = dimension;
 	}
 
 	public boolean hasFallImpulse() {

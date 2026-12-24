@@ -90,14 +90,20 @@ import ganymedes01.etfuturum.network.BlockEditorUpdateHandler;
 import ganymedes01.etfuturum.network.BlockEditorUpdateMessage;
 import ganymedes01.etfuturum.network.BoatMoveHandler;
 import ganymedes01.etfuturum.network.BoatMoveMessage;
+import ganymedes01.etfuturum.network.BundleSelectHandler;
+import ganymedes01.etfuturum.network.BundleSelectMessage;
 import ganymedes01.etfuturum.network.ChestBoatOpenInventoryHandler;
 import ganymedes01.etfuturum.network.ChestBoatOpenInventoryMessage;
+import ganymedes01.etfuturum.network.DeathPositionHandler;
+import ganymedes01.etfuturum.network.DeathPositionMessage;
 import ganymedes01.etfuturum.network.ElderGuardianCurseHandler;
 import ganymedes01.etfuturum.network.ElderGuardianCurseMessage;
 import ganymedes01.etfuturum.network.HangingSignOpenHandler;
 import ganymedes01.etfuturum.network.HangingSignOpenMessage;
 import ganymedes01.etfuturum.network.HangingSignUpdateHandler;
 import ganymedes01.etfuturum.network.HangingSignUpdateMessage;
+import ganymedes01.etfuturum.network.ItemCooldownHandler;
+import ganymedes01.etfuturum.network.ItemCooldownMessage;
 import ganymedes01.etfuturum.network.LecternHandler;
 import ganymedes01.etfuturum.network.LecternMessage;
 import ganymedes01.etfuturum.network.ShoulderParrotsHandler;
@@ -394,6 +400,9 @@ public class EtFuturum {
 		networkWrapper.registerMessage(WindBurstHandler.class, WindBurstMessage.class, 30, Side.CLIENT);
 		networkWrapper.registerMessage(SmashHandler.class, SmashMessage.class, 31, Side.CLIENT);
 		networkWrapper.registerMessage(SpearJabHandler.class, SpearJabMessage.class, 41, Side.SERVER);
+		networkWrapper.registerMessage(ItemCooldownHandler.class, ItemCooldownMessage.class, 43, Side.CLIENT);
+		networkWrapper.registerMessage(BundleSelectHandler.class, BundleSelectMessage.class, 44, Side.SERVER);
+		networkWrapper.registerMessage(DeathPositionHandler.class, DeathPositionMessage.class, 45, Side.CLIENT);
 		networkWrapper.registerMessage(SpearHitHandler.class, SpearHitMessage.class, 42, Side.CLIENT);
 
 		if (!Reference.SNAPSHOT_BUILD && !Reference.DEV_ENVIRONMENT) {
@@ -1375,6 +1384,15 @@ public class EtFuturum {
 		}
 		if (ConfigBlocksItems.enableLoom) {
 			config.addModernSoundEvents("ui.loom.select_pattern", "ui.loom.take_result");
+		}
+		if (ConfigBlocksItems.enableShield) {
+			config.addModernSoundEvents("item.shield.block", "item.shield.break");
+		}
+		if (ConfigBlocksItems.enableBundles) {
+			config.addModernSoundEvents("item.bundle.drop_contents", "item.bundle.insert", "item.bundle.insert_fail", "item.bundle.remove_one");
+		}
+		if (ConfigBlocksItems.enableSpyglass) {
+			config.addModernSoundEvents("item.spyglass.stop_using", "item.spyglass.use");
 		}
 		if (ConfigBlocksItems.enableLodestoneCompass) {
 			config.addModernSoundEvents("item.lodestone_compass.lock");

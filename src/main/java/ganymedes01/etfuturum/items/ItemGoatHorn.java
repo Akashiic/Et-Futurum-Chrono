@@ -3,7 +3,7 @@ package ganymedes01.etfuturum.items;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import ganymedes01.etfuturum.lib.Reference;
-import ganymedes01.etfuturum.storage.EtFuturumPlayer;
+import ganymedes01.etfuturum.storage.ItemCooldowns;
 import ganymedes01.etfuturum.vibration.VibrationEvent;
 import ganymedes01.etfuturum.vibration.VibrationManager;
 import net.minecraft.creativetab.CreativeTabs;
@@ -42,9 +42,10 @@ public class ItemGoatHorn extends BaseItem {
 
 	@Override
 	public ItemStack onItemRightClick(ItemStack stack, World world, EntityPlayer player) {
-		if (!EtFuturumPlayer.get(player).startGoatHornCooldown(world.getTotalWorldTime(), DURATION)) {
+		if (ItemCooldowns.isActive(player, this)) {
 			return stack;
 		}
+		ItemCooldowns.start(player, this, DURATION);
 		player.setItemInUse(stack, getMaxItemUseDuration(stack));
 		if (!world.isRemote) {
 			world.playSoundAtEntity(player, Reference.MCAssetVer + ":item.goat_horn.sound." + getInstrument(stack), VOLUME, 1);

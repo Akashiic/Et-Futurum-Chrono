@@ -63,6 +63,11 @@ public class ConfigBlocksItems extends ConfigBase {
 	public static boolean enableLodestoneCompass;
 	public static boolean enableBannerPatterns;
 	public static boolean enableSmithingTemplates;
+	public static boolean enableShield;
+	public static boolean enableBundles;
+	public static boolean enableSpyglass;
+	public static boolean enableRecoveryCompass;
+	public static boolean enableDebugStick;
 	public static boolean netheriteNeedsTemplate;
 	public static boolean trimModdedArmor;
 	public static boolean enableCopperEquipment;
@@ -496,6 +501,11 @@ public class ConfigBlocksItems extends ConfigBase {
 		enableLodestoneCompass = getBoolean("enableLodestoneCompass", catItemMisc, true, "Points to the lodestone it was used on, in the same dimension. Requires enableLodestone.");
 		enableBannerPatterns = getBoolean("enableBannerPatterns", catItemMisc, true, "Items for the loom with the patterns that are not in its list. They are not used up. Requires enableBanners and enableLoom.");
 		enableSmithingTemplates = getBoolean("enableSmithingTemplates", catItemMisc, true, "Gives the smithing table a third slot and adds the 18 templates that decorate armor, and the one for netherite. Requires enableSmithingTable.");
+		enableShield = getBoolean("enableShield", catItemMisc, true, "Stops all damage from the front while it is used. It works in the main hand, and in the off hand if a mod like Backhand adds one. Banners can be put on it.");
+		enableBundles = getBoolean("enableBundles", catItemMisc, true, "Bundles in 17 colors hold as many items as one stack, of any kinds. The mouse wheel selects what to take out.");
+		enableSpyglass = getBoolean("enableSpyglass", catItemMisc, true, "Shows what is far away while it is used.");
+		enableRecoveryCompass = getBoolean("enableRecoveryCompass", catItemMisc, true, "Points to where the player last died, in the same dimension. It is made of echo shards, see echoShardChestWeight.");
+		enableDebugStick = getBoolean("enableDebugStick", catItemMisc, true, "Changes the metadata of blocks. It only works for operators in creative mode. Some blocks of other mods may not expect every value.");
 		netheriteNeedsTemplate = getBoolean("netheriteNeedsTemplate", catItemMisc, false, "Upgrading diamond gear to netherite uses up a netherite upgrade template, as in new versions. It is off because the bastions where it is found are not in the mod yet. Requires enableSmithingTemplates.");
 		trimModdedArmor = getBoolean("trimModdedArmor", catItemMisc, false, "Armor of other mods can be decorated with smithing templates too. If it has a model of its own the decoration can look wrong.");
 		enableCopperEquipment = getBoolean("enableCopperEquipment", catItemMisc, true, "Copper tools, weapons and armor, between stone or leather and iron. They are made and repaired with any copper ingot.");
@@ -566,7 +576,7 @@ public class ConfigBlocksItems extends ConfigBase {
 				|| enableCandles || enableHangingSigns || enableShelves || enableBell || enableCampfires || enableChiseledBookshelf || enableCrafter || enableDecoratedPot
 				|| enableMobHeads || enableGrindstone || enableHeavyCore || enableLectern || enablePowderSnow || enableRespawnAnchor || enableScaffolding || enableStrawBed
 				|| enableCorals || enableKelp || enableSeagrass || enableSeaPickle || enableConduit
-				|| enableFrogspawn || enableDriedGhast || enableSnifferEgg || enableTurtleEgg || enableSuspiciousBlocks || enableCrossbow || enableTrident || enableMace || enableSpears || enableLodestoneCompass || enableStonecutter || enableCartographyTable || enableLoom || enableSmithingTemplates || enableCopperEquipment || enableHorseArmors || enableCreakingHeart || enableTrialChamberBlocks
+				|| enableFrogspawn || enableDriedGhast || enableSnifferEgg || enableTurtleEgg || enableSuspiciousBlocks || enableCrossbow || enableTrident || enableMace || enableSpears || enableLodestoneCompass || enableShield || enableBundles || enableSpyglass || enableRecoveryCompass || enableStonecutter || enableCartographyTable || enableLoom || enableSmithingTemplates || enableCopperEquipment || enableHorseArmors || enableCreakingHeart || enableTrialChamberBlocks
 				|| enableNewCommandBlocks || enableStructureBlocks || enableTestBlocks
 				|| enableSpectralArrows || enableGlowItemFrames || enableCushions || enableBounce || enableFlurry;
 	}

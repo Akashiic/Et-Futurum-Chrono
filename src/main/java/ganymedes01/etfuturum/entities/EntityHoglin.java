@@ -41,7 +41,7 @@ import java.util.List;
 /**
  * An animal that attacks players, but not near warped fungi, portals and respawn anchors.
  */
-public class EntityHoglin extends EntityAnimal implements IMob, IHoglin {
+public class EntityHoglin extends EntityAnimal implements IBlockedByShield, IMob, IHoglin {
 
 	private static final int IMMUNE = 16;
 
@@ -286,6 +286,13 @@ public class EntityHoglin extends EntityAnimal implements IMob, IHoglin {
 			attackAnimationTicks = ATTACK_ANIMATION_DURATION;
 		} else {
 			super.handleHealthUpdate(id);
+		}
+	}
+
+	@Override
+	public void onBlocked(EntityPlayer player) {
+		if (!isChild()) {
+			IHoglin.throwTarget(this, player);
 		}
 	}
 

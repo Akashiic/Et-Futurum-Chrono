@@ -108,6 +108,13 @@ public class ItemBlockBanner extends ItemBlock {
 		if (OminousBanner.isOminous(stack)) {
 			return;
 		}
+		addPatternNames(stack, tooltip);
+	}
+
+	/**
+	 * Also for shields.
+	 */
+	public static void addPatternNames(ItemStack stack, List<String> tooltip) {
 		NBTTagCompound nbttagcompound = getSubTag(stack, "BlockEntityTag", false);
 
 		if (nbttagcompound != null && nbttagcompound.hasKey("Patterns")) {

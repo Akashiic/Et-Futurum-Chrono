@@ -42,9 +42,11 @@ import ganymedes01.etfuturum.core.handlers.GoldenDandelionHandler;
 import ganymedes01.etfuturum.core.handlers.MobSoundHandler;
 import ganymedes01.etfuturum.core.handlers.ParrotShoulderHandler;
 import ganymedes01.etfuturum.core.handlers.PiglinEventHandler;
+import ganymedes01.etfuturum.core.handlers.RecoveryCompassHandler;
 import ganymedes01.etfuturum.core.handlers.RespawnEventHandler;
 import ganymedes01.etfuturum.core.handlers.SculkEventHandler;
 import ganymedes01.etfuturum.core.handlers.ServerEventHandler;
+import ganymedes01.etfuturum.core.handlers.ShieldEventHandler;
 import ganymedes01.etfuturum.core.handlers.TotemEventHandler;
 import ganymedes01.etfuturum.core.handlers.TridentEventHandler;
 import ganymedes01.etfuturum.core.handlers.EffectHandler;
@@ -167,6 +169,7 @@ import ganymedes01.etfuturum.inventory.ContainerSmithingTable;
 import ganymedes01.etfuturum.inventory.ContainerSmoker;
 import ganymedes01.etfuturum.inventory.ContainerStonecutter;
 import ganymedes01.etfuturum.lib.GUIIDs;
+import ganymedes01.etfuturum.network.BundleSelectHandler;
 import ganymedes01.etfuturum.spear.SpearCombat;
 import ganymedes01.etfuturum.spectator.SpectatorMode;
 
@@ -290,6 +293,16 @@ public class CommonProxy implements IGuiHandler {
 		}
 		if (ModItems.MACE.isEnabled()) {
 			MinecraftForge.EVENT_BUS.register(MaceEventHandler.INSTANCE);
+		}
+		if (ModItems.SHIELD.isEnabled()) {
+			MinecraftForge.EVENT_BUS.register(ShieldEventHandler.INSTANCE);
+		}
+		if (ModItems.BUNDLE.isEnabled()) {
+			FMLCommonHandler.instance().bus().register(BundleSelectHandler.EVENTS);
+		}
+		if (ModItems.RECOVERY_COMPASS.isEnabled()) {
+			FMLCommonHandler.instance().bus().register(RecoveryCompassHandler.INSTANCE);
+			MinecraftForge.EVENT_BUS.register(RecoveryCompassHandler.INSTANCE);
 		}
 		if (ConfigBlocksItems.enableSpears) {
 			FMLCommonHandler.instance().bus().register(SpearCombat.INSTANCE);
