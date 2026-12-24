@@ -3,13 +3,17 @@ package ganymedes01.etfuturum.network;
 import cpw.mods.fml.common.network.ByteBufUtils;
 import cpw.mods.fml.common.network.simpleimpl.IMessage;
 import ganymedes01.etfuturum.blocks.BlockHangingSign;
-import ganymedes01.etfuturum.tileentities.TileEntityHangingSign;
+import ganymedes01.etfuturum.tileentities.SignContents;
 import io.netty.buffer.ByteBuf;
+import net.minecraft.tileentity.TileEntity;
 
 /**
  * Opens the GUI to edit a sign. It has everything the GUI shows because it can arrive before the sign itself.
  */
 public class HangingSignOpenMessage implements IMessage {
+
+	/** Stands in for the wood of the other signs. */
+	public static final int NOT_HANGING = -1;
 
 	public int x;
 	public int y;
@@ -18,17 +22,17 @@ public class HangingSignOpenMessage implements IMessage {
 	public int wood;
 	public int color;
 	public boolean glowing;
-	public final String[] lines = new String[TileEntityHangingSign.LINES];
+	public final String[] lines = new String[SignContents.LINES];
 
 	public HangingSignOpenMessage() {
 	}
 
-	public HangingSignOpenMessage(TileEntityHangingSign sign, int side) {
-		x = sign.xCoord;
-		y = sign.yCoord;
-		z = sign.zCoord;
+	public HangingSignOpenMessage(TileEntity tile, SignContents sign, int side) {
+		x = tile.xCoord;
+		y = tile.yCoord;
+		z = tile.zCoord;
 		this.side = side;
-		wood = ((BlockHangingSign) sign.getBlockType()).getWood().ordinal();
+		wood = tile.getBlockType() instanceof BlockHangingSign block ? block.getWood().ordinal() : NOT_HANGING;
 		color = sign.getColor(side);
 		glowing = sign.isGlowing(side);
 		System.arraycopy(sign.getText(side), 0, lines, 0, lines.length);

@@ -1,6 +1,7 @@
 package ganymedes01.etfuturum.client.renderer.tileentity;
 
 import ganymedes01.etfuturum.blocks.BlockWoodSign;
+import ganymedes01.etfuturum.ducks.IModernSign;
 import ganymedes01.etfuturum.tileentities.TileEntityWoodSign;
 import net.minecraft.client.gui.FontRenderer;
 import net.minecraft.client.model.ModelSign;
@@ -67,9 +68,14 @@ public class TileEntityWoodSignRenderer extends TileEntitySpecialRenderer {
 		GL11.glTranslatef(0.0F, 0.5F * f1, 0.07F * f1);
 		GL11.glScalef(f3, -f3, f3);
 		GL11.glNormal3f(0.0F, 0.0F, -1.0F * f3);
+		TileEntityWoodSign sign = (TileEntityWoodSign) p_147500_1_;
+		if (sign.lineBeingEdited < 0 && (Object) sign instanceof IModernSign modernSign) {
+			SignTextRenderer.drawBothSides(fontrenderer, modernSign.etfuturum$getContents());
+			GL11.glPopMatrix();
+			return;
+		}
 		GL11.glDepthMask(false);
 		byte b0 = 0;
-		TileEntityWoodSign sign = (TileEntityWoodSign) p_147500_1_;
 		for (int i = 0; i < sign.signText.length; ++i) {
 			String colour = "";
 //          if (signType(sign)) {

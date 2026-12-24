@@ -161,6 +161,8 @@ public class ConfigFunctions extends ConfigBase {
 	public static boolean enableNewTextures;
 	public static boolean enableLangReplacements;
 	public static boolean enableFillCommand;
+	public static boolean enableModernSigns;
+	public static boolean enableSignEditing;
 	public static boolean enableUpdateChecker;
 	public static boolean enableAttackedAtYawFix = true; //Servers should always send the packet, it's up to the client to disable handling of this feature
 	public static boolean enableSubtitles;
@@ -216,6 +218,9 @@ public class ConfigFunctions extends ConfigBase {
 		mobSpawnerEgging = getBoolean("mobSpawnerEgging", catChanges, true, "Click a mob spawner with a vanilla or EFR egg, and it'll change the mob inside. Doesn't support modded eggs.");
 		fireworkRecipeFixes = getBoolean("fireworkRecipeFixes", catChanges, true, "Fixes fireworks not being able to have an extra duration without a star, and they'll output 3 instead of 1. Note: This currently does NOT update NEI, it'll still show the old recipe outputs.");
         petDeathMessages = getBoolean("petDeathMessages", catChanges, true, "Sends a death message to the owner of a tamed mob when the mob dies while the player is online.");
+
+		enableModernSigns = getBoolean("enableModernSigns", catChanges, true, "Signs have text on both sides, which can be dyed, made to glow with a glow ink sac, and protected from changes with wax.");
+		enableSignEditing = getBoolean("enableSignEditing", catChanges, true, "Signs can be edited again by clicking on them. Needs enableModernSigns. Turn it off if clicks on signs do something else on your server and open the text as well.");
 
 		//settings
 		enableNetheriteFlammable = getBoolean("enableNetheriteFlammable", catSettings, false, "Set to true to disable the fireproof item entity Netherite/ancient debris etc uses");

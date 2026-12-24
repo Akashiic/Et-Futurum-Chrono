@@ -382,6 +382,11 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("itemuse.MixinEntityPlayer");
 		}
 
+		if (ConfigFunctions.enableModernSigns) {
+			mixins.add("signs.MixinTileEntitySign");
+			mixins.add("signs.MixinBlockSign");
+		}
+
 		if (ConfigBlocksItems.enableBundles) {
 			mixins.add("bundles.MixinContainer");
 		}
@@ -446,6 +451,10 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 
 			if (ConfigBlocksItems.enableShield || ConfigBlocksItems.enableBundles) {
 				mixins.add("itemuse.client.MixinItemRenderer");
+			}
+
+			if (ConfigFunctions.enableModernSigns) {
+				mixins.add("signs.client.MixinTileEntitySignRenderer");
 			}
 
 			if (ConfigBlocksItems.enableShield) {
