@@ -44,6 +44,7 @@ import ganymedes01.etfuturum.core.handlers.WorldEventHandler;
 import ganymedes01.etfuturum.core.utils.Logger;
 import ganymedes01.etfuturum.core.utils.Utils;
 
+import ganymedes01.etfuturum.entities.EntityAllay;
 import ganymedes01.etfuturum.entities.EntityArmadillo;
 import ganymedes01.etfuturum.entities.EntityArmourStand;
 import ganymedes01.etfuturum.entities.EntityAxolotl;
@@ -223,7 +224,7 @@ public class CommonProxy implements IGuiHandler {
 			MinecraftForge.EVENT_BUS.register(SculkEventHandler.INSTANCE);
 		}
 
-		if (ModBlocks.SCULK_SENSOR.isEnabled() || ConfigEntities.enableWardens) {
+		if (ModBlocks.SCULK_SENSOR.isEnabled() || ConfigEntities.enableWardens || ConfigEntities.enableAllays) {
 			FMLCommonHandler.instance().bus().register(VibrationEventHandler.INSTANCE);
 			MinecraftForge.EVENT_BUS.register(VibrationEventHandler.INSTANCE);
 		}
@@ -619,6 +620,10 @@ public class CommonProxy implements IGuiHandler {
 		if (ConfigEntities.enableAxolotls) {
 			ModEntityList.registerEntity(EntityAxolotl.class, "axolotl", 36, EtFuturum.instance, 80, 3, true, 0xFBC1E3, 0xA62D74);
 			WaterSpawner.register(EntityAxolotl.class, EntityAxolotl::new, 5, 4, 6, 0, 62, true, biome -> true);
+		}
+
+		if (ConfigEntities.enableAllays) {
+			ModEntityList.registerEntity(EntityAllay.class, "allay", 86, EtFuturum.instance, 128, 3, true, 0x00DAFF, 0x00ADFF);
 		}
 
 		if (ConfigEntities.enableArmadillos) {

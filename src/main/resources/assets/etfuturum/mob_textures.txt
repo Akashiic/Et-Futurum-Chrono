@@ -128,6 +128,7 @@ entity/axolotl_cyan_baby = entity/axolotl/axolotl_cyan_baby
 entity/axolotl_blue = entity/axolotl/axolotl_blue
 entity/axolotl_blue_baby = entity/axolotl/axolotl_blue_baby
 axolotl_bucket = axolotl_bucket
+entity/allay = entity/allay/allay
 entity/armadillo = entity/armadillo/armadillo
 entity/armadillo_baby = entity/armadillo/armadillo_baby
 armadillo_scute = armadillo_scute

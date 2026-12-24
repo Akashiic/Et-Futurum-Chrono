@@ -1416,6 +1416,11 @@ public class EtFuturum {
 			config.addModernSoundEvents("entity.axolotl.attack", "entity.axolotl.death", "entity.axolotl.hurt", "entity.axolotl.idle_air", "entity.axolotl.idle_water",
 					"entity.axolotl.splash", "entity.axolotl.swim", "item.bucket.fill_axolotl", "item.bucket.empty_axolotl");
 		}
+		if (ConfigEntities.enableAllays) {
+			for (String sound : new String[]{"ambient_with_item", "ambient_without_item", "death", "hurt", "item_given", "item_taken", "item_thrown"}) {
+				config.addModernSoundEvents("entity.allay." + sound);
+			}
+		}
 		if (ConfigEntities.enableArmadillos) {
 			for (String sound : new String[]{"ambient", "brush", "death", "eat", "hurt", "hurt_reduced", "land", "peek", "roll", "scute_drop", "step", "unroll_finish", "unroll_start"}) {
 				config.addModernSoundEvents("entity.armadillo." + sound);

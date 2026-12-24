@@ -160,6 +160,25 @@ public final class AquaticMovement {
 				&& world.getBlock(x, y - 1, z).getMaterial().isSolid();
 	}
 
+	/**
+	 * @return If the block is air, with solid ground at most that many blocks below
+	 */
+	public static boolean isAboveGround(World world, Vec3 target, int maxHeight) {
+		int x = MathHelper.floor_double(target.xCoord);
+		int y = MathHelper.floor_double(target.yCoord);
+		int z = MathHelper.floor_double(target.zCoord);
+		if (!world.isAirBlock(x, y, z)) {
+			return false;
+		}
+		for (int i = 1; i <= maxHeight; i++) {
+			Material material = world.getBlock(x, y - i, z).getMaterial();
+			if (material != Material.air) {
+				return material.isSolid();
+			}
+		}
+		return false;
+	}
+
 	public static boolean isWater(World world, Vec3 target) {
 		return world.getBlock(MathHelper.floor_double(target.xCoord), MathHelper.floor_double(target.yCoord), MathHelper.floor_double(target.zCoord)).getMaterial() == Material.water;
 	}

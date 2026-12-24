@@ -703,19 +703,7 @@ public class EntityParrot extends EntityTameable implements INoGravityEntity {
 		}
 
 		private boolean isAboveGround(Vec3 position) {
-			int x = MathHelper.floor_double(position.xCoord);
-			int y = MathHelper.floor_double(position.yCoord);
-			int z = MathHelper.floor_double(position.zCoord);
-			if (!worldObj.isAirBlock(x, y, z)) {
-				return false;
-			}
-			for (int i = 1; i <= MAX_HOVER_HEIGHT; i++) {
-				Material material = worldObj.getBlock(x, y - i, z).getMaterial();
-				if (material != Material.air) {
-					return material.isSolid();
-				}
-			}
-			return false;
+			return AquaticMovement.isAboveGround(worldObj, position, MAX_HOVER_HEIGHT);
 		}
 
 		@Override
