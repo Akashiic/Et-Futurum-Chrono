@@ -365,6 +365,12 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("combat.MixinEntityPlayer");
 		}
 
+		if (ConfigMechanics.enableVillagerJobs) {
+			mixins.add("villagers.MixinEntityPlayerMP");
+			mixins.add("villagers.MixinEntityVillager");
+			mixins.add("villagers.MixinMerchantRecipe");
+		}
+
 		if (side == MixinEnvironment.Side.CLIENT) {
 			if (ConfigMixins.dustUnderFallingBlocks) {
 				mixins.add("blockfallingparticles.client.MixinBlockFalling");

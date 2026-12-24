@@ -76,6 +76,8 @@ import ganymedes01.etfuturum.entities.PiglinItems;
 import ganymedes01.etfuturum.items.ItemWoodSign;
 import ganymedes01.etfuturum.lib.Reference;
 
+import ganymedes01.etfuturum.entities.villager.VillagerJob;
+import ganymedes01.etfuturum.entities.villager.VillagerTrades;
 import ganymedes01.etfuturum.network.AnimalVariantHandler;
 import ganymedes01.etfuturum.network.AnimalVariantMessage;
 import ganymedes01.etfuturum.network.ArmourStandInteractHandler;
@@ -100,6 +102,8 @@ import ganymedes01.etfuturum.network.HangingSignUpdateHandler;
 import ganymedes01.etfuturum.network.HangingSignUpdateMessage;
 import ganymedes01.etfuturum.network.LecternHandler;
 import ganymedes01.etfuturum.network.LecternMessage;
+import ganymedes01.etfuturum.network.MerchantOffersHandler;
+import ganymedes01.etfuturum.network.MerchantOffersMessage;
 import ganymedes01.etfuturum.network.ShoulderParrotsHandler;
 import ganymedes01.etfuturum.network.ShoulderParrotsMessage;
 import ganymedes01.etfuturum.network.SmashHandler;
@@ -114,6 +118,8 @@ import ganymedes01.etfuturum.network.TotemHandler;
 import ganymedes01.etfuturum.network.TotemMessage;
 import ganymedes01.etfuturum.network.VibrationParticleHandler;
 import ganymedes01.etfuturum.network.VibrationParticleMessage;
+import ganymedes01.etfuturum.network.VillagerLookHandler;
+import ganymedes01.etfuturum.network.VillagerLookMessage;
 import ganymedes01.etfuturum.network.WindBurstHandler;
 import ganymedes01.etfuturum.network.WindBurstMessage;
 import ganymedes01.etfuturum.network.WoodSignOpenHandler;
@@ -364,6 +370,8 @@ public class EtFuturum {
 		networkWrapper.registerMessage(ElderGuardianCurseHandler.class, ElderGuardianCurseMessage.class, 21, Side.CLIENT);
 		networkWrapper.registerMessage(AnimalVariantHandler.class, AnimalVariantMessage.class, 40, Side.CLIENT);
 		networkWrapper.registerMessage(WindBurstHandler.class, WindBurstMessage.class, 30, Side.CLIENT);
+		networkWrapper.registerMessage(MerchantOffersHandler.class, MerchantOffersMessage.class, 60, Side.CLIENT);
+		networkWrapper.registerMessage(VillagerLookHandler.class, VillagerLookMessage.class, 61, Side.CLIENT);
 		networkWrapper.registerMessage(SmashHandler.class, SmashMessage.class, 31, Side.CLIENT);
 
 		if (!Reference.SNAPSHOT_BUILD && !Reference.DEV_ENVIRONMENT) {
@@ -429,6 +437,10 @@ public class EtFuturum {
 
 		if (ConfigMechanics.enableModernStrength) {
 			ModPotions.updateStrength();
+		}
+		if (ConfigMechanics.enableVillagerJobs) {
+			VillagerJob.init();
+			VillagerTrades.init();
 		}
 
 		if (ConfigFunctions.enableUpdatedHarvestLevels) {
@@ -1278,6 +1290,11 @@ public class EtFuturum {
 		if (ConfigBlocksItems.enableCrossbow) {
 			config.addModernSoundEvents("item.crossbow.hit", "item.crossbow.loading_end", "item.crossbow.loading_middle", "item.crossbow.loading_start", "item.crossbow.quick_charge_1",
 					"item.crossbow.quick_charge_2", "item.crossbow.quick_charge_3", "item.crossbow.shoot");
+		}
+		if (ConfigMechanics.enableVillagerJobs) {
+			config.addModernSoundEvents("entity.villager.work_armorer", "entity.villager.work_butcher", "entity.villager.work_cartographer", "entity.villager.work_cleric", "entity.villager.work_farmer",
+					"entity.villager.work_fisherman", "entity.villager.work_fletcher", "entity.villager.work_leatherworker", "entity.villager.work_librarian", "entity.villager.work_mason",
+					"entity.villager.work_shepherd", "entity.villager.work_toolsmith", "entity.villager.work_weaponsmith");
 		}
 		if (ConfigBlocksItems.enableCushions) {
 			config.addModernSoundEvents("entity.cushion.break", "entity.cushion.get_up", "entity.cushion.place", "entity.cushion.sit");

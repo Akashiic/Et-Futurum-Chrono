@@ -8,6 +8,9 @@ public class SweepAttackFX extends AnimatedFX {
 	public SweepAttackFX(World world, double x, double y, double z) {
 		super(world, x, y, z, 0, 0, 0, 4, 10, "textures/particles/sweep.png", 8);
 		float brightness = rand.nextFloat() * 0.6F + 0.4F;
+		prevPosX = posX;
+		prevPosY = posY;
+		prevPosZ = posZ;
 		setRBGColorF(brightness, brightness, brightness);
 	}
 

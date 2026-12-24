@@ -48,6 +48,7 @@ import ganymedes01.etfuturum.core.handlers.TridentEventHandler;
 import ganymedes01.etfuturum.core.handlers.UndeadHorseHandler;
 import ganymedes01.etfuturum.core.handlers.WolfArmorHandler;
 import ganymedes01.etfuturum.core.handlers.WorldEventHandler;
+import ganymedes01.etfuturum.core.handlers.VillagerEventHandler;
 import ganymedes01.etfuturum.core.utils.Logger;
 import ganymedes01.etfuturum.core.utils.Utils;
 
@@ -294,6 +295,7 @@ public class CommonProxy implements IGuiHandler {
 		}
 
 		MinecraftForge.EVENT_BUS.register(AnimalVariantEvents.INSTANCE);
+		MinecraftForge.EVENT_BUS.register(VillagerEventHandler.INSTANCE);
 		if (ConfigEntities.enableDragonFireball) {
 			MinecraftForge.EVENT_BUS.register(DragonFireballHandler.INSTANCE);
 		}

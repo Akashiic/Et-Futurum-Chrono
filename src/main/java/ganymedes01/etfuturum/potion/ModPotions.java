@@ -46,6 +46,8 @@ public class ModPotions extends Potion {
 	public static Potion breathOfTheNautilus;
 	public static Potion glowing;
 	public static Potion freezing;
+	public static Potion raidOmen;
+	public static Potion heroOfTheVillage;
 
 	public static void init() {
 		if (ConfigEntities.enableShulker) {
