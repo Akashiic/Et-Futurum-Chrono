@@ -2,6 +2,8 @@ package ganymedes01.etfuturum.world;
 
 import com.google.common.collect.Maps;
 import cpw.mods.fml.common.registry.GameRegistry;
+import ganymedes01.etfuturum.configuration.configs.ConfigMechanics;
+import ganymedes01.etfuturum.entities.villager.WorkSites;
 import ganymedes01.etfuturum.client.particle.CustomParticles;
 import ganymedes01.etfuturum.core.utils.NamedParticles;
 import ganymedes01.etfuturum.ModBlocks;
@@ -92,7 +94,9 @@ public class EtFuturumWorldListener implements IWorldAccess {
 
 	@Override
 	public void markBlockForUpdate(int x, int y, int z) {
-
+		if (!world.isRemote && ConfigMechanics.enableVillagerJobs) {
+			WorkSites.onBlockChanged(world, x, y, z);
+		}
 		if (replacements.isEmpty() || !world.blockExists(x, y, z) /*|| !world.getChunkFromBlockCoords(x, z).isChunkLoaded*/)
 			return;
 

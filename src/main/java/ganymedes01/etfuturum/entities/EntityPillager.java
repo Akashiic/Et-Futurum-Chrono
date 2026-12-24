@@ -7,6 +7,7 @@ import ganymedes01.etfuturum.entities.ai.EntityAIHoldGround;
 import ganymedes01.etfuturum.entities.ai.EntityAIMeleeAttack;
 import ganymedes01.etfuturum.items.ItemCrossbow;
 import ganymedes01.etfuturum.lib.Reference;
+import ganymedes01.etfuturum.world.raid.Raids;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.monster.EntityIronGolem;
 import net.minecraft.entity.player.EntityPlayer;
@@ -137,6 +138,15 @@ public class EntityPillager extends EntityIllager implements ICrossbowUser {
 	}
 
 	@Override
+	public void enchantForRaid(int stage) {
+		if (stage > 0 && getHeldItem() != null && ModEnchantments.quickCharge != null && getHeldItem().getItem() instanceof ItemCrossbow) {
+			ItemStack crossbow = ModItems.CROSSBOW.newItemStack();
+			crossbow.addEnchantment(ModEnchantments.quickCharge, stage);
+			setCurrentItemOrArmor(0, crossbow);
+		}
+	}
+
+	@Override
 	public float getFearRange() {
 		return 15;
 	}
@@ -166,7 +176,7 @@ public class EntityPillager extends EntityIllager implements ICrossbowUser {
 
 	@Override
 	protected void dropFewItems(boolean hitByPlayer, int looting) {
-		if (isCaptain() && ModItems.OMINOUS_BOTTLE.isEnabled()) {
+		if (isCaptain() && ModItems.OMINOUS_BOTTLE.isEnabled() && Raids.getRaidOf(this) == null) {
 			entityDropItem(ModItems.OMINOUS_BOTTLE.newItemStack(1, rand.nextInt(BOTTLE_LEVELS)), 0);
 		}
 	}
