@@ -69,6 +69,7 @@ import ganymedes01.etfuturum.entities.EntityPiglin;
 import ganymedes01.etfuturum.entities.EntityRabbit;
 import ganymedes01.etfuturum.entities.EntityShulker;
 import ganymedes01.etfuturum.entities.EntityStray;
+import ganymedes01.etfuturum.entities.EntityGlowItemFrame;
 import ganymedes01.etfuturum.entities.EntitySpectralArrow;
 import ganymedes01.etfuturum.entities.EntityTippedArrow;
 import ganymedes01.etfuturum.entities.EntityTippedArrowSkeleton;
@@ -443,9 +444,9 @@ public class ServerEventHandler {
 			// --- Left-click an item frame --- //
 			if (ConfigSounds.paintingItemFramePlacing && event.target instanceof EntityItemFrame itemframe) {
 				if (itemframe.getDisplayedItem() != null) {
-					event.target.playSound(Reference.MCAssetVer + ":entity.item_frame.remove_item", 1.0F, 1.0F);
+					event.target.playSound(getFrameSound(itemframe, "remove_item"), 1.0F, 1.0F);
 				} else {
-					event.target.playSound(Reference.MCAssetVer + ":entity.item_frame.break", 1.0F, 1.0F);
+					event.target.playSound(getFrameSound(itemframe, "break"), 1.0F, 1.0F);
 				}
 			} else if (ConfigSounds.paintingItemFramePlacing && event.target instanceof EntityPainting) { // --- Break a painting --- //
 				event.target.playSound(Reference.MCAssetVer + ":entity.painting.break", 1.0F, 1.0F);
@@ -455,6 +456,9 @@ public class ServerEventHandler {
 		}
 	}
 
+	private static String getFrameSound(EntityItemFrame frame, String sound) {
+		return Reference.MCAssetVer + (frame instanceof EntityGlowItemFrame ? ":entity.glow_item_frame." : ":entity.item_frame.") + sound;
+	}
 
 	@SubscribeEvent
 	public void entityAdded(EntityJoinWorldEvent event) {
@@ -462,7 +466,7 @@ public class ServerEventHandler {
 
 		String sound = "";
 		if (ConfigSounds.paintingItemFramePlacing && event.entity instanceof EntityItemFrame) {
-			sound = "item_frame";
+			sound = event.entity instanceof EntityGlowItemFrame ? "glow_item_frame" : "item_frame";
 		} else if (ConfigSounds.paintingItemFramePlacing && event.entity instanceof EntityPainting) {
 			sound = "painting";
 		} else if (ConfigSounds.leashSounds && event.entity instanceof EntityLeashKnot) {
@@ -1858,10 +1862,10 @@ public class ServerEventHandler {
 
 			if (stack != null && itemframe.getDisplayedItem() == null) // This frame is empty and is getting an item placed inside.
 			{
-				world.playSoundEffect(target.posX, target.posY, target.posZ, Reference.MCAssetVer + ":entity.item_frame.add_item", 1.0F, 1.0F);
+				world.playSoundEffect(target.posX, target.posY, target.posZ, getFrameSound(itemframe, "add_item"), 1.0F, 1.0F);
 			} else if (itemframe.getDisplayedItem() != null) // There is an item in there, it's going to be rotated.
 			{
-				world.playSoundEffect(target.posX, target.posY, target.posZ, Reference.MCAssetVer + ":entity.item_frame.rotate_item", 1.0F, 1.0F);
+				world.playSoundEffect(target.posX, target.posY, target.posZ, getFrameSound(itemframe, "rotate_item"), 1.0F, 1.0F);
 			}
 			return;
 		}

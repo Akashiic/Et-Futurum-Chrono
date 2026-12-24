@@ -32,6 +32,7 @@ import ganymedes01.etfuturum.items.ItemBrush;
 import ganymedes01.etfuturum.items.ItemCrossbow;
 import ganymedes01.etfuturum.items.ItemChorusFruit;
 import ganymedes01.etfuturum.items.ItemDriedKelp;
+import ganymedes01.etfuturum.items.ItemGlowItemFrame;
 import ganymedes01.etfuturum.items.ItemGoatHorn;
 import ganymedes01.etfuturum.items.ItemEndCrystal;
 import ganymedes01.etfuturum.items.ItemEtFuturumRecord;
@@ -110,6 +111,7 @@ public enum ModItems {
 	ARMADILLO_SCUTE(ConfigEntities.enableArmadillos, new BaseItem("armadillo_scute")),
 	WOLF_ARMOR(ConfigEntities.enableArmadillos, new ItemWolfArmor()),
 	GLOW_INK_SAC(ConfigEntities.enableGlowSquids, new BaseItem("glow_ink_sac")),
+	GLOW_ITEM_FRAME(ConfigBlocksItems.enableGlowItemFrames, new ItemGlowItemFrame()),
 	BREEZE_ROD(ConfigEntities.enableBreezes, new BaseItem("breeze_rod")),
 	WIND_CHARGE(ConfigEntities.enableBreezes, new ItemWindCharge()),
 	PHANTOM_MEMBRANE(ConfigEntities.enablePhantoms, new BaseItem("phantom_membrane").setPotionEffect(PotionSlowFalling.INGREDIENT)),

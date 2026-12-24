@@ -578,6 +578,7 @@ public class ModRecipes {
 		addShapedRecipe(ModItems.BRUSH.newItemStack(), "f", "c", "s", 'f', Items.feather, 'c', "ingotCopper", 's', "stickWood");
 		addShapedRecipe(ModItems.CROSSBOW.newItemStack(), "#&#", "~$~", " # ", '#', "stickWood", '&', "ingotIron", '~', Items.string, '$', Blocks.tripwire_hook);
 		addShapedRecipe(ModItems.SPECTRAL_ARROW.newItemStack(2), " # ", "#X#", " # ", '#', "dustGlowstone", 'X', Items.arrow);
+		addShapelessRecipe(ModItems.GLOW_ITEM_FRAME.newItemStack(), Items.item_frame, ModItems.GLOW_INK_SAC.newItemStack());
 		addShapedRecipe(ModItems.MACE.newItemStack(), "#", "I", '#', ModBlocks.HEAVY_CORE.newItemStack(), 'I', ModItems.BREEZE_ROD.newItemStack());
 		addShapelessRecipe(ModItems.WIND_CHARGE.newItemStack(4), ModItems.BREEZE_ROD.newItemStack());
 		addShapedRecipe(ModItems.TURTLE_HELMET.newItemStack(), "xxx", "x x", 'x', ModItems.TURTLE_SCUTE.newItemStack());

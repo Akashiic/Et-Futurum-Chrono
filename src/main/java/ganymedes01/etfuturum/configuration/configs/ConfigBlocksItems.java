@@ -54,6 +54,7 @@ public class ConfigBlocksItems extends ConfigBase {
 	public static boolean enableGrassPath;
 	public static boolean enableTippedArrows;
 	public static boolean enableSpectralArrows;
+	public static boolean enableGlowItemFrames;
 	public static boolean enableCrossbow;
 	public static boolean enableTrident;
 	public static boolean enableMace;
@@ -523,6 +524,7 @@ public class ConfigBlocksItems extends ConfigBase {
 
 		//Entity Items
 		enableArmourStand = getBoolean("enableArmorStand", catItemEntity, true, "");
+		enableGlowItemFrames = getBoolean("enableGlowItemFrames", catItemEntity, true, "Item frames whose item or map is bright in the dark. They are made with a glow ink sac, so the recipe needs glow squids.");
 		enableNewBoats = getBoolean("enableNewBoats", catItemEntity, true, "New boats from 1.9+, including the new rowing sounds. All vanilla wood variants included.");
 
 		replaceOldBoats = getBoolean("replaceOldBoats", catItemEntity, true, "If true, old boats will be replaced with the new oak boat and the item sprite will also be changned. False means the new and old boat and item for it exists separately, and the new boats will use a wooden shovel in their crafting recipe. If this is enabled, a boat that has an entity in it will not be replaced until the entity gets out.\nTHIS WILL NOT WORK PROPERLY WITH BETTER BOATS INSTALLED");
@@ -546,7 +548,7 @@ public class ConfigBlocksItems extends ConfigBase {
 				|| enableCorals || enableKelp || enableSeagrass || enableSeaPickle || enableConduit
 				|| enableFrogspawn || enableDriedGhast || enableSnifferEgg || enableTurtleEgg || enableSuspiciousBlocks || enableCrossbow || enableTrident || enableMace || enableCreakingHeart || enableTrialChamberBlocks
 				|| enableNewCommandBlocks || enableStructureBlocks || enableTestBlocks
-				|| enableSpectralArrows || enableBounce || enableFlurry;
+				|| enableSpectralArrows || enableGlowItemFrames || enableBounce || enableFlurry;
 	}
 
 	@Override
