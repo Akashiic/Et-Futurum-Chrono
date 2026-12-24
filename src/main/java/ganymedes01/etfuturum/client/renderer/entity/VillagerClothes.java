@@ -1,35 +1,30 @@
 package ganymedes01.etfuturum.client.renderer.entity;
 
 import com.google.common.collect.ImmutableSet;
+import ganymedes01.etfuturum.entities.EntityZombieVillager;
+import ganymedes01.etfuturum.entities.villager.VillagerBiome;
+import ganymedes01.etfuturum.entities.villager.VillagerData;
+import ganymedes01.etfuturum.entities.villager.VillagerJob;
 import net.minecraft.entity.Entity;
-import net.minecraft.util.MathHelper;
 import net.minecraft.util.ResourceLocation;
-import net.minecraft.world.World;
-import net.minecraft.world.biome.BiomeGenBase;
-import net.minecraftforge.common.BiomeDictionary.Type;
-import net.minecraftforge.common.BiomeDictionary;
 
 import java.util.Map;
 import java.util.Set;
 import java.util.WeakHashMap;
 
 /**
- * What villagers wear, which depends on the biome where the player saw them first and, for adults, on their profession.
+ * What villagers wear, which depends on the biome they come from and, for adults, on their job.
  */
 final class VillagerClothes {
 
-	/** Professions of this version, as the one that newer versions turn them into. The last one is for those without a job. */
-	private static final String[] PROFESSIONS = {"farmer", "librarian", "cleric", "armorer", "butcher", "nitwit"};
-	private static final int NITWIT = PROFESSIONS.length - 1;
+	/** Professions of this version, as the job that they look like if the server doesn't tell. */
+	private static final VillagerJob[] PROFESSIONS = {VillagerJob.FARMER, VillagerJob.LIBRARIAN, VillagerJob.CLERIC, VillagerJob.ARMORER, VillagerJob.BUTCHER};
 	/** These cover the whole head. */
-	private static final Set<String> HATS = ImmutableSet.of("farmer", "librarian");
+	private static final Set<VillagerJob> HATS = ImmutableSet.of(VillagerJob.FARMER, VillagerJob.FISHERMAN, VillagerJob.FLETCHER, VillagerJob.LIBRARIAN, VillagerJob.SHEPHERD);
 	/** Leaves the hats of biomes that don't cover the whole head. */
-	private static final String HEADBAND = "butcher";
+	private static final VillagerJob HEADBAND = VillagerJob.BUTCHER;
 	private static final Set<String> BIOME_HATS = ImmutableSet.of("desert", "snow");
-
-	/** Trades have no levels here, so this is always the badge of the first one. */
-	private static final String BADGE = "stone";
-	private static final String DEFAULT = "plains";
+	private static final String[] BADGES = {"stone", "iron", "gold", "emerald", "diamond"};
 
 	private static final Map<Entity, String> KNOWN = new WeakHashMap<>();
 
@@ -52,56 +47,58 @@ final class VillagerClothes {
 	}
 
 	/**
-	 * @param profession Those that this version doesn't know have no job
+	 * @param profession Only if the server doesn't tell what job it is. Those that this version doesn't know have none.
 	 */
 	ResourceLocation getTexture(Entity villager, int profession) {
-		String job = PROFESSIONS[profession >= 0 && profession < NITWIT ? profession : NITWIT];
-		String type = getType(villager);
-		return LayeredTextures.create(name + "_" + type + "+" + job, () -> createTexture(type, job));
+		VillagerJob job = null;
+		int level = 1;
+		if (villager instanceof EntityZombieVillager zombie) {
+			job = zombie.getJob();
+			level = zombie.getLevel();
+		} else {
+			VillagerData data = VillagerData.get(villager);
+			if (data != null && data.hasLook()) {
+				job = data.getJob();
+				level = data.getLevel();
+			}
+		}
+		if (job == null) {
+			job = profession >= 0 && profession < PROFESSIONS.length ? PROFESSIONS[profession] : VillagerJob.NITWIT;
+		}
+		return getTexture(getType(villager), job, BADGES[Math.max(Math.min(level, BADGES.length), 1) - 1]);
 	}
 
-	private VillagerTexture createTexture(String type, String job) {
-		boolean isHatHidden = HATS.contains(job) || HEADBAND.equals(job) && hasBiomeHats && BIOME_HATS.contains(type);
+	private ResourceLocation getTexture(String type, VillagerJob job, String badge) {
+		return LayeredTextures.create(name + "_" + type + "+" + job.getName() + (job.isEmployed() ? "+" + badge : ""), () -> createTexture(type, job, badge));
+	}
+
+	private VillagerTexture createTexture(String type, VillagerJob job, String badge) {
 		String clothes = name + "_" + type;
-		String jobClothes = name + "_" + job;
-		return job.equals(PROFESSIONS[NITWIT]) ? new VillagerTexture(name, clothes, isHatHidden, jobClothes)
-				: new VillagerTexture(name, clothes, isHatHidden, jobClothes, name + "_badge_" + BADGE);
+		if (job == VillagerJob.NONE) {
+			return new VillagerTexture(name, clothes, false);
+		}
+		boolean isHatHidden = HATS.contains(job) || job == HEADBAND && hasBiomeHats && BIOME_HATS.contains(type);
+		String jobClothes = name + "_" + job.getName();
+		return job.isEmployed() ? new VillagerTexture(name, clothes, isHatHidden, jobClothes, name + "_badge_" + badge)
+				: new VillagerTexture(name, clothes, isHatHidden, jobClothes);
 	}
 
 	private static String getType(Entity villager) {
+		if (villager instanceof EntityZombieVillager zombie && zombie.getBiome() != null) {
+			return zombie.getBiome();
+		}
+		VillagerData data = VillagerData.get(villager);
+		if (data != null && data.hasLook()) {
+			return data.getBiome();
+		}
 		String type = KNOWN.get(villager);
 		if (type == null) {
-			World world = villager.worldObj;
-			int x = MathHelper.floor_double(villager.posX);
-			int z = MathHelper.floor_double(villager.posZ);
-			if (world.getChunkFromBlockCoords(x, z).isEmpty()) {
-				type = DEFAULT;
-			} else {
-				type = getType(world.getBiomeGenForCoords(x, z));
-				KNOWN.put(villager, type);
+			type = VillagerBiome.get(villager);
+			if (type == null) {
+				return VillagerBiome.DEFAULT;
 			}
+			KNOWN.put(villager, type);
 		}
 		return type;
-	}
-
-	private static String getType(BiomeGenBase biome) {
-		if (is(biome, Type.SNOWY)) {
-			return "snow";
-		} else if (is(biome, Type.JUNGLE)) {
-			return "jungle";
-		} else if (is(biome, Type.SAVANNA)) {
-			return "savanna";
-		} else if (is(biome, Type.SWAMP)) {
-			return "swamp";
-		} else if (is(biome, Type.MESA) || is(biome, Type.SANDY) && !is(biome, Type.BEACH)) {
-			return "desert";
-		} else if (is(biome, Type.CONIFEROUS) || is(biome, Type.MOUNTAIN)) {
-			return "taiga";
-		}
-		return DEFAULT;
-	}
-
-	private static boolean is(BiomeGenBase biome, Type type) {
-		return BiomeDictionary.isBiomeOfType(biome, type);
 	}
 }

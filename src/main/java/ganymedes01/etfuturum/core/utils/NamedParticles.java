@@ -14,6 +14,7 @@ public final class NamedParticles {
 	public static final String INFESTED = PREFIX + "infested";
 	public static final String SMALL_GUST = PREFIX + "small_gust";
 	public static final String SOUL = PREFIX + "soul";
+	public static final String SWEEP_ATTACK = PREFIX + "sweep_attack";
 
 	private NamedParticles() {
 	}

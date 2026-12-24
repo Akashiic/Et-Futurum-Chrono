@@ -31,6 +31,7 @@ import ganymedes01.etfuturum.client.DrowningZombieShaker;
 import ganymedes01.etfuturum.client.DryFoliageColors;
 import ganymedes01.etfuturum.client.TotemAnimation;
 import ganymedes01.etfuturum.client.gui.NautilusDashBar;
+import ganymedes01.etfuturum.client.gui.RaidBars;
 import ganymedes01.etfuturum.client.model.ModelShulker;
 
 import ganymedes01.etfuturum.client.renderer.block.BlockAmethystClusterRenderer;
@@ -188,6 +189,7 @@ import ganymedes01.etfuturum.compat.CompatDashboard;
 import ganymedes01.etfuturum.compat.ModsList;
 import ganymedes01.etfuturum.configuration.configs.ConfigBlocksItems;
 import ganymedes01.etfuturum.configuration.configs.ConfigEntities;
+import ganymedes01.etfuturum.configuration.configs.ConfigMechanics;
 import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
 import ganymedes01.etfuturum.configuration.configs.ConfigMixins;
 import ganymedes01.etfuturum.core.handlers.ClientEventHandler;
@@ -599,6 +601,9 @@ public class ClientProxy extends CommonProxy {
 
 		if (ConfigEntities.enableNautilus) {
 			MinecraftForge.EVENT_BUS.register(NautilusDashBar.INSTANCE);
+		}
+		if (ConfigMechanics.enableRaids) {
+			MinecraftForge.EVENT_BUS.register(RaidBars.INSTANCE);
 		}
 
 		RenderingRegistry.registerEntityRenderingHandler(EntityGuardian.class, new GuardianRenderer());

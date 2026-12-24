@@ -24,6 +24,7 @@ public class ConfigEnchantsPotions extends ConfigBase {
 	public static boolean enableSoulSpeed;
 	public static boolean enableBindingCurse;
 	public static boolean enableVanishingCurse;
+	public static boolean enableSweepingEdge;
 	public static int mendingID;
 	public static int frostWalkerID;
 	public static int swiftSneakID;
@@ -42,10 +43,13 @@ public class ConfigEnchantsPotions extends ConfigBase {
 	public static int soulSpeedID;
 	public static int bindingCurseID;
 	public static int vanishingCurseID;
+	public static int sweepingEdgeID;
 	public static boolean modernEffectColors;
 	public static int levitationID;
 	public static int conduitPowerID;
 	public static int badOmenID;
+	public static int raidOmenID;
+	public static int heroOfTheVillageID;
 	public static int trialOmenID;
 	public static int slowFallingID;
 	public static int dolphinsGraceID;
@@ -115,12 +119,14 @@ public class ConfigEnchantsPotions extends ConfigBase {
 		bindingCurseID = getInt("bindingCurseID", catEnchants, getDefaultEnchantmentID(245), 0, Short.MAX_VALUE, "");
 		enableVanishingCurse = getBoolean("vanishingCurse", catEnchants, true, "Items with it disappear when the owner dies.");
 		vanishingCurseID = getInt("vanishingCurseID", catEnchants, getDefaultEnchantmentID(246), 0, Short.MAX_VALUE, "");
+		enableSweepingEdge = getBoolean("sweepingEdge", catEnchants, true, "Only used if sweep attacks are enabled.");
+		sweepingEdgeID = getInt("sweepingEdgeID", catEnchants, getDefaultEnchantmentID(247), 0, Short.MAX_VALUE, "");
 
 		//potions
 		modernEffectColors = getBoolean("modernEffectColors", catPotions, true, "Potion effects have the colors of newer versions, and the particles around someone with many effects show one of them at a time instead of a mix. Trial omen and freezing have particles of their own.");
 		levitationID = getInt("levitationID", catPotions, getDefaultPotionID(111), 0, Short.MAX_VALUE, "Since this is essential for Shulkers, this is tied to Shulkers being enabled instead of having its own option.");
 		conduitPowerID = getInt("conduitPowerID", catPotions, getDefaultPotionID(112), 0, Short.MAX_VALUE, "Only used if conduits are enabled.");
-		badOmenID = getInt("badOmenID", catPotions, getDefaultPotionID(113), 0, Short.MAX_VALUE, "Only used if trial chamber blocks are enabled.");
+		badOmenID = getInt("badOmenID", catPotions, getDefaultPotionID(113), 0, Short.MAX_VALUE, "Only used if trial chamber blocks or raids are enabled.");
 		trialOmenID = getInt("trialOmenID", catPotions, getDefaultPotionID(114), 0, Short.MAX_VALUE, "Only used if trial chamber blocks are enabled.");
 		slowFallingID = getInt("slowFallingID", catPotions, getDefaultPotionID(115), 0, Short.MAX_VALUE, "Only used if phantoms are enabled.");
 		dolphinsGraceID = getInt("dolphinsGraceID", catPotions, getDefaultPotionID(116), 0, Short.MAX_VALUE, "Only used if dolphins are enabled.");
@@ -137,6 +143,8 @@ public class ConfigEnchantsPotions extends ConfigBase {
 		luckID = getInt("luckID", catPotions, getDefaultPotionID(125), 0, Short.MAX_VALUE, "");
 		unluckID = getInt("unluckID", catPotions, getDefaultPotionID(126), 0, Short.MAX_VALUE, "");
 		enableTurtleMaster = getBoolean("turtleMaster", catPotions, true, "The potion of the turtle master, brewed from a turtle shell.");
+		raidOmenID = getInt("raidOmenID", catPotions, getDefaultPotionID(110), 0, Short.MAX_VALUE, "Only used if raids are enabled.");
+		heroOfTheVillageID = getInt("heroOfTheVillageID", catPotions, getDefaultPotionID(127), 0, Short.MAX_VALUE, "Only used if raids are enabled.");
 	}
 
 	/**
