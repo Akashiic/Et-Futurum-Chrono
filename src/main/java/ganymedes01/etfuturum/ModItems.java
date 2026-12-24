@@ -50,6 +50,7 @@ import ganymedes01.etfuturum.items.ItemRabbitStew;
 import ganymedes01.etfuturum.items.ItemShulkerBoxUpgrade;
 import ganymedes01.etfuturum.items.ItemSuspiciousStew;
 import ganymedes01.etfuturum.items.ItemSweetBerries;
+import ganymedes01.etfuturum.items.ItemTrident;
 import ganymedes01.etfuturum.items.ItemTropicalFishBucket;
 import ganymedes01.etfuturum.items.ItemWoodSign;
 import ganymedes01.etfuturum.items.equipment.ItemArmorElytra;
@@ -225,6 +226,7 @@ public enum ModItems {
 	HEART_OF_THE_SEA(ConfigBlocksItems.enableConduit, new BaseItem("heart_of_the_sea")),
 	BRUSH(ConfigBlocksItems.enableSuspiciousBlocks, new ItemBrush()),
 	CROSSBOW(ConfigBlocksItems.enableCrossbow, new ItemCrossbow()),
+	TRIDENT(ConfigBlocksItems.enableTrident, new ItemTrident()),
 	TRIAL_KEY(ConfigBlocksItems.enableTrialChamberBlocks, new BaseItem("trial_key")),
 	OMINOUS_TRIAL_KEY(ConfigBlocksItems.enableTrialChamberBlocks, new BaseItem("ominous_trial_key")),
 	OMINOUS_BOTTLE(ConfigBlocksItems.enableTrialChamberBlocks, new ItemOminousBottle()),

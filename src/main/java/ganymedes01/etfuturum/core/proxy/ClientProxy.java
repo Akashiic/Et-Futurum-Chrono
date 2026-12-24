@@ -89,10 +89,12 @@ import ganymedes01.etfuturum.client.renderer.entity.ShulkerBulletRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.ShulkerRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.SnifferRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.SquidRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.SpinAttackRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.StrayRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.StriderRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.TadpoleRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.TechnobladeCrownRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.TridentRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.TropicalFishRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.TurtleRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.EvokerFangsRenderer;
@@ -107,6 +109,7 @@ import ganymedes01.etfuturum.client.renderer.item.ItemBowRenderer;
 import ganymedes01.etfuturum.client.renderer.item.ItemCrossbowRenderer;
 import ganymedes01.etfuturum.client.renderer.item.ItemShulkerBoxRenderer;
 import ganymedes01.etfuturum.client.renderer.item.ItemSkullRenderer;
+import ganymedes01.etfuturum.client.renderer.item.ItemTridentRenderer;
 import ganymedes01.etfuturum.client.renderer.tileentity.TileEntityBannerRenderer;
 import ganymedes01.etfuturum.client.renderer.tileentity.TileEntityBellRenderer;
 import ganymedes01.etfuturum.client.renderer.tileentity.TileEntityCampfireRenderer;
@@ -179,6 +182,7 @@ import ganymedes01.etfuturum.entities.EntitySniffer;
 import ganymedes01.etfuturum.entities.EntityStray;
 import ganymedes01.etfuturum.entities.EntityStrider;
 import ganymedes01.etfuturum.entities.EntityTadpole;
+import ganymedes01.etfuturum.entities.EntityThrownTrident;
 import ganymedes01.etfuturum.entities.EntityTropicalFish;
 import ganymedes01.etfuturum.entities.EntityTurtle;
 import ganymedes01.etfuturum.entities.EntityEvoker;
@@ -285,6 +289,10 @@ public class ClientProxy extends CommonProxy {
 		MinecraftForgeClient.registerItemRenderer(Items.bow, new ItemBowRenderer());
 		if (ModItems.CROSSBOW.isEnabled()) {
 			MinecraftForgeClient.registerItemRenderer(ModItems.CROSSBOW.get(), new ItemCrossbowRenderer());
+		}
+		if (ModItems.TRIDENT.isEnabled()) {
+			MinecraftForgeClient.registerItemRenderer(ModItems.TRIDENT.get(), new ItemTridentRenderer());
+			MinecraftForge.EVENT_BUS.register(SpinAttackRenderer.INSTANCE);
 		}
 		MinecraftForgeClient.registerItemRenderer(Item.getItemFromBlock(ModBlocks.SHULKER_BOX.get()), new ItemShulkerBoxRenderer());
 		if (ConfigFunctions.inventoryBedModels) {
@@ -420,6 +428,7 @@ public class ClientProxy extends CommonProxy {
 		}
 		RenderingRegistry.registerEntityRenderingHandler(EntityHappyGhast.class, new HappyGhastRenderer());
 		RenderingRegistry.registerEntityRenderingHandler(EntityCreaking.class, new CreakingRenderer());
+		RenderingRegistry.registerEntityRenderingHandler(EntityThrownTrident.class, new TridentRenderer());
 		RenderingRegistry.registerEntityRenderingHandler(EntityPhantom.class, new PhantomRenderer());
 		RenderingRegistry.registerEntityRenderingHandler(EntityWarden.class, new WardenRenderer());
 		RenderingRegistry.registerEntityRenderingHandler(EntityVindicator.class, new IllagerRenderer<EntityVindicator>("vindicator"));

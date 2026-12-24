@@ -7,6 +7,10 @@ enchantment.mending=Remendo
 enchantment.quick_charge=Carga Rápida
 enchantment.multishot=Multidisparo
 enchantment.piercing=Perfuração
+enchantment.loyalty=Lealdade
+enchantment.riptide=Correnteza
+enchantment.channeling=Condutividade
+enchantment.impaling=Empalamento
 
 # Containers
 container.etfuturum.banner=Estandarte
@@ -1140,6 +1144,8 @@ hanging_sign.edit=Editar mensagem da placa suspensa
 message.etfuturum.spawn_set=Ponto de renascimento definido
 death.attack.fireworks=%1$s se foi com um estouro
 death.attack.fireworks.player=%1$s se foi com um estouro enquanto lutava com %2$s
+death.attack.trident=%2$s empalou %1$s
+death.attack.trident.item=%2$s empalou %1$s com %3$s
 death.attack.etfuturum.freeze=%1$s congelou até à morte
 death.attack.etfuturum.freeze.player=%2$s congelou %1$s até à morte
 
@@ -1196,6 +1202,7 @@ tile.etfuturum.vault_ominous.name=Cofre Sombrio
 item.etfuturum.brush.name=Pincel
 item.etfuturum.crossbow.name=Besta
 item.etfuturum.crossbow.projectile=Projétil:
+item.etfuturum.trident.name=Tridente
 item.etfuturum.trial_key.name=Chave do Desafio
 item.etfuturum.ominous_trial_key.name=Chave Sombria do Desafio
 item.etfuturum.ominous_bottle.name=Frasco Sombrio
@@ -1501,6 +1508,7 @@ entity.etfuturum.bogged.name=Pantanoso
 subtitle.entity.bogged.ambient=Pantanoso chacoalha
 subtitle.entity.bogged.death=Pantanoso morre
 subtitle.entity.bogged.hurt=Pantanoso ferido
+entity.etfuturum.trident.name=Tridente
 entity.etfuturum.phantom.name=Espectro
 item.etfuturum.phantom_membrane.name=Membrana de Espectro
 potion.slow_falling=Queda Lenta

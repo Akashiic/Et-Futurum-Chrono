@@ -48,7 +48,7 @@ public class ItemCrossbowRenderer extends ItemBowRenderer {
 			icon = holder instanceof EntityPlayer player ? getIcon(stack, player) : stack.getIconIndex();
 		}
 		GL11.glPushMatrix();
-		undoForgeTransform();
+		HandTransforms.undoForgeTransform();
 		if (type == ItemRenderType.EQUIPPED_FIRST_PERSON) {
 			applyFirstPersonTransform(stack, (EntityPlayer) holder);
 		} else {
@@ -59,29 +59,8 @@ public class ItemCrossbowRenderer extends ItemBowRenderer {
 		GL11.glPopMatrix();
 	}
 
-	/**
-	 * That of ForgeHooksClient.renderEquippedItem.
-	 */
-	private static void undoForgeTransform() {
-		GL11.glTranslatef(0.9375F, 0.0625F, 0);
-		GL11.glRotatef(-335, 0, 0, 1);
-		GL11.glRotatef(-50, 0, 1, 0);
-		GL11.glScalef(1 / 1.5F, 1 / 1.5F, 1 / 1.5F);
-		GL11.glTranslatef(0, 0.3F, 0);
-	}
-
-	/**
-	 * Undoes what the renderers of players and mobs do for tools, back to the arm.
-	 */
 	private static void applyThirdPersonTransform() {
-		GL11.glRotatef(-45, 0, 1, 0);
-		GL11.glRotatef(100, 1, 0, 0);
-		GL11.glScalef(1.6F, -1.6F, 1.6F);
-		GL11.glTranslatef(PIXEL, -0.625F, -PIXEL);
-
-		GL11.glRotatef(-90, 1, 0, 0);
-		GL11.glRotatef(180, 0, 1, 0);
-		GL11.glTranslatef(PIXEL, 0.125F, -0.625F);
+		HandTransforms.moveToHand();
 		GL11.glTranslatef(2 * PIXEL, 0.1F * PIXEL, -3 * PIXEL);
 		GL11.glRotatef(-90, 1, 0, 0);
 		GL11.glRotatef(-60, 0, 0, 1);
@@ -89,8 +68,7 @@ public class ItemCrossbowRenderer extends ItemBowRenderer {
 	}
 
 	private static void applyFirstPersonTransform(ItemStack stack, EntityPlayer player) {
-		GL11.glScalef(2.5F, 2.5F, 2.5F);
-		GL11.glRotatef(-45, 0, 1, 0);
+		HandTransforms.moveToFirstPersonHand();
 
 		boolean using = player.getItemInUse() == stack;
 		float ticks = stack.getMaxItemUseDuration() - (player.getItemInUseCount() - Minecraft.getMinecraft().timer.renderPartialTicks + 1);

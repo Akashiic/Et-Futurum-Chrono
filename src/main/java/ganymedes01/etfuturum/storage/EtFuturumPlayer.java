@@ -5,6 +5,7 @@ import ganymedes01.etfuturum.lib.Reference;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.world.World;
 import net.minecraftforge.common.IExtendedEntityProperties;
 import net.minecraftforge.common.util.Constants;
@@ -34,6 +35,12 @@ public final class EtFuturumPlayer implements IExtendedEntityProperties {
 	private long shoulderTime;
 	/** What a client knows about the parrots. */
 	private final int[] shoulderVariants = {NO_PARROT, NO_PARROT};
+
+	/** Riptide, it is not saved. */
+	private int spinAttackTicks;
+	private double spinAttackX;
+	private double spinAttackY;
+	private double spinAttackZ;
 
 	private EtFuturumPlayer() {
 		// NO-OP
@@ -147,6 +154,35 @@ public final class EtFuturumPlayer implements IExtendedEntityProperties {
 
 	public WardenWarnings getWardenWarnings() {
 		return wardenWarnings;
+	}
+
+	public boolean isSpinAttacking() {
+		return spinAttackTicks > 0;
+	}
+
+	public void startSpinAttack(EntityPlayer player, int ticks) {
+		spinAttackTicks = ticks;
+		updateSpinAttackPosition(player);
+	}
+
+	public void stopSpinAttack() {
+		spinAttackTicks = 0;
+	}
+
+	/**
+	 * @return Where the player was since the last time
+	 */
+	public AxisAlignedBB updateSpinAttack(EntityPlayer player) {
+		spinAttackTicks--;
+		AxisAlignedBB path = player.boundingBox.addCoord(spinAttackX - player.posX, spinAttackY - player.posY, spinAttackZ - player.posZ);
+		updateSpinAttackPosition(player);
+		return path;
+	}
+
+	private void updateSpinAttackPosition(EntityPlayer player) {
+		spinAttackX = player.posX;
+		spinAttackY = player.posY;
+		spinAttackZ = player.posZ;
 	}
 
 	// Generated shit...

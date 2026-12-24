@@ -26,6 +26,14 @@ public class OwnerReference {
 		id = owner == null ? null : owner.getUniqueID();
 	}
 
+	public boolean isEmpty() {
+		return id == null;
+	}
+
+	public boolean isOwner(Entity entity) {
+		return id != null && id.equals(entity.getUniqueID());
+	}
+
 	/**
 	 * @return The owner, or null if there is none or it is not loaded
 	 */

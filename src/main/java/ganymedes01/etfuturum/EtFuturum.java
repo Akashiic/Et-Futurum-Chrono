@@ -100,6 +100,8 @@ import ganymedes01.etfuturum.network.SonicBoomHandler;
 import ganymedes01.etfuturum.network.SonicBoomMessage;
 import ganymedes01.etfuturum.network.StartElytraFlyingHandler;
 import ganymedes01.etfuturum.network.StartElytraFlyingMessage;
+import ganymedes01.etfuturum.network.SpinAttackHandler;
+import ganymedes01.etfuturum.network.SpinAttackMessage;
 import ganymedes01.etfuturum.network.TotemHandler;
 import ganymedes01.etfuturum.network.TotemMessage;
 import ganymedes01.etfuturum.network.VibrationParticleHandler;
@@ -348,6 +350,7 @@ public class EtFuturum {
 		networkWrapper.registerMessage(TotemHandler.class, TotemMessage.class, 14, Side.CLIENT);
 		networkWrapper.registerMessage(ShoulderParrotsHandler.class, ShoulderParrotsMessage.class, 15, Side.CLIENT);
 		networkWrapper.registerMessage(SonicBoomHandler.class, SonicBoomMessage.class, 16, Side.CLIENT);
+		networkWrapper.registerMessage(SpinAttackHandler.class, SpinAttackMessage.class, 20, Side.CLIENT);
 
 		if (!Reference.SNAPSHOT_BUILD && !Reference.DEV_ENVIRONMENT) {
 			MCLibModules.updateCheckAPI.submitModTask(MOD_ID, Reference.VERSION_NUMBER, Reference.VERSION_URL);
@@ -1250,6 +1253,10 @@ public class EtFuturum {
 		if (ConfigBlocksItems.enableCrossbow) {
 			config.addModernSoundEvents("item.crossbow.hit", "item.crossbow.loading_end", "item.crossbow.loading_middle", "item.crossbow.loading_start", "item.crossbow.quick_charge_1",
 					"item.crossbow.quick_charge_2", "item.crossbow.quick_charge_3", "item.crossbow.shoot");
+		}
+		if (ConfigBlocksItems.enableTrident) {
+			config.addModernSoundEvents("item.trident.hit", "item.trident.hit_ground", "item.trident.return", "item.trident.riptide_1", "item.trident.riptide_2", "item.trident.riptide_3",
+					"item.trident.throw", "item.trident.thunder");
 		}
 
 		config.addSoundEvent(ver, "block.straw_bed.break_leave", "block");

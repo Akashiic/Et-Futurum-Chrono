@@ -352,6 +352,11 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 				mixins.add("crossbow.client.MixinModelBiped");
 			}
 
+			if (ConfigBlocksItems.enableTrident) {
+				mixins.add("trident.client.MixinModelBiped");
+				mixins.add("trident.client.MixinRenderPlayer");
+			}
+
 			if (ConfigEnchantsPotions.enableSwiftSneak) {
 				mixins.add("swiftsneak.client.MixinMovementInputFromOptions");
 			}

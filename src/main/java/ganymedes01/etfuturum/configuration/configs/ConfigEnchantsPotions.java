@@ -12,12 +12,20 @@ public class ConfigEnchantsPotions extends ConfigBase {
 	public static boolean enableQuickCharge;
 	public static boolean enableMultishot;
 	public static boolean enablePiercing;
+	public static boolean enableLoyalty;
+	public static boolean enableRiptide;
+	public static boolean enableChanneling;
+	public static boolean enableImpaling;
 	public static int mendingID;
 	public static int frostWalkerID;
 	public static int swiftSneakID;
 	public static int quickChargeID;
 	public static int multishotID;
 	public static int piercingID;
+	public static int loyaltyID;
+	public static int riptideID;
+	public static int channelingID;
+	public static int impalingID;
 	public static int levitationID;
 	public static int conduitPowerID;
 	public static int badOmenID;
@@ -54,6 +62,14 @@ public class ConfigEnchantsPotions extends ConfigBase {
 		multishotID = getInt("multishotID", catEnchants, 204, 0, Short.MAX_VALUE, "");
 		enablePiercing = getBoolean("piercing", catEnchants, true, "Only used if crossbows are enabled.");
 		piercingID = getInt("piercingID", catEnchants, 205, 0, Short.MAX_VALUE, "");
+		enableLoyalty = getBoolean("loyalty", catEnchants, true, "Only used if tridents are enabled.");
+		loyaltyID = getInt("loyaltyID", catEnchants, 206, 0, Short.MAX_VALUE, "");
+		enableRiptide = getBoolean("riptide", catEnchants, true, "Only used if tridents are enabled.");
+		riptideID = getInt("riptideID", catEnchants, 207, 0, Short.MAX_VALUE, "");
+		enableChanneling = getBoolean("channeling", catEnchants, true, "Only used if tridents are enabled.");
+		channelingID = getInt("channelingID", catEnchants, 208, 0, Short.MAX_VALUE, "");
+		enableImpaling = getBoolean("impaling", catEnchants, true, "Only used if tridents are enabled.");
+		impalingID = getInt("impalingID", catEnchants, 209, 0, Short.MAX_VALUE, "");
 
 		//potions
 		levitationID = getInt("levitationID", catPotions, 27, 0, Short.MAX_VALUE, "Since this is essential for Shulkers, this is tied to Shulkers being enabled instead of having its own option.");

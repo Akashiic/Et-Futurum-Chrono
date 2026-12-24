@@ -8,6 +8,7 @@ import ganymedes01.etfuturum.enchantment.CrossbowEnchantment;
 import ganymedes01.etfuturum.enchantment.FrostWalker;
 import ganymedes01.etfuturum.enchantment.Mending;
 import ganymedes01.etfuturum.enchantment.SwiftSneak;
+import ganymedes01.etfuturum.enchantment.TridentEnchantment;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.enchantment.Enchantment;
@@ -34,6 +35,10 @@ public class ModEnchantments {
 	public static Enchantment quickCharge;
 	public static Enchantment multishot;
 	public static Enchantment piercing;
+	public static Enchantment loyalty;
+	public static Enchantment riptide;
+	public static Enchantment channeling;
+	public static Enchantment impaling;
 
 	private static final Map<EntityLivingBase, double[]> prevMoveCache = new WeakHashMap<>();
 
@@ -51,6 +56,16 @@ public class ModEnchantments {
 				multishot = new CrossbowEnchantment(ConfigEnchantsPotions.multishotID, "multishot", 2, 1, 20, 0);
 			if (ConfigEnchantsPotions.enablePiercing)
 				piercing = new CrossbowEnchantment(ConfigEnchantsPotions.piercingID, "piercing", 10, 4, 1, 10);
+		}
+		if (ModItems.TRIDENT.isEnabled()) {
+			if (ConfigEnchantsPotions.enableLoyalty)
+				loyalty = new TridentEnchantment(ConfigEnchantsPotions.loyaltyID, "loyalty", 5, 3, 12, 7);
+			if (ConfigEnchantsPotions.enableRiptide)
+				riptide = new TridentEnchantment(ConfigEnchantsPotions.riptideID, "riptide", 2, 3, 17, 7);
+			if (ConfigEnchantsPotions.enableChanneling)
+				channeling = new TridentEnchantment(ConfigEnchantsPotions.channelingID, "channeling", 1, 1, 25, 0);
+			if (ConfigEnchantsPotions.enableImpaling)
+				impaling = new TridentEnchantment(ConfigEnchantsPotions.impalingID, "impaling", 2, 5, 1, 8);
 		}
 	}
 

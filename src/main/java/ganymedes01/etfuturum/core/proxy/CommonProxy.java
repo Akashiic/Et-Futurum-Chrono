@@ -37,6 +37,7 @@ import ganymedes01.etfuturum.core.handlers.RespawnEventHandler;
 import ganymedes01.etfuturum.core.handlers.SculkEventHandler;
 import ganymedes01.etfuturum.core.handlers.ServerEventHandler;
 import ganymedes01.etfuturum.core.handlers.TotemEventHandler;
+import ganymedes01.etfuturum.core.handlers.TridentEventHandler;
 import ganymedes01.etfuturum.core.handlers.WorldEventHandler;
 import ganymedes01.etfuturum.core.utils.Logger;
 import ganymedes01.etfuturum.core.utils.Utils;
@@ -91,6 +92,7 @@ import ganymedes01.etfuturum.entities.EntitySniffer;
 import ganymedes01.etfuturum.entities.EntityStray;
 import ganymedes01.etfuturum.entities.EntityStrider;
 import ganymedes01.etfuturum.entities.EntityTadpole;
+import ganymedes01.etfuturum.entities.EntityThrownTrident;
 import ganymedes01.etfuturum.entities.EntityTippedArrow;
 import ganymedes01.etfuturum.entities.EntityTraderLlama;
 import ganymedes01.etfuturum.entities.EntityTropicalFish;
@@ -227,6 +229,11 @@ public class CommonProxy implements IGuiHandler {
 
 		if (ModItems.TOTEM_OF_UNDYING.isEnabled()) {
 			MinecraftForge.EVENT_BUS.register(TotemEventHandler.INSTANCE);
+		}
+
+		if (ModItems.TRIDENT.isEnabled()) {
+			FMLCommonHandler.instance().bus().register(TridentEventHandler.INSTANCE);
+			MinecraftForge.EVENT_BUS.register(TridentEventHandler.INSTANCE);
 		}
 		if (ConfigEntities.enableParrots) {
 			FMLCommonHandler.instance().bus().register(ParrotShoulderHandler.INSTANCE);
@@ -396,6 +403,9 @@ public class CommonProxy implements IGuiHandler {
 		if (ConfigBlocksItems.enableCrossbow) {
 			ModEntityList.registerEntity(EntityCrossbowArrow.class, "crossbow_arrow", 78, EtFuturum.instance, 64, 20, true);
 			ModEntityList.registerEntity(EntityCrossbowFirework.class, "crossbow_firework", 79, EtFuturum.instance, 64, 10, true);
+		}
+		if (ConfigBlocksItems.enableTrident) {
+			ModEntityList.registerEntity(EntityThrownTrident.class, "trident", 37, EtFuturum.instance, 64, 20, true);
 		}
 
 		if (FMLCommonHandler.instance().getSide() == Side.CLIENT && FMLClientHandler.instance().hasOptifine()) {
