@@ -159,6 +159,7 @@ public class CustomParticles {
 			case NamedParticles.RESET_GROWTH -> spawnParticle(world, SpriteFX.createGrowth(world, x, y, z, true));
 			case NamedParticles.TRIAL_OMEN -> spawnTrialOmen(world, x, y, z);
 			case NamedParticles.FREEZING -> spawnParticle(world, new FreezingFX(world, x, y, z));
+			case NamedParticles.SWEEP_ATTACK -> spawnParticle(world, new SweepAttackFX(world, x, y, z));
 			default -> {
 			}
 		}

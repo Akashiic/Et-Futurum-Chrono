@@ -4,7 +4,7 @@ import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import ganymedes01.etfuturum.ModItems;
 import ganymedes01.etfuturum.configuration.configs.ConfigEntities;
 import ganymedes01.etfuturum.entities.EntityDragonBreath;
-import ganymedes01.etfuturum.entities.EntityDragonFireball;
+import ganymedes01.etfuturum.entities.dragon.DragonBrain;
 import ganymedes01.etfuturum.lib.Reference;
 import net.minecraft.entity.boss.EntityDragon;
 import net.minecraft.entity.player.EntityPlayer;
@@ -72,7 +72,7 @@ public class DragonFireballHandler {
 	@SubscribeEvent
 	public void onUpdate(LivingUpdateEvent event) {
 		if (!ConfigEntities.enableDragonFireballAttack || event.entity.worldObj.isRemote || !(event.entity instanceof EntityDragon dragon)
-				|| dragon.ticksExisted % CHECK_INTERVAL != 0 || !dragon.isEntityAlive() || dragon.dragonPartHead == null) {
+				|| dragon.ticksExisted % CHECK_INTERVAL != 0 || DragonBrain.get(dragon) != null || !dragon.isEntityAlive() || dragon.dragonPartHead == null) {
 			return;
 		}
 		Integer next = nextShots.get(dragon);
@@ -81,7 +81,7 @@ public class DragonFireballHandler {
 		} else if (dragon.ticksExisted >= next) {
 			EntityPlayer target = dragon.worldObj.getClosestVulnerablePlayerToEntity(dragon, SHOOTING_RANGE);
 			if (target != null && isLookingAt(dragon, target) && dragon.canEntityBeSeen(target)) {
-				shoot(dragon, target);
+				DragonBrain.shoot(dragon, target);
 				nextShots.put(dragon, dragon.ticksExisted + getPause(dragon));
 			}
 		}
@@ -95,13 +95,5 @@ public class DragonFireballHandler {
 		Vec3 aim = Vec3.createVectorHelper(target.posX - dragon.posX, 0, target.posZ - dragon.posZ).normalize();
 		float yaw = dragon.rotationYaw * (float) Math.PI / 180;
 		return aim.xCoord * MathHelper.sin(yaw) - aim.zCoord * MathHelper.cos(yaw) >= SHOOTING_ANGLE;
-	}
-
-	private static void shoot(EntityDragon dragon, EntityPlayer target) {
-		double x = dragon.dragonPartHead.posX;
-		double y = dragon.dragonPartHead.posY + dragon.dragonPartHead.height / 2 + 0.5D;
-		double z = dragon.dragonPartHead.posZ;
-		dragon.worldObj.spawnEntityInWorld(new EntityDragonFireball(dragon.worldObj, dragon, x, y, z, target.posX - x, target.boundingBox.minY + target.height / 2 - y, target.posZ - z));
-		dragon.worldObj.playSoundAtEntity(dragon, Reference.MCAssetVer + ":entity.ender_dragon.shoot", 10.0F, (dragon.getRNG().nextFloat() - dragon.getRNG().nextFloat()) * 0.2F + 1.0F);
 	}
 }

@@ -4,12 +4,14 @@ import baubles.common.lib.PlayerHandler;
 import ganymedes01.etfuturum.compat.ModsList;
 import ganymedes01.etfuturum.configuration.configs.ConfigBlocksItems;
 import ganymedes01.etfuturum.configuration.configs.ConfigEnchantsPotions;
+import ganymedes01.etfuturum.configuration.configs.ConfigMechanics;
 import ganymedes01.etfuturum.configuration.configs.ConfigModCompat;
 import ganymedes01.etfuturum.enchantment.CrossbowEnchantment;
 import ganymedes01.etfuturum.enchantment.FrostWalker;
 import ganymedes01.etfuturum.enchantment.Lunge;
 import ganymedes01.etfuturum.enchantment.MaceEnchantment;
 import ganymedes01.etfuturum.enchantment.Mending;
+import ganymedes01.etfuturum.enchantment.SweepingEdge;
 import ganymedes01.etfuturum.enchantment.SwiftSneak;
 import ganymedes01.etfuturum.enchantment.TridentEnchantment;
 import net.minecraft.block.Block;
@@ -46,6 +48,7 @@ public class ModEnchantments {
 	public static Enchantment breach;
 	public static Enchantment windBurst;
 	public static Enchantment lunge;
+	public static Enchantment sweepingEdge;
 
 	private static final Map<EntityLivingBase, double[]> prevMoveCache = new WeakHashMap<>();
 
@@ -85,6 +88,8 @@ public class ModEnchantments {
 		if (ConfigBlocksItems.enableSpears && ConfigEnchantsPotions.enableLunge) {
 			lunge = new Lunge();
 		}
+		if (ConfigMechanics.enableSweepAttack && ConfigEnchantsPotions.enableSweepingEdge)
+			sweepingEdge = new SweepingEdge();
 	}
 
 	// Frost Walker logic

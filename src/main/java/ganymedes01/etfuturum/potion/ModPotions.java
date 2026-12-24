@@ -5,11 +5,13 @@ import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import ganymedes01.etfuturum.configuration.configs.ConfigEnchantsPotions;
 import ganymedes01.etfuturum.configuration.configs.ConfigEntities;
+import ganymedes01.etfuturum.configuration.configs.ConfigMechanics;
 import ganymedes01.etfuturum.core.utils.Logger;
 import ganymedes01.etfuturum.mixins.early.glowing.PotionAccessor;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Gui;
 import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.attributes.BaseAttributeMap;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.network.play.server.S1DPacketEntityEffect;
@@ -45,6 +47,8 @@ public class ModPotions extends Potion {
 	public static Potion breathOfTheNautilus;
 	public static Potion glowing;
 	public static Potion freezing;
+	public static Potion raidOmen;
+	public static Potion heroOfTheVillage;
 
 	public static void init() {
 		if (ConfigEntities.enableShulker) {
@@ -53,8 +57,14 @@ public class ModPotions extends Potion {
 		if (ConfigBlocksItems.enableConduit) {
 			conduitPower = new PotionConduitPower("conduit_power", ConfigEnchantsPotions.conduitPowerID);
 		}
-		if (ConfigBlocksItems.enableTrialChamberBlocks) {
+		if (ConfigBlocksItems.enableTrialChamberBlocks || ConfigMechanics.enableRaids) {
 			badOmen = new PotionOmen("bad_omen", "bad_omen", ConfigEnchantsPotions.badOmenID, 0x0B6138);
+		}
+		if (ConfigMechanics.enableRaids) {
+			raidOmen = new PotionOmen("raid_omen", "raid_omen_icon", ConfigEnchantsPotions.raidOmenID, 0xDE4058);
+			heroOfTheVillage = new PotionHeroOfTheVillage("hero_of_the_village", ConfigEnchantsPotions.heroOfTheVillageID);
+		}
+		if (ConfigBlocksItems.enableTrialChamberBlocks) {
 			trialOmen = new PotionOmen("trial_omen", "trial_omen_icon", ConfigEnchantsPotions.trialOmenID, 0x16A6A6);
 		}
 		if (ConfigEntities.enablePhantoms) {
@@ -78,6 +88,14 @@ public class ModPotions extends Potion {
 	}
 
 	/**
+	 * Replaces the modifiers of vanilla, they have the same IDs so that the ones that were saved go away.
+	 */
+	public static void updateStrength() {
+		Potion.damageBoost.func_111184_a(SharedMonsterAttributes.attackDamage, "648D7064-6A60-4F59-8ABE-C2C23A6DD7A9", 3, 0);
+		Potion.weakness.func_111184_a(SharedMonsterAttributes.attackDamage, "22653B89-116E-49DC-9B6B-9971489B5BE5", -4, 0);
+	}
+
+	/**
 	 * Makes room for the ID, if no mod that adds more of them is present.
 	 */
 	private static int prepare(int id) {
@@ -94,7 +112,7 @@ public class ModPotions extends Potion {
 	 * Tells about conflicts, which the game doesn't notice: the last mod to register an ID gets it, and the other effect does nothing or turns into that one.
 	 */
 	public static void checkConflicts() {
-		for (Potion potion : new Potion[]{levitation, conduitPower, badOmen, trialOmen, slowFalling, dolphinsGrace, darkness, breathOfTheNautilus, glowing, freezing}) {
+		for (Potion potion : new Potion[]{levitation, conduitPower, badOmen, trialOmen, slowFalling, dolphinsGrace, darkness, breathOfTheNautilus, glowing, freezing, raidOmen, heroOfTheVillage}) {
 			if (potion == null) {
 				continue;
 			}

@@ -11,6 +11,7 @@ public final class NamedParticles {
 	public static final String RESET_GROWTH = PREFIX + "reset_mob_growth";
 	public static final String TRIAL_OMEN = PREFIX + "trial_omen";
 	public static final String FREEZING = PREFIX + "freezing";
+	public static final String SWEEP_ATTACK = PREFIX + "sweep_attack";
 
 	private NamedParticles() {
 	}

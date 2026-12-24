@@ -74,7 +74,6 @@ import ganymedes01.etfuturum.entities.EntityGlowItemFrame;
 import ganymedes01.etfuturum.entities.EntitySpectralArrow;
 import ganymedes01.etfuturum.entities.EntityTippedArrow;
 import ganymedes01.etfuturum.entities.EntityTippedArrowSkeleton;
-import ganymedes01.etfuturum.entities.EntityRaider;
 import ganymedes01.etfuturum.entities.EntityWanderingTrader;
 import ganymedes01.etfuturum.entities.EntityZombieVillager;
 import ganymedes01.etfuturum.entities.LavaSpawner;
@@ -82,8 +81,8 @@ import ganymedes01.etfuturum.entities.WaterSpawner;
 import ganymedes01.etfuturum.entities.ZombieDrowning;
 import ganymedes01.etfuturum.entities.MobConversion;
 import ganymedes01.etfuturum.entities.SeatedMount;
-import ganymedes01.etfuturum.entities.ai.EntityAICustomAvoidEntity;
 import ganymedes01.etfuturum.entities.ai.EntityAIAvoidLlama;
+import ganymedes01.etfuturum.entities.villager.EntityAIFearRaiders;
 import ganymedes01.etfuturum.entities.ai.EntityAIOfferFlower;
 import ganymedes01.etfuturum.entities.ai.EntityAIOpenCustomDoor;
 import ganymedes01.etfuturum.gamerule.DoWeatherCycle;
@@ -1835,10 +1834,7 @@ public class ServerEventHandler {
 				}
 			}
 			if (ConfigEntities.hasRaiders) {
-				villager.tasks.addTask(1, new EntityAICustomAvoidEntity(villager, EntityRaider.class, 15, 0.6D, 0.6D, raider -> {
-					float range = ((EntityRaider) raider).getFearRange();
-					return villager.getDistanceSqToEntity(raider) < range * range;
-				}));
+				villager.tasks.addTask(1, new EntityAIFearRaiders(villager));
 			}
 		} else if (!event.world.isRemote && ModBlocks.CONCRETE_POWDER.isEnabled()
 				&& event.entity instanceof EntityFallingBlock && ((EntityFallingBlock) event.entity).field_145811_e/*blockObj*/ == ModBlocks.CONCRETE_POWDER.get()) {
