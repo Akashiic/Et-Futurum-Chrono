@@ -20,13 +20,18 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.ResourceLocation;
 
 import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Map;
 
 public class ModPotions extends Potion {
+
+	/** What was at our IDs before. */
+	private static final Map<Integer, Potion> REPLACED = new HashMap<>();
 
 	private final ResourceLocation icon;
 
 	protected ModPotions(String name, int id, boolean isBad, int color) {
-		super(id, isBad, color);
+		super(prepare(id), isBad, color);
 		icon = new ResourceLocation("textures/mob_effect/" + name + ".png");
 	}
 
@@ -53,40 +58,50 @@ public class ModPotions extends Potion {
 			trialOmen = new PotionOmen("trial_omen", "trial_omen_icon", ConfigEnchantsPotions.trialOmenID, 0x16A6A6);
 		}
 		if (ConfigEntities.enablePhantoms) {
-			prepare(ConfigEnchantsPotions.slowFallingID, "slow_falling");
 			slowFalling = new PotionSlowFalling("slow_falling", ConfigEnchantsPotions.slowFallingID);
 		}
 		if (ConfigEntities.enableDolphins) {
-			prepare(ConfigEnchantsPotions.dolphinsGraceID, "dolphins_grace");
 			dolphinsGrace = new PotionDolphinsGrace("dolphins_grace", ConfigEnchantsPotions.dolphinsGraceID);
 		}
 		if (ConfigEntities.enableWardens) {
-			prepare(ConfigEnchantsPotions.darknessID, "darkness");
 			darkness = new PotionDarkness("darkness", ConfigEnchantsPotions.darknessID);
 		}
 		if (ConfigEntities.enableNautilus) {
-			prepare(ConfigEnchantsPotions.breathOfTheNautilusID, "breath_of_the_nautilus");
 			breathOfTheNautilus = new PotionBreathOfTheNautilus("breath_of_the_nautilus", ConfigEnchantsPotions.breathOfTheNautilusID);
 		}
 		if (ConfigBlocksItems.enableSpectralArrows) {
-			prepare(ConfigEnchantsPotions.glowingID, "glowing");
 			glowing = new PotionGlowing("glowing", ConfigEnchantsPotions.glowingID);
 		}
 		if (ConfigEntities.enableFrostbites) {
-			prepare(ConfigEnchantsPotions.freezingID, "freezing");
 			freezing = new PotionFreezing("freezing", ConfigEnchantsPotions.freezingID);
 		}
 	}
 
 	/**
-	 * Makes room for the ID, if no mod that adds more of them is present, and tells about conflicts, which the game doesn't notice.
+	 * Makes room for the ID, if no mod that adds more of them is present.
 	 */
-	private static void prepare(int id, String name) {
+	private static int prepare(int id) {
 		if (id >= potionTypes.length) {
 			PotionAccessor.etfuturum$setPotionTypes(Arrays.copyOf(potionTypes, id + 1));
 		}
 		if (potionTypes[id] != null) {
-			Logger.error("Potion ID " + id + " of " + name + " is already used by " + potionTypes[id].getName() + " (" + potionTypes[id].getClass().getName() + "), change one of them in the configs!");
+			REPLACED.put(id, potionTypes[id]);
+		}
+		return id;
+	}
+
+	/**
+	 * Tells about conflicts, which the game doesn't notice: the last mod to register an ID gets it, and the other effect does nothing or turns into that one.
+	 */
+	public static void checkConflicts() {
+		for (Potion potion : new Potion[]{levitation, conduitPower, badOmen, trialOmen, slowFalling, dolphinsGrace, darkness, breathOfTheNautilus, glowing, freezing}) {
+			if (potion == null) {
+				continue;
+			}
+			Potion other = potionTypes[potion.id] == potion ? REPLACED.get(potion.id) : potionTypes[potion.id];
+			if (other != null) {
+				Logger.error("Potion ID " + potion.id + " is used by both " + potion.getName() + " and " + other.getName() + " (" + other.getClass().getName() + "). Change one of them in the configs, on the server and on all clients!");
+			}
 		}
 	}
 

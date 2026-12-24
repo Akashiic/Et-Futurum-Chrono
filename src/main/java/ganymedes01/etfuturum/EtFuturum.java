@@ -542,6 +542,8 @@ public class EtFuturum {
 	@EventHandler
 	@SuppressWarnings("unchecked")
 	public void onLoadComplete(FMLLoadCompleteEvent e) {
+		ModPotions.checkConflicts();
+
 		for (ModBlocks block : ModBlocks.VALUES) {
 			if (block.isEnabled() && block.get() instanceof IInitAction) {
 				((IInitAction) block.get()).onLoadAction();
