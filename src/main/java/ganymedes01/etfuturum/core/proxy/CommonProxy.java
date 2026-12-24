@@ -44,6 +44,8 @@ import ganymedes01.etfuturum.entities.EntityBoostingFireworkRocket;
 import ganymedes01.etfuturum.entities.EntityBogged;
 import ganymedes01.etfuturum.entities.EntityBrownMooshroom;
 import ganymedes01.etfuturum.entities.EntityCod;
+import ganymedes01.etfuturum.entities.EntityCrossbowArrow;
+import ganymedes01.etfuturum.entities.EntityCrossbowFirework;
 import ganymedes01.etfuturum.entities.EntityCreaking;
 import ganymedes01.etfuturum.entities.EntityEndermite;
 import ganymedes01.etfuturum.entities.EntityFallingDripstone;
@@ -356,6 +358,11 @@ public class CommonProxy implements IGuiHandler {
 
 		if (ConfigBlocksItems.enableTippedArrows) {
 			ModEntityList.registerEntity(EntityTippedArrow.class, "tipped_arrow", 2, EtFuturum.instance, 64, 20, true);
+		}
+
+		if (ConfigBlocksItems.enableCrossbow) {
+			ModEntityList.registerEntity(EntityCrossbowArrow.class, "crossbow_arrow", 78, EtFuturum.instance, 64, 20, true);
+			ModEntityList.registerEntity(EntityCrossbowFirework.class, "crossbow_firework", 79, EtFuturum.instance, 64, 10, true);
 		}
 
 		if (FMLCommonHandler.instance().getSide() == Side.CLIENT && FMLClientHandler.instance().hasOptifine()) {

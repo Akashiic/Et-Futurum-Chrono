@@ -48,6 +48,10 @@ public class EntityTippedArrow extends EntityArrow implements IEntityAdditionalS
 		return arrow != null;
 	}
 
+	public boolean hasPotion() {
+		return isEffectValid();
+	}
+
 	@Override
 	public void onUpdate() {
 		super.onUpdate();
@@ -64,7 +68,7 @@ public class EntityTippedArrow extends EntityArrow implements IEntityAdditionalS
 	}
 
 	private void spawnPotionParticles(int particleCount) {
-		if (isEffectValid() && particleCount > 0) {
+		if (hasPotion() && particleCount > 0) {
 			Color colour = new Color(ModItems.TIPPED_ARROW.get().getColorFromItemStack(arrow, 0));
 
 			for (int j = 0; j < particleCount; ++j) {

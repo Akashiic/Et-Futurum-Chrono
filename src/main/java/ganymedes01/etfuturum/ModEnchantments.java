@@ -4,6 +4,7 @@ import baubles.common.lib.PlayerHandler;
 import ganymedes01.etfuturum.compat.ModsList;
 import ganymedes01.etfuturum.configuration.configs.ConfigEnchantsPotions;
 import ganymedes01.etfuturum.configuration.configs.ConfigModCompat;
+import ganymedes01.etfuturum.enchantment.CrossbowEnchantment;
 import ganymedes01.etfuturum.enchantment.FrostWalker;
 import ganymedes01.etfuturum.enchantment.Mending;
 import ganymedes01.etfuturum.enchantment.SwiftSneak;
@@ -30,6 +31,9 @@ public class ModEnchantments {
 	public static Enchantment frostWalker;
 	public static Enchantment mending;
 	public static Enchantment swiftSneak;
+	public static Enchantment quickCharge;
+	public static Enchantment multishot;
+	public static Enchantment piercing;
 
 	private static final Map<EntityLivingBase, double[]> prevMoveCache = new WeakHashMap<>();
 
@@ -40,6 +44,14 @@ public class ModEnchantments {
 			mending = new Mending();
 		if (ConfigEnchantsPotions.enableSwiftSneak)
 			swiftSneak = new SwiftSneak();
+		if (ModItems.CROSSBOW.isEnabled()) {
+			if (ConfigEnchantsPotions.enableQuickCharge)
+				quickCharge = new CrossbowEnchantment(ConfigEnchantsPotions.quickChargeID, "quick_charge", 5, 3, 12, 20);
+			if (ConfigEnchantsPotions.enableMultishot)
+				multishot = new CrossbowEnchantment(ConfigEnchantsPotions.multishotID, "multishot", 2, 1, 20, 0);
+			if (ConfigEnchantsPotions.enablePiercing)
+				piercing = new CrossbowEnchantment(ConfigEnchantsPotions.piercingID, "piercing", 10, 4, 1, 10);
+		}
 	}
 
 	// Frost Walker logic

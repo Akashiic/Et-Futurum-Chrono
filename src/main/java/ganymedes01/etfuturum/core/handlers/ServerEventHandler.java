@@ -545,7 +545,7 @@ public class ServerEventHandler {
 
 		if (event.source instanceof EntityDamageSourceIndirect dmgSrc) {
 			if (dmgSrc.getSourceOfDamage() instanceof EntityTippedArrow tippedArrow) {
-				if (!tippedArrow.worldObj.isRemote && dmgSrc.getEntity() instanceof EntityLivingBase) {
+				if (!tippedArrow.worldObj.isRemote && tippedArrow.hasPotion() && dmgSrc.getEntity() instanceof EntityLivingBase) {
 
 					List<PotionEffect> list = ((ItemArrowTipped) ModItems.TIPPED_ARROW.get()).getEffects(tippedArrow.getArrow());
 					Iterator<PotionEffect> iterator1 = list.iterator();

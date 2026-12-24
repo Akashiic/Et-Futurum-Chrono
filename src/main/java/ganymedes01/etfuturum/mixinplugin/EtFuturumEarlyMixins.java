@@ -340,6 +340,10 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 				mixins.add("sounds.client.MixinBlockFurnace");
 			}
 
+			if (ConfigBlocksItems.enableCrossbow) {
+				mixins.add("crossbow.client.MixinModelBiped");
+			}
+
 			if (ConfigEnchantsPotions.enableSwiftSneak) {
 				mixins.add("swiftsneak.client.MixinMovementInputFromOptions");
 			}

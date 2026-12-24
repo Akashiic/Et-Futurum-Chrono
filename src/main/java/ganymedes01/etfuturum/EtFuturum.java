@@ -1236,6 +1236,11 @@ public class EtFuturum {
 			config.addSoundEvent(ver, sound, "player");
 		}
 
+		if (ConfigBlocksItems.enableCrossbow) {
+			config.addModernSoundEvents("item.crossbow.hit", "item.crossbow.loading_end", "item.crossbow.loading_middle", "item.crossbow.loading_start", "item.crossbow.quick_charge_1",
+					"item.crossbow.quick_charge_2", "item.crossbow.quick_charge_3", "item.crossbow.shoot");
+		}
+
 		config.addSoundEvent(ver, "block.straw_bed.break_leave", "block");
 		for (String sound : new String[]{"block.shelf_mushroom.bounce", "block.sulfur_spike.land", "block.icicle.land", "block.brittle_ice.crack", "block.ice_crystal.ambient", "block.potent_sulfur.noxious_gas",
 				"block.potent_sulfur.geyser_eruption", "block.potent_sulfur.geyser_eruption_active", "block.potent_sulfur.geyser_continuous_eruption", "block.potent_sulfur.geyser_continuous_eruption_active"}) {

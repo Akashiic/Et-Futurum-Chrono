@@ -33,29 +33,14 @@ public class ItemBowRenderer implements IItemRenderer {
 		TextureManager textureManager = Minecraft.getMinecraft().getTextureManager();
 		ResourceLocation resource = textureManager.getResourceLocation(stack.getItemSpriteNumber());
 
-		EntityPlayer player = Minecraft.getMinecraft().thePlayer;
-		ItemStack usingItem = player.getItemInUse();
-		int useRemaining = player.getItemInUseCount();
-
-		ItemBow bow = (ItemBow) stack.getItem();
-
-		IIcon icon = bow.getIcon(stack, 0);
-		if (usingItem != null && usingItem == stack) {
-			int charge = stack.getMaxItemUseDuration() - useRemaining;
-			if (charge >= 18)
-				icon = bow.getItemIconForUseDuration(2);
-			else if (charge > 13)
-				icon = bow.getItemIconForUseDuration(1);
-			else if (charge > 0)
-				icon = bow.getItemIconForUseDuration(0);
-		}
+		IIcon icon = getIcon(stack, Minecraft.getMinecraft().thePlayer);
 		if (icon == null)
 			icon = ((TextureMap) textureManager.getTexture(resource)).getAtlasSprite("missingno");
 
 		OpenGLHelper.pushMatrix();
 		textureManager.bindTexture(resource);
 
-		OpenGLHelper.colour(bow.getColorFromItemStack(stack, 0));
+		OpenGLHelper.colour(stack.getItem().getColorFromItemStack(stack, 0));
 
 		OpenGLHelper.disableLighting();
 		OpenGLHelper.enableAlpha();
@@ -72,5 +57,19 @@ public class ItemBowRenderer implements IItemRenderer {
 			renderItem.renderEffect(textureManager, 0, 0);
 
 		OpenGLHelper.popMatrix();
+	}
+
+	protected IIcon getIcon(ItemStack stack, EntityPlayer player) {
+		ItemBow bow = (ItemBow) stack.getItem();
+		int charge = stack.getMaxItemUseDuration() - player.getItemInUseCount();
+		if (player.getItemInUse() == stack) {
+			if (charge >= 18)
+				return bow.getItemIconForUseDuration(2);
+			else if (charge > 13)
+				return bow.getItemIconForUseDuration(1);
+			else if (charge > 0)
+				return bow.getItemIconForUseDuration(0);
+		}
+		return bow.getIcon(stack, 0);
 	}
 }

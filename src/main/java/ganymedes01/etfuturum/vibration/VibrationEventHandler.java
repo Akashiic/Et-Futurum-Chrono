@@ -201,7 +201,7 @@ public class VibrationEventHandler {
 		if (event.entity == null || event.entity.worldObj.isRemote || event.name == null) {
 			return;
 		}
-		if (event.entity instanceof EntityArrow && event.name.equals("random.bowhit")) {
+		if (event.entity instanceof EntityArrow && (event.name.equals("random.bowhit") || event.name.endsWith(":item.crossbow.hit"))) {
 			VibrationManager.emit(VibrationEvent.PROJECTILE_LAND, event.entity);
 		} else if (event.entity instanceof EntityCreeper && event.name.equals("creeper.primed")) {
 			VibrationManager.emit(VibrationEvent.PRIME_FUSE, event.entity);

@@ -70,19 +70,8 @@ public class ModelIllager<T extends EntityIllager> extends AnimatedModel<T> {
 				leftArm.rotateAngleY = -0.4F + head.rotateAngleY;
 				leftArm.rotateAngleZ = PI / 2;
 			}
-			case CROSSBOW_HOLD -> {
-				rightArm.rotateAngleX = -PI / 2 + 0.1F + head.rotateAngleX;
-				rightArm.rotateAngleY = -0.3F + head.rotateAngleY;
-				leftArm.rotateAngleX = -1.5F + head.rotateAngleX;
-				leftArm.rotateAngleY = 0.6F + head.rotateAngleY;
-			}
-			case CROSSBOW_CHARGE -> {
-				float charge = MathHelper.clamp_float(illager.getCrossbowCharge(partialTicks), 0, 1);
-				rightArm.rotateAngleX = -0.97079635F;
-				rightArm.rotateAngleY = -0.8F;
-				leftArm.rotateAngleX = -0.97079635F + (-PI / 2 + 0.97079635F) * charge;
-				leftArm.rotateAngleY = 0.4F + 0.45F * charge;
-			}
+			case CROSSBOW_HOLD -> CrossbowPose.hold(head, rightArm, leftArm);
+			case CROSSBOW_CHARGE -> CrossbowPose.charge(rightArm, leftArm, illager.getCrossbowCharge(partialTicks));
 			case CELEBRATING -> {
 				rightArm.rotateAngleX = leftArm.rotateAngleX = MathHelper.cos(age * 0.6662F) * 0.05F;
 				rightArm.rotateAngleZ = 2.670354F;

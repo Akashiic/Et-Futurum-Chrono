@@ -9,9 +9,15 @@ public class ConfigEnchantsPotions extends ConfigBase {
 	public static boolean enableFrostWalker;
 	public static boolean enableMending;
 	public static boolean enableSwiftSneak;
+	public static boolean enableQuickCharge;
+	public static boolean enableMultishot;
+	public static boolean enablePiercing;
 	public static int mendingID;
 	public static int frostWalkerID;
 	public static int swiftSneakID;
+	public static int quickChargeID;
+	public static int multishotID;
+	public static int piercingID;
 	public static int levitationID;
 	public static int conduitPowerID;
 	public static int badOmenID;
@@ -40,6 +46,12 @@ public class ConfigEnchantsPotions extends ConfigBase {
 		mendingID = getInt("mendingID", catEnchants, 201, 0, Short.MAX_VALUE, "");
 		enableSwiftSneak = getBoolean("swiftSneak", catEnchants, true, "");
 		swiftSneakID = getInt("swiftSneakID", catEnchants, 202, 0, Short.MAX_VALUE, "");
+		enableQuickCharge = getBoolean("quickCharge", catEnchants, true, "Only used if crossbows are enabled.");
+		quickChargeID = getInt("quickChargeID", catEnchants, 203, 0, Short.MAX_VALUE, "");
+		enableMultishot = getBoolean("multishot", catEnchants, true, "Only used if crossbows are enabled.");
+		multishotID = getInt("multishotID", catEnchants, 204, 0, Short.MAX_VALUE, "");
+		enablePiercing = getBoolean("piercing", catEnchants, true, "Only used if crossbows are enabled.");
+		piercingID = getInt("piercingID", catEnchants, 205, 0, Short.MAX_VALUE, "");
 
 		//potions
 		levitationID = getInt("levitationID", catPotions, 27, 0, Short.MAX_VALUE, "Since this is essential for Shulkers, this is tied to Shulkers being enabled instead of having its own option.");

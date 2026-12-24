@@ -4,6 +4,9 @@ itemGroup.etfuturum=Et Futurum
 # Enchantments
 enchantment.frost_walker=Caminhante do Gelo
 enchantment.mending=Remendo
+enchantment.quick_charge=Carga Rápida
+enchantment.multishot=Multidisparo
+enchantment.piercing=Perfuração
 
 # Containers
 container.etfuturum.banner=Estandarte
@@ -1135,6 +1138,8 @@ gui.etfuturum.togglable_slot=Clique para desativar o espaço
 lectern.take_book=Recolher livro
 hanging_sign.edit=Editar mensagem da placa suspensa
 message.etfuturum.spawn_set=Ponto de renascimento definido
+death.attack.fireworks=%1$s se foi com um estouro
+death.attack.fireworks.player=%1$s se foi com um estouro enquanto lutava com %2$s
 death.attack.etfuturum.freeze=%1$s congelou até à morte
 death.attack.etfuturum.freeze.player=%2$s congelou %1$s até à morte
 
@@ -1189,6 +1194,8 @@ tile.etfuturum.trial_spawner_ominous.name=Gerador Sombrio do Desafio
 tile.etfuturum.vault.name=Cofre
 tile.etfuturum.vault_ominous.name=Cofre Sombrio
 item.etfuturum.brush.name=Pincel
+item.etfuturum.crossbow.name=Besta
+item.etfuturum.crossbow.projectile=Projétil:
 item.etfuturum.trial_key.name=Chave do Desafio
 item.etfuturum.ominous_trial_key.name=Chave Sombria do Desafio
 item.etfuturum.ominous_bottle.name=Frasco Sombrio

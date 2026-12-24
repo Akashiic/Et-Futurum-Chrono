@@ -9,6 +9,9 @@ enchantment.waterWalker=Depth Strider
 enchantment.binding_curse=§cCurse of Binding
 enchantment.vanishing_curse=§cCurse of Vanishing
 enchantment.swift_sneak=Swift Sneak
+enchantment.quick_charge=Quick Charge
+enchantment.multishot=Multishot
+enchantment.piercing=Piercing
 
 # Potions
 potion.levitation=Levitation
@@ -1301,6 +1304,8 @@ death.attack.stalagmite=%1$s was impaled on a stalagmite
 death.attack.stalagmite.player=%1$s was impaled on a stalagmite whilst trying to escape %2$s
 death.attack.flyIntoWall=%1$s experienced kinetic energy
 death.attack.flyIntoWall.player=%1$s experienced kinetic energy whilst trying to escape %2$s
+death.attack.fireworks=%1$s went off with a bang
+death.attack.fireworks.player=%1$s went off with a bang whilst fighting %2$s
 death.attack.sting=%1$s was stung to death
 death.attack.sting.item=%1$s was stung to death by %2$s using %3$s
 death.attack.sting.player=%1$s was stung to death by %2$s
@@ -2677,6 +2682,8 @@ tile.etfuturum.trial_spawner_ominous.name=Ominous Trial Spawner
 tile.etfuturum.vault.name=Vault
 tile.etfuturum.vault_ominous.name=Ominous Vault
 item.etfuturum.brush.name=Brush
+item.etfuturum.crossbow.name=Crossbow
+item.etfuturum.crossbow.projectile=Projectile:
 item.etfuturum.trial_key.name=Trial Key
 item.etfuturum.ominous_trial_key.name=Ominous Trial Key
 item.etfuturum.ominous_bottle.name=Ominous Bottle
