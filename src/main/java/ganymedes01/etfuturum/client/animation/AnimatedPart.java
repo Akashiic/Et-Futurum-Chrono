@@ -15,6 +15,8 @@ public class AnimatedPart extends ModelRenderer {
 	private static final float DEGREES = 180F / (float) Math.PI;
 
 	public float scaleX = 1, scaleY = 1, scaleZ = 1;
+	/** Only draws the children, not its own boxes. */
+	public boolean skipDraw;
 
 	private final ModelBase model;
 	private final Map<String, AnimatedPart> parts;
@@ -103,7 +105,7 @@ public class AnimatedPart extends ModelRenderer {
 
 	@Override
 	public void render(float scale) {
-		if (isHidden || !showModel || scaleX == 0 || scaleY == 0 || scaleZ == 0) {
+		if (isHidden || !showModel || skipDraw && childModels == null || scaleX == 0 || scaleY == 0 || scaleZ == 0) {
 			return;
 		}
 		float x = rotationPointX;
@@ -129,7 +131,13 @@ public class AnimatedPart extends ModelRenderer {
 		// The transform is already applied, super only has to draw the boxes and the children.
 		setRotationPoint(0, 0, 0);
 		rotateAngleX = rotateAngleY = rotateAngleZ = 0;
-		super.render(scale);
+		if (skipDraw) {
+			for (Object child : childModels) {
+				((ModelRenderer) child).render(scale);
+			}
+		} else {
+			super.render(scale);
+		}
 		setRotationPoint(x, y, z);
 		rotateAngleX = angleX;
 		rotateAngleY = angleY;

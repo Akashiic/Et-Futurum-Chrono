@@ -39,10 +39,12 @@ import ganymedes01.etfuturum.core.handlers.SculkEventHandler;
 import ganymedes01.etfuturum.core.handlers.ServerEventHandler;
 import ganymedes01.etfuturum.core.handlers.TotemEventHandler;
 import ganymedes01.etfuturum.core.handlers.TridentEventHandler;
+import ganymedes01.etfuturum.core.handlers.WolfArmorHandler;
 import ganymedes01.etfuturum.core.handlers.WorldEventHandler;
 import ganymedes01.etfuturum.core.utils.Logger;
 import ganymedes01.etfuturum.core.utils.Utils;
 
+import ganymedes01.etfuturum.entities.EntityArmadillo;
 import ganymedes01.etfuturum.entities.EntityArmourStand;
 import ganymedes01.etfuturum.entities.EntityAxolotl;
 import ganymedes01.etfuturum.entities.EntityBee;
@@ -244,6 +246,10 @@ public class CommonProxy implements IGuiHandler {
 		if (ConfigEntities.enableBreezes) {
 			MinecraftForge.EVENT_BUS.register(FallImpulseHandler.INSTANCE);
 		}
+		if (ConfigEntities.enableArmadillos) {
+			MinecraftForge.EVENT_BUS.register(WolfArmorHandler.INSTANCE);
+		}
+
 		if (ConfigEntities.enableParrots) {
 			FMLCommonHandler.instance().bus().register(ParrotShoulderHandler.INSTANCE);
 			MinecraftForge.EVENT_BUS.register(ParrotShoulderHandler.INSTANCE);
@@ -604,6 +610,12 @@ public class CommonProxy implements IGuiHandler {
 		if (ConfigEntities.enableAxolotls) {
 			ModEntityList.registerEntity(EntityAxolotl.class, "axolotl", 36, EtFuturum.instance, 80, 3, true, 0xFBC1E3, 0xA62D74);
 			WaterSpawner.register(EntityAxolotl.class, EntityAxolotl::new, 5, 4, 6, 0, 62, true, biome -> true);
+		}
+
+		if (ConfigEntities.enableArmadillos) {
+			ModEntityList.registerEntity(EntityArmadillo.class, "armadillo", 85, EtFuturum.instance, 160, 3, true, 0xAD716D, 0x824848);
+			EntityRegistry.addSpawn(EntityArmadillo.class, 10, 2, 3, EnumCreatureType.creature, BiomeDictionary.getBiomesForType(Type.SAVANNA));
+			EntityRegistry.addSpawn(EntityArmadillo.class, 6, 1, 2, EnumCreatureType.creature, BiomeDictionary.getBiomesForType(Type.MESA));
 		}
 
 		if (ConfigEntities.enableSniffers) {

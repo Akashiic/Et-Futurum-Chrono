@@ -242,6 +242,7 @@ totem_of_undying = totem_of_undying
 white_dye = white_dye
 
 # Spawn eggs, which have a texture for each mob now. ModernSpawnEggs says which mob uses which
+armadillo_spawn_egg = armadillo_spawn_egg
 bat_spawn_egg = bat_spawn_egg
 bee_spawn_egg = bee_spawn_egg
 blaze_spawn_egg = blaze_spawn_egg

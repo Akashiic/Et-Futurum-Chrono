@@ -41,6 +41,7 @@ public class ConfigEntities extends ConfigBase {
 	public static boolean enableBabySquids;
 	public static boolean enableDolphins;
 	public static boolean enableAxolotls;
+	public static boolean enableArmadillos;
 	public static boolean enableSniffers;
 	public static boolean enableHappyGhasts;
 	public static boolean enableCreakings;
@@ -114,6 +115,7 @@ public class ConfigEntities extends ConfigBase {
 		enableBabySquids = getBoolean("enableBabySquids", catPassive, true, "Some squids spawn as babies, and spawn eggs create them when they are used on squids.\nModified Classes: net.minecraft.entity.passive.EntitySquid");
 		enableDolphins = getBoolean("enableDolphins", catNeutral, true, "Dolphins live in oceans that are not cold, and make players who swim near them faster.");
 		enableAxolotls = getBoolean("enableAxolotls", catPassive, true, "They spawn in underground water with clay below it, like in lush caves. They are bred with buckets of tropical fish, or with tropical fish if the fish of this mod are disabled.");
+		enableArmadillos = getBoolean("enableArmadillos", catPassive, true, "Also enables armadillo scutes and wolf armor. They live in savannas and mesas, roll up when they are scared, and scare spiders. Scutes fall off now and then, or are brushed off, for which enableSuspiciousBlocks in blocksitems.cfg has to be enabled as well.\nModified Classes: net.minecraft.entity.monster.EntitySpider net.minecraft.client.renderer.entity.RenderWolf");
 		enableSniffers = getBoolean("enableSniffers", catPassive, true, "They hatch from sniffer eggs, and dig up torchflower seeds and pitcher pods.");
 		enableHappyGhasts = getBoolean("enableHappyGhasts", catPassive, true, "Also enables the harnesses. They hatch from dried ghasts in water, and carry up to four players once they are grown up.");
 		enableParrots = getBoolean("enableParrots", catPassive, true, "They live in jungles, are tamed with seeds, imitate monsters and sit on the shoulders of their owner. Parrots that sit on a player stay in the data of the player while this is off.");
@@ -171,7 +173,7 @@ public class ConfigEntities extends ConfigBase {
 
 		hasLlamas = enableLlamas || enableWanderingTraders;
 		hasRaiders = enableVindicators || enablePillagers || enableRavagers || enableEvokers || enableIllusioners;
-		needsModernTextures = enableCats || hasLlamas || enableParrots || enableGoats || enablePandas || enablePolarBears || enableTurtles || enableFrogs || enableFish || enableAxolotls || enableDolphins || enableGlowSquids || enableBabySquids || enableSniffers || enableHappyGhasts || enableCreakings || enableStriders || enableHoglins || enablePiglins || enableZombifiedPiglinLook || enablePhantoms || enableWardens || enableBreezes || enableEndermite || enableBogged || enableDrowned || enableGuardians || enableStray || enableHusk || hasRaiders;
+		needsModernTextures = enableArmadillos || enableCats || hasLlamas || enableParrots || enableGoats || enablePandas || enablePolarBears || enableTurtles || enableFrogs || enableFish || enableAxolotls || enableDolphins || enableGlowSquids || enableBabySquids || enableSniffers || enableHappyGhasts || enableCreakings || enableStriders || enableHoglins || enablePiglins || enableZombifiedPiglinLook || enablePhantoms || enableWardens || enableBreezes || enableEndermite || enableBogged || enableDrowned || enableGuardians || enableStray || enableHusk || hasRaiders;
 	}
 
 }

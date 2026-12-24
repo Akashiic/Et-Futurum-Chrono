@@ -1411,6 +1411,13 @@ public class EtFuturum {
 			config.addModernSoundEvents("entity.axolotl.attack", "entity.axolotl.death", "entity.axolotl.hurt", "entity.axolotl.idle_air", "entity.axolotl.idle_water",
 					"entity.axolotl.splash", "entity.axolotl.swim", "item.bucket.fill_axolotl", "item.bucket.empty_axolotl");
 		}
+		if (ConfigEntities.enableArmadillos) {
+			for (String sound : new String[]{"ambient", "brush", "death", "eat", "hurt", "hurt_reduced", "land", "peek", "roll", "scute_drop", "step", "unroll_finish", "unroll_start"}) {
+				config.addModernSoundEvents("entity.armadillo." + sound);
+			}
+			config.addModernSoundEvents("item.armor.equip_wolf", "item.armor.unequip_wolf", "item.wolf_armor.break", "item.wolf_armor.crack", "item.wolf_armor.damage",
+					"item.wolf_armor.repair");
+		}
 		if (ConfigEntities.enableSniffers) {
 			config.addModernSoundEvents("entity.sniffer.death", "entity.sniffer.digging", "entity.sniffer.digging_stop", "entity.sniffer.drop_seed", "entity.sniffer.eat",
 					"entity.sniffer.happy", "entity.sniffer.hurt", "entity.sniffer.idle", "entity.sniffer.scenting", "entity.sniffer.searching",

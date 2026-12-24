@@ -33,6 +33,7 @@ import ganymedes01.etfuturum.recipes.crafting.RecipeAddPattern;
 import ganymedes01.etfuturum.recipes.crafting.RecipeDecoratedPot;
 import ganymedes01.etfuturum.recipes.crafting.RecipeDuplicatePattern;
 import ganymedes01.etfuturum.recipes.crafting.RecipeDyedShulkerBox;
+import ganymedes01.etfuturum.recipes.crafting.RecipeWolfArmorDye;
 import ganymedes01.etfuturum.recipes.crafting.RecipeFixedFireworks;
 import ganymedes01.etfuturum.recipes.crafting.RecipeTippedArrow;
 import ganymedes01.etfuturum.recipes.crafting.ShapedEtFuturumRecipe;
@@ -580,6 +581,11 @@ public class ModRecipes {
 		addShapedRecipe(ModItems.TURTLE_HELMET.newItemStack(), "xxx", "x x", 'x', ModItems.TURTLE_SCUTE.newItemStack());
 		if (ConfigExperiments.enableWarpedBlocks) {
 			addShapedRecipe(ModItems.WARPED_FUNGUS_ON_A_STICK.newItemStack(), "f ", " w", 'f', Items.fishing_rod, 'w', ModBlocks.NETHER_FUNGUS.newItemStack(1, 1));
+		}
+		if (ModItems.WOLF_ARMOR.isEnabled()) {
+			addShapedRecipe(ModItems.WOLF_ARMOR.newItemStack(), "x  ", "xxx", "x x", 'x', ModItems.ARMADILLO_SCUTE.newItemStack());
+			RecipeSorter.register(Reference.MOD_ID + ".RecipeWolfArmorDye", RecipeWolfArmorDye.class, Category.SHAPELESS, "after:minecraft:shapeless");
+			GameRegistry.addRecipe(new RecipeWolfArmorDye());
 		}
 		if (ModItems.HARNESS.isEnabled()) {
 			for (int i = 0; i < dye_names.length; i++) {
