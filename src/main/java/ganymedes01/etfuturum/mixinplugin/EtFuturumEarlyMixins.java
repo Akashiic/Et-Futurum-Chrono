@@ -399,6 +399,22 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("commands.MixinCommandBase");
 		}
 
+		if (ConfigFunctions.arePlayerPosesEnabled()) {
+			mixins.add("pose.MixinEntityPlayer");
+			mixins.add("pose.MixinEntity");
+			if (ConfigFunctions.enableSwimming) {
+				mixins.add("pose.MixinEntityLivingBase");
+			}
+		}
+
+		if (ConfigFunctions.enableItemCooldowns) {
+			mixins.add("itemcooldown.MixinItemEnderPearl");
+		}
+
+		if (ConfigFunctions.enableArmorSwap) {
+			mixins.add("armorswap.MixinItemArmor");
+		}
+
 		if (ConfigFunctions.enableModernLeads) {
 			mixins.add("leads.MixinEntityLiving");
 			mixins.add("leads.MixinEntityCreature");
@@ -474,6 +490,13 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 
 			if (ConfigBlocksItems.enableShield || ConfigBlocksItems.enableBundles) {
 				mixins.add("itemuse.client.MixinItemRenderer");
+			}
+
+			if (ConfigFunctions.arePlayerPosesEnabled()) {
+				mixins.add("pose.client.MixinEntityPlayerSP");
+				mixins.add("pose.client.MixinEntityRenderer");
+				mixins.add("pose.client.MixinRenderPlayer");
+				mixins.add("pose.client.MixinModelBiped");
 			}
 
 			if (ConfigFunctions.enableModernLeads) {

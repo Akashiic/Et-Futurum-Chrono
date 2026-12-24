@@ -173,6 +173,7 @@ import ganymedes01.etfuturum.inventory.ContainerSmoker;
 import ganymedes01.etfuturum.inventory.ContainerStonecutter;
 import ganymedes01.etfuturum.lib.GUIIDs;
 import ganymedes01.etfuturum.network.BundleSelectHandler;
+import ganymedes01.etfuturum.pose.PlayerPoses;
 import ganymedes01.etfuturum.spear.SpearCombat;
 import ganymedes01.etfuturum.spectator.SpectatorMode;
 
@@ -300,6 +301,10 @@ public class CommonProxy implements IGuiHandler {
 		if (ModItems.SHIELD.isEnabled()) {
 			MinecraftForge.EVENT_BUS.register(ShieldEventHandler.INSTANCE);
 		}
+		if (ConfigFunctions.arePlayerPosesEnabled()) {
+			MinecraftForge.EVENT_BUS.register(PlayerPoses.INSTANCE);
+		}
+
 		if (ConfigFunctions.enableModernLeads) {
 			MinecraftForge.EVENT_BUS.register(LeashEventHandler.INSTANCE);
 		}

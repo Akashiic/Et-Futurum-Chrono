@@ -10,6 +10,7 @@ import cpw.mods.fml.relauncher.SideOnly;
 import ganymedes01.etfuturum.ModItems;
 import ganymedes01.etfuturum.compat.CompatBaublesExpanded;
 import ganymedes01.etfuturum.compat.ModsList;
+import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
 import ganymedes01.etfuturum.configuration.configs.ConfigModCompat;
 import ganymedes01.etfuturum.configuration.configs.ConfigSounds;
 import ganymedes01.etfuturum.core.utils.Utils;
@@ -54,13 +55,20 @@ public class ItemArmorElytra extends BaseItem implements IBaubleExpanded {
 
 	@Override
 	public ItemStack onItemRightClick(ItemStack itemStackIn, World worldIn, EntityPlayer playerIn) {
-		if (getElytra(playerIn) != null) {
+		ItemStack elytra = getElytra(playerIn);
+		ItemStack worn = playerIn.getCurrentArmor(2);
+		boolean isArmor = !ModsList.BAUBLES_EXPANDED.isLoaded() || ConfigModCompat.elytraBaublesExpandedCompat != 2;
+		//Not if there is an elytra in a bauble slot
+		if (ConfigFunctions.enableArmorSwap && isArmor && worn != null && (elytra == null || elytra == worn)) {
+			return ArmorSwap.swap(playerIn, itemStackIn, 2);
+		}
+		if (elytra != null) {
 			return itemStackIn;
 		}
 		if (ModsList.BAUBLES_EXPANDED.isLoaded() && ConfigModCompat.elytraBaublesExpandedCompat != 0) {
 			itemStackIn = BaubleItemHelper.onBaubleRightClick(itemStackIn, worldIn, playerIn);
 		}
-		if ((!ModsList.BAUBLES_EXPANDED.isLoaded() || ConfigModCompat.elytraBaublesExpandedCompat != 2) && itemStackIn.stackSize > 0 && getElytra(playerIn) == null) {
+		if (isArmor && itemStackIn.stackSize > 0 && getElytra(playerIn) == null) {
 			ItemStack itemStack = playerIn.getEquipmentInSlot(3);
 			if (itemStack == null) {
 				playerIn.setCurrentItemOrArmor(3, itemStackIn.copy());

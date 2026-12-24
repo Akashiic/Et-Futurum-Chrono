@@ -167,6 +167,11 @@ public class ConfigFunctions extends ConfigBase {
 	public static boolean enableModernDispensers;
 	public static boolean enableModernGameRules;
 	public static boolean enableModernCommands;
+	public static boolean enableSwimming;
+	public static boolean enableCrawling;
+	public static boolean enableLowerSneaking;
+	public static boolean enableItemCooldowns;
+	public static boolean enableArmorSwap;
 	public static boolean enableUpdateChecker;
 	public static boolean enableAttackedAtYawFix = true; //Servers should always send the packet, it's up to the client to disable handling of this feature
 	public static boolean enableSubtitles;
@@ -228,6 +233,11 @@ public class ConfigFunctions extends ConfigBase {
 		enableModernLeads = getBoolean("enableModernLeads", catChanges, true, "Leads can be used on boats (the ones of this mod), tie mobs to each other when sneaking, are cut by shears, are taken off a fence together, and break after 12 blocks instead of 10. Two leads are made of 5 string.");
 		enableModernDispensers = getBoolean("enableModernDispensers", catChanges, true, "Dispensers use shears, glass bottles, honeycomb, glowstone and water bottles on what is in front of them, put saddles, armor and chests on horses, and place carved pumpkins that complete a golem.");
 		enableModernGameRules = getBoolean("enableModernGameRules", catChanges, true, "Adds game rules of newer versions, for example doImmediateRespawn, fallDamage, pvp, tntExplodes and maxEntityCramming. Like in the newer versions more than 24 mobs in one place hurt each other (maxEntityCramming, 0 turns it off), and TNT destroys no drops (tntExplosionDropDecay, true is how it was).");
+		enableSwimming = getBoolean("enableSwimming", catChanges, true, "Players that sprint under water swim: they lie, go to where they look, are faster and fit through holes of one block. Sneaking makes them sink. Set it the same on the server and the clients.");
+		enableCrawling = getBoolean("enableCrawling", catChanges, true, "Players crawl where there is no room to stand, for example after closing a trapdoor above them. Set it the same on the server and the clients.");
+		enableLowerSneaking = getBoolean("enableLowerSneaking", catChanges, true, "Players that sneak are 1.5 blocks high instead of 1.8 and fit under slabs. Set it the same on the server and the clients.");
+		enableItemCooldowns = getBoolean("enableItemCooldowns", catChanges, true, "Ender pearls and chorus fruits can only be used once per second.");
+		enableArmorSwap = getBoolean("enableArmorSwap", catChanges, true, "Using armor or an elytra swaps it with the one that is worn.");
 
 		//settings
 		enableNetheriteFlammable = getBoolean("enableNetheriteFlammable", catSettings, false, "Set to true to disable the fireproof item entity Netherite/ancient debris etc uses");
@@ -297,6 +307,10 @@ public class ConfigFunctions extends ConfigBase {
 				Logger.warn("Et Futurum Requiem's skin backport has been disabled to prevent conflicts.");
 			}
 		}
+	}
+
+	public static boolean arePlayerPosesEnabled() {
+		return enableSwimming || enableCrawling || enableLowerSneaking;
 	}
 
 	public static boolean needsModernTextures() {
