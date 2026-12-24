@@ -45,6 +45,14 @@ public class EntityHusk extends EntityZombie {
 		return dataWatcher.getWatchableObjectByte(CONVERTING) != 0;
 	}
 
+	/**
+	 * It would die before the water can change it.
+	 */
+	@Override
+	public boolean canBreatheUnderwater() {
+		return true;
+	}
+
 	@Override
 	public void onUpdate() {
 		super.onUpdate();

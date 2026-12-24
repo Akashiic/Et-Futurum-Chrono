@@ -52,6 +52,7 @@ public class ConfigEntities extends ConfigBase {
 	public static boolean enableEvokers;
 	public static boolean enableIllusioners;
 	public static boolean enableBogged;
+	public static boolean enableDrowned;
 	public static boolean enableHoglins;
 	public static int hoglinSpawnWeight;
 	public static int hoglinWastesSpawnWeight;
@@ -145,6 +146,7 @@ public class ConfigEntities extends ConfigBase {
 		enableEvokers = getBoolean("enableEvokers", catHostile, true, "Also enables vexes and evoker fangs. Illagers that only live in structures, so without a mod that generates those they need a spawn egg, a spawner or a command.");
 		enableIllusioners = getBoolean("enableIllusioners", catHostile, true, "Illagers with a bow that turn invisible and show images of themselves. Newer versions don't spawn them either, only spawn eggs, spawners and commands do.");
 		enableBogged = getBoolean("enableBogged", catHostile, true, "Skeletons with mushrooms and poisonous arrows, which spawn in swamps");
+		enableDrowned = getBoolean("enableDrowned", catHostile, true, "Zombies that live in oceans and rivers, some of them throw tridents. Zombies sink in water and turn into them if they stay under it for a while.");
 		enableVindicators = getBoolean("enableVindicators", catHostile, true, "Illagers that attack players, villagers and iron golems with an axe. They don't spawn by themselves, only from spawn eggs, spawners, commands and structures of other mods.");
 		enablePillagers = getBoolean("enablePillagers", catHostile, true, "Illagers that shoot with a crossbow. Without enableCrossbow in blocksitems.cfg they fight with their hands. They only spawn in patrols (see enablePatrols), from spawn eggs, spawners, commands and in structures of other mods.");
 		enablePatrols = getBoolean("enablePatrols", catHostile, true, "After the first five days of a world, a patrol of pillagers sometimes appears by day near a player who is not in a village. Its captain has an ominous banner, and drops an ominous bottle if trial chamber blocks are enabled. Can be turned off for a world with the gamerule doPatrolSpawning. Needs enablePillagers.");
@@ -165,7 +167,7 @@ public class ConfigEntities extends ConfigBase {
 
 		hasLlamas = enableLlamas || enableWanderingTraders;
 		hasRaiders = enableVindicators || enablePillagers || enableRavagers || enableEvokers || enableIllusioners;
-		needsModernTextures = enableCats || hasLlamas || enableParrots || enableGoats || enablePandas || enablePolarBears || enableTurtles || enableFrogs || enableFish || enableAxolotls || enableDolphins || enableGlowSquids || enableBabySquids || enableSniffers || enableHappyGhasts || enableCreakings || enableStriders || enableHoglins || enablePiglins || enableZombifiedPiglinLook || enablePhantoms || enableWardens || enableEndermite || enableBogged || enableStray || enableHusk || hasRaiders;
+		needsModernTextures = enableCats || hasLlamas || enableParrots || enableGoats || enablePandas || enablePolarBears || enableTurtles || enableFrogs || enableFish || enableAxolotls || enableDolphins || enableGlowSquids || enableBabySquids || enableSniffers || enableHappyGhasts || enableCreakings || enableStriders || enableHoglins || enablePiglins || enableZombifiedPiglinLook || enablePhantoms || enableWardens || enableEndermite || enableBogged || enableDrowned || enableStray || enableHusk || hasRaiders;
 	}
 
 }

@@ -56,6 +56,7 @@ import ganymedes01.etfuturum.elytra.IElytraPlayer;
 
 import ganymedes01.etfuturum.entities.EntityBoostingFireworkRocket;
 import ganymedes01.etfuturum.entities.EntityBrownMooshroom;
+import ganymedes01.etfuturum.entities.EntityDrowned;
 import ganymedes01.etfuturum.entities.EntityEndermite;
 import ganymedes01.etfuturum.entities.EntityFox;
 import ganymedes01.etfuturum.entities.EntityFrog;
@@ -75,6 +76,7 @@ import ganymedes01.etfuturum.entities.EntityWanderingTrader;
 import ganymedes01.etfuturum.entities.EntityZombieVillager;
 import ganymedes01.etfuturum.entities.LavaSpawner;
 import ganymedes01.etfuturum.entities.WaterSpawner;
+import ganymedes01.etfuturum.entities.ZombieDrowning;
 import ganymedes01.etfuturum.entities.MobConversion;
 import ganymedes01.etfuturum.entities.ai.EntityAICustomAvoidEntity;
 import ganymedes01.etfuturum.entities.ai.EntityAIAvoidLlama;
@@ -333,6 +335,17 @@ public class ServerEventHandler {
 			}
 		}
 
+		if (ConfigEntities.enableDrowned && !entity.worldObj.isRemote && entity.getClass() == EntityZombie.class) {
+			EntityZombie zombie = (EntityZombie) entity;
+			// Undead mobs don't need air in newer versions, here it would kill them before they change
+			zombie.setAir(300);
+			if (!zombie.isVillager() && MobConversion.DROWNING.tick(zombie)) {
+				MobConversion.convert(zombie, new EntityDrowned(entity.worldObj), "entity.zombie.converted_to_drowned");
+				return;
+			}
+			ZombieDrowning.update(zombie);
+		}
+
 		if (ConfigMixins.stepHeightFix && entity.stepHeight == .5F) {
 			entity.stepHeight = .6F;
 		}
@@ -470,6 +483,10 @@ public class ServerEventHandler {
 		if (ConfigEntities.enableVillagerZombies && event.entity.getClass() == EntityZombie.class && ((EntityZombie) event.entity).isVillager()) {
 			replaceEntity(event.entity, new EntityZombieVillager(event.world), event.world, event);
 			return;
+		}
+
+		if (ConfigEntities.enableDrowned) {
+			ZombieDrowning.letSink(event.entity);
 		}
 
 		if (ConfigEntities.enableShearableSnowGolems && event.entity.getClass() == EntitySnowman.class) {

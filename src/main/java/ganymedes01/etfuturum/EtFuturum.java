@@ -1448,6 +1448,11 @@ public class EtFuturum {
 		if (ConfigEntities.enableBogged) {
 			config.addModernSoundEvents("entity.bogged.ambient", "entity.bogged.death", "entity.bogged.hurt", "entity.bogged.shear", "entity.bogged.step");
 		}
+		if (ConfigEntities.enableDrowned) {
+			config.addModernSoundEvents("entity.drowned.ambient", "entity.drowned.ambient_water", "entity.drowned.converted_to_zombie", "entity.drowned.death",
+					"entity.drowned.death_water", "entity.drowned.hurt", "entity.drowned.hurt_water", "entity.drowned.shoot", "entity.drowned.step", "entity.drowned.swim",
+					"entity.zombie.destroy_egg");
+		}
 		if (ConfigEntities.enablePhantoms) {
 			config.addModernSoundEvents("entity.phantom.ambient", "entity.phantom.bite", "entity.phantom.death", "entity.phantom.flap", "entity.phantom.hurt", "entity.phantom.swoop");
 		}

@@ -53,6 +53,7 @@ import ganymedes01.etfuturum.entities.EntityCrossbowArrow;
 import ganymedes01.etfuturum.entities.EntityCrossbowFirework;
 import ganymedes01.etfuturum.entities.EntityCreaking;
 import ganymedes01.etfuturum.entities.EntityDolphin;
+import ganymedes01.etfuturum.entities.EntityDrowned;
 import ganymedes01.etfuturum.entities.EntityEndermite;
 import ganymedes01.etfuturum.entities.EntityFallingDripstone;
 import ganymedes01.etfuturum.entities.EntityFox;
@@ -644,6 +645,11 @@ public class CommonProxy implements IGuiHandler {
 		if (ConfigEntities.enableBogged) {
 			ModEntityList.registerEntity(EntityBogged.class, "bogged", 61, EtFuturum.instance, 80, 3, true, 0x8A9C72, 0x314D1B);
 			EntityRegistry.addSpawn(EntityBogged.class, 30, 4, 4, EnumCreatureType.monster, BiomeDictionary.getBiomesForType(Type.SWAMP));
+		}
+
+		if (ConfigEntities.enableDrowned) {
+			ModEntityList.registerEntity(EntityDrowned.class, "drowned", 38, EtFuturum.instance, 80, 3, true, 0x8FF1D7, 0x799C65);
+			WaterSpawner.register(EntityDrowned.class, EntityDrowned::new, 8, 1, 1, 0, 62, false, EntityDrowned::isHome, EntityDrowned::canSpawnNaturally);
 		}
 
 		if (ConfigEntities.enableHoglins) {

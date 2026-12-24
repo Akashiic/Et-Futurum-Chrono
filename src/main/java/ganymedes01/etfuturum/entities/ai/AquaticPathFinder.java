@@ -59,11 +59,18 @@ public class AquaticPathFinder extends PathFinder {
 			}
 		}
 		for (int offset = -1; offset <= 1; offset += 2) {
-			if (getSpace(x, y + offset, z, size) == Space.OPEN) {
+			if (getSpace(x, y + offset, z, size) == Space.OPEN || offset == 1 && canWalk && isAtSurface(x, y + 1, z, size)) {
 				count = add(openPoint(x, y + offset, z), target, maxDistance, count);
 			}
 		}
 		return count;
+	}
+
+	/**
+	 * Tall mobs have to stick out of the water to climb a shore.
+	 */
+	private boolean isAtSurface(int x, int y, int z, PathPoint size) {
+		return size.yCoord > 1 && CompatWater.isWater(world, x, y, z) && getSpace(x, y, z, size) == Space.AIR;
 	}
 
 	private int add(PathPoint point, PathPoint target, float maxDistance, int count) {

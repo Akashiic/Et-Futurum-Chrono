@@ -8,10 +8,13 @@ import net.minecraft.block.material.Material;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.IEntityLivingData;
+import net.minecraft.entity.monster.IMob;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.ChunkCoordinates;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.ChunkCoordIntPair;
+import net.minecraft.world.EnumDifficulty;
+import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
 import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraftforge.event.ForgeEventFactory;
@@ -50,7 +53,15 @@ public final class WaterSpawner {
 	 */
 	public static void register(Class<? extends EntityLiving> type, Function<WorldServer, EntityLiving> factory, int limit, int minGroup, int maxGroup, int lowest, int highest,
 			boolean onGround, Predicate<BiomeGenBase> biomes) {
-		ENTRIES.add(new Entry(type, factory, limit, minGroup, maxGroup, lowest, highest, onGround, biomes));
+		register(type, factory, limit, minGroup, maxGroup, lowest, highest, onGround, biomes, (world, x, y, z) -> true);
+	}
+
+	/**
+	 * @param condition For what only counts when they spawn on their own and not from a mob spawner, which also asks getCanSpawnHere
+	 */
+	public static void register(Class<? extends EntityLiving> type, Function<WorldServer, EntityLiving> factory, int limit, int minGroup, int maxGroup, int lowest, int highest,
+			boolean onGround, Predicate<BiomeGenBase> biomes, Condition condition) {
+		ENTRIES.add(new Entry(type, factory, limit, minGroup, maxGroup, lowest, highest, onGround, biomes, condition));
 	}
 
 	/**
@@ -58,7 +69,7 @@ public final class WaterSpawner {
 	 */
 	public static void tick(WorldServer world) {
 		if (ENTRIES.isEmpty() || !world.provider.isSurfaceWorld() || world.playerEntities.isEmpty() || world.getTotalWorldTime() % INTERVAL != 0
-				|| !world.getGameRules().getGameRuleBooleanValue("doMobSpawning") || !world.func_73046_m().getCanSpawnAnimals()) {
+				|| !world.getGameRules().getGameRuleBooleanValue("doMobSpawning")) {
 			return;
 		}
 		spawn(world);
@@ -71,7 +82,7 @@ public final class WaterSpawner {
 		Set<ChunkCoordIntPair> chunks = getChunks(world);
 		int[] free = new int[ENTRIES.size()];
 		for (int i = 0; i < free.length; i++) {
-			free[i] = Math.max(1, ENTRIES.get(i).limit * chunks.size() / CHUNKS_PER_LIMIT);
+			free[i] = isAllowed(world, ENTRIES.get(i).type) ? Math.max(1, ENTRIES.get(i).limit * chunks.size() / CHUNKS_PER_LIMIT) : 0;
 		}
 		for (Entity entity : (List<Entity>) world.loadedEntityList) {
 			for (int i = 0; i < free.length; i++) {
@@ -87,6 +98,13 @@ public final class WaterSpawner {
 			}
 		}
 		return spawned;
+	}
+
+	private static boolean isAllowed(WorldServer world, Class<? extends EntityLiving> type) {
+		if (IMob.class.isAssignableFrom(type)) {
+			return world.spawnHostileMobs && world.difficultySetting != EnumDifficulty.PEACEFUL;
+		}
+		return world.func_73046_m().getCanSpawnAnimals();
 	}
 
 	private static Set<ChunkCoordIntPair> getChunks(WorldServer world) {
@@ -164,7 +182,7 @@ public final class WaterSpawner {
 			if (entry.onGround) {
 				y = findGround(world, x, startY, z);
 			}
-			if (!isOpenWater(world, x, y, z) || isTooClose(world, x, y, z)) {
+			if (!isOpenWater(world, x, y, z) || isTooClose(world, x, y, z) || !entry.condition.test(world, x, y, z)) {
 				continue;
 			}
 			EntityLiving entity = entry.factory.apply(world);
@@ -199,6 +217,11 @@ public final class WaterSpawner {
 
 	@Desugar
 	private record Entry(Class<? extends EntityLiving> type, Function<WorldServer, EntityLiving> factory, int limit, int minGroup, int maxGroup, int lowest, int highest,
-			boolean onGround, Predicate<BiomeGenBase> biomes) {
+			boolean onGround, Predicate<BiomeGenBase> biomes, Condition condition) {
+	}
+
+	@FunctionalInterface
+	public interface Condition {
+		boolean test(World world, int x, int y, int z);
 	}
 }
