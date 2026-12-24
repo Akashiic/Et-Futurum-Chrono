@@ -1358,6 +1358,9 @@ public class EtFuturum {
 		if (ConfigEntities.enableVindicators) {
 			config.addModernSoundEvents("entity.vindicator.ambient", "entity.vindicator.death", "entity.vindicator.hurt");
 		}
+		if (ConfigEntities.enablePillagers) {
+			config.addModernSoundEvents("entity.pillager.ambient", "entity.pillager.death", "entity.pillager.hurt");
+		}
 		if (ConfigEntities.enableHappyGhasts) {
 			config.addModernSoundEvents("entity.happy_ghast.ambient", "entity.happy_ghast.death", "entity.happy_ghast.equip", "entity.happy_ghast.harness_goggles_down",
 					"entity.happy_ghast.harness_goggles_up", "entity.happy_ghast.hurt", "entity.happy_ghast.unequip", "entity.ghastling.ambient",

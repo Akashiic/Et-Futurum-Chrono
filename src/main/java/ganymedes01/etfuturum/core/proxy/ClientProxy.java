@@ -140,6 +140,7 @@ import ganymedes01.etfuturum.entities.EntityNewBoatWithChest;
 import ganymedes01.etfuturum.entities.EntityNewSnowGolem;
 import ganymedes01.etfuturum.entities.EntityPanda;
 import ganymedes01.etfuturum.entities.EntityPhantom;
+import ganymedes01.etfuturum.entities.EntityPillager;
 import ganymedes01.etfuturum.entities.EntityPlacedEndCrystal;
 import ganymedes01.etfuturum.entities.EntityPolarBear;
 import ganymedes01.etfuturum.entities.EntityPufferfish;
@@ -366,6 +367,7 @@ public class ClientProxy extends CommonProxy {
 		RenderingRegistry.registerEntityRenderingHandler(EntityCreaking.class, new CreakingRenderer());
 		RenderingRegistry.registerEntityRenderingHandler(EntityPhantom.class, new PhantomRenderer());
 		RenderingRegistry.registerEntityRenderingHandler(EntityVindicator.class, new IllagerRenderer<EntityVindicator>("vindicator"));
+		RenderingRegistry.registerEntityRenderingHandler(EntityPillager.class, new IllagerRenderer<EntityPillager>("pillager"));
 		RenderingRegistry.registerEntityRenderingHandler(EntityVex.class, new VexRenderer());
 		RenderingRegistry.registerEntityRenderingHandler(EntityEvoker.class, new IllagerRenderer<EntityEvoker>("evoker"));
 		RenderingRegistry.registerEntityRenderingHandler(EntityEvokerFangs.class, new EvokerFangsRenderer());

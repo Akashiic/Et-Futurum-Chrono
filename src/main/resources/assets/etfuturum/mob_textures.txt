@@ -109,3 +109,4 @@ entity/phantom_eyes = entity/phantom/phantom_eyes
 phantom_membrane = phantom_membrane
 mob_effect/slow_falling_icon = mob_effect/slow_falling
 entity/vindicator = entity/illager/vindicator
+entity/pillager = entity/illager/pillager

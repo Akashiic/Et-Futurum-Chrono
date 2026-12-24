@@ -237,6 +237,9 @@ public class ItemCrossbow extends BaseItem {
 		double z = target.posZ - shooter.posZ;
 		double y = target.boundingBox.minY + target.height / 3 - (shooter.posY + shooter.getEyeHeight() - 0.1D) + MathHelper.sqrt_double(x * x + z * z) * 0.2D;
 		shoot(shooter, crossbow, Vec3.createVectorHelper(x, y, z).normalize(), speed, 14 - shooter.worldObj.difficultySetting.getDifficultyId() * 4);
+		if (crossbow.stackSize <= 0 && shooter.getHeldItem() == crossbow) {
+			shooter.setCurrentItemOrArmor(0, null);
+		}
 	}
 
 	private static void shoot(EntityLivingBase shooter, ItemStack crossbow, Vec3 direction, float speed, float inaccuracy) {

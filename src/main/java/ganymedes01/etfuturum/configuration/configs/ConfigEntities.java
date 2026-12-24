@@ -45,6 +45,8 @@ public class ConfigEntities extends ConfigBase {
 	public static int hoglinSpawnWeight;
 	public static int hoglinWastesSpawnWeight;
 	public static boolean enableVindicators;
+	public static boolean enablePillagers;
+	public static boolean enablePatrols;
 	/** If there is any mob that villagers have to run from. */
 	public static boolean hasRaiders;
 	public static boolean needsModernTextures;
@@ -108,6 +110,8 @@ public class ConfigEntities extends ConfigBase {
 		enableIllusioners = getBoolean("enableIllusioners", catHostile, true, "Illagers with a bow that turn invisible and show images of themselves. Newer versions don't spawn them either, only spawn eggs, spawners and commands do.");
 		enableBogged = getBoolean("enableBogged", catHostile, true, "Skeletons with mushrooms and poisonous arrows, which spawn in swamps");
 		enableVindicators = getBoolean("enableVindicators", catHostile, true, "Illagers that attack players, villagers and iron golems with an axe. They don't spawn by themselves, only from spawn eggs, spawners, commands and structures of other mods.");
+		enablePillagers = getBoolean("enablePillagers", catHostile, true, "Illagers that shoot with a crossbow. Without enableCrossbow in blocksitems.cfg they fight with their hands. They only spawn in patrols (see enablePatrols), from spawn eggs, spawners, commands and in structures of other mods.");
+		enablePatrols = getBoolean("enablePatrols", catHostile, true, "After the first five days of a world, a patrol of pillagers sometimes appears by day near a player who is not in a village. Its captain has an ominous banner, and drops an ominous bottle if trial chamber blocks are enabled. Can be turned off for a world with the gamerule doPatrolSpawning. Needs enablePillagers.");
 		enableStray = getBoolean("enableStrays", catHostile, true, "Tundra skeleton variant");
 		enableShulker = getBoolean("enableShulker", catHostile, true, "Shell-lurking mobs from the End.");
 		enableVillagerZombies = getBoolean("enableZombieVillager", catHostile, true, "");
@@ -122,7 +126,7 @@ public class ConfigEntities extends ConfigBase {
 		enableNetherEndermen = getBoolean("enableNetherEndermen", catMisc, true, "Allow endermen to rarely spawn in the Nether");
 		enableSquidInk = getBoolean("enableSquidInk", catMisc, true, "Squid now produce a cloud of floating black ink particles when attacked.");
 
-		hasRaiders = enableVindicators || enableEvokers || enableIllusioners;
+		hasRaiders = enableVindicators || enablePillagers || enableEvokers || enableIllusioners;
 		needsModernTextures = enablePandas || enablePolarBears || enableTurtles || enableFrogs || enableFish || enableSniffers || enableHappyGhasts || enableCreakings || enableStriders || enableHoglins || enablePhantoms || enableBogged || enableStray || enableHusk || hasRaiders;
 	}
 
