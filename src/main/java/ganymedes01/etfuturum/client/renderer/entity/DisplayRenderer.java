@@ -69,7 +69,12 @@ public abstract class DisplayRenderer<T extends EntityDisplay> extends Render {
 		GL11.glPopMatrix();
 	}
 
-	private static void recover(int depth) {
+	/**
+	 * Undoes what is left over from an error in the middle of drawing.
+	 *
+	 * @param depth How many matrices there have to be
+	 */
+	static void recover(int depth) {
 		try {
 			Tessellator.instance.draw();
 		} catch (IllegalStateException e) {

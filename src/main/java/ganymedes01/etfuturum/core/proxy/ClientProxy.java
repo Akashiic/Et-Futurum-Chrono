@@ -85,6 +85,7 @@ import ganymedes01.etfuturum.client.renderer.entity.HappyGhastRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.HoglinRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.InvisibleRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.ItemDisplayEntityRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.MannequinRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.NautilusRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.OminousItemSpawnerRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.PigVariantRenderer;
@@ -208,6 +209,7 @@ import ganymedes01.etfuturum.entities.EntityInteraction;
 import ganymedes01.etfuturum.entities.EntityItemDisplay;
 import ganymedes01.etfuturum.entities.EntityLingeringEffect;
 import ganymedes01.etfuturum.entities.EntityLingeringPotion;
+import ganymedes01.etfuturum.entities.EntityMannequin;
 import ganymedes01.etfuturum.entities.EntityNautilus;
 import ganymedes01.etfuturum.entities.EntityNewBoat;
 import ganymedes01.etfuturum.entities.EntityNewBoatWithChest;
@@ -567,6 +569,7 @@ public class ClientProxy extends CommonProxy {
 		RenderingRegistry.registerEntityRenderingHandler(EntityItemDisplay.class, new ItemDisplayEntityRenderer());
 		RenderingRegistry.registerEntityRenderingHandler(EntityTextDisplay.class, new TextDisplayRenderer());
 		RenderingRegistry.registerEntityRenderingHandler(EntityInteraction.class, new InvisibleRenderer());
+		RenderingRegistry.registerEntityRenderingHandler(EntityMannequin.class, new MannequinRenderer());
 
 		RenderingRegistry.registerEntityRenderingHandler(EntityFallingDripstone.class, new FallingDripstoneRenderer());
 
