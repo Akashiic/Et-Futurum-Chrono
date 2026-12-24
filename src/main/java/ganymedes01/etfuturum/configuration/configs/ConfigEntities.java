@@ -33,6 +33,8 @@ public class ConfigEntities extends ConfigBase {
 	public static boolean enableSniffers;
 	public static boolean enableHappyGhasts;
 	public static boolean enableCreakings;
+	public static boolean enableStriders;
+	public static int striderSpawnWeight;
 	public static boolean needsModernTextures;
 
 	static final String catHostile = "hostile";
@@ -68,6 +70,9 @@ public class ConfigEntities extends ConfigBase {
 		enableSniffers = getBoolean("enableSniffers", catPassive, true, "They hatch from sniffer eggs, and dig up torchflower seeds and pitcher pods.");
 		enableHappyGhasts = getBoolean("enableHappyGhasts", catPassive, true, "Also enables the harnesses. They hatch from dried ghasts in water, and carry up to four players once they are grown up.");
 
+		enableStriders = getBoolean("enableStriders", catPassive, true, "Also enables the warped fungus on a stick. Striders walk on the lava of the Nether, and can be ridden with a saddle. They eat warped fungus, so enableWarpedBlocks in experiments.cfg has to be enabled as well for that.");
+		striderSpawnWeight = getInt("striderSpawnWeight", catPassive, 60, 0, 1000, "How often striders spawn on the lava of Nether biomes, compared to other animals there. There are never more of them than of the animals in other dimensions. 0 = they don't spawn by themselves.");
+
 		//neutral
 		enableBees = getBoolean("enableBees", catNeutral, true, "");
 
@@ -94,7 +99,7 @@ public class ConfigEntities extends ConfigBase {
 		enableNetherEndermen = getBoolean("enableNetherEndermen", catMisc, true, "Allow endermen to rarely spawn in the Nether");
 		enableSquidInk = getBoolean("enableSquidInk", catMisc, true, "Squid now produce a cloud of floating black ink particles when attacked.");
 
-		needsModernTextures = enableTurtles || enableFrogs || enableFish || enableSniffers || enableHappyGhasts || enableCreakings;
+		needsModernTextures = enableTurtles || enableFrogs || enableFish || enableSniffers || enableHappyGhasts || enableCreakings || enableStriders;
 	}
 
 }

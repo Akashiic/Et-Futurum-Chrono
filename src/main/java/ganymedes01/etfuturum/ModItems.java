@@ -32,6 +32,7 @@ import ganymedes01.etfuturum.items.ItemChorusFruit;
 import ganymedes01.etfuturum.items.ItemDriedKelp;
 import ganymedes01.etfuturum.items.ItemEndCrystal;
 import ganymedes01.etfuturum.items.ItemEtFuturumRecord;
+import ganymedes01.etfuturum.items.ItemFungusOnAStick;
 import ganymedes01.etfuturum.items.ItemGlowBerries;
 import ganymedes01.etfuturum.items.ItemHarness;
 import ganymedes01.etfuturum.items.ItemHoneyBottle;
@@ -92,6 +93,7 @@ public enum ModItems {
 	NETHERITE_INGOT(ConfigBlocksItems.enableNetherite, new ItemNetheriteIngot()),
 	TURTLE_HELMET(ConfigEntities.enableTurtles, new ItemTurtleHelmet(ModMaterials.TURTLE_ARMOUR)),
 	HARNESS(ConfigEntities.enableHappyGhasts, new ItemHarness()),
+	WARPED_FUNGUS_ON_A_STICK(ConfigEntities.enableStriders, new ItemFungusOnAStick()),
 	TURTLE_SCUTE(ConfigEntities.enableTurtles, new BaseItem("turtle_scute")),
 	NETHERITE_HELMET(ConfigBlocksItems.enableNetherite, new ItemEFRArmour(ModMaterials.NETHERITE_ARMOUR, 0, ConfigBlocksItems.netheriteHelmetDurability)),
 	NETHERITE_CHESTPLATE(ConfigBlocksItems.enableNetherite, new ItemEFRArmour(ModMaterials.NETHERITE_ARMOUR, 1, ConfigBlocksItems.netheriteChestplateDurability)),

@@ -556,6 +556,9 @@ public class ModRecipes {
 		addShapedRecipe(ModBlocks.CREAKING_HEART.newItemStack(), "l", "r", "l", 'l', ModBlocks.PALE_OAK_LOG.newItemStack(), 'r', ModBlocks.RESIN_BLOCK.newItemStack());
 		addShapedRecipe(ModItems.BRUSH.newItemStack(), "f", "c", "s", 'f', Items.feather, 'c', "ingotCopper", 's', "stickWood");
 		addShapedRecipe(ModItems.TURTLE_HELMET.newItemStack(), "xxx", "x x", 'x', ModItems.TURTLE_SCUTE.newItemStack());
+		if (ConfigExperiments.enableWarpedBlocks) {
+			addShapedRecipe(ModItems.WARPED_FUNGUS_ON_A_STICK.newItemStack(), "f ", " w", 'f', Items.fishing_rod, 'w', ModBlocks.NETHER_FUNGUS.newItemStack(1, 1));
+		}
 		if (ModItems.HARNESS.isEnabled()) {
 			for (int i = 0; i < dye_names.length; i++) {
 				addShapedRecipe(ModItems.HARNESS.newItemStack(1, i), "lll", "gwg", 'l', Items.leather, 'g', "blockGlassColorless", 'w', new ItemStack(Blocks.wool, 1, i));

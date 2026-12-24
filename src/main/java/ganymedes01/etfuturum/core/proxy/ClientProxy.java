@@ -68,6 +68,7 @@ import ganymedes01.etfuturum.client.renderer.entity.ShulkerBulletRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.ShulkerRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.SnifferRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.StrayRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.StriderRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.TadpoleRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.TechnobladeCrownRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.TropicalFishRenderer;
@@ -130,6 +131,7 @@ import ganymedes01.etfuturum.entities.EntityShulker;
 import ganymedes01.etfuturum.entities.EntityShulkerBullet;
 import ganymedes01.etfuturum.entities.EntitySniffer;
 import ganymedes01.etfuturum.entities.EntityStray;
+import ganymedes01.etfuturum.entities.EntityStrider;
 import ganymedes01.etfuturum.entities.EntityTadpole;
 import ganymedes01.etfuturum.entities.EntityTropicalFish;
 import ganymedes01.etfuturum.entities.EntityTurtle;
@@ -324,6 +326,7 @@ public class ClientProxy extends CommonProxy {
 		RenderingRegistry.registerEntityRenderingHandler(EntityTropicalFish.class, new TropicalFishRenderer());
 		RenderingRegistry.registerEntityRenderingHandler(EntityPufferfish.class, new PufferfishRenderer());
 		RenderingRegistry.registerEntityRenderingHandler(EntitySniffer.class, new SnifferRenderer());
+		RenderingRegistry.registerEntityRenderingHandler(EntityStrider.class, new StriderRenderer());
 		RenderingRegistry.registerEntityRenderingHandler(EntityHappyGhast.class, new HappyGhastRenderer());
 		RenderingRegistry.registerEntityRenderingHandler(EntityCreaking.class, new CreakingRenderer());
 
