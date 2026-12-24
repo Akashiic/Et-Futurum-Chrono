@@ -3,6 +3,7 @@ package ganymedes01.etfuturum.world.raid;
 import ganymedes01.etfuturum.entities.EntityIllusioner;
 import ganymedes01.etfuturum.entities.EntityRaider;
 import ganymedes01.etfuturum.entities.OminousBanner;
+import ganymedes01.etfuturum.entities.ai.LongWalk;
 import ganymedes01.etfuturum.entities.villager.WorkSites;
 import ganymedes01.etfuturum.lib.Reference;
 import net.minecraft.entity.Entity;
@@ -106,6 +107,7 @@ public final class RaidTasks {
 		private final List<ChunkCoordinates> visited = new ArrayList<>();
 		private ChunkCoordinates target;
 		private int failures;
+		private double nearest;
 
 		private SearchVillage(EntityCreature entity, RaidMember member) {
 			this.entity = entity;
@@ -144,11 +146,12 @@ public final class RaidTasks {
 		@Override
 		public void startExecuting() {
 			failures = 0;
+			nearest = Double.MAX_VALUE;
 			walk();
 		}
 
 		private void walk() {
-			if (!entity.getNavigator().tryMoveToXYZ(target.posX + 0.5D, target.posY, target.posZ + 0.5D, SPEED)) {
+			if (!LongWalk.walk(entity, target, SPEED)) {
 				failures++;
 			}
 		}
@@ -166,7 +169,11 @@ public final class RaidTasks {
 		@Override
 		public void updateTask() {
 			if (entity.getNavigator().noPath()) {
-				failures++;
+				double distance = entity.getDistance(target.posX + 0.5D, target.posY, target.posZ + 0.5D);
+				if (distance > nearest - 1) {
+					failures++;
+				}
+				nearest = Math.min(nearest, distance);
 				walk();
 			}
 		}
@@ -234,7 +241,7 @@ public final class RaidTasks {
 
 		private static final double SPEED = 1.15D;
 		private static final int INTERVAL = 20;
-		private static final int FAILURE_DELAY = 600;
+		private static final int FAILURE_DELAY = 200;
 		private static final double PICKUP_DISTANCE_SQ = 2;
 
 		private final EntityRaider raider;
@@ -259,7 +266,7 @@ public final class RaidTasks {
 				return false;
 			}
 			nextSearch = raider.ticksExisted + INTERVAL;
-			if (!canTake()) {
+			if (!raider.onGround || !canTake()) {
 				return false;
 			}
 			double range = raider.getEntityAttribute(SharedMonsterAttributes.followRange).getAttributeValue();

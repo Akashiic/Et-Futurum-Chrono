@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.entities.villager;
 
+import ganymedes01.etfuturum.entities.ai.LongWalk;
 import net.minecraft.entity.ai.EntityAIBase;
 import net.minecraft.entity.passive.EntityVillager;
 import net.minecraft.util.ChunkCoordinates;
@@ -55,7 +56,7 @@ public class EntityAIWork extends EntityAIBase {
 	@Override
 	public void updateTask() {
 		if (getDistanceSq() > WORK_DISTANCE_SQ) {
-			if (walkTime++ % PATH_INTERVAL == 0 && !villager.getNavigator().tryMoveToXYZ(site.posX + 0.5D, site.posY, site.posZ + 0.5D, SPEED)) {
+			if (walkTime++ % PATH_INTERVAL == 0 && !LongWalk.walk(villager, site, SPEED)) {
 				workTime = 0;
 			}
 		} else {

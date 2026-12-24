@@ -45,6 +45,12 @@ public class EntityAIFindWork extends EntityAIBase {
 		if (site == null) {
 			return false;
 		}
+		if (hasArrived()) {
+			//There is no path if it already stands there
+			WorkSites.get(villager.worldObj).claim(site, villager);
+			startWork();
+			return false;
+		}
 		path = villager.worldObj.getEntityPathToXYZ(villager, site.posX, site.posY, site.posZ, PATH_RANGE, true, true, true, true);
 		if (path == null || !isNextTo(path.getFinalPathPoint())) {
 			//Finding no way takes the longest, so this must not happen often
@@ -72,16 +78,24 @@ public class EntityAIFindWork extends EntityAIBase {
 		return site != null && time < MAX_TIME && !villager.getNavigator().noPath() && VillagerData.get(villager) != null;
 	}
 
+	private boolean hasArrived() {
+		return villager.getDistanceSq(site.posX + 0.5D, site.posY + 0.5D, site.posZ + 0.5D) < ARRIVAL_DISTANCE_SQ;
+	}
+
+	private void startWork() {
+		VillagerData data = VillagerData.get(villager);
+		VillagerJob job = VillagerJob.byBlock(villager.worldObj.getBlock(site.posX, site.posY, site.posZ));
+		if (data != null && job != null && data.canWorkAs(job)) {
+			data.startWork(site, job);
+			site = null;
+		}
+	}
+
 	@Override
 	public void updateTask() {
 		time++;
-		if (villager.getDistanceSq(site.posX + 0.5D, site.posY + 0.5D, site.posZ + 0.5D) < ARRIVAL_DISTANCE_SQ) {
-			VillagerData data = VillagerData.get(villager);
-			VillagerJob job = VillagerJob.byBlock(villager.worldObj.getBlock(site.posX, site.posY, site.posZ));
-			if (data != null && job != null && data.canWorkAs(job)) {
-				data.startWork(site, job);
-				site = null;
-			}
+		if (hasArrived()) {
+			startWork();
 		}
 	}
 
