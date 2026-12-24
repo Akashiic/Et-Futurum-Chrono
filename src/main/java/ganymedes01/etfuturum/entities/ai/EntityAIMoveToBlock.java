@@ -41,7 +41,7 @@ public abstract class EntityAIMoveToBlock extends EntityAIBase {
 
 	@Override
 	public void startExecuting() {
-		theEntity.getNavigator().tryMoveToXYZ(destinationBlock.getX() + 0.5D, destinationBlock.getY() + 1, destinationBlock.getZ() + 0.5D, movementSpeed);
+		theEntity.getNavigator().tryMoveToXYZ(destinationBlock.getX() + 0.5D, getTargetY(), destinationBlock.getZ() + 0.5D, movementSpeed);
 		timeoutCounter = 0;
 		maxStayTicks = theEntity.getRNG().nextInt(theEntity.getRNG().nextInt(1200) + 1200) + 1200;
 	}
@@ -57,7 +57,7 @@ public abstract class EntityAIMoveToBlock extends EntityAIBase {
 			timeoutCounter++;
 
 			if (timeoutCounter % 40 == 0)
-				theEntity.getNavigator().tryMoveToXYZ(destinationBlock.getX() + 0.5D, destinationBlock.getY() + 1, destinationBlock.getZ() + 0.5D, movementSpeed);
+				theEntity.getNavigator().tryMoveToXYZ(destinationBlock.getX() + 0.5D, getTargetY(), destinationBlock.getZ() + 0.5D, movementSpeed);
 		} else {
 			isAboveDestination = true;
 			timeoutCounter--;
@@ -85,6 +85,13 @@ public abstract class EntityAIMoveToBlock extends EntityAIBase {
 					}
 
 		return false;
+	}
+
+	/**
+	 * @return The height to walk to, on top of the block if it is not overridden
+	 */
+	protected int getTargetY() {
+		return destinationBlock.getY() + 1;
 	}
 
 	protected abstract boolean shouldMoveTo(World worldIn, BlockPos pos);

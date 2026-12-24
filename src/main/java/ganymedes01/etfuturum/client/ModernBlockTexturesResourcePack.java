@@ -2,6 +2,7 @@ package ganymedes01.etfuturum.client;
 
 import com.google.common.collect.ImmutableSet;
 import ganymedes01.etfuturum.configuration.configs.ConfigBlocksItems;
+import ganymedes01.etfuturum.configuration.configs.ConfigEntities;
 import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
 import ganymedes01.etfuturum.core.utils.Logger;
 import ganymedes01.etfuturum.lib.Reference;
@@ -46,6 +47,7 @@ public class ModernBlockTexturesResourcePack implements IResourcePack {
 	private static final String VANILLA_OVERRIDES_FILE = "/assets/etfuturum/modern_block_textures.txt";
 	private static final String ITEM_OVERRIDES_FILE = "/assets/etfuturum/modern_item_textures.txt";
 	private static final String NEW_BLOCKS_FILE = "/assets/etfuturum/new_block_textures.txt";
+	private static final String MOBS_FILE = "/assets/etfuturum/mob_textures.txt";
 	private static final String TEXTURES_FOLDER = "textures/";
 	// A texture must never have the same path in both versions. AssetDirector looks for the path it is given in the other packs as well, this
 	// one included.
@@ -251,7 +253,7 @@ public class ModernBlockTexturesResourcePack implements IResourcePack {
 
 	@SuppressWarnings("unchecked")
 	public static void inject() {
-		if (ConfigFunctions.enableNewTextures || ConfigBlocksItems.needsModernTextures) {
+		if (ConfigFunctions.enableNewTextures || ConfigBlocksItems.needsModernTextures || ConfigEntities.needsModernTextures) {
 			Map<String, List<Layer>> overrides = new HashMap<>();
 			try {
 				if (ConfigFunctions.enableNewTextures) {
@@ -260,6 +262,9 @@ public class ModernBlockTexturesResourcePack implements IResourcePack {
 				}
 				if (ConfigBlocksItems.needsModernTextures) {
 					readOverrides(NEW_BLOCKS_FILE, VANILLA_FOLDER, MODERN_FOLDER, overrides);
+				}
+				if (ConfigEntities.needsModernTextures) {
+					readOverrides(MOBS_FILE, VANILLA_ITEM_FOLDER, MODERN_ITEM_FOLDER, overrides);
 				}
 			} catch (IOException e) {
 				Logger.error("Could not read the lists of textures, the old ones will be used and the new blocks will have none: " + e);

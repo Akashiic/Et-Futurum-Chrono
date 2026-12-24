@@ -249,7 +249,7 @@ public class EtFuturum {
 
 		getSounds(config);
 
-		if (ConfigFunctions.enableNewTextures || ConfigBlocksItems.needsModernTextures) {
+		if (ConfigFunctions.enableNewTextures || ConfigBlocksItems.needsModernTextures || ConfigEntities.needsModernTextures) {
 			config.addJar(Reference.MODERN_TEXTURES_VERSION);
 		}
 
@@ -1169,8 +1169,8 @@ public class EtFuturum {
 				"block.shelf.take_item", "block.sign.waxed_interact_fail", "entity.copper_golem_become_statue"}) {
 			config.addSoundEvent(ver, sound, "block");
 		}
-		for (String sound : new String[]{"block.creaking_heart.idle", "block.dried_ghast.ambient", "block.dried_ghast.ambient_water", "block.dried_ghast.place_in_water",
-				"block.dried_ghast.transition", "block.frogspawn.hatch", "block.sniffer_egg.crack", "block.sniffer_egg.hatch", "block.trial_spawner.ambient",
+		for (String sound : new String[]{"block.creaking_heart.hurt", "block.creaking_heart.idle", "block.creaking_heart.spawn", "block.dried_ghast.ambient", "block.dried_ghast.ambient_water", "block.dried_ghast.place_in_water",
+				"block.dried_ghast.transition", "block.frogspawn.hatch", "block.sniffer_egg.crack", "block.sniffer_egg.hatch", "block.sniffer_egg.plop", "block.trial_spawner.ambient",
 				"block.trial_spawner.ambient_ominous", "block.trial_spawner.close_shutter", "block.trial_spawner.detect_player", "block.trial_spawner.eject_item",
 				"block.trial_spawner.ominous_activate", "block.trial_spawner.open_shutter", "block.trial_spawner.spawn_mob", "block.vault.activate",
 				"block.vault.ambient", "block.vault.close_shutter", "block.vault.deactivate", "block.vault.eject_item", "block.vault.insert_item",
@@ -1178,7 +1178,18 @@ public class EtFuturum {
 				"entity.turtle.egg_crack", "entity.turtle.egg_hatch"}) {
 			config.addSoundEvent(ver, sound, "block");
 		}
-		for (String sound : new String[]{"item.book.put", "item.bucket.empty_powder_snow", "item.bucket.fill_powder_snow", "item.dye.use", "item.brush.brushing.generic",
+		for (String sound : new String[]{"entity.turtle.ambient_land", "entity.turtle.death", "entity.turtle.death_baby", "entity.turtle.hurt", "entity.turtle.hurt_baby",
+				"entity.turtle.lay_egg", "entity.turtle.shamble", "entity.turtle.shamble_baby", "entity.turtle.swim",
+				"entity.frog.ambient", "entity.frog.death", "entity.frog.eat", "entity.frog.hurt", "entity.frog.lay_spawn", "entity.frog.long_jump", "entity.frog.step",
+				"entity.frog.tongue", "entity.tadpole.death", "entity.tadpole.flop", "entity.tadpole.grow_up", "entity.tadpole.hurt", "entity.sniffer.death", "entity.sniffer.digging", "entity.sniffer.digging_stop", "entity.sniffer.drop_seed", "entity.sniffer.eat",
+				"entity.sniffer.happy", "entity.sniffer.hurt", "entity.sniffer.idle", "entity.sniffer.scenting", "entity.sniffer.searching", "entity.sniffer.sniffing", "entity.sniffer.step",
+				"entity.happy_ghast.ambient", "entity.happy_ghast.death", "entity.happy_ghast.equip", "entity.happy_ghast.harness_goggles_down", "entity.happy_ghast.harness_goggles_up",
+				"entity.happy_ghast.hurt", "entity.happy_ghast.unequip", "entity.ghastling.ambient", "entity.ghastling.death", "entity.ghastling.hurt", "entity.ghastling.spawn",
+				"entity.creaking.activate", "entity.creaking.ambient", "entity.creaking.attack", "entity.creaking.deactivate", "entity.creaking.death", "entity.creaking.freeze",
+				"entity.creaking.spawn", "entity.creaking.step", "entity.creaking.sway", "entity.creaking.twitch", "entity.creaking.unfreeze"}) {
+			config.addSoundEvent(ver, sound, "neutral");
+		}
+		for (String sound : new String[]{"item.book.put", "item.bucket.empty_powder_snow", "item.bucket.fill_powder_snow", "item.bucket.empty_tadpole", "item.bucket.fill_tadpole", "item.dye.use", "item.brush.brushing.generic",
 				"item.brush.brushing.gravel", "item.brush.brushing.gravel.complete", "item.brush.brushing.sand", "item.brush.brushing.sand.complete", "item.ominous_bottle.dispose"}) {
 			config.addSoundEvent(ver, sound, "player");
 		}

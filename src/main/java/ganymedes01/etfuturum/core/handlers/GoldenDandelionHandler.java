@@ -4,7 +4,10 @@ import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.lib.Reference;
+import ganymedes01.etfuturum.entities.EntityTadpole;
+import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityAgeable;
+import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.passive.EntityVillager;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
@@ -28,13 +31,25 @@ public class GoldenDandelionHandler {
 	private GoldenDandelionHandler() {
 	}
 
+	/**
+	 * @return If the mob doesn't grow
+	 */
+	public static boolean isLocked(Entity entity) {
+		return entity.getEntityData().getBoolean(LOCKED_TAG);
+	}
+
+	public static void setLocked(Entity entity, boolean locked) {
+		entity.getEntityData().setBoolean(LOCKED_TAG, locked);
+	}
+
 	@SubscribeEvent(priority = EventPriority.HIGH)
 	public void onEntityInteract(EntityInteractEvent event) {
 		ItemStack stack = event.entityPlayer.getCurrentEquippedItem();
-		if (stack == null || stack.getItem() != ModBlocks.GOLDEN_DANDELION.getItem() || !(event.target instanceof EntityAgeable) || event.target instanceof EntityVillager) {
+		if (stack == null || stack.getItem() != ModBlocks.GOLDEN_DANDELION.getItem() || event.target instanceof EntityVillager
+				|| !(event.target instanceof EntityAgeable) && !(event.target instanceof EntityTadpole)) {
 			return;
 		}
-		EntityAgeable animal = (EntityAgeable) event.target;
+		EntityLiving animal = (EntityLiving) event.target;
 		if (!animal.isChild() || !animal.isEntityAlive()) {
 			return;
 		}
@@ -49,10 +64,14 @@ public class GoldenDandelionHandler {
 		if (data.hasKey(USE_TIME_TAG) && Math.abs(time - data.getLong(USE_TIME_TAG)) < COOLDOWN) {
 			return;
 		}
-		boolean locked = !data.getBoolean(LOCKED_TAG);
-		data.setBoolean(LOCKED_TAG, locked);
+		boolean locked = !isLocked(animal);
+		setLocked(animal, locked);
 		data.setLong(USE_TIME_TAG, time);
-		animal.setGrowingAge(BABY_AGE);
+		if (animal instanceof EntityTadpole tadpole) {
+			tadpole.setAge(0);
+		} else {
+			((EntityAgeable) animal).setGrowingAge(BABY_AGE);
+		}
 		if (locked) {
 			animal.func_110163_bv/*enablePersistence*/();
 		}
@@ -65,7 +84,7 @@ public class GoldenDandelionHandler {
 
 	@SubscribeEvent
 	public void onLivingUpdate(LivingUpdateEvent event) {
-		if (event.entity instanceof EntityAgeable animal && !animal.worldObj.isRemote && animal.getGrowingAge() < 0 && animal.getEntityData().getBoolean(LOCKED_TAG)) {
+		if (event.entity instanceof EntityAgeable animal && !animal.worldObj.isRemote && animal.getGrowingAge() < 0 && isLocked(animal)) {
 			animal.setGrowingAge(BABY_AGE);
 		}
 	}

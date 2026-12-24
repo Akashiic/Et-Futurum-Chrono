@@ -26,6 +26,12 @@ public class ConfigEntities extends ConfigBase {
 	public static boolean enableBees;
 	public static boolean enableSquidInk;
 	public static boolean enableFoxes;
+	public static boolean enableTurtles;
+	public static boolean enableFrogs;
+	public static boolean enableSniffers;
+	public static boolean enableHappyGhasts;
+	public static boolean enableCreakings;
+	public static boolean needsModernTextures;
 
 	static final String catHostile = "hostile";
 	static final String catNeutral = "neutral";
@@ -54,18 +60,23 @@ public class ConfigEntities extends ConfigBase {
 		enableRabbit = getBoolean("enableRabbits", catPassive, true, "");
 		enableBrownMooshroom = getBoolean("enableBrownMooshroom", catPassive, true, "Brown mooshroom variant, the red mooshrooms turn into then when they are hit by lightning.");
 		enableFoxes = getBoolean("enableFoxes", catPassive, true, "");
+		enableTurtles = getBoolean("enableTurtles", catPassive, true, "Also enables turtle scutes and turtle shells. They spawn on beaches, eat seagrass and lay turtle eggs, so those blocks have to be enabled as well for that.");
+		enableFrogs = getBoolean("enableFrogs", catPassive, true, "Also enables tadpoles and the bucket of tadpole. Frogs spawn in swamps, lay frogspawn, and magma cubes drop a froglight when a frog eats them, so those blocks have to be enabled as well for that.");
+		enableSniffers = getBoolean("enableSniffers", catPassive, true, "They hatch from sniffer eggs, and dig up torchflower seeds and pitcher pods.");
+		enableHappyGhasts = getBoolean("enableHappyGhasts", catPassive, true, "Also enables the harnesses. They hatch from dried ghasts in water, and carry up to four players once they are grown up.");
 
 		//neutral
 		enableBees = getBoolean("enableBees", catNeutral, true, "");
 
-		frogspawnMob = getString("frogspawnMob", catMisc, "", "The name of the mob that comes out of frogspawn, as in the command /summon. If it is empty or the mob doesn't exist, nothing hatches.");
-		turtleEggMob = getString("turtleEggMob", catMisc, "", "The name of the mob that comes out of turtle eggs, as in the command /summon. If it is empty or the mob doesn't exist, nothing hatches.");
-		snifferEggMob = getString("snifferEggMob", catMisc, "", "The name of the mob that comes out of sniffer eggs, as in the command /summon. If it is empty or the mob doesn't exist, nothing hatches.");
-		driedGhastMob = getString("driedGhastMob", catMisc, "", "The name of the mob that comes out of a dried ghast in water, as in the command /summon. If it is empty or the mob doesn't exist, nothing hatches.");
+		frogspawnMob = getString("frogspawnMob", catMisc, "etfuturum.tadpole", "The name of the mob that comes out of frogspawn, as in the command /summon. If it is empty or the mob doesn't exist, nothing hatches.");
+		turtleEggMob = getString("turtleEggMob", catMisc, "etfuturum.turtle", "The name of the mob that comes out of turtle eggs, as in the command /summon. If it is empty or the mob doesn't exist, nothing hatches.");
+		snifferEggMob = getString("snifferEggMob", catMisc, "etfuturum.sniffer", "The name of the mob that comes out of sniffer eggs, as in the command /summon. If it is empty or the mob doesn't exist, nothing hatches.");
+		driedGhastMob = getString("driedGhastMob", catMisc, "etfuturum.happy_ghast", "The name of the mob that comes out of a dried ghast in water, as in the command /summon. If it is empty or the mob doesn't exist, nothing hatches.");
 
 		//hostile
 		enableEndermite = getBoolean("enableEndermite", catHostile, true, "Rarely spawns when the player lands from Ender Pearl throws");
 		enableHusk = getBoolean("enableHusks", catHostile, true, "Desert zombie variant");
+		enableCreakings = getBoolean("enableCreakings", catHostile, true, "Creaking hearts spawn them at night, they only move while nobody looks at them.");
 		enableStray = getBoolean("enableStrays", catHostile, true, "Tundra skeleton variant");
 		enableShulker = getBoolean("enableShulker", catHostile, true, "Shell-lurking mobs from the End.");
 		enableVillagerZombies = getBoolean("enableZombieVillager", catHostile, true, "");
@@ -78,6 +89,8 @@ public class ConfigEntities extends ConfigBase {
 		enableDragonRespawn = getBoolean("enableDragonRespawn", catMisc, true, "Crude implementation of respawning the dragon using four End crystals.");
 		enableNetherEndermen = getBoolean("enableNetherEndermen", catMisc, true, "Allow endermen to rarely spawn in the Nether");
 		enableSquidInk = getBoolean("enableSquidInk", catMisc, true, "Squid now produce a cloud of floating black ink particles when attacked.");
+
+		needsModernTextures = enableTurtles || enableFrogs || enableSniffers || enableHappyGhasts || enableCreakings;
 	}
 
 }

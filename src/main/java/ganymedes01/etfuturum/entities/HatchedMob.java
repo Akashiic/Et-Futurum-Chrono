@@ -8,8 +8,7 @@ import net.minecraft.entity.EntityLiving;
 import net.minecraft.world.World;
 
 /**
- * The mobs that hatch from blocks. Et Futurum doesn't have them yet, so the config decides which entity takes their place. The blocks stay in their
- * last stage as long as there is none.
+ * The mobs that hatch from blocks. The config can replace them with other entities. The blocks stay in their last stage if there is no such entity.
  */
 public enum HatchedMob {
 	TADPOLE,
@@ -52,7 +51,7 @@ public enum HatchedMob {
 			living.func_110163_bv/*enablePersistence*/();
 		}
 		if (entity instanceof EntityAgeable ageable) {
-			ageable.setGrowingAge(BABY_AGE);
+			ageable.setGrowingAge(entity instanceof EntitySniffer ? EntitySniffer.BABY_AGE : BABY_AGE);
 		}
 		world.spawnEntityInWorld(entity);
 	}
