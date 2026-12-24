@@ -36,6 +36,7 @@ public class ConfigEntities extends ConfigBase {
 	public static boolean enableStriders;
 	public static int striderSpawnWeight;
 	public static boolean enablePhantoms;
+	public static boolean enableBogged;
 	public static boolean needsModernTextures;
 
 	static final String catHostile = "hostile";
@@ -87,6 +88,7 @@ public class ConfigEntities extends ConfigBase {
 		enableHusk = getBoolean("enableHusks", catHostile, true, "Desert zombie variant");
 		enableCreakings = getBoolean("enableCreakings", catHostile, true, "Creaking hearts spawn them at night, they only move while nobody looks at them.");
 		enablePhantoms = getBoolean("enablePhantoms", catHostile, true, "Also enables phantom membranes and the potion of slow falling. They spawn at night above players who have not slept for three days, unless the gamerule doInsomnia is false.");
+		enableBogged = getBoolean("enableBogged", catHostile, true, "Skeletons with mushrooms and poisonous arrows, which spawn in swamps");
 		enableStray = getBoolean("enableStrays", catHostile, true, "Tundra skeleton variant");
 		enableShulker = getBoolean("enableShulker", catHostile, true, "Shell-lurking mobs from the End.");
 		enableVillagerZombies = getBoolean("enableZombieVillager", catHostile, true, "");
@@ -102,7 +104,8 @@ public class ConfigEntities extends ConfigBase {
 		enableSquidInk = getBoolean("enableSquidInk", catMisc, true, "Squid now produce a cloud of floating black ink particles when attacked.");
 
 		needsModernTextures = enableTurtles || enableFrogs || enableFish || enableSniffers || enableHappyGhasts || enableCreakings || enableStriders
-				|| enablePhantoms;
+				|| enablePhantoms
+				|| enablePhantoms || enableBogged;
 	}
 
 }

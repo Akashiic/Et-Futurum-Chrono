@@ -40,6 +40,7 @@ import ganymedes01.etfuturum.core.utils.Utils;
 import ganymedes01.etfuturum.entities.EntityArmourStand;
 import ganymedes01.etfuturum.entities.EntityBee;
 import ganymedes01.etfuturum.entities.EntityBoostingFireworkRocket;
+import ganymedes01.etfuturum.entities.EntityBogged;
 import ganymedes01.etfuturum.entities.EntityBrownMooshroom;
 import ganymedes01.etfuturum.entities.EntityCod;
 import ganymedes01.etfuturum.entities.EntityCreaking;
@@ -487,6 +488,11 @@ public class CommonProxy implements IGuiHandler {
 			ModEntityList.registerEntity(EntityPhantom.class, "phantom", 60, EtFuturum.instance, 128, 3, true, 0x43518A, 0x88FF00);
 			MinecraftForge.EVENT_BUS.register(PhantomSpawner.INSTANCE);
 			FMLCommonHandler.instance().bus().register(PhantomSpawner.INSTANCE);
+		}
+
+		if (ConfigEntities.enableBogged) {
+			ModEntityList.registerEntity(EntityBogged.class, "bogged", 61, EtFuturum.instance, 80, 3, true, 0x8A9C72, 0x314D1B);
+			EntityRegistry.addSpawn(EntityBogged.class, 30, 4, 4, EnumCreatureType.monster, BiomeDictionary.getBiomesForType(Type.SWAMP));
 		}
 
 		//make magmas slightly more common, hopefully.

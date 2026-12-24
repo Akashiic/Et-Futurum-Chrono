@@ -68,6 +68,7 @@ import ganymedes01.etfuturum.entities.EntityRabbit;
 import ganymedes01.etfuturum.entities.EntityShulker;
 import ganymedes01.etfuturum.entities.EntityStray;
 import ganymedes01.etfuturum.entities.EntityTippedArrow;
+import ganymedes01.etfuturum.entities.EntityTippedArrowSkeleton;
 import ganymedes01.etfuturum.entities.EntityZombieVillager;
 import ganymedes01.etfuturum.entities.LavaSpawner;
 import ganymedes01.etfuturum.entities.ai.EntityAIOpenCustomDoor;
@@ -138,6 +139,7 @@ import net.minecraft.entity.passive.EntitySquid;
 import net.minecraft.entity.passive.EntityVillager;
 import net.minecraft.entity.passive.EntityWolf;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.entity.projectile.EntityArrow;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
@@ -550,6 +552,8 @@ public class ServerEventHandler {
 						}
 					}
 				}
+			} else if (dmgSrc.getSourceOfDamage() instanceof EntityArrow && dmgSrc.getEntity() instanceof EntityTippedArrowSkeleton skeleton && !skeleton.worldObj.isRemote) {
+				skeleton.onArrowHit(event.entityLiving);
 			}
 		}
 	}
