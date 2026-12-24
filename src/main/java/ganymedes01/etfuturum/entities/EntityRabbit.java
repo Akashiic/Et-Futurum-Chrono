@@ -6,6 +6,7 @@ import ganymedes01.etfuturum.entities.ai.EntityAIMoveToBlock;
 import ganymedes01.etfuturum.lib.Reference;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockCarrot;
+import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityAgeable;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.IEntityLivingData;
@@ -13,7 +14,9 @@ import net.minecraft.entity.SharedMonsterAttributes;
 
 import net.minecraft.entity.ai.EntityAIAttackOnCollide;
 import net.minecraft.entity.ai.EntityAIAvoidEntity;
+import net.minecraft.entity.ai.EntityAIHurtByTarget;
 import net.minecraft.entity.ai.EntityAIMate;
+import net.minecraft.entity.ai.EntityAINearestAttackableTarget;
 import net.minecraft.entity.ai.EntityAIPanic;
 import net.minecraft.entity.ai.EntityAISwimming;
 import net.minecraft.entity.ai.EntityAITempt;
@@ -21,6 +24,7 @@ import net.minecraft.entity.ai.EntityAIWander;
 import net.minecraft.entity.ai.EntityAIWatchClosest;
 import net.minecraft.entity.ai.EntityJumpHelper;
 import net.minecraft.entity.ai.EntityMoveHelper;
+import net.minecraft.entity.monster.EntityMob;
 import net.minecraft.entity.passive.EntityAnimal;
 import net.minecraft.entity.passive.EntityWolf;
 import net.minecraft.entity.player.EntityPlayer;
@@ -30,7 +34,10 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.pathfinding.PathEntity;
+import net.minecraft.util.DamageSource;
+import net.minecraft.util.MathHelper;
 import net.minecraft.util.MovingObjectPosition;
+import net.minecraft.util.StatCollector;
 import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeGenBase;
@@ -41,6 +48,16 @@ import java.util.List;
 
 public class EntityRabbit extends EntityAnimal {
 
+	/** The number of the killer bunny, which only commands and spawners make. */
+	public static final int KILLER_TYPE = 99;
+
+	private static final double ATTACK_DAMAGE = 3;
+	private static final double KILLER_ATTACK_DAMAGE = 8;
+	private static final int KILLER_ARMOR = 8;
+	private static final double LEAP_RANGE = 4;
+	private static final int BIOME_COLOR_CHANCE = 20;
+
+	private boolean hasKillerTasks;
 	private int jumpTicks = 0;
 	private int jumpDuration = 0;
 	boolean field_175536_bo = false;
@@ -65,8 +82,9 @@ public class EntityRabbit extends EntityAnimal {
 		tasks.addTask(5, new EntityRabbit.AIRaidFarm());
 		tasks.addTask(5, new EntityAIWander(this, 0.6D));
 		tasks.addTask(11, new EntityAIWatchClosest(this, EntityPlayer.class, 10.0F));
-		tasks.addTask(4, new EntityAIAvoidEntity(this, EntityWolf.class, 16.0F, 1.33D, 1.33D));
-		tasks.addTask(4, new EntityAIAvoidEntity(this, EntityPlayer.class, 16.0F, 0.8D, 1.33D));
+		tasks.addTask(4, new AIFlee(EntityWolf.class, 16.0F, 1.33D));
+		tasks.addTask(4, new AIFlee(EntityPlayer.class, 16.0F, 0.8D));
+		tasks.addTask(4, new AIFlee(EntityMob.class, 4.0F, 1.33D));
 		setMovementSpeed(0.0D);
 	}
 
@@ -121,30 +139,27 @@ public class EntityRabbit extends EntityAnimal {
 
 	@Override
 	public IEntityLivingData onSpawnWithEgg(IEntityLivingData livingdata) {
-		BiomeGenBase biome = worldObj.getBiomeGenForCoords((int) posX, (int) posZ);
+		setRabbitType(getTypeForBiome());
+		return super.onSpawnWithEgg(livingdata);
+	}
+
+	private int getTypeForBiome() {
+		BiomeGenBase biome = worldObj.getBiomeGenForCoords(MathHelper.floor_double(posX), MathHelper.floor_double(posZ));
 		List<BiomeDictionary.Type> types = Arrays.asList(BiomeDictionary.getTypesForBiome(biome));
 		if (types.contains(BiomeDictionary.Type.SANDY)) {
-			setRabbitType(RabbitTypes.GOLD.ordinal());
-		} else if (types.contains(BiomeDictionary.Type.SNOWY)) {
-			setRabbitType(rand.nextBoolean() ? RabbitTypes.WHITE.ordinal() : RabbitTypes.WHITE_SPLOTCHED.ordinal());
-		} else if (types.contains(BiomeDictionary.Type.PLAINS) || types.contains(BiomeDictionary.Type.FOREST)) {
-			int type = rand.nextInt(3);
-			switch (type) {
-				case 0:
-					type = RabbitTypes.BLACK.ordinal();
-					break;
-				case 1:
-					type = RabbitTypes.BROWN.ordinal();
-					break;
-				case 2:
-					type = RabbitTypes.SALT.ordinal();
-					break;
-			}
-			setRabbitType(type);
-		} else {
-			setRabbitType(rand.nextInt(6));
+			return RabbitTypes.GOLD.ordinal();
 		}
-		return super.onSpawnWithEgg(livingdata);
+		if (types.contains(BiomeDictionary.Type.SNOWY)) {
+			return (rand.nextBoolean() ? RabbitTypes.WHITE : RabbitTypes.WHITE_SPLOTCHED).ordinal();
+		}
+		if (types.contains(BiomeDictionary.Type.PLAINS) || types.contains(BiomeDictionary.Type.FOREST)) {
+			return switch (rand.nextInt(3)) {
+				case 0 -> RabbitTypes.BLACK.ordinal();
+				case 1 -> RabbitTypes.BROWN.ordinal();
+				default -> RabbitTypes.SALT.ordinal();
+			};
+		}
+		return rand.nextInt(RabbitTypes.values().length);
 	}
 
 	@Override
@@ -177,6 +192,10 @@ public class EntityRabbit extends EntityAnimal {
 				checkLandingDelay();
 			}
 
+			if (isKiller() && currentMoveTypeDuration == 0) {
+				leapAtTarget();
+			}
+
 			EntityJumpHelper jumpHelper = getJumpHelper();
 
 			if (jumpHelper instanceof RabbitJumpHelper rabbitJumpHelper) {
@@ -198,6 +217,16 @@ public class EntityRabbit extends EntityAnimal {
 		}
 
 		wasOnGround = onGround;
+	}
+
+	private void leapAtTarget() {
+		EntityLivingBase target = getAttackTarget();
+		if (target != null && getDistanceSqToEntity(target) < LEAP_RANGE * LEAP_RANGE) {
+			calculateRotationYaw(target.posX, target.posZ);
+			getMoveHelper().setMoveTo(target.posX, target.posY, target.posZ, getMoveHelper().getSpeed());
+			doMovementAction(EnumMoveType.ATTACK);
+			wasOnGround = true;
+		}
 	}
 
 	private void calculateRotationYaw(double p_175533_1_, double p_175533_3_) {
@@ -245,6 +274,7 @@ public class EntityRabbit extends EntityAnimal {
 		super.applyEntityAttributes();
 		getEntityAttribute(SharedMonsterAttributes.maxHealth).setBaseValue(3.0);
 		getEntityAttribute(SharedMonsterAttributes.movementSpeed).setBaseValue(0.3);
+		getAttributeMap().registerAttribute(SharedMonsterAttributes.attackDamage).setBaseValue(ATTACK_DAMAGE);
 	}
 
 	@Override
@@ -314,13 +344,50 @@ public class EntityRabbit extends EntityAnimal {
 
 	public void setRabbitType(int type) {
 		dataWatcher.updateObject(18, (byte) type);
+		if (worldObj == null || worldObj.isRemote) {
+			return;
+		}
+		getEntityAttribute(SharedMonsterAttributes.attackDamage).setBaseValue(isKiller() ? KILLER_ATTACK_DAMAGE : ATTACK_DAMAGE);
+		if (isKiller() && !hasKillerTasks) {
+			hasKillerTasks = true;
+			tasks.addTask(4, new AIEvilAttack());
+			targetTasks.addTask(1, new EntityAIHurtByTarget(this, true));
+			targetTasks.addTask(2, new EntityAINearestAttackableTarget(this, EntityPlayer.class, 0, true));
+			targetTasks.addTask(2, new EntityAINearestAttackableTarget(this, EntityWolf.class, 0, true));
+		}
+		if (isKiller() && !hasCustomNameTag()) {
+			setCustomNameTag(StatCollector.translateToLocal("entity.etfuturum.killer_bunny.name"));
+		}
+	}
+
+	public boolean isKiller() {
+		return getRabbitType() == KILLER_TYPE;
+	}
+
+	@Override
+	public int getTotalArmorValue() {
+		return isKiller() ? KILLER_ARMOR : super.getTotalArmorValue();
+	}
+
+	@Override
+	public boolean attackEntityAsMob(Entity target) {
+		if (!target.attackEntityFrom(DamageSource.causeMobDamage(this), (float) getEntityAttribute(SharedMonsterAttributes.attackDamage).getAttributeValue())) {
+			return false;
+		}
+		if (isKiller()) {
+			playSound(Reference.MCAssetVer + ":entity.rabbit.attack", 1.0F, (rand.nextFloat() - rand.nextFloat()) * 0.2F + 1.0F);
+		}
+		return true;
 	}
 
 	@Override
 	public EntityAgeable createChild(EntityAgeable mate) {
 		EntityRabbit baby = new EntityRabbit(worldObj);
-		if (mate instanceof EntityRabbit)
-			baby.setRabbitType(rand.nextBoolean() ? getRabbitType() : ((EntityRabbit) mate).getRabbitType());
+		if (rand.nextInt(BIOME_COLOR_CHANCE) == 0) {
+			baby.setRabbitType(getTypeForBiome());
+		} else {
+			baby.setRabbitType(mate instanceof EntityRabbit rabbit && rand.nextBoolean() ? rabbit.getRabbitType() : getRabbitType());
+		}
 		return baby;
 	}
 
@@ -357,11 +424,24 @@ public class EntityRabbit extends EntityAnimal {
 	class AIEvilAttack extends EntityAIAttackOnCollide {
 
 		public AIEvilAttack() {
-			super(EntityRabbit.this, EntityLivingBase.class, 1.4D, true);
+			super(EntityRabbit.this, 1.4D, true);
 		}
 
-		protected double getAttackReachSqr(EntityLivingBase attackTarget) {
-			return 4.0F + attackTarget.width;
+		@Override
+		public boolean shouldExecute() {
+			return isKiller() && super.shouldExecute();
+		}
+	}
+
+	class AIFlee extends EntityAIAvoidEntity {
+
+		public AIFlee(Class<? extends Entity> type, float distance, double farSpeed) {
+			super(EntityRabbit.this, type, distance, farSpeed, 1.33D);
+		}
+
+		@Override
+		public boolean shouldExecute() {
+			return !isKiller() && super.shouldExecute();
 		}
 	}
 

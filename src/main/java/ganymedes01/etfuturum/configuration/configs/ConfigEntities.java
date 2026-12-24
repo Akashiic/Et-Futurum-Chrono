@@ -121,7 +121,7 @@ public class ConfigEntities extends ConfigBase {
 		enableZombifiedPiglinLook = getBoolean("enableZombifiedPiglinLook", catHostile, true, "Zombie pigmen look like the zombified piglins of newer versions. Only changes how they are drawn.");
 
 		//passive
-		enableRabbit = getBoolean("enableRabbits", catPassive, true, "");
+		enableRabbit = getBoolean("enableRabbits", catPassive, true, "The killer bunny only comes from commands and spawners, as an etfuturum.rabbit with the data {RabbitType:99}.");
 		enableBrownMooshroom = getBoolean("enableBrownMooshroom", catPassive, true, "Brown mooshroom variant, the red mooshrooms turn into then when they are hit by lightning.");
 		String variants = ", also for their babies. New ones look like the place where they spawn or like one of their parents, those that are already in a world stay normal. Animals of other mods don't change.";
 		enableCowVariants = getBoolean("enableCowVariants", catPassive, true, "Warm, cold and normal cows with the models of newer versions" + variants);
