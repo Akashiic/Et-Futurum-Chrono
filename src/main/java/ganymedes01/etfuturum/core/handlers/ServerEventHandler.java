@@ -71,6 +71,7 @@ import ganymedes01.etfuturum.entities.EntityTippedArrow;
 import ganymedes01.etfuturum.entities.EntityTippedArrowSkeleton;
 import ganymedes01.etfuturum.entities.EntityZombieVillager;
 import ganymedes01.etfuturum.entities.LavaSpawner;
+import ganymedes01.etfuturum.entities.MobConversion;
 import ganymedes01.etfuturum.entities.ai.EntityAIOpenCustomDoor;
 import ganymedes01.etfuturum.gamerule.DoWeatherCycle;
 import ganymedes01.etfuturum.gamerule.PlayersSleepingPercentage;
@@ -316,6 +317,14 @@ public class ServerEventHandler {
 			int blockZ = MathHelper.floor_double(z);
 			if (entity.worldObj.getBlock(blockX, blockY, blockZ) instanceof BlockBrittleIce brittleIce) {
 				brittleIce.onSteppedOn(entity.worldObj, blockX, blockY, blockZ, entity);
+			}
+		}
+
+		if (ConfigEntities.enableStray && EntitySkeleton.class.equals(entity.getClass()) && !entity.worldObj.isRemote) {
+			EntitySkeleton skeleton = (EntitySkeleton) entity;
+			if (skeleton.getSkeletonType() == 0 && MobConversion.FREEZING.tick(skeleton)) {
+				MobConversion.convert(skeleton, new EntityStray(entity.worldObj), "entity.skeleton.converted_to_stray");
+				return;
 			}
 		}
 

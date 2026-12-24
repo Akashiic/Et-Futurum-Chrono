@@ -80,7 +80,7 @@ public class PhantomSpawner {
 		int x = MathHelper.floor_double(player.posX);
 		int y = MathHelper.floor_double(player.boundingBox.minY);
 		int z = MathHelper.floor_double(player.posZ);
-		if (y < world.provider.getAverageGroundLevel() || !world.canBlockSeeTheSky(x, y, z) || getDifficulty(world, x, z) <= random.nextFloat() * 3
+		if (y < world.provider.getAverageGroundLevel() || !world.canBlockSeeTheSky(x, y, z) || RegionalDifficulty.get(world, x, z) <= random.nextFloat() * 3
 				|| random.nextInt(Math.max(EtFuturumPlayer.get(player).getTimeSinceRest(), 1)) < TIME_WITHOUT_SLEEP) {
 			return;
 		}
@@ -99,19 +99,5 @@ public class PhantomSpawner {
 				world.spawnEntityInWorld(phantom);
 			}
 		}
-	}
-
-	/**
-	 * The regional difficulty of newer versions.
-	 */
-	private static float getDifficulty(World world, int x, int z) {
-		boolean hard = world.difficultySetting == EnumDifficulty.HARD;
-		float age = MathHelper.clamp_float((world.getTotalWorldTime() - 72000L) / 1440000F, 0, 1) * 0.25F;
-		float local = MathHelper.clamp_float(world.getChunkFromBlockCoords(x, z).inhabitedTime / 3600000F, 0, 1) * (hard ? 1 : 0.75F)
-				+ MathHelper.clamp_float(world.getCurrentMoonPhaseFactor() * 0.25F, 0, age);
-		if (world.difficultySetting == EnumDifficulty.EASY) {
-			local *= 0.5F;
-		}
-		return world.difficultySetting.getDifficultyId() * (0.75F + age + local);
 	}
 }

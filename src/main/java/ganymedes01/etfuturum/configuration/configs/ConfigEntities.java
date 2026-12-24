@@ -105,7 +105,8 @@ public class ConfigEntities extends ConfigBase {
 
 		needsModernTextures = enableTurtles || enableFrogs || enableFish || enableSniffers || enableHappyGhasts || enableCreakings || enableStriders
 				|| enablePhantoms
-				|| enablePhantoms || enableBogged;
+				|| enablePhantoms || enableBogged
+				|| enablePhantoms || enableBogged || enableStray || enableHusk;
 	}
 
 }

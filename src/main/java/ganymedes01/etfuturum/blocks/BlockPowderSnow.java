@@ -10,7 +10,7 @@ import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
-import net.minecraft.entity.boss.EntityWither;
+import net.minecraft.entity.EnumCreatureAttribute;
 import net.minecraft.entity.item.EntityFallingBlock;
 import net.minecraft.entity.monster.EntityBlaze;
 import net.minecraft.entity.monster.EntityMagmaCube;
@@ -101,16 +101,28 @@ public class BlockPowderSnow extends BlockQuadModel {
 	}
 
 	private static boolean canFreeze(EntityLivingBase entity) {
-		if (entity instanceof EntitySnowman || entity instanceof EntityWither || entity instanceof EntityPlayer player && player.capabilities.isCreativeMode) {
+		if (entity instanceof EntitySnowman || entity.getCreatureAttribute() == EnumCreatureAttribute.UNDEAD || entity instanceof EntityPlayer player && player.capabilities.isCreativeMode) {
 			return false;
 		}
+		return !hasWarmArmor(entity);
+	}
+
+	public static boolean hasWarmArmor(EntityLivingBase entity) {
 		for (int slot = 1; slot <= 4; slot++) {
 			ItemStack armor = entity.getEquipmentInSlot(slot);
 			if (armor != null && armor.getItem() instanceof ItemArmor itemArmor && itemArmor.getArmorMaterial() == ItemArmor.ArmorMaterial.CLOTH) {
-				return false;
+				return true;
 			}
 		}
-		return true;
+		return false;
+	}
+
+	/**
+	 * @return If it touched powder snow in this tick or in the one before, no matter if it can freeze
+	 */
+	public static boolean isInside(Entity entity) {
+		NBTTagCompound data = entity.getEntityData();
+		return data.hasKey(LAST_FROZEN_TAG) && entity.worldObj.getTotalWorldTime() - data.getLong(LAST_FROZEN_TAG) <= 1;
 	}
 
 	private static boolean canWalkOn(Entity entity) {
