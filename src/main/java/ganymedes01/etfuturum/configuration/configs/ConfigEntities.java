@@ -39,6 +39,8 @@ public class ConfigEntities extends ConfigBase {
 	public static boolean enableWanderingTraders;
 	public static boolean enableSquidInk;
 	public static boolean enableModernBats;
+	public static boolean enableModernHorses;
+	public static boolean enableModernBabies;
 	public static boolean enableFoxes;
 	public static boolean enableTurtles;
 	public static boolean enableFrogs;
@@ -214,6 +216,8 @@ public class ConfigEntities extends ConfigBase {
 		enableDragonFireballAttack = enableDragonFireball && getBoolean("enableDragonFireballAttack", catMisc, false, "Ender dragons shoot their fireballs at players, like in newer versions. Makes the fight harder. Requires enableDragonFireball.");
 		enableNetherEndermen = getBoolean("enableNetherEndermen", catMisc, true, "Allow endermen to rarely spawn in the Nether");
 		enableModernBats = getBoolean("enableModernBats", catMisc, true, "Bats look and move like in newer versions. Only for their looks.");
+		enableModernHorses = getBoolean("enableModernHorses", catMisc, true, "Horses, donkeys, mules and undead horses look and move like in newer versions. Only for their looks.");
+		enableModernBabies = getBoolean("enableModernBabies", catMisc, true, "Small sheep, mooshrooms, ocelots, bees, villagers, zombies, husks and zombie villagers have their own models like in newer versions. Only for their looks.");
 		enableSquidInk = getBoolean("enableSquidInk", catMisc, true, "Squid now produce a cloud of floating black ink particles when attacked.");
 
 		enableDisplayEntities = getBoolean("enableDisplayEntities", catMisc, true, "Block, item and text displays for map makers and other mods, only by commands.");
@@ -222,7 +226,7 @@ public class ConfigEntities extends ConfigBase {
 		enableMannequins = getBoolean("enableMannequins", catMisc, true, "Things that look like players, for map makers and other mods, only by commands.");
 		hasLlamas = enableLlamas || enableWanderingTraders;
 		hasRaiders = enableVindicators || enablePillagers || enableRavagers || enableEvokers || enableIllusioners;
-		needsModernTextures = enableMannequins || enableModernBats || enableFoxes || enableRabbit || enableCowVariants || enablePigVariants || enableChickenVariants || enableCopperGolems || enableAllays || enableArmadillos || enableCats || hasLlamas || enableParrots || enableGoats || enablePandas || enablePolarBears || enableTurtles || enableFrogs || enableFish || enableAxolotls || enableDolphins || enableNautilus || enableGlowSquids || enableBabySquids || enableSniffers || enableHappyGhasts || enableCreakings || enableStriders || enableHoglins || enablePiglins || enableZombifiedPiglinLook || enablePhantoms || enableWardens || enableBreezes || enableEndermite || enableBogged || enableDrowned || enableSulfurCubes || enableFrostbites || enableGuardians || enableStray || enableHusk || hasRaiders || enableCamels || enableParched || enableWolfVariants || enableDragonFireball;
+		needsModernTextures = enableMannequins || enableModernBats || enableModernHorses || enableModernBabies || enableFoxes || enableRabbit || enableCowVariants || enablePigVariants || enableChickenVariants || enableCopperGolems || enableAllays || enableArmadillos || enableCats || hasLlamas || enableParrots || enableGoats || enablePandas || enablePolarBears || enableTurtles || enableFrogs || enableFish || enableAxolotls || enableDolphins || enableNautilus || enableGlowSquids || enableBabySquids || enableSniffers || enableHappyGhasts || enableCreakings || enableStriders || enableHoglins || enablePiglins || enableZombifiedPiglinLook || enablePhantoms || enableWardens || enableBreezes || enableEndermite || enableBogged || enableDrowned || enableSulfurCubes || enableFrostbites || enableGuardians || enableStray || enableHusk || hasRaiders || enableCamels || enableParched || enableWolfVariants || enableDragonFireball;
 	}
 
 }

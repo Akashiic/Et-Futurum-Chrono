@@ -1,9 +1,9 @@
 # Textures of mobs that are replaced with the ones of a newer Minecraft version (Reference.MODERN_TEXTURES_VERSION).
 # Read by ModernBlockTexturesResourcePack, in the format explained in modern_block_textures.txt. Names are relative to textures.
 #
-# Only for mobs whose model still fits the new texture. These don't, so they keep the old one: horses, villagers and zombie villagers.
+# Only for mobs whose model still fits the new texture. These don't, so they keep the old one: villagers and zombie villagers.
 # Those that did not change (creeper, enderman, silverfish and the eyes and armor drawn over mobs) are not listed. Cows, pigs, chickens,
-# zombified piglins and bats have their own renderers, see mob_textures.txt. More adaptations are used here:
+# zombified piglins, bats, horses and many babies have their own renderers, see mob_textures.txt. More adaptations are used here:
 #   mooshroom_layout   put the parts where the 1.7.10 model has them
 #   magma_cube_layout  same
 

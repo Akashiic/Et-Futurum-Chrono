@@ -1,9 +1,12 @@
 package ganymedes01.etfuturum.client.renderer.entity;
 
 import ganymedes01.etfuturum.client.model.ModelVillagerZombie;
+import ganymedes01.etfuturum.configuration.configs.ConfigEntities;
 import ganymedes01.etfuturum.entities.EntityZombieVillager;
 import net.minecraft.client.renderer.entity.RenderBiped;
+import net.minecraft.client.renderer.entity.RenderManager;
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.util.ResourceLocation;
 
@@ -16,8 +19,25 @@ public class VillagerZombieRenderer extends RenderBiped {
 	private static final ResourceLocation SMITH = new ResourceLocation("textures/entity/zombie_villager/zombie_smith.png");
 	private static final ResourceLocation VILLAGER = new ResourceLocation("textures/entity/zombie_villager/zombie_villager.png");
 
+	private final BabyZombieRenderer<EntityZombieVillager> babyRenderer = BabyZombies.createVillager(EntityZombieVillager::isConverting);
+
 	public VillagerZombieRenderer() {
 		super(new ModelVillagerZombie(0), 0.5F);
+	}
+
+	@Override
+	public void setRenderManager(RenderManager manager) {
+		super.setRenderManager(manager);
+		babyRenderer.setRenderManager(manager);
+	}
+
+	@Override
+	public void doRender(EntityLiving entity, double x, double y, double z, float yaw, float partialTicks) {
+		if (ConfigEntities.enableModernBabies && entity.isChild()) {
+			babyRenderer.doRender(entity, x, y, z, yaw, partialTicks);
+		} else {
+			super.doRender(entity, x, y, z, yaw, partialTicks);
+		}
 	}
 
 	/**

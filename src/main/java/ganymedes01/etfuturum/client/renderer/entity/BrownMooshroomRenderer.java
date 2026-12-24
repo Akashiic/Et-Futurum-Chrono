@@ -1,23 +1,21 @@
 package ganymedes01.etfuturum.client.renderer.entity;
 
-import net.minecraft.client.model.ModelCow;
 import net.minecraft.client.model.ModelQuadruped;
-import net.minecraft.client.renderer.entity.RenderMooshroom;
 import net.minecraft.client.renderer.texture.TextureMap;
 import net.minecraft.entity.passive.EntityMooshroom;
 import net.minecraft.init.Blocks;
 import net.minecraft.util.ResourceLocation;
 import org.lwjgl.opengl.GL11;
 
-public class BrownMooshroomRenderer extends RenderMooshroom {
+public class BrownMooshroomRenderer extends MooshroomRenderer {
 	public BrownMooshroomRenderer() {
-		super(new ModelCow(), 0.7F);
+		super("brown");
 	}
 
 	private static final ResourceLocation mooshroomTextures = new ResourceLocation("textures/entity/cow/brown_mooshroom.png");
 
 	@Override
-	protected ResourceLocation getEntityTexture(EntityMooshroom p_110775_1_) {
+	protected ResourceLocation getAdultTexture(EntityMooshroom p_110775_1_) {
 		return mooshroomTextures;
 	}
 

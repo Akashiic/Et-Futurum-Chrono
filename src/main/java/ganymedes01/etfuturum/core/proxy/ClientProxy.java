@@ -1,5 +1,17 @@
 package ganymedes01.etfuturum.core.proxy;
 
+import ganymedes01.etfuturum.client.renderer.entity.ModernHorseRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.ModernSheepRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.ModernOcelotRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.MooshroomRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.ModernVillagerRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.ModernZombieRenderer;
+import net.minecraft.entity.passive.EntityHorse;
+import net.minecraft.entity.passive.EntitySheep;
+import net.minecraft.entity.passive.EntityOcelot;
+import net.minecraft.entity.passive.EntityMooshroom;
+import net.minecraft.entity.passive.EntityVillager;
+import net.minecraft.entity.monster.EntityZombie;
 import ganymedes01.etfuturum.client.gui.EffectIcons;
 import ganymedes01.etfuturum.client.particle.PowderSnowParticles;
 import ganymedes01.etfuturum.client.renderer.entity.ModernBatRenderer;
@@ -516,6 +528,16 @@ public class ClientProxy extends CommonProxy {
 		}
 		if (ConfigEntities.enableModernBats) {
 			RenderingRegistry.registerEntityRenderingHandler(EntityBat.class, new ModernBatRenderer());
+		}
+		if (ConfigEntities.enableModernHorses) {
+			RenderingRegistry.registerEntityRenderingHandler(EntityHorse.class, new ModernHorseRenderer());
+		}
+		if (ConfigEntities.enableModernBabies) {
+			RenderingRegistry.registerEntityRenderingHandler(EntitySheep.class, new ModernSheepRenderer());
+			RenderingRegistry.registerEntityRenderingHandler(EntityOcelot.class, new ModernOcelotRenderer());
+			RenderingRegistry.registerEntityRenderingHandler(EntityMooshroom.class, new MooshroomRenderer("red"));
+			RenderingRegistry.registerEntityRenderingHandler(EntityVillager.class, new ModernVillagerRenderer());
+			RenderingRegistry.registerEntityRenderingHandler(EntityZombie.class, new ModernZombieRenderer());
 		}
 		RenderingRegistry.registerEntityRenderingHandler(EntityAllay.class, new AllayRenderer());
 		RenderingRegistry.registerEntityRenderingHandler(EntityCopperGolem.class, new CopperGolemRenderer());

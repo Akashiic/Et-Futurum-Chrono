@@ -27,11 +27,11 @@ public class CatRenderer extends AnimatedMobRenderer<EntityCat> {
 		}
 	}
 
-	private final ModelBase collarModel = new ModelCat(false, true);
-	private final ModelBase babyCollarModel = new ModelCat(true, true);
+	private final ModelBase collarModel = new ModelCat<EntityCat>(false, true);
+	private final ModelBase babyCollarModel = new ModelCat<EntityCat>(true, true);
 
 	public CatRenderer() {
-		super(new ModelCat(false, false), new ModelCat(true, false), 0.4F);
+		super(new ModelCat<EntityCat>(false, false), new ModelCat<EntityCat>(true, false), 0.4F);
 	}
 
 	@Override
