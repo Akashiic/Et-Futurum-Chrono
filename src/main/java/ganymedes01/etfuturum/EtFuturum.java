@@ -1556,6 +1556,9 @@ public class EtFuturum {
 			config.addModernSoundEvents("entity.illusioner.ambient", "entity.illusioner.cast_spell", "entity.illusioner.death", "entity.illusioner.hurt",
 					"entity.illusioner.mirror_move", "entity.illusioner.prepare_blindness", "entity.illusioner.prepare_mirror");
 		}
+		if (ConfigEntities.enableDragonFireball) {
+			config.addModernSoundEvents("entity.dragon_fireball.explode", "entity.ender_dragon.shoot", "item.bottle.fill_dragonbreath");
+		}
 		if (ConfigSounds.registerAllModernSounds) {
 			config.addModernSoundEvents(ModernSoundEvents.getAll().toArray(new String[0]));
 		}

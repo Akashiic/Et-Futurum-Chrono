@@ -70,6 +70,7 @@ import ganymedes01.etfuturum.client.renderer.entity.CopperGolemRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.CowVariantRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.CreakingRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.DolphinRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.DragonFireballRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.DrownedRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.ElderGuardianRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.EndermiteRenderer;
@@ -190,6 +191,8 @@ import ganymedes01.etfuturum.entities.EntityCopperGolem;
 import ganymedes01.etfuturum.entities.EntityCreaking;
 import ganymedes01.etfuturum.entities.EntityCrossbowArrow;
 import ganymedes01.etfuturum.entities.EntityDolphin;
+import ganymedes01.etfuturum.entities.EntityDragonBreath;
+import ganymedes01.etfuturum.entities.EntityDragonFireball;
 import ganymedes01.etfuturum.entities.EntityDrowned;
 import ganymedes01.etfuturum.entities.EntityElderGuardian;
 import ganymedes01.etfuturum.entities.EntityEndermite;
@@ -554,6 +557,8 @@ public class ClientProxy extends CommonProxy {
 		RenderingRegistry.registerEntityRenderingHandler(EntityGuardian.class, new GuardianRenderer());
 		RenderingRegistry.registerEntityRenderingHandler(EntityElderGuardian.class, new ElderGuardianRenderer());
 		RenderingRegistry.registerEntityRenderingHandler(EntityPig.class, ConfigEntities.enablePigVariants ? new PigVariantRenderer() : new TechnobladeCrownRenderer());
+		RenderingRegistry.registerEntityRenderingHandler(EntityDragonFireball.class, new DragonFireballRenderer());
+		RenderingRegistry.registerEntityRenderingHandler(EntityDragonBreath.class, new LingeringEffectRenderer());
 		if (ConfigEntities.enableWolfVariants) {
 			RenderingRegistry.registerEntityRenderingHandler(EntityWolf.class, new WolfVariantRenderer());
 		}

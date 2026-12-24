@@ -365,6 +365,7 @@ entity/wolf_woods_tame_baby = entity/wolf/wolf_woods_tame_baby
 entity/wolf_woods_angry = entity/wolf/wolf_woods_angry
 entity/wolf_woods_angry_baby = entity/wolf/wolf_woods_angry_baby
 entity/wolf_collar_baby = entity/wolf/wolf_collar_baby
+entity/dragon_fireball = entity/enderdragon/dragon_fireball
 brown_egg = brown_egg
 blue_egg = blue_egg
 entity/mannequin_slim_alex = entity/player/slim/alex

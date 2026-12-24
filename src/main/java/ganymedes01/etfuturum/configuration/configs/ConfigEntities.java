@@ -24,6 +24,8 @@ public class ConfigEntities extends ConfigBase {
 	public static boolean enableBabyGrowthBoost;
 	public static boolean enableRabbit;
 	public static boolean enableDragonRespawn;
+	public static boolean enableDragonFireball;
+	public static boolean enableDragonFireballAttack;
 	public static boolean enableNetherEndermen;
 	public static boolean enableShearableSnowGolems;
 	public static boolean enableBees;
@@ -203,6 +205,8 @@ public class ConfigEntities extends ConfigBase {
 		enableBabyGrowthBoost = getBoolean("enableBabyGrowthBoost", catMisc, true, "");
 		enableVillagerTurnsIntoWitch = getBoolean("enableVillagerTurnsIntoWitch", catMisc, true, "Villagers turn into Witches when struck by lightning");
 		enableDragonRespawn = getBoolean("enableDragonRespawn", catMisc, true, "Crude implementation of respawning the dragon using four End crystals.");
+		enableDragonFireball = getBoolean("enableDragonFireball", catMisc, true, "The fireballs of the Ender dragon, as /summon etfuturum.dragon_fireball. They leave a cloud that hurts, and that fills glass bottles with dragon breath if enableLingeringPotions in blocksitems.cfg is on.");
+		enableDragonFireballAttack = enableDragonFireball && getBoolean("enableDragonFireballAttack", catMisc, false, "Ender dragons shoot their fireballs at players, like in newer versions. Makes the fight harder. Requires enableDragonFireball.");
 		enableNetherEndermen = getBoolean("enableNetherEndermen", catMisc, true, "Allow endermen to rarely spawn in the Nether");
 		enableSquidInk = getBoolean("enableSquidInk", catMisc, true, "Squid now produce a cloud of floating black ink particles when attacked.");
 
@@ -212,7 +216,7 @@ public class ConfigEntities extends ConfigBase {
 		enableMannequins = getBoolean("enableMannequins", catMisc, true, "Things that look like players, for map makers and other mods, only by commands.");
 		hasLlamas = enableLlamas || enableWanderingTraders;
 		hasRaiders = enableVindicators || enablePillagers || enableRavagers || enableEvokers || enableIllusioners;
-		needsModernTextures = enableMannequins || enableCowVariants || enablePigVariants || enableChickenVariants || enableCopperGolems || enableAllays || enableArmadillos || enableCats || hasLlamas || enableParrots || enableGoats || enablePandas || enablePolarBears || enableTurtles || enableFrogs || enableFish || enableAxolotls || enableDolphins || enableNautilus || enableGlowSquids || enableBabySquids || enableSniffers || enableHappyGhasts || enableCreakings || enableStriders || enableHoglins || enablePiglins || enableZombifiedPiglinLook || enablePhantoms || enableWardens || enableBreezes || enableEndermite || enableBogged || enableDrowned || enableFrostbites || enableGuardians || enableStray || enableHusk || hasRaiders || enableCamels || enableParched || enableWolfVariants;
+		needsModernTextures = enableMannequins || enableCowVariants || enablePigVariants || enableChickenVariants || enableCopperGolems || enableAllays || enableArmadillos || enableCats || hasLlamas || enableParrots || enableGoats || enablePandas || enablePolarBears || enableTurtles || enableFrogs || enableFish || enableAxolotls || enableDolphins || enableNautilus || enableGlowSquids || enableBabySquids || enableSniffers || enableHappyGhasts || enableCreakings || enableStriders || enableHoglins || enablePiglins || enableZombifiedPiglinLook || enablePhantoms || enableWardens || enableBreezes || enableEndermite || enableBogged || enableDrowned || enableFrostbites || enableGuardians || enableStray || enableHusk || hasRaiders || enableCamels || enableParched || enableWolfVariants || enableDragonFireball;
 	}
 
 }

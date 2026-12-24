@@ -29,6 +29,7 @@ import ganymedes01.etfuturum.configuration.configs.ConfigMixins;
 import ganymedes01.etfuturum.configuration.configs.ConfigTweaks;
 import ganymedes01.etfuturum.configuration.configs.ConfigWorld;
 import ganymedes01.etfuturum.core.handlers.AnimalVariantEvents;
+import ganymedes01.etfuturum.core.handlers.DragonFireballHandler;
 import ganymedes01.etfuturum.core.handlers.EntityEventHandler;
 import ganymedes01.etfuturum.core.handlers.FallImpulseHandler;
 import ganymedes01.etfuturum.core.handlers.MaceEventHandler;
@@ -68,6 +69,8 @@ import ganymedes01.etfuturum.entities.EntityCrossbowFirework;
 import ganymedes01.etfuturum.entities.EntityCopperGolem;
 import ganymedes01.etfuturum.entities.EntityCreaking;
 import ganymedes01.etfuturum.entities.EntityDolphin;
+import ganymedes01.etfuturum.entities.EntityDragonBreath;
+import ganymedes01.etfuturum.entities.EntityDragonFireball;
 import ganymedes01.etfuturum.entities.EntityDrowned;
 import ganymedes01.etfuturum.entities.EntityElderGuardian;
 import ganymedes01.etfuturum.entities.EntityEndermite;
@@ -284,6 +287,9 @@ public class CommonProxy implements IGuiHandler {
 		}
 
 		MinecraftForge.EVENT_BUS.register(AnimalVariantEvents.INSTANCE);
+		if (ConfigEntities.enableDragonFireball) {
+			MinecraftForge.EVENT_BUS.register(DragonFireballHandler.INSTANCE);
+		}
 
 		if (ConfigEntities.enableParrots) {
 			FMLCommonHandler.instance().bus().register(ParrotShoulderHandler.INSTANCE);
@@ -615,6 +621,11 @@ public class CommonProxy implements IGuiHandler {
 			EntityRegistry.addSpawn(EntityCamel.class, 1, 1, 1, EnumCreatureType.creature, getDeserts());
 			ModEntityList.registerEntity(EntityCamelHusk.class, "camel_husk", 84, EtFuturum.instance, 160, 3, true, 0x988457, 0x5F4A2E);
 			FMLCommonHandler.instance().bus().register(CamelSpawner.INSTANCE);
+		}
+
+		if (ConfigEntities.enableDragonFireball) {
+			ModEntityList.registerEntity(EntityDragonFireball.class, "dragon_fireball", 57, EtFuturum.instance, 160, 10, true);
+			ModEntityList.registerEntity(EntityDragonBreath.class, "dragon_breath", 58, EtFuturum.instance, 160, 20, false);
 		}
 
 		if (ConfigEntities.enableChickenVariants) {
