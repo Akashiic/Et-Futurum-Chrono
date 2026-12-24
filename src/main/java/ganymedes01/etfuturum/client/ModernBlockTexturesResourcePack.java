@@ -39,6 +39,7 @@ import java.util.Set;
  * Takes textures from a newer Minecraft version, for two uses: to replace the old textures of blocks, items, mobs and effect icons, as
  * listed in assets/etfuturum/modern_block_textures.txt, modern_item_textures.txt, modern_mob_textures.txt and modern_effect_icons.txt, and
  * for the blocks and mobs that were added by that version, as listed in assets/etfuturum/new_block_textures.txt and mob_textures.txt.
+ * The particles that are shared by blocks, mobs and effects, and the frames of the effect icons, are in effect_textures.txt.
  *
  * <p>The new textures are not in the mod: AssetDirector downloads the game jar from Mojang, and they are read from it. To get them from
  * somewhere else, only {@link #openModern(String)} has to change. While they are not available (such as when the first launch is offline)
@@ -54,6 +55,7 @@ public class ModernBlockTexturesResourcePack implements IResourcePack {
 	private static final String EFFECT_ICONS_FILE = "/assets/etfuturum/modern_effect_icons.txt";
 	private static final String NEW_BLOCKS_FILE = "/assets/etfuturum/new_block_textures.txt";
 	private static final String MOBS_FILE = "/assets/etfuturum/mob_textures.txt";
+	private static final String EFFECTS_FILE = "/assets/etfuturum/effect_textures.txt";
 	private static final String TEXTURES_FOLDER = "textures/";
 	private static final String VANILLA_FOLDER = "blocks/";
 	private static final String MODERN_FOLDER = "block/";
@@ -307,9 +309,10 @@ public class ModernBlockTexturesResourcePack implements IResourcePack {
 	public static void inject() {
 		//Maces need the particles of wind
 		boolean needsMobTextures = ConfigEntities.needsModernTextures || ConfigBlocksItems.enableMace;
-		if (ConfigFunctions.enableNewTextures || ConfigBlocksItems.needsModernTextures || needsMobTextures) {
+		if (ConfigFunctions.enableNewTextures || ConfigFunctions.needsModernTextures() || ConfigBlocksItems.needsModernTextures || needsMobTextures) {
 			Map<String, List<Layer>> overrides = new HashMap<>();
 			try {
+				readOverrides(EFFECTS_FILE, VANILLA_FOLDER, MODERN_FOLDER, overrides);
 				if (ConfigFunctions.enableNewTextures) {
 					readOverrides(VANILLA_OVERRIDES_FILE, VANILLA_FOLDER, MODERN_FOLDER, overrides);
 					readOverrides(ITEM_OVERRIDES_FILE, VANILLA_ITEM_FOLDER, MODERN_ITEM_FOLDER, overrides);

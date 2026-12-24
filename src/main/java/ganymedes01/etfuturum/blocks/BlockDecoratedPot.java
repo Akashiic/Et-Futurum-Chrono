@@ -109,7 +109,6 @@ public class BlockDecoratedPot extends BlockQuadModel {
 			player.inventoryContainer.detectAndSendChanges();
 			pot.setInventorySlotContents(0, inserted);
 			playSound(world, x, y, z, "insert", 0.7F + 0.5F * inserted.stackSize / inserted.getMaxStackSize());
-			((WorldServer) world).func_147487_a/*spawnParticle*/("blockdust_" + Block.getIdFromBlock(Blocks.sand) + "_0", x + 0.5D, y + 1.2D, z + 0.5D, 7, 0, 0, 0, 0);
 			world.func_147453_f/*updateNeighborsAboutBlockChange*/(x, y, z, this);
 		} else {
 			playSound(world, x, y, z, "insert_fail", 1);

@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.entities;
 
+import ganymedes01.etfuturum.core.utils.Utils;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import ganymedes01.etfuturum.client.particle.CustomParticles;
@@ -348,6 +349,7 @@ public class EntityDolphin extends EntityAgeable implements IAnimals {
 			if (isChild()) {
 				addGrowth(-getGrowingAge() / 20 / 10);
 			}
+			Utils.spawnHappyParticles(this, 7, 0.2D, 0.01D);
 			if (!player.capabilities.isCreativeMode && --stack.stackSize <= 0) {
 				player.inventory.setInventorySlotContents(player.inventory.currentItem, null);
 			}

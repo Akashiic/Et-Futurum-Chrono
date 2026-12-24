@@ -562,11 +562,11 @@ public class TileEntityTrialSpawner extends TileEntitySynced {
 				double y = yCoord + random.nextDouble();
 				double z = zCoord + random.nextDouble();
 				worldObj.spawnParticle("smoke", x, y, z, 0, 0, 0);
-				spawnFlame(x, y, z, false, 0);
+				spawnFlame(x, y, z, isOminous(), false, 0);
 			}
 			case WAITING_FOR_PLAYERS, WAITING_FOR_REWARD, EJECTING_REWARD -> {
 				if (random.nextInt(2) == 0) {
-					spawnFlame(xCoord + 0.25D + random.nextDouble() * 0.5D, yCoord + 0.25D + random.nextDouble() * 0.5D, zCoord + 0.25D + random.nextDouble() * 0.5D, true, 0);
+					spawnFlame(xCoord + 0.25D + random.nextDouble() * 0.5D, yCoord + 0.25D + random.nextDouble() * 0.5D, zCoord + 0.25D + random.nextDouble() * 0.5D, isOminous(), true, 0);
 				}
 			}
 			case COOLDOWN -> {
@@ -585,12 +585,12 @@ public class TileEntityTrialSpawner extends TileEntitySynced {
 	}
 
 	@SideOnly(Side.CLIENT)
-	private void spawnFlame(double x, double y, double z, boolean small, double spread) {
+	private void spawnFlame(double x, double y, double z, boolean ominous, boolean small, double spread) {
 		Random random = worldObj.rand;
 		double speedX = random.nextGaussian() * spread;
 		double speedY = random.nextGaussian() * spread;
 		double speedZ = random.nextGaussian() * spread;
-		if (isOminous()) {
+		if (ominous) {
 			CustomParticles.spawnSoulFlame(worldObj, x, y, z, speedX, speedY, speedZ);
 		} else if (small) {
 			CustomParticles.spawnSmallFlame(worldObj, x, y, z, speedX, speedY, speedZ);
@@ -613,10 +613,13 @@ public class TileEntityTrialSpawner extends TileEntitySynced {
 	@SideOnly(Side.CLIENT)
 	private void spawnEventParticles(int id, int data) {
 		Random random = worldObj.rand;
-		if (id == EVENT_DETECT) {
+		if (id == EVENT_DETECT || id == EVENT_OMINOUS) {
+			boolean ominous = id == EVENT_OMINOUS || isOminous();
 			for (int i = DETECTION_PARTICLES + Math.min(data, 10) * 5; i > 0; i--) {
-				spawnFlame(xCoord + 0.5D + (random.nextFloat() * 2 - 1) * 0.65D, yCoord + 0.1D + random.nextFloat() * 0.8D, zCoord + 0.5D + (random.nextFloat() * 2 - 1) * 0.65D, true, 0);
+				CustomParticles.spawnTrialSpawnerDetection(worldObj, xCoord + 0.5D + (random.nextFloat() * 2 - 1) * 0.65D, yCoord + 0.1D + random.nextFloat() * 0.8D, zCoord + 0.5D + (random.nextFloat() * 2 - 1) * 0.65D, ominous);
 			}
+		}
+		if (id == EVENT_DETECT) {
 			return;
 		}
 		double range = id == EVENT_EJECT ? 0.2D : 2;
@@ -624,8 +627,12 @@ public class TileEntityTrialSpawner extends TileEntitySynced {
 			double x = xCoord + 0.5D + (random.nextDouble() - 0.5D) * range;
 			double y = yCoord + 0.5D + (random.nextDouble() - 0.5D) * range;
 			double z = zCoord + 0.5D + (random.nextDouble() - 0.5D) * range;
-			worldObj.spawnParticle("smoke", x, y, z, 0, 0, 0);
-			spawnFlame(x, y, z, id == EVENT_EJECT, id == EVENT_SPAWN ? 0 : PARTICLE_SPREAD);
+			if (id == EVENT_OMINOUS) {
+				CustomParticles.spawnTrialOmen(worldObj, x, y, z);
+			} else {
+				worldObj.spawnParticle("smoke", x, y, z, 0, 0, 0);
+			}
+			spawnFlame(x, y, z, id == EVENT_OMINOUS || isOminous(), id == EVENT_EJECT, id == EVENT_SPAWN ? 0 : PARTICLE_SPREAD);
 		}
 	}
 

@@ -295,10 +295,10 @@ public class ClientEventHandler {
 							CustomParticles.spawnCrimsonSpore(mc.theWorld, i1, j1, k1);
 						} else if (biome == NetherBiomeManager.warpedForest && rand.nextFloat() <= 0.375F) {
 							CustomParticles.spawnWarpedSpore(mc.theWorld, i1, j1, k1);
-						} else if (biome == NetherBiomeManager.soulSandValley && rand.nextFloat() <= 0.005F) {
-							CustomParticles.spawnAshParticle(mc.theWorld, i1, j1, k1);
-						} else if (biome == NetherBiomeManager.basaltDeltas) {
-							CustomParticles.spawnAshParticle(mc.theWorld, i1, j1, k1);
+						} else if (biome == NetherBiomeManager.soulSandValley && rand.nextFloat() <= 0.04F) {
+							CustomParticles.spawnAshParticle(mc.theWorld, i1, j1, k1, false);
+						} else if (biome == NetherBiomeManager.basaltDeltas && rand.nextFloat() <= 0.8F) {
+							CustomParticles.spawnAshParticle(mc.theWorld, i1, j1, k1, true);
 						}
 					}
 				}
@@ -313,9 +313,9 @@ public class ClientEventHandler {
 			} else if (biome == NetherBiomeManager.warpedForest) {
 				density = 75;
 			} else if (biome == NetherBiomeManager.soulSandValley) {
-				density = 1;
+				density = 4;
 			} else if (biome == NetherBiomeManager.basaltDeltas) {
-				density = 200;
+				density = 80;
 			}
 
 			for (int l = 0; l < density; ++l) {
@@ -333,10 +333,10 @@ public class ClientEventHandler {
 							CustomParticles.spawnCrimsonSpore(mc.theWorld, i1, j1, k1);
 						} else if (biome == NetherBiomeManager.warpedForest) {
 							CustomParticles.spawnWarpedSpore(mc.theWorld, i1, j1, k1);
-						} else if (biome == NetherBiomeManager.basaltDeltas) {
-							CustomParticles.spawnAshParticle(mc.theWorld, i1, j1, k1);
+						} else if (biome == NetherBiomeManager.basaltDeltas && rand.nextFloat() <= 0.8F) {
+							CustomParticles.spawnAshParticle(mc.theWorld, i1, j1, k1, true);
 						} else if (biome == NetherBiomeManager.soulSandValley) {
-							CustomParticles.spawnAshParticle(mc.theWorld, i1, j1, k1);
+							CustomParticles.spawnAshParticle(mc.theWorld, i1, j1, k1, false);
 						}
 					}
 				}

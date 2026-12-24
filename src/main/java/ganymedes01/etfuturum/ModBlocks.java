@@ -3,6 +3,7 @@ package ganymedes01.etfuturum;
 import cpw.mods.fml.common.registry.GameRegistry;
 
 
+import ganymedes01.etfuturum.blocks.BlockCryingObsidian;
 import ganymedes01.etfuturum.blocks.BaseBlock;
 import ganymedes01.etfuturum.blocks.BaseColumnBlock;
 import ganymedes01.etfuturum.blocks.BaseDoor;
@@ -1118,7 +1119,7 @@ public enum ModBlocks {
 
 	//Legacy "classic" blocks
 
-	CRYING_OBSIDIAN(ConfigBlocksItems.enableCryingObsidian, new BaseBlock(Material.rock).setNames("crying_obsidian")
+	CRYING_OBSIDIAN(ConfigBlocksItems.enableCryingObsidian, new BlockCryingObsidian()
 			.setToolClass("pickaxe", 3).setHardness(50.0F).setResistance(2000.0F)),
 	ROSE(ConfigTweaks.enableRoses, new BlockOldRose()),
 	OLD_GRAVEL(ConfigTweaks.enableOldGravel, new BlockOldGravel()),

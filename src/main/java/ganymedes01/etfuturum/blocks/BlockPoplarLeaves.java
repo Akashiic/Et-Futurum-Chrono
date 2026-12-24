@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.blocks;
 
+import ganymedes01.etfuturum.client.particle.CustomParticles;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import ganymedes01.etfuturum.EtFuturum;
@@ -18,8 +19,10 @@ import java.util.Random;
  */
 public class BlockPoplarLeaves extends BaseLeaves {
 
+	private static final String[] PARTICLES = {"orange_poplar", "red_poplar", "yellow_poplar"};
+
 	public BlockPoplarLeaves() {
-		super("orange_poplar", "red_poplar", "yellow_poplar");
+		super(PARTICLES);
 		Utils.setBlockSound(this, ModSounds.soundPoplarLeaves);
 		setCreativeTab(EtFuturum.creativeTabBlocks);
 	}
@@ -53,6 +56,8 @@ public class BlockPoplarLeaves extends BaseLeaves {
 	@SideOnly(Side.CLIENT)
 	public void randomDisplayTick(World world, int x, int y, int z, Random random) {
 		super.randomDisplayTick(world, x, y, z, random);
+		int type = Math.min(world.getBlockMetadata(x, y, z) % 4, PARTICLES.length - 1);
+		CustomParticles.spawnFallingLeaf(world, x, y, z, random, 0.01F, PARTICLES[type], 1, 4, 0xFFFFFF);
 		AmbientBlockSounds.playPoplarLeaves(this, world, x, y, z, random);
 	}
 }

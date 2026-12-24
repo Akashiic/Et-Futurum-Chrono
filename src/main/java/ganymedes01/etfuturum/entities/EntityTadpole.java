@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.entities;
 
+import ganymedes01.etfuturum.core.utils.Utils;
 import ganymedes01.etfuturum.ModItems;
 import ganymedes01.etfuturum.core.handlers.GoldenDandelionHandler;
 import ganymedes01.etfuturum.entities.ai.AquaticMovement;
@@ -171,7 +172,7 @@ public class EntityTadpole extends EntityWaterMob implements IBucketable {
 				if (!player.capabilities.isCreativeMode && --stack.stackSize <= 0) {
 					player.inventory.setInventorySlotContents(player.inventory.currentItem, null);
 				}
-				((WorldServer) worldObj).func_147487_a/*spawnParticle*/("happyVillager", posX, posY + height, posZ, 1, width, 0.2D, width, 0);
+				Utils.spawnHappyParticles(this, 1, 0.5D, 0);
 				setAge(age + (int) ((GROWN_UP_AGE - age) / TICKS_PER_SECOND * FEED_FACTOR) * TICKS_PER_SECOND);
 			}
 			return true;

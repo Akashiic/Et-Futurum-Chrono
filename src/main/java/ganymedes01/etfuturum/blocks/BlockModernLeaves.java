@@ -106,5 +106,10 @@ public class BlockModernLeaves extends BaseLeaves implements IGrowable {
 			return;
 		}
 		super.randomDisplayTick(world, x, y, z, rand);
+		if (world.getBlockMetadata(x, y, z) % 4 == 2) {
+			CustomParticles.spawnFallingLeaf(world, x, y, z, rand, 0.02F, "pale_oak", 0, 12, 0xFFFFFF);
+		} else {
+			CustomParticles.spawnFallingLeaf(world, x, y, z, rand, 0.01F, "leaf", 0, 12, colorMultiplier(world, x, y, z));
+		}
 	}
 }

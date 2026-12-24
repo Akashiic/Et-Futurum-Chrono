@@ -1,5 +1,7 @@
 package ganymedes01.etfuturum.recipes;
 
+import ganymedes01.etfuturum.potion.ModernEffectColors;
+import ganymedes01.etfuturum.configuration.configs.ConfigEnchantsPotions;
 import cpw.mods.fml.common.registry.GameRegistry;
 import ganymedes01.etfuturum.EtFuturum;
 import ganymedes01.etfuturum.ModBlocks;
@@ -189,6 +191,9 @@ public class ModRecipes {
 			PotionHelper.potionRequirements.put(Potion.jump.getId(), "0 & 1 & !2 & 3");
 			PotionHelper.potionAmplifiers.put(Potion.jump.getId(), "5");
 			Potion.jump.liquidColor = 0x22FF4C;
+		}
+		if (ConfigEnchantsPotions.modernEffectColors) {
+			ModernEffectColors.apply();
 		}
 
 		if (ConfigFunctions.enableLangReplacements) {

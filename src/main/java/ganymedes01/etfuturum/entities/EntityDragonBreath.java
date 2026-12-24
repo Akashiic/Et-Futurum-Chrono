@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.entities;
 
+import ganymedes01.etfuturum.client.particle.CustomParticles;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.boss.EntityDragon;
@@ -28,7 +29,8 @@ public class EntityDragonBreath extends Entity {
 	private static final int WAITING_TIME = 20;
 	private static final int CHECK_INTERVAL = 5;
 	private static final int HURT_INTERVAL = 20;
-	private static final int BURST_PARTICLES = 100;
+	private static final int BURST_PARTICLES = 200;
+	private static final float WAITING_RADIUS = 0.2F;
 
 	private final Map<Entity, Integer> victims = new HashMap<>();
 	private EntityLivingBase owner;
@@ -109,22 +111,31 @@ public class EntityDragonBreath extends Entity {
 	}
 
 	private void spawnParticles() {
-		if (ticksExisted == 1) {
+		//It only grows after the time it waits
+		boolean waits = getRadius() == START_RADIUS;
+		if (waits && ticksExisted == 1) {
 			for (int i = 0; i < BURST_PARTICLES; i++) {
-				spawnParticle(worldObj, posX + rand.nextGaussian(), posY + rand.nextDouble(), posZ + rand.nextGaussian());
+				double angle = rand.nextDouble() * Math.PI * 2;
+				double speed = rand.nextDouble() * 4;
+				double x = Math.cos(angle) * speed;
+				double z = Math.sin(angle) * speed;
+				//The faster it flies to the sides, the faster it rises too
+				double y = (0.01D + rand.nextDouble() * 0.5D - 0.1D) * speed + 0.1D;
+				CustomParticles.spawnDragonBreath(worldObj, posX + x * 0.1D, posY + 0.3D, posZ + z * 0.1D, x * speed, y, z * speed);
 			}
 		}
-		int count = MathHelper.ceiling_float_int((float) Math.PI * getRadius() * getRadius() / 5);
+		if (waits && rand.nextBoolean()) {
+			return;
+		}
+		float radius = waits ? WAITING_RADIUS : getRadius();
+		int count = waits ? 2 : MathHelper.ceiling_float_int((float) Math.PI * radius * radius);
 		for (int i = 0; i < count; i++) {
 			double angle = rand.nextDouble() * Math.PI * 2;
-			double distance = Math.sqrt(rand.nextDouble()) * getRadius();
-			spawnParticle(worldObj, posX + Math.cos(angle) * distance, posY, posZ + Math.sin(angle) * distance);
+			double distance = Math.sqrt(rand.nextDouble()) * radius;
+			double x = waits ? 0 : (0.5D - rand.nextDouble()) * 0.15D;
+			double z = waits ? 0 : (0.5D - rand.nextDouble()) * 0.15D;
+			CustomParticles.spawnDragonBreath(worldObj, posX + Math.cos(angle) * distance, posY, posZ + Math.sin(angle) * distance, x, waits ? 0 : 0.01D, z);
 		}
-	}
-
-	static void spawnParticle(World world, double x, double y, double z) {
-		//The numbers are the color
-		world.spawnParticle("mobSpell", x, y, z, 0.72D + world.rand.nextDouble() * 0.15D, 0, 0.82D + world.rand.nextDouble() * 0.15D);
 	}
 
 	@Override

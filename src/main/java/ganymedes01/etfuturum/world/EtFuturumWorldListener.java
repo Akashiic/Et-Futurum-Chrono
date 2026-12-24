@@ -2,6 +2,8 @@ package ganymedes01.etfuturum.world;
 
 import com.google.common.collect.Maps;
 import cpw.mods.fml.common.registry.GameRegistry;
+import ganymedes01.etfuturum.client.particle.CustomParticles;
+import ganymedes01.etfuturum.core.utils.NamedParticles;
 import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.blocks.BlockBubbleColumn;
 import ganymedes01.etfuturum.compat.ModsList;
@@ -191,10 +193,10 @@ public class EtFuturumWorldListener implements IWorldAccess {
 	}
 
 	@Override
-	public void spawnParticle(String p_72708_1_, double p_72708_2_, double p_72708_4_, double p_72708_6_,
-							  double p_72708_8_, double p_72708_10_, double p_72708_12_) {
-		// TODO Auto-generated method stub
-
+	public void spawnParticle(String name, double x, double y, double z, double motionX, double motionY, double motionZ) {
+		if (world.isRemote && name.startsWith(NamedParticles.PREFIX)) {
+			CustomParticles.spawnNamed(world, name, x, y, z);
+		}
 	}
 
 	@Override

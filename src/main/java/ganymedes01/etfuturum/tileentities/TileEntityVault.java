@@ -309,7 +309,7 @@ public class TileEntityVault extends TileEntitySynced {
 			}
 			double centerY = (player.boundingBox.minY + player.boundingBox.maxY) / 2;
 			for (int i = MathHelper.getRandomIntegerInRange(random, 2, 5); i > 0; i--) {
-				worldObj.spawnParticle("enchantmenttable", x, y, z, player.posX - x + random.nextDouble() - 0.5D, centerY - y + random.nextDouble() - 0.5D, player.posZ - z + random.nextDouble() - 0.5D);
+				CustomParticles.spawnVaultConnection(worldObj, x, y, z, player.posX - x + random.nextDouble() - 0.5D, centerY - y + random.nextDouble() - 0.5D, player.posZ - z + random.nextDouble() - 0.5D);
 			}
 		}
 	}

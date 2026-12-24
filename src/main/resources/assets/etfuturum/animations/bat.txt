@@ -1,0 +1,24 @@
+# See rabbit.txt for the format.
+
+rest 0.5 loop
+head rotation 0:180,0,0
+head position 0:0,0.5,0
+body rotation 0:180,0,0
+body position 0:0,0.5,0
+right_wing rotation 0:0,-10,0
+right_wing position 0:0,0,1
+right_wing_tip rotation 0:0,-120,0
+left_wing rotation 0:0,10,0
+left_wing position 0:0,0,1
+left_wing_tip rotation 0:0,120,0
+
+fly 0.5 loop
+head rotation 0:0,0,0 0.125:20,0,0 0.5:0,0,0
+head position 0:0,0,0 0.125:0,2,0 0.25:0,1,0 0.375:0,0,0 0.4583:0,-1,0 0.5:0,0,0
+body rotation 0:40,0,0 0.25:52.5,0,0 0.5:40,0,0
+body position 0:0,0,0 0.125:0,2,0 0.25:0,1,0 0.375:0,0,0 0.4583:0,-1,0 0.5:0,0,0
+feet rotation 0:10,0,0 0.125:-21.25,0,0 0.25:-12.5,0,0 0.5:10,0,0
+right_wing rotation 0:0,85,0 0.125:0,-55,0 0.25:0,50,0 0.375:0,70,0 0.5:0,85,0
+right_wing_tip rotation 0:0,10.5,0 0.0417:0,65.5,0 0.2083:0,-135,0 0.5:0,10.5,0
+left_wing rotation 0:0,-85,0 0.125:0,55,0 0.25:0,-50,0 0.375:0,-70,0 0.5:0,-85,0
+left_wing_tip rotation 0:0,-10.5,0 0.0417:0,-65.5,0 0.2083:0,135,0 0.5:0,-10.5,0

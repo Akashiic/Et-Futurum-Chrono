@@ -1,5 +1,7 @@
 package ganymedes01.etfuturum.core.utils;
 
+import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.world.WorldServer;
 import cpw.mods.fml.common.Loader;
 import ganymedes01.etfuturum.client.sound.ModSounds;
 import ganymedes01.etfuturum.compat.ModsList;
@@ -579,5 +581,18 @@ public class Utils {
 	 */
 	public static List<EntityPlayer> getListWithoutSpectators(List<EntityPlayer> list) {
 		return list.stream().filter(entity -> !SpectatorMode.isSpectator(entity)).collect(Collectors.toList());
+	}
+
+	/**
+	 * Shows green sparkles around a mob that was fed. Only for the server.
+	 */
+	public static void spawnHappyParticles(EntityLivingBase entity, int count, double lift, double speed) {
+		Random random = entity.getRNG();
+		for (int i = 0; i < count; i++) {
+			double x = entity.posX + (random.nextDouble() * 2 - 1) * entity.width;
+			double y = entity.boundingBox.minY + random.nextDouble() * entity.height + lift;
+			double z = entity.posZ + (random.nextDouble() * 2 - 1) * entity.width;
+			((WorldServer) entity.worldObj).func_147487_a/*spawnParticle*/("happyVillager", x, y, z, 1, 0, 0, 0, speed);
+		}
 	}
 }
