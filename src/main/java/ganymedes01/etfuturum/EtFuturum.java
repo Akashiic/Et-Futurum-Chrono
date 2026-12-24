@@ -104,6 +104,7 @@ import ganymedes01.etfuturum.recipes.SmithingTableRecipes;
 import ganymedes01.etfuturum.spectator.SpectatorMode;
 import ganymedes01.etfuturum.world.EtFuturumLateWorldGenerator;
 import ganymedes01.etfuturum.world.EtFuturumWorldGenerator;
+import ganymedes01.etfuturum.world.GroupSpawner;
 import ganymedes01.etfuturum.world.SurvivalSources;
 import ganymedes01.etfuturum.world.end.dimension.DimensionProviderEFREnd;
 import ganymedes01.etfuturum.world.nether.biome.utils.NetherBiomeManager;
@@ -317,6 +318,7 @@ public class EtFuturum {
 
 		GameRegistry.registerWorldGenerator(EtFuturumWorldGenerator.INSTANCE, 0);
 		GameRegistry.registerWorldGenerator(EtFuturumLateWorldGenerator.INSTANCE, Integer.MAX_VALUE);
+		GroupSpawner.register();
 
 		OceanMonument.makeMap();
 
@@ -1307,6 +1309,10 @@ public class EtFuturum {
 				"entity.player.teleport", "entity.witch.throw", "entity.zombie_horse.eat", "event.mob_effect.bad_omen", "event.mob_effect.trial_omen", "item.armor.equip_copper",
 				"item.lead.break", "item.lead.tied", "item.lead.untied", "music_disc.bounce", "music_disc.flurry", "music_disc.relic");
 
+		if (ConfigEntities.enablePolarBears) {
+			config.addModernSoundEvents("entity.polar_bear.ambient", "entity.polar_bear.ambient_baby", "entity.polar_bear.death", "entity.polar_bear.hurt",
+					"entity.polar_bear.step", "entity.polar_bear.warning");
+		}
 		if (ConfigEntities.enableTurtles) {
 			config.addModernSoundEvents("entity.turtle.ambient_land", "entity.turtle.death", "entity.turtle.death_baby", "entity.turtle.hurt", "entity.turtle.hurt_baby",
 					"entity.turtle.lay_egg", "entity.turtle.shamble", "entity.turtle.shamble_baby", "entity.turtle.swim");

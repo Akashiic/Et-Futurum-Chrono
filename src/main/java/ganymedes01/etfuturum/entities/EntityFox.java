@@ -135,9 +135,10 @@ public class EntityFox extends EntityAnimal {
                 livingEntity -> NOTICEABLE_PLAYER_FILTER.test(livingEntity) && !this.canTrust(livingEntity.getUniqueID()) && !this.isAggressive()));
         this.tasks.addTask(3, new EntityAICustomAvoidEntity(this, EntityWolf.class, 8.0F, 1.6D, 1.4D,
                 livingEntity -> !((EntityWolf) livingEntity).isTamed() && !this.isAggressive()));
-        // todo when polar bears are added
-        // this.tasks.addTask(3, new EntityAICustomAvoidEntity(this, EntityPolarBear.class, 8.0F, 1.6D, 1.4D,
-        //         livingEntity -> !this.isAggressive()));
+        if (ConfigEntities.enablePolarBears) {
+            this.tasks.addTask(3, new EntityAICustomAvoidEntity(this, EntityPolarBear.class, 8.0F, 1.6D, 1.4D,
+                    livingEntity -> !this.isAggressive()));
+        }
 
         this.tasks.addTask(4, new EntityFox.AIMoveToHunt());
         this.tasks.addTask(5, new EntityFox.AIJumpChase());

@@ -61,6 +61,7 @@ import ganymedes01.etfuturum.entities.EntityNewBoatWithChest;
 import ganymedes01.etfuturum.entities.EntityNewSnowGolem;
 import ganymedes01.etfuturum.entities.EntityPhantom;
 import ganymedes01.etfuturum.entities.EntityPlacedEndCrystal;
+import ganymedes01.etfuturum.entities.EntityPolarBear;
 import ganymedes01.etfuturum.entities.EntityPufferfish;
 import ganymedes01.etfuturum.entities.EntityRabbit;
 import ganymedes01.etfuturum.entities.EntityRespawnedDragon;
@@ -141,6 +142,7 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeGenBase;
+import net.minecraft.world.biome.BiomeGenSnow;
 import net.minecraftforge.common.BiomeDictionary;
 import net.minecraftforge.common.BiomeDictionary.Type;
 import net.minecraftforge.common.MinecraftForge;
@@ -150,6 +152,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
+import java.util.stream.Stream;
 
 public class CommonProxy implements IGuiHandler {
 
@@ -442,6 +445,16 @@ public class CommonProxy implements IGuiHandler {
 		if (ConfigEntities.enableFoxes) {
 			ModEntityList.registerEntity(EntityFox.class, "fox", 22, EtFuturum.instance, 64, 1, true, 0xD5B69F, 0xCC6920);
 			EntityRegistry.addSpawn(EntityFox.class, 8, 2, 4, EnumCreatureType.creature, BiomeDictionary.getBiomesForType(Type.CONIFEROUS));
+		}
+
+		if (ConfigEntities.enablePolarBears) {
+			ModEntityList.registerEntity(EntityPolarBear.class, "polar_bear", 40, EtFuturum.instance, 160, 3, true, 0xEEEEDE, 0xD5D6CD);
+			Stream<BiomeGenBase> snowyBiomes = Arrays.stream(BiomeDictionary.getBiomesForType(Type.SNOWY)).filter(biome -> !BiomeDictionary.isBiomeOfType(biome, Type.FOREST)
+					&& !BiomeDictionary.isBiomeOfType(biome, Type.CONIFEROUS) && !BiomeDictionary.isBiomeOfType(biome, Type.BEACH) && !BiomeDictionary.isBiomeOfType(biome, Type.RIVER));
+			//The ice spikes have no types of their own
+			Stream<BiomeGenBase> iceSpikes = Stream.of(BiomeGenBase.getBiomeGenArray()).skip(BiomeGenBase.icePlains.biomeID + 128).limit(1).filter(BiomeGenSnow.class::isInstance);
+			EntityRegistry.addSpawn(EntityPolarBear.class, 1, 1, 2, EnumCreatureType.creature,
+					Stream.concat(snowyBiomes, iceSpikes).distinct().toArray(BiomeGenBase[]::new));
 		}
 
 		if (ConfigEntities.enableTurtles) {
