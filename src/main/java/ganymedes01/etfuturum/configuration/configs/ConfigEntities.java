@@ -55,6 +55,7 @@ public class ConfigEntities extends ConfigBase {
 	public static boolean enablePiglins;
 	public static int piglinSpawnWeight;
 	public static int piglinWastesSpawnWeight;
+	public static boolean enableZombifiedPiglinLook;
 	public static boolean enableVindicators;
 	public static boolean enablePillagers;
 	public static boolean enablePatrols;
@@ -92,6 +93,7 @@ public class ConfigEntities extends ConfigBase {
 		enablePiglins = getBoolean("enablePiglins", catHostile, true, "Also enables piglin brutes, which only come from spawn eggs, spawners and commands. Piglins attack players who don't wear gold armor or who take their gold, give items for gold ingots, hunt hoglins and are afraid of soul fire. Outside of the Nether, they turn into zombie pigmen. They only fight with swords if crossbows are disabled.");
 		piglinSpawnWeight = getInt("piglinSpawnWeight", catHostile, 5, 0, 1000, "How often piglins spawn in crimson forests, compared to the other monsters there. Which biomes those are is explained at hoglinSpawnWeight. 0 = they don't spawn there.");
 		piglinWastesSpawnWeight = getInt("piglinWastesSpawnWeight", catHostile, 15, 0, 1000, "How often piglins spawn in the normal Nether. For comparison, zombie pigmen have 100 and ghasts have 50. 0 = they don't spawn there.");
+		enableZombifiedPiglinLook = getBoolean("enableZombifiedPiglinLook", catHostile, true, "Zombie pigmen look like the zombified piglins of newer versions. Only changes how they are drawn.");
 
 		//passive
 		enableRabbit = getBoolean("enableRabbits", catPassive, true, "");
@@ -151,7 +153,7 @@ public class ConfigEntities extends ConfigBase {
 		enableSquidInk = getBoolean("enableSquidInk", catMisc, true, "Squid now produce a cloud of floating black ink particles when attacked.");
 
 		hasRaiders = enableVindicators || enablePillagers || enableRavagers || enableEvokers || enableIllusioners;
-		needsModernTextures = enableParrots || enableGoats || enablePandas || enablePolarBears || enableTurtles || enableFrogs || enableFish || enableAxolotls || enableDolphins || enableGlowSquids || enableBabySquids || enableSniffers || enableHappyGhasts || enableCreakings || enableStriders || enableHoglins || enablePiglins || enablePhantoms || enableWardens || enableEndermite || enableBogged || enableStray || enableHusk || hasRaiders;
+		needsModernTextures = enableParrots || enableGoats || enablePandas || enablePolarBears || enableTurtles || enableFrogs || enableFish || enableAxolotls || enableDolphins || enableGlowSquids || enableBabySquids || enableSniffers || enableHappyGhasts || enableCreakings || enableStriders || enableHoglins || enablePiglins || enableZombifiedPiglinLook || enablePhantoms || enableWardens || enableEndermite || enableBogged || enableStray || enableHusk || hasRaiders;
 	}
 
 }

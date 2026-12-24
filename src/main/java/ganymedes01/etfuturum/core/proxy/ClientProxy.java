@@ -211,6 +211,7 @@ import net.minecraft.client.renderer.entity.RenderManager;
 import net.minecraft.client.renderer.texture.TextureManager;
 import net.minecraft.client.renderer.tileentity.TileEntitySpecialRenderer;
 import net.minecraft.client.resources.IReloadableResourceManager;
+import net.minecraft.entity.monster.EntityPigZombie;
 import net.minecraft.entity.passive.EntityPig;
 import net.minecraft.entity.passive.EntitySquid;
 import net.minecraft.entity.player.EntityPlayer;
@@ -402,6 +403,9 @@ public class ClientProxy extends CommonProxy {
 		RenderingRegistry.registerEntityRenderingHandler(EntityZoglin.class, new HoglinRenderer<EntityZoglin>("zoglin"));
 		RenderingRegistry.registerEntityRenderingHandler(EntityPiglin.class, new PiglinRenderer("piglin_adult", "piglin_baby"));
 		RenderingRegistry.registerEntityRenderingHandler(EntityPiglinBrute.class, new PiglinRenderer("piglin_brute", null));
+		if (ConfigEntities.enableZombifiedPiglinLook) {
+			RenderingRegistry.registerEntityRenderingHandler(EntityPigZombie.class, new PiglinRenderer("zombified_piglin_adult", "zombified_piglin_baby"));
+		}
 		RenderingRegistry.registerEntityRenderingHandler(EntityHappyGhast.class, new HappyGhastRenderer());
 		RenderingRegistry.registerEntityRenderingHandler(EntityCreaking.class, new CreakingRenderer());
 		RenderingRegistry.registerEntityRenderingHandler(EntityPhantom.class, new PhantomRenderer());
