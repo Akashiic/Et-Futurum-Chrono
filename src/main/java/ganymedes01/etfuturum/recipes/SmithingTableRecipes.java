@@ -9,11 +9,11 @@ import net.minecraft.inventory.InventoryCrafting;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.crafting.IRecipe;
+import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.world.World;
 import net.minecraftforge.oredict.OreDictionary;
 
 import java.util.ArrayList;
-import java.util.Iterator;
 import java.util.List;
 
 public class SmithingTableRecipes {
@@ -27,6 +27,7 @@ public class SmithingTableRecipes {
 
 	public static void init() {
 		if (ConfigBlocksItems.enableNetherite) {
+			int others = instance.recipes.size();
 			SmithingTableRecipes.getInstance().addRecipe(new ItemStack(ModItems.NETHERITE_PICKAXE.get()), "ingotNetherite", new ItemStack(Items.diamond_pickaxe, 1, OreDictionary.WILDCARD_VALUE));
 			SmithingTableRecipes.getInstance().addRecipe(new ItemStack(ModItems.NETHERITE_AXE.get()), "ingotNetherite", new ItemStack(Items.diamond_axe, 1, OreDictionary.WILDCARD_VALUE));
 			SmithingTableRecipes.getInstance().addRecipe(new ItemStack(ModItems.NETHERITE_SPADE.get()), "ingotNetherite", new ItemStack(Items.diamond_shovel, 1, OreDictionary.WILDCARD_VALUE));
@@ -46,6 +47,9 @@ public class SmithingTableRecipes {
 			}
 			if (ModItems.NAUTILUS_ARMOR.isEnabled()) {
 				SmithingTableRecipes.getInstance().addRecipe(ModItems.NAUTILUS_ARMOR.newItemStack(1, ItemNautilusArmor.Tier.NETHERITE.ordinal()), "ingotNetherite", ModItems.NAUTILUS_ARMOR.newItemStack(1, ItemNautilusArmor.Tier.DIAMOND.ordinal()));
+			}
+			for (SmithingTableRecipe recipe : instance.recipes.subList(others, instance.recipes.size())) {
+				recipe.netheriteUpgrade = true;
 			}
 		}
 	}
@@ -84,6 +88,7 @@ public class SmithingTableRecipes {
 		private final Object input;
 		private final Object material;
 		private final ItemStack output;
+		private boolean netheriteUpgrade;
 
 		public SmithingTableRecipe(Object toolSlot, Object materialSlot, ItemStack result, boolean copy) {
 			copyNBT = copy;
@@ -117,17 +122,26 @@ public class SmithingTableRecipes {
 			material = recipe[1];
 		}
 
-		//TODO: Check if vanilla copies the whole tag compound or just the name and enchantments.
+		/**
+		 * @return If it is one of the recipes for which the netherite upgrade template is made
+		 */
+		public boolean isNetheriteUpgrade() {
+			return netheriteUpgrade;
+		}
+
 		@Override
-		public ItemStack getCraftingResult(InventoryCrafting var1) {
+		public ItemStack getCraftingResult(InventoryCrafting inventory) {
+			return getResult(inventory.getStackInSlot(0));
+		}
+
+		public ItemStack getResult(ItemStack tool) {
 			ItemStack stack = output.copy();
 			if (copyNBT) {
-				ItemStack toCopy = var1.getStackInSlot(0);
-				if (toCopy.hasTagCompound()) {
-					stack.setTagCompound(toCopy.getTagCompound());
+				if (tool.hasTagCompound()) {
+					stack.setTagCompound((NBTTagCompound) tool.getTagCompound().copy());
 				}
-				if (toCopy.isItemStackDamageable() && stack.isItemStackDamageable()) {
-					stack.setItemDamage(toCopy.getItemDamage());
+				if (tool.isItemStackDamageable() && stack.isItemStackDamageable()) {
+					stack.setItemDamage(tool.getItemDamage());
 				}
 			}
 			return stack;
@@ -158,37 +172,32 @@ public class SmithingTableRecipes {
 		 * Used to check if a recipe matches current crafting inventory
 		 */
 		@Override
-		public boolean matches(InventoryCrafting inv, World world) {
-			Object[] recipe = new Object[]{input, material};
-			for (int x = 0; x < 2; x++) {
-				Object target;
+		public boolean matches(InventoryCrafting inventory, World world) {
+			return matches(inventory.getStackInSlot(0), inventory.getStackInSlot(1));
+		}
 
-				target = recipe[x];
+		public boolean matches(ItemStack tool, ItemStack addition) {
+			return isInput(tool) && isMaterial(addition);
+		}
 
-				ItemStack slot = inv.getStackInSlot(x);
+		public boolean isInput(ItemStack stack) {
+			return matches(input, stack);
+		}
 
-				if (target instanceof ItemStack) {
-					if (!OreDictionary.itemMatches((ItemStack) target, slot, false)) {
-						return false;
-					}
-				} else if (target instanceof ArrayList) {
-					boolean matched = false;
+		public boolean isMaterial(ItemStack stack) {
+			return matches(material, stack);
+		}
 
-					@SuppressWarnings("unchecked")
-					Iterator<ItemStack> itr = ((ArrayList<ItemStack>) target).iterator();
-					while (itr.hasNext() && !matched) {
-						matched = OreDictionary.itemMatches(itr.next(), slot, false);
-					}
-
-					if (!matched) {
-						return false;
-					}
-				} else if (target == null && slot != null) {
-					return false;
+		private static boolean matches(Object target, ItemStack stack) {
+			if (target instanceof ItemStack) {
+				return OreDictionary.itemMatches((ItemStack) target, stack, false);
+			}
+			for (Object ore : (List<?>) target) {
+				if (OreDictionary.itemMatches((ItemStack) ore, stack, false)) {
+					return true;
 				}
 			}
-
-			return true;
+			return false;
 		}
 	}
 }

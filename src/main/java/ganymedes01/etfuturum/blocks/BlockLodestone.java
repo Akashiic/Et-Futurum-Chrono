@@ -5,10 +5,13 @@ import cpw.mods.fml.relauncher.SideOnly;
 import ganymedes01.etfuturum.EtFuturum;
 import ganymedes01.etfuturum.client.sound.ModSounds;
 import ganymedes01.etfuturum.core.utils.Utils;
+import ganymedes01.etfuturum.items.ItemLodestoneCompass;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.client.renderer.texture.IIconRegister;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.IIcon;
+import net.minecraft.world.World;
 
 public class BlockLodestone extends Block {
 
@@ -23,7 +26,11 @@ public class BlockLodestone extends Block {
 		setBlockTextureName("lodestone");
 		setCreativeTab(EtFuturum.creativeTabBlocks);
 		Utils.setBlockSound(this, ModSounds.soundLodestone);
-		setTickRandomly(true);
+	}
+
+	@Override
+	public boolean onBlockActivated(World world, int x, int y, int z, EntityPlayer player, int side, float hitX, float hitY, float hitZ) {
+		return ItemLodestoneCompass.useOnLodestone(player, world, x, y, z);
 	}
 
 	@Override

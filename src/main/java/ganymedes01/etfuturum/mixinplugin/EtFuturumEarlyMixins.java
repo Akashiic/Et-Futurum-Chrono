@@ -217,6 +217,11 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("skeletons.MixinEntitySkeleton");
 		}
 
+		if (ConfigBlocksItems.enableCartographyTable) {
+			mixins.add("cartography.MixinMapData");
+			mixins.add("cartography.MixinItemMap");
+		}
+
 		if (ConfigEnchantsPotions.enableDepthStrider) {
 			mixins.add("depthstrider.MixinEntityLivingBase");
 		}
@@ -440,6 +445,11 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 
 			if (ConfigBlocksItems.enableHorseArmors) {
 				mixins.add("horsearmor.client.MixinEntityHorse");
+			}
+
+			if (ConfigBlocksItems.enableSmithingTable && ConfigBlocksItems.enableSmithingTemplates) {
+				mixins.add("armortrims.client.MixinRendererLivingEntity");
+				mixins.add("armortrims.client.MixinRenderItem");
 			}
 
 			if (ConfigEnchantsPotions.enableSwiftSneak) {

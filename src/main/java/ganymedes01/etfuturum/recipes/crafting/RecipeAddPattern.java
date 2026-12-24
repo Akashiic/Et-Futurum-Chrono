@@ -1,7 +1,6 @@
 package ganymedes01.etfuturum.recipes.crafting;
 
 import ganymedes01.etfuturum.ModBlocks;
-import ganymedes01.etfuturum.blocks.itemblocks.ItemBlockBanner;
 import ganymedes01.etfuturum.core.utils.Utils;
 import ganymedes01.etfuturum.lib.EnumColor;
 import ganymedes01.etfuturum.tileentities.TileEntityBanner;
@@ -10,8 +9,6 @@ import net.minecraft.inventory.InventoryCrafting;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.crafting.IRecipe;
-import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.nbt.NBTTagList;
 import net.minecraft.world.World;
 
 public class RecipeAddPattern implements IRecipe {
@@ -63,20 +60,7 @@ public class RecipeAddPattern implements IRecipe {
 				}
 			}
 
-			NBTTagCompound nbt = ItemBlockBanner.getSubTag(banner, "BlockEntityTag", true);
-			NBTTagList nbttaglist;
-
-			if (nbt.hasKey("Patterns", 9))
-				nbttaglist = nbt.getTagList("Patterns", 10);
-			else {
-				nbttaglist = new NBTTagList();
-				nbt.setTag("Patterns", nbttaglist);
-			}
-
-			NBTTagCompound nbttagcompound = new NBTTagCompound();
-			nbttagcompound.setString("Pattern", pattern.getPatternID());
-			nbttagcompound.setInteger("Color", dyeMeta);
-			nbttaglist.appendTag(nbttagcompound);
+			TileEntityBanner.addPattern(banner, pattern, dyeMeta);
 		}
 
 		return banner;
@@ -92,7 +76,7 @@ public class RecipeAddPattern implements IRecipe {
 		return null;
 	}
 
-	private boolean isDye(ItemStack stack) {
+	public static boolean isDye(ItemStack stack) {
 		for (String ore : Utils.getOreNames(stack))
 			for (EnumColor colour : EnumColor.VALUES)
 				if (ore.equals(colour.getOreName()))
@@ -101,7 +85,7 @@ public class RecipeAddPattern implements IRecipe {
 		return false;
 	}
 
-	private int getDyeIndex(ItemStack stack) {
+	public static int getDyeIndex(ItemStack stack) {
 		for (String ore : Utils.getOreNames(stack))
 			for (EnumColor colour : EnumColor.VALUES)
 				if (ore.equals(colour.getOreName()))

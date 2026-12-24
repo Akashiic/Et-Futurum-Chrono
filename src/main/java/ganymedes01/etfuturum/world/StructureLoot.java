@@ -1,12 +1,17 @@
 package ganymedes01.etfuturum.world;
 
+import ganymedes01.etfuturum.EtFuturum;
 import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.ModEnchantments;
 import ganymedes01.etfuturum.ModItems;
 import ganymedes01.etfuturum.configuration.configs.ConfigBlocksItems;
 import ganymedes01.etfuturum.core.utils.helpers.LootCategory;
+import ganymedes01.etfuturum.items.ItemBannerPattern;
 import ganymedes01.etfuturum.items.ItemPotterySherd;
+import ganymedes01.etfuturum.items.ItemSmithingTemplate;
 import ganymedes01.etfuturum.potion.ModPotions;
+import ganymedes01.etfuturum.trim.TrimPattern;
+import ganymedes01.etfuturum.world.generate.structure.WorldGenShipwreck;
 import net.minecraft.enchantment.Enchantment;
 import net.minecraft.enchantment.EnchantmentData;
 import net.minecraft.enchantment.EnchantmentHelper;
@@ -28,8 +33,8 @@ import java.util.List;
 import java.util.Random;
 
 /**
- * The loot of suspicious blocks, trial spawners and vaults. All of it is in categories of {@link ChestGenHooks}. Items that don't exist in this
- * version are left out: crossbows, shields, templates for smithing and patterns for banners.
+ * The loot of suspicious blocks, trial spawners and vaults. All of it is in categories of {@link ChestGenHooks}. Crossbows and shields are left
+ * out.
  */
 public final class StructureLoot {
 
@@ -60,6 +65,7 @@ public final class StructureLoot {
 	private static final int RARE_CHANCE = 8;
 	private static final int FIRST_ROLL_WEIGHT = 10;
 	private static final int MAX_COMMON_ROLLS = 3;
+	private static final int SHIPWRECK_WEIGHT = 5;
 
 	private StructureLoot() {
 	}
@@ -72,6 +78,40 @@ public final class StructureLoot {
 			initTrialSpawner();
 			initVault();
 			initOminousVault();
+		}
+		if (ModItems.SMITHING_TEMPLATE.isEnabled()) {
+			initChests();
+		}
+	}
+
+	/**
+	 * The chests have more rolls than the ones of new versions, so the weights only come close to the chances there.
+	 */
+	private static void initChests() {
+		addChestTemplate(ChestGenHooks.PYRAMID_JUNGLE_CHEST, TrimPattern.WILD, 8);
+		addChestTemplate(ChestGenHooks.PYRAMID_DESERT_CHEST, TrimPattern.DUNE, 3);
+		addChestTemplate(EtFuturum.NETHER_FORTRESS, TrimPattern.RIB, 2);
+		addChestTemplate(ChestGenHooks.STRONGHOLD_LIBRARY, TrimPattern.EYE, 40);
+		addChestTemplate(ChestGenHooks.STRONGHOLD_CORRIDOR, TrimPattern.EYE, 4);
+		addChestTemplate(WorldGenShipwreck.SHIPWRECK_TREASURE, TrimPattern.COAST, SHIPWRECK_WEIGHT);
+		addChestTemplate(WorldGenShipwreck.SHIPWRECK_SUPPLY, TrimPattern.COAST, SHIPWRECK_WEIGHT);
+	}
+
+	private static void addChestTemplate(String chest, TrimPattern pattern, int weight) {
+		ChestGenHooks.addItem(chest, new WeightedRandomChestContent(ItemSmithingTemplate.newStack(pattern, 1), 1, 1, weight));
+	}
+
+	private static void addTemplates(String category, int weight, TrimPattern... patterns) {
+		if (ModItems.SMITHING_TEMPLATE.isEnabled()) {
+			for (TrimPattern pattern : patterns) {
+				add(category, ItemSmithingTemplate.newStack(pattern, 1), 1, 1, weight);
+			}
+		}
+	}
+
+	private static void addBannerPattern(String category, int weight, ItemBannerPattern.Type type) {
+		if (ModItems.BANNER_PATTERN.isEnabled()) {
+			add(category, ModItems.BANNER_PATTERN.newItemStack(1, type.ordinal()), 1, 1, weight);
 		}
 	}
 
@@ -94,6 +134,7 @@ public final class StructureLoot {
 		}
 
 		addSherds(TRAIL_RUINS_RARE, "burn", "danger", "friend", "heart", "heartbreak", "howl", "sheaf");
+		addTemplates(TRAIL_RUINS_RARE, 1, TrimPattern.WAYFINDER, TrimPattern.RAISER, TrimPattern.SHAPER, TrimPattern.HOST);
 		add(TRAIL_RUINS_COMMON, 2, Items.emerald, Items.wheat, Items.wooden_hoe, Item.getItemFromBlock(Blocks.clay), Items.brick);
 		for (int dye : new int[]{11, 4, 12, 15, 14}) {
 			add(TRAIL_RUINS_COMMON, new ItemStack(Items.dye, 1, dye), 1, 1, 2);
@@ -191,6 +232,8 @@ public final class StructureLoot {
 		String unique = VAULT + UNIQUE;
 		add(unique, new ItemStack(Items.golden_apple), 1, 1, 4);
 		add(unique, 2, ModItems.PRECIPICE_RECORD);
+		addTemplates(unique, 3, TrimPattern.BOLT);
+		addBannerPattern(unique, 2, ItemBannerPattern.Type.GUSTER);
 	}
 
 	private static void initOminousVault() {
@@ -228,6 +271,8 @@ public final class StructureLoot {
 		String unique = VAULT_OMINOUS + UNIQUE;
 		add(unique, new ItemStack(Items.golden_apple, 1, 1), 1, 1, 3);
 		add(unique, 1, ModItems.CREATOR_RECORD);
+		addTemplates(unique, 3, TrimPattern.FLOW);
+		addBannerPattern(unique, 2, ItemBannerPattern.Type.FLOW);
 		if (ModBlocks.HEAVY_CORE.isEnabled()) {
 			add(unique, ModBlocks.HEAVY_CORE.newItemStack(), 1, 1, 1);
 		}

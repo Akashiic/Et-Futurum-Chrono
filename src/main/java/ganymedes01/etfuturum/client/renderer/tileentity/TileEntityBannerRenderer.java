@@ -25,7 +25,10 @@ public class TileEntityBannerRenderer extends TileEntitySpecialRenderer {
 	private static final ResourceLocation BASE_TEXTURE = new ResourceLocation("textures/entity/banner_base.png");
 	private final ModelBanner bannerModel = new ModelBanner();
 
-	private ResourceLocation getTexture(TileEntityBanner banner) {
+	/**
+	 * @return The texture with all patterns, or null
+	 */
+	public static ResourceLocation getTexture(TileEntityBanner banner) {
 		String s = banner.getPatternResourceLocation();
 
 		if (s.isEmpty())

@@ -15,4 +15,7 @@ public class GUIIDs {
 	public static final int CRAFTER = 10;
 	public static final int LLAMA = 11;
 	public static final int NAUTILUS = 12;
+	public static final int STONECUTTER = 13;
+	public static final int CARTOGRAPHY_TABLE = 14;
+	public static final int LOOM = 15;
 }

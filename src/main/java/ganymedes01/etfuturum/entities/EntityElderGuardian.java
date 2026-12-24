@@ -2,7 +2,10 @@ package ganymedes01.etfuturum.entities;
 
 import ganymedes01.etfuturum.EtFuturum;
 import ganymedes01.etfuturum.ModBlocks;
+import ganymedes01.etfuturum.ModItems;
+import ganymedes01.etfuturum.items.ItemSmithingTemplate;
 import ganymedes01.etfuturum.network.ElderGuardianCurseMessage;
+import ganymedes01.etfuturum.trim.TrimPattern;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
@@ -26,6 +29,7 @@ public class EntityElderGuardian extends EntityGuardian {
 	private static final int CURSE_AMPLIFIER = 2;
 	private static final int HOME_RADIUS = 16;
 	private static final int WET_SPONGE = 1;
+	private static final int TEMPLATE_CHANCE = 5;
 
 	public EntityElderGuardian(World world) {
 		super(world);
@@ -97,6 +101,9 @@ public class EntityElderGuardian extends EntityGuardian {
 		super.dropFewItems(hitByPlayer, looting);
 		if (hitByPlayer && ModBlocks.SPONGE.isEnabled()) {
 			entityDropItem(new ItemStack(ModBlocks.SPONGE.get(), 1, WET_SPONGE), 0);
+		}
+		if (ModItems.SMITHING_TEMPLATE.isEnabled() && rand.nextInt(TEMPLATE_CHANCE) == 0) {
+			entityDropItem(ItemSmithingTemplate.newStack(TrimPattern.TIDE, 1), 0);
 		}
 	}
 
