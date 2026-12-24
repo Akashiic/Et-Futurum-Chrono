@@ -138,8 +138,24 @@ public final class CompatWater {
 			CompatLiquidLogged.fillWater(world, x, y, z);
 		}
 		if (ModsList.NEOSTATES.isLoaded() && hasWaterlogging()) {
-			CompatNeoStates.fillWater(world, x, y, z);
+			CompatNeoStates.setWater(world, x, y, z, true);
 		}
+	}
+
+	/**
+	 * Takes the water out of the block at this position, the block stays.
+	 *
+	 * @return If there was water in it
+	 */
+	public static boolean removeWater(World world, int x, int y, int z) {
+		boolean removed = false;
+		if (ModsList.LIQUIDLOGGED.isLoaded()) {
+			removed = CompatLiquidLogged.removeWater(world, x, y, z);
+		}
+		if (ModsList.NEOSTATES.isLoaded()) {
+			removed |= CompatNeoStates.setWater(world, x, y, z, false);
+		}
+		return removed;
 	}
 
 	/**

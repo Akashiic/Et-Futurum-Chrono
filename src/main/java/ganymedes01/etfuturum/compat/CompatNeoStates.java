@@ -104,12 +104,15 @@ final class CompatNeoStates {
 		}
 	}
 
-	static void fillWater(World world, int x, int y, int z) {
+	/**
+	 * @return If anything has changed
+	 */
+	static boolean setWater(World world, int x, int y, int z, boolean water) {
 		if (SET_WATERLOGGED == null) {
-			return;
+			return false;
 		}
 		try {
-			boolean changed = (boolean) SET_WATERLOGGED.invokeExact(world, x, y, z, true);
+			return (boolean) SET_WATERLOGGED.invokeExact(world, x, y, z, water);
 		} catch (Throwable t) {
 			throw new IllegalStateException(t);
 		}
