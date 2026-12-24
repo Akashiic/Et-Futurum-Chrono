@@ -1310,6 +1310,7 @@ death.attack.stonecutter.player=%2$s pushed %1$s into a live saw blade
 
 # Banners
 item.banner.black.name=Black Banner
+item.banner.ominous.name=Ominous Banner
 item.banner.red.name=Red Banner
 item.banner.green.name=Green Banner
 item.banner.brown.name=Brown Banner
@@ -2866,6 +2867,7 @@ subtitle.entity.sniffer.sniffing=Sniffer sniffs
 entity.etfuturum.strider.name=Strider
 item.etfuturum.warped_fungus_on_a_stick.name=Warped Fungus on a Stick
 entity.etfuturum.hoglin.name=Hoglin
+entity.etfuturum.vindicator.name=Vindicator
 entity.etfuturum.zoglin.name=Zoglin
 entity.etfuturum.happy_ghast.name=Happy Ghast
 item.etfuturum.white_harness.name=White Harness

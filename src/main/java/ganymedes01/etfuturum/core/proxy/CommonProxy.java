@@ -77,6 +77,7 @@ import ganymedes01.etfuturum.entities.EntityTippedArrow;
 import ganymedes01.etfuturum.entities.EntityTropicalFish;
 import ganymedes01.etfuturum.entities.EntityTurtle;
 import ganymedes01.etfuturum.entities.EntityZoglin;
+import ganymedes01.etfuturum.entities.EntityVindicator;
 import ganymedes01.etfuturum.entities.EntityZombieVillager;
 import ganymedes01.etfuturum.entities.ModEntityList;
 import ganymedes01.etfuturum.inventory.ContainerAnvil;
@@ -530,6 +531,10 @@ public class CommonProxy implements IGuiHandler {
 			} else if (ConfigEntities.hoglinWastesSpawnWeight > 0) {
 				EntityRegistry.addSpawn(EntityHoglin.class, ConfigEntities.hoglinWastesSpawnWeight, 1, 2, EnumCreatureType.monster, BiomeGenBase.hell);
 			}
+		}
+
+		if (ConfigEntities.enableVindicators) {
+			ModEntityList.registerEntity(EntityVindicator.class, "vindicator", 70, EtFuturum.instance, 80, 3, true, 0x959B9B, 0x275E61);
 		}
 
 		//make magmas slightly more common, hopefully.

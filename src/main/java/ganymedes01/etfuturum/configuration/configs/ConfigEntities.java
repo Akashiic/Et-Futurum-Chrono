@@ -42,6 +42,9 @@ public class ConfigEntities extends ConfigBase {
 	public static boolean enableHoglins;
 	public static int hoglinSpawnWeight;
 	public static int hoglinWastesSpawnWeight;
+	public static boolean enableVindicators;
+	/** If there is any mob that villagers have to run from. */
+	public static boolean hasRaiders;
 	public static boolean needsModernTextures;
 
 	static final String catHostile = "hostile";
@@ -100,6 +103,7 @@ public class ConfigEntities extends ConfigBase {
 		enableCreakings = getBoolean("enableCreakings", catHostile, true, "Creaking hearts spawn them at night, they only move while nobody looks at them.");
 		enablePhantoms = getBoolean("enablePhantoms", catHostile, true, "Also enables phantom membranes and the potion of slow falling. They spawn at night above players who have not slept for three days, unless the gamerule doInsomnia is false.");
 		enableBogged = getBoolean("enableBogged", catHostile, true, "Skeletons with mushrooms and poisonous arrows, which spawn in swamps");
+		enableVindicators = getBoolean("enableVindicators", catHostile, true, "Illagers that attack players, villagers and iron golems with an axe. They don't spawn by themselves, only from spawn eggs, spawners, commands and structures of other mods.");
 		enableStray = getBoolean("enableStrays", catHostile, true, "Tundra skeleton variant");
 		enableShulker = getBoolean("enableShulker", catHostile, true, "Shell-lurking mobs from the End.");
 		enableVillagerZombies = getBoolean("enableZombieVillager", catHostile, true, "");
@@ -114,7 +118,8 @@ public class ConfigEntities extends ConfigBase {
 		enableNetherEndermen = getBoolean("enableNetherEndermen", catMisc, true, "Allow endermen to rarely spawn in the Nether");
 		enableSquidInk = getBoolean("enableSquidInk", catMisc, true, "Squid now produce a cloud of floating black ink particles when attacked.");
 
-		needsModernTextures = enablePandas || enablePolarBears || enableTurtles || enableFrogs || enableFish || enableSniffers || enableHappyGhasts || enableCreakings || enableStriders || enableHoglins || enablePhantoms || enableBogged || enableStray || enableHusk;
+		hasRaiders = enableVindicators;
+		needsModernTextures = enablePandas || enablePolarBears || enableTurtles || enableFrogs || enableFish || enableSniffers || enableHappyGhasts || enableCreakings || enableStriders || enableHoglins || enablePhantoms || enableBogged || enableStray || enableHusk || hasRaiders;
 	}
 
 }

@@ -69,9 +69,11 @@ import ganymedes01.etfuturum.entities.EntityShulker;
 import ganymedes01.etfuturum.entities.EntityStray;
 import ganymedes01.etfuturum.entities.EntityTippedArrow;
 import ganymedes01.etfuturum.entities.EntityTippedArrowSkeleton;
+import ganymedes01.etfuturum.entities.EntityRaider;
 import ganymedes01.etfuturum.entities.EntityZombieVillager;
 import ganymedes01.etfuturum.entities.LavaSpawner;
 import ganymedes01.etfuturum.entities.MobConversion;
+import ganymedes01.etfuturum.entities.ai.EntityAICustomAvoidEntity;
 import ganymedes01.etfuturum.entities.ai.EntityAIOpenCustomDoor;
 import ganymedes01.etfuturum.gamerule.DoWeatherCycle;
 import ganymedes01.etfuturum.gamerule.PlayersSleepingPercentage;
@@ -1740,6 +1742,12 @@ public class ServerEventHandler {
 					villager.tasks.addTask(entry.priority, new EntityAIOpenCustomDoor(villager, true));
 					break;
 				}
+			}
+			if (ConfigEntities.hasRaiders) {
+				villager.tasks.addTask(1, new EntityAICustomAvoidEntity(villager, EntityRaider.class, 15, 0.6D, 0.6D, raider -> {
+					float range = ((EntityRaider) raider).getFearRange();
+					return villager.getDistanceSqToEntity(raider) < range * range;
+				}));
 			}
 		} else if (!event.world.isRemote && ModBlocks.CONCRETE_POWDER.isEnabled()
 				&& event.entity instanceof EntityFallingBlock && ((EntityFallingBlock) event.entity).field_145811_e/*blockObj*/ == ModBlocks.CONCRETE_POWDER.get()) {

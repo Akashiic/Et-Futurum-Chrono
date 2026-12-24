@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.blocks.itemblocks;
 
+import ganymedes01.etfuturum.entities.OminousBanner;
 import ganymedes01.etfuturum.lib.EnumColor;
 import ganymedes01.etfuturum.recipes.ModRecipes;
 import ganymedes01.etfuturum.tileentities.TileEntityBanner;
@@ -9,6 +10,7 @@ import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.Item;
+import net.minecraft.item.EnumRarity;
 import net.minecraft.item.ItemBlock;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
@@ -90,11 +92,22 @@ public class ItemBlockBanner extends ItemBlock {
 
 	@Override
 	public String getItemStackDisplayName(ItemStack stack) {
+		if (OminousBanner.isOminous(stack)) {
+			return StatCollector.translateToLocal("item.banner.ominous.name");
+		}
 		return StatCollector.translateToLocal("item.banner." + ModRecipes.dye_names[getBaseColor(stack).getDamage()] + ".name");
 	}
 
 	@Override
+	public EnumRarity getRarity(ItemStack stack) {
+		return OminousBanner.isOminous(stack) ? EnumRarity.uncommon : super.getRarity(stack);
+	}
+
+	@Override
 	public void addInformation(ItemStack stack, EntityPlayer playerIn, List<String> tooltip, boolean advanced) {
+		if (OminousBanner.isOminous(stack)) {
+			return;
+		}
 		NBTTagCompound nbttagcompound = getSubTag(stack, "BlockEntityTag", false);
 
 		if (nbttagcompound != null && nbttagcompound.hasKey("Patterns")) {
