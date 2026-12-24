@@ -24,8 +24,10 @@ final class ModernTextureImage {
 	/** Color 1.7.10 uses for the gaps of most of its opaque leaves. */
 	private static final int LEAVES_GAP_COLOR = 0xFF2C2C2C;
 
-	/** Size of the sign texture before and after signs became blocks with a normal model. */
-	private static final int OLD_SIGN_WIDTH = 64;
+	/** Width of the textures with an old layout. They are half as high. */
+	private static final int OLD_WIDTH = 64;
+	private static final int MOB_WIDTH = 64;
+	/** Width of the sign texture after signs became blocks with a normal model. */
 	private static final int NEW_SIGN_WIDTH = 32;
 	/** Parts of the sign texture, as x and y in the new layout, x and y in the old layout, width and height. */
 	private static final int[][] SIGN_PARTS = {
@@ -33,6 +35,20 @@ final class ModernTextureImage {
 			{0, 0, 2, 0, 24, 2}, {0, 28, 26, 0, 24, 2}, {24, 16, 0, 2, 2, 12}, {0, 2, 2, 2, 24, 12}, {24, 2, 26, 2, 2, 12}, {0, 16, 28, 2, 24, 12},
 			//Stick: top, bottom, west, front, east, back
 			{28, 0, 2, 14, 2, 2}, {28, 30, 4, 14, 2, 2}, {30, 16, 0, 16, 2, 14}, {28, 0, 2, 16, 2, 14}, {30, 0, 4, 16, 2, 14}, {28, 16, 6, 16, 2, 14}
+	};
+
+	/** Same, for the mooshroom: the snout became a box, its front goes back to the face. The rest did not move. */
+	private static final int[][] MOOSHROOM_PARTS = {{0, 0, 0, 0, 64, 32}, {2, 34, 7, 11, 6, 3}};
+
+	/** Same, for the magma cube. Each of its 8 slices has its own place now, they were over each other. */
+	private static final int[][] MAGMA_CUBE_PARTS = {
+			//Bottom of the lowest slice, top of the highest one and of the two that have their own place
+			{48, 27, 16, 7, 8, 8}, {8, 0, 8, 0, 8, 8}, {8, 18, 32, 10, 16, 8}, {8, 27, 32, 19, 16, 8},
+			//Sides, from the highest slice to the lowest one
+			{0, 8, 0, 8, 32, 1}, {0, 17, 0, 9, 32, 1}, {0, 26, 24, 18, 32, 1}, {0, 35, 24, 27, 32, 1},
+			{32, 8, 0, 12, 32, 1}, {32, 17, 0, 13, 32, 1}, {32, 26, 0, 14, 32, 1}, {32, 35, 0, 15, 32, 1},
+			//Inside
+			{24, 40, 0, 16, 16, 8}
 	};
 
 	private ModernTextureImage() {
@@ -184,9 +200,24 @@ final class ModernTextureImage {
 	 * Signs became blocks with a normal model, so their texture has a new layout. Rearranges it to the layout {@link net.minecraft.client.model.ModelSign} uses.
 	 */
 	static BufferedImage toOldSignLayout(BufferedImage image) {
-		int scale = Math.max(1, image.getWidth() / NEW_SIGN_WIDTH);
-		BufferedImage result = new BufferedImage(OLD_SIGN_WIDTH * scale, OLD_SIGN_WIDTH / 2 * scale, BufferedImage.TYPE_INT_ARGB);
-		for (int[] part : SIGN_PARTS) {
+		return rearrange(image, NEW_SIGN_WIDTH, SIGN_PARTS);
+	}
+
+	static BufferedImage toOldMooshroomLayout(BufferedImage image) {
+		return rearrange(image, MOB_WIDTH, MOOSHROOM_PARTS);
+	}
+
+	static BufferedImage toOldMagmaCubeLayout(BufferedImage image) {
+		return rearrange(image, MOB_WIDTH, MAGMA_CUBE_PARTS);
+	}
+
+	/**
+	 * Moves the parts of an image to an old texture of 64x32.
+	 */
+	private static BufferedImage rearrange(BufferedImage image, int newWidth, int[][] parts) {
+		int scale = Math.max(1, image.getWidth() / newWidth);
+		BufferedImage result = new BufferedImage(OLD_WIDTH * scale, OLD_WIDTH / 2 * scale, BufferedImage.TYPE_INT_ARGB);
+		for (int[] part : parts) {
 			for (int y = 0; y < part[5] * scale; y++) {
 				for (int x = 0; x < part[4] * scale; x++) {
 					result.setRGB(part[2] * scale + x, part[3] * scale + y, image.getRGB(part[0] * scale + x, part[1] * scale + y));
@@ -194,6 +225,15 @@ final class ModernTextureImage {
 			}
 		}
 		return result;
+	}
+
+	/**
+	 * Puts an image in a part of another one, instead of what was there.
+	 */
+	static void replaceAt(BufferedImage base, BufferedImage image, int x, int y) {
+		int width = image.getWidth();
+		int height = image.getHeight();
+		base.setRGB(x, y, width, height, image.getRGB(0, 0, width, height, null, 0, width), 0, width);
 	}
 
 	static void drawOver(BufferedImage base, BufferedImage image) {

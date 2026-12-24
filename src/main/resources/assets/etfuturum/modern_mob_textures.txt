@@ -1,0 +1,58 @@
+# Textures of mobs that are replaced with the ones of a newer Minecraft version (Reference.MODERN_TEXTURES_VERSION).
+# Read by ModernBlockTexturesResourcePack, in the format explained in modern_block_textures.txt. Names are relative to textures.
+#
+# Only for mobs whose model still fits the new texture. These don't, so they keep the old one: bat, horses, villagers and zombie villagers.
+# Those that did not change (creeper, enderman, silverfish and the eyes and armor drawn over mobs) are not listed. Cows, pigs, chickens
+# and zombified piglins have their own renderers, see mob_textures.txt. More adaptations are used here:
+#   mooshroom_layout   put the parts where the 1.7.10 model has them
+#   magma_cube_layout  same
+
+entity/blaze = entity/blaze/blaze
+entity/cat/black = entity/cat/cat_black
+entity/cat/ocelot = entity/cat/ocelot
+entity/cat/red = entity/cat/cat_red
+entity/cat/siamese = entity/cat/cat_siamese
+entity/cow/brown_mooshroom = entity/cow/mooshroom_brown mooshroom_layout
+entity/cow/mooshroom = entity/cow/mooshroom_red mooshroom_layout
+entity/enderdragon/dragon = entity/enderdragon/dragon
+entity/enderdragon/dragon_exploding = entity/enderdragon/dragon_exploding
+entity/ghast/ghast = entity/ghast/ghast
+entity/ghast/ghast_shooting = entity/ghast/ghast_shooting
+entity/iron_golem = entity/iron_golem/iron_golem
+entity/sheep/sheep = entity/sheep/sheep
+entity/sheep/sheep_fur = entity/sheep/sheep_wool
+entity/skeleton/skeleton = entity/skeleton/skeleton
+entity/skeleton/wither_skeleton = entity/skeleton/wither_skeleton
+entity/slime/magmacube = entity/slime/magmacube magma_cube_layout
+entity/slime/slime = entity/slime/slime
+entity/snowman = entity/snow_golem/snow_golem
+entity/spider/cave_spider = entity/spider/cave_spider
+entity/spider/spider = entity/spider/spider
+entity/squid = entity/squid/squid
+entity/witch = entity/witch/witch
+entity/wither/wither = entity/wither/wither
+entity/wither/wither_invulnerable = entity/wither/wither_invulnerable
+entity/wolf/wolf = entity/wolf/wolf
+entity/wolf/wolf_angry = entity/wolf/wolf_angry
+entity/wolf/wolf_collar = entity/wolf/wolf_collar
+entity/wolf/wolf_tame = entity/wolf/wolf_tame
+entity/zombie/zombie = entity/zombie/zombie
+
+# Shulkers, and their boxes
+entity/shulker/shulker = entity/shulker/shulker
+entity/shulker/shulker_white = entity/shulker/shulker_white
+entity/shulker/shulker_orange = entity/shulker/shulker_orange
+entity/shulker/shulker_magenta = entity/shulker/shulker_magenta
+entity/shulker/shulker_light_blue = entity/shulker/shulker_light_blue
+entity/shulker/shulker_yellow = entity/shulker/shulker_yellow
+entity/shulker/shulker_lime = entity/shulker/shulker_lime
+entity/shulker/shulker_pink = entity/shulker/shulker_pink
+entity/shulker/shulker_gray = entity/shulker/shulker_gray
+entity/shulker/shulker_light_gray = entity/shulker/shulker_light_gray
+entity/shulker/shulker_cyan = entity/shulker/shulker_cyan
+entity/shulker/shulker_purple = entity/shulker/shulker_purple
+entity/shulker/shulker_blue = entity/shulker/shulker_blue
+entity/shulker/shulker_brown = entity/shulker/shulker_brown
+entity/shulker/shulker_green = entity/shulker/shulker_green
+entity/shulker/shulker_red = entity/shulker/shulker_red
+entity/shulker/shulker_black = entity/shulker/shulker_black

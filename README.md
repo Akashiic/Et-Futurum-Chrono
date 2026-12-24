@@ -37,11 +37,13 @@ the game closes while loading with `Invalid id ... maximum id range exceeded`.
 It uses MCLib's AssetDirector module to download assets from Mojang's servers.
 Check [its wiki page](https://github.com/makamys/MCLib/wiki/AssetDirector) for more information.
 
-The vanilla block and item textures are replaced with the ones of Minecraft 26.4.1. They are not in the mod: the first time the game
-is opened, AssetDirector downloads that version from Mojang (about 42 MB). Which texture replaces which is listed in
-[modern_block_textures.txt](src/main/resources/assets/etfuturum/modern_block_textures.txt) and
-[modern_item_textures.txt](src/main/resources/assets/etfuturum/modern_item_textures.txt). Resource packs still go over
-them, and `enableNewTextures` in `config/etfuturum/functions.cfg` turns them off.
+The vanilla textures of blocks, items, mobs and effect icons are replaced with the ones of Minecraft 26.4.1. They are not in the
+mod: the first time the game is opened, AssetDirector downloads that version from Mojang (about 42 MB). Which texture replaces
+which is listed in [modern_block_textures.txt](src/main/resources/assets/etfuturum/modern_block_textures.txt),
+[modern_item_textures.txt](src/main/resources/assets/etfuturum/modern_item_textures.txt),
+[modern_mob_textures.txt](src/main/resources/assets/etfuturum/modern_mob_textures.txt) and
+[modern_effect_icons.txt](src/main/resources/assets/etfuturum/modern_effect_icons.txt). Resource packs still go over them, and
+`enableNewTextures` in `config/etfuturum/functions.cfg` turns them off.
 
 The textures of the blocks added by this fork come from the same download, and are listed in
 [new_block_textures.txt](src/main/resources/assets/etfuturum/new_block_textures.txt).
