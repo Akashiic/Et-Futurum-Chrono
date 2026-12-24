@@ -1,152 +1,68 @@
 package ganymedes01.etfuturum.client.model;
 
-import ganymedes01.etfuturum.client.OpenGLHelper;
+import ganymedes01.etfuturum.client.animation.AnimatedPart;
+import ganymedes01.etfuturum.client.animation.KeyframeAnimation;
 import ganymedes01.etfuturum.entities.EntityRabbit;
-import net.minecraft.client.model.ModelBase;
-import net.minecraft.client.model.ModelRenderer;
-import net.minecraft.entity.Entity;
-import net.minecraft.entity.EntityLivingBase;
-import net.minecraft.util.MathHelper;
 
-public class ModelRabbit extends ModelBase {
+import java.util.Map;
 
-	protected ModelRenderer rabbitLeftFoot, rabbitRightFoot;
-	protected ModelRenderer rabbitLeftThigh, rabbitRightThigh;
-	protected ModelRenderer rabbitBody, rabbitTail;
-	protected ModelRenderer rabbitLeftArm, rabbitRightArm;
-	protected ModelRenderer rabbitHead, rabbitRightEar, rabbitLeftEar, rabbitNose;
-	private float jumpRotation = 0.0F;
+public class ModelRabbit extends AnimatedModel<EntityRabbit> {
 
-	public ModelRabbit() {
-		setTextureOffset("head.main", 0, 0);
-		setTextureOffset("head.nose", 0, 24);
-		setTextureOffset("head.ear1", 0, 10);
-		setTextureOffset("head.ear2", 6, 10);
-		rabbitLeftFoot = new ModelRenderer(this, 26, 24);
-		rabbitLeftFoot.addBox(-1.0F, 5.5F, -3.7F, 2, 1, 7);
-		rabbitLeftFoot.setRotationPoint(3.0F, 17.5F, 3.7F);
-		rabbitLeftFoot.mirror = true;
-		setRotationOffset(rabbitLeftFoot, 0.0F, 0.0F, 0.0F);
-		rabbitRightFoot = new ModelRenderer(this, 8, 24);
-		rabbitRightFoot.addBox(-1.0F, 5.5F, -3.7F, 2, 1, 7);
-		rabbitRightFoot.setRotationPoint(-3.0F, 17.5F, 3.7F);
-		rabbitRightFoot.mirror = true;
-		setRotationOffset(rabbitRightFoot, 0.0F, 0.0F, 0.0F);
-		rabbitLeftThigh = new ModelRenderer(this, 30, 15);
-		rabbitLeftThigh.addBox(-1.0F, 0.0F, 0.0F, 2, 4, 5);
-		rabbitLeftThigh.setRotationPoint(3.0F, 17.5F, 3.7F);
-		rabbitLeftThigh.mirror = true;
-		setRotationOffset(rabbitLeftThigh, -0.34906584F, 0.0F, 0.0F);
-		rabbitRightThigh = new ModelRenderer(this, 16, 15);
-		rabbitRightThigh.addBox(-1.0F, 0.0F, 0.0F, 2, 4, 5);
-		rabbitRightThigh.setRotationPoint(-3.0F, 17.5F, 3.7F);
-		rabbitRightThigh.mirror = true;
-		setRotationOffset(rabbitRightThigh, -0.34906584F, 0.0F, 0.0F);
-		rabbitBody = new ModelRenderer(this, 0, 0);
-		rabbitBody.addBox(-3.0F, -2.0F, -10.0F, 6, 5, 10);
-		rabbitBody.setRotationPoint(0.0F, 19.0F, 8.0F);
-		rabbitBody.mirror = true;
-		setRotationOffset(rabbitBody, -0.34906584F, 0.0F, 0.0F);
-		rabbitLeftArm = new ModelRenderer(this, 8, 15);
-		rabbitLeftArm.addBox(-1.0F, 0.0F, -1.0F, 2, 7, 2);
-		rabbitLeftArm.setRotationPoint(3.0F, 17.0F, -1.0F);
-		rabbitLeftArm.mirror = true;
-		setRotationOffset(rabbitLeftArm, -0.17453292F, 0.0F, 0.0F);
-		rabbitRightArm = new ModelRenderer(this, 0, 15);
-		rabbitRightArm.addBox(-1.0F, 0.0F, -1.0F, 2, 7, 2);
-		rabbitRightArm.setRotationPoint(-3.0F, 17.0F, -1.0F);
-		rabbitRightArm.mirror = true;
-		setRotationOffset(rabbitRightArm, -0.17453292F, 0.0F, 0.0F);
-		rabbitHead = new ModelRenderer(this, 32, 0);
-		rabbitHead.addBox(-2.5F, -4.0F, -5.0F, 5, 4, 5);
-		rabbitHead.setRotationPoint(0.0F, 16.0F, -1.0F);
-		rabbitHead.mirror = true;
-		setRotationOffset(rabbitHead, 0.0F, 0.0F, 0.0F);
-		rabbitRightEar = new ModelRenderer(this, 52, 0);
-		rabbitRightEar.addBox(-2.5F, -9.0F, -1.0F, 2, 5, 1);
-		rabbitRightEar.setRotationPoint(0.0F, 16.0F, -1.0F);
-		rabbitRightEar.mirror = true;
-		setRotationOffset(rabbitRightEar, 0.0F, -0.2617994F, 0.0F);
-		rabbitLeftEar = new ModelRenderer(this, 58, 0);
-		rabbitLeftEar.addBox(0.5F, -9.0F, -1.0F, 2, 5, 1);
-		rabbitLeftEar.setRotationPoint(0.0F, 16.0F, -1.0F);
-		rabbitLeftEar.mirror = true;
-		setRotationOffset(rabbitLeftEar, 0.0F, 0.2617994F, 0.0F);
-		rabbitTail = new ModelRenderer(this, 52, 6);
-		rabbitTail.addBox(-1.5F, -1.5F, 0.0F, 3, 3, 2);
-		rabbitTail.setRotationPoint(0.0F, 20.0F, 7.0F);
-		rabbitTail.mirror = true;
-		setRotationOffset(rabbitTail, -0.3490659F, 0.0F, 0.0F);
-		rabbitNose = new ModelRenderer(this, 32, 9);
-		rabbitNose.addBox(-0.5F, -2.5F, -5.5F, 1, 1, 1);
-		rabbitNose.setRotationPoint(0.0F, 16.0F, -1.0F);
-		rabbitNose.mirror = true;
-		setRotationOffset(rabbitNose, 0.0F, 0.0F, 0.0F);
+	private static final Map<String, KeyframeAnimation> ANIMATIONS = KeyframeAnimation.load("rabbit");
+	private static final float PI = (float) Math.PI;
+
+	private final KeyframeAnimation hop;
+	private final KeyframeAnimation headTilt;
+
+	private ModelRabbit(int textureSize, String prefix) {
+		super(textureSize, textureSize);
+		hop = ANIMATIONS.get(prefix + "hop");
+		headTilt = ANIMATIONS.get(prefix + "idle_head_tilt");
 	}
 
-	private void setRotationOffset(ModelRenderer p_178691_1_, float p_178691_2_, float p_178691_3_, float p_178691_4_) {
-		p_178691_1_.rotateAngleX = p_178691_2_;
-		p_178691_1_.rotateAngleY = p_178691_3_;
-		p_178691_1_.rotateAngleZ = p_178691_4_;
+	public static ModelRabbit createAdult() {
+		ModelRabbit model = new ModelRabbit(64, "");
+		AnimatedPart root = model.root;
+		AnimatedPart body = root.child("body", 0, 23, 4, -PI / 8).box(0, 0, -4, -6, -9, 8, 6, 10);
+		body.child("tail", 0, -4.9916F, 0.0125F).box(20, 16, -2, -3.0084F, -1.0125F, 4, 4, 4);
+		AnimatedPart head = body.child("head", 0, -5.2929F, -8.1213F, PI / 8).box(0, 16, -2.5F, -3, -4, 5, 5, 5);
+		head.child("left_ear", 1.5F, -3.7071F, -0.8787F).box(32, 0, -1, -4.2929F, -0.1213F, 2, 5, 1);
+		head.child("right_ear", -1.5F, -3.7071F, -0.8787F).box(26, 0, -1, -4.2929F, -0.1213F, 2, 5, 1);
+		AnimatedPart frontLegs = body.child("frontlegs", 0, -1.5349F, -6.3108F);
+		frontLegs.child("right_front_leg", -2, 1.9239F, 0.3827F, PI / 8).box(36, 18, -0.9F, -1, -0.9F, 2, 4, 2);
+		frontLegs.child("left_front_leg", 2, 1.9239F, 0.4827F, PI / 8).box(44, 18, -1, -1, -1, 2, 4, 2);
+		AnimatedPart backLegs = root.child("backlegs", 0, 23, 4);
+		backLegs.child("right_hind_leg", -3, 0.5F, 0).child("right_haunch", 0, -0.5F, 0, 0, PI / 8, 0).box(20, 24, -1, 0, -5, 2, 1, 6);
+		backLegs.child("left_hind_leg", 3, 0.5F, 0).child("left_haunch", 0, -0.5F, 0, 0, -PI / 8, 0).box(36, 24, -1, 0, -5, 2, 1, 6);
+		return model;
+	}
+
+	public static ModelRabbit createBaby() {
+		ModelRabbit model = new ModelRabbit(32, "baby_");
+		AnimatedPart root = model.root;
+		AnimatedPart body = root.child("body", 0, 23, 1.6F);
+		body.child("body_cube", 0, -2, -1.6F, -PI / 6).box(0, 8, -2, -2, -3, 4, 3, 6);
+		body.child("tail", 0, -2.2F, 2).child("tail_cube", -0.1F, 0, 0, -PI / 6).box(0, 21, -1.4F, -2.0268F, -1.0177F, 3, 3, 3);
+		AnimatedPart head = body.child("head", 0, -5, -2.6F).box(0, 0, -2.5F, -3, -3, 5, 4, 4);
+		head.child("right_ear", -1.5F, -3.5F, -0.5F).box(18, 0, -1, -3.5F, -0.5F, 2, 4, 1);
+		head.child("left_ear", 1.5F, -3.5F, -0.5F).box(24, 0, -1, -3.5F, -0.5F, 2, 4, 1);
+		AnimatedPart frontLegs = body.child("frontlegs", 0, -2.5F, -2.6F);
+		frontLegs.child("left_front_leg", 1, 1, -0.5F, PI / 8).child("left_front_leg_cube", 0, 1, 0, -PI / 8).box(18, 8, -0.5F, -1.5F, -0.5F, 1, 3, 1);
+		frontLegs.child("right_front_leg", -1, 1, -0.5F, PI / 8).child("right_front_leg_cube", 0, 1, 0, -PI / 8).box(14, 8, -0.5F, -1.5F, -0.5F, 1, 3, 1);
+		AnimatedPart backLegs = root.child("backlegs", 0, 23, 2);
+		backLegs.child("left_hind_leg", 1.5F, 0.5F, 0.5F, 0, PI, 0).child("left_haunch", 1, 0, 0.5F, 0, -PI / 4, 0).box(10, 17, -2, -0.5F, 0, 2, 1, 3);
+		backLegs.child("right_hind_leg", -1.5F, 0.5F, 0.5F, 0, PI, 0).child("right_haunch", 0.5F, 0, -0.9F, 0, PI / 4, 0).box(0, 17, -2, -0.5F, 0, 2, 1, 3);
+		return model;
 	}
 
 	@Override
-	public void render(Entity entityIn, float p_78088_2_, float p_78088_3_, float p_78088_4_, float p_78088_5_, float p_78088_6_, float scale) {
-		setRotationAngles(p_78088_2_, p_78088_3_, p_78088_4_, p_78088_5_, p_78088_6_, scale, entityIn);
-
-		if (isChild) {
-			float f6 = 2.0F;
-			OpenGLHelper.pushMatrix();
-			OpenGLHelper.translate(0.0F, 5.0F * scale, 2.0F * scale);
-			rabbitHead.render(scale);
-			rabbitLeftEar.render(scale);
-			rabbitRightEar.render(scale);
-			rabbitNose.render(scale);
-			OpenGLHelper.popMatrix();
-			OpenGLHelper.pushMatrix();
-			OpenGLHelper.scale(1.0F / f6, 1.0F / f6, 1.0F / f6);
-			OpenGLHelper.translate(0.0F, 24.0F * scale, 0.0F);
-			rabbitLeftFoot.render(scale);
-			rabbitRightFoot.render(scale);
-			rabbitLeftThigh.render(scale);
-			rabbitRightThigh.render(scale);
-			rabbitBody.render(scale);
-			rabbitLeftArm.render(scale);
-			rabbitRightArm.render(scale);
-			rabbitTail.render(scale);
-			OpenGLHelper.popMatrix();
-		} else {
-			rabbitLeftFoot.render(scale);
-			rabbitRightFoot.render(scale);
-			rabbitLeftThigh.render(scale);
-			rabbitRightThigh.render(scale);
-			rabbitBody.render(scale);
-			rabbitLeftArm.render(scale);
-			rabbitRightArm.render(scale);
-			rabbitHead.render(scale);
-			rabbitRightEar.render(scale);
-			rabbitLeftEar.render(scale);
-			rabbitTail.render(scale);
-			rabbitNose.render(scale);
+	protected void animate(EntityRabbit rabbit, float limbSwing, float limbSwingAmount, float age, float headYaw, float headPitch) {
+		if (!rabbit.headTiltAnimation.isStarted()) {
+			AnimatedPart head = root.get("head");
+			head.rotateAngleX = headPitch * RADIANS;
+			head.rotateAngleY = headYaw * RADIANS;
 		}
-	}
-
-	@Override
-	public void setRotationAngles(float p_78087_1_, float p_78087_2_, float p_78087_3_, float p_78087_4_, float p_78087_5_, float p_78087_6_, Entity p_78087_7_) {
-		float f6 = p_78087_3_ - p_78087_7_.ticksExisted;
-		EntityRabbit entityrabbit = (EntityRabbit) p_78087_7_;
-		rabbitNose.rotateAngleX = rabbitHead.rotateAngleX = rabbitRightEar.rotateAngleX = rabbitLeftEar.rotateAngleX = p_78087_5_ * 0.017453292F;
-		rabbitNose.rotateAngleY = rabbitHead.rotateAngleY = p_78087_4_ * 0.017453292F;
-		rabbitRightEar.rotateAngleY = rabbitNose.rotateAngleY - 0.2617994F;
-		rabbitLeftEar.rotateAngleY = rabbitNose.rotateAngleY + 0.2617994F;
-		jumpRotation = MathHelper.sin(entityrabbit.getJumpCompletion(f6) * (float) Math.PI);
-		rabbitLeftThigh.rotateAngleX = rabbitRightThigh.rotateAngleX = (jumpRotation * 50.0F - 21.0F) * 0.017453292F;
-		rabbitLeftFoot.rotateAngleX = rabbitRightFoot.rotateAngleX = jumpRotation * 50.0F * 0.017453292F;
-		rabbitLeftArm.rotateAngleX = rabbitRightArm.rotateAngleX = (jumpRotation * -40.0F - 11.0F) * 0.017453292F;
-	}
-
-
-	@Override
-	public void setLivingAnimations(EntityLivingBase p_78086_1_, float p_78086_2_, float p_78086_3_, float p_78086_4_) {
+		hop.apply(root, rabbit.hopAnimation, age);
+		headTilt.apply(root, rabbit.headTiltAnimation, age);
 	}
 }

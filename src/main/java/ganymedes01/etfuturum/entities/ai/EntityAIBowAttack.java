@@ -6,12 +6,14 @@ import net.minecraft.entity.IRangedAttackMob;
 import net.minecraft.entity.ai.EntityAIBase;
 import net.minecraft.item.ItemBow;
 
+import java.util.function.IntSupplier;
+
 /**
  * Walks sideways around the target while it shoots, as in newer versions. The mob needs an {@link ExtendedEntityMoveHelper}.
  */
 public class EntityAIBowAttack<T extends EntityCreature & IRangedAttackMob> extends EntityAIBase {
 
-	private static final int DRAW_TIME = 20;
+	public static final int DRAW_TIME = 20;
 	private static final int PATH_INTERVAL = 10;
 	private static final int AIM_TIME = 20;
 	private static final int MEMORY = 60;
@@ -21,7 +23,7 @@ public class EntityAIBowAttack<T extends EntityCreature & IRangedAttackMob> exte
 
 	private final T mob;
 	private final double speed;
-	private final int interval;
+	private final IntSupplier restTime;
 	private final float rangeSq;
 	/** For how long it has seen the target, or negative if it has not. */
 	private int sightTicks;
@@ -34,10 +36,17 @@ public class EntityAIBowAttack<T extends EntityCreature & IRangedAttackMob> exte
 	private boolean strafesLeft;
 	private boolean strafesBack;
 
-	public EntityAIBowAttack(T mob, double speed, int interval, float range) {
+	public EntityAIBowAttack(T mob, double speed, int restTime, float range) {
+		this(mob, speed, () -> restTime, range);
+	}
+
+	/**
+	 * @param restTime The ticks after a shot before it draws the bow again
+	 */
+	public EntityAIBowAttack(T mob, double speed, IntSupplier restTime, float range) {
 		this.mob = mob;
 		this.speed = speed;
-		this.interval = interval;
+		this.restTime = restTime;
 		rangeSq = range * range;
 		setMutexBits(3);
 	}
@@ -80,7 +89,7 @@ public class EntityAIBowAttack<T extends EntityCreature & IRangedAttackMob> exte
 				drawTicks = -1;
 			} else if (canSee && drawTicks >= DRAW_TIME) {
 				drawTicks = -1;
-				restTicks = interval;
+				restTicks = restTime.getAsInt();
 				mob.attackEntityWithRangedAttack(target, 1);
 			}
 		} else if (--restTicks <= 0 && sightTicks >= -MEMORY) {

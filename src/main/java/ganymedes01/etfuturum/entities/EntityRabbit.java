@@ -2,28 +2,28 @@ package ganymedes01.etfuturum.entities;
 
 import ganymedes01.etfuturum.ModItems;
 import ganymedes01.etfuturum.core.utils.helpers.BlockPos;
+import ganymedes01.etfuturum.entities.ai.EntityAICustomAvoidEntity;
 import ganymedes01.etfuturum.entities.ai.EntityAIMoveToBlock;
+import ganymedes01.etfuturum.entities.ai.EntityAITemptWith;
+import ganymedes01.etfuturum.entities.ai.ExtendedEntityMoveHelper;
 import ganymedes01.etfuturum.lib.Reference;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockCarrot;
+import net.minecraft.block.material.Material;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityAgeable;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.IEntityLivingData;
 import net.minecraft.entity.SharedMonsterAttributes;
-
 import net.minecraft.entity.ai.EntityAIAttackOnCollide;
-import net.minecraft.entity.ai.EntityAIAvoidEntity;
 import net.minecraft.entity.ai.EntityAIHurtByTarget;
 import net.minecraft.entity.ai.EntityAIMate;
 import net.minecraft.entity.ai.EntityAINearestAttackableTarget;
 import net.minecraft.entity.ai.EntityAIPanic;
 import net.minecraft.entity.ai.EntityAISwimming;
-import net.minecraft.entity.ai.EntityAITempt;
 import net.minecraft.entity.ai.EntityAIWander;
 import net.minecraft.entity.ai.EntityAIWatchClosest;
 import net.minecraft.entity.ai.EntityJumpHelper;
-import net.minecraft.entity.ai.EntityMoveHelper;
 import net.minecraft.entity.monster.EntityMob;
 import net.minecraft.entity.passive.EntityAnimal;
 import net.minecraft.entity.passive.EntityWolf;
@@ -56,79 +56,118 @@ public class EntityRabbit extends EntityAnimal {
 	private static final int KILLER_ARMOR = 8;
 	private static final double LEAP_RANGE = 4;
 	private static final int BIOME_COLOR_CHANCE = 20;
+	private static final double STROLL_SPEED = 0.6D;
+	private static final double FLEE_SPEED = 2.2D;
+	private static final double SWIM_SPEED = 1.5D;
+	private static final float VANILLA_JUMP = 0.42F;
+	private static final float SLOW_JUMP = 0.2F;
+	private static final float FAST_JUMP = 0.3F;
+	private static final float CLIMBING_JUMP = 0.5F;
+	private static final double STANDING_JUMP_PUSH = 0.1D;
+	private static final int JUMP_DURATION = 15;
+	private static final int JUMP_DELAY = 10;
+	private static final int FLEEING_JUMP_DELAY = 3;
+	private static final float SAFE_FALL = 3;
+	private static final int CARROT_DELAY = 40;
+	private static final int IDLE_ANIMATION_DELAY = 180;
 
+	/** Only used on the client. */
+	public final AnimationTimer hopAnimation = new AnimationTimer();
+	/** Only used on the client. */
+	public final AnimationTimer headTiltAnimation = new AnimationTimer();
+
+	private final RabbitMoveHelper rabbitMoveHelper;
+	private final RabbitJumpHelper rabbitJumpHelper;
 	private boolean hasKillerTasks;
-	private int jumpTicks = 0;
-	private int jumpDuration = 0;
-	boolean field_175536_bo = false;
-	private boolean wasOnGround = false;
-	private int currentMoveTypeDuration = 0;
-	private EntityRabbit.EnumMoveType moveType;
-	int carrotTicks;
+	private int hopTicks;
+	private int hopDuration;
+	private int hopDelay;
+	private boolean wasOnGround;
+	private int carrotTicks;
+	private int idleAnimationDelay;
 
 	public EntityRabbit(World world) {
 		super(world);
-		moveType = EntityRabbit.EnumMoveType.HOP;
-		carrotTicks = 0;
-		setSize(0.4F, 0.5F);
-		jumpHelper = new EntityRabbit.RabbitJumpHelper(this);
-		moveHelper = new EntityRabbit.RabbitMoveHelper();
+		setSize(0.49F, 0.6F);
+		jumpHelper = rabbitJumpHelper = new RabbitJumpHelper();
+		moveHelper = rabbitMoveHelper = new RabbitMoveHelper();
+		idleAnimationDelay = pickIdleAnimationDelay();
 		getNavigator().setAvoidsWater(true);
-		//        navigator.func_179678_a(2.5F);
-		tasks.addTask(0, new EntityAISwimming(this));
-		tasks.addTask(1, new EntityRabbit.AIPanic(1.33D));
+		tasks.addTask(1, new EntityAISwimming(this));
+		tasks.addTask(1, new AIPanic());
 		tasks.addTask(2, new EntityAIMate(this, 0.8D));
-		tasks.addTask(3, new EntityAITempt(this, 1.0D, Items.carrot, false));
-		tasks.addTask(5, new EntityRabbit.AIRaidFarm());
-		tasks.addTask(5, new EntityAIWander(this, 0.6D));
+		tasks.addTask(3, new EntityAITemptWith(this, 1.0D, this::isBreedingItem));
+		tasks.addTask(4, new AIFlee(EntityPlayer.class, 8));
+		tasks.addTask(4, new AIFlee(EntityWolf.class, 10));
+		tasks.addTask(4, new AIFlee(EntityMob.class, 4));
+		tasks.addTask(5, new AIRaidFarm());
+		tasks.addTask(6, new EntityAIWander(this, STROLL_SPEED));
 		tasks.addTask(11, new EntityAIWatchClosest(this, EntityPlayer.class, 10.0F));
-		tasks.addTask(4, new AIFlee(EntityWolf.class, 16.0F, 1.33D));
-		tasks.addTask(4, new AIFlee(EntityPlayer.class, 16.0F, 0.8D));
-		tasks.addTask(4, new AIFlee(EntityMob.class, 4.0F, 1.33D));
-		setMovementSpeed(0.0D);
+		setMovementSpeed(0);
 	}
 
 	@Override
-	public EntityMoveHelper getMoveHelper() {
-		return super.getMoveHelper();
+	public void setScaleForAge(boolean child) {
+		setSize(child ? 0.24F : 0.49F, child ? 0.4F : 0.6F);
+		setScale(1);
 	}
 
 	@Override
-	public EntityJumpHelper getJumpHelper() {
-		return super.getJumpHelper();
+	public float getEyeHeight() {
+		return isChild() ? 0.39F : 0.59F;
 	}
 
-	public void setMoveType(EntityRabbit.EnumMoveType type) {
-		moveType = type;
+	private void setMovementSpeed(double speed) {
+		getNavigator().setSpeed(speed);
+		rabbitMoveHelper.setMoveTo(rabbitMoveHelper.getX(), rabbitMoveHelper.getY(), rabbitMoveHelper.getZ(), speed);
 	}
 
-	public float getJumpCompletion(float p_175521_1_) {
-		return jumpDuration == 0 ? 0.0F : (jumpTicks + p_175521_1_) / jumpDuration;
-	}
-
-	public void setMovementSpeed(double newSpeed) {
-		getNavigator().setSpeed(newSpeed);
-		getMoveHelper().setMoveTo(getMoveHelper().posX, getMoveHelper().posY, getMoveHelper().posZ, newSpeed);
-	}
-
-	public void setJumping(boolean jump, EntityRabbit.EnumMoveType moveTypeIn) {
-		super.setJumping(jump);
-
-		if (!jump) {
-			if (moveType == EntityRabbit.EnumMoveType.ATTACK)
-				moveType = EntityRabbit.EnumMoveType.HOP;
-		} else {
-			setMovementSpeed(1.5D * moveTypeIn.getSpeed());
+	@Override
+	public void setJumping(boolean jumping) {
+		super.setJumping(jumping);
+		if (jumping) {
 			playSound(getJumpingSound(), getSoundVolume(), ((rand.nextFloat() - rand.nextFloat()) * 0.2F + 1.0F) * 0.8F);
 		}
-
-		field_175536_bo = jump;
 	}
 
-	public void doMovementAction(EntityRabbit.EnumMoveType movetype) {
-		setJumping(true, movetype);
-		jumpDuration = movetype.func_180073_d();
-		jumpTicks = 0;
+	private void startHop() {
+		setJumping(true);
+		hopDuration = JUMP_DURATION;
+		hopTicks = 0;
+	}
+
+	private float getJumpPower() {
+		if (isCollidedHorizontally || isJumping && rabbitMoveHelper.getY() > posY + 0.5D) {
+			return CLIMBING_JUMP;
+		}
+		Vec3 next = getNextPathPosition();
+		if (next != null && next.yCoord > posY + 0.5D) {
+			return CLIMBING_JUMP;
+		}
+		return rabbitMoveHelper.getSpeed() <= STROLL_SPEED ? SLOW_JUMP : FAST_JUMP;
+	}
+
+	private Vec3 getNextPathPosition() {
+		PathEntity path = getNavigator().getPath();
+		return path == null || path.isFinished() ? null : path.getPosition(this);
+	}
+
+	@Override
+	protected void jump() {
+		super.jump();
+		motionY += getJumpPower() - VANILLA_JUMP;
+		if (rabbitMoveHelper.getSpeed() > 0 && motionX * motionX + motionZ * motionZ < 0.01D) {
+			// A push forwards and up, as it would hop on the spot from a standstill
+			double up = isChild() ? 0.5D : 1.5D;
+			double push = STANDING_JUMP_PUSH / Math.sqrt(up * up + 1);
+			float yaw = rotationYaw * (float) Math.PI / 180;
+			motionX -= MathHelper.sin(yaw) * push;
+			motionY += up * push;
+			motionZ += MathHelper.cos(yaw) * push;
+		}
+		if (!worldObj.isRemote) {
+			worldObj.setEntityState(this, (byte) 1);
+		}
 	}
 
 	@Override
@@ -139,8 +178,10 @@ public class EntityRabbit extends EntityAnimal {
 
 	@Override
 	public IEntityLivingData onSpawnWithEgg(IEntityLivingData livingdata) {
-		setRabbitType(getTypeForBiome());
-		return super.onSpawnWithEgg(livingdata);
+		super.onSpawnWithEgg(livingdata);
+		RabbitGroup group = livingdata instanceof RabbitGroup rabbits ? rabbits : new RabbitGroup(getTypeForBiome());
+		setRabbitType(group.type);
+		return AgeableGroupData.join(this, group, 1);
 	}
 
 	private int getTypeForBiome() {
@@ -150,16 +191,10 @@ public class EntityRabbit extends EntityAnimal {
 			return RabbitTypes.GOLD.ordinal();
 		}
 		if (types.contains(BiomeDictionary.Type.SNOWY)) {
-			return (rand.nextBoolean() ? RabbitTypes.WHITE : RabbitTypes.WHITE_SPLOTCHED).ordinal();
+			return (rand.nextInt(100) < 80 ? RabbitTypes.WHITE : RabbitTypes.WHITE_SPLOTCHED).ordinal();
 		}
-		if (types.contains(BiomeDictionary.Type.PLAINS) || types.contains(BiomeDictionary.Type.FOREST)) {
-			return switch (rand.nextInt(3)) {
-				case 0 -> RabbitTypes.BLACK.ordinal();
-				case 1 -> RabbitTypes.BROWN.ordinal();
-				default -> RabbitTypes.SALT.ordinal();
-			};
-		}
-		return rand.nextInt(RabbitTypes.values().length);
+		int random = rand.nextInt(100);
+		return (random < 50 ? RabbitTypes.BROWN : random < 90 ? RabbitTypes.SALT : RabbitTypes.BLACK).ordinal();
 	}
 
 	@Override
@@ -168,104 +203,107 @@ public class EntityRabbit extends EntityAnimal {
 	}
 
 	@Override
-	public void updateAITasks() {
-		super.updateAITasks();
-
-		if (getMoveHelper().getSpeed() > 0.8D)
-			setMoveType(EntityRabbit.EnumMoveType.SPRINT);
-		else if (moveType != EntityRabbit.EnumMoveType.ATTACK)
-			setMoveType(EntityRabbit.EnumMoveType.HOP);
-
-		if (currentMoveTypeDuration > 0)
-			currentMoveTypeDuration--;
-
-		if (carrotTicks > 0) {
-			carrotTicks -= rand.nextInt(3);
-
-			if (carrotTicks < 0)
-				carrotTicks = 0;
+	protected void updateAITick() {
+		super.updateAITick();
+		if (hopDelay > 0) {
+			hopDelay--;
 		}
-
+		if (carrotTicks > 0) {
+			carrotTicks = Math.max(0, carrotTicks - rand.nextInt(3));
+		}
 		if (onGround) {
 			if (!wasOnGround) {
-				setJumping(false, EntityRabbit.EnumMoveType.NONE);
-				checkLandingDelay();
+				setJumping(false);
+				hopDelay = rabbitMoveHelper.getSpeed() < FLEE_SPEED ? JUMP_DELAY : FLEEING_JUMP_DELAY;
 			}
-
-			if (isKiller() && currentMoveTypeDuration == 0) {
+			if (isKiller() && hopDelay == 0) {
 				leapAtTarget();
 			}
-
-			EntityJumpHelper jumpHelper = getJumpHelper();
-
-			if (jumpHelper instanceof RabbitJumpHelper rabbitJumpHelper) {
-				if (!rabbitJumpHelper.getIsJumping()) {
-					if (!getNavigator().noPath() && currentMoveTypeDuration == 0) {
-						PathEntity pathentity = getNavigator().getPath();
-						Vec3 vec3 = Vec3.createVectorHelper(getMoveHelper().posX, getMoveHelper().posY, getMoveHelper().posZ);
-
-						if (pathentity != null && pathentity.getCurrentPathIndex() < pathentity.getCurrentPathLength())
-							vec3 = pathentity.getPosition(this);
-
-						calculateRotationYaw(vec3.xCoord, vec3.zCoord);
-						doMovementAction(moveType);
-					}
-				} else if (!rabbitJumpHelper.canJump()) {
-					enableJumpControl();
+			if (!rabbitJumpHelper.wantsToJump() && rabbitMoveHelper.isUpdating() && hopDelay == 0) {
+				Vec3 next = getNextPathPosition();
+				if (next != null) {
+					face(next.xCoord, next.zCoord);
+				} else {
+					face(rabbitMoveHelper.getX(), rabbitMoveHelper.getZ());
 				}
+				startHop();
 			}
 		}
-
 		wasOnGround = onGround;
 	}
 
 	private void leapAtTarget() {
 		EntityLivingBase target = getAttackTarget();
 		if (target != null && getDistanceSqToEntity(target) < LEAP_RANGE * LEAP_RANGE) {
-			calculateRotationYaw(target.posX, target.posZ);
-			getMoveHelper().setMoveTo(target.posX, target.posY, target.posZ, getMoveHelper().getSpeed());
-			doMovementAction(EnumMoveType.ATTACK);
+			face(target.posX, target.posZ);
+			rabbitMoveHelper.setMoveTo(target.posX, target.posY, target.posZ, rabbitMoveHelper.getSpeed());
+			startHop();
 			wasOnGround = true;
 		}
 	}
 
-	private void calculateRotationYaw(double p_175533_1_, double p_175533_3_) {
-		rotationYaw = (float) (Math.atan2(p_175533_3_ - posZ, p_175533_1_ - posX) * 180.0D / Math.PI) - 90.0F;
-	}
-
-	private void enableJumpControl() {
-		if (getJumpHelper() instanceof RabbitJumpHelper rabbitJumpHelper) {
-			rabbitJumpHelper.setCanJump(true);
-		}
-	}
-
-	private void disableJumpControl() {
-		if (getJumpHelper() instanceof RabbitJumpHelper rabbitJumpHelper) {
-			rabbitJumpHelper.setCanJump(false);
-		}
-	}
-
-	private void updateMoveTypeDuration() {
-		currentMoveTypeDuration = getMoveTypeDuration();
-	}
-
-	private void checkLandingDelay() {
-		updateMoveTypeDuration();
-		disableJumpControl();
+	private void face(double x, double z) {
+		rotationYaw = (float) (Math.atan2(z - posZ, x - posX) * 180.0D / Math.PI) - 90.0F;
 	}
 
 	@Override
 	public void onLivingUpdate() {
+		if (worldObj.isRemote) {
+			updateAnimations();
+		}
 		super.onLivingUpdate();
+		if (hopTicks != hopDuration) {
+			hopTicks++;
+		} else if (hopDuration != 0) {
+			hopTicks = 0;
+			hopDuration = 0;
+			setJumping(false);
+		}
+	}
 
-		if (jumpTicks != jumpDuration) {
-			if (jumpTicks == 0 && !worldObj.isRemote)
-				worldObj.setEntityState(this, (byte) 1);
+	/**
+	 * The check shrinks the bounding box by 0.4 at each end, which leaves nothing of an animal this low, so it would sink as soon as
+	 * it got near the surface. Shrinking by a third of the height instead keeps the splash and the current.
+	 */
+	@Override
+	public boolean handleWaterMovement() {
+		double extra = Math.max(0, 0.4D - height / 3);
+		boundingBox.minY -= extra;
+		boundingBox.maxY += extra;
+		boolean touching = super.handleWaterMovement();
+		boundingBox.minY += extra;
+		boundingBox.maxY -= extra;
+		return touching;
+	}
 
-			jumpTicks++;
-		} else if (jumpDuration != 0) {
-			jumpTicks = 0;
-			jumpDuration = 0;
+	/**
+	 * Rabbits are too light to trample farmland.
+	 */
+	@Override
+	protected void updateFallState(double motion, boolean landed) {
+		if (landed && fallDistance <= SAFE_FALL && worldObj.getBlock(MathHelper.floor_double(posX), MathHelper.floor_double(boundingBox.minY - 0.2D), MathHelper.floor_double(posZ)) == Blocks.farmland) {
+			fallDistance = 0;
+		}
+		super.updateFallState(motion, landed);
+	}
+
+	private int pickIdleAnimationDelay() {
+		return IDLE_ANIMATION_DELAY + rand.nextInt(40);
+	}
+
+	private void updateAnimations() {
+		if (getLeashed()) {
+			headTiltAnimation.stop();
+		}
+		if (idleAnimationDelay <= 0 && !getLeashed()) {
+			idleAnimationDelay = pickIdleAnimationDelay();
+			headTiltAnimation.start(ticksExisted);
+		} else if (hopTicks > 0) {
+			hopAnimation.startIfStopped(ticksExisted);
+			headTiltAnimation.stop();
+		} else {
+			idleAnimationDelay--;
+			hopAnimation.stop();
 		}
 	}
 
@@ -391,34 +429,27 @@ public class EntityRabbit extends EntityAnimal {
 		return baby;
 	}
 
-	boolean isCarrotEaten() {
-		return carrotTicks == 0;
-	}
-
-	protected int getMoveTypeDuration() {
-		return moveType.getDuration();
-	}
-
-	protected void createRunningParticles() {
-		//        int i = MathHelper.floor_double(posX);
-		//        int j = MathHelper.floor_double(posY - 0.20000000298023224D);
-		//        int k = MathHelper.floor_double(posZ);
-		//        BlockPos blockpos = new BlockPos(i, j, k);
-		//        IBlockState iblockstate = worldObj.getBlockState(blockpos);
-		//        Block block = iblockstate.getBlock();
-		//
-		//        if (block.getRenderType() != -1)
-		//            worldObj.spawnParticle(EnumParticleTypes.BLOCK_CRACK, posX + (rand.nextFloat() - 0.5D) * width, this.getEntityBoundingBox().minY + 0.1D, posZ + (rand.nextFloat() - 0.5D) * width, -motionX * 4.0D, 1.5D, -motionZ * 4.0D, new int[] { Block.getStateId(iblockstate) });
+	private void spawnHopParticle() {
+		int x = MathHelper.floor_double(posX);
+		int y = MathHelper.floor_double(boundingBox.minY - 0.2D);
+		int z = MathHelper.floor_double(posZ);
+		Block block = worldObj.getBlock(x, y, z);
+		if (block.getMaterial() != Material.air) {
+			worldObj.spawnParticle("blockcrack_" + Block.getIdFromBlock(block) + "_" + worldObj.getBlockMetadata(x, y, z),
+					posX + (rand.nextFloat() - 0.5D) * width, boundingBox.minY + 0.1D, posZ + (rand.nextFloat() - 0.5D) * width,
+					motionX * -4, 1.5D, motionZ * -4);
+		}
 	}
 
 	@Override
 	public void handleHealthUpdate(byte id) {
 		if (id == 1) {
-			createRunningParticles();
-			jumpDuration = 10;
-			jumpTicks = 0;
-		} else
+			spawnHopParticle();
+			hopDuration = JUMP_DURATION;
+			hopTicks = 0;
+		} else {
 			super.handleHealthUpdate(id);
+		}
 	}
 
 	class AIEvilAttack extends EntityAIAttackOnCollide {
@@ -433,10 +464,10 @@ public class EntityRabbit extends EntityAnimal {
 		}
 	}
 
-	class AIFlee extends EntityAIAvoidEntity {
+	class AIFlee extends EntityAICustomAvoidEntity {
 
-		public AIFlee(Class<? extends Entity> type, float distance, double farSpeed) {
-			super(EntityRabbit.this, type, distance, farSpeed, 1.33D);
+		public AIFlee(Class<? extends Entity> type, float distance) {
+			super(EntityRabbit.this, type, distance, FLEE_SPEED, FLEE_SPEED, entity -> !(entity instanceof EntityPlayer player && player.capabilities.isCreativeMode));
 		}
 
 		@Override
@@ -447,146 +478,104 @@ public class EntityRabbit extends EntityAnimal {
 
 	class AIPanic extends EntityAIPanic {
 
-		private final double speed;
-		private final EntityRabbit theEntity = EntityRabbit.this;
-
-		public AIPanic(double speed) {
-			super(EntityRabbit.this, speed);
-			this.speed = speed;
+		public AIPanic() {
+			super(EntityRabbit.this, FLEE_SPEED);
 		}
 
 		@Override
 		public void updateTask() {
 			super.updateTask();
-			theEntity.setMovementSpeed(speed);
+			setMovementSpeed(FLEE_SPEED);
 		}
 	}
 
-	enum EnumMoveType {
-		NONE(0.0F, 0.0F, 30, 1),
-		HOP(0.8F, 0.2F, 20, 10),
-		STEP(1.0F, 0.45F, 14, 14),
-		SPRINT(1.75F, 0.4F, 1, 8),
-		ATTACK(2.0F, 0.7F, 7, 8);
-		private final float speed;
-		private final float field_180077_g;
-		private final int duration;
-		private final int field_180085_i;
+	class RabbitJumpHelper extends EntityJumpHelper {
 
-		EnumMoveType(float typeSpeed, float p_i45866_4_, int typeDuration, int p_i45866_6_) {
-			speed = typeSpeed;
-			field_180077_g = p_i45866_4_;
-			duration = typeDuration;
-			field_180085_i = p_i45866_6_;
+		private boolean requested;
+
+		public RabbitJumpHelper() {
+			super(EntityRabbit.this);
 		}
 
-		public float getSpeed() {
-			return speed;
+		public boolean wantsToJump() {
+			return requested;
 		}
 
-		public float func_180074_b() {
-			return field_180077_g;
-		}
-
-		public int getDuration() {
-			return duration;
-		}
-
-		public int func_180073_d() {
-			return field_180085_i;
-		}
-	}
-
-	public class RabbitJumpHelper extends EntityJumpHelper {
-
-		private final EntityRabbit theEntity;
-		private boolean field_180068_d = false;
-
-		public RabbitJumpHelper(EntityRabbit rabbit) {
-			super(rabbit);
-			theEntity = rabbit;
-		}
-
-		public boolean getIsJumping() {
-			return isJumping;
-		}
-
-		public boolean canJump() {
-			return field_180068_d;
-		}
-
-		public void setCanJump(boolean p_180066_1_) {
-			field_180068_d = p_180066_1_;
+		@Override
+		public void setJumping() {
+			requested = true;
 		}
 
 		@Override
 		public void doJump() {
-			if (isJumping) {
-				theEntity.doMovementAction(EntityRabbit.EnumMoveType.STEP);
-				isJumping = false;
+			if (requested) {
+				startHop();
+				requested = false;
 			}
 		}
 	}
 
-	class RabbitMoveHelper extends EntityMoveHelper {
+	/**
+	 * It only moves while it hops, and stands still between two hops.
+	 */
+	class RabbitMoveHelper extends ExtendedEntityMoveHelper {
 
-		private final EntityRabbit theEntity = EntityRabbit.this;
-		private double posX;
-		private double posY;
-		private double posZ;
+		private double hopSpeed;
 
 		public RabbitMoveHelper() {
 			super(EntityRabbit.this);
 		}
 
 		@Override
-		public void setMoveTo(double p_75642_1_, double p_75642_3_, double p_75642_5_, double p_75642_7_) {
-			super.setMoveTo(p_75642_1_, p_75642_3_, p_75642_5_, p_75642_7_);
-			posX = p_75642_1_;
-			posY = p_75642_3_;
-			posZ = p_75642_5_;
-		}
-
-		public double getX() {
-			return posX;
-		}
-
-		public double getY() {
-			return posY;
-		}
-
-		public double getZ() {
-			return posZ;
+		public void setMoveTo(double x, double y, double z, double speed) {
+			if (isInWater()) {
+				speed = SWIM_SPEED;
+			}
+			boolean jumping = action == Action.JUMPING;
+			super.setMoveTo(x, y, z, speed);
+			if (jumping) {
+				action = Action.JUMPING;
+			}
+			if (speed > 0) {
+				hopSpeed = speed;
+			}
 		}
 
 		@Override
 		public void onUpdateMoveHelper() {
-			if (theEntity.onGround && !field_175536_bo)
-				theEntity.setMovementSpeed(0.0D);
-
+			if (onGround && !isJumping && !rabbitJumpHelper.wantsToJump()) {
+				setMovementSpeed(0);
+			} else if (isUpdating() || action == Action.JUMPING) {
+				setMovementSpeed(hopSpeed);
+			}
 			super.onUpdateMoveHelper();
 		}
 	}
 
+	/**
+	 * Takes one stage of growth from ripe carrots.
+	 */
 	class AIRaidFarm extends EntityAIMoveToBlock {
 
 		private boolean wantsToRaid;
-		private boolean canRaid = false;
+		private boolean canRaid;
 
 		public AIRaidFarm() {
-			super(EntityRabbit.this, 0.699999988079071D, 16);
+			super(EntityRabbit.this, 0.7D, 16);
 		}
 
 		@Override
 		public boolean shouldExecute() {
 			if (runDelay <= 0) {
-				if (!worldObj.getGameRules().getGameRuleBooleanValue("mobGriefing"))
+				if (!worldObj.getGameRules().getGameRuleBooleanValue("mobGriefing")) {
 					return false;
-
+				}
 				canRaid = false;
-				wantsToRaid = isCarrotEaten();
+				wantsToRaid = carrotTicks <= 0;
+			} else {
+				// This is only called every third tick
+				runDelay = Math.max(1, runDelay - 2);
 			}
-
 			return super.shouldExecute();
 		}
 
@@ -596,38 +585,56 @@ public class EntityRabbit extends EntityAnimal {
 		}
 
 		@Override
+		protected boolean isAtDestination() {
+			return getDistanceSq(destinationBlock.getX() + 0.5D, destinationBlock.getY() + 1.5D, destinationBlock.getZ() + 0.5D) < 1;
+		}
+
+		@Override
 		public void updateTask() {
 			super.updateTask();
 			getLookHelper().setLookPosition(destinationBlock.getX() + 0.5D, destinationBlock.getY() + 1, destinationBlock.getZ() + 0.5D, 10.0F, getVerticalFaceSpeed());
-
 			if (getIsAboveDestination()) {
-				World world = worldObj;
-				BlockPos blockpos = destinationBlock.up();
-				Block block = world.getBlock(blockpos.getX(), blockpos.getY(), blockpos.getZ());
-				int meta = world.getBlockMetadata(blockpos.getX(), blockpos.getY(), blockpos.getZ());
-
-				if (canRaid && block instanceof BlockCarrot && meta >= 7) {
-					world.func_147480_a/*breakBlock*/(blockpos.getX(), blockpos.getY(), blockpos.getZ(), false);
-					carrotTicks = 100;
+				if (canRaid) {
+					eatCarrot(destinationBlock.getX(), destinationBlock.getY() + 1, destinationBlock.getZ());
 				}
-
 				canRaid = false;
 				runDelay = 10;
 			}
 		}
 
+		private void eatCarrot(int x, int y, int z) {
+			Block block = worldObj.getBlock(x, y, z);
+			if (!(block instanceof BlockCarrot)) {
+				return;
+			}
+			int age = worldObj.getBlockMetadata(x, y, z);
+			if (age == 0) {
+				worldObj.func_147480_a/*breakBlock*/(x, y, z, true);
+			} else {
+				worldObj.setBlockMetadataWithNotify(x, y, z, age - 1, 2);
+				worldObj.playAuxSFX(2001, x, y, z, Block.getIdFromBlock(block) + (age << 12));
+			}
+			carrotTicks = CARROT_DELAY;
+		}
+
 		@Override
 		protected boolean shouldMoveTo(World world, BlockPos pos) {
-			pos = pos.up();
-			Block block = world.getBlock(pos.getX(), pos.getY(), pos.getZ());
-			int meta = world.getBlockMetadata(pos.getX(), pos.getY(), pos.getZ());
-
-			if (block instanceof BlockCarrot && meta >= 7 && wantsToRaid && !canRaid) {
+			// Ends the task as soon as it is on its way. It eats if it is still there when it looks for carrots the next time, so it does not empty a farm at once
+			if (wantsToRaid && !canRaid && world.getBlock(pos.getX(), pos.getY() + 1, pos.getZ()) instanceof BlockCarrot && world.getBlockMetadata(pos.getX(), pos.getY() + 1, pos.getZ()) >= 7) {
 				canRaid = true;
 				return true;
 			}
-
 			return false;
+		}
+	}
+
+	private static class RabbitGroup extends AgeableGroupData {
+
+		private final int type;
+
+		private RabbitGroup(int type) {
+			super(1);
+			this.type = type;
 		}
 	}
 

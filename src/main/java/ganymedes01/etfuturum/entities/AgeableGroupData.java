@@ -13,7 +13,7 @@ public class AgeableGroupData implements IEntityLivingData {
 	private final float babyChance;
 	private int size;
 
-	private AgeableGroupData(float babyChance) {
+	protected AgeableGroupData(float babyChance) {
 		this.babyChance = babyChance;
 	}
 

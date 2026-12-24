@@ -51,7 +51,7 @@ public class EntityParched extends EntityTippedArrowSkeleton {
 	}
 
 	@Override
-	protected int getShotInterval() {
+	public int getShotInterval() {
 		return worldObj.difficultySetting == EnumDifficulty.HARD ? HARD_SHOT_INTERVAL : SHOT_INTERVAL;
 	}
 

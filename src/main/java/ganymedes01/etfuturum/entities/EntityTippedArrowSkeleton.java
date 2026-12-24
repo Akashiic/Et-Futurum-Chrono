@@ -41,7 +41,7 @@ public abstract class EntityTippedArrowSkeleton extends EntitySkeleton {
 	/**
 	 * @return The ticks between two shots, or 0 to shoot like other skeletons
 	 */
-	protected int getShotInterval() {
+	public int getShotInterval() {
 		return 0;
 	}
 
