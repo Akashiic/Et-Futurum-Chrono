@@ -7,6 +7,7 @@ import ganymedes01.etfuturum.compat.ExternalContent;
 import ganymedes01.etfuturum.configuration.configs.ConfigBlocksItems;
 import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
 import ganymedes01.etfuturum.items.ItemNewBoat;
+import ganymedes01.etfuturum.leash.BoatLeash;
 import ganymedes01.etfuturum.lib.Reference;
 import ganymedes01.etfuturum.network.BoatMoveMessage;
 import net.minecraft.block.Block;
@@ -87,6 +88,7 @@ public class EntityNewBoat extends Entity {
 	private EntityNewBoatSeat seat;
 	private EntityNewBoatSeat seatToSpawn;
 	private String entityName;
+	private BoatLeash leash;
 
 	protected String resourceDomain = "minecraft";
 	protected ResourceLocation resourceLocation;
@@ -141,6 +143,17 @@ public class EntityNewBoat extends Entity {
 		for (int i = 0; i < DATA_ID_PADDLE.length; ++i) {
 			dataWatcher.addObject(DATA_ID_PADDLE[i], (byte) 0);
 		}
+		getLeash().init();
+	}
+
+	/**
+	 * Created here because the data is needed before the fields of this class are set.
+	 */
+	public BoatLeash getLeash() {
+		if (leash == null) {
+			leash = new BoatLeash(this);
+		}
+		return leash;
 	}
 
 	/**
@@ -312,6 +325,7 @@ public class EntityNewBoat extends Entity {
 			riddenByEntity.ridingEntity = null;
 		}
 		super.setDead();
+		getLeash().onDeath();
 	}
 
 	/**
@@ -465,6 +479,7 @@ public class EntityNewBoat extends Entity {
 		this.prevPosZ = this.posZ;
 		super.onUpdate();
 		this.tickLerp();
+		getLeash().update();
 
 		boolean chunkMissing = this.isChunkMissingOnClient();
 
@@ -969,6 +984,7 @@ public class EntityNewBoat extends Entity {
 	 */
 	@Override
 	protected void readEntityFromNBT(NBTTagCompound compound) {
+		getLeash().readFromNBT(compound);
 		if (compound.hasKey("Type", 8)) {
 			this.setBoatType(compound.hasKey("Domain", 8) ? compound.getString("Domain") : "minecraft", compound.getString("Type"));
 		} else {
@@ -993,6 +1009,7 @@ public class EntityNewBoat extends Entity {
 	 */
 	@Override
 	protected void writeEntityToNBT(NBTTagCompound compound) {
+		getLeash().writeToNBT(compound);
 		compound.setString("Type", getBoatType());
 		compound.setString("Domain", resourceDomain);
 		if (hasSeat() && ConfigBlocksItems.newBoatPassengerSeat && shouldHaveSeat()) {

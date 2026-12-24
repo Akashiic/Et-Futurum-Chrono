@@ -162,6 +162,11 @@ public class ModRecipes {
 			GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(Items.iron_door, 3), "xx", "xx", "xx", 'x', "ingotIron"));
 		}
 
+		if (ConfigFunctions.enableModernLeads && !ModsList.GTNH.isLoaded()) {
+			removeFirstRecipeFor(Items.lead);
+			GameRegistry.addRecipe(new ItemStack(Items.lead, 2), "xx ", "xx ", "  x", 'x', Items.string);
+		}
+
 		if (ConfigBlocksItems.enableVanillaFences && !ModsList.GTNH.isLoaded()) {
 			removeFirstRecipeFor(Blocks.fence);
 			removeFirstRecipeFor(Blocks.nether_brick_fence);

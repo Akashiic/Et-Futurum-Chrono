@@ -46,6 +46,7 @@ import ganymedes01.etfuturum.client.sound.ModernSoundEvents;
 import ganymedes01.etfuturum.client.subtitle.ModernSubtitles;
 import ganymedes01.etfuturum.command.CommandFill;
 import ganymedes01.etfuturum.command.CommandLocate;
+import ganymedes01.etfuturum.command.ModernCommands;
 
 import ganymedes01.etfuturum.compat.CompatBaublesExpanded;
 import ganymedes01.etfuturum.compat.CompatMisc;
@@ -70,12 +71,15 @@ import ganymedes01.etfuturum.core.utils.IInitAction;
 import ganymedes01.etfuturum.core.utils.Logger;
 import ganymedes01.etfuturum.dispenser.DispenserBehaviourSulfurCube;
 import ganymedes01.etfuturum.dispenser.DispenserBehaviourWitherSpawning;
+import ganymedes01.etfuturum.dispenser.ModernDispenserUses;
 import ganymedes01.etfuturum.entities.EntityParrot;
 import ganymedes01.etfuturum.entities.ModEntityList;
 import ganymedes01.etfuturum.entities.PiglinItems;
 import ganymedes01.etfuturum.items.ItemWoodSign;
 import ganymedes01.etfuturum.lib.Reference;
 
+import ganymedes01.etfuturum.network.StopSoundHandler;
+import ganymedes01.etfuturum.network.StopSoundMessage;
 import ganymedes01.etfuturum.network.AnimalVariantHandler;
 import ganymedes01.etfuturum.network.AnimalVariantMessage;
 import ganymedes01.etfuturum.network.ArmourStandInteractHandler;
@@ -403,6 +407,7 @@ public class EtFuturum {
 		networkWrapper.registerMessage(ItemCooldownHandler.class, ItemCooldownMessage.class, 43, Side.CLIENT);
 		networkWrapper.registerMessage(BundleSelectHandler.class, BundleSelectMessage.class, 44, Side.SERVER);
 		networkWrapper.registerMessage(DeathPositionHandler.class, DeathPositionMessage.class, 45, Side.CLIENT);
+		networkWrapper.registerMessage(StopSoundHandler.class, StopSoundMessage.class, 46, Side.CLIENT);
 		networkWrapper.registerMessage(SpearHitHandler.class, SpearHitMessage.class, 42, Side.CLIENT);
 
 		if (!Reference.SNAPSHOT_BUILD && !Reference.DEV_ENVIRONMENT) {
@@ -576,6 +581,10 @@ public class EtFuturum {
 			if (item.isEnabled() && item.get() instanceof IInitAction) {
 				((IInitAction) item.get()).onLoadAction();
 			}
+		}
+
+		if (ConfigFunctions.enableModernDispensers) {
+			ModernDispenserUses.registerAll();
 		}
 
 		if (ConfigEntities.enableSulfurCubes) {
@@ -821,6 +830,9 @@ public class EtFuturum {
 	public void serverStarting(FMLServerStartingEvent event) {
 		if (ConfigFunctions.enableFillCommand) {
 			event.registerServerCommand(new CommandFill());
+		}
+		if (ConfigFunctions.enableModernCommands) {
+			ModernCommands.register(event);
 		}
 		if (CommandLocate.hasTargets()) {
 			event.registerServerCommand(new CommandLocate());
@@ -1410,7 +1422,7 @@ public class EtFuturum {
 				"block.note_block.trumpet_weathered", "block.pumpkin.carve", "entity.armor_stand.break", "entity.armor_stand.fall", "entity.armor_stand.hit",
 				"entity.armor_stand.place", "entity.donkey.eat", "entity.mooshroom.eat", "entity.mooshroom.suspicious_milk", "entity.mule.eat", "entity.player.hurt_freeze",
 				"entity.player.teleport", "entity.witch.throw", "entity.zombie_horse.eat", "event.mob_effect.bad_omen", "event.mob_effect.trial_omen", "item.armor.equip_copper",
-				"item.lead.break", "item.lead.tied", "item.lead.untied", "music_disc.bounce", "music_disc.flurry", "music_disc.relic");
+				"item.lead.break", "item.lead.tied", "item.lead.untied", "item.shears.snip", "music_disc.bounce", "music_disc.flurry", "music_disc.relic");
 
 		if (ConfigEntities.enablePolarBears) {
 			config.addModernSoundEvents("entity.polar_bear.ambient", "entity.polar_bear.ambient_baby", "entity.polar_bear.death", "entity.polar_bear.hurt",

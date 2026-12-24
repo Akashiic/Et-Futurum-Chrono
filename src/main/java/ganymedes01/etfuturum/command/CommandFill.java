@@ -1,85 +1,63 @@
 package ganymedes01.etfuturum.command;
 
 import net.minecraft.block.Block;
-import net.minecraft.command.CommandBase;
 import net.minecraft.command.CommandException;
 import net.minecraft.command.ICommandSender;
-import net.minecraft.command.WrongUsageException;
-import net.minecraft.entity.player.EntityPlayerMP;
-import net.minecraft.inventory.IInventory;
-import net.minecraft.tileentity.TileEntity;
-import net.minecraft.util.MathHelper;
+import net.minecraft.init.Blocks;
+import net.minecraft.util.ChunkCoordinates;
 import net.minecraft.world.World;
 
-public class CommandFill extends CommandBase {
-	@Override
-	public String getCommandName() {
-		return "fill";
-	}
+import java.util.Arrays;
 
-	@Override
-	public int getRequiredPermissionLevel() {
-		return 2;
-	}
+public class CommandFill extends ModernCommand {
 
-	@Override
-	public String getCommandUsage(ICommandSender sender) {
-		return "commands.etfuturum.fill.usage";
+	private static final String[] MODES = {"replace", "destroy", "keep", "hollow", "outline"};
+
+	public CommandFill() {
+		super("fill");
 	}
 
 	@Override
 	public void processCommand(ICommandSender sender, String[] args) {
-		if (args.length < 7) {
-			throw new WrongUsageException("commands.etfuturum.fill.usage");
+		checkLength(args, 7);
+		ChunkCoordinates a = parseBlockPosition(sender, args, 0);
+		ChunkCoordinates b = parseBlockPosition(sender, args, 3);
+		int fromX = Math.min(a.posX, b.posX);
+		int fromY = Math.min(a.posY, b.posY);
+		int fromZ = Math.min(a.posZ, b.posZ);
+		int toX = Math.max(a.posX, b.posX);
+		int toY = Math.max(a.posY, b.posY);
+		int toZ = Math.max(a.posZ, b.posZ);
+		Block block = getBlockByText(sender, args[6]);
+		int meta = args.length > 7 ? parseIntBounded(sender, args[7], 0, 15) : 0;
+		String mode = args.length > 8 ? args[8] : "";
+		if (!mode.isEmpty() && !Arrays.asList(MODES).contains(mode)) {
+			throw wrongUsage();
 		}
-		EntityPlayerMP entityplayermp = getCommandSenderAsPlayer(sender);
-		int i = 0;
-		int fromX = MathHelper.floor_double(func_110666_a/*clamp_coord*/(sender, entityplayermp.posX, args[i++]));
-		int fromY = MathHelper.floor_double(func_110665_a/*clamp_double*/(sender, entityplayermp.posY, args[i++], 0, 0));
-		int fromZ = MathHelper.floor_double(func_110666_a/*clamp_coord*/(sender, entityplayermp.posZ, args[i++]));
-		int toX = MathHelper.floor_double(func_110666_a/*clamp_coord*/(sender, entityplayermp.posX, args[i++]));
-		int toY = MathHelper.floor_double(func_110665_a/*clamp_double*/(sender, entityplayermp.posY, args[i++], 0, 0));
-		int toZ = MathHelper.floor_double(func_110666_a/*clamp_coord*/(sender, entityplayermp.posZ, args[i++]));
-		Block block = CommandBase.getBlockByText(sender, args[i++]);
-		int meta = 0;
-		if (i < args.length) {
-			meta = CommandBase.parseIntBounded(sender, args[i++], 0, 15);
-		}
-		/* TODO: Implement other fill modes */
-		if (toX < fromX) {
-			int tmp = toX;
-			toX = fromX;
-			fromX = tmp;
-		}
-		if (toY < fromY) {
-			int tmp = toY;
-			toY = fromY;
-			fromY = tmp;
-		}
-		if (toZ < fromZ) {
-			int tmp = toZ;
-			toZ = fromZ;
-			fromZ = tmp;
-		}
+		Block replaced = mode.equals("replace") && args.length > 9 ? getBlockByText(sender, args[9]) : null;
+		int replacedMeta = parseMeta(sender, args, 10);
 		World world = sender.getEntityWorld();
 		if (!world.checkChunksExist(fromX, fromY, fromZ, toX, toY, toZ)) {
-			throw new CommandException("commands.etfuturum.fill.outOfWorld");
+			throw new CommandException(getKey("outOfWorld"));
 		}
-		int volume = (toX - fromX + 1) * (toY - fromY + 1) * (toZ - fromZ + 1);
+		int count = 0;
 		for (int z = fromZ; z <= toZ; z++) {
 			for (int y = fromY; y <= toY; y++) {
 				for (int x = fromX; x <= toX; x++) {
-					TileEntity te = world.getTileEntity(x, y, z);
-					if (te instanceof IInventory inv) {
-						int size = inv.getSizeInventory();
-						for (int slot = 0; slot < size; slot++) {
-							inv.setInventorySlotContents(slot, null);
-						}
+					boolean isInside = x > fromX && x < toX && y > fromY && y < toY && z > fromZ && z < toZ;
+					if (isInside && mode.equals("outline") || mode.equals("keep") && !world.isAirBlock(x, y, z)
+							|| replaced != null && !isBlock(world, x, y, z, replaced, replacedMeta)) {
+						continue;
 					}
-					world.setBlock(x, y, z, block, meta, 2);
+					if (mode.equals("destroy")) {
+						world.func_147480_a/*destroyBlock*/(x, y, z, true);
+					}
+					boolean isHollow = isInside && mode.equals("hollow");
+					CommandClone.setBlock(world, x, y, z, isHollow ? Blocks.air : block, isHollow ? 0 : meta);
+					count++;
 				}
 			}
 		}
-		func_152373_a/*notifyOperators*/(sender, this, "commands.etfuturum.fill.success", volume);
+		succeed(sender, "success", count);
 	}
 }
