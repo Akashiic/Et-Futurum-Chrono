@@ -6,6 +6,7 @@ import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.ModItems;
 import ganymedes01.etfuturum.configuration.configs.ConfigBlocksItems;
 import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
+import ganymedes01.etfuturum.entities.dragon.DragonBrain;
 import ganymedes01.etfuturum.storage.EtFuturumPlayer;
 import ganymedes01.etfuturum.world.end.gen.WorldGenEndGateway;
 import net.minecraft.entity.IEntityOwnable;
@@ -72,6 +73,24 @@ public final class EntityEventHandler {
 		);
 		drop.delayBeforeCanPickup = 10;
 		zombie.worldObj.spawnEntityInWorld(drop);
+	}
+
+	/** Also while its phases are turned off, so that what is saved doesn't get lost. */
+	@SubscribeEvent
+	public void onDragonConstructing(EntityEvent.EntityConstructing event) {
+		if (event.entity instanceof EntityDragon dragon && DragonBrain.canHave(dragon)) {
+			DragonBrain.register(dragon);
+		}
+	}
+
+	@SubscribeEvent
+	public void onDragonNearUnloadedChunks(EntityEvent.CanUpdate event) {
+		if (event.entity instanceof EntityDragon dragon && !dragon.worldObj.isRemote && !dragon.worldObj.playerEntities.isEmpty()) {
+			DragonBrain brain = DragonBrain.get(dragon);
+			if (brain != null && brain.loadChunks()) {
+				event.canUpdate = true;
+			}
+		}
 	}
 
 	@SubscribeEvent

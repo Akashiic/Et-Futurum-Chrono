@@ -62,6 +62,7 @@ import ganymedes01.etfuturum.configuration.configs.ConfigBlocksItems;
 import ganymedes01.etfuturum.configuration.configs.ConfigEnchantsPotions;
 import ganymedes01.etfuturum.configuration.configs.ConfigExperiments;
 import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
+import ganymedes01.etfuturum.configuration.configs.ConfigMechanics;
 import ganymedes01.etfuturum.configuration.configs.ConfigModCompat;
 import ganymedes01.etfuturum.configuration.configs.ConfigSounds;
 import ganymedes01.etfuturum.core.handlers.ServerEventHandler;
@@ -78,6 +79,8 @@ import ganymedes01.etfuturum.entities.PiglinItems;
 import ganymedes01.etfuturum.items.ItemWoodSign;
 import ganymedes01.etfuturum.lib.Reference;
 
+import ganymedes01.etfuturum.entities.villager.VillagerJob;
+import ganymedes01.etfuturum.entities.villager.VillagerTrades;
 import ganymedes01.etfuturum.network.StopSoundHandler;
 import ganymedes01.etfuturum.network.StopSoundMessage;
 import ganymedes01.etfuturum.network.AnimalVariantHandler;
@@ -110,6 +113,10 @@ import ganymedes01.etfuturum.network.ItemCooldownHandler;
 import ganymedes01.etfuturum.network.ItemCooldownMessage;
 import ganymedes01.etfuturum.network.LecternHandler;
 import ganymedes01.etfuturum.network.LecternMessage;
+import ganymedes01.etfuturum.network.MerchantOffersHandler;
+import ganymedes01.etfuturum.network.MerchantOffersMessage;
+import ganymedes01.etfuturum.network.RaidBarHandler;
+import ganymedes01.etfuturum.network.RaidBarMessage;
 import ganymedes01.etfuturum.network.ShoulderParrotsHandler;
 import ganymedes01.etfuturum.network.ShoulderParrotsMessage;
 import ganymedes01.etfuturum.network.SmashHandler;
@@ -128,6 +135,8 @@ import ganymedes01.etfuturum.network.TotemHandler;
 import ganymedes01.etfuturum.network.TotemMessage;
 import ganymedes01.etfuturum.network.VibrationParticleHandler;
 import ganymedes01.etfuturum.network.VibrationParticleMessage;
+import ganymedes01.etfuturum.network.VillagerLookHandler;
+import ganymedes01.etfuturum.network.VillagerLookMessage;
 import ganymedes01.etfuturum.network.WindBurstHandler;
 import ganymedes01.etfuturum.network.WindBurstMessage;
 import ganymedes01.etfuturum.network.WoodSignOpenHandler;
@@ -402,6 +411,9 @@ public class EtFuturum {
 		networkWrapper.registerMessage(ElderGuardianCurseHandler.class, ElderGuardianCurseMessage.class, 21, Side.CLIENT);
 		networkWrapper.registerMessage(AnimalVariantHandler.class, AnimalVariantMessage.class, 40, Side.CLIENT);
 		networkWrapper.registerMessage(WindBurstHandler.class, WindBurstMessage.class, 30, Side.CLIENT);
+		networkWrapper.registerMessage(MerchantOffersHandler.class, MerchantOffersMessage.class, 60, Side.CLIENT);
+		networkWrapper.registerMessage(VillagerLookHandler.class, VillagerLookMessage.class, 61, Side.CLIENT);
+		networkWrapper.registerMessage(RaidBarHandler.class, RaidBarMessage.class, 62, Side.CLIENT);
 		networkWrapper.registerMessage(SmashHandler.class, SmashMessage.class, 31, Side.CLIENT);
 		networkWrapper.registerMessage(SpearJabHandler.class, SpearJabMessage.class, 41, Side.SERVER);
 		networkWrapper.registerMessage(ItemCooldownHandler.class, ItemCooldownMessage.class, 43, Side.CLIENT);
@@ -469,6 +481,14 @@ public class EtFuturum {
 		if (ConfigFunctions.enableUpdatedFoodValues) {
 			((ItemFood) Items.carrot).healAmount = 3;
 			((ItemFood) Items.baked_potato).healAmount = 5;
+		}
+
+		if (ConfigMechanics.enableModernStrength) {
+			ModPotions.updateStrength();
+		}
+		if (ConfigMechanics.enableVillagerJobs) {
+			VillagerJob.init();
+			VillagerTrades.init();
 		}
 
 		if (ConfigFunctions.enableUpdatedHarvestLevels) {
@@ -1280,7 +1300,7 @@ public class EtFuturum {
 			config.addSoundEvent(ver, sound, "block");
 		}
 
-		for (String sound : new String[]{"block.bell.use", "block.cake.add_candle", "block.campfire.crackle", "block.candle.ambient", "block.candle.extinguish", "block.chiseled_bookshelf.insert",
+		for (String sound : new String[]{"block.bell.resonate", "block.bell.use", "block.cake.add_candle", "block.campfire.crackle", "block.candle.ambient", "block.candle.extinguish", "block.chiseled_bookshelf.insert",
 				"block.chiseled_bookshelf.insert.enchanted", "block.chiseled_bookshelf.pickup", "block.chiseled_bookshelf.pickup.enchanted", "block.conduit.activate", "block.conduit.ambient",
 				"block.conduit.ambient.short", "block.conduit.attack.target", "block.conduit.deactivate", "block.copper_chest.open",
 				"block.copper_chest.close", "block.copper_chest_weathered.open", "block.copper_chest_weathered.close", "block.copper_chest_oxidized.open",
@@ -1314,6 +1334,15 @@ public class EtFuturum {
 		}
 		if (ConfigEnchantsPotions.enableTrialEffects) {
 			config.addModernSoundEvents("entity.breeze.wind_burst");
+		}
+		if (ConfigMechanics.enableVillagerJobs) {
+			config.addModernSoundEvents("entity.villager.work_armorer", "entity.villager.work_butcher", "entity.villager.work_cartographer", "entity.villager.work_cleric", "entity.villager.work_farmer",
+					"entity.villager.work_fisherman", "entity.villager.work_fletcher", "entity.villager.work_leatherworker", "entity.villager.work_librarian", "entity.villager.work_mason",
+					"entity.villager.work_shepherd", "entity.villager.work_toolsmith", "entity.villager.work_weaponsmith");
+		}
+		if (ConfigMechanics.enableRaids) {
+			config.addModernSoundEvents("entity.evoker.celebrate", "entity.pillager.celebrate", "entity.ravager.celebrate", "entity.villager.celebrate", "entity.vindicator.celebrate",
+					"entity.witch.celebrate", "event.mob_effect.raid_omen", "event.raid.horn");
 		}
 		if (ConfigBlocksItems.enableCushions) {
 			config.addModernSoundEvents("entity.cushion.break", "entity.cushion.get_up", "entity.cushion.place", "entity.cushion.sit");

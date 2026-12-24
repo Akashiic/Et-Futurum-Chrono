@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.entities;
 
+import ganymedes01.etfuturum.entities.dragon.DragonBrain;
 import net.minecraft.entity.item.EntityEnderCrystal;
 import net.minecraft.init.Blocks;
 import net.minecraft.nbt.NBTTagCompound;
@@ -42,11 +43,20 @@ public class EntityPlacedEndCrystal extends EntityEnderCrystal {
 					if (crystal.isDead || !crystal.isOnSuitablePlace())
 						return;
 
-				for (EntityPlacedEndCrystal crystal : crystals)
+				int x = 0;
+				int z = 0;
+				for (EntityPlacedEndCrystal crystal : crystals) {
 					crystal.setDead();
+					x += crystal.blockX;
+					z += crystal.blockZ;
+				}
 				setDead();
 				EntityRespawnedDragon dragon = new EntityRespawnedDragon(worldObj);
 				dragon.setPosition(posX, posY + 30, posZ);
+				DragonBrain brain = DragonBrain.get(dragon);
+				if (brain != null) {
+					brain.setOrigin(Math.round(x / 4F), Math.round(z / 4F));
+				}
 				worldObj.spawnEntityInWorld(dragon);
 			}
 		}

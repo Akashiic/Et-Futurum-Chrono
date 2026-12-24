@@ -3,6 +3,7 @@ package ganymedes01.etfuturum.entities;
 import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.configuration.configs.ConfigEntities;
 import ganymedes01.etfuturum.entities.ai.EntityAIPatrol;
+import ganymedes01.etfuturum.world.raid.RaidTasks;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.IEntityLivingData;
@@ -19,7 +20,7 @@ import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
 
 /**
- * An illager or a ravager. They walk around in patrols, which a captain with a banner leads. There are no raids yet, {@link #setRaiding} is for them.
+ * An illager or a ravager. They walk around in patrols, which a captain with a banner leads. What they do in raids is in {@link RaidTasks}.
  * Its subclasses can use the data watcher from {@link #NEXT_DATA_ID} on.
  */
 public abstract class EntityRaider extends EntityMob {
@@ -141,7 +142,7 @@ public abstract class EntityRaider extends EntityMob {
 	}
 
 	/**
-	 * Is not saved, the raid has to set it again.
+	 * Is not saved, the raid sets it again.
 	 */
 	public final void setRaiding(boolean raiding) {
 		isRaiding = raiding;
@@ -253,6 +254,27 @@ public abstract class EntityRaider extends EntityMob {
 	@Override
 	protected boolean canDespawn() {
 		return !isRaiding && (!isPatrolling || worldObj.getClosestPlayerToEntity(this, PATROL_DESPAWN_DISTANCE) == null);
+	}
+
+	/**
+	 * Better weapons for raids of players with a worse omen.
+	 *
+	 * @param stage 0 for the first waves, 2 for the last ones
+	 */
+	public void enchantForRaid(int stage) {
+	}
+
+	/**
+	 * It leads the others from then on.
+	 */
+	public final void takeBanner(ItemStack banner) {
+		ItemStack old = getEquipmentInSlot(HEAD_SLOT);
+		if (old != null) {
+			entityDropItem(old, 0);
+		}
+		setCurrentItemOrArmor(HEAD_SLOT, banner);
+		setEquipmentDropChance(HEAD_SLOT, BANNER_DROP_CHANCE);
+		isPatrolLeader = true;
 	}
 
 	/* Fighting */

@@ -1,0 +1,211 @@
+# What villagers buy and sell, for each profession. Every villager gets two of the trades of its level whenever it reaches one.
+# level: wanted item + second wanted item > sold item | how often it can be used before a restock, experience for the villager, options
+# Items have the names of newer versions, with * for the color. Trades with items that don't exist or are disabled are left out.
+# enchanted: like in an enchanting table, costs more for higher levels. random_book: costs depend on the enchantment.
+# in=: only villagers from there have it. discount=: how much reputation and demand change the price, 0.05 if missing.
+# Maps to structures are left out, because this version has nothing to find them with.
+[farmer]
+1: 20 wheat > emerald | 16 2
+1: 26 potato > emerald | 16 2
+1: 22 carrot > emerald | 16 2
+1: 15 beetroot > emerald | 16 2
+1: emerald > 6 bread | 16 1
+2: 6 pumpkin > emerald | 12 10
+2: emerald > 4 pumpkin_pie | 12 5
+2: emerald > 4 apple | 16 5
+3: 3 emerald > 18 cookie | 12 10
+3: 4 melon > emerald | 12 20
+4: emerald > cake | 12 15
+4: emerald > suspicious_stew | 12 15 random_effect
+5: 3 emerald > 3 golden_carrot | 12 30
+5: 4 emerald > 3 glistering_melon_slice | 12 30
+
+[fisherman]
+1: 20 string > emerald | 16 2
+1: 10 coal > emerald | 16 2
+1: 6 cod + emerald > 6 cooked_cod | 16 1
+1: 3 emerald > cod_bucket | 16 1
+2: 15 cod > emerald | 16 10
+2: 6 salmon + emerald > 6 cooked_salmon | 16 5
+2: 2 emerald > campfire | 12 5
+3: 13 salmon > emerald | 16 20
+3: 3 emerald > fishing_rod | 3 10 enchanted discount=0.2
+4: 6 tropical_fish > emerald | 12 30
+5: 4 pufferfish > emerald | 12 30
+5: oak_boat > emerald | 12 30 in=plains
+5: spruce_boat > emerald | 12 30 in=taiga,snow
+5: jungle_boat > emerald | 12 30 in=desert,jungle
+5: acacia_boat > emerald | 12 30 in=savanna
+5: dark_oak_boat > emerald | 12 30 in=swamp
+
+[shepherd]
+1: 18 *_wool > emerald | 16 2 colors=white,brown,gray,black
+1: 2 emerald > shears | 12 1
+2: 12 *_dye > emerald | 16 10 colors=white,gray,black,light_blue,lime
+2: emerald > *_wool | 16 5 colors=all
+2: emerald > 4 *_carpet | 16 5 colors=all
+3: 12 *_dye > emerald | 16 20 colors=yellow,light_gray,orange,red,pink
+3: 3 emerald > *_bed | 12 10 colors=all
+4: 12 *_dye > emerald | 16 30 colors=brown,purple,blue,green,magenta,cyan
+4: 3 emerald > *_banner | 12 15 colors=all
+5: 2 emerald > 3 painting | 12 30
+
+[fletcher]
+1: 32 stick > emerald | 16 2
+1: emerald > 16 arrow | 12 1
+1: 10 gravel + emerald > 10 flint | 12 1
+2: 26 flint > emerald | 12 10
+2: 2 emerald > bow | 12 5
+3: 14 string > emerald | 16 20
+3: 3 emerald > crossbow | 12 10
+4: 24 feather > emerald | 16 30
+4: 2 emerald > bow | 3 15 enchanted
+5: 8 tripwire_hook > emerald | 12 30
+5: 3 emerald > crossbow | 3 15 enchanted
+5: 2 emerald + 5 arrow > 5 tipped_arrow | 12 30 random_potion
+
+[librarian]
+1: 24 paper > emerald | 16 2
+1: 0 emerald + book > enchanted_book | 12 1 random_book discount=0.2
+1: 9 emerald > bookshelf | 12 1
+2: 4 book > emerald | 12 10
+2: 0 emerald + book > enchanted_book | 12 5 random_book discount=0.2
+2: emerald > lantern | 12 5
+3: 5 ink_sac > emerald | 12 20
+3: 0 emerald + book > enchanted_book | 12 10 random_book discount=0.2
+3: emerald > 4 glass | 12 10
+4: 2 writable_book > emerald | 12 30
+4: 0 emerald + book > enchanted_book | 12 15 random_book discount=0.2
+4: 5 emerald > clock | 12 15
+4: 4 emerald > compass | 12 15
+5: 3 emerald > yellow_candle | 12 30
+5: 3 emerald > red_candle | 12 30
+
+[cartographer]
+1: 24 paper > emerald | 12 2
+1: 7 emerald > map | 12 1
+2: 11 glass_pane > emerald | 12 10
+3: compass > emerald | 12 20
+4: 7 emerald > item_frame | 12 15
+4: 2 emerald > *_banner | 12 15 in=snow,plains colors=white
+4: 2 emerald > *_banner | 12 15 in=savanna,desert colors=orange
+4: 2 emerald > *_banner | 12 15 in=savanna colors=magenta
+4: 2 emerald > *_banner | 12 15 in=snow,taiga colors=blue
+4: 2 emerald > *_banner | 12 15 in=snow,swamp colors=light_blue
+4: 2 emerald > *_banner | 12 15 in=plains,jungle colors=yellow,brown
+4: 2 emerald > *_banner | 12 15 in=desert,taiga colors=lime
+4: 2 emerald > *_banner | 12 15 in=taiga,plains colors=pink
+4: 2 emerald > *_banner | 12 15 in=desert colors=gray
+4: 2 emerald > *_banner | 12 15 in=desert,snow colors=cyan
+4: 2 emerald > *_banner | 12 15 in=taiga,swamp colors=purple
+4: 2 emerald > *_banner | 12 15 in=desert,savanna,jungle colors=green
+4: 2 emerald > *_banner | 12 15 in=snow,savanna colors=red
+4: 2 emerald > *_banner | 12 15 in=swamp colors=black
+5: 8 emerald > globe_banner_pattern | 12 30
+
+[cleric]
+1: 32 rotten_flesh > emerald | 16 2
+1: emerald > 2 redstone | 12 1
+2: 3 gold_ingot > emerald | 12 10
+2: emerald > lapis_lazuli | 12 5
+3: 2 rabbit_foot > emerald | 12 20
+3: 4 emerald > glowstone | 12 10
+4: 4 turtle_scute > emerald | 12 30
+4: 9 glass_bottle > emerald | 12 30
+4: 5 emerald > ender_pearl | 12 15
+5: 22 nether_wart > emerald | 12 30
+5: 3 emerald > experience_bottle | 12 30
+
+[armorer]
+1: 15 coal > emerald | 16 2
+1: 7 emerald > iron_leggings | 12 1 discount=0.2
+1: 4 emerald > iron_boots | 12 1 discount=0.2
+1: 5 emerald > iron_helmet | 12 1 discount=0.2
+1: 9 emerald > iron_chestplate | 12 1 discount=0.2
+2: 4 iron_ingot > emerald | 12 10
+2: 36 emerald > bell | 12 5 discount=0.2
+2: emerald > chainmail_boots | 12 5 discount=0.2
+2: 3 emerald > chainmail_leggings | 12 5 discount=0.2
+3: lava_bucket > emerald | 12 20
+3: emerald > chainmail_helmet | 12 10 discount=0.2
+3: 4 emerald > chainmail_chestplate | 12 10 discount=0.2
+3: 5 emerald > shield | 12 10 discount=0.2
+3: diamond > emerald | 12 20
+4: 14 emerald > diamond_leggings | 3 15 enchanted discount=0.2
+4: 8 emerald > diamond_boots | 3 15 enchanted discount=0.2
+5: 8 emerald > diamond_helmet | 3 30 enchanted discount=0.2
+5: 16 emerald > diamond_chestplate | 3 30 enchanted discount=0.2
+
+[weaponsmith]
+1: 15 coal > emerald | 16 2
+1: 3 emerald > iron_axe | 12 1 discount=0.2
+1: 2 emerald > iron_sword | 3 1 enchanted discount=0.2
+2: 4 iron_ingot > emerald | 12 10
+2: 36 emerald > bell | 12 5 discount=0.2
+3: 24 flint > emerald | 12 20
+4: 12 emerald > diamond_axe | 3 15 enchanted discount=0.2
+4: diamond > emerald | 12 30
+5: 8 emerald > diamond_sword | 3 30 enchanted discount=0.2
+
+[toolsmith]
+1: 15 coal > emerald | 16 2
+1: emerald > stone_axe | 12 1 discount=0.2
+1: emerald > stone_shovel | 12 1 discount=0.2
+1: emerald > stone_pickaxe | 12 1 discount=0.2
+1: emerald > stone_hoe | 12 1 discount=0.2
+2: 4 iron_ingot > emerald | 12 10
+2: 36 emerald > bell | 12 5 discount=0.2
+3: 30 flint > emerald | 12 20
+3: emerald > iron_axe | 3 10 enchanted discount=0.2
+3: 2 emerald > iron_shovel | 3 10 enchanted discount=0.2
+3: 3 emerald > iron_pickaxe | 3 10 enchanted discount=0.2
+3: 4 emerald > diamond_hoe | 3 10 discount=0.2
+4: 12 emerald > diamond_axe | 3 15 enchanted discount=0.2
+4: 5 emerald > diamond_shovel | 3 15 enchanted discount=0.2
+4: diamond > emerald | 12 30
+5: 13 emerald > diamond_pickaxe | 3 30 enchanted discount=0.2
+
+[mason]
+1: 10 clay_ball > emerald | 16 2
+1: emerald > 10 brick | 16 1
+2: 20 stone > emerald | 16 10
+2: emerald > 4 chiseled_stone_bricks | 16 5
+3: 16 granite > emerald | 16 20
+3: 16 andesite > emerald | 16 20
+3: 16 diorite > emerald | 16 20
+3: emerald > 4 dripstone_block | 16 10
+3: emerald > 4 polished_andesite | 16 10
+3: emerald > 4 polished_diorite | 16 10
+3: emerald > 4 polished_granite | 16 10
+4: 12 quartz > emerald | 12 30
+4: emerald > *_terracotta | 12 15 colors=all
+4: emerald > *_glazed_terracotta | 12 15 colors=all
+5: emerald > quartz_pillar | 12 30
+5: emerald > quartz_block | 12 30
+
+[butcher]
+1: 14 chicken > emerald | 16 2
+1: 7 porkchop > emerald | 16 2
+1: 4 rabbit > emerald | 16 2
+1: emerald > rabbit_stew | 12 1
+2: 15 coal > emerald | 16 2
+2: emerald > 5 cooked_porkchop | 16 5
+2: emerald > 8 cooked_chicken | 16 5
+3: 7 mutton > emerald | 16 20
+3: 10 beef > emerald | 16 20
+4: 10 dried_kelp_block > emerald | 12 30
+5: 10 sweet_berries > emerald | 12 30
+
+[leatherworker]
+1: 6 leather > emerald | 16 2
+1: 3 emerald > leather_leggings | 12 1 random_dyes discount=0.2
+1: 7 emerald > leather_chestplate | 12 1 random_dyes discount=0.2
+2: 26 flint > emerald | 12 10
+2: 5 emerald > leather_helmet | 12 5 random_dyes discount=0.2
+2: 4 emerald > leather_boots | 12 5 random_dyes discount=0.2
+3: 9 rabbit_hide > emerald | 12 20
+3: 7 emerald > leather_chestplate | 12 1 random_dyes discount=0.2
+4: 4 turtle_scute > emerald | 12 30
+4: 6 emerald > leather_horse_armor | 12 15 random_dyes discount=0.2
+5: 6 emerald > saddle | 12 30 discount=0.2
+5: 5 emerald > leather_helmet | 12 5 random_dyes discount=0.2
