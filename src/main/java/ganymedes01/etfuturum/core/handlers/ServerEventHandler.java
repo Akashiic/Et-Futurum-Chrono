@@ -96,6 +96,7 @@ import ganymedes01.etfuturum.spectator.SpectatorMode;
 import ganymedes01.etfuturum.storage.EtFuturumPlayer;
 import ganymedes01.etfuturum.tileentities.TileEntityGateway;
 import ganymedes01.etfuturum.world.EtFuturumWorldListener;
+import ganymedes01.etfuturum.world.MonumentGuardianSpawner;
 import ganymedes01.etfuturum.world.nether.biome.utils.NetherBiomeManager;
 
 import it.unimi.dsi.fastutil.ints.Int2ObjectLinkedOpenHashMap;
@@ -2266,6 +2267,7 @@ public class ServerEventHandler {
 	public void onPostWorldTick(TickEvent.WorldTickEvent e) {
 		if (e.phase == TickEvent.Phase.END && e.world instanceof WorldServer world) {
 			WaterSpawner.tick(world);
+			MonumentGuardianSpawner.tick(world);
 		}
 		if (ConfigEntities.enableStriders && e.phase == TickEvent.Phase.END && e.world instanceof WorldServer world) {
 			LavaSpawner.tick(world);

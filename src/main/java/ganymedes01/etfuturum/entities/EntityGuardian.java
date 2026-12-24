@@ -37,8 +37,8 @@ import net.minecraft.world.EnumDifficulty;
 import net.minecraft.world.World;
 
 /**
- * Shoots with a beam that needs some time to do damage, and hurts who hits it while its spikes are out. It only lives in ocean monuments, so it
- * never spawns on its own.
+ * Shoots with a beam that needs some time to do damage, and hurts who hits it while its spikes are out. It only lives in ocean monuments,
+ * where MonumentGuardianSpawner spawns it.
  */
 public class EntityGuardian extends EntityMob {
 
@@ -54,7 +54,7 @@ public class EntityGuardian extends EntityMob {
 	private static final double WATER_DRAG = 0.9D;
 	private static final double WATER_GRAVITY = 0.005D;
 	private static final float RADIANS = (float) Math.PI / 180F;
-	private static final int SPAWNER_SKY_CHANCE = 20;
+	private static final int OPEN_WATER_CHANCE = 20;
 
 	private final SlowMotion slowMotion = new SlowMotion();
 	private final SwimTask swimTask;
@@ -245,15 +245,12 @@ public class EntityGuardian extends EntityMob {
 		return worldObj.getBlock(x, y, z).getMaterial() == Material.water ? 10.5F - worldObj.getLightBrightness(x, y, z) : super.getBlockPathWeight(x, y, z);
 	}
 
-	/**
-	 * Only asked by mob spawners.
-	 */
 	@Override
 	public boolean getCanSpawnHere() {
 		int x = MathHelper.floor_double(posX);
 		int y = MathHelper.floor_double(boundingBox.minY);
 		int z = MathHelper.floor_double(posZ);
-		return worldObj.difficultySetting != EnumDifficulty.PEACEFUL && (rand.nextInt(SPAWNER_SKY_CHANCE) == 0 || !isBelowOpenWater(x, y, z))
+		return worldObj.difficultySetting != EnumDifficulty.PEACEFUL && (rand.nextInt(OPEN_WATER_CHANCE) == 0 || !isBelowOpenWater(x, y, z))
 				&& worldObj.getBlock(x, y - 1, z).getMaterial() == Material.water && worldObj.checkNoEntityCollision(boundingBox)
 				&& worldObj.getCollidingBoundingBoxes(this, boundingBox).isEmpty();
 	}

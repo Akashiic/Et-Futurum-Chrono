@@ -198,6 +198,15 @@ public final class WaterSpawner {
 		return spawned;
 	}
 
+	/**
+	 * Spawns a group of mobs around that place, for others that have a limit of their own.
+	 *
+	 * @return How many mobs have spawned
+	 */
+	public static int spawnGroup(WorldServer world, Function<WorldServer, EntityLiving> factory, int minGroup, int maxGroup, int x, int y, int z, Condition condition) {
+		return spawnGroup(world, new Entry(null, factory, maxGroup, minGroup, maxGroup, 0, 0, false, null, condition), x, y, z);
+	}
+
 	private static int findGround(WorldServer world, int x, int y, int z) {
 		for (int i = 0; i < MAX_DROP && world.getBlock(x, y - 1, z).getMaterial() == Material.water; i++) {
 			y--;

@@ -138,7 +138,7 @@ public class ConfigWorld extends ConfigBase {
 		deepslateReplacesStones = getBoolean("deepslateReplacesStones", catGeneration, true, "Whether or not Deepslate will overwrite granite, diorite, andesite (Only works when deepslate generation mode is set to 0)");
 		deepslateReplacesDirt = getBoolean("deepslateReplacesDirt", catGeneration, true, "Whether or not Deepslate will overwrite dirt (Only works when deepslate generation mode is set to 0)");
 		deepslateGenerationMode = getInt("deepslateGenerationMode", catGeneration, 0, -1, 1, "If 0, deepslate replaces all stone below the specified value, with a shattering effect near the top similar to bedrock. If 1, it generates in clusters using the deepslate cluster settings. -1 disables Et Futurum deepslate generation entirely.");
-		enableOceanMonuments = getBoolean("enableOceanMonuments", catGeneration, true, "Note: Ocean monuments don't have guardians, they need spawn eggs, spawners or commands");
+		enableOceanMonuments = getBoolean("enableOceanMonuments", catGeneration, true, "Generate ocean monuments in deep oceans. With enableGuardians in entities.cfg, new ones have three elder guardians, and guardians spawn in all of them, also in those that already exist.");
 		enableShipwrecks = getBoolean("enableShipwrecks", catGeneration, true, "Generate shipwrecks in ocean biomes");
 		shipwreckRarity = getInt("shipwreckRarity", catGeneration, 500, 1, 10000, "How rare should shipwrecks be? 1/x chance per chunk. Higher = rarer.");
 		enableRuinedPortals = getBoolean("enableRuinedPortals", catGeneration, true, "Generate ruined portals in the overworld");

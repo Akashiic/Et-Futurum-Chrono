@@ -7,8 +7,10 @@ import ganymedes01.etfuturum.blocks.BlockChorusFlower;
 import ganymedes01.etfuturum.command.CommandLocate;
 import ganymedes01.etfuturum.command.LocateTarget;
 import ganymedes01.etfuturum.compat.ModsList;
+import ganymedes01.etfuturum.configuration.configs.ConfigEntities;
 import ganymedes01.etfuturum.configuration.configs.ConfigWorld;
 import ganymedes01.etfuturum.core.utils.Utils;
+import ganymedes01.etfuturum.core.utils.helpers.BlockPos;
 import ganymedes01.etfuturum.world.end.dimension.WorldProviderEFREnd;
 import ganymedes01.etfuturum.world.generate.WorldGenDeepslateLayerBlob;
 import ganymedes01.etfuturum.world.generate.WorldGenMinableCustom;
@@ -27,6 +29,7 @@ import ganymedes01.etfuturum.world.generate.structure.WorldGenShipwreck;
 import ganymedes01.etfuturum.world.generate.feature.WorldGenGeode;
 import ganymedes01.etfuturum.world.structure.MapGenMesaMineshaft;
 import ganymedes01.etfuturum.world.structure.OceanMonument;
+import ganymedes01.etfuturum.world.structure.OceanMonumentData;
 import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
 import net.minecraft.util.MathHelper;
@@ -544,6 +547,10 @@ public class EtFuturumWorldGenerator implements IWorldGenerator {
 							break;
 					int monumentCeiling = y - (1 + rand.nextInt(3));
 					OceanMonument.buildTemple(world, x, monumentCeiling - 22, z);
+					if (ConfigEntities.enableGuardians) {
+						OceanMonumentData.get(world).add(chunkX, chunkZ, new BlockPos(x, monumentCeiling - 22, z));
+						OceanMonument.spawnElders(world, x, monumentCeiling - 22, z);
+					}
 					return;
 				}
 			}
