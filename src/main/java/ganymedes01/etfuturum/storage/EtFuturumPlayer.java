@@ -14,6 +14,7 @@ public final class EtFuturumPlayer implements IExtendedEntityProperties {
 
 	private static final String TAG_ENCHANTMENT_SEED = "EnchantmentSeed";
 	private static final String TAG_TIME_SINCE_REST = "TimeSinceRest";
+	private static final String TAG_WARDEN_WARNINGS = "WardenWarnings";
 	private static final String[] TAG_SHOULDER_PARROTS = {"ShoulderParrotLeft", "ShoulderParrotRight"};
 
 	public static final int LEFT_SHOULDER = 0;
@@ -24,6 +25,7 @@ public final class EtFuturumPlayer implements IExtendedEntityProperties {
 	private int enchantmentSeed = 0;
 	/** In ticks. */
 	private int timeSinceRest;
+	private final WardenWarnings wardenWarnings = new WardenWarnings();
 	/** The world time, it is not saved. */
 	private long goatHornReadyTime;
 	/** The parrots that sit on the player, only on the server. */
@@ -49,6 +51,10 @@ public final class EtFuturumPlayer implements IExtendedEntityProperties {
 			tag.setInteger(TAG_TIME_SINCE_REST, timeSinceRest);
 		}
 
+		if (!wardenWarnings.isEmpty()) {
+			tag.setTag(TAG_WARDEN_WARNINGS, wardenWarnings.write());
+		}
+
 		for (int i = 0; i < SHOULDERS; i++) {
 			if (shoulderParrots[i] != null) {
 				tag.setTag(TAG_SHOULDER_PARROTS[i], shoulderParrots[i].copy());
@@ -69,6 +75,7 @@ public final class EtFuturumPlayer implements IExtendedEntityProperties {
 			enchantmentSeed = tag.getInteger(TAG_ENCHANTMENT_SEED);
 		}
 		timeSinceRest = tag.getInteger(TAG_TIME_SINCE_REST);
+		wardenWarnings.read(tag.getCompoundTag(TAG_WARDEN_WARNINGS));
 		for (int i = 0; i < SHOULDERS; i++) {
 			shoulderParrots[i] = tag.hasKey(TAG_SHOULDER_PARROTS[i], Constants.NBT.TAG_COMPOUND) ? (NBTTagCompound) tag.getCompoundTag(TAG_SHOULDER_PARROTS[i]).copy() : null;
 		}
@@ -136,6 +143,10 @@ public final class EtFuturumPlayer implements IExtendedEntityProperties {
 
 	public void setShoulderVariant(int shoulder, int variant) {
 		shoulderVariants[shoulder] = variant;
+	}
+
+	public WardenWarnings getWardenWarnings() {
+		return wardenWarnings;
 	}
 
 	// Generated shit...

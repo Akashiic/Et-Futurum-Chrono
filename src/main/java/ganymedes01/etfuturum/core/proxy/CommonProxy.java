@@ -153,6 +153,7 @@ import ganymedes01.etfuturum.vibration.VibrationEventHandler;
 import ganymedes01.etfuturum.world.PatrolSpawner;
 import ganymedes01.etfuturum.world.PhantomSpawner;
 import ganymedes01.etfuturum.world.SurvivalSources;
+import ganymedes01.etfuturum.world.WardenSummoner;
 import net.minecraft.entity.EnumCreatureType;
 import net.minecraft.entity.monster.EntityEnderman;
 import net.minecraft.entity.monster.EntityMagmaCube;
@@ -575,6 +576,10 @@ public class CommonProxy implements IGuiHandler {
 
 		if (ConfigEntities.enableWardens) {
 			ModEntityList.registerEntity(EntityWarden.class, "warden", 80, EtFuturum.instance, 128, 3, true, 0x0F4649, 0x39D6E0);
+			if (ConfigEntities.enableWardenSummoning && ModBlocks.SCULK_SHRIEKER.isEnabled()) {
+				MinecraftForge.EVENT_BUS.register(WardenSummoner.INSTANCE);
+				FMLCommonHandler.instance().bus().register(WardenSummoner.INSTANCE);
+			}
 		}
 
 		if (ConfigEntities.enableEvokers) {

@@ -45,6 +45,7 @@ public class ConfigEntities extends ConfigBase {
 	public static int striderSpawnWeight;
 	public static boolean enablePhantoms;
 	public static boolean enableWardens;
+	public static boolean enableWardenSummoning;
 	public static boolean enableEvokers;
 	public static boolean enableIllusioners;
 	public static boolean enableBogged;
@@ -120,7 +121,8 @@ public class ConfigEntities extends ConfigBase {
 		enableHusk = getBoolean("enableHusks", catHostile, true, "Desert zombie variant");
 		enableCreakings = getBoolean("enableCreakings", catHostile, true, "Creaking hearts spawn them at night, they only move while nobody looks at them.");
 		enablePhantoms = getBoolean("enablePhantoms", catHostile, true, "Also enables phantom membranes and the potion of slow falling. They spawn at night above players who have not slept for three days, unless the gamerule doInsomnia is false.");
-		enableWardens = getBoolean("enableWardens", catHostile, true, "Also enables the darkness effect. Blind mobs that hunt by vibrations and smell, hit very hard and dig themselves in if nothing disturbs them for a minute. They don't spawn by themselves.");
+		enableWardens = getBoolean("enableWardens", catHostile, true, "Also enables the darkness effect. Blind mobs that hunt by vibrations and smell, hit very hard and dig themselves in if nothing disturbs them for a minute. They only come if a sculk shrieker summons them (see enableWardenSummoning).");
+		enableWardenSummoning = getBoolean("enableWardenSummoning", catHostile, true, "Sculk shriekers that can summon warn players three times and then summon a warden, unless the gamerule doWardenSpawning is false. Requires enableWardens and enableSculk. Shriekers that players place or that catalysts grow never can. Others need metadata 2 or the NBT tag can_summon, for example /setblock ~ ~ ~ etfuturum:sculk_shrieker 2");
 		enableEvokers = getBoolean("enableEvokers", catHostile, true, "Also enables vexes and evoker fangs. Illagers that only live in structures, so without a mod that generates those they need a spawn egg, a spawner or a command.");
 		enableIllusioners = getBoolean("enableIllusioners", catHostile, true, "Illagers with a bow that turn invisible and show images of themselves. Newer versions don't spawn them either, only spawn eggs, spawners and commands do.");
 		enableBogged = getBoolean("enableBogged", catHostile, true, "Skeletons with mushrooms and poisonous arrows, which spawn in swamps");
