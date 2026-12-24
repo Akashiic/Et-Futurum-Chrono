@@ -3,6 +3,9 @@ package ganymedes01.etfuturum.configuration.configs;
 import ganymedes01.etfuturum.configuration.ConfigBase;
 
 import java.io.File;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Set;
 
 public class ConfigEntities extends ConfigBase {
 
@@ -44,6 +47,8 @@ public class ConfigEntities extends ConfigBase {
 	public static boolean enableAxolotls;
 	public static boolean enableAllays;
 	public static boolean enableArmadillos;
+	public static boolean enableCopperGolems;
+	public static Set<String> copperGolemChests;
 	public static boolean enableSniffers;
 	public static boolean enableHappyGhasts;
 	public static boolean enableCreakings;
@@ -120,6 +125,8 @@ public class ConfigEntities extends ConfigBase {
 		enableAxolotls = getBoolean("enableAxolotls", catPassive, true, "They spawn in underground water with clay below it, like in lush caves. They are bred with buckets of tropical fish, or with tropical fish if the fish of this mod are disabled.");
 		enableAllays = getBoolean("enableAllays", catPassive, true, "They collect more of the item that a player gives them, bring it to that player or to a note block they have heard, and dance to records, which is when an amethyst shard duplicates them. Newer versions only have them in structures, so they don't spawn by themselves.");
 		enableArmadillos = getBoolean("enableArmadillos", catPassive, true, "Also enables armadillo scutes and wolf armor. They live in savannas and mesas, roll up when they are scared, and scare spiders. Scutes fall off now and then, or are brushed off, for which enableSuspiciousBlocks in blocksitems.cfg has to be enabled as well.\nModified Classes: net.minecraft.entity.monster.EntitySpider net.minecraft.client.renderer.entity.RenderWolf");
+		enableCopperGolems = getBoolean("enableCopperGolems", catPassive, true, "They bring items from copper chests to other chests, and oxidize to a statue unless they are waxed. A carved pumpkin on a block of copper builds one and turns the block into a copper chest, for which enableCopper in blocksitems.cfg has to be enabled. An axe turns a statue that is not oxidized back into a golem.\nModified Classes: net.minecraft.block.BlockPumpkin");
+		copperGolemChests = new HashSet<>(Arrays.asList(getStringList("copperGolemChests", catPassive, new String[]{"IronChest:BlockIronChest"}, "Blocks with an inventory that copper golems also put items into (namespaced:id). Chests that are made like the normal ones don't need this.")));
 		enableSniffers = getBoolean("enableSniffers", catPassive, true, "They hatch from sniffer eggs, and dig up torchflower seeds and pitcher pods.");
 		enableHappyGhasts = getBoolean("enableHappyGhasts", catPassive, true, "Also enables the harnesses. They hatch from dried ghasts in water, and carry up to four players once they are grown up.");
 		enableParrots = getBoolean("enableParrots", catPassive, true, "They live in jungles, are tamed with seeds, imitate monsters and sit on the shoulders of their owner. Parrots that sit on a player stay in the data of the player while this is off.");
@@ -180,7 +187,7 @@ public class ConfigEntities extends ConfigBase {
 
 		hasLlamas = enableLlamas || enableWanderingTraders;
 		hasRaiders = enableVindicators || enablePillagers || enableRavagers || enableEvokers || enableIllusioners;
-		needsModernTextures = enableAllays || enableArmadillos || enableCats || hasLlamas || enableParrots || enableGoats || enablePandas || enablePolarBears || enableTurtles || enableFrogs || enableFish || enableAxolotls || enableDolphins || enableGlowSquids || enableBabySquids || enableSniffers || enableHappyGhasts || enableCreakings || enableStriders || enableHoglins || enablePiglins || enableZombifiedPiglinLook || enablePhantoms || enableWardens || enableBreezes || enableEndermite || enableBogged || enableDrowned || enableGuardians || enableStray || enableHusk || hasRaiders || enableCamels || enableParched;
+		needsModernTextures = enableCopperGolems || enableAllays || enableArmadillos || enableCats || hasLlamas || enableParrots || enableGoats || enablePandas || enablePolarBears || enableTurtles || enableFrogs || enableFish || enableAxolotls || enableDolphins || enableGlowSquids || enableBabySquids || enableSniffers || enableHappyGhasts || enableCreakings || enableStriders || enableHoglins || enablePiglins || enableZombifiedPiglinLook || enablePhantoms || enableWardens || enableBreezes || enableEndermite || enableBogged || enableDrowned || enableGuardians || enableStray || enableHusk || hasRaiders || enableCamels || enableParched;
 	}
 
 }

@@ -1424,6 +1424,14 @@ public class EtFuturum {
 				config.addModernSoundEvents("entity.allay." + sound);
 			}
 		}
+		if (ConfigEntities.enableCopperGolems) {
+			for (String sound : new String[]{"death", "hurt", "spin", "step"}) {
+				config.addModernSoundEvents("entity.copper_golem." + sound, "entity.copper_golem_weathered." + sound, "entity.copper_golem_oxidized." + sound);
+			}
+			for (String sound : new String[]{"item_drop", "item_no_drop", "no_item_get", "no_item_no_get", "shear", "spawn"}) {
+				config.addModernSoundEvents("entity.copper_golem." + sound);
+			}
+		}
 		if (ConfigEntities.enableArmadillos) {
 			for (String sound : new String[]{"ambient", "brush", "death", "eat", "hurt", "hurt_reduced", "land", "peek", "roll", "scute_drop", "step", "unroll_finish", "unroll_start"}) {
 				config.addModernSoundEvents("entity.armadillo." + sound);

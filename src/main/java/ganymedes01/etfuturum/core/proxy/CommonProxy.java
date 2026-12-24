@@ -60,6 +60,7 @@ import ganymedes01.etfuturum.entities.EntityCamelHusk;
 import ganymedes01.etfuturum.entities.EntityCod;
 import ganymedes01.etfuturum.entities.EntityCrossbowArrow;
 import ganymedes01.etfuturum.entities.EntityCrossbowFirework;
+import ganymedes01.etfuturum.entities.EntityCopperGolem;
 import ganymedes01.etfuturum.entities.EntityCreaking;
 import ganymedes01.etfuturum.entities.EntityDolphin;
 import ganymedes01.etfuturum.entities.EntityDrowned;
@@ -147,6 +148,7 @@ import ganymedes01.etfuturum.tileentities.TileEntityCaveVines;
 import ganymedes01.etfuturum.tileentities.TileEntityChiseledBookshelf;
 import ganymedes01.etfuturum.tileentities.TileEntityConduit;
 import ganymedes01.etfuturum.tileentities.TileEntityCopperChest;
+import ganymedes01.etfuturum.tileentities.TileEntityCopperGolemStatue;
 import ganymedes01.etfuturum.tileentities.TileEntityCrafter;
 import ganymedes01.etfuturum.tileentities.TileEntityCreakingHeart;
 import ganymedes01.etfuturum.tileentities.TileEntityDecoratedPot;
@@ -395,6 +397,9 @@ public class CommonProxy implements IGuiHandler {
 		if (ModBlocks.LECTERN.isEnabled()) {
 			GameRegistry.registerTileEntity(TileEntityLectern.class, Utils.getUnlocalisedName("lectern"));
 		}
+		if (ModBlocks.COPPER_GOLEM_STATUE.isEnabled()) {
+			GameRegistry.registerTileEntity(TileEntityCopperGolemStatue.class, Utils.getUnlocalisedName("copper_golem_statue"));
+		}
 		if (ModBlocks.COPPER_CHEST.isEnabled()) {
 			GameRegistry.registerTileEntity(TileEntityCopperChest.class, Utils.getUnlocalisedName("copper_chest"));
 		}
@@ -631,6 +636,10 @@ public class CommonProxy implements IGuiHandler {
 
 		if (ConfigEntities.enableAllays) {
 			ModEntityList.registerEntity(EntityAllay.class, "allay", 86, EtFuturum.instance, 128, 3, true, 0x00DAFF, 0x00ADFF);
+		}
+
+		if (ConfigEntities.enableCopperGolems) {
+			ModEntityList.registerEntity(EntityCopperGolem.class, "copper_golem", 87, EtFuturum.instance, 80, 3, true, 0xC15A36, 0xF7B28C);
 		}
 
 		if (ConfigEntities.enableArmadillos) {

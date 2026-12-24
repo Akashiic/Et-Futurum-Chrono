@@ -81,6 +81,7 @@ import ganymedes01.etfuturum.entities.MobConversion;
 import ganymedes01.etfuturum.entities.SeatedMount;
 import ganymedes01.etfuturum.entities.ai.EntityAICustomAvoidEntity;
 import ganymedes01.etfuturum.entities.ai.EntityAIAvoidLlama;
+import ganymedes01.etfuturum.entities.ai.EntityAIOfferFlower;
 import ganymedes01.etfuturum.entities.ai.EntityAIOpenCustomDoor;
 import ganymedes01.etfuturum.gamerule.DoWeatherCycle;
 import ganymedes01.etfuturum.gamerule.PlayersSleepingPercentage;
@@ -134,6 +135,7 @@ import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.item.EntityItemFrame;
 import net.minecraft.entity.item.EntityPainting;
 import net.minecraft.entity.monster.EntityCreeper;
+import net.minecraft.entity.monster.EntityIronGolem;
 import net.minecraft.entity.monster.EntityPigZombie;
 import net.minecraft.entity.monster.EntitySkeleton;
 import net.minecraft.entity.monster.EntitySnowman;
@@ -1758,6 +1760,9 @@ public class ServerEventHandler {
 		}
 		if (ConfigEntities.hasLlamas && event.entity instanceof EntityWolf wolf) {
 			wolf.tasks.addTask(3, new EntityAIAvoidLlama(wolf));
+		}
+		if (ConfigEntities.enableCopperGolems && event.entity instanceof EntityIronGolem golem) {
+			golem.tasks.addTask(5, new EntityAIOfferFlower(golem));
 		}
 		if (event.entity instanceof EntityPig pig) {
 			if (ModItems.BEETROOT.isEnabled()) {

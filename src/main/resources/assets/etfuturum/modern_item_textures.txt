@@ -243,6 +243,7 @@ white_dye = white_dye
 
 # Spawn eggs, which have a texture for each mob now. ModernSpawnEggs says which mob uses which
 allay_spawn_egg = allay_spawn_egg
+copper_golem_spawn_egg = copper_golem_spawn_egg
 armadillo_spawn_egg = armadillo_spawn_egg
 bat_spawn_egg = bat_spawn_egg
 bee_spawn_egg = bee_spawn_egg
