@@ -74,6 +74,7 @@ import ganymedes01.etfuturum.entities.EntityTadpole;
 import ganymedes01.etfuturum.entities.EntityTippedArrow;
 import ganymedes01.etfuturum.entities.EntityTropicalFish;
 import ganymedes01.etfuturum.entities.EntityTurtle;
+import ganymedes01.etfuturum.entities.EntityZoglin;
 import ganymedes01.etfuturum.entities.EntityZombieVillager;
 import ganymedes01.etfuturum.entities.ModEntityList;
 import ganymedes01.etfuturum.inventory.ContainerAnvil;
@@ -499,6 +500,7 @@ public class CommonProxy implements IGuiHandler {
 
 		if (ConfigEntities.enableHoglins) {
 			ModEntityList.registerEntity(EntityHoglin.class, "hoglin", 51, EtFuturum.instance, 80, 3, true, 0xC66E55, 0x5F6464);
+			ModEntityList.registerEntity(EntityZoglin.class, "zoglin", 52, EtFuturum.instance, 80, 3, true, 0xC66E55, 0xE6E6E6);
 			BiomeGenBase[] crimsonForests = Arrays.stream(BiomeDictionary.getBiomesForType(Type.NETHER))
 					.filter(biome -> biome.biomeName != null && biome.biomeName.toLowerCase(Locale.ENGLISH).contains("crimson forest")).toArray(BiomeGenBase[]::new);
 			if (crimsonForests.length > 0) {

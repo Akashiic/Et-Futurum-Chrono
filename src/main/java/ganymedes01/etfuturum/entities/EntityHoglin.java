@@ -25,6 +25,8 @@ import net.minecraft.init.Items;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.potion.Potion;
+import net.minecraft.potion.PotionEffect;
 import net.minecraft.tileentity.TileEntityFlowerPot;
 import net.minecraft.util.ChunkCoordinates;
 import net.minecraft.util.DamageSource;
@@ -59,6 +61,7 @@ public class EntityHoglin extends EntityAnimal implements IMob, IHoglin {
 	private static final int RETREAT_DISTANCE = 15;
 	private static final int HUNTER_DISTANCE = 8;
 	private static final int MAX_IDLE_AGE = 100;
+	private static final int CONVERSION_TIME = 300;
 
 	private int attackAnimationTicks;
 	private int timeInOverworld;
@@ -148,6 +151,13 @@ public class EntityHoglin extends EntityAnimal implements IMob, IHoglin {
 
 	public void setImmuneToZombification(boolean immune) {
 		dataWatcher.updateObject(IMMUNE, (byte) (immune ? 1 : 0));
+	}
+
+	/**
+	 * @return If it turns into a zoglin, which happens everywhere but in the Nether
+	 */
+	public boolean isConverting() {
+		return !worldObj.provider.isHellWorld && !isImmuneToZombification();
 	}
 
 	@Override
@@ -391,6 +401,12 @@ public class EntityHoglin extends EntityAnimal implements IMob, IHoglin {
 			}
 		}
 		super.updateAITasks();
+		if (!isConverting()) {
+			timeInOverworld = 0;
+		} else if (++timeInOverworld > CONVERSION_TIME) {
+			convert();
+			return;
+		}
 
 		boolean isFighting = getAttackTarget() != null;
 		boolean isRetreating = !isFighting && avoidTarget != null;
@@ -399,6 +415,46 @@ public class EntityHoglin extends EntityAnimal implements IMob, IHoglin {
 		}
 		wasFighting = isFighting;
 		wasRetreating = isRetreating;
+	}
+
+	private void convert() {
+		EntityZoglin zoglin = new EntityZoglin(worldObj);
+		zoglin.copyLocationAndAnglesFrom(this);
+		zoglin.rotationYawHead = rotationYawHead;
+		zoglin.renderYawOffset = renderYawOffset;
+		zoglin.setChild(isChild());
+		zoglin.setCanPickUpLoot(canPickUpLoot());
+		if (hasCustomNameTag()) {
+			zoglin.setCustomNameTag(getCustomNameTag());
+			zoglin.setAlwaysRenderNameTag(getAlwaysRenderNameTag());
+		}
+		if (isNoDespawnRequired()) {
+			zoglin.func_110163_bv/*enablePersistence*/();
+		}
+		for (int i = 0; i < 5; i++) {
+			zoglin.setCurrentItemOrArmor(i, getEquipmentInSlot(i));
+		}
+		for (Object effect : getActivePotionEffects()) {
+			zoglin.addPotionEffect(new PotionEffect((PotionEffect) effect));
+		}
+		zoglin.addPotionEffect(new PotionEffect(Potion.confusion.id, 200));
+		if (!worldObj.spawnEntityInWorld(zoglin)) {
+			timeInOverworld = 0;
+			return;
+		}
+		playSound(getSound("converted_to_zombified"), getSoundVolume(), getSoundPitch());
+		if (getLeashed()) {
+			Entity holder = getLeashedToEntity();
+			clearLeashed(true, false);
+			zoglin.setLeashedToEntity(holder, true);
+		}
+		if (ridingEntity != null) {
+			zoglin.mountEntity(ridingEntity);
+		}
+		if (riddenByEntity != null) {
+			riddenByEntity.mountEntity(zoglin);
+		}
+		setDead();
 	}
 
 	/**
@@ -508,7 +564,7 @@ public class EntityHoglin extends EntityAnimal implements IMob, IHoglin {
 
 	@Override
 	protected String getLivingSound() {
-		if (avoidTarget != null && getAttackTarget() == null) {
+		if (isConverting() || avoidTarget != null && getAttackTarget() == null) {
 			return getSound("retreat");
 		}
 		if (getAttackTarget() != null) {

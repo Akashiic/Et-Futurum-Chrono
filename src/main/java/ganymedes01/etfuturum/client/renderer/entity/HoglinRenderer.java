@@ -1,6 +1,7 @@
 package ganymedes01.etfuturum.client.renderer.entity;
 
 import ganymedes01.etfuturum.client.model.ModelHoglin;
+import ganymedes01.etfuturum.entities.EntityHoglin;
 import ganymedes01.etfuturum.entities.IHoglin;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.util.ResourceLocation;
@@ -19,6 +20,11 @@ public class HoglinRenderer<T extends EntityLiving & IHoglin> extends AnimatedMo
 		super(new ModelHoglin<>(false), new ModelHoglin<>(true), 0.7F);
 		texture = getTexture(name + "_adult");
 		babyTexture = getTexture(name + "_baby");
+	}
+
+	@Override
+	protected boolean isShaking(T entity) {
+		return entity instanceof EntityHoglin hoglin && hoglin.isConverting();
 	}
 
 	@Override
