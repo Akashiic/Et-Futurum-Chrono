@@ -1108,8 +1108,6 @@ public class EtFuturum {
 		config.addSoundEvent(ver, "entity.item_frame.rotate_item", "player");
 		config.addSoundEvent(ver, "entity.painting.break", "player");
 		config.addSoundEvent(ver, "entity.painting.place", "player");
-		config.addSoundEvent(ver, "entity.leash_knot.break", "player");
-		config.addSoundEvent(ver, "entity.leash_knot.place", "player");
 		config.addSoundEvent(ver, "entity.ender_eye.death", "neutral");
 		config.addSoundEvent(ver, "entity.ender_eye.launch", "neutral");
 		config.addSoundEvent(ver, "entity.fishing_bobber.retrieve", "neutral");

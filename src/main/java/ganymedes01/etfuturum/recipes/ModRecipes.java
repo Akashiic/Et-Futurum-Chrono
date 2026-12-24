@@ -55,6 +55,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.item.crafting.CraftingManager;
 import net.minecraft.item.crafting.FurnaceRecipes;
 import net.minecraft.item.crafting.IRecipe;
+import net.minecraft.item.crafting.ShapedRecipes;
 import net.minecraft.item.crafting.RecipeFireworks;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
@@ -75,6 +76,7 @@ import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.tuple.Pair;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
@@ -163,7 +165,7 @@ public class ModRecipes {
 		}
 
 		if (ConfigFunctions.enableModernLeads && !ModsList.GTNH.isLoaded()) {
-			removeFirstRecipeFor(Items.lead);
+			removeOldLeadRecipe();
 			GameRegistry.addRecipe(new ItemStack(Items.lead, 2), "xx ", "xx ", "  x", 'x', Items.string);
 		}
 
@@ -2068,6 +2070,20 @@ public class ModRecipes {
 
 	private static void removeFirstRecipeFor(Item item) {
 		removeFirstRecipeFor(item, OreDictionary.WILDCARD_VALUE);
+	}
+
+	/**
+	 * Other mods have recipes for leads too, which can come first.
+	 */
+	private static void removeOldLeadRecipe() {
+		Iterator<IRecipe> iterator = CraftingManager.getInstance().getRecipeList().iterator();
+		while (iterator.hasNext()) {
+			if (iterator.next() instanceof ShapedRecipes recipe && recipe.getRecipeOutput() != null && recipe.getRecipeOutput().getItem() == Items.lead
+					&& Arrays.stream(recipe.recipeItems).anyMatch(stack -> stack != null && stack.getItem() == Items.slime_ball)) {
+				iterator.remove();
+				return;
+			}
+		}
 	}
 
 	private static void removeFirstRecipeFor(Item item, int meta) {
