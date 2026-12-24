@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.recipes;
 
+import ganymedes01.etfuturum.items.ItemSpear;
 import ganymedes01.etfuturum.potion.ModernEffectColors;
 import ganymedes01.etfuturum.configuration.configs.ConfigEnchantsPotions;
 import cpw.mods.fml.common.registry.GameRegistry;
@@ -35,11 +36,12 @@ import ganymedes01.etfuturum.recipes.crafting.RecipeAddPattern;
 import ganymedes01.etfuturum.recipes.crafting.RecipeDecoratedPot;
 import ganymedes01.etfuturum.recipes.crafting.RecipeDuplicatePattern;
 import ganymedes01.etfuturum.recipes.crafting.RecipeDyedShulkerBox;
-import ganymedes01.etfuturum.recipes.crafting.RecipeWolfArmorDye;
+import ganymedes01.etfuturum.recipes.crafting.RecipeArmorDye;
 import ganymedes01.etfuturum.recipes.crafting.RecipeFixedFireworks;
 import ganymedes01.etfuturum.recipes.crafting.RecipeTippedArrow;
 import ganymedes01.etfuturum.recipes.crafting.ShapedEtFuturumRecipe;
 import ganymedes01.etfuturum.recipes.crafting.ShapelessEtFuturumRecipe;
+import ganymedes01.etfuturum.spear.SpearType;
 import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
@@ -590,6 +592,7 @@ public class ModRecipes {
 		addShapedRecipe(ModItems.SPECTRAL_ARROW.newItemStack(2), " # ", "#X#", " # ", '#', "dustGlowstone", 'X', Items.arrow);
 		addShapelessRecipe(ModItems.GLOW_ITEM_FRAME.newItemStack(), Items.item_frame, ModItems.GLOW_INK_SAC.newItemStack());
 		addShapedRecipe(ModItems.MACE.newItemStack(), "#", "I", '#', ModBlocks.HEAVY_CORE.newItemStack(), 'I', ModItems.BREEZE_ROD.newItemStack());
+		addEquipmentRecipes();
 		addShapelessRecipe(ModItems.WIND_CHARGE.newItemStack(4), ModItems.BREEZE_ROD.newItemStack());
 		addShapedRecipe(ModItems.TURTLE_HELMET.newItemStack(), "xxx", "x x", 'x', ModItems.TURTLE_SCUTE.newItemStack());
 		if (ConfigExperiments.enableWarpedBlocks) {
@@ -597,8 +600,10 @@ public class ModRecipes {
 		}
 		if (ModItems.WOLF_ARMOR.isEnabled()) {
 			addShapedRecipe(ModItems.WOLF_ARMOR.newItemStack(), "x  ", "xxx", "x x", 'x', ModItems.ARMADILLO_SCUTE.newItemStack());
-			RecipeSorter.register(Reference.MOD_ID + ".RecipeWolfArmorDye", RecipeWolfArmorDye.class, Category.SHAPELESS, "after:minecraft:shapeless");
-			GameRegistry.addRecipe(new RecipeWolfArmorDye());
+		}
+		if (ModItems.WOLF_ARMOR.isEnabled() || ModItems.LEATHER_HORSE_ARMOR.isEnabled()) {
+			RecipeSorter.register(Reference.MOD_ID + ".RecipeArmorDye", RecipeArmorDye.class, Category.SHAPELESS, "after:minecraft:shapeless");
+			GameRegistry.addRecipe(new RecipeArmorDye());
 		}
 		if (ModItems.CUSHION.isEnabled()) {
 			for (int i = 0; i < dye_names.length; i++) {
@@ -1880,6 +1885,51 @@ public class ModRecipes {
 	private static void addSmelting(Item input, ItemStack output, float exp) {
 		if (validateItems(input) && validateItems(output)) {
 			GameRegistry.addSmelting(input, output, exp);
+		}
+	}
+
+	private static void addEquipmentRecipes() {
+		for (ModItems item : ModItems.values()) {
+			if (item.get() instanceof ItemSpear) {
+				SpearType type = ((ItemSpear) item.get()).getType();
+				if (type != SpearType.NETHERITE) {
+					addShapedRecipe(item.newItemStack(), "  X", " # ", "#  ", 'X', type.ore, '#', "stickWood");
+				}
+			}
+		}
+
+		addShapedRecipe(ModItems.COPPER_HELMET.newItemStack(), "xxx", "x x", 'x', "ingotCopper");
+		addShapedRecipe(ModItems.COPPER_CHESTPLATE.newItemStack(), "x x", "xxx", "xxx", 'x', "ingotCopper");
+		addShapedRecipe(ModItems.COPPER_LEGGINGS.newItemStack(), "xxx", "x x", "x x", 'x', "ingotCopper");
+		addShapedRecipe(ModItems.COPPER_BOOTS.newItemStack(), "x x", "x x", 'x', "ingotCopper");
+		addShapedRecipe(ModItems.COPPER_PICKAXE.newItemStack(), "xxx", " s ", " s ", 'x', "ingotCopper", 's', "stickWood");
+		addShapedRecipe(ModItems.COPPER_SHOVEL.newItemStack(), "x", "s", "s", 'x', "ingotCopper", 's', "stickWood");
+		addShapedRecipe(ModItems.COPPER_AXE.newItemStack(), "xx", "xs", " s", 'x', "ingotCopper", 's', "stickWood");
+		addShapedRecipe(ModItems.COPPER_HOE.newItemStack(), "xx", " s", " s", 'x', "ingotCopper", 's', "stickWood");
+		addShapedRecipe(ModItems.COPPER_SWORD.newItemStack(), "x", "x", "s", 'x', "ingotCopper", 's', "stickWood");
+		addShapedRecipe(ModItems.LEATHER_HORSE_ARMOR.newItemStack(), "x x", "xxx", "x x", 'x', Items.leather);
+
+		if (ConfigBlocksItems.enableGearSmelting) {
+			smeltGear(new ItemStack(Items.gold_nugget), Items.golden_helmet, Items.golden_chestplate, Items.golden_leggings, Items.golden_boots, Items.golden_pickaxe,
+					Items.golden_shovel, Items.golden_axe, Items.golden_hoe, Items.golden_sword, Items.golden_horse_armor, ModItems.GOLDEN_SPEAR.get());
+			smeltGear(ModItems.NUGGET_IRON.newItemStack(), Items.iron_helmet, Items.iron_chestplate, Items.iron_leggings, Items.iron_boots, Items.iron_pickaxe,
+					Items.iron_shovel, Items.iron_axe, Items.iron_hoe, Items.iron_sword, Items.iron_horse_armor, Items.chainmail_helmet, Items.chainmail_chestplate,
+					Items.chainmail_leggings, Items.chainmail_boots, ModItems.IRON_SPEAR.get());
+			smeltGear(ModItems.COPPER_NUGGET.newItemStack(), ModItems.COPPER_HELMET.get(), ModItems.COPPER_CHESTPLATE.get(), ModItems.COPPER_LEGGINGS.get(), ModItems.COPPER_BOOTS.get(),
+					ModItems.COPPER_PICKAXE.get(), ModItems.COPPER_SHOVEL.get(), ModItems.COPPER_AXE.get(), ModItems.COPPER_HOE.get(), ModItems.COPPER_SWORD.get(),
+					ModItems.COPPER_HORSE_ARMOR.get(), ModItems.COPPER_SPEAR.get());
+		}
+	}
+
+	/**
+	 * Leaves alone what another mod already smelts.
+	 */
+	private static void smeltGear(ItemStack nugget, Item... gear) {
+		for (Item item : gear) {
+			ItemStack stack = new ItemStack(item, 1, OreDictionary.WILDCARD_VALUE);
+			if (FurnaceRecipes.smelting().getSmeltingResult(new ItemStack(item)) == null) {
+				addSmelting(stack, nugget.copy(), 0.1F);
+			}
 		}
 	}
 

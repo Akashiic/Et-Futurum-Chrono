@@ -162,6 +162,9 @@ public class ModelPiglin extends ModelBiped {
 			WeaponPose.stretchOut(bipedRightArm, bipedLeftArm, isBaby && hasWeapon ? 0 : isAngry ? -PI / 1.5F : -PI / 2.25F, onGround);
 			WeaponPose.bob(bipedRightArm, bipedLeftArm, age);
 		}
+		if (SpearPose.isHeldBy(entity)) {
+			SpearPose.poseArms(this, (EntityLivingBase) entity, limbSwing, limbSwingAmount, age);
+		}
 		if (leftEar != null && !(entity instanceof EntityPiglin piglin && piglin.isDancing())) {
 			float angle = isBaby ? BABY_EAR_ANGLE : ADULT_EAR_ANGLE;
 			float speed = age * 0.1F + limbSwing * 0.5F;

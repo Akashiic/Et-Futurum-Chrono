@@ -41,10 +41,12 @@ import ganymedes01.etfuturum.items.ItemFungusOnAStick;
 import ganymedes01.etfuturum.items.ItemGlowBerries;
 import ganymedes01.etfuturum.items.ItemHarness;
 import ganymedes01.etfuturum.items.ItemHoneyBottle;
+import ganymedes01.etfuturum.items.ItemHorseArmor;
 import ganymedes01.etfuturum.items.ItemIceBall;
 import ganymedes01.etfuturum.items.ItemLingeringPotion;
 import ganymedes01.etfuturum.items.ItemMace;
 import ganymedes01.etfuturum.items.ItemMobBucket;
+import ganymedes01.etfuturum.items.ItemSpear;
 import ganymedes01.etfuturum.items.ItemSulfurCubeBucket;
 import ganymedes01.etfuturum.items.ItemNautilusArmor;
 import ganymedes01.etfuturum.items.ItemNetheriteIngot;
@@ -64,6 +66,7 @@ import ganymedes01.etfuturum.items.ItemWindCharge;
 import ganymedes01.etfuturum.items.ItemWolfArmor;
 import ganymedes01.etfuturum.items.ItemWoodSign;
 import ganymedes01.etfuturum.items.equipment.ItemArmorElytra;
+import ganymedes01.etfuturum.items.equipment.ItemCopperArmour;
 import ganymedes01.etfuturum.items.equipment.ItemEFRArmour;
 import ganymedes01.etfuturum.items.equipment.ItemEFRAxe;
 import ganymedes01.etfuturum.items.equipment.ItemEFRHoe;
@@ -75,6 +78,7 @@ import ganymedes01.etfuturum.items.rawore.modded.BaseRawOre;
 import ganymedes01.etfuturum.items.rawore.modded.ItemGeneralModdedRawOre;
 import ganymedes01.etfuturum.lib.Reference;
 import ganymedes01.etfuturum.potion.PotionSlowFalling;
+import ganymedes01.etfuturum.spear.SpearType;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.Item;
@@ -259,6 +263,25 @@ public enum ModItems {
 
 	//Debug Item
 	NAUTILUS_ARMOR(ConfigEntities.enableNautilus, new ItemNautilusArmor()),
+	WOODEN_SPEAR(ConfigBlocksItems.enableSpears, new ItemSpear(SpearType.WOODEN)),
+	STONE_SPEAR(ConfigBlocksItems.enableSpears, new ItemSpear(SpearType.STONE)),
+	COPPER_SPEAR(ConfigBlocksItems.enableSpears, new ItemSpear(SpearType.COPPER)),
+	IRON_SPEAR(ConfigBlocksItems.enableSpears, new ItemSpear(SpearType.IRON)),
+	GOLDEN_SPEAR(ConfigBlocksItems.enableSpears, new ItemSpear(SpearType.GOLDEN)),
+	DIAMOND_SPEAR(ConfigBlocksItems.enableSpears, new ItemSpear(SpearType.DIAMOND)),
+	NETHERITE_SPEAR(ConfigBlocksItems.enableSpears && ConfigBlocksItems.enableNetherite, new ItemSpear(SpearType.NETHERITE)),
+	COPPER_HELMET(ConfigBlocksItems.enableCopperEquipment, new ItemCopperArmour(0)),
+	COPPER_CHESTPLATE(ConfigBlocksItems.enableCopperEquipment, new ItemCopperArmour(1)),
+	COPPER_LEGGINGS(ConfigBlocksItems.enableCopperEquipment, new ItemCopperArmour(2)),
+	COPPER_BOOTS(ConfigBlocksItems.enableCopperEquipment, new ItemCopperArmour(3)),
+	COPPER_PICKAXE(ConfigBlocksItems.enableCopperEquipment, new ItemEFRPickaxe(ModMaterials.COPPER_TOOL, -1, "copper_pickaxe", "copper_pickaxe", "ingotCopper")),
+	COPPER_SHOVEL(ConfigBlocksItems.enableCopperEquipment, new ItemEFRSpade(ModMaterials.COPPER_TOOL, -1, "copper_shovel", "copper_shovel", "ingotCopper")),
+	COPPER_AXE(ConfigBlocksItems.enableCopperEquipment, new ItemEFRAxe(ModMaterials.COPPER_TOOL, -1, "copper_axe", "copper_axe", "ingotCopper")),
+	COPPER_HOE(ConfigBlocksItems.enableCopperEquipment, new ItemEFRHoe(ModMaterials.COPPER_TOOL, -1, "copper_hoe", "copper_hoe", "ingotCopper")),
+	COPPER_SWORD(ConfigBlocksItems.enableCopperEquipment, new ItemEFRSword(ModMaterials.COPPER_TOOL, -1, "copper_sword", "copper_sword", "ingotCopper")),
+	LEATHER_HORSE_ARMOR(ConfigBlocksItems.enableHorseArmors, new ItemHorseArmor(ItemHorseArmor.Type.LEATHER)),
+	COPPER_HORSE_ARMOR(ConfigBlocksItems.enableHorseArmors, new ItemHorseArmor(ItemHorseArmor.Type.COPPER)),
+	NETHERITE_HORSE_ARMOR(ConfigBlocksItems.enableHorseArmors && ConfigBlocksItems.enableNetherite, new ItemHorseArmor(ItemHorseArmor.Type.NETHERITE)),
 	DEBUGGING_TOOL(Reference.DEV_ENVIRONMENT, new DebugTestItem());
 
 	public static final ModItems[] CHEST_BOATS = new ModItems[]{OAK_CHEST_BOAT, SPRUCE_CHEST_BOAT, BIRCH_CHEST_BOAT, JUNGLE_CHEST_BOAT, ACACIA_CHEST_BOAT, DARK_OAK_CHEST_BOAT, MANGROVE_CHEST_BOAT, CHERRY_CHEST_BOAT, BAMBOO_CHEST_RAFT, PALE_OAK_CHEST_BOAT, POPLAR_CHEST_BOAT};

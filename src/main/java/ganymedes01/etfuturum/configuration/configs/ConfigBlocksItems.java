@@ -59,6 +59,10 @@ public class ConfigBlocksItems extends ConfigBase {
 	public static boolean enableCrossbow;
 	public static boolean enableTrident;
 	public static boolean enableMace;
+	public static boolean enableSpears;
+	public static boolean enableCopperEquipment;
+	public static boolean enableHorseArmors;
+	public static boolean enableGearSmelting;
 	public static boolean enableLingeringPotions;
 	public static boolean enableCryingObsidian;
 	public static boolean enableBrewingStands;
@@ -483,6 +487,10 @@ public class ConfigBlocksItems extends ConfigBase {
 		enableCrossbow = getBoolean("enableCrossbow", catItemMisc, true, "It takes arrows from the inventory. To load it with a firework, put this in the offhand (Backhand mod) or in the hotbar slot beside the crossbow. Pillagers use it.");
 		enableTrident = getBoolean("enableTrident", catItemMisc, true, "A weapon that can also be thrown. There is no recipe, only drowned have it.");
 		enableMace = getBoolean("enableMace", catItemMisc, true, "A weapon that does more damage the further its user falls before the hit. It is made of a heavy core and a breeze rod, so the recipe needs breezes and heavy cores.");
+		enableSpears = getBoolean("enableSpears", catItemMisc, true, "Weapons with a long reach. Hold the attack button to jab everyone in a line. Hold the use button to keep the spear forward: the faster you move, for example on a horse, the more damage it does. Zombies, husks, piglins and riders use them.");
+		enableCopperEquipment = getBoolean("enableCopperEquipment", catItemMisc, true, "Copper tools, weapons and armor, between stone or leather and iron. They are made and repaired with any copper ingot.");
+		enableHorseArmors = getBoolean("enableHorseArmors", catItemMisc, true, "Leather, copper and netherite armor for horses. Leather can be dyed. Copper has no recipe.");
+		enableGearSmelting = getBoolean("enableGearSmelting", catItemMisc, true, "Iron, chain, gold and copper equipment can be smelted into one nugget.");
 		enableLingeringPotions = getBoolean("enableLingeringPotions", catItemMisc, true, "");
 		enableRawOres = getBoolean("enableRawOres", catItemMisc, true, "If true, vanilla and Et Futurum copper ores will drop raw ore items.");
 
@@ -548,7 +556,7 @@ public class ConfigBlocksItems extends ConfigBase {
 				|| enableCandles || enableHangingSigns || enableShelves || enableBell || enableCampfires || enableChiseledBookshelf || enableCrafter || enableDecoratedPot
 				|| enableMobHeads || enableGrindstone || enableHeavyCore || enableLectern || enablePowderSnow || enableRespawnAnchor || enableScaffolding || enableStrawBed
 				|| enableCorals || enableKelp || enableSeagrass || enableSeaPickle || enableConduit
-				|| enableFrogspawn || enableDriedGhast || enableSnifferEgg || enableTurtleEgg || enableSuspiciousBlocks || enableCrossbow || enableTrident || enableMace || enableCreakingHeart || enableTrialChamberBlocks
+				|| enableFrogspawn || enableDriedGhast || enableSnifferEgg || enableTurtleEgg || enableSuspiciousBlocks || enableCrossbow || enableTrident || enableMace || enableSpears || enableCopperEquipment || enableHorseArmors || enableCreakingHeart || enableTrialChamberBlocks
 				|| enableNewCommandBlocks || enableStructureBlocks || enableTestBlocks
 				|| enableSpectralArrows || enableGlowItemFrames || enableCushions || enableBounce || enableFlurry;
 	}

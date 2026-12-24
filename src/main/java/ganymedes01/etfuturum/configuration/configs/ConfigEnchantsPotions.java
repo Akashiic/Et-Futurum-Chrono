@@ -19,6 +19,7 @@ public class ConfigEnchantsPotions extends ConfigBase {
 	public static boolean enableDensity;
 	public static boolean enableBreach;
 	public static boolean enableWindBurst;
+	public static boolean enableLunge;
 	public static boolean enableSweepingEdge;
 	public static int mendingID;
 	public static int frostWalkerID;
@@ -33,6 +34,7 @@ public class ConfigEnchantsPotions extends ConfigBase {
 	public static int densityID;
 	public static int breachID;
 	public static int windBurstID;
+	public static int lungeID;
 	public static int sweepingEdgeID;
 	public static boolean modernEffectColors;
 	public static int levitationID;
@@ -90,6 +92,8 @@ public class ConfigEnchantsPotions extends ConfigBase {
 		breachID = getInt("breachID", catEnchants, getDefaultEnchantmentID(240), 0, Short.MAX_VALUE, "");
 		enableWindBurst = getBoolean("windBurst", catEnchants, true, "Only used if maces are enabled.");
 		windBurstID = getInt("windBurstID", catEnchants, getDefaultEnchantmentID(241), 0, Short.MAX_VALUE, "");
+		enableLunge = getBoolean("lunge", catEnchants, true, "Only used if spears are enabled.");
+		lungeID = getInt("lungeID", catEnchants, getDefaultEnchantmentID(242), 0, Short.MAX_VALUE, "");
 		enableSweepingEdge = getBoolean("sweepingEdge", catEnchants, true, "Only used if sweep attacks are enabled.");
 		sweepingEdgeID = getInt("sweepingEdgeID", catEnchants, getDefaultEnchantmentID(247), 0, Short.MAX_VALUE, "");
 

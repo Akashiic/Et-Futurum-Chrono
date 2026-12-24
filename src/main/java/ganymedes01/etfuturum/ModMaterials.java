@@ -12,6 +12,9 @@ public class ModMaterials {
 	/** The multiplier of its durability is 25, like in newer versions. */
 	public static final ItemArmor.ArmorMaterial TURTLE_ARMOUR = EnumHelper.addArmorMaterial("Turtle_Armour", 25, new int[]{2, 6, 5, 2}, 9);
 
+	public static final ItemArmor.ArmorMaterial COPPER_ARMOUR = EnumHelper.addArmorMaterial("Copper_Armour", 11, new int[]{2, 4, 3, 1}, 8);
+	public static final Item.ToolMaterial COPPER_TOOL = EnumHelper.addToolMaterial("Copper_Tool", 1, 190, 5, 1, 13);
+
 	static {
 		ModMaterials.NETHERITE_TOOL.setRepairItem(new ItemStack(ModItems.NETHERITE_INGOT.get()));
 		ModMaterials.NETHERITE_ARMOUR.customCraftingMaterial = ModItems.NETHERITE_INGOT.get();

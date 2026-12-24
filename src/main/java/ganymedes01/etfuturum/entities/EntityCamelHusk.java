@@ -43,8 +43,7 @@ public class EntityCamelHusk extends EntityCamel {
 		if (!world.spawnEntityInWorld(camel)) {
 			return null;
 		}
-		// Newer versions give it a spear
-		husk.setCurrentItemOrArmor(0, new ItemStack(Items.iron_sword));
+		husk.setCurrentItemOrArmor(0, ModItems.IRON_SPEAR.isEnabled() ? ModItems.IRON_SPEAR.newItemStack() : new ItemStack(Items.iron_sword));
 		husk.mountEntity(camel);
 		if (ConfigEntities.enableParched) {
 			EntityParched parched = new EntityParched(world);

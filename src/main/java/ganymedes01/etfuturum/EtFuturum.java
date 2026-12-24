@@ -112,6 +112,10 @@ import ganymedes01.etfuturum.network.SmashHandler;
 import ganymedes01.etfuturum.network.SmashMessage;
 import ganymedes01.etfuturum.network.SonicBoomHandler;
 import ganymedes01.etfuturum.network.SonicBoomMessage;
+import ganymedes01.etfuturum.network.SpearHitHandler;
+import ganymedes01.etfuturum.network.SpearHitMessage;
+import ganymedes01.etfuturum.network.SpearJabHandler;
+import ganymedes01.etfuturum.network.SpearJabMessage;
 import ganymedes01.etfuturum.network.StartElytraFlyingHandler;
 import ganymedes01.etfuturum.network.StartElytraFlyingMessage;
 import ganymedes01.etfuturum.network.SpinAttackHandler;
@@ -376,6 +380,8 @@ public class EtFuturum {
 		networkWrapper.registerMessage(VillagerLookHandler.class, VillagerLookMessage.class, 61, Side.CLIENT);
 		networkWrapper.registerMessage(RaidBarHandler.class, RaidBarMessage.class, 62, Side.CLIENT);
 		networkWrapper.registerMessage(SmashHandler.class, SmashMessage.class, 31, Side.CLIENT);
+		networkWrapper.registerMessage(SpearJabHandler.class, SpearJabMessage.class, 41, Side.SERVER);
+		networkWrapper.registerMessage(SpearHitHandler.class, SpearHitMessage.class, 42, Side.CLIENT);
 
 		if (!Reference.SNAPSHOT_BUILD && !Reference.DEV_ENVIRONMENT) {
 			MCLibModules.updateCheckAPI.submitModTask(MOD_ID, Reference.VERSION_NUMBER, Reference.VERSION_URL);
@@ -1593,6 +1599,10 @@ public class EtFuturum {
 		}
 		if (ConfigBlocksItems.enableMace) {
 			config.addModernSoundEvents("item.mace.smash_air", "item.mace.smash_ground", "item.mace.smash_ground_heavy");
+		}
+		if (ConfigBlocksItems.enableSpears) {
+			config.addModernSoundEvents("item.spear.attack", "item.spear.hit", "item.spear.lunge_1", "item.spear.lunge_2", "item.spear.lunge_3", "item.spear.use",
+					"item.spear_wood.attack", "item.spear_wood.hit", "item.spear_wood.use");
 		}
 		if (ConfigEntities.enableEvokers) {
 			config.addModernSoundEvents("entity.evoker.ambient", "entity.evoker.cast_spell", "entity.evoker.death", "entity.evoker.hurt", "entity.evoker.prepare_attack",

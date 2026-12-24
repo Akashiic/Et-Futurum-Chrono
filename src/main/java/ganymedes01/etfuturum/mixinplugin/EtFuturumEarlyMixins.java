@@ -353,8 +353,17 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("glowing.EntityFlagInvoker");
 		}
 
-		if (ConfigBlocksItems.enableMace) {
+		if (ConfigBlocksItems.enableHorseArmors) {
+			mixins.add("horsearmor.MixinEntityHorse");
+		}
+
+		if (ConfigBlocksItems.enableMace || ConfigBlocksItems.enableSpears) {
 			mixins.add("mace.MixinEnchantment");
+		}
+
+		if (ConfigBlocksItems.enableSpears) {
+			mixins.add("spear.MixinEntityLivingBase");
+			mixins.add("spear.MixinEntityZombie");
 		}
 
 		if (ConfigMechanics.enableModernStrength) {
@@ -410,6 +419,19 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			if (ConfigBlocksItems.enableTrident) {
 				mixins.add("trident.client.MixinModelBiped");
 				mixins.add("trident.client.MixinRenderPlayer");
+			}
+
+			if (ConfigBlocksItems.enableSpears) {
+				mixins.add("spear.client.MixinMinecraft");
+				mixins.add("spear.client.MixinEntityPlayer");
+				mixins.add("spear.client.MixinEntityPlayerSP");
+				mixins.add("spear.client.MixinItemRenderer");
+				mixins.add("spear.client.MixinModelBiped");
+				mixins.add("spear.client.MixinModelZombie");
+			}
+
+			if (ConfigBlocksItems.enableHorseArmors) {
+				mixins.add("horsearmor.client.MixinEntityHorse");
 			}
 
 			if (ConfigEnchantsPotions.enableSwiftSneak) {

@@ -46,7 +46,7 @@ public final class PiglinItems {
 	 */
 	public static void init() {
 		LOVED.addAll(Arrays.asList(Items.gold_ingot, Items.clock, Items.golden_carrot, Items.speckled_melon, Items.golden_apple, Items.golden_horse_armor,
-				Items.golden_sword, Items.golden_pickaxe, Items.golden_shovel, Items.golden_axe, Items.golden_hoe));
+				Items.golden_sword, Items.golden_pickaxe, Items.golden_shovel, Items.golden_axe, Items.golden_hoe, ModItems.GOLDEN_SPEAR.get()));
 		addBlocks(LOVED, Blocks.gold_block, Blocks.gold_ore, Blocks.light_weighted_pressure_plate);
 		addBlocks(LOVED, ModBlocks.GILDED_BLACKSTONE, ModBlocks.BELL, ModBlocks.NETHER_GOLD_ORE, ModBlocks.DEEPSLATE_GOLD_ORE, ModBlocks.GOLDEN_DANDELION);
 		addBlocks(REPELLENTS, ModBlocks.SOUL_TORCH, ModBlocks.SOUL_LANTERN, ModBlocks.SOUL_CAMPFIRE);

@@ -68,6 +68,10 @@ public class ItemWolfArmor extends BaseItem {
 	 */
 	@Override
 	public boolean onItemUseFirst(ItemStack stack, EntityPlayer player, World world, int x, int y, int z, int side, float hitX, float hitY, float hitZ) {
+		return washInCauldron(stack, world, x, y, z);
+	}
+
+	public static boolean washInCauldron(ItemStack stack, World world, int x, int y, int z) {
 		int water = world.getBlockMetadata(x, y, z);
 		if (world.getBlock(x, y, z) != Blocks.cauldron || water == 0 || getColor(stack) == NO_COLOR) {
 			return false;

@@ -2,11 +2,13 @@ package ganymedes01.etfuturum;
 
 import baubles.common.lib.PlayerHandler;
 import ganymedes01.etfuturum.compat.ModsList;
+import ganymedes01.etfuturum.configuration.configs.ConfigBlocksItems;
 import ganymedes01.etfuturum.configuration.configs.ConfigEnchantsPotions;
 import ganymedes01.etfuturum.configuration.configs.ConfigMechanics;
 import ganymedes01.etfuturum.configuration.configs.ConfigModCompat;
 import ganymedes01.etfuturum.enchantment.CrossbowEnchantment;
 import ganymedes01.etfuturum.enchantment.FrostWalker;
+import ganymedes01.etfuturum.enchantment.Lunge;
 import ganymedes01.etfuturum.enchantment.MaceEnchantment;
 import ganymedes01.etfuturum.enchantment.Mending;
 import ganymedes01.etfuturum.enchantment.SweepingEdge;
@@ -45,6 +47,7 @@ public class ModEnchantments {
 	public static Enchantment density;
 	public static Enchantment breach;
 	public static Enchantment windBurst;
+	public static Enchantment lunge;
 	public static Enchantment sweepingEdge;
 
 	private static final Map<EntityLivingBase, double[]> prevMoveCache = new WeakHashMap<>();
@@ -81,6 +84,9 @@ public class ModEnchantments {
 				breach = new MaceEnchantment(ConfigEnchantsPotions.breachID, "breach", 2, 4, 15, 9, 50, false);
 			if (ConfigEnchantsPotions.enableWindBurst)
 				windBurst = new MaceEnchantment(ConfigEnchantsPotions.windBurstID, "wind_burst", 2, 3, 15, 9, 50, true);
+		}
+		if (ConfigBlocksItems.enableSpears && ConfigEnchantsPotions.enableLunge) {
+			lunge = new Lunge();
 		}
 		if (ConfigMechanics.enableSweepAttack && ConfigEnchantsPotions.enableSweepingEdge)
 			sweepingEdge = new SweepingEdge();
