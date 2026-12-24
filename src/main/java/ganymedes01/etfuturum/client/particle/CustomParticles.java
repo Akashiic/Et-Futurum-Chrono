@@ -1,5 +1,7 @@
 package ganymedes01.etfuturum.client.particle;
 
+import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
+import ganymedes01.etfuturum.core.utils.NamedParticles;
 import ganymedes01.etfuturum.core.utils.RandomXoshiro256StarStar;
 import ganymedes01.etfuturum.lib.Reference;
 import net.minecraft.block.Block;
@@ -103,18 +105,80 @@ public class CustomParticles {
 		return spawnParticle(world, particle);
 	}
 
-	public static EntityFX spawnAshParticle(World world, double x, double y, double z) {
-		double d0 = rand.nextFloat() * -1.9D * rand.nextFloat() * 0.1D;
-		double d1 = rand.nextFloat() * -0.5D * rand.nextFloat() * 0.1D * 5.0D;
-		double d2 = rand.nextFloat() * -1.9D * rand.nextFloat() * 0.1D;
-		EntityFX particle = new BiomeFX(world, x, y, z, d0, d1, d2, (float) MathHelper.getRandomDoubleInRange(rand, 0.001D, 0.02D));
-		particle.setRBGColorF(0.7294118F, 0.69411767F, 0.7607843F);
-		return spawnParticle(world, particle);
+	/**
+	 * @param white The one of basalt deltas, not the one of soul sand valleys
+	 */
+	public static EntityFX spawnAshParticle(World world, double x, double y, double z, boolean white) {
+		return spawnParticle(world, PuffFX.createAsh(world, x, y, z, white));
+	}
+
+	public static EntityFX spawnDragonBreath(World world, double x, double y, double z, double mX, double mY, double mZ) {
+		return spawnParticle(world, PuffFX.createDragonBreath(world, x, y, z, mX, mY, mZ));
+	}
+
+	public static EntityFX spawnDustPlume(World world, double x, double y, double z) {
+		return spawnParticle(world, PuffFX.createDustPlume(world, x, y, z));
+	}
+
+	public static EntityFX spawnSnowflake(World world, double x, double y, double z, double mX, double mY, double mZ) {
+		return spawnParticle(world, PuffFX.createSnowflake(world, x, y, z, mX, mY, mZ));
+	}
+
+	public static EntityFX spawnReversePortal(World world, double x, double y, double z, double mX, double mY, double mZ) {
+		return spawnParticle(world, new ReversePortalFX(world, x, y, z, mX, mY, mZ));
+	}
+
+	public static EntityFX spawnObsidianTear(World world, double x, double y, double z) {
+		return spawnParticle(world, new ObsidianTearFX(world, x, y, z));
+	}
+
+	public static EntityFX spawnTrialOmen(World world, double x, double y, double z) {
+		return spawnParticle(world, SpriteFX.createTrialOmen(world, x, y, z));
+	}
+
+	public static EntityFX spawnTrialSpawnerDetection(World world, double x, double y, double z, boolean ominous) {
+		return spawnParticle(world, SpriteFX.createDetection(world, x, y, z, ominous));
+	}
+
+	/**
+	 * Flies to the given position, from the offset.
+	 */
+	public static EntityFX spawnVaultConnection(World world, double x, double y, double z, double offsetX, double offsetY, double offsetZ) {
+		return spawnParticle(world, new VaultConnectionFX(world, x, y, z, offsetX, offsetY, offsetZ));
+	}
+
+	/**
+	 * Spawns a particle by its name, which can be used for {@link World#spawnParticle} and the one of the server too.
+	 */
+	public static void spawnNamed(World world, String name, double x, double y, double z) {
+		switch (name) {
+			case NamedParticles.PAUSE_GROWTH -> spawnParticle(world, SpriteFX.createGrowth(world, x, y, z, false));
+			case NamedParticles.RESET_GROWTH -> spawnParticle(world, SpriteFX.createGrowth(world, x, y, z, true));
+			case NamedParticles.TRIAL_OMEN -> spawnTrialOmen(world, x, y, z);
+			case NamedParticles.FREEZING -> spawnParticle(world, new FreezingFX(world, x, y, z));
+			default -> {
+			}
+		}
 	}
 
 	public static EntityFX spawnCherryLeaf(World world, double x, double y, double z) {
-		EntityFX particle = new CherryLeafFX(world, x, y, z);
-		return spawnParticle(world, particle);
+		return spawnParticle(world, LeafFX.createCherry(world, x, y, z));
+	}
+
+	/**
+	 * Lets a leaf fall from a block of leaves every now and then, if there is space below.
+	 *
+	 * @param texture Without the number at the end
+	 * @param first   The first number the textures can have
+	 */
+	public static void spawnFallingLeaf(World world, int x, int y, int z, Random random, float chance, String texture, int first, int textures, int color) {
+		if (!ConfigFunctions.enableFallingLeaves || random.nextFloat() >= chance) {
+			return;
+		}
+		Block below = world.getBlock(x, y - 1, z);
+		if (!below.isLeaves(world, x, y - 1, z) && !World.doesBlockHaveSolidTopSurface(world, x, y - 1, z)) {
+			spawnParticle(world, LeafFX.create(world, x + random.nextDouble(), y - 0.05D, z + random.nextDouble(), texture + "_" + (first + random.nextInt(textures)), color));
+		}
 	}
 
 	public static EntityFX spawnSoulFlame(World world, double x, double y, double z, double mX, double mY, double mZ) {

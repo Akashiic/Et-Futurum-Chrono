@@ -43,7 +43,7 @@ public class ModPotions extends Potion {
 
 	public static void init() {
 		if (ConfigEntities.enableShulker) {
-			levitation = new PotionLevitation("levitation", ConfigEnchantsPotions.levitationID, true, 0xFFFFFF);
+			levitation = new PotionLevitation("levitation", ConfigEnchantsPotions.levitationID, true, ConfigEnchantsPotions.modernEffectColors ? 0xCEFFFF : 0xFFFFFF);
 		}
 		if (ConfigBlocksItems.enableConduit) {
 			conduitPower = new PotionConduitPower("conduit_power", ConfigEnchantsPotions.conduitPowerID);

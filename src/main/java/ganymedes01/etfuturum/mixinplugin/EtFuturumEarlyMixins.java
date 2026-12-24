@@ -213,6 +213,10 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("skeletons.MixinEntitySkeleton");
 		}
 
+		if (ConfigEnchantsPotions.modernEffectColors) {
+			mixins.add("effectparticles.MixinEntityLivingBase");
+		}
+
 		if (ConfigEntities.enableZombieHorses) {
 			mixins.add("zombiehorse.MixinEntityZombie");
 		}
@@ -384,6 +388,10 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 
 			if (ConfigMixins.flowerPotFixes) {
 				mixins.add("flowerpotfix.client.MixinRenderBlocks");
+			}
+
+			if (ConfigFunctions.enableFallingLeaves) {
+				mixins.add("fallingleaves.client.MixinBlockLeaves");
 			}
 
 			if (ConfigFunctions.enableNewTextures) {

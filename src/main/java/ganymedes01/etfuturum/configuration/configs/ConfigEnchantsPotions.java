@@ -32,6 +32,7 @@ public class ConfigEnchantsPotions extends ConfigBase {
 	public static int densityID;
 	public static int breachID;
 	public static int windBurstID;
+	public static boolean modernEffectColors;
 	public static int levitationID;
 	public static int conduitPowerID;
 	public static int badOmenID;
@@ -87,6 +88,7 @@ public class ConfigEnchantsPotions extends ConfigBase {
 		windBurstID = getInt("windBurstID", catEnchants, 212, 0, Short.MAX_VALUE, "");
 
 		//potions
+		modernEffectColors = getBoolean("modernEffectColors", catPotions, true, "Potion effects have the colors of newer versions, and the particles around someone with many effects show one of them at a time instead of a mix. Trial omen and freezing have particles of their own.");
 		levitationID = getInt("levitationID", catPotions, 27, 0, Short.MAX_VALUE, "Since this is essential for Shulkers, this is tied to Shulkers being enabled instead of having its own option.");
 		conduitPowerID = getInt("conduitPowerID", catPotions, 28, 0, Short.MAX_VALUE, "Only used if conduits are enabled.");
 		badOmenID = getInt("badOmenID", catPotions, 29, 0, Short.MAX_VALUE, "Only used if trial chamber blocks are enabled.");

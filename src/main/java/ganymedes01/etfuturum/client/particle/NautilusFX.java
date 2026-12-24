@@ -14,7 +14,11 @@ public class NautilusFX extends EtFuturumFXParticle {
 	private final double targetZ;
 
 	public NautilusFX(World world, double x, double y, double z, double offsetX, double offsetY, double offsetZ) {
-		super(world, x + offsetX, y + offsetY, z + offsetZ, 0, 0, 0, 30 + particleRand.nextInt(10), 0.2F + particleRand.nextFloat() * 0.5F, 0xFFFFFFFF, "textures/particles/nautilus.png", 1);
+		this(world, x, y, z, offsetX, offsetY, offsetZ, "textures/particles/nautilus.png");
+	}
+
+	protected NautilusFX(World world, double x, double y, double z, double offsetX, double offsetY, double offsetZ, String texture) {
+		super(world, x + offsetX, y + offsetY, z + offsetZ, 0, 0, 0, 30 + particleRand.nextInt(10), 0.2F + particleRand.nextFloat() * 0.5F, 0xFFFFFFFF, texture, 1);
 		targetX = x;
 		targetY = y;
 		targetZ = z;

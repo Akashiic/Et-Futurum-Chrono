@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.entities;
 
+import ganymedes01.etfuturum.core.utils.Utils;
 import cpw.mods.fml.relauncher.ReflectionHelper;
 import ganymedes01.etfuturum.entities.ai.EntityAITemptWith;
 import ganymedes01.etfuturum.lib.Reference;
@@ -332,6 +333,7 @@ public class EntityCamel extends EntityHorse implements SeatedMount {
 		}
 		if (isChild()) {
 			setGrowingAge(Math.min(0, getGrowingAge() + CACTUS_GROWTH));
+			Utils.spawnHappyParticles(this, 1, 0.5D, 0);
 			eats = true;
 		}
 		if (eats) {

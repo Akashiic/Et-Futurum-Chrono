@@ -5,6 +5,8 @@ import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.lib.Reference;
 import ganymedes01.etfuturum.entities.EntityTadpole;
+import ganymedes01.etfuturum.core.utils.NamedParticles;
+import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityAgeable;
 import net.minecraft.entity.EntityLiving;
@@ -15,6 +17,8 @@ import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
 import net.minecraftforge.event.entity.living.LivingEvent.LivingUpdateEvent;
 import net.minecraftforge.event.entity.player.EntityInteractEvent;
+
+import java.util.Random;
 
 /**
  * A golden dandelion stops the growth of a baby animal, another one lets it grow again.
@@ -79,13 +83,34 @@ public class GoldenDandelionHandler {
 			event.entityPlayer.destroyCurrentEquippedItem();
 		}
 		world.playSoundAtEntity(animal, Reference.MODERN_ASSET_VER + (locked ? ":item.golden_dandelion.use" : ":item.golden_dandelion.unuse"), 1.0F, 1.0F);
-		((WorldServer) world).func_147487_a/*spawnParticle*/(locked ? "happyVillager" : "witchMagic", animal.posX, animal.posY + animal.height, animal.posZ, 12, animal.width / 2, 0.2D, animal.width / 2, 0);
 	}
 
 	@SubscribeEvent
 	public void onLivingUpdate(LivingUpdateEvent event) {
-		if (event.entity instanceof EntityAgeable animal && !animal.worldObj.isRemote && animal.getGrowingAge() < 0 && isLocked(animal)) {
-			animal.setGrowingAge(BABY_AGE);
+		if (event.entity.worldObj.isRemote || !(event.entity instanceof EntityAgeable) && !(event.entity instanceof EntityTadpole)) {
+			return;
 		}
+		EntityLivingBase animal = event.entityLiving;
+		if (!animal.isChild()) {
+			return;
+		}
+		if (animal instanceof EntityAgeable ageable && isLocked(animal)) {
+			ageable.setGrowingAge(BABY_AGE);
+		}
+		NBTTagCompound data = animal.getEntityData();
+		if (data.hasKey(USE_TIME_TAG)) {
+			long time = animal.worldObj.getTotalWorldTime() - data.getLong(USE_TIME_TAG);
+			if (time >= 0 && time < COOLDOWN && time % 2 == 0) {
+				spawnParticle(animal, isLocked(animal));
+			}
+		}
+	}
+
+	private static void spawnParticle(EntityLivingBase animal, boolean locked) {
+		Random random = animal.getRNG();
+		double x = animal.posX + (random.nextDouble() * 2 - 1) * animal.width;
+		double y = animal.boundingBox.minY + animal.height * (1 + random.nextDouble() * 0.2D) + (locked ? 0.2D : 0);
+		double z = animal.posZ + (random.nextDouble() * 2 - 1) * animal.width;
+		((WorldServer) animal.worldObj).func_147487_a/*spawnParticle*/(locked ? NamedParticles.PAUSE_GROWTH : NamedParticles.RESET_GROWTH, x, y, z, 1, 0, 0, 0, 0);
 	}
 }

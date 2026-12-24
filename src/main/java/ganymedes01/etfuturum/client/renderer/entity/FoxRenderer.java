@@ -1,5 +1,8 @@
 package ganymedes01.etfuturum.client.renderer.entity;
 
+import ganymedes01.etfuturum.client.model.ModelBabyFox;
+import net.minecraft.client.model.ModelRenderer;
+import net.minecraft.entity.EntityLiving;
 import ganymedes01.etfuturum.client.model.ModelFox;
 import ganymedes01.etfuturum.entities.EntityFox;
 import net.minecraft.block.Block;
@@ -19,11 +22,32 @@ public class FoxRenderer extends RenderLiving {
     private static final ResourceLocation snowTexture = new ResourceLocation("textures/entity/fox/snow_fox.png");
     private static final ResourceLocation sleepingSnowTexture = new ResourceLocation("textures/entity/fox/snow_fox_sleep.png");
 
+    private static final ResourceLocation babyTexture = AnimatedMobRenderer.getTexture("fox_baby");
+    private static final ResourceLocation sleepingBabyTexture = AnimatedMobRenderer.getTexture("fox_sleep_baby");
+    private static final ResourceLocation snowBabyTexture = AnimatedMobRenderer.getTexture("fox_snow_baby");
+    private static final ResourceLocation sleepingSnowBabyTexture = AnimatedMobRenderer.getTexture("fox_snow_sleep_baby");
+
+    private final ModelFox adultModel;
+    private final ModelBabyFox babyModel = new ModelBabyFox();
+
     public FoxRenderer() {
         super(new ModelFox(), 0.4F);
+        adultModel = (ModelFox) mainModel;
+    }
+
+    @Override
+    public void doRender(EntityLiving entity, double x, double y, double z, float yaw, float tickDelta) {
+        mainModel = entity.isChild() ? babyModel : adultModel;
+        super.doRender(entity, x, y, z, yaw, tickDelta);
     }
 
     protected ResourceLocation getEntityTexture(EntityFox foxEntity) {
+        if (foxEntity.isChild()) {
+            if (foxEntity.getFoxType() == EntityFox.Type.RED) {
+                return foxEntity.isPlayerSleeping() ? sleepingBabyTexture : babyTexture;
+            }
+            return foxEntity.isPlayerSleeping() ? sleepingSnowBabyTexture : snowBabyTexture;
+        }
         if (foxEntity.getFoxType() == EntityFox.Type.RED) {
             return foxEntity.isPlayerSleeping() ? sleepingTexture : texture;
         } else {
@@ -63,16 +87,15 @@ public class FoxRenderer extends RenderLiving {
             GL11.glPushMatrix();
             float f1;
 
-            if(this.mainModel.isChild) {
+            boolean isBaby = mainModel == babyModel;
+            ModelRenderer head = isBaby ? babyModel.head : adultModel.head;
+            GL11.glTranslatef(head.rotationPointX/16f, head.rotationPointY/16f, head.rotationPointZ/16f);
+            if (isBaby) {
                 GL11.glScalef(0.75F, 0.75F, 0.75F);
-                GL11.glTranslatef(0.0f, 0.5f, 0.20937499403953552f);
             }
 
-            ModelFox mf = (ModelFox) mainModel;
-            GL11.glTranslatef(mf.head.rotationPointX/16f, mf.head.rotationPointY/16f, mf.head.rotationPointZ/16f);
-
-            GL11.glRotatef((float)Math.toDegrees(mf.head.rotateAngleY), 0f, 1f, 0f);
-            GL11.glRotatef((float)Math.toDegrees(mf.head.rotateAngleX), 1f, 0f, 0f);
+            GL11.glRotatef((float)Math.toDegrees(head.rotateAngleY), 0f, 1f, 0f);
+            GL11.glRotatef((float)Math.toDegrees(head.rotateAngleX), 1f, 0f, 0f);
 
             GL11.glTranslatef(0f, 0.3f, -0.35f);
 

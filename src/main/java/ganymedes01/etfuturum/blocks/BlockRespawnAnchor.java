@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.blocks;
 
+import ganymedes01.etfuturum.client.particle.CustomParticles;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import ganymedes01.etfuturum.core.handlers.RespawnEventHandler;
@@ -146,7 +147,7 @@ public class BlockRespawnAnchor extends BaseBlock {
 		if (random.nextInt(100) == 0) {
 			world.playSound(x + 0.5D, y + 0.5D, z + 0.5D, Reference.MCAssetVer + ":block.respawn_anchor.ambient", 1, 1, false);
 		}
-		world.spawnParticle("portal", x + random.nextDouble(), y + 1.1D, z + random.nextDouble(), 0, random.nextFloat() * 0.04D, 0);
+		CustomParticles.spawnReversePortal(world, x + random.nextDouble(), y + 1, z + random.nextDouble(), 0, random.nextFloat() * 0.04D, 0);
 	}
 
 	@Override

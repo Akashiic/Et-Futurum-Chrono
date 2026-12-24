@@ -271,7 +271,7 @@ public class EtFuturum {
 
 		getSounds(config);
 
-		if (ConfigFunctions.enableNewTextures || ConfigBlocksItems.needsModernTextures || ConfigEntities.needsModernTextures) {
+		if (ConfigFunctions.enableNewTextures || ConfigFunctions.needsModernTextures() || ConfigBlocksItems.needsModernTextures || ConfigEntities.needsModernTextures) {
 			config.addJar(Reference.MODERN_TEXTURES_VERSION);
 		}
 

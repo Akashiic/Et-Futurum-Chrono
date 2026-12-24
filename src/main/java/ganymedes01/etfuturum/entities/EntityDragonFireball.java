@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.entities;
 
+import ganymedes01.etfuturum.client.particle.CustomParticles;
 import cpw.mods.fml.common.registry.IEntityAdditionalSpawnData;
 import ganymedes01.etfuturum.lib.Reference;
 import io.netty.buffer.ByteBuf;
@@ -35,7 +36,7 @@ public class EntityDragonFireball extends EntityFireball implements IEntityAddit
 		super.onUpdate();
 		if (worldObj.isRemote) {
 			for (int i = 0; i < 4; i++) {
-				EntityDragonBreath.spawnParticle(worldObj, posX + (rand.nextDouble() - 0.5D) * width, posY + rand.nextDouble() * height, posZ + (rand.nextDouble() - 0.5D) * width);
+				CustomParticles.spawnDragonBreath(worldObj, posX + (rand.nextDouble() - 0.5D) * width, posY + rand.nextDouble() * height, posZ + (rand.nextDouble() - 0.5D) * width, 0, 0, 0);
 			}
 		}
 	}

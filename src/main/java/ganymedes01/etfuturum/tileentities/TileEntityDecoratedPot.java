@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.tileentities;
 
+import ganymedes01.etfuturum.client.particle.CustomParticles;
 import ganymedes01.etfuturum.items.ItemPotterySherd;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
@@ -21,6 +22,7 @@ public class TileEntityDecoratedPot extends TileEntityItemHolder {
 	private String[] sherds = getPlainSherds();
 	private boolean cracked;
 	private boolean positiveWobble;
+	private static final int DUST_PARTICLES = 7;
 	private long wobbleStart = Long.MIN_VALUE;
 
 	public TileEntityDecoratedPot() {
@@ -108,6 +110,11 @@ public class TileEntityDecoratedPot extends TileEntityItemHolder {
 		}
 		positiveWobble = value == 1;
 		wobbleStart = worldObj.getTotalWorldTime();
+		if (positiveWobble && worldObj.isRemote) {
+			for (int i = 0; i < DUST_PARTICLES; i++) {
+				CustomParticles.spawnDustPlume(worldObj, xCoord + 0.5D, yCoord + 1.2D, zCoord + 0.5D);
+			}
+		}
 		return true;
 	}
 

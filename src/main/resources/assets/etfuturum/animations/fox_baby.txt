@@ -1,0 +1,18 @@
+# See rabbit.txt for the format.
+
+walk 0.5 loop
+head position 0:0,-1.025,0
+right_hind_leg rotation 0:-35,0,0~ 0.25:35,0,0 0.5:-35,0,0~
+right_hind_leg position 0:0.05,0.6,-0.02
+right_hind_leg scale 0:1,1.15,1
+left_hind_leg rotation 0:35,0,0~ 0.25:-35,0,0 0.5:35,0,0~
+left_hind_leg position 0:-0.05,0.6,-0.02
+left_hind_leg scale 0:1,1.15,1
+right_front_leg rotation 0:35,0,0~ 0.25:-35,0,0 0.5:35,0,0~
+right_front_leg position 0:0.05,0.6,-0.4
+right_front_leg scale 0:1,1.15,1
+left_front_leg rotation 0:-35,0,0~ 0.25:35,0,0 0.5:-35,0,0~
+left_front_leg position 0:-0.05,0.6,-0.4
+left_front_leg scale 0:1,1.15,1
+tail rotation 0:-2.5,0,0~
+tail position 0:0,-0.05,0~

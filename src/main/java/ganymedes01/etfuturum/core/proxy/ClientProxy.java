@@ -1,5 +1,9 @@
 package ganymedes01.etfuturum.core.proxy;
 
+import ganymedes01.etfuturum.client.gui.EffectIcons;
+import ganymedes01.etfuturum.client.particle.PowderSnowParticles;
+import ganymedes01.etfuturum.client.renderer.entity.ModernBatRenderer;
+import net.minecraft.entity.passive.EntityBat;
 import com.mojang.authlib.minecraft.MinecraftSessionService;
 import cpw.mods.fml.client.FMLClientHandler;
 import cpw.mods.fml.client.registry.ClientRegistry;
@@ -344,6 +348,12 @@ public class ClientProxy extends CommonProxy {
 			FMLCommonHandler.instance().bus().register(GlowOutlineRenderer.INSTANCE);
 			MinecraftForge.EVENT_BUS.register(GlowOutlineRenderer.INSTANCE);
 		}
+		if (ConfigFunctions.enableEffectIcons) {
+			MinecraftForge.EVENT_BUS.register(EffectIcons.INSTANCE);
+		}
+		if (ModBlocks.POWDER_SNOW.isEnabled()) {
+			MinecraftForge.EVENT_BUS.register(new PowderSnowParticles());
+		}
 		if (ConfigEntities.enableParrots) {
 			MinecraftForge.EVENT_BUS.register(new ShoulderParrotRenderer());
 		}
@@ -503,6 +513,9 @@ public class ClientProxy extends CommonProxy {
 		RenderingRegistry.registerEntityRenderingHandler(EntityAxolotl.class, new AxolotlRenderer());
 		if (ConfigEntities.enableBabySquids) {
 			RenderingRegistry.registerEntityRenderingHandler(EntitySquid.class, new SquidRenderer());
+		}
+		if (ConfigEntities.enableModernBats) {
+			RenderingRegistry.registerEntityRenderingHandler(EntityBat.class, new ModernBatRenderer());
 		}
 		RenderingRegistry.registerEntityRenderingHandler(EntityAllay.class, new AllayRenderer());
 		RenderingRegistry.registerEntityRenderingHandler(EntityCopperGolem.class, new CopperGolemRenderer());

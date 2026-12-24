@@ -31,6 +31,8 @@ public class ConfigFunctions extends ConfigBase {
 	public static List<Item> shulkerBans;
 	public static String[] shulkerBansString;
 	public static int shulkerBoxTooltipLines;
+	public static boolean enableEffectIcons;
+	public static boolean enableFallingLeaves;
 	public static boolean enableExtraF3HTooltips;
 	public static final String[] shulkerDefaultBans = new String[]{
 			"adventurebackpack:adventureBackpack",
@@ -233,6 +235,8 @@ public class ConfigFunctions extends ConfigBase {
 		enableFancySkulls = getBoolean("enableFancySkulls", catClient, true, "Skulls render 3D in inventory");
 		enableGlowingOutline = getBoolean("enableGlowingOutline", catClient, true, "Shows the outline of mobs and players with the glowing effect. It needs framebuffers (FBOs) to be enabled in the video settings, and is not shown while a shader pack is in use.");
 		enablePlayerSkinOverlay = getBoolean("enablePlayerSkinOverlay", catClient, false, "Allows use of 1.8 skin format, and Alex skins. Also includes some fixes from SkinPort. (Per SkinPort author's permission) Disable if skin is displaying oddly. Not compatible with OptiFine, use FastCraft instead.");
+		enableEffectIcons = getBoolean("enableEffectIcons", catClient, true, "Shows the icons of the potion effects of the player in the corner of the screen. Turn it off if another mod does that too.");
+		enableFallingLeaves = getBoolean("enableFallingLeaves", catClient, true, "Leaves fall from most trees, not only from cherry trees. Turn it off if another mod does that too.");
 		enableExtraF3HTooltips = getBoolean("enableExtraF3HTooltips", catClient, true, "Enables NBT tag count and item namespace label on F3 + H debug item labels");
 		shulkerBoxTooltipLines = getInt("shulkerBoxTooltipLines", catClient, 5, 0, Byte.MAX_VALUE, "The maximum amount of items a Shulker box can display on its tooltip. When the box has more stacks inside than this number, the rest of the stacks are displayed as \"And x more...\". Set to 0 to disable Shulker Box tooltips.");
 		enableGamemodeSwitcher = getBoolean("enableGamemodeSwitcher", catClient, true, "Enable the new F3+F4 gamemode switcher from 1.16+");
@@ -276,5 +280,9 @@ public class ConfigFunctions extends ConfigBase {
 				Logger.warn("Et Futurum Requiem's skin backport has been disabled to prevent conflicts.");
 			}
 		}
+	}
+
+	public static boolean needsModernTextures() {
+		return enableEffectIcons || enableFallingLeaves || ConfigEnchantsPotions.modernEffectColors;
 	}
 }

@@ -70,6 +70,13 @@ public class KeyframeAnimation {
 		apply(root, limbSwing * 0.05F * speed, Math.min(limbSwingAmount * strength, 1));
 	}
 
+	/**
+	 * Plays forever, for mobs that never start it.
+	 */
+	public void applyLooping(AnimatedPart root, float age) {
+		apply(root, age * 0.05F, 1);
+	}
+
 	public void applyStatic(AnimatedPart root) {
 		apply(root, 0, 1);
 	}

@@ -390,6 +390,7 @@ public class EntityLlama extends EntityAnimal implements IRangedAttackMob {
 		}
 		if (isChild()) {
 			addGrowth(isWheat ? 10 : 90);
+			Utils.spawnHappyParticles(this, 1, 0.5D, 0);
 			used = true;
 		}
 		if ((used || !isTamed()) && temper < MAX_TEMPER) {
