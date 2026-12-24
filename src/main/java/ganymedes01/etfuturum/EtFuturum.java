@@ -70,6 +70,7 @@ import ganymedes01.etfuturum.core.utils.Logger;
 import ganymedes01.etfuturum.dispenser.DispenserBehaviourWitherSpawning;
 import ganymedes01.etfuturum.entities.EntityParrot;
 import ganymedes01.etfuturum.entities.ModEntityList;
+import ganymedes01.etfuturum.entities.PiglinItems;
 import ganymedes01.etfuturum.items.ItemWoodSign;
 import ganymedes01.etfuturum.lib.Reference;
 
@@ -504,6 +505,9 @@ public class EtFuturum {
 
 		EtFuturumLootTables.init();
 		SurvivalSources.initLoot();
+		if (ConfigEntities.enablePiglins) {
+			PiglinItems.init();
+		}
 
 		ModRecipes.postInit();
 		DeepslateOreRegistry.init();
@@ -1390,6 +1394,10 @@ public class EtFuturum {
 					"entity.hoglin.retreat", "entity.hoglin.step");
 			config.addModernSoundEvents("entity.hoglin.converted_to_zombified", "entity.zoglin.ambient", "entity.zoglin.angry", "entity.zoglin.attack",
 					"entity.zoglin.death", "entity.zoglin.hurt", "entity.zoglin.step");
+		}
+		if (ConfigEntities.enablePiglins) {
+			config.addModernSoundEvents("entity.piglin.admiring_item", "entity.piglin.ambient", "entity.piglin.angry", "entity.piglin.celebrate",
+					"entity.piglin.converted_to_zombified", "entity.piglin.death", "entity.piglin.hurt", "entity.piglin.jealous", "entity.piglin.retreat", "entity.piglin.step");
 		}
 		if (ConfigEntities.enableVindicators) {
 			config.addModernSoundEvents("entity.vindicator.ambient", "entity.vindicator.death", "entity.vindicator.hurt");

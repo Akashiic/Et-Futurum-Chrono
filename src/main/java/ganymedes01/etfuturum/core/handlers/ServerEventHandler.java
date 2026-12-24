@@ -64,6 +64,7 @@ import ganymedes01.etfuturum.entities.EntityHusk;
 import ganymedes01.etfuturum.entities.EntityLingeringEffect;
 import ganymedes01.etfuturum.entities.EntityNewBoat;
 import ganymedes01.etfuturum.entities.EntityNewSnowGolem;
+import ganymedes01.etfuturum.entities.EntityPiglin;
 import ganymedes01.etfuturum.entities.EntityRabbit;
 import ganymedes01.etfuturum.entities.EntityShulker;
 import ganymedes01.etfuturum.entities.EntityStray;
@@ -1501,9 +1502,13 @@ public class ServerEventHandler {
 			int meta = getHeadMetadata(entity);
 			if (meta >= 0)
 				addDrop(new ItemStack(Items.skull, 1, meta), entity, drops);
-			else if (entity.getClass() == EntityPigZombie.class && ConfigWorld.zombiePigmanPiglinHead && ModBlocks.PIGLIN_HEAD.isEnabled())
+			else if (ModBlocks.PIGLIN_HEAD.isEnabled() && dropsPiglinHead(entity))
 				addDrop(ModBlocks.PIGLIN_HEAD.newItemStack(), entity, drops);
 		}
+	}
+
+	private boolean dropsPiglinHead(EntityLivingBase entity) {
+		return entity instanceof EntityPiglin || entity.getClass() == EntityPigZombie.class && ConfigWorld.zombiePigmanPiglinHead && !ConfigEntities.enablePiglins;
 	}
 
 	private void addDrop(ItemStack stack, EntityLivingBase entity, List<EntityItem> list) {

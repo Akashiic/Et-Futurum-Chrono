@@ -31,6 +31,7 @@ import ganymedes01.etfuturum.core.handlers.FishSpawnHandler;
 import ganymedes01.etfuturum.core.handlers.GoldenDandelionHandler;
 import ganymedes01.etfuturum.core.handlers.MobSoundHandler;
 import ganymedes01.etfuturum.core.handlers.ParrotShoulderHandler;
+import ganymedes01.etfuturum.core.handlers.PiglinEventHandler;
 import ganymedes01.etfuturum.core.handlers.RespawnEventHandler;
 import ganymedes01.etfuturum.core.handlers.SculkEventHandler;
 import ganymedes01.etfuturum.core.handlers.ServerEventHandler;
@@ -70,6 +71,7 @@ import ganymedes01.etfuturum.entities.EntityGoat;
 import ganymedes01.etfuturum.entities.EntityPanda;
 import ganymedes01.etfuturum.entities.EntityParrot;
 import ganymedes01.etfuturum.entities.EntityPhantom;
+import ganymedes01.etfuturum.entities.EntityPiglin;
 import ganymedes01.etfuturum.entities.EntityPillager;
 import ganymedes01.etfuturum.entities.EntityPlacedEndCrystal;
 import ganymedes01.etfuturum.entities.EntityPolarBear;
@@ -218,6 +220,10 @@ public class CommonProxy implements IGuiHandler {
 		if (ConfigEntities.enableParrots) {
 			FMLCommonHandler.instance().bus().register(ParrotShoulderHandler.INSTANCE);
 			MinecraftForge.EVENT_BUS.register(ParrotShoulderHandler.INSTANCE);
+		}
+
+		if (ConfigEntities.enablePiglins) {
+			MinecraftForge.EVENT_BUS.register(PiglinEventHandler.INSTANCE);
 		}
 
 		MinecraftForge.EVENT_BUS.register(SurvivalSources.INSTANCE);
@@ -600,14 +606,24 @@ public class CommonProxy implements IGuiHandler {
 		if (ConfigEntities.enableHoglins) {
 			ModEntityList.registerEntity(EntityHoglin.class, "hoglin", 51, EtFuturum.instance, 80, 3, true, 0xC66E55, 0x5F6464);
 			ModEntityList.registerEntity(EntityZoglin.class, "zoglin", 52, EtFuturum.instance, 80, 3, true, 0xC66E55, 0xE6E6E6);
-			BiomeGenBase[] crimsonForests = Arrays.stream(BiomeDictionary.getBiomesForType(Type.NETHER))
-					.filter(biome -> biome.biomeName != null && biome.biomeName.toLowerCase(Locale.ENGLISH).contains("crimson forest")).toArray(BiomeGenBase[]::new);
+			BiomeGenBase[] crimsonForests = getCrimsonForests();
 			if (crimsonForests.length > 0) {
 				if (ConfigEntities.hoglinSpawnWeight > 0) {
 					EntityRegistry.addSpawn(EntityHoglin.class, ConfigEntities.hoglinSpawnWeight, 3, 4, EnumCreatureType.monster, crimsonForests);
 				}
 			} else if (ConfigEntities.hoglinWastesSpawnWeight > 0) {
 				EntityRegistry.addSpawn(EntityHoglin.class, ConfigEntities.hoglinWastesSpawnWeight, 1, 2, EnumCreatureType.monster, BiomeGenBase.hell);
+			}
+		}
+
+		if (ConfigEntities.enablePiglins) {
+			ModEntityList.registerEntity(EntityPiglin.class, "piglin", 53, EtFuturum.instance, 80, 3, true, 0x995F40, 0xF9F3A4);
+			BiomeGenBase[] crimsonForests = getCrimsonForests();
+			if (ConfigEntities.piglinSpawnWeight > 0 && crimsonForests.length > 0) {
+				EntityRegistry.addSpawn(EntityPiglin.class, ConfigEntities.piglinSpawnWeight, 3, 4, EnumCreatureType.monster, crimsonForests);
+			}
+			if (ConfigEntities.piglinWastesSpawnWeight > 0) {
+				EntityRegistry.addSpawn(EntityPiglin.class, ConfigEntities.piglinWastesSpawnWeight, 4, 4, EnumCreatureType.monster, BiomeGenBase.hell);
 			}
 		}
 
@@ -631,6 +647,11 @@ public class CommonProxy implements IGuiHandler {
 		EntityRegistry.removeSpawn(EntityMagmaCube.class, EnumCreatureType.monster, BiomeGenBase.hell);
 		EntityRegistry.addSpawn(EntityMagmaCube.class, 2, 4, 4, EnumCreatureType.monster, BiomeGenBase.hell);
 	}
+	private static BiomeGenBase[] getCrimsonForests() {
+		return Arrays.stream(BiomeDictionary.getBiomesForType(Type.NETHER))
+				.filter(biome -> biome.biomeName != null && biome.biomeName.toLowerCase(Locale.ENGLISH).contains("crimson forest")).toArray(BiomeGenBase[]::new);
+	}
+
 
 	@Override
 	public Object getServerGuiElement(int ID, EntityPlayer player, World world, int x, int y, int z) {

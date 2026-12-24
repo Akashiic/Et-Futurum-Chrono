@@ -83,23 +83,11 @@ public class ModelIllager<T extends EntityIllager> extends AnimatedModel<T> {
 	}
 
 	private void attack(boolean hasWeapon, float age) {
-		float swing = MathHelper.sin(onGround * PI);
-		float drop = MathHelper.sin((1 - (1 - onGround) * (1 - onGround)) * PI) * 0.4F;
 		if (hasWeapon) {
-			rightArm.rotateAngleX = -1.8849558F + MathHelper.cos(age * 0.09F) * 0.15F + swing * 2.2F - drop;
-			leftArm.rotateAngleX = MathHelper.cos(age * 0.19F) * 0.5F + swing * 1.2F - drop;
-			rightArm.rotateAngleY = PI / 20;
-			leftArm.rotateAngleY = -PI / 20;
+			WeaponPose.swingDown(rightArm, leftArm, onGround, age);
 		} else {
-			rightArm.rotateAngleX = leftArm.rotateAngleX = -PI / 1.5F + swing * 1.2F - drop;
-			leftArm.rotateAngleY = 0.1F - swing * 0.6F;
-			rightArm.rotateAngleY = -leftArm.rotateAngleY;
+			WeaponPose.stretchOut(rightArm, leftArm, -PI / 1.5F, onGround);
+			WeaponPose.bob(rightArm, leftArm, age);
 		}
-		float bobX = MathHelper.sin(age * 0.067F) * 0.05F;
-		float bobZ = MathHelper.cos(age * 0.09F) * 0.05F + 0.05F;
-		rightArm.rotateAngleX += bobX;
-		leftArm.rotateAngleX -= bobX;
-		rightArm.rotateAngleZ = bobZ;
-		leftArm.rotateAngleZ = -bobZ;
 	}
 }

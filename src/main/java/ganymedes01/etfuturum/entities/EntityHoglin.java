@@ -2,6 +2,8 @@ package ganymedes01.etfuturum.entities;
 
 import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.entities.ai.EntityAIHeadbutt;
+import ganymedes01.etfuturum.entities.ai.EntityAIMoveAway;
+import ganymedes01.etfuturum.entities.ai.NearbyBlocks;
 import ganymedes01.etfuturum.lib.Reference;
 import net.minecraft.block.Block;
 import net.minecraft.entity.Entity;
@@ -10,13 +12,11 @@ import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.EnumCreatureType;
 import net.minecraft.entity.IEntityLivingData;
 import net.minecraft.entity.SharedMonsterAttributes;
-import net.minecraft.entity.ai.EntityAIBase;
 import net.minecraft.entity.ai.EntityAIFollowParent;
 import net.minecraft.entity.ai.EntityAILookIdle;
 import net.minecraft.entity.ai.EntityAIMate;
 import net.minecraft.entity.ai.EntityAIWander;
 import net.minecraft.entity.ai.EntityAIWatchClosest;
-import net.minecraft.entity.ai.RandomPositionGenerator;
 import net.minecraft.entity.monster.IMob;
 import net.minecraft.entity.passive.EntityAnimal;
 import net.minecraft.entity.player.EntityPlayer;
@@ -78,7 +78,7 @@ public class EntityHoglin extends EntityAnimal implements IMob, IHoglin {
 	public EntityHoglin(World world) {
 		super(world);
 		setSize(1.3964844F, 1.4F);
-		tasks.addTask(1, new MoveAwayTask(RETREAT_SPEED, RETREAT_DISTANCE) {
+		tasks.addTask(1, new EntityAIMoveAway(this, RETREAT_SPEED, RETREAT_DISTANCE) {
 			@Override
 			protected Vec3 getThreat() {
 				return avoidTarget == null ? null : Vec3.createVectorHelper(avoidTarget.posX, avoidTarget.posY, avoidTarget.posZ);
@@ -98,14 +98,14 @@ public class EntityHoglin extends EntityAnimal implements IMob, IHoglin {
 				isBreeding = false;
 			}
 		});
-		tasks.addTask(3, new MoveAwayTask(AVOID_SPEED, REPELLENT_RANGE) {
+		tasks.addTask(3, new EntityAIMoveAway(this, AVOID_SPEED, REPELLENT_RANGE) {
 			@Override
 			protected Vec3 getThreat() {
 				return repellent == null ? null : Vec3.createVectorHelper(repellent.posX + 0.5D, repellent.posY, repellent.posZ + 0.5D);
 			}
 		});
 		tasks.addTask(4, new EntityAIHeadbutt(this));
-		tasks.addTask(5, new MoveAwayTask(IDLE_SPEED, HUNTER_DISTANCE) {
+		tasks.addTask(5, new EntityAIMoveAway(this, IDLE_SPEED, HUNTER_DISTANCE) {
 			@Override
 			protected Vec3 getThreat() {
 				return hunter == null || !hunter.isEntityAlive() || isChild() ? null : Vec3.createVectorHelper(hunter.posX, hunter.posY, hunter.posZ);
@@ -461,7 +461,7 @@ public class EntityHoglin extends EntityAnimal implements IMob, IHoglin {
 	 * Looks for the things that it is afraid of.
 	 */
 	private void look() {
-		repellent = findRepellent();
+		repellent = NearbyBlocks.findNearest(this, REPELLENT_RANGE, REPELLENT_HEIGHT, EntityHoglin::isRepellent);
 		if (repellent != null) {
 			pacifiedTime = PACIFY_TIME;
 			if (getAttackTarget() != null) {
@@ -478,31 +478,8 @@ public class EntityHoglin extends EntityAnimal implements IMob, IHoglin {
 		}
 	}
 
-	private ChunkCoordinates findRepellent() {
-		int x = MathHelper.floor_double(posX);
-		int y = MathHelper.floor_double(boundingBox.minY);
-		int z = MathHelper.floor_double(posZ);
-		ChunkCoordinates nearest = null;
-		int nearestDistance = Integer.MAX_VALUE;
-		if (!worldObj.checkChunksExist(x - REPELLENT_RANGE, y, z - REPELLENT_RANGE, x + REPELLENT_RANGE, y, z + REPELLENT_RANGE)) {
-			return null;
-		}
-		for (int i = -REPELLENT_RANGE; i <= REPELLENT_RANGE; i++) {
-			for (int k = -REPELLENT_RANGE; k <= REPELLENT_RANGE; k++) {
-				for (int j = -REPELLENT_HEIGHT; j <= REPELLENT_HEIGHT; j++) {
-					int distance = i * i + j * j + k * k;
-					if (distance < nearestDistance && isRepellent(x + i, y + j, z + k)) {
-						nearest = new ChunkCoordinates(x + i, y + j, z + k);
-						nearestDistance = distance;
-					}
-				}
-			}
-		}
-		return nearest;
-	}
-
-	private boolean isRepellent(int x, int y, int z) {
-		Block block = worldObj.getBlock(x, y, z);
+	private static boolean isRepellent(World world, int x, int y, int z) {
+		Block block = world.getBlock(x, y, z);
 		if (block == Blocks.air || block == Blocks.netherrack) {
 			return false;
 		}
@@ -510,9 +487,9 @@ public class EntityHoglin extends EntityAnimal implements IMob, IHoglin {
 			return true;
 		}
 		if (block == ModBlocks.NETHER_FUNGUS.get()) {
-			return worldObj.getBlockMetadata(x, y, z) == 1;
+			return world.getBlockMetadata(x, y, z) == 1;
 		}
-		return block == Blocks.flower_pot && worldObj.getTileEntity(x, y, z) instanceof TileEntityFlowerPot pot && pot.getFlowerPotItem() != null
+		return block == Blocks.flower_pot && world.getTileEntity(x, y, z) instanceof TileEntityFlowerPot pot && pot.getFlowerPotItem() != null
 				&& pot.getFlowerPotItem() == ModBlocks.NETHER_FUNGUS.getItem() && pot.getFlowerPotData() == 1;
 	}
 
@@ -596,59 +573,5 @@ public class EntityHoglin extends EntityAnimal implements IMob, IHoglin {
 	@Override
 	protected void func_145780_a/*playStepSound*/(int x, int y, int z, Block block) {
 		playSound(getSound("step"), 0.15F, 1);
-	}
-
-	/**
-	 * Walks to a place that is further away from something, as long as it is too close to it.
-	 */
-	private abstract class MoveAwayTask extends EntityAIBase {
-
-		private static final int RANGE = 16;
-		private static final int HEIGHT = 7;
-		private static final int RETRY_DELAY = 3;
-
-		private final double speed;
-		private final int distance;
-		private int delay;
-
-		private MoveAwayTask(double speed, int distance) {
-			this.speed = speed;
-			this.distance = distance;
-			setMutexBits(1);
-		}
-
-		/**
-		 * @return Where the thing to avoid is, or null if there is none
-		 */
-		protected abstract Vec3 getThreat();
-
-		private boolean isTooClose(Vec3 threat) {
-			return threat != null && getDistanceSq(threat.xCoord, threat.yCoord, threat.zCoord) < distance * distance;
-		}
-
-		@Override
-		public boolean shouldExecute() {
-			if (--delay > 0) {
-				return false;
-			}
-			Vec3 threat = getThreat();
-			if (!isTooClose(threat)) {
-				return false;
-			}
-			delay = RETRY_DELAY;
-			Vec3 target = RandomPositionGenerator.findRandomTargetBlockAwayFrom(EntityHoglin.this, RANGE, HEIGHT, threat);
-			return target != null && threat.squareDistanceTo(target) > threat.squareDistanceTo(posX, posY, posZ) && getNavigator().tryMoveToXYZ(target.xCoord, target.yCoord, target.zCoord, speed);
-		}
-
-		@Override
-		public boolean continueExecuting() {
-			return !getNavigator().noPath() && getThreat() != null;
-		}
-
-		@Override
-		public void resetTask() {
-			getNavigator().clearPathEntity();
-			delay = 0;
-		}
 	}
 }

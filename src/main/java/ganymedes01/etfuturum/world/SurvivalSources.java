@@ -33,7 +33,7 @@ import java.util.Random;
  * <li>Pottery sherds: from archaeology</li>
  * <li>Bells: from the new villages</li>
  * <li>Heavy cores: from trial chambers</li>
- * <li>Piglin heads: from piglins</li>
+ * <li>Piglin heads: from piglins, so only if piglins are disabled</li>
  * <li>Heart of the sea: from buried treasure</li>
  * </ul>
  */
