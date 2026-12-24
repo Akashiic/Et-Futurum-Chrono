@@ -67,6 +67,7 @@ import ganymedes01.etfuturum.entities.EntityNewBoat;
 import ganymedes01.etfuturum.entities.EntityNewBoatSeat;
 import ganymedes01.etfuturum.entities.EntityNewBoatWithChest;
 import ganymedes01.etfuturum.entities.EntityNewSnowGolem;
+import ganymedes01.etfuturum.entities.EntityCat;
 import ganymedes01.etfuturum.entities.EntityGoat;
 import ganymedes01.etfuturum.entities.EntityPanda;
 import ganymedes01.etfuturum.entities.EntityParrot;
@@ -153,6 +154,7 @@ import ganymedes01.etfuturum.tileentities.TileEntityTrialSpawner;
 import ganymedes01.etfuturum.tileentities.TileEntityVault;
 import ganymedes01.etfuturum.tileentities.TileEntityWoodSign;
 import ganymedes01.etfuturum.vibration.VibrationEventHandler;
+import ganymedes01.etfuturum.world.CatSpawner;
 import ganymedes01.etfuturum.world.PatrolSpawner;
 import ganymedes01.etfuturum.world.PhantomSpawner;
 import ganymedes01.etfuturum.world.SurvivalSources;
@@ -515,6 +517,11 @@ public class CommonProxy implements IGuiHandler {
 			ModEntityList.registerEntity(EntityParrot.class, "parrot", 43, EtFuturum.instance, 128, 3, true, 0x0DA70B, 0xFF0000);
 			EntityRegistry.addSpawn(EntityParrot.class, 40, 1, 2, EnumCreatureType.creature,
 					Arrays.stream(BiomeDictionary.getBiomesForType(Type.JUNGLE)).filter(biome -> biome != BiomeGenBase.jungleEdge).toArray(BiomeGenBase[]::new));
+		}
+
+		if (ConfigEntities.enableCats) {
+			ModEntityList.registerEntity(EntityCat.class, "cat", 44, EtFuturum.instance, 128, 3, true, 0xEFC88E, 0x957256);
+			FMLCommonHandler.instance().bus().register(CatSpawner.INSTANCE);
 		}
 
 		if (ConfigEntities.enableTurtles) {

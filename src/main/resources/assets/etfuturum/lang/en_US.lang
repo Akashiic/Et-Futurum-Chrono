@@ -2953,6 +2953,7 @@ instrument.etfuturum.admire_goat_horn=Admire
 instrument.etfuturum.call_goat_horn=Call
 instrument.etfuturum.yearn_goat_horn=Yearn
 instrument.etfuturum.dream_goat_horn=Dream
+entity.etfuturum.cat.name=Cat
 entity.etfuturum.parrot.name=Parrot
 entity.etfuturum.panda.name=Panda
 subtitle.entity.panda.aggressive_ambient=Panda huffs

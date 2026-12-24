@@ -16,10 +16,10 @@ public class EntityAITemptWith extends EntityAIBase {
 	private static final double RANGE = 10;
 	private static final double STOP_DISTANCE = 2.5D;
 
-	private final EntityCreature entity;
+	protected final EntityCreature entity;
 	private final double speed;
 	private final Predicate<ItemStack> food;
-	private EntityPlayer player;
+	protected EntityPlayer player;
 	private int cooldown;
 
 	public EntityAITemptWith(EntityCreature entity, double speed, Predicate<ItemStack> food) {

@@ -28,6 +28,7 @@ public class ConfigEntities extends ConfigBase {
 	public static boolean enablePandas;
 	public static boolean enableGoats;
 	public static boolean enableParrots;
+	public static boolean enableCats;
 	public static boolean enableSquidInk;
 	public static boolean enableFoxes;
 	public static boolean enableTurtles;
@@ -110,6 +111,8 @@ public class ConfigEntities extends ConfigBase {
 		enableHappyGhasts = getBoolean("enableHappyGhasts", catPassive, true, "Also enables the harnesses. They hatch from dried ghasts in water, and carry up to four players once they are grown up.");
 		enableParrots = getBoolean("enableParrots", catPassive, true, "They live in jungles, are tamed with seeds, imitate monsters and sit on the shoulders of their owner. Parrots that sit on a player stay in the data of the player while this is off.");
 
+		enableCats = getBoolean("enableCats", catPassive, true, "Cats appear in villages and witch huts, in eleven colours. They are tamed with fish, bring gifts to owners who sleep and scare creepers and phantoms. Wild ocelots start to trust who feeds them instead of turning into a cat. Cats that were tamed before stay as they are.\nModified Classes: net.minecraft.entity.passive.EntityOcelot");
+
 		enableStriders = getBoolean("enableStriders", catPassive, true, "Also enables the warped fungus on a stick. Striders walk on the lava of the Nether, and can be ridden with a saddle. They eat warped fungus, so enableWarpedBlocks in experiments.cfg has to be enabled as well for that.");
 		striderSpawnWeight = getInt("striderSpawnWeight", catPassive, 60, 0, 1000, "How often striders spawn on the lava of Nether biomes, compared to other animals there. There are never more of them than of the animals in other dimensions. 0 = they don't spawn by themselves.");
 
@@ -153,7 +156,7 @@ public class ConfigEntities extends ConfigBase {
 		enableSquidInk = getBoolean("enableSquidInk", catMisc, true, "Squid now produce a cloud of floating black ink particles when attacked.");
 
 		hasRaiders = enableVindicators || enablePillagers || enableRavagers || enableEvokers || enableIllusioners;
-		needsModernTextures = enableParrots || enableGoats || enablePandas || enablePolarBears || enableTurtles || enableFrogs || enableFish || enableAxolotls || enableDolphins || enableGlowSquids || enableBabySquids || enableSniffers || enableHappyGhasts || enableCreakings || enableStriders || enableHoglins || enablePiglins || enableZombifiedPiglinLook || enablePhantoms || enableWardens || enableEndermite || enableBogged || enableStray || enableHusk || hasRaiders;
+		needsModernTextures = enableCats || enableParrots || enableGoats || enablePandas || enablePolarBears || enableTurtles || enableFrogs || enableFish || enableAxolotls || enableDolphins || enableGlowSquids || enableBabySquids || enableSniffers || enableHappyGhasts || enableCreakings || enableStriders || enableHoglins || enablePiglins || enableZombifiedPiglinLook || enablePhantoms || enableWardens || enableEndermite || enableBogged || enableStray || enableHusk || hasRaiders;
 	}
 
 }

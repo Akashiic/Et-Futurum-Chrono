@@ -52,7 +52,7 @@ public abstract class EntityAIMoveToBlock extends EntityAIBase {
 
 	@Override
 	public void updateTask() {
-		if (theEntity.getDistanceSq(destinationBlock.up().getX(), destinationBlock.up().getY(), destinationBlock.up().getZ()) > 1.0D) {
+		if (!isAtDestination()) {
 			isAboveDestination = false;
 			timeoutCounter++;
 
@@ -62,6 +62,10 @@ public abstract class EntityAIMoveToBlock extends EntityAIBase {
 			isAboveDestination = true;
 			timeoutCounter--;
 		}
+	}
+
+	protected boolean isAtDestination() {
+		return theEntity.getDistanceSq(destinationBlock.up().getX(), destinationBlock.up().getY(), destinationBlock.up().getZ()) <= 1.0D;
 	}
 
 	protected boolean getIsAboveDestination() {

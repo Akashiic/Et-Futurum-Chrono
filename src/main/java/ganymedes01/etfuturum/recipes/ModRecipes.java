@@ -56,6 +56,7 @@ import net.minecraft.util.WeightedRandomFishable;
 import net.minecraftforge.common.ChestGenHooks;
 import net.minecraftforge.common.FishingHooks;
 import net.minecraftforge.oredict.OreDictionary;
+import org.apache.commons.lang3.ArrayUtils;
 import net.minecraftforge.oredict.RecipeSorter;
 import net.minecraftforge.oredict.RecipeSorter.Category;
 import net.minecraftforge.oredict.ShapedOreRecipe;
@@ -75,6 +76,25 @@ public class ModRecipes {
 	public static final String[] woodTypes = new String[]{"oak", "spruce", "birch", "jungle", "acacia", "dark_oak"};
 	public static final String[] modernWoodTypes = new String[]{"crimson", "warped", "mangrove", "cherry"};
 	private static final boolean[] modernWoodTypesEnabled = new boolean[7];
+
+	/**
+	 * @return The colour of a dye of any mod in the order of wool, or -1 if it is none
+	 */
+	public static int getDyeColor(ItemStack stack) {
+		if (stack == null || stack.getItem() == null) {
+			return -1;
+		}
+		if (stack.getItem() == Items.dye) {
+			return ~stack.getItemDamage() & 15;
+		}
+		for (int id : OreDictionary.getOreIDs(stack)) {
+			int dye = ArrayUtils.indexOf(ore_dyes, OreDictionary.getOreName(id));
+			if (dye >= 0) {
+				return 15 - dye;
+			}
+		}
+		return -1;
+	}
 
 	public static void init() {
 		modernWoodTypesEnabled[0] = ConfigExperiments.enableCrimsonBlocks;
