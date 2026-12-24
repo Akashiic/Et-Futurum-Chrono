@@ -8,6 +8,7 @@ import net.minecraft.entity.ai.EntityAIWander;
 import net.minecraft.entity.ai.EntityAIWatchClosest;
 import net.minecraft.entity.passive.EntityVillager;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.init.Items;
 import net.minecraft.world.World;
 
 /**
@@ -71,6 +72,13 @@ public abstract class EntityIllager extends EntityRaider {
 	@Override
 	public boolean isOnSameTeam(EntityLivingBase other) {
 		return super.isOnSameTeam(other) || other instanceof EntityIllager && getTeam() == null && other.getTeam() == null;
+	}
+
+	protected final void dropEmeralds(int looting) {
+		int count = rand.nextInt(2) + Math.round(rand.nextFloat() * looting);
+		if (count > 0) {
+			dropItem(Items.emerald, count);
+		}
 	}
 
 	@Override

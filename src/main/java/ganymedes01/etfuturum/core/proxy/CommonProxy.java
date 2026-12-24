@@ -76,6 +76,8 @@ import ganymedes01.etfuturum.entities.EntityTadpole;
 import ganymedes01.etfuturum.entities.EntityTippedArrow;
 import ganymedes01.etfuturum.entities.EntityTropicalFish;
 import ganymedes01.etfuturum.entities.EntityTurtle;
+import ganymedes01.etfuturum.entities.EntityEvoker;
+import ganymedes01.etfuturum.entities.EntityEvokerFangs;
 import ganymedes01.etfuturum.entities.EntityVex;
 import ganymedes01.etfuturum.entities.EntityZoglin;
 import ganymedes01.etfuturum.entities.EntityVindicator;
@@ -517,6 +519,8 @@ public class CommonProxy implements IGuiHandler {
 
 		if (ConfigEntities.enableEvokers) {
 			ModEntityList.registerEntity(EntityVex.class, "vex", 73, EtFuturum.instance, 128, 3, true, 0x7A90A4, 0xE8EDF1);
+			ModEntityList.registerEntity(EntityEvokerFangs.class, "evoker_fangs", 74, EtFuturum.instance, 96, 20, false);
+			ModEntityList.registerEntity(EntityEvoker.class, "evoker", 75, EtFuturum.instance, 80, 3, true, 0x959B9B, 0x1E1C1A);
 		}
 
 		if (ConfigEntities.enableBogged) {

@@ -30,6 +30,8 @@ public abstract class EntityRaider extends EntityMob {
 
 	/** How seldom it looks for targets, there is one chance every three ticks. */
 	private static final int TARGET_CHANCE = 3;
+	/** For how many ticks some mobs still attack a target they don't see. */
+	protected static final int LONG_MEMORY = 300;
 	private static final int HEAD_SLOT = 4;
 	private static final float CAPTAIN_CHANCE = 0.06F;
 	private static final float BANNER_DROP_CHANCE = 2;
@@ -58,6 +60,33 @@ public abstract class EntityRaider extends EntityMob {
 	 */
 	protected final void addTarget(int priority, Class<? extends Entity> type, boolean checkSight) {
 		targetTasks.addTask(priority, createTargetTask(type, TARGET_CHANCE, checkSight));
+	}
+
+	/**
+	 * @param memory For how many ticks it still attacks a target it doesn't see
+	 */
+	protected final void addTarget(int priority, Class<? extends Entity> type, int memory) {
+		targetTasks.addTask(priority, new EntityAINearestAttackableTarget(this, type, TARGET_CHANCE, true, false, target -> canAttack((EntityLivingBase) target)) {
+			private int unseenTicks;
+
+			@Override
+			public void startExecuting() {
+				super.startExecuting();
+				unseenTicks = 0;
+			}
+
+			@Override
+			public boolean continueExecuting() {
+				shouldCheckSight = false;
+				boolean canContinue = super.continueExecuting();
+				shouldCheckSight = true;
+				if (!canContinue) {
+					return false;
+				}
+				unseenTicks = getEntitySenses().canSee(getAttackTarget()) ? 0 : unseenTicks + 1;
+				return unseenTicks <= memory;
+			}
+		});
 	}
 
 	protected final EntityAIBase createTargetTask(Class<? extends Entity> type, int chance, boolean checkSight) {

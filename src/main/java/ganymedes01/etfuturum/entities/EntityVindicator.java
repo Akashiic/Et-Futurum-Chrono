@@ -153,10 +153,7 @@ public class EntityVindicator extends EntityIllager {
 	@Override
 	protected void dropFewItems(boolean hitByPlayer, int looting) {
 		if (hitByPlayer) {
-			int count = rand.nextInt(2) + Math.round(rand.nextFloat() * looting);
-			if (count > 0) {
-				dropItem(getDropItem(), count);
-			}
+			dropEmeralds(looting);
 		}
 	}
 
