@@ -37,6 +37,9 @@ public class ConfigEntities extends ConfigBase {
 	public static int striderSpawnWeight;
 	public static boolean enablePhantoms;
 	public static boolean enableBogged;
+	public static boolean enableHoglins;
+	public static int hoglinSpawnWeight;
+	public static int hoglinWastesSpawnWeight;
 	public static boolean needsModernTextures;
 
 	static final String catHostile = "hostile";
@@ -62,6 +65,10 @@ public class ConfigEntities extends ConfigBase {
 
 	@Override
 	protected void syncConfigOptions() {
+		enableHoglins = getBoolean("enableHoglins", catHostile, true, "They attack players and drop porkchops and leather. They stay away from warped fungi, Nether portals and respawn anchors, and are bred with crimson fungus.");
+		hoglinSpawnWeight = getInt("hoglinSpawnWeight", catHostile, 9, 0, 1000, "How often hoglins spawn in crimson forests, compared to the other monsters there. That is the one of this mod (see netherDimensionProvider in experiments.cfg), and any other Nether biome that has \"crimson forest\" in its name. 0 = they don't spawn there.");
+		hoglinWastesSpawnWeight = getInt("hoglinWastesSpawnWeight", catHostile, 3, 0, 1000, "How often hoglins spawn in the normal Nether if there are no crimson forests. For comparison, zombie pigmen have 100 and ghasts have 50. 0 = they don't spawn there, use that if the Nether is too dangerous with them.");
+
 		//passive
 		enableRabbit = getBoolean("enableRabbits", catPassive, true, "");
 		enableBrownMooshroom = getBoolean("enableBrownMooshroom", catPassive, true, "Brown mooshroom variant, the red mooshrooms turn into then when they are hit by lightning.");
@@ -104,9 +111,7 @@ public class ConfigEntities extends ConfigBase {
 		enableSquidInk = getBoolean("enableSquidInk", catMisc, true, "Squid now produce a cloud of floating black ink particles when attacked.");
 
 		needsModernTextures = enableTurtles || enableFrogs || enableFish || enableSniffers || enableHappyGhasts || enableCreakings || enableStriders
-				|| enablePhantoms
-				|| enablePhantoms || enableBogged
-				|| enablePhantoms || enableBogged || enableStray || enableHusk;
+				|| enableHoglins || enablePhantoms || enableBogged || enableStray || enableHusk;
 	}
 
 }

@@ -50,6 +50,7 @@ import ganymedes01.etfuturum.entities.EntityFox;
 import ganymedes01.etfuturum.entities.EntityFrog;
 import ganymedes01.etfuturum.entities.EntityHappyGhast;
 import ganymedes01.etfuturum.entities.EntityHappyGhastSeat;
+import ganymedes01.etfuturum.entities.EntityHoglin;
 import ganymedes01.etfuturum.entities.EntityHusk;
 import ganymedes01.etfuturum.entities.EntityItemUninflammable;
 import ganymedes01.etfuturum.entities.EntityLingeringEffect;
@@ -147,6 +148,7 @@ import org.apache.commons.lang3.ArrayUtils;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Locale;
 
 public class CommonProxy implements IGuiHandler {
 
@@ -493,6 +495,19 @@ public class CommonProxy implements IGuiHandler {
 		if (ConfigEntities.enableBogged) {
 			ModEntityList.registerEntity(EntityBogged.class, "bogged", 61, EtFuturum.instance, 80, 3, true, 0x8A9C72, 0x314D1B);
 			EntityRegistry.addSpawn(EntityBogged.class, 30, 4, 4, EnumCreatureType.monster, BiomeDictionary.getBiomesForType(Type.SWAMP));
+		}
+
+		if (ConfigEntities.enableHoglins) {
+			ModEntityList.registerEntity(EntityHoglin.class, "hoglin", 51, EtFuturum.instance, 80, 3, true, 0xC66E55, 0x5F6464);
+			BiomeGenBase[] crimsonForests = Arrays.stream(BiomeDictionary.getBiomesForType(Type.NETHER))
+					.filter(biome -> biome.biomeName != null && biome.biomeName.toLowerCase(Locale.ENGLISH).contains("crimson forest")).toArray(BiomeGenBase[]::new);
+			if (crimsonForests.length > 0) {
+				if (ConfigEntities.hoglinSpawnWeight > 0) {
+					EntityRegistry.addSpawn(EntityHoglin.class, ConfigEntities.hoglinSpawnWeight, 3, 4, EnumCreatureType.monster, crimsonForests);
+				}
+			} else if (ConfigEntities.hoglinWastesSpawnWeight > 0) {
+				EntityRegistry.addSpawn(EntityHoglin.class, ConfigEntities.hoglinWastesSpawnWeight, 1, 2, EnumCreatureType.monster, BiomeGenBase.hell);
+			}
 		}
 
 		//make magmas slightly more common, hopefully.

@@ -1331,6 +1331,10 @@ public class EtFuturum {
 			config.addModernSoundEvents("entity.strider.ambient", "entity.strider.death", "entity.strider.eat", "entity.strider.happy", "entity.strider.hurt",
 					"entity.strider.retreat", "entity.strider.saddle", "entity.strider.step", "entity.strider.step_lava", "item.saddle.unequip");
 		}
+		if (ConfigEntities.enableHoglins) {
+			config.addModernSoundEvents("entity.hoglin.ambient", "entity.hoglin.angry", "entity.hoglin.attack", "entity.hoglin.death", "entity.hoglin.hurt",
+					"entity.hoglin.retreat", "entity.hoglin.step");
+		}
 		if (ConfigEntities.enableHappyGhasts) {
 			config.addModernSoundEvents("entity.happy_ghast.ambient", "entity.happy_ghast.death", "entity.happy_ghast.equip", "entity.happy_ghast.harness_goggles_down",
 					"entity.happy_ghast.harness_goggles_up", "entity.happy_ghast.hurt", "entity.happy_ghast.unequip", "entity.ghastling.ambient",
