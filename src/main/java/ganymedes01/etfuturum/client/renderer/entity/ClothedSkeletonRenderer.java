@@ -31,6 +31,7 @@ public abstract class ClothedSkeletonRenderer extends RenderSkeleton {
 		if (!entity.isInvisible()) {
 			clothes.onGround = mainModel.onGround;
 			clothes.isRiding = mainModel.isRiding;
+			clothes.isChild = mainModel.isChild;
 			clothes.isSneak = modelBipedMain.isSneak;
 			clothes.aimedBow = modelBipedMain.aimedBow;
 			clothes.heldItemRight = modelBipedMain.heldItemRight;
