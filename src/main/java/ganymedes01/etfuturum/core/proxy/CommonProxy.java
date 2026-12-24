@@ -40,9 +40,13 @@ import ganymedes01.etfuturum.entities.EntityArmourStand;
 import ganymedes01.etfuturum.entities.EntityBee;
 import ganymedes01.etfuturum.entities.EntityBoostingFireworkRocket;
 import ganymedes01.etfuturum.entities.EntityBrownMooshroom;
+import ganymedes01.etfuturum.entities.EntityCreaking;
 import ganymedes01.etfuturum.entities.EntityEndermite;
 import ganymedes01.etfuturum.entities.EntityFallingDripstone;
 import ganymedes01.etfuturum.entities.EntityFox;
+import ganymedes01.etfuturum.entities.EntityFrog;
+import ganymedes01.etfuturum.entities.EntityHappyGhast;
+import ganymedes01.etfuturum.entities.EntityHappyGhastSeat;
 import ganymedes01.etfuturum.entities.EntityHusk;
 import ganymedes01.etfuturum.entities.EntityItemUninflammable;
 import ganymedes01.etfuturum.entities.EntityLingeringEffect;
@@ -56,8 +60,11 @@ import ganymedes01.etfuturum.entities.EntityRabbit;
 import ganymedes01.etfuturum.entities.EntityRespawnedDragon;
 import ganymedes01.etfuturum.entities.EntityShulker;
 import ganymedes01.etfuturum.entities.EntityShulkerBullet;
+import ganymedes01.etfuturum.entities.EntitySniffer;
 import ganymedes01.etfuturum.entities.EntityStray;
+import ganymedes01.etfuturum.entities.EntityTadpole;
 import ganymedes01.etfuturum.entities.EntityTippedArrow;
+import ganymedes01.etfuturum.entities.EntityTurtle;
 import ganymedes01.etfuturum.entities.EntityZombieVillager;
 import ganymedes01.etfuturum.entities.ModEntityList;
 import ganymedes01.etfuturum.inventory.ContainerAnvil;
@@ -120,6 +127,7 @@ import net.minecraft.entity.monster.EntityMagmaCube;
 import net.minecraft.entity.monster.EntitySkeleton;
 import net.minecraft.entity.monster.EntityZombie;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.init.Blocks;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraftforge.common.BiomeDictionary;
@@ -422,6 +430,34 @@ public class CommonProxy implements IGuiHandler {
 		if (ConfigEntities.enableFoxes) {
 			ModEntityList.registerEntity(EntityFox.class, "fox", 22, EtFuturum.instance, 64, 1, true, 0xD5B69F, 0xCC6920);
 			EntityRegistry.addSpawn(EntityFox.class, 8, 2, 4, EnumCreatureType.creature, BiomeDictionary.getBiomesForType(Type.CONIFEROUS));
+		}
+
+		if (ConfigEntities.enableTurtles) {
+			ModEntityList.registerEntity(EntityTurtle.class, "turtle", 23, EtFuturum.instance, 80, 3, true, 0xE7E7E7, 0x00AFAF);
+			BiomeGenBase[] beaches = Arrays.stream(BiomeDictionary.getBiomesForType(Type.BEACH)).filter(biome -> biome.topBlock == Blocks.sand && !biome.getEnableSnow())
+					.toArray(BiomeGenBase[]::new);
+			if (beaches.length > 0) {
+				EntityRegistry.addSpawn(EntityTurtle.class, 5, 2, 5, EnumCreatureType.creature, beaches);
+			}
+		}
+
+		if (ConfigEntities.enableFrogs) {
+			ModEntityList.registerEntity(EntityFrog.class, "frog", 24, EtFuturum.instance, 80, 3, true, 0xD07444, 0xFFC77C);
+			ModEntityList.registerEntity(EntityTadpole.class, "tadpole", 25, EtFuturum.instance, 80, 3, true, 0x6D533D, 0x160A00);
+			EntityRegistry.addSpawn(EntityFrog.class, 10, 2, 5, EnumCreatureType.creature, BiomeDictionary.getBiomesForType(Type.SWAMP));
+		}
+
+		if (ConfigEntities.enableSniffers) {
+			ModEntityList.registerEntity(EntitySniffer.class, "sniffer", 26, EtFuturum.instance, 80, 3, true, 0x871E09, 0x25AB70);
+		}
+
+		if (ConfigEntities.enableHappyGhasts) {
+			ModEntityList.registerEntity(EntityHappyGhast.class, "happy_ghast", 27, EtFuturum.instance, 128, 3, true, 0xF9F9F9, 0xB08A6B);
+			ModEntityList.registerEntity(EntityHappyGhastSeat.class, "happy_ghast_seat", 28, EtFuturum.instance, 128, 3, false);
+		}
+
+		if (ConfigEntities.enableCreakings) {
+			ModEntityList.registerEntity(EntityCreaking.class, "creaking", 29, EtFuturum.instance, 80, 3, true, 0x5F5F5F, 0xFC7812);
 		}
 
 		//make magmas slightly more common, hopefully.

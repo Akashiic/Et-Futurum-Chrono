@@ -29,6 +29,7 @@ import ganymedes01.etfuturum.items.ItemDriedKelp;
 import ganymedes01.etfuturum.items.ItemEndCrystal;
 import ganymedes01.etfuturum.items.ItemEtFuturumRecord;
 import ganymedes01.etfuturum.items.ItemGlowBerries;
+import ganymedes01.etfuturum.items.ItemHarness;
 import ganymedes01.etfuturum.items.ItemHoneyBottle;
 import ganymedes01.etfuturum.items.ItemLingeringPotion;
 import ganymedes01.etfuturum.items.ItemNetheriteIngot;
@@ -40,6 +41,7 @@ import ganymedes01.etfuturum.items.ItemRabbitStew;
 import ganymedes01.etfuturum.items.ItemShulkerBoxUpgrade;
 import ganymedes01.etfuturum.items.ItemSuspiciousStew;
 import ganymedes01.etfuturum.items.ItemSweetBerries;
+import ganymedes01.etfuturum.items.ItemTadpoleBucket;
 import ganymedes01.etfuturum.items.ItemWoodSign;
 import ganymedes01.etfuturum.items.equipment.ItemArmorElytra;
 import ganymedes01.etfuturum.items.equipment.ItemEFRArmour;
@@ -48,6 +50,7 @@ import ganymedes01.etfuturum.items.equipment.ItemEFRHoe;
 import ganymedes01.etfuturum.items.equipment.ItemEFRPickaxe;
 import ganymedes01.etfuturum.items.equipment.ItemEFRSpade;
 import ganymedes01.etfuturum.items.equipment.ItemEFRSword;
+import ganymedes01.etfuturum.items.equipment.ItemTurtleHelmet;
 import ganymedes01.etfuturum.items.rawore.modded.BaseRawOre;
 import ganymedes01.etfuturum.items.rawore.modded.ItemGeneralModdedRawOre;
 import ganymedes01.etfuturum.lib.Reference;
@@ -82,6 +85,9 @@ public enum ModItems {
 	//modded_raw_ore(true, new ItemRawOre(true)),
 	NETHERITE_SCRAP(ConfigBlocksItems.enableNetherite, new BaseItem("netherite_scrap")),
 	NETHERITE_INGOT(ConfigBlocksItems.enableNetherite, new ItemNetheriteIngot()),
+	TURTLE_HELMET(ConfigEntities.enableTurtles, new ItemTurtleHelmet(ModMaterials.TURTLE_ARMOUR)),
+	HARNESS(ConfigEntities.enableHappyGhasts, new ItemHarness()),
+	TURTLE_SCUTE(ConfigEntities.enableTurtles, new BaseItem("turtle_scute")),
 	NETHERITE_HELMET(ConfigBlocksItems.enableNetherite, new ItemEFRArmour(ModMaterials.NETHERITE_ARMOUR, 0, ConfigBlocksItems.netheriteHelmetDurability)),
 	NETHERITE_CHESTPLATE(ConfigBlocksItems.enableNetherite, new ItemEFRArmour(ModMaterials.NETHERITE_ARMOUR, 1, ConfigBlocksItems.netheriteChestplateDurability)),
 	NETHERITE_LEGGINGS(ConfigBlocksItems.enableNetherite, new ItemEFRArmour(ModMaterials.NETHERITE_ARMOUR, 2, ConfigBlocksItems.netheriteLeggingsDurability)),
@@ -192,6 +198,7 @@ public enum ModItems {
 	RAW_ADAMANTIUM(Utils.enableModdedRawOres(ModsList.SIMPLEORES), new BaseRawOre("simpleores", "adamantium")),
 
 	POTTERY_SHERD(ConfigBlocksItems.enableDecoratedPot, new ItemPotterySherd()),
+	TADPOLE_BUCKET(ConfigEntities.enableFrogs, new ItemTadpoleBucket()),
 	POWDER_SNOW_BUCKET(ConfigBlocksItems.enablePowderSnow, new ItemPowderSnowBucket()),
 
 	DRIED_KELP(ConfigBlocksItems.enableKelp, new ItemDriedKelp()),

@@ -58,6 +58,8 @@ import ganymedes01.etfuturum.entities.EntityBoostingFireworkRocket;
 import ganymedes01.etfuturum.entities.EntityBrownMooshroom;
 import ganymedes01.etfuturum.entities.EntityEndermite;
 import ganymedes01.etfuturum.entities.EntityFox;
+import ganymedes01.etfuturum.entities.EntityFrog;
+import ganymedes01.etfuturum.entities.EntityHappyGhast;
 import ganymedes01.etfuturum.entities.EntityHusk;
 import ganymedes01.etfuturum.entities.EntityLingeringEffect;
 import ganymedes01.etfuturum.entities.EntityNewBoat;
@@ -374,7 +376,7 @@ public class ServerEventHandler {
 									itemEquippedSound = "item.armor.equip_netherite";
 								} else if (armorString.contains("elytra") || EtFuturum.stringListContainsPhrase(ConfigSounds.newArmorEquipCustomRulesElytra, armorString)) {
 									itemEquippedSound = "item.armor.equip_elytra";
-								} else if (EtFuturum.stringListContainsPhrase(ConfigSounds.newArmorEquipCustomRulesTurtle, armorString)) {
+								} else if (armorString.contains("turtle") || EtFuturum.stringListContainsPhrase(ConfigSounds.newArmorEquipCustomRulesTurtle, armorString)) {
 									itemEquippedSound = "item.armor.equip_turtle";
 								} else if (currentArmor.getItem() instanceof ItemArmor || EtFuturum.stringListContainsPhrase(ConfigSounds.newArmorEquipCustomRulesGeneric, armorString)) {
 									itemEquippedSound = "item.armor.equip_generic";//Something not assigned a sound should be silent if it's not gear, and the user didn't specify that sound.
@@ -1434,6 +1436,8 @@ public class ServerEventHandler {
 		if (event.entityLiving.worldObj.isRemote)
 			return;
 
+		EntityFrog.replaceDrops(event);
+
 		if (ConfigFunctions.enableSkullDrop && event.entityLiving.worldObj.getGameRules().getGameRuleBooleanValue("doMobLoot")) {
 			dropHead(event.entityLiving, event.source, event.lootingLevel, event.drops);
 		}
@@ -2135,6 +2139,13 @@ public class ServerEventHandler {
 	}
 
 	private final Map<EntityPlayer, MutableFloat> lastAttackedAtYaw = new WeakHashMap<>();
+
+	@SubscribeEvent
+	public void onPlayerLogout(cpw.mods.fml.common.gameevent.PlayerEvent.PlayerLoggedOutEvent event) {
+		if (event.player.ridingEntity instanceof EntityHappyGhast ghast) {
+			ghast.onRiderLogout(event.player);
+		}
+	}
 
 	@SubscribeEvent
 	public void postPlayerTick(TickEvent.PlayerTickEvent e) {

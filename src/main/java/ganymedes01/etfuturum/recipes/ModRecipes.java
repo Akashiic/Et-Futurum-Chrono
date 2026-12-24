@@ -555,6 +555,13 @@ public class ModRecipes {
 		addShapedRecipe(ModBlocks.DRIED_GHAST.newItemStack(), "xxx", "xsx", "xxx", 'x', Items.ghast_tear, 's', Blocks.soul_sand);
 		addShapedRecipe(ModBlocks.CREAKING_HEART.newItemStack(), "l", "r", "l", 'l', ModBlocks.PALE_OAK_LOG.newItemStack(), 'r', ModBlocks.RESIN_BLOCK.newItemStack());
 		addShapedRecipe(ModItems.BRUSH.newItemStack(), "f", "c", "s", 'f', Items.feather, 'c', "ingotCopper", 's', "stickWood");
+		addShapedRecipe(ModItems.TURTLE_HELMET.newItemStack(), "xxx", "x x", 'x', ModItems.TURTLE_SCUTE.newItemStack());
+		if (ModItems.HARNESS.isEnabled()) {
+			for (int i = 0; i < dye_names.length; i++) {
+				addShapedRecipe(ModItems.HARNESS.newItemStack(1, i), "lll", "gwg", 'l', Items.leather, 'g', "blockGlassColorless", 'w', new ItemStack(Blocks.wool, 1, i));
+				addShapelessRecipe(ModItems.HARNESS.newItemStack(1, i), ModItems.HARNESS.newItemStack(1, OreDictionary.WILDCARD_VALUE), ore_dyes[15 - i]);
+			}
+		}
 		if (ModItems.NAUTILUS_SHELL.isEnabled()) {
 			FishingHooks.addTreasure(new WeightedRandomFishable(ModItems.NAUTILUS_SHELL.newItemStack(), 1));
 		}
