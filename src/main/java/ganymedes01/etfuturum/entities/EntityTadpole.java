@@ -4,13 +4,14 @@ import ganymedes01.etfuturum.ModItems;
 import ganymedes01.etfuturum.core.handlers.GoldenDandelionHandler;
 import ganymedes01.etfuturum.entities.ai.AquaticMovement;
 import ganymedes01.etfuturum.entities.ai.AquaticPathNavigator;
+import ganymedes01.etfuturum.entities.ai.EntityAISwim;
 import ganymedes01.etfuturum.entities.ai.EntityAITemptWith;
 import ganymedes01.etfuturum.entities.ai.SlowMotion;
 import ganymedes01.etfuturum.entities.ai.SwimmingMoveHelper;
+import ganymedes01.etfuturum.items.ItemMobBucket;
 import ganymedes01.etfuturum.lib.Reference;
 import net.minecraft.block.Block;
 import net.minecraft.entity.SharedMonsterAttributes;
-import net.minecraft.entity.ai.EntityAIBase;
 import net.minecraft.entity.ai.EntityLookHelper;
 import net.minecraft.entity.passive.EntityWaterMob;
 import net.minecraft.entity.player.EntityPlayer;
@@ -19,11 +20,10 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.MathHelper;
-import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
 
-public class EntityTadpole extends EntityWaterMob {
+public class EntityTadpole extends EntityWaterMob implements IBucketable {
 
 	private static final int GROWN_UP_AGE = 24000;
 	private static final int TICKS_PER_SECOND = 20;
@@ -40,9 +40,9 @@ public class EntityTadpole extends EntityWaterMob {
 		moveHelper = swimming = new SwimmingMoveHelper(this, 85, 10, 0.02F, 0.1F);
 		lookHelper = new LookAheadHelper();
 		navigator = new AquaticPathNavigator(this, world, AquaticPathNavigator.Movement.SWIM);
-		tasks.addTask(0, new SwimTask(2, true));
+		tasks.addTask(0, new EntityAISwim.Panic(this, 2));
 		tasks.addTask(1, new EntityAITemptWith(this, 1.25D, EntityTadpole::isFood));
-		tasks.addTask(2, new SwimTask(0.5D, false));
+		tasks.addTask(2, new EntityAISwim(this, 0.5D));
 	}
 
 	@Override
@@ -134,12 +134,7 @@ public class EntityTadpole extends EntityWaterMob {
 	@Override
 	public void onLivingUpdate() {
 		if (!worldObj.isRemote) {
-			if (!isInWater() && onGround && isCollidedVertically) {
-				motionX += (rand.nextFloat() * 2 - 1) * 0.05F;
-				motionY += 0.4D;
-				motionZ += (rand.nextFloat() * 2 - 1) * 0.05F;
-				onGround = false;
-				isAirBorne = true;
+			if (AquaticMovement.flop(this)) {
 				playSound(getSound("flop"), getSoundVolume(), getSoundPitch());
 			}
 			if (!GoldenDandelionHandler.isLocked(this)) {
@@ -173,65 +168,27 @@ public class EntityTadpole extends EntityWaterMob {
 		}
 		if (isFood(stack) && !GoldenDandelionHandler.isLocked(this)) {
 			if (!worldObj.isRemote) {
-				useItem(player, null);
+				if (!player.capabilities.isCreativeMode && --stack.stackSize <= 0) {
+					player.inventory.setInventorySlotContents(player.inventory.currentItem, null);
+				}
 				((WorldServer) worldObj).func_147487_a/*spawnParticle*/("happyVillager", posX, posY + height, posZ, 1, width, 0.2D, width, 0);
 				setAge(age + (int) ((GROWN_UP_AGE - age) / TICKS_PER_SECOND * FEED_FACTOR) * TICKS_PER_SECOND);
 			}
 			return true;
 		}
-		if (stack.getItem() == Items.water_bucket && ModItems.TADPOLE_BUCKET.isEnabled()) {
-			if (!worldObj.isRemote) {
-				useItem(player, getBucket());
-				playSound(Reference.MCAssetVer + ":item.bucket.fill_tadpole", 1, 1);
-				setDead();
-			}
-			return true;
-		}
-		return super.interact(player);
+		return ItemMobBucket.catchMob(player, this, ModItems.TADPOLE_BUCKET) || super.interact(player);
 	}
 
-	private static void useItem(EntityPlayer player, ItemStack result) {
-		ItemStack held = player.getHeldItem();
-		if (!player.capabilities.isCreativeMode && --held.stackSize <= 0) {
-			player.inventory.setInventorySlotContents(player.inventory.currentItem, result);
-		} else if (result != null && !player.inventory.addItemStackToInventory(result)) {
-			player.dropPlayerItemWithRandomChoice(result, false);
-		}
-	}
-
-	private ItemStack getBucket() {
-		ItemStack bucket = ModItems.TADPOLE_BUCKET.newItemStack();
-		NBTTagCompound nbt = new NBTTagCompound();
+	@Override
+	public void writeToBucket(NBTTagCompound nbt) {
 		nbt.setInteger("Age", age);
 		nbt.setBoolean("AgeLocked", GoldenDandelionHandler.isLocked(this));
-		nbt.setFloat("Health", getHealth());
-		bucket.setTagCompound(nbt);
-		if (hasCustomNameTag()) {
-			bucket.setStackDisplayName(getCustomNameTag());
-		}
-		return bucket;
 	}
 
-	/**
-	 * Lets the tadpole out of a bucket.
-	 */
-	public static void release(World world, double x, double y, double z, ItemStack bucket) {
-		EntityTadpole tadpole = new EntityTadpole(world);
-		tadpole.setLocationAndAngles(x, y, z, world.rand.nextFloat() * 360, 0);
-		tadpole.rotationYawHead = tadpole.renderYawOffset = tadpole.rotationYaw;
-		tadpole.func_110163_bv/*enablePersistence*/();
-		if (bucket.hasTagCompound()) {
-			NBTTagCompound nbt = bucket.getTagCompound();
-			tadpole.age = nbt.getInteger("Age");
-			GoldenDandelionHandler.setLocked(tadpole, nbt.getBoolean("AgeLocked"));
-			if (nbt.hasKey("Health")) {
-				tadpole.setHealth(nbt.getFloat("Health"));
-			}
-		}
-		if (bucket.hasDisplayName()) {
-			tadpole.setCustomNameTag(bucket.getDisplayName());
-		}
-		world.spawnEntityInWorld(tadpole);
+	@Override
+	public void readFromBucket(NBTTagCompound nbt) {
+		age = nbt.getInteger("Age");
+		GoldenDandelionHandler.setLocked(this, nbt.getBoolean("AgeLocked"));
 	}
 
 	private static String getSound(String name) {
@@ -274,38 +231,6 @@ public class EntityTadpole extends EntityWaterMob {
 			if (getNavigator().noPath()) {
 				rotationPitch -= MathHelper.clamp_float(rotationPitch, -PITCH_STEP, PITCH_STEP);
 			}
-		}
-	}
-
-	private class SwimTask extends EntityAIBase {
-
-		private final double speed;
-		private final boolean panic;
-		private Vec3 target;
-
-		private SwimTask(double speed, boolean panic) {
-			this.speed = speed;
-			this.panic = panic;
-			setMutexBits(1);
-		}
-
-		@Override
-		public boolean shouldExecute() {
-			if (!isInWater() || panic && getAITarget() == null) {
-				return false;
-			}
-			target = AquaticMovement.findTarget(EntityTadpole.this, panic ? 5 : 10, panic ? 4 : 7, null, 0, position -> AquaticMovement.isWater(worldObj, position));
-			return target != null;
-		}
-
-		@Override
-		public void startExecuting() {
-			getNavigator().tryMoveToXYZ(target.xCoord, target.yCoord, target.zCoord, speed);
-		}
-
-		@Override
-		public boolean continueExecuting() {
-			return !getNavigator().noPath();
 		}
 	}
 }

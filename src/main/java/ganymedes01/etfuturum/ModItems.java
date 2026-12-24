@@ -11,6 +11,8 @@ import ganymedes01.etfuturum.configuration.configs.ConfigMixins;
 import ganymedes01.etfuturum.configuration.configs.ConfigModCompat;
 import ganymedes01.etfuturum.core.utils.Utils;
 
+import ganymedes01.etfuturum.entities.EntityCod;
+import ganymedes01.etfuturum.entities.EntityTadpole;
 import ganymedes01.etfuturum.items.BaseFood;
 import ganymedes01.etfuturum.items.BaseItem;
 import ganymedes01.etfuturum.items.BaseSeeds;
@@ -32,6 +34,7 @@ import ganymedes01.etfuturum.items.ItemGlowBerries;
 import ganymedes01.etfuturum.items.ItemHarness;
 import ganymedes01.etfuturum.items.ItemHoneyBottle;
 import ganymedes01.etfuturum.items.ItemLingeringPotion;
+import ganymedes01.etfuturum.items.ItemMobBucket;
 import ganymedes01.etfuturum.items.ItemNetheriteIngot;
 import ganymedes01.etfuturum.items.ItemNewBoat;
 import ganymedes01.etfuturum.items.ItemOminousBottle;
@@ -41,7 +44,6 @@ import ganymedes01.etfuturum.items.ItemRabbitStew;
 import ganymedes01.etfuturum.items.ItemShulkerBoxUpgrade;
 import ganymedes01.etfuturum.items.ItemSuspiciousStew;
 import ganymedes01.etfuturum.items.ItemSweetBerries;
-import ganymedes01.etfuturum.items.ItemTadpoleBucket;
 import ganymedes01.etfuturum.items.ItemWoodSign;
 import ganymedes01.etfuturum.items.equipment.ItemArmorElytra;
 import ganymedes01.etfuturum.items.equipment.ItemEFRArmour;
@@ -198,7 +200,8 @@ public enum ModItems {
 	RAW_ADAMANTIUM(Utils.enableModdedRawOres(ModsList.SIMPLEORES), new BaseRawOre("simpleores", "adamantium")),
 
 	POTTERY_SHERD(ConfigBlocksItems.enableDecoratedPot, new ItemPotterySherd()),
-	TADPOLE_BUCKET(ConfigEntities.enableFrogs, new ItemTadpoleBucket()),
+	TADPOLE_BUCKET(ConfigEntities.enableFrogs, new ItemMobBucket(ConfigEntities.enableFrogs, "tadpole_bucket", "tadpole", EntityTadpole::new)),
+	COD_BUCKET(ConfigEntities.enableFish, new ItemMobBucket(ConfigEntities.enableFish, "cod_bucket", "fish", EntityCod::new)),
 	POWDER_SNOW_BUCKET(ConfigBlocksItems.enablePowderSnow, new ItemPowderSnowBucket()),
 
 	DRIED_KELP(ConfigBlocksItems.enableKelp, new ItemDriedKelp()),

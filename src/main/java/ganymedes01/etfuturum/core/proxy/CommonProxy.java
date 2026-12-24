@@ -27,6 +27,7 @@ import ganymedes01.etfuturum.configuration.configs.ConfigMixins;
 import ganymedes01.etfuturum.configuration.configs.ConfigTweaks;
 import ganymedes01.etfuturum.configuration.configs.ConfigWorld;
 import ganymedes01.etfuturum.core.handlers.EntityEventHandler;
+import ganymedes01.etfuturum.core.handlers.FishSpawnHandler;
 import ganymedes01.etfuturum.core.handlers.GoldenDandelionHandler;
 import ganymedes01.etfuturum.core.handlers.MobSoundHandler;
 import ganymedes01.etfuturum.core.handlers.RespawnEventHandler;
@@ -40,6 +41,7 @@ import ganymedes01.etfuturum.entities.EntityArmourStand;
 import ganymedes01.etfuturum.entities.EntityBee;
 import ganymedes01.etfuturum.entities.EntityBoostingFireworkRocket;
 import ganymedes01.etfuturum.entities.EntityBrownMooshroom;
+import ganymedes01.etfuturum.entities.EntityCod;
 import ganymedes01.etfuturum.entities.EntityCreaking;
 import ganymedes01.etfuturum.entities.EntityEndermite;
 import ganymedes01.etfuturum.entities.EntityFallingDripstone;
@@ -445,6 +447,11 @@ public class CommonProxy implements IGuiHandler {
 			ModEntityList.registerEntity(EntityFrog.class, "frog", 24, EtFuturum.instance, 80, 3, true, 0xD07444, 0xFFC77C);
 			ModEntityList.registerEntity(EntityTadpole.class, "tadpole", 25, EtFuturum.instance, 80, 3, true, 0x6D533D, 0x160A00);
 			EntityRegistry.addSpawn(EntityFrog.class, 10, 2, 5, EnumCreatureType.creature, BiomeDictionary.getBiomesForType(Type.SWAMP));
+		}
+
+		if (ConfigEntities.enableFish) {
+			ModEntityList.registerEntity(EntityCod.class, "cod", 30, EtFuturum.instance, 64, 3, true, 0xC1A76A, 0xE5C48B);
+			FishSpawnHandler.INSTANCE.register();
 		}
 
 		if (ConfigEntities.enableSniffers) {

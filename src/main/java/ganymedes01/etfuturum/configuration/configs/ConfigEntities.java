@@ -28,6 +28,8 @@ public class ConfigEntities extends ConfigBase {
 	public static boolean enableFoxes;
 	public static boolean enableTurtles;
 	public static boolean enableFrogs;
+	public static boolean enableFish;
+	public static int maxFish;
 	public static boolean enableSniffers;
 	public static boolean enableHappyGhasts;
 	public static boolean enableCreakings;
@@ -62,6 +64,7 @@ public class ConfigEntities extends ConfigBase {
 		enableFoxes = getBoolean("enableFoxes", catPassive, true, "");
 		enableTurtles = getBoolean("enableTurtles", catPassive, true, "Also enables turtle scutes and turtle shells. They spawn on beaches, eat seagrass and lay turtle eggs, so those blocks have to be enabled as well for that.");
 		enableFrogs = getBoolean("enableFrogs", catPassive, true, "Also enables tadpoles and the bucket of tadpole. Frogs spawn in swamps, lay frogspawn, and magma cubes drop a froglight when a frog eats them, so those blocks have to be enabled as well for that.");
+		enableFish = getBoolean("enableFish", catPassive, true, "Cod that swim in oceans, and buckets to carry them.");
 		enableSniffers = getBoolean("enableSniffers", catPassive, true, "They hatch from sniffer eggs, and dig up torchflower seeds and pitcher pods.");
 		enableHappyGhasts = getBoolean("enableHappyGhasts", catPassive, true, "Also enables the harnesses. They hatch from dried ghasts in water, and carry up to four players once they are grown up.");
 
@@ -83,6 +86,7 @@ public class ConfigEntities extends ConfigBase {
         enableModernWither = getBoolean("enableModernWither", catHostile, true, "Introduces the modern behavior of the wither on spawning.");
 
 		//function
+		maxFish = getInt("maxFish", catMisc, 20, 0, 200, "How many fish there can be around a player before no more of them spawn, they do not count for the limit of squids. 0 = Fish do not spawn on their own.");
 		enableShearableSnowGolems = getBoolean("enableShearableSnowGolems", catMisc, true, "");
 		enableBabyGrowthBoost = getBoolean("enableBabyGrowthBoost", catMisc, true, "");
 		enableVillagerTurnsIntoWitch = getBoolean("enableVillagerTurnsIntoWitch", catMisc, true, "Villagers turn into Witches when struck by lightning");
@@ -90,7 +94,7 @@ public class ConfigEntities extends ConfigBase {
 		enableNetherEndermen = getBoolean("enableNetherEndermen", catMisc, true, "Allow endermen to rarely spawn in the Nether");
 		enableSquidInk = getBoolean("enableSquidInk", catMisc, true, "Squid now produce a cloud of floating black ink particles when attacked.");
 
-		needsModernTextures = enableTurtles || enableFrogs || enableSniffers || enableHappyGhasts || enableCreakings;
+		needsModernTextures = enableTurtles || enableFrogs || enableFish || enableSniffers || enableHappyGhasts || enableCreakings;
 	}
 
 }

@@ -1,0 +1,77 @@
+package ganymedes01.etfuturum.core.handlers;
+
+import cpw.mods.fml.common.eventhandler.SubscribeEvent;
+import ganymedes01.etfuturum.configuration.configs.ConfigEntities;
+import ganymedes01.etfuturum.entities.EntityCod;
+import ganymedes01.etfuturum.entities.EntityFish;
+import net.minecraft.block.material.Material;
+import net.minecraft.entity.EnumCreatureType;
+import net.minecraft.world.biome.BiomeGenBase;
+import net.minecraft.world.biome.BiomeGenBase.SpawnListEntry;
+import net.minecraftforge.common.BiomeDictionary;
+import net.minecraftforge.common.BiomeDictionary.Type;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.common.util.EnumHelper;
+import net.minecraftforge.event.world.WorldEvent;
+
+import java.util.ArrayList;
+import java.util.IdentityHashMap;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * Spawns fish. Like in newer versions they have a limit of their own. There can only be about five water creatures around a player in 1.7.10, so
+ * squids and fish would keep each other from spawning if they shared it. Biomes have no list for the new type, that is why it is given to the
+ * spawner here.
+ */
+public class FishSpawnHandler {
+
+	public static final FishSpawnHandler INSTANCE = new FishSpawnHandler();
+
+	private static final float FROZEN = 0.15F;
+	private static final float COLD = 0.4F;
+	private static final float WARM = 0.8F;
+
+	private final Map<BiomeGenBase, List<SpawnListEntry>> spawns = new IdentityHashMap<>();
+	private EnumCreatureType fish;
+
+	private FishSpawnHandler() {
+	}
+
+	public void register() {
+		if (ConfigEntities.maxFish > 0) {
+			fish = EnumHelper.addCreatureType("ETFUTURUM_FISH", EntityFish.class, ConfigEntities.maxFish, Material.water, true, false);
+			MinecraftForge.EVENT_BUS.register(this);
+		}
+	}
+
+	@SubscribeEvent
+	public void onPotentialSpawns(WorldEvent.PotentialSpawns event) {
+		if (event.type == fish) {
+			List<SpawnListEntry> entries = getSpawns(event.world.getBiomeGenForCoords(event.x, event.z));
+			if (!event.list.containsAll(entries)) {
+				event.list.addAll(entries);
+			}
+		}
+	}
+
+	public List<SpawnListEntry> getSpawns(BiomeGenBase biome) {
+		return spawns.computeIfAbsent(biome, FishSpawnHandler::createSpawns);
+	}
+
+	/**
+	 * There is only one ocean that is neither frozen nor hot in 1.7.10, so it gets a mix of what the cold, the normal and the lukewarm ocean have.
+	 */
+	private static List<SpawnListEntry> createSpawns(BiomeGenBase biome) {
+		List<SpawnListEntry> entries = new ArrayList<>();
+		if (BiomeDictionary.isBiomeOfType(biome, Type.OCEAN)) {
+			boolean frozen = biome.getEnableSnow() || biome.temperature < FROZEN || BiomeDictionary.isBiomeOfType(biome, Type.SNOWY);
+			boolean cold = biome.temperature < COLD || BiomeDictionary.isBiomeOfType(biome, Type.COLD);
+			boolean warm = biome.temperature >= WARM || BiomeDictionary.isBiomeOfType(biome, Type.HOT);
+			if (!frozen && (cold || !warm)) {
+				entries.add(new SpawnListEntry(EntityCod.class, cold ? 15 : 13, 3, 6));
+			}
+		}
+		return entries;
+	}
+}

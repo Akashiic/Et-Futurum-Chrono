@@ -47,6 +47,24 @@ public final class AquaticMovement {
 	}
 
 	/**
+	 * Lets a mob that lies on land jump around. Call it on the server before the mob moves.
+	 *
+	 * @return If it has jumped
+	 */
+	public static boolean flop(EntityLivingBase entity) {
+		if (entity.isInWater() || !entity.onGround || !entity.isCollidedVertically) {
+			return false;
+		}
+		Random random = entity.getRNG();
+		entity.motionX += (random.nextFloat() * 2 - 1) * 0.05F;
+		entity.motionY += 0.4D;
+		entity.motionZ += (random.nextFloat() * 2 - 1) * 0.05F;
+		entity.onGround = false;
+		entity.isAirBorne = true;
+		return true;
+	}
+
+	/**
 	 * @param strength How much the limbs swing for the distance the mob moves
 	 */
 	public static void updateLimbs(EntityLivingBase entity, float strength) {
