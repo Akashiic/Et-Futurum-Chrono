@@ -112,9 +112,13 @@ public class BlockCopperChest extends BlockChest implements IDegradableStages {
 
 	@Override
 	public boolean canPlaceBlockAt(World world, int x, int y, int z) {
-		if (!world.getBlock(x, y, z).isReplaceable(world, x, y, z)) {
-			return false;
-		}
+		return world.getBlock(x, y, z).isReplaceable(world, x, y, z) && hasRoom(world, x, y, z);
+	}
+
+	/**
+	 * @return If a chest there would be next to at most one other, that isn't part of a double chest yet
+	 */
+	public static boolean hasRoom(World world, int x, int y, int z) {
 		int chests = 0;
 		for (int side = FIRST_HORIZONTAL_SIDE; side < ForgeDirection.VALID_DIRECTIONS.length; side++) {
 			ForgeDirection direction = ForgeDirection.getOrientation(side);
@@ -125,6 +129,15 @@ public class BlockCopperChest extends BlockChest implements IDegradableStages {
 			}
 		}
 		return true;
+	}
+
+	/**
+	 * @param meta The side of the front
+	 */
+	public static void place(World world, int x, int y, int z, int stage, int meta) {
+		BlockCopperChest chest = (BlockCopperChest) ModBlocks.COPPER_CHEST_STAGES[stage].get();
+		world.setBlock(x, y, z, chest, meta, 3);
+		chest.connect(world, x, y, z, meta);
 	}
 
 	@Override
@@ -138,7 +151,13 @@ public class BlockCopperChest extends BlockChest implements IDegradableStages {
 
 	@Override
 	public void onBlockPlacedBy(World world, int x, int y, int z, EntityLivingBase placer, ItemStack stack) {
-		int meta = HorizontalFacing.getDirection(HorizontalFacing.getFacingTowards(placer)).ordinal();
+		connect(world, x, y, z, HorizontalFacing.getDirection(HorizontalFacing.getFacingTowards(placer)).ordinal());
+		if (stack.hasDisplayName() && world.getTileEntity(x, y, z) instanceof TileEntityChest chest) {
+			chest.func_145976_a/*setCustomName*/(stack.getDisplayName());
+		}
+	}
+
+	private void connect(World world, int x, int y, int z, int meta) {
 		ForgeDirection connection = getConnection(world, x, y, z);
 		if (connection == ForgeDirection.UNKNOWN) {
 			world.setBlockMetadataWithNotify(x, y, z, meta, 3);
@@ -154,9 +173,6 @@ public class BlockCopperChest extends BlockChest implements IDegradableStages {
 			Block block = getStages()[getConnectedStage(((BlockCopperChest) world.getBlock(otherX, y, otherZ)).stage)].get();
 			world.setBlock(x, y, z, block, meta, 3);
 			world.setBlock(otherX, y, otherZ, block, meta, 3);
-		}
-		if (stack.hasDisplayName() && world.getTileEntity(x, y, z) instanceof TileEntityChest chest) {
-			chest.func_145976_a/*setCustomName*/(stack.getDisplayName());
 		}
 	}
 

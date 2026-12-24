@@ -91,7 +91,7 @@ public class GuiEditHangingSign extends GuiScreen {
 		Gui.func_146110_a/*drawModalRectWithCustomSizedTexture*/(-TEXTURE_SIZE / 2, -TEXTURE_SIZE, 0, 0, TEXTURE_SIZE, TEXTURE_SIZE, TEXTURE_SIZE, TEXTURE_SIZE);
 		GL11.glPopMatrix();
 		GL11.glTranslatef(0, TEXT_Y, 0);
-		TileEntityHangingSignRenderer.drawText(fontRendererObj, sign.lines, sign.color, updateCounter / 6 % 2 == 0 ? editLine : -1);
+		TileEntityHangingSignRenderer.drawText(fontRendererObj, sign.lines, sign.color, sign.glowing, updateCounter / 6 % 2 == 0 ? editLine : -1);
 		GL11.glPopMatrix();
 		super.drawScreen(mouseX, mouseY, partialTicks);
 	}

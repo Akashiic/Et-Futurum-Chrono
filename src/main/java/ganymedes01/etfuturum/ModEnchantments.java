@@ -4,9 +4,12 @@ import baubles.common.lib.PlayerHandler;
 import ganymedes01.etfuturum.compat.ModsList;
 import ganymedes01.etfuturum.configuration.configs.ConfigEnchantsPotions;
 import ganymedes01.etfuturum.configuration.configs.ConfigModCompat;
+import ganymedes01.etfuturum.enchantment.CrossbowEnchantment;
 import ganymedes01.etfuturum.enchantment.FrostWalker;
+import ganymedes01.etfuturum.enchantment.MaceEnchantment;
 import ganymedes01.etfuturum.enchantment.Mending;
 import ganymedes01.etfuturum.enchantment.SwiftSneak;
+import ganymedes01.etfuturum.enchantment.TridentEnchantment;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.enchantment.Enchantment;
@@ -30,6 +33,16 @@ public class ModEnchantments {
 	public static Enchantment frostWalker;
 	public static Enchantment mending;
 	public static Enchantment swiftSneak;
+	public static Enchantment quickCharge;
+	public static Enchantment multishot;
+	public static Enchantment piercing;
+	public static Enchantment loyalty;
+	public static Enchantment riptide;
+	public static Enchantment channeling;
+	public static Enchantment impaling;
+	public static Enchantment density;
+	public static Enchantment breach;
+	public static Enchantment windBurst;
 
 	private static final Map<EntityLivingBase, double[]> prevMoveCache = new WeakHashMap<>();
 
@@ -40,6 +53,32 @@ public class ModEnchantments {
 			mending = new Mending();
 		if (ConfigEnchantsPotions.enableSwiftSneak)
 			swiftSneak = new SwiftSneak();
+		if (ModItems.CROSSBOW.isEnabled()) {
+			if (ConfigEnchantsPotions.enableQuickCharge)
+				quickCharge = new CrossbowEnchantment(ConfigEnchantsPotions.quickChargeID, "quick_charge", 5, 3, 12, 20);
+			if (ConfigEnchantsPotions.enableMultishot)
+				multishot = new CrossbowEnchantment(ConfigEnchantsPotions.multishotID, "multishot", 2, 1, 20, 0);
+			if (ConfigEnchantsPotions.enablePiercing)
+				piercing = new CrossbowEnchantment(ConfigEnchantsPotions.piercingID, "piercing", 10, 4, 1, 10);
+		}
+		if (ModItems.TRIDENT.isEnabled()) {
+			if (ConfigEnchantsPotions.enableLoyalty)
+				loyalty = new TridentEnchantment(ConfigEnchantsPotions.loyaltyID, "loyalty", 5, 3, 12, 7);
+			if (ConfigEnchantsPotions.enableRiptide)
+				riptide = new TridentEnchantment(ConfigEnchantsPotions.riptideID, "riptide", 2, 3, 17, 7);
+			if (ConfigEnchantsPotions.enableChanneling)
+				channeling = new TridentEnchantment(ConfigEnchantsPotions.channelingID, "channeling", 1, 1, 25, 0);
+			if (ConfigEnchantsPotions.enableImpaling)
+				impaling = new TridentEnchantment(ConfigEnchantsPotions.impalingID, "impaling", 2, 5, 1, 8);
+		}
+		if (ModItems.MACE.isEnabled()) {
+			if (ConfigEnchantsPotions.enableDensity)
+				density = new MaceEnchantment(ConfigEnchantsPotions.densityID, "density", 5, 5, 5, 8, 20, false);
+			if (ConfigEnchantsPotions.enableBreach)
+				breach = new MaceEnchantment(ConfigEnchantsPotions.breachID, "breach", 2, 4, 15, 9, 50, false);
+			if (ConfigEnchantsPotions.enableWindBurst)
+				windBurst = new MaceEnchantment(ConfigEnchantsPotions.windBurstID, "wind_burst", 2, 3, 15, 9, 50, true);
+		}
 	}
 
 	// Frost Walker logic

@@ -44,11 +44,14 @@ import ganymedes01.etfuturum.core.utils.Logger;
 import ganymedes01.etfuturum.core.utils.RandomXoshiro256StarStar;
 import ganymedes01.etfuturum.core.utils.Utils;
 import ganymedes01.etfuturum.elytra.IElytraPlayer;
+import ganymedes01.etfuturum.entities.EntityAbstractNautilus;
 import ganymedes01.etfuturum.entities.EntityBee;
+import ganymedes01.etfuturum.entities.EntityLlama;
 import ganymedes01.etfuturum.entities.EntityNewBoatWithChest;
 import ganymedes01.etfuturum.items.ItemHoneyBottle;
 import ganymedes01.etfuturum.lib.Reference;
 import ganymedes01.etfuturum.network.ChestBoatOpenInventoryMessage;
+import ganymedes01.etfuturum.potion.ModPotions;
 import ganymedes01.etfuturum.tileentities.TileEntityShulkerBox;
 import ganymedes01.etfuturum.world.nether.biome.utils.NetherBiomeManager;
 import ganymedes01.etfuturum.world.nether.dimension.WorldProviderEFRNether;
@@ -914,6 +917,12 @@ public class ClientEventHandler {
 				oldConfig.getCategory("warned").get("configWarningShown").comment = "";
 				oldConfig.save();
 			}
+		} else if (event.gui instanceof GuiInventory && mc.thePlayer != null && mc.thePlayer.ridingEntity instanceof EntityLlama llama && llama.isTamed()) {
+			event.setCanceled(true);
+			mc.playerController.interactWithEntitySendPacket(mc.thePlayer, llama);
+		} else if (event.gui instanceof GuiInventory && mc.thePlayer != null && mc.thePlayer.ridingEntity instanceof EntityAbstractNautilus nautilus && nautilus.isTamed()) {
+			event.setCanceled(true);
+			mc.playerController.interactWithEntitySendPacket(mc.thePlayer, nautilus);
 		} else if (ConfigBlocksItems.enableNewBoats && event.gui instanceof GuiInventory) {
 			if (mc.thePlayer.ridingEntity instanceof EntityNewBoatWithChest) {
 				event.setCanceled(true);
@@ -963,7 +972,7 @@ public class ClientEventHandler {
 
 	@SubscribeEvent
 	public void renderPowderSnowOverlay(RenderGameOverlayEvent.Pre event) {
-		if (event.type != RenderGameOverlayEvent.ElementType.HELMET || !ConfigBlocksItems.enablePowderSnow) {
+		if (event.type != RenderGameOverlayEvent.ElementType.HELMET || !ConfigBlocksItems.enablePowderSnow && ModPotions.freezing == null) {
 			return;
 		}
 		int frozenTicks = BlockPowderSnow.getFrozenTicks(mc.thePlayer);

@@ -53,6 +53,12 @@ public class ConfigBlocksItems extends ConfigBase {
 	public static boolean enableChorusFruit;
 	public static boolean enableGrassPath;
 	public static boolean enableTippedArrows;
+	public static boolean enableSpectralArrows;
+	public static boolean enableGlowItemFrames;
+	public static boolean enableCushions;
+	public static boolean enableCrossbow;
+	public static boolean enableTrident;
+	public static boolean enableMace;
 	public static boolean enableLingeringPotions;
 	public static boolean enableCryingObsidian;
 	public static boolean enableBrewingStands;
@@ -473,6 +479,10 @@ public class ConfigBlocksItems extends ConfigBase {
 		enableBeetroot = getBoolean("enableBeetroot", catItemMisc, true, "");
 		enableIronNugget = getBoolean("enableIronNugget", catItemMisc, true, "");
 		enableTippedArrows = getBoolean("enableTippedArrows", catItemMisc, true, "");
+		enableSpectralArrows = getBoolean("enableSpectralArrows", catItemMisc, true, "Arrows that make what they hit glow for ten seconds. Also enables the glowing effect, which shows an outline that can be seen through walls.");
+		enableCrossbow = getBoolean("enableCrossbow", catItemMisc, true, "It takes arrows from the inventory. To load it with a firework, put this in the offhand (Backhand mod) or in the hotbar slot beside the crossbow. Pillagers use it.");
+		enableTrident = getBoolean("enableTrident", catItemMisc, true, "A weapon that can also be thrown. There is no recipe, only drowned have it.");
+		enableMace = getBoolean("enableMace", catItemMisc, true, "A weapon that does more damage the further its user falls before the hit. It is made of a heavy core and a breeze rod, so the recipe needs breezes and heavy cores.");
 		enableLingeringPotions = getBoolean("enableLingeringPotions", catItemMisc, true, "");
 		enableRawOres = getBoolean("enableRawOres", catItemMisc, true, "If true, vanilla and Et Futurum copper ores will drop raw ore items.");
 
@@ -515,6 +525,8 @@ public class ConfigBlocksItems extends ConfigBase {
 
 		//Entity Items
 		enableArmourStand = getBoolean("enableArmorStand", catItemEntity, true, "");
+		enableGlowItemFrames = getBoolean("enableGlowItemFrames", catItemEntity, true, "Item frames whose item or map is bright in the dark. They are made with a glow ink sac, so the recipe needs glow squids.");
+		enableCushions = getBoolean("enableCushions", catItemEntity, true, "Cushions in all 16 colors, which players can put on blocks and sit on. They are made of wool slabs, or of carpets if those are disabled.");
 		enableNewBoats = getBoolean("enableNewBoats", catItemEntity, true, "New boats from 1.9+, including the new rowing sounds. All vanilla wood variants included.");
 
 		replaceOldBoats = getBoolean("replaceOldBoats", catItemEntity, true, "If true, old boats will be replaced with the new oak boat and the item sprite will also be changned. False means the new and old boat and item for it exists separately, and the new boats will use a wooden shovel in their crafting recipe. If this is enabled, a boat that has an entity in it will not be replaced until the entity gets out.\nTHIS WILL NOT WORK PROPERLY WITH BETTER BOATS INSTALLED");
@@ -536,9 +548,9 @@ public class ConfigBlocksItems extends ConfigBase {
 				|| enableCandles || enableHangingSigns || enableShelves || enableBell || enableCampfires || enableChiseledBookshelf || enableCrafter || enableDecoratedPot
 				|| enableMobHeads || enableGrindstone || enableHeavyCore || enableLectern || enablePowderSnow || enableRespawnAnchor || enableScaffolding || enableStrawBed
 				|| enableCorals || enableKelp || enableSeagrass || enableSeaPickle || enableConduit
-				|| enableFrogspawn || enableDriedGhast || enableSnifferEgg || enableTurtleEgg || enableSuspiciousBlocks || enableCreakingHeart || enableTrialChamberBlocks
+				|| enableFrogspawn || enableDriedGhast || enableSnifferEgg || enableTurtleEgg || enableSuspiciousBlocks || enableCrossbow || enableTrident || enableMace || enableCreakingHeart || enableTrialChamberBlocks
 				|| enableNewCommandBlocks || enableStructureBlocks || enableTestBlocks
-				|| enableBounce || enableFlurry;
+				|| enableSpectralArrows || enableGlowItemFrames || enableCushions || enableBounce || enableFlurry;
 	}
 
 	@Override

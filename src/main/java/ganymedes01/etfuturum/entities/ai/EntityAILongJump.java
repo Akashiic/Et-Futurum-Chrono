@@ -86,7 +86,7 @@ public class EntityAILongJump<T extends EntityCreature & EntityAILongJump.Jumper
 		return false;
 	}
 
-	private static boolean canLandOn(World world, int x, int y, int z) {
+	public static boolean canLandOn(World world, int x, int y, int z) {
 		return world.isAirBlock(x, y, z) && world.isAirBlock(x, y + 1, z) && world.getBlock(x, y - 1, z).isNormalCube();
 	}
 
@@ -99,36 +99,46 @@ public class EntityAILongJump<T extends EntityCreature & EntityAILongJump.Jumper
 		return end.xCoord == target.getX() && end.yCoord == target.getY() && end.zCoord == target.getZ();
 	}
 
-	/**
-	 * @return The motion that takes the mob to its target without touching a block, or null if there is none
-	 */
 	private Vec3 getVelocity() {
-		double x = target.getX() + 0.5D - entity.posX;
-		double y = target.getY() + 0.5D - entity.boundingBox.minY;
-		double z = target.getZ() + 0.5D - entity.posZ;
+		int first = entity.getRNG().nextInt(ANGLES.length);
+		for (int i = 0; i < ANGLES.length; i++) {
+			Vec3 result = getVelocity(entity, target.getX() + 0.5D, target.getY() + 0.5D, target.getZ() + 0.5D, ANGLES[(first + i) % ANGLES.length], MAX_VELOCITY, true);
+			if (result != null) {
+				return result;
+			}
+		}
+		return null;
+	}
+
+	/**
+	 * @param angle    How steep the jump is, in degrees
+	 * @param needsWay If the mob must not touch a block before it arrives
+	 * @return The motion that takes the mob to the position, or null if it can't get there
+	 */
+	public static Vec3 getVelocity(EntityCreature entity, double targetX, double targetY, double targetZ, int angle, double maxVelocity, boolean needsWay) {
+		double x = targetX - entity.posX;
+		double y = targetY - entity.boundingBox.minY;
+		double z = targetZ - entity.posZ;
 		double distance = Math.sqrt(x * x + z * z) - 0.5D;
 		if (distance <= 0) {
 			return null;
 		}
 		double directionX = x / (distance + 0.5D);
 		double directionZ = z / (distance + 0.5D);
-		int first = entity.getRNG().nextInt(ANGLES.length);
-		for (int i = 0; i < ANGLES.length; i++) {
-			double angle = Math.toRadians(ANGLES[(first + i) % ANGLES.length]);
-			double cos = Math.cos(angle);
-			double velocitySquared = distance * distance * GRAVITY / (distance * Math.sin(2 * angle) - 2 * y * cos * cos);
-			if (velocitySquared < 0 || velocitySquared > MAX_VELOCITY * MAX_VELOCITY) {
-				continue;
-			}
-			double speed = Math.sqrt(velocitySquared);
-			if (isWayFree(directionX, directionZ, distance, speed * cos, speed * Math.sin(angle))) {
-				return Vec3.createVectorHelper(directionX * speed * cos * MOMENTUM, speed * Math.sin(angle) * MOMENTUM, directionZ * speed * cos * MOMENTUM);
-			}
+		double radians = Math.toRadians(angle);
+		double cos = Math.cos(radians);
+		double velocitySquared = distance * distance * GRAVITY / (distance * Math.sin(2 * radians) - 2 * y * cos * cos);
+		if (!(velocitySquared >= 0 && velocitySquared <= maxVelocity * maxVelocity)) {
+			return null;
 		}
-		return null;
+		double speed = Math.sqrt(velocitySquared);
+		if (needsWay && !isWayFree(entity, directionX, directionZ, distance, speed * cos, speed * Math.sin(radians))) {
+			return null;
+		}
+		return Vec3.createVectorHelper(directionX * speed * cos * MOMENTUM, speed * Math.sin(radians) * MOMENTUM, directionZ * speed * cos * MOMENTUM);
 	}
 
-	private boolean isWayFree(double directionX, double directionZ, double distance, double speed, double speedUp) {
+	private static boolean isWayFree(EntityCreature entity, double directionX, double directionZ, double distance, double speed, double speedUp) {
 		int steps = MathHelper.ceiling_double_int(distance / speed) * 2;
 		for (int i = 1; i < steps; i++) {
 			double time = distance / speed * i / steps;

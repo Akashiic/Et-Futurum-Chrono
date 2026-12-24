@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.entities.ai;
 
+import ganymedes01.etfuturum.compat.CompatBelowCore;
 import ganymedes01.etfuturum.compat.CompatWater;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
@@ -20,6 +21,7 @@ public class AquaticPathFinder extends PathFinder {
 	private static final int[][] CORNERS = {{0, 1}, {0, 2}, {3, 1}, {3, 2}};
 
 	private final World world;
+	private final int minY;
 	private final boolean canWalk;
 	private final boolean canFly;
 	private int visitedPoints;
@@ -27,6 +29,7 @@ public class AquaticPathFinder extends PathFinder {
 	public AquaticPathFinder(World world, AquaticPathNavigator.Movement movement) {
 		super(world, false, false, false, false);
 		this.world = world;
+		minY = CompatBelowCore.getMinY(world);
 		canWalk = movement == AquaticPathNavigator.Movement.WALK;
 		canFly = movement == AquaticPathNavigator.Movement.FLY;
 	}
@@ -59,11 +62,18 @@ public class AquaticPathFinder extends PathFinder {
 			}
 		}
 		for (int offset = -1; offset <= 1; offset += 2) {
-			if (getSpace(x, y + offset, z, size) == Space.OPEN) {
+			if (getSpace(x, y + offset, z, size) == Space.OPEN || offset == 1 && canWalk && isAtSurface(x, y + 1, z, size)) {
 				count = add(openPoint(x, y + offset, z), target, maxDistance, count);
 			}
 		}
 		return count;
+	}
+
+	/**
+	 * Tall mobs have to stick out of the water to climb a shore.
+	 */
+	private boolean isAtSurface(int x, int y, int z, PathPoint size) {
+		return size.yCoord > 1 && CompatWater.isWater(world, x, y, z) && getSpace(x, y, z, size) == Space.AIR;
 	}
 
 	private int add(PathPoint point, PathPoint target, float maxDistance, int count) {
@@ -87,7 +97,7 @@ public class AquaticPathFinder extends PathFinder {
 			}
 			return null;
 		}
-		for (int fall = 0; fall <= MAX_FALL && y - fall > 0; fall++) {
+		for (int fall = 0; fall <= MAX_FALL && y - fall > minY; fall++) {
 			if (canStandOn(x, y - fall - 1, z, size)) {
 				return openPoint(x, y - fall, z);
 			}

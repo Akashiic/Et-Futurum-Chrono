@@ -1,16 +1,24 @@
 package ganymedes01.etfuturum.world;
 
 import ganymedes01.etfuturum.ModBlocks;
+import ganymedes01.etfuturum.ModEnchantments;
 import ganymedes01.etfuturum.ModItems;
 import ganymedes01.etfuturum.configuration.configs.ConfigBlocksItems;
 import ganymedes01.etfuturum.core.utils.helpers.LootCategory;
 import ganymedes01.etfuturum.items.ItemPotterySherd;
+import ganymedes01.etfuturum.potion.ModPotions;
+import net.minecraft.enchantment.Enchantment;
+import net.minecraft.enchantment.EnchantmentData;
 import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.inventory.IInventory;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.nbt.NBTTagList;
+import net.minecraft.potion.Potion;
+import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.MathHelper;
 import net.minecraft.util.WeightedRandomChestContent;
 import net.minecraftforge.common.ChestGenHooks;
@@ -21,7 +29,7 @@ import java.util.Random;
 
 /**
  * The loot of suspicious blocks, trial spawners and vaults. All of it is in categories of {@link ChestGenHooks}. Items that don't exist in this
- * version are left out: wind charges, crossbows, shields, templates for smithing and patterns for banners.
+ * version are left out: crossbows, shields, templates for smithing and patterns for banners.
  */
 public final class StructureLoot {
 
@@ -38,6 +46,10 @@ public final class StructureLoot {
 	public static final String TRIAL_CONSUMABLES = TRIAL_SPAWNER + "consumables";
 	public static final String OMINOUS_TRIAL_KEY = TRIAL_SPAWNER + "ominous_key";
 	public static final String OMINOUS_TRIAL_CONSUMABLES = TRIAL_SPAWNER + "ominous_consumables";
+
+	/** The items that fall on players and mobs near an ominous spawner. */
+	public static final String OMINOUS_TRIAL_POTIONS = TRIAL_SPAWNER + "ominous_potions";
+	public static final String OMINOUS_TRIAL_PROJECTILES = TRIAL_SPAWNER + "ominous_projectiles";
 
 	private static final String VAULT = "etfuturum:vault/";
 	private static final String VAULT_OMINOUS = "etfuturum:ominous_vault/";
@@ -116,6 +128,34 @@ public final class StructureLoot {
 		add(OMINOUS_TRIAL_CONSUMABLES, new ItemStack(Items.golden_carrot), 1, 2, 2);
 		add(OMINOUS_TRIAL_CONSUMABLES, new ItemStack(Items.potionitem, 1, 8193), 1, 1, 1); //Regeneration
 		add(OMINOUS_TRIAL_CONSUMABLES, new ItemStack(Items.potionitem, 1, 8201), 1, 1, 1); //Strength
+
+		if (ModItems.LINGERING_POTION.isEnabled()) {
+			add(OMINOUS_TRIAL_POTIONS, ModItems.LINGERING_POTION.newItemStack(1, 8201), 1, 1, 1); //Strength
+			add(OMINOUS_TRIAL_POTIONS, ModItems.LINGERING_POTION.newItemStack(1, 8194), 1, 1, 1); //Swiftness
+			if (ModPotions.slowFalling != null) {
+				add(OMINOUS_TRIAL_POTIONS, ModItems.LINGERING_POTION.newItemStack(1, 8199), 1, 1, 1); //Slow falling
+			}
+		}
+		add(OMINOUS_TRIAL_PROJECTILES, new ItemStack(Items.arrow), 1, 1, 1);
+		if (ModItems.TIPPED_ARROW.isEnabled()) {
+			add(OMINOUS_TRIAL_PROJECTILES, ModItems.TIPPED_ARROW.newItemStack(1, 8196), 1, 1, 1); //Poison
+			add(OMINOUS_TRIAL_PROJECTILES, getStrongSlownessArrow(), 1, 1, 1);
+		}
+		add(OMINOUS_TRIAL_PROJECTILES, new ItemStack(Items.fire_charge), 1, 3, 1);
+		if (ModItems.WIND_CHARGE.isEnabled()) {
+			add(OMINOUS_TRIAL_PROJECTILES, ModItems.WIND_CHARGE.newItemStack(), 1, 3, 1);
+		}
+	}
+
+	/**
+	 * Potions of this strength don't exist in this version.
+	 */
+	private static ItemStack getStrongSlownessArrow() {
+		ItemStack arrow = ModItems.TIPPED_ARROW.newItemStack(1, 8234);
+		NBTTagList effects = new NBTTagList();
+		effects.appendTag(new PotionEffect(Potion.moveSlowdown.id, 50, 3).writeCustomPotionEffectToNBT(new NBTTagCompound()));
+		arrow.setTagInfo("CustomPotionEffects", effects);
+		return arrow;
 	}
 
 	private static void initVault() {
@@ -126,6 +166,10 @@ public final class StructureLoot {
 		}
 		add(common, new ItemStack(Items.emerald), 2, 4, 4);
 		add(common, new ItemStack(Items.iron_ingot), 1, 4, 3);
+		if (ModItems.WIND_CHARGE.isEnabled()) {
+			add(common, ModItems.WIND_CHARGE.newItemStack(), 1, 3, 3);
+			add(common, ModItems.WIND_CHARGE.newItemStack(), 4, 12, 1);
+		}
 		if (ModItems.HONEY_BOTTLE.isEnabled()) {
 			add(common, ModItems.HONEY_BOTTLE.newItemStack(), 1, 2, 3);
 		}
@@ -152,6 +196,9 @@ public final class StructureLoot {
 	private static void initOminousVault() {
 		String common = VAULT_OMINOUS + COMMON;
 		add(common, new ItemStack(Items.emerald), 4, 10, 15);
+		if (ModItems.WIND_CHARGE.isEnabled()) {
+			add(common, ModItems.WIND_CHARGE.newItemStack(), 8, 12, 12);
+		}
 		if (ModItems.TIPPED_ARROW.isEnabled()) {
 			add(common, ModItems.TIPPED_ARROW.newItemStack(1, 8234), 4, 12, 9); //Slowness
 		}
@@ -166,7 +213,16 @@ public final class StructureLoot {
 		add(rare, new ItemStack(Items.golden_apple), 1, 1, 3);
 		addEnchanted(rare, Items.diamond_axe, 10, 20, 3);
 		addEnchanted(rare, Items.diamond_chestplate, 10, 20, 3);
-		addEnchanted(rare, Items.book, 10, 20, 6);
+		addEnchanted(rare, Items.book, 10, 20, ModItems.MACE.isEnabled() ? 2 : 6);
+		if (ModEnchantments.density != null) {
+			addContent(rare, new BookContent(ModEnchantments.density, ModEnchantments.density.getMaxLevel(), 1));
+		}
+		if (ModEnchantments.breach != null) {
+			addContent(rare, new BookContent(ModEnchantments.breach, ModEnchantments.breach.getMaxLevel(), 1));
+		}
+		if (ModEnchantments.windBurst != null) {
+			addContent(rare, new BookContent(ModEnchantments.windBurst, 1, 2));
+		}
 		add(rare, new ItemStack(Blocks.diamond_block), 1, 1, 1);
 
 		String unique = VAULT_OMINOUS + UNIQUE;
@@ -250,6 +306,27 @@ public final class StructureLoot {
 				stacks[i] = EnchantmentHelper.addRandomEnchantment(random, stacks[i], MathHelper.getRandomIntegerInRange(random, minLevel, maxLevel));
 			}
 			return stacks;
+		}
+	}
+
+	/**
+	 * A book with a random level of one enchantment.
+	 */
+	private static class BookContent extends WeightedRandomChestContent {
+
+		private final Enchantment enchantment;
+		private final int maxLevel;
+
+		private BookContent(Enchantment enchantment, int maxLevel, int weight) {
+			//Forge gives entries for enchanted books a random enchantment
+			super(new ItemStack(Items.book), 1, 1, weight);
+			this.enchantment = enchantment;
+			this.maxLevel = maxLevel;
+		}
+
+		@Override
+		protected ItemStack[] generateChestContent(Random random, IInventory inventory) {
+			return new ItemStack[]{Items.enchanted_book.getEnchantedItemStack(new EnchantmentData(enchantment, 1 + random.nextInt(maxLevel)))};
 		}
 	}
 }

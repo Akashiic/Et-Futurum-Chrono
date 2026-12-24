@@ -5,6 +5,8 @@ import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import ganymedes01.etfuturum.configuration.configs.ConfigEnchantsPotions;
 import ganymedes01.etfuturum.configuration.configs.ConfigEntities;
+import ganymedes01.etfuturum.core.utils.Logger;
+import ganymedes01.etfuturum.mixins.early.glowing.PotionAccessor;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Gui;
 import net.minecraft.entity.EntityLivingBase;
@@ -16,6 +18,8 @@ import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.ResourceLocation;
+
+import java.util.Arrays;
 
 public class ModPotions extends Potion {
 
@@ -30,6 +34,12 @@ public class ModPotions extends Potion {
 	public static Potion conduitPower;
 	public static Potion badOmen;
 	public static Potion trialOmen;
+	public static Potion slowFalling;
+	public static Potion dolphinsGrace;
+	public static Potion darkness;
+	public static Potion breathOfTheNautilus;
+	public static Potion glowing;
+	public static Potion freezing;
 
 	public static void init() {
 		if (ConfigEntities.enableShulker) {
@@ -41,6 +51,42 @@ public class ModPotions extends Potion {
 		if (ConfigBlocksItems.enableTrialChamberBlocks) {
 			badOmen = new PotionOmen("bad_omen", "bad_omen", ConfigEnchantsPotions.badOmenID, 0x0B6138);
 			trialOmen = new PotionOmen("trial_omen", "trial_omen_icon", ConfigEnchantsPotions.trialOmenID, 0x16A6A6);
+		}
+		if (ConfigEntities.enablePhantoms) {
+			prepare(ConfigEnchantsPotions.slowFallingID, "slow_falling");
+			slowFalling = new PotionSlowFalling("slow_falling", ConfigEnchantsPotions.slowFallingID);
+		}
+		if (ConfigEntities.enableDolphins) {
+			prepare(ConfigEnchantsPotions.dolphinsGraceID, "dolphins_grace");
+			dolphinsGrace = new PotionDolphinsGrace("dolphins_grace", ConfigEnchantsPotions.dolphinsGraceID);
+		}
+		if (ConfigEntities.enableWardens) {
+			prepare(ConfigEnchantsPotions.darknessID, "darkness");
+			darkness = new PotionDarkness("darkness", ConfigEnchantsPotions.darknessID);
+		}
+		if (ConfigEntities.enableNautilus) {
+			prepare(ConfigEnchantsPotions.breathOfTheNautilusID, "breath_of_the_nautilus");
+			breathOfTheNautilus = new PotionBreathOfTheNautilus("breath_of_the_nautilus", ConfigEnchantsPotions.breathOfTheNautilusID);
+		}
+		if (ConfigBlocksItems.enableSpectralArrows) {
+			prepare(ConfigEnchantsPotions.glowingID, "glowing");
+			glowing = new PotionGlowing("glowing", ConfigEnchantsPotions.glowingID);
+		}
+		if (ConfigEntities.enableFrostbites) {
+			prepare(ConfigEnchantsPotions.freezingID, "freezing");
+			freezing = new PotionFreezing("freezing", ConfigEnchantsPotions.freezingID);
+		}
+	}
+
+	/**
+	 * Makes room for the ID, if no mod that adds more of them is present, and tells about conflicts, which the game doesn't notice.
+	 */
+	private static void prepare(int id, String name) {
+		if (id >= potionTypes.length) {
+			PotionAccessor.etfuturum$setPotionTypes(Arrays.copyOf(potionTypes, id + 1));
+		}
+		if (potionTypes[id] != null) {
+			Logger.error("Potion ID " + id + " of " + name + " is already used by " + potionTypes[id].getName() + " (" + potionTypes[id].getClass().getName() + "), change one of them in the configs!");
 		}
 	}
 

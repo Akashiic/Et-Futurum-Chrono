@@ -77,6 +77,9 @@ public class EntityFox extends EntityAnimal {
     private static final int TYPE = 20;
     private static final int FOX_FLAGS = 21;
 
+    /** How long a loaded fox has to sit down again. */
+    private static final int MAX_RESUME_TICKS = 10;
+
     private static final IEntitySelector PICKABLE_DROP_FILTER =
             entity -> entity instanceof EntityItem item && item.delayBeforeCanPickup <= 0 && item.isEntityAlive();
     private static final Predicate<EntityLivingBase> CHICKEN_AND_RABBIT_FILTER =
@@ -96,6 +99,7 @@ public class EntityFox extends EntityAnimal {
     private float extraRollingHeight;
     private float lastExtraRollingHeight;
     private int eatingTime;
+    private boolean sittingSinceLoad;
     private EntityLivingBase friend;
     private boolean followOwner;
 
@@ -135,9 +139,10 @@ public class EntityFox extends EntityAnimal {
                 livingEntity -> NOTICEABLE_PLAYER_FILTER.test(livingEntity) && !this.canTrust(livingEntity.getUniqueID()) && !this.isAggressive()));
         this.tasks.addTask(3, new EntityAICustomAvoidEntity(this, EntityWolf.class, 8.0F, 1.6D, 1.4D,
                 livingEntity -> !((EntityWolf) livingEntity).isTamed() && !this.isAggressive()));
-        // todo when polar bears are added
-        // this.tasks.addTask(3, new EntityAICustomAvoidEntity(this, EntityPolarBear.class, 8.0F, 1.6D, 1.4D,
-        //         livingEntity -> !this.isAggressive()));
+        if (ConfigEntities.enablePolarBears) {
+            this.tasks.addTask(3, new EntityAICustomAvoidEntity(this, EntityPolarBear.class, 8.0F, 1.6D, 1.4D,
+                    livingEntity -> !this.isAggressive()));
+        }
 
         this.tasks.addTask(4, new EntityFox.AIMoveToHunt());
         this.tasks.addTask(5, new EntityFox.AIJumpChase());
@@ -201,6 +206,12 @@ public class EntityFox extends EntityAnimal {
         }
 
         super.onLivingUpdate();
+
+        if (this.sittingSinceLoad && !this.worldObj.isRemote && (this.ticksExisted > MAX_RESUME_TICKS || !this.getNavigator().noPath())) {
+            // Something else keeps it busy, so nothing would let it stand up later
+            this.sittingSinceLoad = false;
+            this.setSitting(false);
+        }
 
         if (!this.worldObj.isRemote
                 && this.canPickUpLoot()
@@ -447,7 +458,8 @@ public class EntityFox extends EntityAnimal {
 
         this.setSleeping(tag.getBoolean("Sleeping"));
         this.setType(EntityFox.Type.byName(tag.getString("Type")));
-        this.setSitting(false);//tag.getBoolean("Sitting")); // disabled to avoid bugs
+        this.setSitting(tag.getBoolean("Sitting"));
+        this.sittingSinceLoad = this.isSitting();
         this.setCrouching(tag.getBoolean("Crouching"));
         if (this.worldObj instanceof WorldServer) {
             this.addTypeSpecificTasks();
@@ -1408,7 +1420,7 @@ public class EntityFox extends EntityAnimal {
 
         @Override
         public boolean shouldExecute() {
-            return isIdle() && EntityFox.this.rand.nextFloat() < 0.02F;
+            return isIdle() && (EntityFox.this.sittingSinceLoad || EntityFox.this.rand.nextFloat() < 0.02F);
         }
 
         private boolean isIdle() {
@@ -1431,6 +1443,7 @@ public class EntityFox extends EntityAnimal {
         public void startExecuting() {
             this.chooseNewAngle();
             this.counter = 2 + EntityFox.this.rand.nextInt(3);
+            EntityFox.this.sittingSinceLoad = false;
             EntityFox.this.setSitting(true);
             EntityFox.this.getNavigator().clearPathEntity();
         }

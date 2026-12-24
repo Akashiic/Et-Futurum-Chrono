@@ -40,6 +40,7 @@ public enum VibrationEvent {
 	TELEPORT(14),
 	ENTITY_DIE(15),
 	EXPLODE(15),
+	INSTRUMENT_PLAY(15),
 	RESONATE_1(1),
 	RESONATE_2(2),
 	RESONATE_3(3),
@@ -58,7 +59,11 @@ public enum VibrationEvent {
 	/**
 	 * A sculk sensor that activates. Other sensors can not hear it, only sculk shriekers do.
 	 */
-	SCULK_SENSOR_CLICKING(0);
+	SCULK_SENSOR_CLICKING(0),
+	/**
+	 * A sculk shrieker, only wardens hear it.
+	 */
+	SHRIEK(0);
 
 	private static final VibrationEvent[] VALUES = values();
 

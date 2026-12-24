@@ -1,12 +1,10 @@
 package ganymedes01.etfuturum.entities;
 
+import ganymedes01.etfuturum.entities.ai.EntityAIMeleeAttack;
+import ganymedes01.etfuturum.lib.Reference;
 import net.minecraft.block.Block;
-import net.minecraft.command.IEntitySelector;
-import net.minecraft.entity.Entity;
 import net.minecraft.entity.EnumCreatureAttribute;
 import net.minecraft.entity.SharedMonsterAttributes;
-
-import net.minecraft.entity.ai.EntityAIAttackOnCollide;
 import net.minecraft.entity.ai.EntityAIHurtByTarget;
 import net.minecraft.entity.ai.EntityAILookIdle;
 import net.minecraft.entity.ai.EntityAINearestAttackableTarget;
@@ -19,27 +17,29 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.world.World;
 
 import java.util.List;
 
+/**
+ * Comes from ender pearls and only lives for two minutes. Endermen hate them.
+ */
 public class EntityEndermite extends EntityMob {
 
-	private final EntityAINearestAttackableTarget.Sorter sorter;
+	private static final int MAX_LIFETIME = 2400;
+	private static final int ENDERMAN_INTERVAL = 20;
+	private static final double ENDERMAN_RANGE = 64;
+	private static final double ENDERMAN_RANGE_Y = 4;
 
-	private int lifetime = 0;
-	private boolean playerSpawned = false;
+	private int lifetime;
 
 	public EntityEndermite(World world) {
 		super(world);
-		sorter = new EntityAINearestAttackableTarget.Sorter(this);
-
 		experienceValue = 3;
 		setSize(0.4F, 0.3F);
 		tasks.addTask(0, new EntityAISwimming(this));
-		tasks.addTask(2, new EntityAIAttackOnCollide(this, EntityPlayer.class, 1.0D, false));
+		tasks.addTask(2, new EntityAIMeleeAttack(this, 1.0D));
 		tasks.addTask(3, new EntityAIWander(this, 1.0D));
 		tasks.addTask(7, new EntityAIWatchClosest(this, EntityPlayer.class, 8.0F));
 		tasks.addTask(8, new EntityAILookIdle(this));
@@ -48,8 +48,13 @@ public class EntityEndermite extends EntityMob {
 	}
 
 	@Override
+	public boolean isAIEnabled() {
+		return true;
+	}
+
+	@Override
 	public float getEyeHeight() {
-		return 0.1F;
+		return 0.13F;
 	}
 
 	@Override
@@ -67,17 +72,17 @@ public class EntityEndermite extends EntityMob {
 
 	@Override
 	protected String getLivingSound() {
-		return "mob.silverfish.say";
+		return Reference.MCAssetVer + ":entity.endermite.ambient";
 	}
 
 	@Override
 	protected String getHurtSound() {
-		return "mob.silverfish.hit";
+		return Reference.MCAssetVer + ":entity.endermite.hurt";
 	}
 
 	@Override
 	protected String getDeathSound() {
-		return "mob.silverfish.kill";
+		return Reference.MCAssetVer + ":entity.endermite.death";
 	}
 
 	/**
@@ -85,7 +90,7 @@ public class EntityEndermite extends EntityMob {
 	 */
 	@Override
 	protected void func_145780_a(int x, int y, int z, Block block) {
-		playSound("mob.silverfish.step", 0.15F, 1.0F);
+		playSound(Reference.MCAssetVer + ":entity.endermite.step", 0.15F, 1.0F);
 	}
 
 	@Override
@@ -97,14 +102,12 @@ public class EntityEndermite extends EntityMob {
 	public void readEntityFromNBT(NBTTagCompound nbt) {
 		super.readEntityFromNBT(nbt);
 		lifetime = nbt.getInteger("Lifetime");
-		playerSpawned = nbt.getBoolean("PlayerSpawned");
 	}
 
 	@Override
 	public void writeEntityToNBT(NBTTagCompound nbt) {
 		super.writeEntityToNBT(nbt);
 		nbt.setInteger("Lifetime", lifetime);
-		nbt.setBoolean("PlayerSpawned", playerSpawned);
 	}
 
 	@Override
@@ -113,56 +116,35 @@ public class EntityEndermite extends EntityMob {
 		super.onUpdate();
 	}
 
-	public boolean isSpawnedByPlayer() {
-		return playerSpawned;
-	}
-
-	public void setSpawnedByPlayer(boolean spawnedByPlayer) {
-		playerSpawned = spawnedByPlayer;
-	}
-
 	@Override
 	public void onLivingUpdate() {
 		super.onLivingUpdate();
 
-		if (worldObj.isRemote)
-			for (int i = 0; i < 2; i++)
-				worldObj.spawnParticle("portal", posX + (rand.nextDouble() - 0.5D) * width, posY + rand.nextDouble() * height, posZ + (rand.nextDouble() - 0.5D) * width, (rand.nextDouble() - 0.5D) * 2.0D, -rand.nextDouble(), (rand.nextDouble() - 0.5D) * 2.0D);
-		else {
-			if (!isNoDespawnRequired() && !this.hasCustomNameTag())
-				lifetime++;
-
-			if (lifetime >= 2400)
-				setDead();
+		if (worldObj.isRemote) {
+			for (int i = 0; i < 2; i++) {
+				worldObj.spawnParticle("portal", posX + (rand.nextDouble() - 0.5D) * width, posY + rand.nextDouble() * height, posZ + (rand.nextDouble() - 0.5D) * width,
+						(rand.nextDouble() - 0.5D) * 2.0D, -rand.nextDouble(), (rand.nextDouble() - 0.5D) * 2.0D);
+			}
+			return;
 		}
-
-		if (!isDead && isSpawnedByPlayer() && ticksExisted % 20 == 0) {
-			aggroEndermen(64);
+		if (!isNoDespawnRequired() && ++lifetime >= MAX_LIFETIME) {
+			setDead();
+		} else if (isEntityAlive() && (ticksExisted + getEntityId()) % ENDERMAN_INTERVAL == 0) {
+			provokeEndermen();
 		}
 	}
 
+	/**
+	 * Endermen do not have targeting tasks in this version, so it is the endermite that looks for them.
+	 */
 	@SuppressWarnings("unchecked")
-	public void aggroEndermen(int range) {
-		double radius = range / 2.0;
-		int tagetChance = 10;
-		if (rand.nextInt(tagetChance) != 0) {
-			List<Entity> list = worldObj.getEntitiesWithinAABBExcludingEntity(this, AxisAlignedBB.getBoundingBox(posX - radius, posY - 4, posZ - radius, posX + radius, posY + 4, posZ + radius), new IEntitySelector() {
-				@Override
-				public boolean isEntityApplicable(Entity entity) {
-					return entity instanceof EntityEnderman && ((EntityEnderman) entity).getEntityToAttack() == null;
-				}
-			});
-			list.sort(sorter);
-			if (!list.isEmpty()) {
-				for (Entity entity : list) {
-					if (entity instanceof EntityEnderman enderman) {
-						enderman.setTarget(this);
-						enderman.setScreaming(true);
-					}
-				}
+	private void provokeEndermen() {
+		for (EntityEnderman enderman : (List<EntityEnderman>) worldObj.getEntitiesWithinAABB(EntityEnderman.class, boundingBox.expand(ENDERMAN_RANGE, ENDERMAN_RANGE_Y, ENDERMAN_RANGE))) {
+			if (enderman.getEntityToAttack() == null && enderman.getDistanceSqToEntity(this) < ENDERMAN_RANGE * ENDERMAN_RANGE && enderman.canEntityBeSeen(this)) {
+				enderman.setTarget(this);
+				enderman.setScreaming(true);
 			}
 		}
-
 	}
 
 	@Override

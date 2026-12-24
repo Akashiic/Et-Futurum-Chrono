@@ -192,6 +192,14 @@ public class EntityNewBoat extends Entity {
 		}
 	}
 
+	/**
+	 * These are not put into boats by touching them.
+	 */
+	private static boolean staysOut(Entity entity) {
+		return entity instanceof EntityPlayer || entity instanceof EntityWaterMob || entity instanceof EntityGlowSquid || entity instanceof EntityFish || entity instanceof EntityDolphin || entity instanceof EntityGuardian
+				|| entity instanceof EntityTadpole || entity instanceof EntityAbstractNautilus || entity instanceof EntityCreaking || entity instanceof EntitySulfurCube;
+	}
+
 	public List<EntityLivingBase> getPassengers() {
 		List<EntityLivingBase> list = new ArrayList<EntityLivingBase>();
 		if (riddenByEntity instanceof EntityLivingBase) {
@@ -512,7 +520,7 @@ public class EntityNewBoat extends Entity {
 				Entity entity = list.get(j);
 
 				if (entity.ridingEntity != this) {
-					if (flag && this.getPassengers().size() < 2 && !entity.isRiding() && entity.width < this.width && entity instanceof EntityLivingBase && !(entity instanceof EntityWaterMob) && !(entity instanceof EntityPlayer)) {
+					if (flag && this.getPassengers().size() < 2 && !entity.isRiding() && entity.width < this.width && entity instanceof EntityLivingBase && !staysOut(entity)) {
 						if (canEntitySit(entity)) {
 							addToBoat(entity);
 						}
@@ -1123,7 +1131,14 @@ public class EntityNewBoat extends Entity {
 			getDataWatcher().updateObject(DATA_ID_TYPE, "oak");
 		}
 		getDataWatcher().updateObject(DATA_ID_RAFT, boatInfo.isRaft() ? (byte) 1 : (byte) 0);
-		getDataWatcher().updateObject(DATA_ID_RESOURCELOCATION, resourceDomain + ":textures/entity/boat/" + getBoatType() + ".png");
+		getDataWatcher().updateObject(DATA_ID_RESOURCELOCATION, resourceDomain + ":textures/entity/" + (isTextureDownloaded() ? "new_boat/" : "boat/") + getBoatType() + ".png");
+	}
+
+	/**
+	 * A texture that comes from the files of a newer version can't have the same path as it has there.
+	 */
+	private boolean isTextureDownloaded() {
+		return resourceDomain.equals("minecraft") && (getBoatType().equals("pale_oak") || getBoatType().equals("poplar"));
 	}
 
 	public String getBoatType() {

@@ -79,6 +79,7 @@ public class ConfigWorld extends ConfigBase {
 	public static int snifferEggChestWeight;
 	public static int heavyCoreChestWeight;
 	public static int heartOfTheSeaChestWeight;
+	public static int nautilusArmorChestWeight;
 	public static boolean zombiePigmanPiglinHead;
 	public static boolean bambooWorldgen;
 
@@ -138,7 +139,7 @@ public class ConfigWorld extends ConfigBase {
 		deepslateReplacesStones = getBoolean("deepslateReplacesStones", catGeneration, true, "Whether or not Deepslate will overwrite granite, diorite, andesite (Only works when deepslate generation mode is set to 0)");
 		deepslateReplacesDirt = getBoolean("deepslateReplacesDirt", catGeneration, true, "Whether or not Deepslate will overwrite dirt (Only works when deepslate generation mode is set to 0)");
 		deepslateGenerationMode = getInt("deepslateGenerationMode", catGeneration, 0, -1, 1, "If 0, deepslate replaces all stone below the specified value, with a shattering effect near the top similar to bedrock. If 1, it generates in clusters using the deepslate cluster settings. -1 disables Et Futurum deepslate generation entirely.");
-		enableOceanMonuments = getBoolean("enableOceanMonuments", catGeneration, true, "Note: Ocean monuments currently do not have guardians");
+		enableOceanMonuments = getBoolean("enableOceanMonuments", catGeneration, true, "Generate ocean monuments in deep oceans. With enableGuardians in entities.cfg, new ones have three elder guardians, and guardians spawn in all of them, also in those that already exist.");
 		enableShipwrecks = getBoolean("enableShipwrecks", catGeneration, true, "Generate shipwrecks in ocean biomes");
 		shipwreckRarity = getInt("shipwreckRarity", catGeneration, 500, 1, 10000, "How rare should shipwrecks be? 1/x chance per chunk. Higher = rarer.");
 		enableRuinedPortals = getBoolean("enableRuinedPortals", catGeneration, true, "Generate ruined portals in the overworld");
@@ -237,7 +238,8 @@ public class ConfigWorld extends ConfigBase {
 		snifferEggChestWeight = getInt("snifferEggChestWeight", catSurvivalSources, 3, 0, 100, "How often sniffer eggs are in the treasure chests of shipwrecks and in the chests of desert pyramids. 0 = never.");
 		heavyCoreChestWeight = getInt("heavyCoreChestWeight", catSurvivalSources, 1, 0, 100, "How often heavy cores are in the chests of strongholds. 0 = never.");
 		heartOfTheSeaChestWeight = getInt("heartOfTheSeaChestWeight", catSurvivalSources, 5, 0, 100, "How often the heart of the sea is in the treasure chests of shipwrecks and in the chests of dungeons. 0 = never.");
-		zombiePigmanPiglinHead = getBoolean("zombiePigmanPiglinHead", catSurvivalSources, true, "Zombie pigmen drop a piglin head when they are killed by a charged creeper. Requires enableSkullDrop.");
+		nautilusArmorChestWeight = getInt("nautilusArmorChestWeight", catSurvivalSources, 10, 0, 100, "How often nautilus armor is in the treasure chests of shipwrecks. This is the weight of copper armor, iron has half of it, gold a quarter and diamond a tenth. 0 = never.");
+		zombiePigmanPiglinHead = getBoolean("zombiePigmanPiglinHead", catSurvivalSources, true, "Zombie pigmen drop a piglin head when they are killed by a charged creeper. Requires enableSkullDrop. Only used if piglins are disabled, they drop it themselves.");
 
 		tileReplacementMode = getInt("tileReplacementMode", catMisc, 0, -1, 1, "Replace old Brewing Stands/Enchanting Tables/Daylight Sensors/Beacons with new one on the fly.\n-1 = Disabled, no conversion even if the replacement tile entities are on\n0 = Convert the vanilla tile entities to their Et Futurum versions\n1 = Convert Et Futurum replacement tile entities back to default ones. Useful if you want to turn those off.");
 		oldHuskSpawning = getBoolean("oldHuskSpawning", catMisc, false, "Enables the old husk spawning logic. Instead of replacing 80% of zombies exposed to the sky in the right biomes, they'll reduce the spawn rate of normal zombies and spawn anywhere in the correct biomes.\nOptiFine breaks the sky-exposure behavior so this option will be forced on when OptiFine is detected.");

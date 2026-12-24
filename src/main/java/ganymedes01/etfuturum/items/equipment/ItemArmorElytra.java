@@ -7,6 +7,7 @@ import cpw.mods.fml.common.Mod;
 import cpw.mods.fml.common.Optional;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
+import ganymedes01.etfuturum.ModItems;
 import ganymedes01.etfuturum.compat.CompatBaublesExpanded;
 import ganymedes01.etfuturum.compat.ModsList;
 import ganymedes01.etfuturum.configuration.configs.ConfigModCompat;
@@ -48,7 +49,7 @@ public class ItemArmorElytra extends BaseItem implements IBaubleExpanded {
 	 */
 	@Override
 	public boolean getIsRepairable(ItemStack toRepair, ItemStack repair) {
-		return repair.getItem() == Items.leather;
+		return repair.getItem() == Items.leather || ModItems.PHANTOM_MEMBRANE.isEnabled() && repair.getItem() == ModItems.PHANTOM_MEMBRANE.get();
 	}
 
 	@Override

@@ -29,7 +29,7 @@ public final class ItemDisplayRenderer {
 	private ItemDisplayRenderer() {
 	}
 
-	private static boolean isBlock(ItemStack stack) {
+	public static boolean isBlock(ItemStack stack) {
 		return stack.getItem() instanceof ItemBlock && (MinecraftForgeClient.getItemRenderer(stack, IItemRenderer.ItemRenderType.ENTITY) != null
 				|| stack.getItemSpriteNumber() == 0 && RenderBlocks.renderItemIn3d(Block.getBlockFromItem(stack.getItem()).getRenderType()));
 	}
@@ -53,8 +53,11 @@ public final class ItemDisplayRenderer {
 		GL11.glTranslatef(0, block ? -BLOCK_CENTER : -FLAT_CENTER * FLAT_SIZE, 0);
 		boolean wasInFrame = RenderItem.renderInFrame;
 		RenderItem.renderInFrame = true;
-		RenderManager.instance.renderEntityWithPosYaw(entity, 0, 0, 0, 0, 0);
-		RenderItem.renderInFrame = wasInFrame;
+		try {
+			RenderManager.instance.renderEntityWithPosYaw(entity, 0, 0, 0, 0, 0);
+		} finally {
+			RenderItem.renderInFrame = wasInFrame;
+		}
 		GL11.glPopMatrix();
 		GL11.glColor4f(1, 1, 1, 1);
 	}

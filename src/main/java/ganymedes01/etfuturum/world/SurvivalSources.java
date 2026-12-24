@@ -6,6 +6,7 @@ import ganymedes01.etfuturum.ModItems;
 import ganymedes01.etfuturum.configuration.configs.ConfigEntities;
 import ganymedes01.etfuturum.configuration.configs.ConfigWorld;
 import ganymedes01.etfuturum.core.utils.HorizontalFacing;
+import ganymedes01.etfuturum.items.ItemNautilusArmor;
 import ganymedes01.etfuturum.items.ItemPotterySherd;
 import ganymedes01.etfuturum.tileentities.TileEntityGlowLichen;
 import ganymedes01.etfuturum.world.generate.structure.WorldGenShipwreck;
@@ -33,8 +34,9 @@ import java.util.Random;
  * <li>Pottery sherds: from archaeology</li>
  * <li>Bells: from the new villages</li>
  * <li>Heavy cores: from trial chambers</li>
- * <li>Piglin heads: from piglins</li>
+ * <li>Piglin heads: from piglins, so only if piglins are disabled</li>
  * <li>Heart of the sea: from buried treasure</li>
+ * <li>Nautilus armor: from buried treasure and ocean ruins</li>
  * </ul>
  */
 public final class SurvivalSources {
@@ -68,6 +70,17 @@ public final class SurvivalSources {
 		if (ModItems.HEART_OF_THE_SEA.isEnabled()) {
 			addLoot(ModItems.HEART_OF_THE_SEA.newItemStack(), 1, ConfigWorld.heartOfTheSeaChestWeight, WorldGenShipwreck.SHIPWRECK_TREASURE, ChestGenHooks.DUNGEON_CHEST);
 		}
+		if (ModItems.NAUTILUS_ARMOR.isEnabled() && ConfigWorld.nautilusArmorChestWeight > 0) {
+			int weight = ConfigWorld.nautilusArmorChestWeight;
+			addNautilusArmor(ItemNautilusArmor.Tier.COPPER, weight);
+			addNautilusArmor(ItemNautilusArmor.Tier.IRON, (weight + 1) / 2);
+			addNautilusArmor(ItemNautilusArmor.Tier.GOLDEN, (weight + 3) / 4);
+			addNautilusArmor(ItemNautilusArmor.Tier.DIAMOND, (weight + 9) / 10);
+		}
+	}
+
+	private static void addNautilusArmor(ItemNautilusArmor.Tier tier, int weight) {
+		addLoot(ModItems.NAUTILUS_ARMOR.newItemStack(1, tier.ordinal()), 1, weight, WorldGenShipwreck.SHIPWRECK_TREASURE);
 	}
 
 	private static void initFurnitureLoot() {

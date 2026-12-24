@@ -43,6 +43,9 @@ public final class EntityEventHandler {
 	@SubscribeEvent
 	public void onPlayerClone(PlayerEvent.Clone event) {
 		EtFuturumPlayer.clone(event.original, event.entityPlayer);
+		if (event.wasDeath) {
+			EtFuturumPlayer.get(event.entityPlayer).setTimeSinceRest(0);
+		}
 	}
 
 	@SubscribeEvent

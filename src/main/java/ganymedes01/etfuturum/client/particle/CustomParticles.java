@@ -2,7 +2,10 @@ package ganymedes01.etfuturum.client.particle;
 
 import ganymedes01.etfuturum.core.utils.RandomXoshiro256StarStar;
 import ganymedes01.etfuturum.lib.Reference;
+import net.minecraft.block.Block;
+import net.minecraft.block.material.Material;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.particle.EntityCloudFX;
 import net.minecraft.client.particle.EntityFX;
 import net.minecraft.client.particle.EntityFlameFX;
 import net.minecraft.util.MathHelper;
@@ -12,6 +15,8 @@ import net.minecraftforge.common.util.ForgeDirection;
 import java.util.Random;
 
 public class CustomParticles {
+
+	private static final double SMASH_RADIUS = 3.5D;
 
 	protected static Random rand = new RandomXoshiro256StarStar();
 
@@ -65,6 +70,17 @@ public class CustomParticles {
 
 	public static EntityFX spawnDrippingParticleWithSound(World world, double x, double y, double z, String sound, int color, boolean splashes) {
 		EntityFX particle = new CustomDripFX(world, x, y, z, sound, color, splashes);
+		return spawnParticle(world, particle);
+	}
+
+	public static EntityFX spawnSulfurCubeGoo(World world, double x, double y, double z) {
+		return spawnParticle(world, new SulfurCubeGooFX(world, x, y, z));
+	}
+
+	public static EntityFX spawnSneeze(World world, double x, double y, double z, double mX, double mY, double mZ) {
+		EntityFX particle = new EntityCloudFX(world, x, y, z, mX, mY, mZ);
+		particle.setRBGColorF(200 / 255F, 50 / 255F, 120 / 255F);
+		particle.setAlphaF(0.4F);
 		return spawnParticle(world, particle);
 	}
 
@@ -175,6 +191,11 @@ public class CustomParticles {
 		return spawnParticle(world, particle);
 	}
 
+	public static EntityFX spawnSonicBoom(World world, double x, double y, double z) {
+		EntityFX particle = new AnimatedFX(world, x, y, z, 0, 0, 0, 16, 15, "textures/particles/sonic_boom.png", 16);
+		return spawnParticle(world, particle);
+	}
+
 	public static EntityFX spawnSculkToRedstoneDust(World world, double x, double y, double z, double speedY) {
 		EntityFX particle = new DustTransitionFX(world, x, y, z, speedY, 0x39D6E0, 0xFF0000);
 		return spawnParticle(world, particle);
@@ -186,6 +207,10 @@ public class CustomParticles {
 	public static EntityFX spawnNautilus(World world, double x, double y, double z, double offsetX, double offsetY, double offsetZ) {
 		EntityFX particle = new NautilusFX(world, x, y, z, offsetX, offsetY, offsetZ);
 		return spawnParticle(world, particle);
+	}
+
+	public static EntityFX spawnOminousTrail(World world, double x, double y, double z, double offsetX, double offsetY, double offsetZ) {
+		return spawnParticle(world, new OminousTrailFX(world, x, y, z, offsetX, offsetY, offsetZ));
 	}
 
 	public static EntityFX spawnElectricSpark(World world, double x, double y, double z, double mX, double mY, double mZ) {
@@ -231,6 +256,18 @@ public class CustomParticles {
 		return spawnParticle(world, particle);
 	}
 
+	public static EntityFX spawnGlow(World world, double x, double y, double z) {
+		return spawnParticle(world, new GlowSquidFX(world, x, y, z));
+	}
+
+	public static EntityFX spawnGlowInk(World world, double x, double y, double z, double mX, double mY, double mZ) {
+		return spawnParticle(world, new GlowInkFX(world, x, y, z, mX, mY, mZ));
+	}
+
+	public static EntityFX spawnDolphinTrail(World world, double x, double y, double z) {
+		return spawnParticle(world, new DolphinFX(world, x, y, z));
+	}
+
 	public static EntityFX spawnFirefly(World world, double x, double y, double z) {
 		return spawnParticle(world, new FireflyFX(world, x, y, z));
 	}
@@ -264,6 +301,40 @@ public class CustomParticles {
 
 	public static EntityFX spawnNoxiousGas(World world, double x, double y, double z) {
 		return spawnParticle(world, new NoxiousGasFX(world, x, y, z));
+	}
+
+	public static EntityFX spawnTotemParticle(World world, double x, double y, double z, double mX, double mY, double mZ) {
+		return spawnParticle(world, new TotemFX(world, x, y, z, mX, mY, mZ));
+	}
+
+	/**
+	 * A burst of wind.
+	 */
+	public static EntityFX spawnGustEmitter(World world, double x, double y, double z, boolean large) {
+		return spawnParticle(world, large ? new GustEmitterFX(world, x, y, z, 3, 7, 0) : new GustEmitterFX(world, x, y, z, 1, 3, 2));
+	}
+
+	/**
+	 * A pillar and a ring of dust above a block.
+	 */
+	public static void spawnSmashDust(World world, int x, int y, int z) {
+		Block block = world.getBlock(x, y, z);
+		int setting = Minecraft.getMinecraft().gameSettings.particleSetting;
+		if (block.getMaterial() == Material.air || setting == 2) {
+			return;
+		}
+		int meta = world.getBlockMetadata(x, y, z);
+		int count = setting == 0 ? 250 : 125;
+		for (int i = 0; i < count * 3; i++) {
+			boolean ring = i >= count;
+			double particleX = x + 0.5D + rand.nextGaussian() / 2 + (ring ? SMASH_RADIUS * Math.cos(i) : 0);
+			double particleZ = z + 0.5D + rand.nextGaussian() / 2 + (ring ? SMASH_RADIUS * Math.sin(i) : 0);
+			spawnParticle(world, new DustPillarFX(world, particleX, y + 1, particleZ, rand.nextGaussian() * (ring ? 0.05D : 0.2D), block, meta));
+		}
+	}
+
+	public static EntityFX spawnGust(World world, double x, double y, double z) {
+		return spawnParticle(world, new AnimatedFX(world, x, y, z, 0, 0, 0, 12 + rand.nextInt(4), 10, "textures/particles/gust.png", 12));
 	}
 
 	protected static EntityFX spawnParticle(World world, EntityFX entityFX) {

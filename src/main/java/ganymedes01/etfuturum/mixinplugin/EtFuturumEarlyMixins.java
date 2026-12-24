@@ -123,7 +123,7 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("closedrops.MixinEntityPlayerMP");
 		}
 
-		if (ConfigExperiments.enableSculk) {
+		if (ConfigExperiments.enableSculk || ConfigEntities.enableWardens) {
 			mixins.add("vibrations.MixinEntity");
 			mixins.add("vibrations.MixinEntityPlayer");
 			mixins.add("vibrations.MixinItemBucket");
@@ -195,6 +195,22 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("sounds.MixinEntitySkeleton");
 			mixins.add("sounds.MixinEntitySquid");
 			mixins.add("sounds.MixinEntityWitch");
+		}
+
+		if (ConfigEntities.enableCats) {
+			mixins.add("cats.MixinEntityOcelot");
+		}
+
+		if (ConfigEntities.enableInteractionEntities) {
+			mixins.add("interactions.MixinNetHandlerPlayServer");
+		}
+
+		if (ConfigEntities.enableBabySquids) {
+			mixins.add("babysquids.MixinEntitySquid");
+		}
+
+		if (ConfigEntities.enableZombieHorses) {
+			mixins.add("zombiehorse.MixinEntityZombie");
 		}
 
 		if (ConfigSounds.mobInteractionSounds) {
@@ -315,6 +331,15 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("darkspawns.MixinEntityMob");
 		}
 
+		mixins.add("glowing.PotionAccessor");
+		if (ConfigBlocksItems.enableSpectralArrows) {
+			mixins.add("glowing.EntityFlagInvoker");
+		}
+
+		if (ConfigBlocksItems.enableMace) {
+			mixins.add("mace.MixinEnchantment");
+		}
+
 		if (side == MixinEnvironment.Side.CLIENT) {
 			if (ConfigMixins.dustUnderFallingBlocks) {
 				mixins.add("blockfallingparticles.client.MixinBlockFalling");
@@ -338,6 +363,15 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 
 			if (ConfigMixins.furnaceCrackle) {
 				mixins.add("sounds.client.MixinBlockFurnace");
+			}
+
+			if (ConfigBlocksItems.enableCrossbow) {
+				mixins.add("crossbow.client.MixinModelBiped");
+			}
+
+			if (ConfigBlocksItems.enableTrident) {
+				mixins.add("trident.client.MixinModelBiped");
+				mixins.add("trident.client.MixinRenderPlayer");
 			}
 
 			if (ConfigEnchantsPotions.enableSwiftSneak) {
@@ -383,6 +417,17 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 
 		if (ConfigExperiments.enableLightningRod) {
 			mixins.add("lightningrod.MixinWorldServer");
+		}
+
+		if (ConfigEntities.enableCopperGolems) {
+			mixins.add("coppergolems.MixinBlockPumpkin");
+		}
+
+		if (ConfigEntities.enableArmadillos) {
+			mixins.add("armadillos.MixinEntitySpider");
+			if (side == MixinEnvironment.Side.CLIENT) {
+				mixins.add("armadillos.client.MixinRenderWolf");
+			}
 		}
 
 		if (ConfigEntities.enableFoxes) {

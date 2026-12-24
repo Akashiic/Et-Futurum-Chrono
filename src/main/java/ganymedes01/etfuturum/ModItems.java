@@ -11,6 +11,11 @@ import ganymedes01.etfuturum.configuration.configs.ConfigMixins;
 import ganymedes01.etfuturum.configuration.configs.ConfigModCompat;
 import ganymedes01.etfuturum.core.utils.Utils;
 
+import ganymedes01.etfuturum.entities.EntityAxolotl;
+import ganymedes01.etfuturum.entities.EntityCod;
+import ganymedes01.etfuturum.entities.EntityPufferfish;
+import ganymedes01.etfuturum.entities.EntitySalmon;
+import ganymedes01.etfuturum.entities.EntityTadpole;
 import ganymedes01.etfuturum.items.BaseFood;
 import ganymedes01.etfuturum.items.BaseItem;
 import ganymedes01.etfuturum.items.BaseSeeds;
@@ -24,14 +29,24 @@ import ganymedes01.etfuturum.items.ItemBarrelUpgrade;
 import ganymedes01.etfuturum.items.ItemBeetrootSeeds;
 import ganymedes01.etfuturum.items.ItemBeetrootSoup;
 import ganymedes01.etfuturum.items.ItemBrush;
+import ganymedes01.etfuturum.items.ItemCrossbow;
 import ganymedes01.etfuturum.items.ItemChorusFruit;
 import ganymedes01.etfuturum.items.ItemDriedKelp;
+import ganymedes01.etfuturum.items.ItemCushion;
+import ganymedes01.etfuturum.items.ItemGlowItemFrame;
+import ganymedes01.etfuturum.items.ItemGoatHorn;
 import ganymedes01.etfuturum.items.ItemEndCrystal;
 import ganymedes01.etfuturum.items.ItemEtFuturumRecord;
+import ganymedes01.etfuturum.items.ItemFungusOnAStick;
 import ganymedes01.etfuturum.items.ItemGlowBerries;
 import ganymedes01.etfuturum.items.ItemHarness;
 import ganymedes01.etfuturum.items.ItemHoneyBottle;
+import ganymedes01.etfuturum.items.ItemIceBall;
 import ganymedes01.etfuturum.items.ItemLingeringPotion;
+import ganymedes01.etfuturum.items.ItemMace;
+import ganymedes01.etfuturum.items.ItemMobBucket;
+import ganymedes01.etfuturum.items.ItemSulfurCubeBucket;
+import ganymedes01.etfuturum.items.ItemNautilusArmor;
 import ganymedes01.etfuturum.items.ItemNetheriteIngot;
 import ganymedes01.etfuturum.items.ItemNewBoat;
 import ganymedes01.etfuturum.items.ItemOminousBottle;
@@ -39,9 +54,14 @@ import ganymedes01.etfuturum.items.ItemPotterySherd;
 import ganymedes01.etfuturum.items.ItemPowderSnowBucket;
 import ganymedes01.etfuturum.items.ItemRabbitStew;
 import ganymedes01.etfuturum.items.ItemShulkerBoxUpgrade;
+import ganymedes01.etfuturum.items.ItemSpectralArrow;
 import ganymedes01.etfuturum.items.ItemSuspiciousStew;
 import ganymedes01.etfuturum.items.ItemSweetBerries;
-import ganymedes01.etfuturum.items.ItemTadpoleBucket;
+import ganymedes01.etfuturum.items.ItemTrident;
+import ganymedes01.etfuturum.items.ItemTropicalFishBucket;
+import ganymedes01.etfuturum.items.ItemVariantEgg;
+import ganymedes01.etfuturum.items.ItemWindCharge;
+import ganymedes01.etfuturum.items.ItemWolfArmor;
 import ganymedes01.etfuturum.items.ItemWoodSign;
 import ganymedes01.etfuturum.items.equipment.ItemArmorElytra;
 import ganymedes01.etfuturum.items.equipment.ItemEFRArmour;
@@ -54,6 +74,7 @@ import ganymedes01.etfuturum.items.equipment.ItemTurtleHelmet;
 import ganymedes01.etfuturum.items.rawore.modded.BaseRawOre;
 import ganymedes01.etfuturum.items.rawore.modded.ItemGeneralModdedRawOre;
 import ganymedes01.etfuturum.lib.Reference;
+import ganymedes01.etfuturum.potion.PotionSlowFalling;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.Item;
@@ -76,6 +97,7 @@ public enum ModItems {
 	CHORUS_FRUIT(ConfigBlocksItems.enableChorusFruit, new ItemChorusFruit()),
 	CHORUS_FRUIT_POPPED(ConfigBlocksItems.enableChorusFruit, new BaseItem("popped_chorus_fruit")),
 	TIPPED_ARROW(ConfigBlocksItems.enableTippedArrows, new ItemArrowTipped()),
+	SPECTRAL_ARROW(ConfigBlocksItems.enableSpectralArrows, new ItemSpectralArrow()),
 	LINGERING_POTION(ConfigBlocksItems.enableLingeringPotions, new ItemLingeringPotion()),
 	DRAGON_BREATH(ConfigBlocksItems.enableLingeringPotions, new BaseItem("dragon_breath").setContainerItem(Items.glass_bottle).setPotionEffect("-14+13")),
 	ELYTRA(ConfigMixins.enableElytra, new ItemArmorElytra()),
@@ -87,7 +109,20 @@ public enum ModItems {
 	NETHERITE_INGOT(ConfigBlocksItems.enableNetherite, new ItemNetheriteIngot()),
 	TURTLE_HELMET(ConfigEntities.enableTurtles, new ItemTurtleHelmet(ModMaterials.TURTLE_ARMOUR)),
 	HARNESS(ConfigEntities.enableHappyGhasts, new ItemHarness()),
+	WARPED_FUNGUS_ON_A_STICK(ConfigEntities.enableStriders, new ItemFungusOnAStick()),
+	GOAT_HORN(ConfigEntities.enableGoats, new ItemGoatHorn()),
 	TURTLE_SCUTE(ConfigEntities.enableTurtles, new BaseItem("turtle_scute")),
+	ARMADILLO_SCUTE(ConfigEntities.enableArmadillos, new BaseItem("armadillo_scute")),
+	WOLF_ARMOR(ConfigEntities.enableArmadillos, new ItemWolfArmor()),
+	GLOW_INK_SAC(ConfigEntities.enableGlowSquids, new BaseItem("glow_ink_sac")),
+	CUSHION(ConfigBlocksItems.enableCushions, new ItemCushion()),
+	GLOW_ITEM_FRAME(ConfigBlocksItems.enableGlowItemFrames, new ItemGlowItemFrame()),
+	BREEZE_ROD(ConfigEntities.enableBreezes, new BaseItem("breeze_rod")),
+	WIND_CHARGE(ConfigEntities.enableBreezes, new ItemWindCharge()),
+	BROWN_EGG(ConfigEntities.enableChickenVariants, new ItemVariantEgg("brown_egg", false)),
+	BLUE_EGG(ConfigEntities.enableChickenVariants, new ItemVariantEgg("blue_egg", true)),
+	ICE_BALL(ConfigEntities.enableFrostbites, new ItemIceBall()),
+	PHANTOM_MEMBRANE(ConfigEntities.enablePhantoms, new BaseItem("phantom_membrane").setPotionEffect(PotionSlowFalling.INGREDIENT)),
 	NETHERITE_HELMET(ConfigBlocksItems.enableNetherite, new ItemEFRArmour(ModMaterials.NETHERITE_ARMOUR, 0, ConfigBlocksItems.netheriteHelmetDurability)),
 	NETHERITE_CHESTPLATE(ConfigBlocksItems.enableNetherite, new ItemEFRArmour(ModMaterials.NETHERITE_ARMOUR, 1, ConfigBlocksItems.netheriteChestplateDurability)),
 	NETHERITE_LEGGINGS(ConfigBlocksItems.enableNetherite, new ItemEFRArmour(ModMaterials.NETHERITE_ARMOUR, 2, ConfigBlocksItems.netheriteLeggingsDurability)),
@@ -146,6 +181,10 @@ public enum ModItems {
 	CHERRY_CHEST_BOAT(ConfigBlocksItems.enableNewBoats && ConfigBlocksItems.enableCherryBlocks, new ItemNewBoat("minecraft", "cherry", ModBlocks.WOOD_PLANKS::getItem, 3, true, false)),
 	BAMBOO_RAFT(ConfigBlocksItems.enableNewBoats, new ItemNewBoat("minecraft", "bamboo", ModBlocks.WOOD_PLANKS::getItem, 4, false, true)),
 	BAMBOO_CHEST_RAFT(ConfigBlocksItems.enableNewBoats, new ItemNewBoat("minecraft", "bamboo", ModBlocks.WOOD_PLANKS::getItem, 4, true, true)),
+	PALE_OAK_BOAT(ConfigBlocksItems.enableNewBoats && ConfigBlocksItems.enablePaleOakBlocks, new ItemNewBoat("minecraft", "pale_oak", ModBlocks.WOOD_PLANKS::getItem, 5, false, false)),
+	PALE_OAK_CHEST_BOAT(ConfigBlocksItems.enableNewBoats && ConfigBlocksItems.enablePaleOakBlocks, new ItemNewBoat("minecraft", "pale_oak", ModBlocks.WOOD_PLANKS::getItem, 5, true, false)),
+	POPLAR_BOAT(ConfigBlocksItems.enableNewBoats && ConfigBlocksItems.enablePoplarBlocks, new ItemNewBoat("minecraft", "poplar", ModBlocks.WOOD_PLANKS::getItem, 6, false, false)),
+	POPLAR_CHEST_BOAT(ConfigBlocksItems.enableNewBoats && ConfigBlocksItems.enablePoplarBlocks, new ItemNewBoat("minecraft", "poplar", ModBlocks.WOOD_PLANKS::getItem, 6, true, false)),
 
 	BOP_SACREDOAK_BOAT(ConfigBlocksItems.enableNewBoats && ModsList.BIOMES_O_PLENTY.isLoaded(), new ItemNewBoat("biomesoplenty", "sacredoak", () -> GameRegistry.findItem("BiomesOPlenty", "planks"), 0, false, false)),
 	BOP_SACREDOAK_CHEST_BOAT(ConfigBlocksItems.enableNewBoats && ModsList.BIOMES_O_PLENTY.isLoaded(), new ItemNewBoat("biomesoplenty", "sacredoak", () -> GameRegistry.findItem("BiomesOPlenty", "planks"), 0, true, false)),
@@ -198,22 +237,32 @@ public enum ModItems {
 	RAW_ADAMANTIUM(Utils.enableModdedRawOres(ModsList.SIMPLEORES), new BaseRawOre("simpleores", "adamantium")),
 
 	POTTERY_SHERD(ConfigBlocksItems.enableDecoratedPot, new ItemPotterySherd()),
-	TADPOLE_BUCKET(ConfigEntities.enableFrogs, new ItemTadpoleBucket()),
+	TADPOLE_BUCKET(ConfigEntities.enableFrogs, new ItemMobBucket(ConfigEntities.enableFrogs, "tadpole_bucket", "tadpole", EntityTadpole::new)),
+	COD_BUCKET(ConfigEntities.enableFish, new ItemMobBucket(ConfigEntities.enableFish, "cod_bucket", "fish", EntityCod::new)),
+	SALMON_BUCKET(ConfigEntities.enableFish, new ItemMobBucket(ConfigEntities.enableFish, "salmon_bucket", "fish", EntitySalmon::new)),
+	TROPICAL_FISH_BUCKET(ConfigEntities.enableFish, new ItemTropicalFishBucket(ConfigEntities.enableFish)),
+	AXOLOTL_BUCKET(ConfigEntities.enableAxolotls, new ItemMobBucket(ConfigEntities.enableAxolotls, "axolotl_bucket", "axolotl", EntityAxolotl::new)),
+	PUFFERFISH_BUCKET(ConfigEntities.enableFish, new ItemMobBucket(ConfigEntities.enableFish, "pufferfish_bucket", "fish", EntityPufferfish::new)),
+	SULFUR_CUBE_BUCKET(ConfigEntities.enableSulfurCubes, new ItemSulfurCubeBucket(ConfigEntities.enableSulfurCubes)),
 	POWDER_SNOW_BUCKET(ConfigBlocksItems.enablePowderSnow, new ItemPowderSnowBucket()),
 
 	DRIED_KELP(ConfigBlocksItems.enableKelp, new ItemDriedKelp()),
 	NAUTILUS_SHELL(ConfigBlocksItems.enableConduit, new BaseItem("nautilus_shell")),
 	HEART_OF_THE_SEA(ConfigBlocksItems.enableConduit, new BaseItem("heart_of_the_sea")),
 	BRUSH(ConfigBlocksItems.enableSuspiciousBlocks, new ItemBrush()),
+	CROSSBOW(ConfigBlocksItems.enableCrossbow, new ItemCrossbow()),
+	TRIDENT(ConfigBlocksItems.enableTrident, new ItemTrident()),
+	MACE(ConfigBlocksItems.enableMace, new ItemMace()),
 	TRIAL_KEY(ConfigBlocksItems.enableTrialChamberBlocks, new BaseItem("trial_key")),
 	OMINOUS_TRIAL_KEY(ConfigBlocksItems.enableTrialChamberBlocks, new BaseItem("ominous_trial_key")),
 	OMINOUS_BOTTLE(ConfigBlocksItems.enableTrialChamberBlocks, new ItemOminousBottle()),
 
 	//Debug Item
+	NAUTILUS_ARMOR(ConfigEntities.enableNautilus, new ItemNautilusArmor()),
 	DEBUGGING_TOOL(Reference.DEV_ENVIRONMENT, new DebugTestItem());
 
-	public static final ModItems[] CHEST_BOATS = new ModItems[]{OAK_CHEST_BOAT, SPRUCE_CHEST_BOAT, BIRCH_CHEST_BOAT, JUNGLE_CHEST_BOAT, ACACIA_CHEST_BOAT, DARK_OAK_CHEST_BOAT, CHERRY_CHEST_BOAT, BAMBOO_CHEST_RAFT};
-	public static final ModItems[] BOATS = new ModItems[]{OAK_BOAT, SPRUCE_BOAT, BIRCH_BOAT, JUNGLE_BOAT, ACACIA_BOAT, DARK_OAK_BOAT, CHERRY_BOAT, BAMBOO_RAFT};
+	public static final ModItems[] CHEST_BOATS = new ModItems[]{OAK_CHEST_BOAT, SPRUCE_CHEST_BOAT, BIRCH_CHEST_BOAT, JUNGLE_CHEST_BOAT, ACACIA_CHEST_BOAT, DARK_OAK_CHEST_BOAT, MANGROVE_CHEST_BOAT, CHERRY_CHEST_BOAT, BAMBOO_CHEST_RAFT, PALE_OAK_CHEST_BOAT, POPLAR_CHEST_BOAT};
+	public static final ModItems[] BOATS = new ModItems[]{OAK_BOAT, SPRUCE_BOAT, BIRCH_BOAT, JUNGLE_BOAT, ACACIA_BOAT, DARK_OAK_BOAT, MANGROVE_OAK_BOAT, CHERRY_BOAT, BAMBOO_RAFT, PALE_OAK_BOAT, POPLAR_BOAT};
 	public static final ModItems[] OLD_SIGN_ITEMS = new ModItems[]{ITEM_SIGN_SPRUCE, ITEM_SIGN_BIRCH, ITEM_SIGN_JUNGLE, ITEM_SIGN_ACACIA, ITEM_SIGN_DARK_OAK};
 
 	/*

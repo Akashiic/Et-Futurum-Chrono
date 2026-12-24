@@ -8,6 +8,8 @@ import ganymedes01.etfuturum.api.mappings.MultiBlockSoundContainer;
 import ganymedes01.etfuturum.client.sound.ModSounds;
 import ganymedes01.etfuturum.client.sound.ModernSoundEvents;
 import ganymedes01.etfuturum.configuration.configs.ConfigSounds;
+import ganymedes01.etfuturum.entities.EntityCamel;
+import ganymedes01.etfuturum.entities.EntityCat;
 import ganymedes01.etfuturum.lib.Reference;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
@@ -123,7 +125,7 @@ public class MobSoundHandler {
 		if (entity instanceof EntityCow cow) {
 			return getCowSound(cow, name);
 		}
-		if (entity instanceof EntityHorse horse) {
+		if (entity instanceof EntityHorse horse && !(horse instanceof EntityCamel)) {
 			return getHorseSound(horse, name);
 		}
 		if (entity instanceof EntityIronGolem golem && ConfigSounds.mobInteractionSounds && name.equals("mob.irongolem.hit") && hasCracked(golem)) {
@@ -133,7 +135,7 @@ public class MobSoundHandler {
 	}
 
 	private static String getCatSound(EntityOcelot cat, String name) {
-		if (!cat.isTamed()) {
+		if (!cat.isTamed() && !(cat instanceof EntityCat)) {
 			if (!ConfigSounds.mobInteractionSounds) {
 				return null;
 			}
@@ -290,11 +292,24 @@ public class MobSoundHandler {
 		String sound = null;
 		if (animal instanceof EntityPig) {
 			sound = getPresentVariant(animal, "baby_pig", PIG_VARIANTS, "eat");
-		} else if (animal instanceof EntityOcelot cat && cat.isTamed()) {
+		} else if (animal instanceof EntityOcelot cat && (cat.isTamed() || cat instanceof EntityCat)) {
 			sound = getPresentVariant(animal, "baby_cat", CAT_VARIANTS, "eat");
 		}
 		if (sound != null) {
 			animal.playSound(Reference.MCAssetVer + ":entity." + sound, 1.0F, 1.0F);
+		}
+	}
+
+	/**
+	 * @return The full name of a sound that vanilla doesn't have, for the variant of this cat
+	 */
+	public static String getCatSound(EntityCat cat, String action) {
+		return Reference.MCAssetVer + ":entity." + getPresentVariant(cat, "baby_cat", CAT_VARIANTS, action);
+	}
+
+	public static void playBeggingSound(EntityCat cat) {
+		if (ConfigSounds.mobInteractionSounds) {
+			cat.playSound(getCatSound(cat, "beg_for_food"), 1.0F, 1.0F);
 		}
 	}
 
@@ -306,7 +321,7 @@ public class MobSoundHandler {
 	@SubscribeEvent
 	public void onLivingUpdate(LivingUpdateEvent event) {
 		//Ocelots only sneak while they follow someone who is holding fish
-		if (event.entityLiving instanceof EntityOcelot cat && !cat.worldObj.isRemote && ConfigSounds.mobInteractionSounds
+		if (event.entityLiving instanceof EntityOcelot cat && !(cat instanceof EntityCat) && !cat.worldObj.isRemote && ConfigSounds.mobInteractionSounds
 				&& cat.ticksExisted % BEGGING_INTERVAL == 0 && !cat.isTamed() && cat.isSneaking()) {
 			cat.playSound(Reference.MCAssetVer + ":entity." + getPresentVariant(cat, "baby_cat", CAT_VARIANTS, "beg_for_food"), 1.0F, 1.0F);
 		}

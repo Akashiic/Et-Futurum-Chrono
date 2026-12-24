@@ -1,6 +1,7 @@
 package ganymedes01.etfuturum.tileentities;
 
 import ganymedes01.etfuturum.blocks.BlockCopperChest;
+import ganymedes01.etfuturum.entities.EntityCopperGolem;
 import ganymedes01.etfuturum.lib.Reference;
 import net.minecraft.block.Block;
 import net.minecraft.entity.player.EntityPlayer;
@@ -46,7 +47,7 @@ public class TileEntityCopperChest extends TileEntityChest {
 		checkForAdjacentChests();
 		ticks++;
 		if (!worldObj.isRemote && numPlayersUsing != 0 && (ticks + xCoord + yCoord + zCoord) % CHECK_INTERVAL == 0) {
-			numPlayersUsing = countPlayers();
+			numPlayersUsing = countUsers();
 		}
 		prevLidAngle = lidAngle;
 		if (numPlayersUsing > 0) {
@@ -62,18 +63,23 @@ public class TileEntityCopperChest extends TileEntityChest {
 		}
 	}
 
-	private int countPlayers() {
-		int players = 0;
+	private int countUsers() {
+		int users = 0;
 		AxisAlignedBB range = AxisAlignedBB.getBoundingBox(xCoord, yCoord, zCoord, xCoord + 1, yCoord + 1, zCoord + 1).expand(CHECK_RANGE, CHECK_RANGE, CHECK_RANGE);
 		for (EntityPlayer player : worldObj.getEntitiesWithinAABB(EntityPlayer.class, range)) {
 			if (player.openContainer instanceof ContainerChest container) {
 				IInventory inventory = container.getLowerChestInventory();
 				if (inventory == this || inventory instanceof InventoryLargeChest large && large.isPartOfLargeChest(this)) {
-					players++;
+					users++;
 				}
 			}
 		}
-		return players;
+		for (EntityCopperGolem golem : worldObj.getEntitiesWithinAABB(EntityCopperGolem.class, range)) {
+			if (golem.isUsing(this)) {
+				users++;
+			}
+		}
+		return users;
 	}
 
 	/**

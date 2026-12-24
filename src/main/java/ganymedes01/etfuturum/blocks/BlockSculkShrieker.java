@@ -9,6 +9,9 @@ import ganymedes01.etfuturum.lib.Reference;
 import ganymedes01.etfuturum.lib.RenderIDs;
 import ganymedes01.etfuturum.spectator.SpectatorMode;
 import ganymedes01.etfuturum.tileentities.TileEntitySculkShrieker;
+import ganymedes01.etfuturum.vibration.VibrationEvent;
+import ganymedes01.etfuturum.vibration.VibrationManager;
+import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.entity.Entity;
@@ -25,10 +28,12 @@ import java.util.Random;
 
 /**
  * Shrieks when a player activates a sculk sensor nearby or steps on it.
- * There is no warden, so this is the shrieker that players place and that catalysts grow in modern Minecraft, which can not summon it either.
+ * Those that can summon also warn the player, and finally summon a warden. Players and catalysts only make ones that can not:
+ * it takes {@link #CAN_SUMMON_META}, which is what world generation has to place, or the NBT tag can_summon.
  */
 public class BlockSculkShrieker extends BaseBlock {
 	private static final int SHRIEKING_META = 1;
+	public static final int CAN_SUMMON_META = 2;
 	private static final int SHRIEKING_TICKS = 90;
 	private static final int PARTICLES = 10;
 
@@ -44,25 +49,47 @@ public class BlockSculkShrieker extends BaseBlock {
 	}
 
 	public static boolean isShrieking(int meta) {
-		return meta == SHRIEKING_META;
+		return (meta & SHRIEKING_META) != 0;
 	}
 
-	public void shriek(World world, int x, int y, int z) {
-		if (isShrieking(world.getBlockMetadata(x, y, z))) {
+	public static boolean canSummon(int meta) {
+		return (meta & CAN_SUMMON_META) != 0;
+	}
+
+	public void shriek(World world, int x, int y, int z, EntityPlayer player) {
+		int meta = world.getBlockMetadata(x, y, z);
+		if (isShrieking(meta)) {
 			return;
 		}
-		world.setBlockMetadataWithNotify(x, y, z, SHRIEKING_META, 2);
+		world.setBlockMetadataWithNotify(x, y, z, meta | SHRIEKING_META, 2);
 		world.scheduleBlockUpdate(x, y, z, this, SHRIEKING_TICKS);
 		world.addBlockEvent(x, y, z, this, 0, 0); //Particles
 		if (!CompatMisc.isWaterlogged(world, x, y, z)) {
 			world.playSoundEffect(x + 0.5D, y + 0.5D, z + 0.5D, Reference.MCAssetVer + ":block.sculk_shrieker.shriek", 2.0F, 0.6F + world.rand.nextFloat() * 0.4F);
 		}
+		VibrationManager.emit(world, VibrationEvent.SHRIEK, x, y, z, player, null);
 	}
 
 	@Override
 	public void updateTick(World world, int x, int y, int z, Random random) {
-		if (!world.isRemote && isShrieking(world.getBlockMetadata(x, y, z))) {
-			world.setBlockMetadataWithNotify(x, y, z, 0, 2);
+		int meta = world.getBlockMetadata(x, y, z);
+		if (!world.isRemote && isShrieking(meta)) {
+			world.setBlockMetadataWithNotify(x, y, z, meta & ~SHRIEKING_META, 2);
+			respond(world, x, y, z, meta);
+		}
+	}
+
+	@Override
+	public void breakBlock(World world, int x, int y, int z, Block block, int meta) {
+		if (!world.isRemote && isShrieking(meta)) {
+			respond(world, x, y, z, meta);
+		}
+		super.breakBlock(world, x, y, z, block, meta);
+	}
+
+	private static void respond(World world, int x, int y, int z, int meta) {
+		if (world.getTileEntity(x, y, z) instanceof TileEntitySculkShrieker shrieker) {
+			shrieker.respond(meta);
 		}
 	}
 
@@ -81,9 +108,9 @@ public class BlockSculkShrieker extends BaseBlock {
 		if (world.isRemote || !BlockSculkSensor.isStandingOn(entity, y)) {
 			return;
 		}
-		Entity player = entity.riddenByEntity instanceof EntityPlayer ? entity.riddenByEntity : entity;
-		if (player instanceof EntityPlayer && !SpectatorMode.isSpectator((EntityPlayer) player)) {
-			shriek(world, x, y, z);
+		EntityPlayer player = TileEntitySculkShrieker.getResponsiblePlayer(entity);
+		if (player != null && !SpectatorMode.isSpectator(player) && world.getTileEntity(x, y, z) instanceof TileEntitySculkShrieker shrieker) {
+			shrieker.tryShriek(player);
 		}
 	}
 

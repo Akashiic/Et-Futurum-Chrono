@@ -1,0 +1,130 @@
+# <animation> <seconds> [loop], then one line per channel: <part> <position|rotation|scale> <time>:<x>,<y>,<z>[~] ...
+# Positions are in pixels with y up, rotations in degrees. ~ marks smooth (Catmull-Rom) key frames, the others are linear.
+
+idle_floor 2.88 loop
+body rotation 0:0,0,0~ 2.8:0,0,0~
+right_front_leg rotation 0:160,-10,-37.5~
+right_front_leg position 0:0.2,0,0
+right_hind_leg rotation 1.72:360,0,-45~
+left_front_leg rotation 0:160,10,37.5~
+left_front_leg position 0:-0.2,0,0
+left_hind_leg rotation 0:0,0,37.5~
+tail rotation 0:0,10,0~ 0.72:0,-14,0 0.96:0,-21,0 1.4:0,-25,0~ 2.04:0,-16.75,0~ 2.84:0,10,0~
+head rotation 0.04:0,0,-6~ 1.32:-6.45,-1.45,-6.5 1.48:-6.45,-1.45,-6.5 2.84:0,0,-6~
+left_gills rotation 0:0,38,0~ 1.28:0,45.5,0~ 1.64:0,45.5,0~ 2.8:0,38,0~
+right_gills rotation 0.04:0,-50,0~ 1.32:0,-59,0~ 1.6:0,-59,0~ 2.84:0,-50,0~
+top_gills rotation 0:33,0,0~ 1.28:47.4,0,0~ 1.64:47.4,0,0~ 2.8:33,0,0~
+
+idle_floor_underwater 5.12 loop
+body rotation 0:0,0,0~ 5.12:0,0,0~
+body position 0:0,1.5,0~ 5.12:0,1.5,0~
+right_front_leg rotation 5.04:190,-15,-30~
+right_front_leg position 0:0.3,0,0.5~ 5.12:0.3,0,0.5~
+right_hind_leg rotation 0:360,0,-30~
+right_hind_leg position 0:0.18,0,0 5.12:0.18,0,0
+left_front_leg rotation 5.04:190,18,30~
+left_front_leg position 0:-0.1,0,0.5~ 5.12:-0.1,0,0.5~
+left_hind_leg rotation 5.04:180,0,30~
+left_hind_leg position 0:-0.2,0,0 5.12:-0.2,0,0
+tail rotation 0.04:0,-12,0~ 2.56:0,12,0~ 5.12:0,-12,0~
+left_gills rotation 0:0,10,0~ 3.12:0,-16,0~ 5.12:0,10,0~
+right_gills rotation 0:0,-16,0~ 2.08:0,12,0~ 5.12:0,-16,0~
+top_gills rotation 0:10,0,0~ 2.56:-16,0,0~ 5.12:10,0,0~
+
+idle_underwater 5.2 loop
+body rotation 0:-8.9,0,0~ 2.6:-2.6,0,0~ 5.2:-8.9,0,0~
+body position 0:0,0,0~ 2.6:0,-0.5,0~ 5.2:0,0,0~
+right_front_leg rotation 0:-5,-20,-55~ 2.6:1,-20,-65~ 5.2:-5,-20,-55~
+right_front_leg position 0:0.15,-0.3391,0.0876~
+right_hind_leg rotation 0:60,-60,15~ 2.6:75,-60,0~ 5.2:60,-60,15~
+right_hind_leg position 5.2:0,-0.4,0~
+left_front_leg rotation 0:0,20,50~ 2.6:0,20,60~ 5.2:0,20,50~
+left_front_leg position 2.68:-0.15,-0.4,0.3~
+left_hind_leg rotation 0:-135,-50,-330~ 2.6:-160,-60,-295~ 5.2:-135,-50,-330~
+left_hind_leg position 5.2:0,-0.5,0~
+tail rotation 0:0,15,0~ 2.6:0,-32,0~ 5.2:0,15,0~
+head rotation 0:11.7,0,0~ 2.6:2.4,0,0~ 5.2:11.7,0,0~
+left_gills rotation 0:0,-25.6,0~ 3.12:0,16,0~ 5.2:0,-25.6,0~
+right_gills rotation 0:0,23,0~ 2.08:0,-26,0~ 5.2:0,23,0~
+top_gills rotation 0:-19.2,0,0~ 2.6:12.3,0,0~ 5.2:-19.2,0,0~
+
+swim 1 loop
+body rotation 0:8,0,0~ 0.24:12,0,0~ 0.68:-7.5,0,0~ 1:8,0,0
+body position 0:0,0,0~ 0.52:0,-1,0~ 0.96:0,-0.05,0~
+right_front_leg rotation 0:310,70,400~ 0.24:330,70,420~ 0.52:290,65,384~ 0.76:290,70,380~ 0.96:310,70,400~
+right_hind_leg rotation 0:105,-95,180~ 0.28:105,-85,180~ 0.52:105,-80,180~ 0.76:105,-95,180~ 0.96:105,-95,180~
+left_front_leg rotation 0:-50,-70,-40~ 0.52:-60,-68,-30~ 0.76:-55,-70,-30~ 0.96:-50,-70,-40~
+left_hind_leg rotation 0:70,-80,15~ 0.28:130,-80,-45~ 0.52:120,-70,-35~ 0.76:80,-70,5~ 0.96:70,-80,15~
+tail rotation 0:0,15,0~ 0.52:0,-15,0~ 0.96:0,13.36,0~
+head rotation 0:-7.5,0,0~ 0.28:-13.9,0,0~ 0.72:14.23,0,0~ 1:-7.5,0,0~
+left_gills rotation 0:0,-72,0~ 0.2:0,-79.9,0~ 0.64:0,-38.1,0~ 0.96:0,-72,0~
+right_gills rotation 0:0,72,0~ 0.2:0,86.5,0~ 0.64:0,26.7,0~ 0.96:0,72,0~
+top_gills rotation 0:-57,0,0~ 0.2:-68.7,0,0~ 0.64:-24.2,0,0~ 0.96:-57,0,0~
+
+walk 2.72 loop
+body rotation 0:0,0,0 2.72:0,0,0
+right_front_leg rotation 0:2.5,10,-30~ 1.32:2.5,-22.5,-30~ 2.72:2.5,10,-30~
+right_front_leg position 1.92:0.5,0,0.8~
+right_hind_leg rotation 0:260,-10,230~ 1.32:90,-20,50~ 2.72:260,-10,230~
+right_hind_leg position 0:0.5,0,0~ 2.72:0.5,0,0~
+left_front_leg rotation 0:-2.5,32.5,30~ 1.32:-2.5,-12,30~ 2.72:-2.5,32.5,30~
+left_front_leg position 0:-0.5,0,0.7~
+left_hind_leg rotation 0:-2.5,-30,30~ 1.32:2.5,12,30~ 2.72:-2.5,-30,30~
+left_hind_leg position 0:-0.5,0,0~ 2.72:-0.5,0,0~
+tail rotation 0:0,-10,0~ 1.32:0,10,0~ 2.72:0,-10,0~
+head rotation 0:0,-7.5,0~ 1.32:0,6.7,0~ 2.72:0,-7.5,0~
+left_gills rotation 0:0,38.1,0~ 1.08:0,45.6,0~ 1.44:0,45.6,0~ 2.72:0,38.1,0~
+right_gills rotation 0:0,-50,0~ 1.08:0,-59,0~ 1.36:0,-59,0~ 2.72:0,-50,0~
+top_gills rotation 0:33,0,0~ 1.08:47.4,0,0~ 1.44:47.4,0,0~ 2.72:33,0,0~
+
+walk_underwater 2.04 loop
+body rotation 0:0,-5,6~ 1.04:0,5,-4~ 2.04:0,-5,6~
+body position 0:0,1.5,0~ 2.04:0,1.5,0~
+right_front_leg rotation 0:0,-15,-30~ 0.72:0,9,-30~ 1.12:0,13,-24~ 1.44:0,9,-30~ 2.04:0,-15,-30~
+right_front_leg position 0:0,0,0~ 0.96:0.4,0,0~ 2.04:0,0,0~
+right_hind_leg rotation 0:95,-20,70~ 0.68:255,-20,230~ 1.12:280,-25,255~ 1.52:255,-20,230~ 2.04:95,-20,70~
+right_hind_leg position 0:0.5,0,0~ 0.96:0.5,0,0~ 2.04:0.5,0,0~
+left_front_leg rotation 0:-5,-20,30~ 0.72:0,10,25~ 1.44:0,10,25~ 2.04:-5,-20,30~
+left_front_leg position 0:-0.5,0,0~ 0.96:0,0,0~ 2.04:-0.5,0,0~
+left_hind_leg rotation 0:5,15,25~ 0.72:-10,-20,35~ 1.44:-10,-20,35~ 2.04:5,15,25~
+left_hind_leg position 0:-0.7,0,0~ 0.96:-0.4,0,0~ 2.04:-0.7,0,0~
+tail rotation 0:0,16.5,0~ 0.56:0,1.12,0~ 1.44:0,17.5,0~ 2.04:0,16.5,0~
+head rotation 0:0,4,-5.8~ 1.04:0,-4,5~ 2.04:0,4,-5.8~
+left_gills rotation 0:0,-60,0~ 1.24:0,-45,0~ 2.04:0,-60,0~
+right_gills rotation 0:0,38,0~ 0.64:0,53,0~ 2.04:0,38,0~
+top_gills rotation 0:-34,0,0~ 1.04:-41.5,0,0~ 2.04:-34,0,0~
+
+play_dead 0.04
+body rotation 0:0,0,30~
+body position 0:0,0,0
+body scale 0:1,1,1
+right_front_leg rotation 0:202.35,-30.33,-40.82~
+right_front_leg position 0:0.2,0,0
+right_front_leg scale 0:1,1,1
+right_hind_leg rotation 0:418,-50,35.8~
+right_hind_leg position 0:0,0,0
+right_hind_leg scale 0:1,1,1
+left_front_leg rotation 0:177,22.76,15.9~
+left_front_leg position 0:-0.2,0,0
+left_front_leg scale 0:1,1,1
+left_hind_leg rotation 0:16.4287,-37.6467,16.9822~
+left_hind_leg position 0:0,0,0
+left_hind_leg scale 0:1,1,1
+tail rotation 0:0,-18.67,0
+tail position 0:0,0,0
+tail scale 0:1,1,1
+head rotation 0:-4.21,-0.95,-6.33
+head position 0:0,0,0
+head scale 0:1,1,1
+left_gills rotation 0:0,43.21,0~
+left_gills position 0:0,0,0
+left_gills scale 0:1,1,1
+right_gills rotation 0:0,-55.87,0~
+right_gills position 0:0,0,0
+right_gills scale 0:1,1,1
+top_gills rotation 0:43,0,0~
+top_gills position 0:0,0,0
+top_gills scale 0:1,1,1
+root rotation 0:0,0,0
+root position 0:0,0,0
+root scale 0:1,1,1

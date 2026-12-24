@@ -17,6 +17,8 @@ import ganymedes01.etfuturum.client.gui.inventory.GuiCrafter;
 import ganymedes01.etfuturum.client.gui.inventory.GuiEnchantment;
 import ganymedes01.etfuturum.client.gui.inventory.GuiGrindstone;
 import ganymedes01.etfuturum.client.gui.inventory.GuiLectern;
+import ganymedes01.etfuturum.client.gui.inventory.GuiLlama;
+import ganymedes01.etfuturum.client.gui.inventory.GuiNautilus;
 import ganymedes01.etfuturum.client.gui.inventory.GuiNewBrewingStand;
 import ganymedes01.etfuturum.client.gui.inventory.GuiShulkerBox;
 import ganymedes01.etfuturum.client.gui.inventory.GuiSmithingTable;
@@ -26,53 +28,132 @@ import ganymedes01.etfuturum.configuration.configs.ConfigEntities;
 import ganymedes01.etfuturum.configuration.configs.ConfigMixins;
 import ganymedes01.etfuturum.configuration.configs.ConfigTweaks;
 import ganymedes01.etfuturum.configuration.configs.ConfigWorld;
+import ganymedes01.etfuturum.core.handlers.AnimalVariantEvents;
+import ganymedes01.etfuturum.core.handlers.DragonFireballHandler;
 import ganymedes01.etfuturum.core.handlers.EntityEventHandler;
+import ganymedes01.etfuturum.core.handlers.FallImpulseHandler;
+import ganymedes01.etfuturum.core.handlers.MaceEventHandler;
+import ganymedes01.etfuturum.core.handlers.FishSpawnHandler;
 import ganymedes01.etfuturum.core.handlers.GoldenDandelionHandler;
 import ganymedes01.etfuturum.core.handlers.MobSoundHandler;
+import ganymedes01.etfuturum.core.handlers.ParrotShoulderHandler;
+import ganymedes01.etfuturum.core.handlers.PiglinEventHandler;
 import ganymedes01.etfuturum.core.handlers.RespawnEventHandler;
 import ganymedes01.etfuturum.core.handlers.SculkEventHandler;
 import ganymedes01.etfuturum.core.handlers.ServerEventHandler;
+import ganymedes01.etfuturum.core.handlers.TotemEventHandler;
+import ganymedes01.etfuturum.core.handlers.TridentEventHandler;
+import ganymedes01.etfuturum.core.handlers.UndeadHorseHandler;
+import ganymedes01.etfuturum.core.handlers.WolfArmorHandler;
 import ganymedes01.etfuturum.core.handlers.WorldEventHandler;
 import ganymedes01.etfuturum.core.utils.Logger;
 import ganymedes01.etfuturum.core.utils.Utils;
 
+import ganymedes01.etfuturum.entities.EntityAbstractNautilus;
+import ganymedes01.etfuturum.entities.EntityAllay;
+import ganymedes01.etfuturum.entities.EntityArmadillo;
 import ganymedes01.etfuturum.entities.EntityArmourStand;
+import ganymedes01.etfuturum.entities.EntityAxolotl;
 import ganymedes01.etfuturum.entities.EntityBee;
+import ganymedes01.etfuturum.entities.EntityBlockDisplay;
 import ganymedes01.etfuturum.entities.EntityBoostingFireworkRocket;
+import ganymedes01.etfuturum.entities.EntityBogged;
+import ganymedes01.etfuturum.entities.EntityBreeze;
+import ganymedes01.etfuturum.entities.EntityBreezeWindCharge;
 import ganymedes01.etfuturum.entities.EntityBrownMooshroom;
+import ganymedes01.etfuturum.entities.EntityCamel;
+import ganymedes01.etfuturum.entities.EntityCamelHusk;
+import ganymedes01.etfuturum.entities.EntityCod;
+import ganymedes01.etfuturum.entities.EntityCrossbowArrow;
+import ganymedes01.etfuturum.entities.EntityCrossbowFirework;
+import ganymedes01.etfuturum.entities.EntityCopperGolem;
 import ganymedes01.etfuturum.entities.EntityCreaking;
+import ganymedes01.etfuturum.entities.EntityDolphin;
+import ganymedes01.etfuturum.entities.EntityDragonBreath;
+import ganymedes01.etfuturum.entities.EntityDragonFireball;
+import ganymedes01.etfuturum.entities.EntityDrowned;
+import ganymedes01.etfuturum.entities.EntityElderGuardian;
 import ganymedes01.etfuturum.entities.EntityEndermite;
 import ganymedes01.etfuturum.entities.EntityFallingDripstone;
 import ganymedes01.etfuturum.entities.EntityFox;
 import ganymedes01.etfuturum.entities.EntityFrog;
+import ganymedes01.etfuturum.entities.EntityFrostbite;
+import ganymedes01.etfuturum.entities.EntityGuardian;
+import ganymedes01.etfuturum.entities.EntityCushion;
+import ganymedes01.etfuturum.entities.EntityGlowItemFrame;
+import ganymedes01.etfuturum.entities.EntityGlowSquid;
 import ganymedes01.etfuturum.entities.EntityHappyGhast;
-import ganymedes01.etfuturum.entities.EntityHappyGhastSeat;
+import ganymedes01.etfuturum.entities.EntityHoglin;
 import ganymedes01.etfuturum.entities.EntityHusk;
+import ganymedes01.etfuturum.entities.EntityIceBall;
+import ganymedes01.etfuturum.entities.EntityInteraction;
+import ganymedes01.etfuturum.entities.EntityItemDisplay;
 import ganymedes01.etfuturum.entities.EntityItemUninflammable;
 import ganymedes01.etfuturum.entities.EntityLingeringEffect;
 import ganymedes01.etfuturum.entities.EntityLingeringPotion;
+import ganymedes01.etfuturum.entities.EntityMannequin;
+import ganymedes01.etfuturum.entities.EntityMarker;
+import ganymedes01.etfuturum.entities.EntityNautilus;
 import ganymedes01.etfuturum.entities.EntityNewBoat;
 import ganymedes01.etfuturum.entities.EntityNewBoatSeat;
 import ganymedes01.etfuturum.entities.EntityNewBoatWithChest;
 import ganymedes01.etfuturum.entities.EntityNewSnowGolem;
+import ganymedes01.etfuturum.entities.EntityCat;
+import ganymedes01.etfuturum.entities.EntityGoat;
+import ganymedes01.etfuturum.entities.EntityLlama;
+import ganymedes01.etfuturum.entities.EntityLlamaSpit;
+import ganymedes01.etfuturum.entities.EntityOminousItemSpawner;
+import ganymedes01.etfuturum.entities.EntityPanda;
+import ganymedes01.etfuturum.entities.EntityParrot;
+import ganymedes01.etfuturum.entities.EntityPhantom;
+import ganymedes01.etfuturum.entities.EntityPiglin;
+import ganymedes01.etfuturum.entities.EntityPiglinBrute;
+import ganymedes01.etfuturum.entities.EntityPillager;
 import ganymedes01.etfuturum.entities.EntityPlacedEndCrystal;
+import ganymedes01.etfuturum.entities.EntityPolarBear;
+import ganymedes01.etfuturum.entities.EntityPufferfish;
 import ganymedes01.etfuturum.entities.EntityRabbit;
+import ganymedes01.etfuturum.entities.EntityRavager;
 import ganymedes01.etfuturum.entities.EntityRespawnedDragon;
+import ganymedes01.etfuturum.entities.EntitySalmon;
 import ganymedes01.etfuturum.entities.EntityShulker;
 import ganymedes01.etfuturum.entities.EntityShulkerBullet;
 import ganymedes01.etfuturum.entities.EntitySniffer;
+import ganymedes01.etfuturum.entities.EntitySpectralArrow;
 import ganymedes01.etfuturum.entities.EntityStray;
+import ganymedes01.etfuturum.entities.EntityStrider;
+import ganymedes01.etfuturum.entities.EntitySulfurCube;
 import ganymedes01.etfuturum.entities.EntityTadpole;
+import ganymedes01.etfuturum.entities.EntityTextDisplay;
+import ganymedes01.etfuturum.entities.EntityThrownTrident;
 import ganymedes01.etfuturum.entities.EntityTippedArrow;
+import ganymedes01.etfuturum.entities.EntityTraderLlama;
+import ganymedes01.etfuturum.entities.EntityTropicalFish;
 import ganymedes01.etfuturum.entities.EntityTurtle;
+import ganymedes01.etfuturum.entities.EntityEvoker;
+import ganymedes01.etfuturum.entities.EntityEvokerFangs;
+import ganymedes01.etfuturum.entities.EntityIllusioner;
+import ganymedes01.etfuturum.entities.EntityMobSeat;
+import ganymedes01.etfuturum.entities.EntityParched;
+import ganymedes01.etfuturum.entities.EntityVariantEgg;
+import ganymedes01.etfuturum.entities.EntityVex;
+import ganymedes01.etfuturum.entities.EntityWarden;
+import ganymedes01.etfuturum.entities.EntityWanderingTrader;
+import ganymedes01.etfuturum.entities.EntityZoglin;
+import ganymedes01.etfuturum.entities.EntityVindicator;
+import ganymedes01.etfuturum.entities.EntityWindCharge;
+import ganymedes01.etfuturum.entities.EntityZombieNautilus;
 import ganymedes01.etfuturum.entities.EntityZombieVillager;
 import ganymedes01.etfuturum.entities.ModEntityList;
+import ganymedes01.etfuturum.entities.WaterSpawner;
 import ganymedes01.etfuturum.inventory.ContainerAnvil;
 import ganymedes01.etfuturum.inventory.ContainerBlastFurnace;
 import ganymedes01.etfuturum.inventory.ContainerChestGeneric;
 import ganymedes01.etfuturum.inventory.ContainerCrafter;
 import ganymedes01.etfuturum.inventory.ContainerEnchantment;
 import ganymedes01.etfuturum.inventory.ContainerGrindstone;
+import ganymedes01.etfuturum.inventory.ContainerLlama;
+import ganymedes01.etfuturum.inventory.ContainerNautilus;
 import ganymedes01.etfuturum.inventory.ContainerNewBrewingStand;
 import ganymedes01.etfuturum.inventory.ContainerSmithingTable;
 import ganymedes01.etfuturum.inventory.ContainerSmoker;
@@ -91,6 +172,7 @@ import ganymedes01.etfuturum.tileentities.TileEntityCaveVines;
 import ganymedes01.etfuturum.tileentities.TileEntityChiseledBookshelf;
 import ganymedes01.etfuturum.tileentities.TileEntityConduit;
 import ganymedes01.etfuturum.tileentities.TileEntityCopperChest;
+import ganymedes01.etfuturum.tileentities.TileEntityCopperGolemStatue;
 import ganymedes01.etfuturum.tileentities.TileEntityCrafter;
 import ganymedes01.etfuturum.tileentities.TileEntityCreakingHeart;
 import ganymedes01.etfuturum.tileentities.TileEntityDecoratedPot;
@@ -120,16 +202,24 @@ import ganymedes01.etfuturum.tileentities.TileEntityTrialSpawner;
 import ganymedes01.etfuturum.tileentities.TileEntityVault;
 import ganymedes01.etfuturum.tileentities.TileEntityWoodSign;
 import ganymedes01.etfuturum.vibration.VibrationEventHandler;
+import ganymedes01.etfuturum.world.CamelSpawner;
+import ganymedes01.etfuturum.world.CatSpawner;
+import ganymedes01.etfuturum.world.PatrolSpawner;
+import ganymedes01.etfuturum.world.WanderingTraderSpawner;
+import ganymedes01.etfuturum.world.PhantomSpawner;
 import ganymedes01.etfuturum.world.SurvivalSources;
+import ganymedes01.etfuturum.world.WardenSummoner;
 import net.minecraft.entity.EnumCreatureType;
 import net.minecraft.entity.monster.EntityEnderman;
 import net.minecraft.entity.monster.EntityMagmaCube;
 import net.minecraft.entity.monster.EntitySkeleton;
 import net.minecraft.entity.monster.EntityZombie;
+import net.minecraft.entity.passive.EntityWolf;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeGenBase;
+import net.minecraft.world.biome.BiomeGenSnow;
 import net.minecraftforge.common.BiomeDictionary;
 import net.minecraftforge.common.BiomeDictionary.Type;
 import net.minecraftforge.common.MinecraftForge;
@@ -138,6 +228,9 @@ import org.apache.commons.lang3.ArrayUtils;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Locale;
+import java.util.Objects;
+import java.util.stream.Stream;
 
 public class CommonProxy implements IGuiHandler {
 
@@ -162,7 +255,7 @@ public class CommonProxy implements IGuiHandler {
 			MinecraftForge.EVENT_BUS.register(SculkEventHandler.INSTANCE);
 		}
 
-		if (ModBlocks.SCULK_SENSOR.isEnabled()) {
+		if (ModBlocks.SCULK_SENSOR.isEnabled() || ConfigEntities.enableWardens || ConfigEntities.enableAllays) {
 			FMLCommonHandler.instance().bus().register(VibrationEventHandler.INSTANCE);
 			MinecraftForge.EVENT_BUS.register(VibrationEventHandler.INSTANCE);
 		}
@@ -174,6 +267,39 @@ public class CommonProxy implements IGuiHandler {
 		if (ModBlocks.RESPAWN_ANCHOR.isEnabled()) {
 			FMLCommonHandler.instance().bus().register(RespawnEventHandler.INSTANCE);
 			MinecraftForge.EVENT_BUS.register(RespawnEventHandler.INSTANCE);
+		}
+
+		if (ModItems.TOTEM_OF_UNDYING.isEnabled()) {
+			MinecraftForge.EVENT_BUS.register(TotemEventHandler.INSTANCE);
+			FMLCommonHandler.instance().bus().register(TotemEventHandler.INSTANCE);
+		}
+
+		if (ModItems.TRIDENT.isEnabled()) {
+			FMLCommonHandler.instance().bus().register(TridentEventHandler.INSTANCE);
+			MinecraftForge.EVENT_BUS.register(TridentEventHandler.INSTANCE);
+		}
+		if (ModItems.MACE.isEnabled()) {
+			MinecraftForge.EVENT_BUS.register(MaceEventHandler.INSTANCE);
+		}
+		if (ConfigEntities.enableBreezes || ModItems.MACE.isEnabled()) {
+			MinecraftForge.EVENT_BUS.register(FallImpulseHandler.INSTANCE);
+		}
+		if (ConfigEntities.enableArmadillos) {
+			MinecraftForge.EVENT_BUS.register(WolfArmorHandler.INSTANCE);
+		}
+
+		MinecraftForge.EVENT_BUS.register(AnimalVariantEvents.INSTANCE);
+		if (ConfigEntities.enableDragonFireball) {
+			MinecraftForge.EVENT_BUS.register(DragonFireballHandler.INSTANCE);
+		}
+
+		if (ConfigEntities.enableParrots) {
+			FMLCommonHandler.instance().bus().register(ParrotShoulderHandler.INSTANCE);
+			MinecraftForge.EVENT_BUS.register(ParrotShoulderHandler.INSTANCE);
+		}
+
+		if (ConfigEntities.enablePiglins) {
+			MinecraftForge.EVENT_BUS.register(PiglinEventHandler.INSTANCE);
 		}
 
 		MinecraftForge.EVENT_BUS.register(SurvivalSources.INSTANCE);
@@ -302,6 +428,9 @@ public class CommonProxy implements IGuiHandler {
 		if (ModBlocks.LECTERN.isEnabled()) {
 			GameRegistry.registerTileEntity(TileEntityLectern.class, Utils.getUnlocalisedName("lectern"));
 		}
+		if (ModBlocks.COPPER_GOLEM_STATUE.isEnabled()) {
+			GameRegistry.registerTileEntity(TileEntityCopperGolemStatue.class, Utils.getUnlocalisedName("copper_golem_statue"));
+		}
 		if (ModBlocks.COPPER_CHEST.isEnabled()) {
 			GameRegistry.registerTileEntity(TileEntityCopperChest.class, Utils.getUnlocalisedName("copper_chest"));
 		}
@@ -324,12 +453,31 @@ public class CommonProxy implements IGuiHandler {
 			ModEntityList.registerEntity(EntityArmourStand.class, "wooden_armorstand", 0, EtFuturum.instance, 64, 1, true);
 		}
 
+		if (ConfigBlocksItems.enableGlowItemFrames) {
+			ModEntityList.registerEntity(EntityGlowItemFrame.class, "glow_item_frame", 67, EtFuturum.instance, 160, Integer.MAX_VALUE, false);
+		}
+
+		if (ConfigBlocksItems.enableCushions) {
+			ModEntityList.registerEntity(EntityCushion.class, "cushion", 68, EtFuturum.instance, 160, Integer.MAX_VALUE, false);
+		}
+
 		if (ConfigEntities.enableEndermite) {
 			ModEntityList.registerEntity(EntityEndermite.class, "endermite", 1, EtFuturum.instance, 64, 1, true, 0x161616, 0x6E6E6E);
 		}
 
 		if (ConfigBlocksItems.enableTippedArrows) {
 			ModEntityList.registerEntity(EntityTippedArrow.class, "tipped_arrow", 2, EtFuturum.instance, 64, 20, true);
+		}
+		if (ConfigBlocksItems.enableSpectralArrows) {
+			ModEntityList.registerEntity(EntitySpectralArrow.class, "spectral_arrow", 66, EtFuturum.instance, 64, 20, true);
+		}
+
+		if (ConfigBlocksItems.enableCrossbow) {
+			ModEntityList.registerEntity(EntityCrossbowArrow.class, "crossbow_arrow", 78, EtFuturum.instance, 64, 20, true);
+			ModEntityList.registerEntity(EntityCrossbowFirework.class, "crossbow_firework", 79, EtFuturum.instance, 64, 10, true);
+		}
+		if (ConfigBlocksItems.enableTrident) {
+			ModEntityList.registerEntity(EntityThrownTrident.class, "trident", 37, EtFuturum.instance, 64, 20, true);
 		}
 
 		if (FMLCommonHandler.instance().getSide() == Side.CLIENT && FMLClientHandler.instance().hasOptifine()) {
@@ -432,6 +580,81 @@ public class CommonProxy implements IGuiHandler {
 			EntityRegistry.addSpawn(EntityFox.class, 8, 2, 4, EnumCreatureType.creature, BiomeDictionary.getBiomesForType(Type.CONIFEROUS));
 		}
 
+		if (ConfigEntities.enablePolarBears) {
+			ModEntityList.registerEntity(EntityPolarBear.class, "polar_bear", 40, EtFuturum.instance, 160, 3, true, 0xEEEEDE, 0xD5D6CD);
+			Stream<BiomeGenBase> snowyBiomes = Arrays.stream(BiomeDictionary.getBiomesForType(Type.SNOWY)).filter(biome -> !BiomeDictionary.isBiomeOfType(biome, Type.FOREST)
+					&& !BiomeDictionary.isBiomeOfType(biome, Type.CONIFEROUS) && !BiomeDictionary.isBiomeOfType(biome, Type.BEACH) && !BiomeDictionary.isBiomeOfType(biome, Type.RIVER));
+			EntityRegistry.addSpawn(EntityPolarBear.class, 1, 1, 2, EnumCreatureType.creature,
+					Stream.concat(snowyBiomes, getIceSpikes()).distinct().toArray(BiomeGenBase[]::new));
+		}
+
+		if (ConfigEntities.enablePandas) {
+			ModEntityList.registerEntity(EntityPanda.class, "panda", 41, EtFuturum.instance, 160, 3, true, 0xE7E7E7, 0x1B1B22);
+			EntityRegistry.addSpawn(EntityPanda.class, 1, 1, 2, EnumCreatureType.creature,
+					Arrays.stream(BiomeDictionary.getBiomesForType(Type.JUNGLE)).filter(biome -> biome != BiomeGenBase.jungleEdge).toArray(BiomeGenBase[]::new));
+		}
+
+		if (ConfigEntities.enableGoats) {
+			ModEntityList.registerEntity(EntityGoat.class, "goat", 42, EtFuturum.instance, 160, 3, true, 0xA5947C, 0x55493E);
+			BiomeGenBase[] mountains = Arrays.stream(BiomeDictionary.getBiomesForType(Type.MOUNTAIN)).filter(biome -> biome.temperature <= 0.5F
+					&& !BiomeDictionary.isBiomeOfType(biome, Type.NETHER) && !BiomeDictionary.isBiomeOfType(biome, Type.END)).toArray(BiomeGenBase[]::new);
+			EntityRegistry.addSpawn(EntityGoat.class, 5, 1, 3, EnumCreatureType.creature, mountains);
+		}
+
+		if (ConfigEntities.enableParrots) {
+			ModEntityList.registerEntity(EntityParrot.class, "parrot", 43, EtFuturum.instance, 128, 3, true, 0x0DA70B, 0xFF0000);
+			EntityRegistry.addSpawn(EntityParrot.class, 40, 1, 2, EnumCreatureType.creature,
+					Arrays.stream(BiomeDictionary.getBiomesForType(Type.JUNGLE)).filter(biome -> biome != BiomeGenBase.jungleEdge).toArray(BiomeGenBase[]::new));
+		}
+
+		if (ConfigEntities.enableCats) {
+			ModEntityList.registerEntity(EntityCat.class, "cat", 44, EtFuturum.instance, 128, 3, true, 0xEFC88E, 0x957256);
+			FMLCommonHandler.instance().bus().register(CatSpawner.INSTANCE);
+		}
+
+		if (ConfigEntities.enableLlamas) {
+			ModEntityList.registerEntity(EntityLlama.class, "llama", 47, EtFuturum.instance, 160, 3, true, 0xC09E7D, 0x995F40);
+			EntityRegistry.addSpawn(EntityLlama.class, 5, 4, 6, EnumCreatureType.creature, withMutations(BiomeGenBase.extremeHills, BiomeGenBase.extremeHillsEdge, BiomeGenBase.extremeHillsPlus));
+			EntityRegistry.addSpawn(EntityLlama.class, 8, 4, 4, EnumCreatureType.creature, withMutations(BiomeGenBase.savannaPlateau));
+		}
+
+		if (ConfigEntities.enableCamels) {
+			ModEntityList.registerEntity(EntityCamel.class, "camel", 83, EtFuturum.instance, 160, 3, true, 0xFCC369, 0xCB9337);
+			EntityRegistry.addSpawn(EntityCamel.class, 1, 1, 1, EnumCreatureType.creature, getDeserts());
+			ModEntityList.registerEntity(EntityCamelHusk.class, "camel_husk", 84, EtFuturum.instance, 160, 3, true, 0x988457, 0x5F4A2E);
+			FMLCommonHandler.instance().bus().register(CamelSpawner.INSTANCE);
+		}
+
+		if (ConfigEntities.enableDragonFireball) {
+			ModEntityList.registerEntity(EntityDragonFireball.class, "dragon_fireball", 57, EtFuturum.instance, 160, 10, true);
+			ModEntityList.registerEntity(EntityDragonBreath.class, "dragon_breath", 58, EtFuturum.instance, 160, 20, false);
+		}
+
+		if (ConfigEntities.enableChickenVariants) {
+			ModEntityList.registerEntity(EntityVariantEgg.class, "variant_egg", 56, EtFuturum.instance, 64, 10, true);
+		}
+
+		if (ConfigEntities.enableWolfVariants) {
+			EntityRegistry.addSpawn(EntityWolf.class, 8, 4, 8, EnumCreatureType.creature, withMutations(BiomeGenBase.savannaPlateau));
+			EntityRegistry.addSpawn(EntityWolf.class, 8, 2, 4, EnumCreatureType.creature, withMutations(BiomeGenBase.jungleEdge));
+			EntityRegistry.addSpawn(EntityWolf.class, 2, 4, 8, EnumCreatureType.creature, withMutations(BiomeGenBase.mesaPlateau_F));
+		}
+
+		if (ConfigEntities.enableSkeletonHorseTraps || ConfigEntities.enableZombieHorses) {
+			UndeadHorseHandler.INSTANCE.register();
+		}
+
+		if (ConfigEntities.enableWanderingTraders) {
+			ModEntityList.registerEntity(EntityTraderLlama.class, "trader_llama", 49, EtFuturum.instance, 160, 3, true, 0xEAA430, 0x456296);
+			ModEntityList.registerEntity(EntityWanderingTrader.class, "wandering_trader", 55, EtFuturum.instance, 160, 3, true, 0x456296, 0xEAA430);
+			MinecraftForge.EVENT_BUS.register(WanderingTraderSpawner.INSTANCE);
+			FMLCommonHandler.instance().bus().register(WanderingTraderSpawner.INSTANCE);
+		}
+
+		if (ConfigEntities.hasLlamas) {
+			ModEntityList.registerEntity(EntityLlamaSpit.class, "llama_spit", 48, EtFuturum.instance, 64, 10, true);
+		}
+
 		if (ConfigEntities.enableTurtles) {
 			ModEntityList.registerEntity(EntityTurtle.class, "turtle", 23, EtFuturum.instance, 80, 3, true, 0xE7E7E7, 0x00AFAF);
 			BiomeGenBase[] beaches = Arrays.stream(BiomeDictionary.getBiomesForType(Type.BEACH)).filter(biome -> biome.topBlock == Blocks.sand && !biome.getEnableSnow())
@@ -447,22 +670,222 @@ public class CommonProxy implements IGuiHandler {
 			EntityRegistry.addSpawn(EntityFrog.class, 10, 2, 5, EnumCreatureType.creature, BiomeDictionary.getBiomesForType(Type.SWAMP));
 		}
 
+		if (ConfigEntities.enableFish) {
+			ModEntityList.registerEntity(EntityCod.class, "cod", 30, EtFuturum.instance, 64, 3, true, 0xC1A76A, 0xE5C48B);
+			ModEntityList.registerEntity(EntitySalmon.class, "salmon", 31, EtFuturum.instance, 64, 3, true, 0xA00F10, 0x0E8474);
+			ModEntityList.registerEntity(EntityTropicalFish.class, "tropical_fish", 32, EtFuturum.instance, 64, 3, true, 0xEF6915, 0xFFF9EF);
+			ModEntityList.registerEntity(EntityPufferfish.class, "pufferfish", 33, EtFuturum.instance, 64, 3, true, 0xF6B201, 0x37C3F2);
+			FishSpawnHandler.INSTANCE.register();
+		}
+
+		if (ConfigEntities.enableGlowSquids) {
+			ModEntityList.registerEntity(EntityGlowSquid.class, "glow_squid", 34, EtFuturum.instance, 80, 3, true, 0x095656, 0x85F1BC);
+			WaterSpawner.register(EntityGlowSquid.class, EntityGlowSquid::new, 5, 4, 6, 0, 30, false, biome -> true);
+		}
+
+		if (ConfigEntities.enableDolphins) {
+			ModEntityList.registerEntity(EntityDolphin.class, "dolphin", 35, EtFuturum.instance, 80, 3, true, 0x223B4D, 0xF9F9F9);
+			WaterSpawner.register(EntityDolphin.class, EntityDolphin::new, 2, 1, 2, 50, 63, false, EntityDolphin::isHome);
+		}
+
+		if (ConfigEntities.enableNautilus) {
+			ModEntityList.registerEntity(EntityNautilus.class, "nautilus", 81, EtFuturum.instance, 160, 3, true, 0xE8D8C0, 0xC8452E);
+			WaterSpawner.register(EntityNautilus.class, EntityNautilus::new, 2, 1, 1, 38, 58, false, biome -> BiomeDictionary.isBiomeOfType(biome, Type.OCEAN));
+			ModEntityList.registerEntity(EntityZombieNautilus.class, "zombie_nautilus", 82, EtFuturum.instance, 160, 3, true, 0x5B6B34, 0x2F3A1E);
+		}
+
+		if (ConfigEntities.enableAxolotls) {
+			ModEntityList.registerEntity(EntityAxolotl.class, "axolotl", 36, EtFuturum.instance, 80, 3, true, 0xFBC1E3, 0xA62D74);
+			WaterSpawner.register(EntityAxolotl.class, EntityAxolotl::new, 5, 4, 6, 0, 62, true, biome -> true);
+		}
+
+		if (ConfigEntities.enableAllays) {
+			ModEntityList.registerEntity(EntityAllay.class, "allay", 86, EtFuturum.instance, 128, 3, true, 0x00DAFF, 0x00ADFF);
+		}
+
+		if (ConfigEntities.enableCopperGolems) {
+			ModEntityList.registerEntity(EntityCopperGolem.class, "copper_golem", 87, EtFuturum.instance, 80, 3, true, 0xC15A36, 0xF7B28C);
+		}
+
+		if (ConfigEntities.enableArmadillos) {
+			ModEntityList.registerEntity(EntityArmadillo.class, "armadillo", 85, EtFuturum.instance, 160, 3, true, 0xAD716D, 0x824848);
+			EntityRegistry.addSpawn(EntityArmadillo.class, 10, 2, 3, EnumCreatureType.creature, BiomeDictionary.getBiomesForType(Type.SAVANNA));
+			EntityRegistry.addSpawn(EntityArmadillo.class, 6, 1, 2, EnumCreatureType.creature, BiomeDictionary.getBiomesForType(Type.MESA));
+		}
+
 		if (ConfigEntities.enableSniffers) {
 			ModEntityList.registerEntity(EntitySniffer.class, "sniffer", 26, EtFuturum.instance, 80, 3, true, 0x871E09, 0x25AB70);
 		}
 
 		if (ConfigEntities.enableHappyGhasts) {
 			ModEntityList.registerEntity(EntityHappyGhast.class, "happy_ghast", 27, EtFuturum.instance, 128, 3, true, 0xF9F9F9, 0xB08A6B);
-			ModEntityList.registerEntity(EntityHappyGhastSeat.class, "happy_ghast_seat", 28, EtFuturum.instance, 128, 3, false);
+		}
+
+		if (ConfigEntities.enableHappyGhasts || ConfigEntities.enableCamels) {
+			ModEntityList.registerEntity(EntityMobSeat.class, "mob_seat", 28, EtFuturum.instance, 160, 3, false);
 		}
 
 		if (ConfigEntities.enableCreakings) {
 			ModEntityList.registerEntity(EntityCreaking.class, "creaking", 29, EtFuturum.instance, 80, 3, true, 0x5F5F5F, 0xFC7812);
 		}
 
+		if (ConfigEntities.enableStriders) {
+			ModEntityList.registerEntity(EntityStrider.class, "strider", 50, EtFuturum.instance, 80, 3, true, 0x9C3436, 0x4D494D);
+			if (ConfigEntities.striderSpawnWeight > 0) {
+				EntityRegistry.addSpawn(EntityStrider.class, ConfigEntities.striderSpawnWeight, 1, 2, EnumCreatureType.creature, BiomeDictionary.getBiomesForType(Type.NETHER));
+			}
+		}
+
+		if (ConfigEntities.enablePhantoms) {
+			ModEntityList.registerEntity(EntityPhantom.class, "phantom", 60, EtFuturum.instance, 128, 3, true, 0x43518A, 0x88FF00);
+			MinecraftForge.EVENT_BUS.register(PhantomSpawner.INSTANCE);
+			FMLCommonHandler.instance().bus().register(PhantomSpawner.INSTANCE);
+		}
+
+		if (ConfigEntities.enableWardens) {
+			ModEntityList.registerEntity(EntityWarden.class, "warden", 80, EtFuturum.instance, 128, 3, true, 0x0F4649, 0x39D6E0);
+			if (ConfigEntities.enableWardenSummoning && ModBlocks.SCULK_SHRIEKER.isEnabled()) {
+				MinecraftForge.EVENT_BUS.register(WardenSummoner.INSTANCE);
+				FMLCommonHandler.instance().bus().register(WardenSummoner.INSTANCE);
+			}
+		}
+
+		if (ConfigEntities.enableBreezes) {
+			ModEntityList.registerEntity(EntityWindCharge.class, "wind_charge", 88, EtFuturum.instance, 64, 10, true);
+			ModEntityList.registerEntity(EntityBreezeWindCharge.class, "breeze_wind_charge", 89, EtFuturum.instance, 64, 10, true);
+			ModEntityList.registerEntity(EntityBreeze.class, "breeze", 90, EtFuturum.instance, 160, 3, true, 0xAF94DF, 0x9166DF);
+			if (ModBlocks.TRIAL_SPAWNER.isEnabled()) {
+				ModEntityList.registerEntity(EntityOminousItemSpawner.class, "ominous_item_spawner", 91, EtFuturum.instance, 128, 20, false);
+			}
+		}
+
+		if (ConfigEntities.enableEvokers) {
+			ModEntityList.registerEntity(EntityVex.class, "vex", 73, EtFuturum.instance, 128, 3, true, 0x7A90A4, 0xE8EDF1);
+			ModEntityList.registerEntity(EntityEvokerFangs.class, "evoker_fangs", 74, EtFuturum.instance, 96, 20, false);
+			ModEntityList.registerEntity(EntityEvoker.class, "evoker", 75, EtFuturum.instance, 80, 3, true, 0x959B9B, 0x1E1C1A);
+		}
+
+		if (ConfigEntities.enableIllusioners) {
+			ModEntityList.registerEntity(EntityIllusioner.class, "illusioner", 76, EtFuturum.instance, 80, 3, true, 0x135A97, 0x9C9C9C);
+		}
+
+		if (ConfigEntities.enableParched) {
+			ModEntityList.registerEntity(EntityParched.class, "parched", 62, EtFuturum.instance, 80, 3, true, 0xAA9F7E, 0xDCD0A3);
+			EntityRegistry.addSpawn(EntityParched.class, 50, 4, 4, EnumCreatureType.monster, getDeserts());
+		}
+
+		if (ConfigEntities.enableBogged) {
+			ModEntityList.registerEntity(EntityBogged.class, "bogged", 61, EtFuturum.instance, 80, 3, true, 0x8A9C72, 0x314D1B);
+			EntityRegistry.addSpawn(EntityBogged.class, 30, 4, 4, EnumCreatureType.monster, BiomeDictionary.getBiomesForType(Type.SWAMP));
+		}
+
+		if (ConfigEntities.enableDrowned) {
+			ModEntityList.registerEntity(EntityDrowned.class, "drowned", 38, EtFuturum.instance, 80, 3, true, 0x8FF1D7, 0x799C65);
+			WaterSpawner.register(EntityDrowned.class, EntityDrowned::createNatural, 8, 1, 1, 0, 62, false, EntityDrowned::isHome, EntityDrowned::canSpawnNaturally);
+		}
+
+		if (ConfigEntities.enableFrostbites) {
+			ModEntityList.registerEntity(EntityFrostbite.class, "frostbite", 63, EtFuturum.instance, 80, 3, true, 0x9EC4D8, 0x4F6F86);
+			ModEntityList.registerEntity(EntityIceBall.class, "ice_ball", 64, EtFuturum.instance, 64, 10, true);
+			EntityRegistry.addSpawn(EntityFrostbite.class, 10, 4, 4, EnumCreatureType.monster, BiomeGenBase.icePlains, BiomeGenBase.iceMountains);
+			EntityRegistry.addSpawn(EntityFrostbite.class, 25, 4, 4, EnumCreatureType.monster,
+					Stream.concat(Stream.of(BiomeGenBase.frozenRiver, BiomeGenBase.frozenOcean), getIceSpikes()).toArray(BiomeGenBase[]::new));
+		}
+
+		if (ConfigEntities.enableSulfurCubes) {
+			ModEntityList.registerEntity(EntitySulfurCube.class, "sulfur_cube", 65, EtFuturum.instance, 160, 2, true, 0xD8C832, 0x8A7D16);
+		}
+
+		if (ConfigEntities.enableGuardians) {
+			ModEntityList.registerEntity(EntityGuardian.class, "guardian", 45, EtFuturum.instance, 80, 3, true, 0x5A8272, 0xF17D30);
+			ModEntityList.registerEntity(EntityElderGuardian.class, "elder_guardian", 46, EtFuturum.instance, 80, 3, true, 0xCECCBA, 0x747693);
+		}
+
+		if (ConfigEntities.enableHoglins) {
+			ModEntityList.registerEntity(EntityHoglin.class, "hoglin", 51, EtFuturum.instance, 80, 3, true, 0xC66E55, 0x5F6464);
+			ModEntityList.registerEntity(EntityZoglin.class, "zoglin", 52, EtFuturum.instance, 80, 3, true, 0xC66E55, 0xE6E6E6);
+			BiomeGenBase[] crimsonForests = getCrimsonForests();
+			if (crimsonForests.length > 0) {
+				if (ConfigEntities.hoglinSpawnWeight > 0) {
+					EntityRegistry.addSpawn(EntityHoglin.class, ConfigEntities.hoglinSpawnWeight, 3, 4, EnumCreatureType.monster, crimsonForests);
+				}
+			} else if (ConfigEntities.hoglinWastesSpawnWeight > 0) {
+				EntityRegistry.addSpawn(EntityHoglin.class, ConfigEntities.hoglinWastesSpawnWeight, 1, 2, EnumCreatureType.monster, BiomeGenBase.hell);
+			}
+		}
+
+		if (ConfigEntities.enablePiglins) {
+			ModEntityList.registerEntity(EntityPiglin.class, "piglin", 53, EtFuturum.instance, 80, 3, true, 0x995F40, 0xF9F3A4);
+			ModEntityList.registerEntity(EntityPiglinBrute.class, "piglin_brute", 54, EtFuturum.instance, 80, 3, true, 0x592A10, 0xF9F3A4);
+			BiomeGenBase[] crimsonForests = getCrimsonForests();
+			if (ConfigEntities.piglinSpawnWeight > 0 && crimsonForests.length > 0) {
+				EntityRegistry.addSpawn(EntityPiglin.class, ConfigEntities.piglinSpawnWeight, 3, 4, EnumCreatureType.monster, crimsonForests);
+			}
+			if (ConfigEntities.piglinWastesSpawnWeight > 0) {
+				EntityRegistry.addSpawn(EntityPiglin.class, ConfigEntities.piglinWastesSpawnWeight, 4, 4, EnumCreatureType.monster, BiomeGenBase.hell);
+			}
+		}
+
+		if (ConfigEntities.enableVindicators) {
+			ModEntityList.registerEntity(EntityVindicator.class, "vindicator", 70, EtFuturum.instance, 80, 3, true, 0x959B9B, 0x275E61);
+		}
+
+		if (ConfigEntities.enablePillagers) {
+			ModEntityList.registerEntity(EntityPillager.class, "pillager", 71, EtFuturum.instance, 128, 3, true, 0x532F36, 0x959B9B);
+			if (ConfigEntities.enablePatrols) {
+				MinecraftForge.EVENT_BUS.register(PatrolSpawner.INSTANCE);
+				FMLCommonHandler.instance().bus().register(PatrolSpawner.INSTANCE);
+			}
+		}
+
+		if (ConfigEntities.enableRavagers) {
+			ModEntityList.registerEntity(EntityRavager.class, "ravager", 72, EtFuturum.instance, 160, 3, true, 0x757470, 0x5B5049);
+		}
+
+		if (ConfigEntities.enableDisplayEntities) {
+			ModEntityList.registerEntity(EntityBlockDisplay.class, "block_display", 92, EtFuturum.instance, 160, 60, false);
+			ModEntityList.registerEntity(EntityItemDisplay.class, "item_display", 93, EtFuturum.instance, 160, 60, false);
+			ModEntityList.registerEntity(EntityTextDisplay.class, "text_display", 94, EtFuturum.instance, 160, 60, false);
+		}
+
+		if (ConfigEntities.enableInteractionEntities) {
+			ModEntityList.registerEntity(EntityInteraction.class, "interaction", 95, EtFuturum.instance, 160, 3, false);
+		}
+
+		if (ConfigEntities.enableMarkers) {
+			ModEntityList.registerServerEntity(EntityMarker.class, "marker", 96);
+		}
+
+		if (ConfigEntities.enableMannequins) {
+			ModEntityList.registerEntity(EntityMannequin.class, "mannequin", 97, EtFuturum.instance, 160, 3, true);
+		}
+
 		//make magmas slightly more common, hopefully.
 		EntityRegistry.removeSpawn(EntityMagmaCube.class, EnumCreatureType.monster, BiomeGenBase.hell);
 		EntityRegistry.addSpawn(EntityMagmaCube.class, 2, 4, 4, EnumCreatureType.monster, BiomeGenBase.hell);
+	}
+	private static BiomeGenBase[] getCrimsonForests() {
+		return Arrays.stream(BiomeDictionary.getBiomesForType(Type.NETHER))
+				.filter(biome -> biome.biomeName != null && biome.biomeName.toLowerCase(Locale.ENGLISH).contains("crimson forest")).toArray(BiomeGenBase[]::new);
+	}
+
+
+	/**
+	 * @return These biomes and their rare variants, as far as they exist
+	 */
+	private static BiomeGenBase[] getDeserts() {
+		return Arrays.stream(BiomeDictionary.getBiomesForType(Type.SANDY)).filter(CamelSpawner::isDesert).toArray(BiomeGenBase[]::new);
+	}
+
+	/**
+	 * They have no types of their own.
+	 */
+	private static Stream<BiomeGenBase> getIceSpikes() {
+		return Stream.of(BiomeGenBase.getBiomeGenArray()).skip(BiomeGenBase.icePlains.biomeID + 128).limit(1).filter(BiomeGenSnow.class::isInstance);
+	}
+
+	private static BiomeGenBase[] withMutations(BiomeGenBase... biomes) {
+		return Arrays.stream(biomes).flatMap(biome -> Stream.of(biome, BiomeGenBase.getBiomeGenArray()[biome.biomeID + 128])).filter(Objects::nonNull).toArray(BiomeGenBase[]::new);
 	}
 
 	@Override
@@ -482,6 +905,8 @@ public class CommonProxy implements IGuiHandler {
 					new ContainerChestGeneric(player.inventory, (TileEntityShulkerBox) world.getTileEntity(x, y, z), ((TileEntityShulkerBox) world.getTileEntity(x, y, z)).getRowSize(), ((TileEntityShulkerBox) world.getTileEntity(x, y, z)).getSizeInventory() != 27);
 			case GUIIDs.SMITHING_TABLE -> new ContainerSmithingTable(player.inventory, world);
 			case GUIIDs.GRINDSTONE -> new ContainerGrindstone(player.inventory, world, x, y, z);
+			case GUIIDs.LLAMA -> world.getEntityByID(x) instanceof EntityLlama llama ? new ContainerLlama(player.inventory, llama, y) : null;
+			case GUIIDs.NAUTILUS -> world.getEntityByID(x) instanceof EntityAbstractNautilus nautilus ? new ContainerNautilus(player.inventory, nautilus) : null;
 			case GUIIDs.CRAFTER -> new ContainerCrafter(player.inventory, (TileEntityCrafter) world.getTileEntity(x, y, z));
 			default -> null;
 		};
@@ -503,6 +928,8 @@ public class CommonProxy implements IGuiHandler {
 			case GUIIDs.SMITHING_TABLE -> new GuiSmithingTable(new ContainerSmithingTable(player.inventory, world));
 			case GUIIDs.GRINDSTONE -> new GuiGrindstone(new ContainerGrindstone(player.inventory, world, x, y, z));
 			case GUIIDs.LECTERN -> new GuiLectern(player, (TileEntityLectern) world.getTileEntity(x, y, z));
+			case GUIIDs.LLAMA -> world.getEntityByID(x) instanceof EntityLlama llama ? new GuiLlama(new ContainerLlama(player.inventory, llama, y)) : null;
+			case GUIIDs.NAUTILUS -> world.getEntityByID(x) instanceof EntityAbstractNautilus nautilus ? new GuiNautilus(new ContainerNautilus(player.inventory, nautilus)) : null;
 			case GUIIDs.CRAFTER -> new GuiCrafter(new ContainerCrafter(player.inventory, (TileEntityCrafter) world.getTileEntity(x, y, z)));
 			default -> null;
 		};

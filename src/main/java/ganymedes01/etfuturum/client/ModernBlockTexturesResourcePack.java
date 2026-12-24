@@ -253,7 +253,9 @@ public class ModernBlockTexturesResourcePack implements IResourcePack {
 
 	@SuppressWarnings("unchecked")
 	public static void inject() {
-		if (ConfigFunctions.enableNewTextures || ConfigBlocksItems.needsModernTextures || ConfigEntities.needsModernTextures) {
+		//Maces need the particles of wind
+		boolean needsMobTextures = ConfigEntities.needsModernTextures || ConfigBlocksItems.enableMace;
+		if (ConfigFunctions.enableNewTextures || ConfigBlocksItems.needsModernTextures || needsMobTextures) {
 			Map<String, List<Layer>> overrides = new HashMap<>();
 			try {
 				if (ConfigFunctions.enableNewTextures) {
@@ -263,7 +265,7 @@ public class ModernBlockTexturesResourcePack implements IResourcePack {
 				if (ConfigBlocksItems.needsModernTextures) {
 					readOverrides(NEW_BLOCKS_FILE, VANILLA_FOLDER, MODERN_FOLDER, overrides);
 				}
-				if (ConfigEntities.needsModernTextures) {
+				if (needsMobTextures) {
 					readOverrides(MOBS_FILE, VANILLA_ITEM_FOLDER, MODERN_ITEM_FOLDER, overrides);
 				}
 			} catch (IOException e) {

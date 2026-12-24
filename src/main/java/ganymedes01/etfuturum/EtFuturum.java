@@ -67,11 +67,16 @@ import ganymedes01.etfuturum.core.handlers.WorldEventHandler;
 import ganymedes01.etfuturum.core.proxy.CommonProxy;
 import ganymedes01.etfuturum.core.utils.IInitAction;
 import ganymedes01.etfuturum.core.utils.Logger;
+import ganymedes01.etfuturum.dispenser.DispenserBehaviourSulfurCube;
 import ganymedes01.etfuturum.dispenser.DispenserBehaviourWitherSpawning;
+import ganymedes01.etfuturum.entities.EntityParrot;
 import ganymedes01.etfuturum.entities.ModEntityList;
+import ganymedes01.etfuturum.entities.PiglinItems;
 import ganymedes01.etfuturum.items.ItemWoodSign;
 import ganymedes01.etfuturum.lib.Reference;
 
+import ganymedes01.etfuturum.network.AnimalVariantHandler;
+import ganymedes01.etfuturum.network.AnimalVariantMessage;
 import ganymedes01.etfuturum.network.ArmourStandInteractHandler;
 import ganymedes01.etfuturum.network.ArmourStandInteractMessage;
 import ganymedes01.etfuturum.network.AttackYawHandler;
@@ -86,16 +91,30 @@ import ganymedes01.etfuturum.network.BoatMoveHandler;
 import ganymedes01.etfuturum.network.BoatMoveMessage;
 import ganymedes01.etfuturum.network.ChestBoatOpenInventoryHandler;
 import ganymedes01.etfuturum.network.ChestBoatOpenInventoryMessage;
+import ganymedes01.etfuturum.network.ElderGuardianCurseHandler;
+import ganymedes01.etfuturum.network.ElderGuardianCurseMessage;
 import ganymedes01.etfuturum.network.HangingSignOpenHandler;
 import ganymedes01.etfuturum.network.HangingSignOpenMessage;
 import ganymedes01.etfuturum.network.HangingSignUpdateHandler;
 import ganymedes01.etfuturum.network.HangingSignUpdateMessage;
 import ganymedes01.etfuturum.network.LecternHandler;
 import ganymedes01.etfuturum.network.LecternMessage;
+import ganymedes01.etfuturum.network.ShoulderParrotsHandler;
+import ganymedes01.etfuturum.network.ShoulderParrotsMessage;
+import ganymedes01.etfuturum.network.SmashHandler;
+import ganymedes01.etfuturum.network.SmashMessage;
+import ganymedes01.etfuturum.network.SonicBoomHandler;
+import ganymedes01.etfuturum.network.SonicBoomMessage;
 import ganymedes01.etfuturum.network.StartElytraFlyingHandler;
 import ganymedes01.etfuturum.network.StartElytraFlyingMessage;
+import ganymedes01.etfuturum.network.SpinAttackHandler;
+import ganymedes01.etfuturum.network.SpinAttackMessage;
+import ganymedes01.etfuturum.network.TotemHandler;
+import ganymedes01.etfuturum.network.TotemMessage;
 import ganymedes01.etfuturum.network.VibrationParticleHandler;
 import ganymedes01.etfuturum.network.VibrationParticleMessage;
+import ganymedes01.etfuturum.network.WindBurstHandler;
+import ganymedes01.etfuturum.network.WindBurstMessage;
 import ganymedes01.etfuturum.network.WoodSignOpenHandler;
 import ganymedes01.etfuturum.network.WoodSignOpenMessage;
 import ganymedes01.etfuturum.potion.ModPotions;
@@ -104,6 +123,7 @@ import ganymedes01.etfuturum.recipes.SmithingTableRecipes;
 import ganymedes01.etfuturum.spectator.SpectatorMode;
 import ganymedes01.etfuturum.world.EtFuturumLateWorldGenerator;
 import ganymedes01.etfuturum.world.EtFuturumWorldGenerator;
+import ganymedes01.etfuturum.world.GroupSpawner;
 import ganymedes01.etfuturum.world.SurvivalSources;
 import ganymedes01.etfuturum.world.end.dimension.DimensionProviderEFREnd;
 import ganymedes01.etfuturum.world.nether.biome.utils.NetherBiomeManager;
@@ -317,6 +337,7 @@ public class EtFuturum {
 
 		GameRegistry.registerWorldGenerator(EtFuturumWorldGenerator.INSTANCE, 0);
 		GameRegistry.registerWorldGenerator(EtFuturumLateWorldGenerator.INSTANCE, Integer.MAX_VALUE);
+		GroupSpawner.register();
 
 		OceanMonument.makeMap();
 
@@ -335,6 +356,14 @@ public class EtFuturum {
 		networkWrapper.registerMessage(LecternHandler.class, LecternMessage.class, 11, Side.SERVER);
 		networkWrapper.registerMessage(BlockEditorOpenHandler.class, BlockEditorOpenMessage.class, 12, Side.CLIENT);
 		networkWrapper.registerMessage(BlockEditorUpdateHandler.class, BlockEditorUpdateMessage.class, 13, Side.SERVER);
+		networkWrapper.registerMessage(TotemHandler.class, TotemMessage.class, 14, Side.CLIENT);
+		networkWrapper.registerMessage(ShoulderParrotsHandler.class, ShoulderParrotsMessage.class, 15, Side.CLIENT);
+		networkWrapper.registerMessage(SonicBoomHandler.class, SonicBoomMessage.class, 16, Side.CLIENT);
+		networkWrapper.registerMessage(SpinAttackHandler.class, SpinAttackMessage.class, 20, Side.CLIENT);
+		networkWrapper.registerMessage(ElderGuardianCurseHandler.class, ElderGuardianCurseMessage.class, 21, Side.CLIENT);
+		networkWrapper.registerMessage(AnimalVariantHandler.class, AnimalVariantMessage.class, 40, Side.CLIENT);
+		networkWrapper.registerMessage(WindBurstHandler.class, WindBurstMessage.class, 30, Side.CLIENT);
+		networkWrapper.registerMessage(SmashHandler.class, SmashMessage.class, 31, Side.CLIENT);
 
 		if (!Reference.SNAPSHOT_BUILD && !Reference.DEV_ENVIRONMENT) {
 			MCLibModules.updateCheckAPI.submitModTask(MOD_ID, Reference.VERSION_NUMBER, Reference.VERSION_URL);
@@ -492,6 +521,9 @@ public class EtFuturum {
 
 		EtFuturumLootTables.init();
 		SurvivalSources.initLoot();
+		if (ConfigEntities.enablePiglins) {
+			PiglinItems.init();
+		}
 
 		ModRecipes.postInit();
 		DeepslateOreRegistry.init();
@@ -519,6 +551,10 @@ public class EtFuturum {
 			if (item.isEnabled() && item.get() instanceof IInitAction) {
 				((IInitAction) item.get()).onLoadAction();
 			}
+		}
+
+		if (ConfigEntities.enableSulfurCubes) {
+			DispenserBehaviourSulfurCube.registerAll();
 		}
 
 		ConfigBase.postInit();
@@ -1220,26 +1256,32 @@ public class EtFuturum {
 		for (String sound : new String[]{"block.creaking_heart.idle", "block.dried_ghast.ambient", "block.dried_ghast.ambient_water", "block.dried_ghast.place_in_water",
 				"block.dried_ghast.transition", "block.frogspawn.hatch", "block.sniffer_egg.crack", "block.sniffer_egg.hatch", "block.trial_spawner.ambient",
 				"block.trial_spawner.ambient_ominous", "block.trial_spawner.close_shutter", "block.trial_spawner.detect_player", "block.trial_spawner.eject_item",
-				"block.trial_spawner.ominous_activate", "block.trial_spawner.open_shutter", "block.trial_spawner.spawn_mob", "block.vault.activate",
+				"block.trial_spawner.ominous_activate", "block.trial_spawner.open_shutter", "block.trial_spawner.about_to_spawn_item",
+				"block.trial_spawner.spawn_item", "block.trial_spawner.spawn_item_begin", "block.trial_spawner.spawn_mob", "block.vault.activate",
 				"block.vault.ambient", "block.vault.close_shutter", "block.vault.deactivate", "block.vault.eject_item", "block.vault.insert_item",
 				"block.vault.insert_item_fail", "block.vault.open_shutter", "block.vault.reject_rewarded_player", "entity.turtle.egg_break",
 				"entity.turtle.egg_crack", "entity.turtle.egg_hatch"}) {
 			config.addSoundEvent(ver, sound, "block");
 		}
-		config.addModernSoundEvents("entity.turtle.ambient_land", "entity.turtle.death", "entity.turtle.death_baby", "entity.turtle.hurt", "entity.turtle.hurt_baby",
-				"entity.turtle.lay_egg", "entity.turtle.shamble", "entity.turtle.shamble_baby", "entity.turtle.swim", "entity.frog.ambient", "entity.frog.death",
-				"entity.frog.eat", "entity.frog.hurt", "entity.frog.lay_spawn", "entity.frog.long_jump", "entity.frog.step", "entity.frog.tongue", "entity.tadpole.death",
-				"entity.tadpole.flop", "entity.tadpole.grow_up", "entity.tadpole.hurt", "entity.sniffer.death", "entity.sniffer.digging", "entity.sniffer.digging_stop",
-				"entity.sniffer.drop_seed", "entity.sniffer.eat", "entity.sniffer.happy", "entity.sniffer.hurt", "entity.sniffer.idle", "entity.sniffer.scenting",
-				"entity.sniffer.searching", "entity.sniffer.sniffing", "entity.sniffer.step", "entity.happy_ghast.ambient", "entity.happy_ghast.death",
-				"entity.happy_ghast.equip", "entity.happy_ghast.harness_goggles_down", "entity.happy_ghast.harness_goggles_up", "entity.happy_ghast.hurt",
-				"entity.happy_ghast.unequip", "entity.ghastling.ambient", "entity.ghastling.death", "entity.ghastling.hurt", "entity.ghastling.spawn",
-				"entity.creaking.activate", "entity.creaking.ambient", "entity.creaking.attack", "entity.creaking.deactivate", "entity.creaking.death",
-				"entity.creaking.freeze", "entity.creaking.spawn", "entity.creaking.step", "entity.creaking.sway", "entity.creaking.twitch", "entity.creaking.unfreeze",
-				"block.creaking_heart.hurt", "block.creaking_heart.spawn", "block.sniffer_egg.plop", "item.bucket.empty_tadpole", "item.bucket.fill_tadpole");
 		for (String sound : new String[]{"item.book.put", "item.bucket.empty_powder_snow", "item.bucket.fill_powder_snow", "item.dye.use", "item.brush.brushing.generic",
 				"item.brush.brushing.gravel", "item.brush.brushing.gravel.complete", "item.brush.brushing.sand", "item.brush.brushing.sand.complete", "item.ominous_bottle.dispose"}) {
 			config.addSoundEvent(ver, sound, "player");
+		}
+
+		if (ConfigBlocksItems.enableCrossbow) {
+			config.addModernSoundEvents("item.crossbow.hit", "item.crossbow.loading_end", "item.crossbow.loading_middle", "item.crossbow.loading_start", "item.crossbow.quick_charge_1",
+					"item.crossbow.quick_charge_2", "item.crossbow.quick_charge_3", "item.crossbow.shoot");
+		}
+		if (ConfigBlocksItems.enableCushions) {
+			config.addModernSoundEvents("entity.cushion.break", "entity.cushion.get_up", "entity.cushion.place", "entity.cushion.sit");
+		}
+		if (ConfigBlocksItems.enableGlowItemFrames && ConfigSounds.paintingItemFramePlacing) {
+			config.addModernSoundEvents("entity.glow_item_frame.add_item", "entity.glow_item_frame.break", "entity.glow_item_frame.place", "entity.glow_item_frame.remove_item",
+					"entity.glow_item_frame.rotate_item");
+		}
+		if (ConfigBlocksItems.enableTrident) {
+			config.addModernSoundEvents("item.trident.hit", "item.trident.hit_ground", "item.trident.return", "item.trident.riptide_1", "item.trident.riptide_2", "item.trident.riptide_3",
+					"item.trident.throw", "item.trident.thunder");
 		}
 
 		config.addSoundEvent(ver, "block.straw_bed.break_leave", "block");
@@ -1318,6 +1360,221 @@ public class EtFuturum {
 				"entity.player.teleport", "entity.witch.throw", "entity.zombie_horse.eat", "event.mob_effect.bad_omen", "event.mob_effect.trial_omen", "item.armor.equip_copper",
 				"item.lead.break", "item.lead.tied", "item.lead.untied", "music_disc.bounce", "music_disc.flurry", "music_disc.relic");
 
+		if (ConfigEntities.enablePolarBears) {
+			config.addModernSoundEvents("entity.polar_bear.ambient", "entity.polar_bear.ambient_baby", "entity.polar_bear.death", "entity.polar_bear.hurt",
+					"entity.polar_bear.step", "entity.polar_bear.warning");
+		}
+		if (ConfigEntities.enablePandas) {
+			config.addModernSoundEvents("entity.panda.aggressive_ambient", "entity.panda.ambient", "entity.panda.bite", "entity.panda.cant_breed", "entity.panda.death",
+					"entity.panda.eat", "entity.panda.hurt", "entity.panda.pre_sneeze", "entity.panda.sneeze", "entity.panda.step", "entity.panda.worried_ambient");
+		}
+		if (ConfigEntities.enableGoats) {
+			config.addModernSoundEvents("entity.goat.horn_break", "entity.goat.step");
+			for (String goat : new String[]{"entity.goat.", "entity.goat.screaming."}) {
+				for (String sound : new String[]{"ambient", "death", "eat", "hurt", "long_jump", "milk", "prepare_ram", "ram_impact"}) {
+					config.addModernSoundEvents(goat + sound);
+				}
+			}
+			for (int i = 0; i < 8; i++) {
+				config.addModernSoundEvents("item.goat_horn.sound." + i);
+			}
+		}
+		if (ConfigEntities.enableParrots) {
+			config.addModernSoundEvents("entity.parrot.ambient", "entity.parrot.death", "entity.parrot.eat", "entity.parrot.fly", "entity.parrot.hurt", "entity.parrot.step");
+			for (String mob : EntityParrot.IMITATED_MOBS) {
+				config.addModernSoundEvents("entity.parrot.imitate." + mob);
+			}
+		}
+		if (ConfigEntities.enableCats) {
+			config.addModernSoundEvents("entity.cat.stray_ambient");
+			if (ConfigSounds.mobSoundVariants) {
+				config.addModernSoundEvents("entity.cat_royal.stray_ambient");
+			}
+			if (ConfigSounds.babyMobSounds) {
+				config.addModernSoundEvents("entity.baby_cat.stray_ambient");
+			}
+		}
+		if (ConfigEntities.hasLlamas) {
+			config.addModernSoundEvents("entity.llama.ambient", "entity.llama.angry", "entity.llama.chest", "entity.llama.death", "entity.llama.eat",
+					"entity.llama.hurt", "entity.llama.spit", "entity.llama.step", "entity.llama.swag");
+		}
+		if (ConfigEntities.enableCamels) {
+			for (String sound : new String[]{"ambient", "dash", "dash_ready", "death", "eat", "hurt", "saddle", "sit", "stand", "step", "step_sand"}) {
+				config.addModernSoundEvents("entity.camel." + sound, "entity.camel_husk." + sound);
+			}
+		}
+		if (ConfigEntities.enableWanderingTraders) {
+			for (String sound : new String[]{"ambient", "death", "disappeared", "drink_milk", "drink_potion", "hurt", "no", "reappeared", "trade", "yes"}) {
+				config.addModernSoundEvents("entity.wandering_trader." + sound);
+			}
+		}
+		if (ConfigEntities.enableTurtles) {
+			config.addModernSoundEvents("entity.turtle.ambient_land", "entity.turtle.death", "entity.turtle.death_baby", "entity.turtle.hurt", "entity.turtle.hurt_baby",
+					"entity.turtle.lay_egg", "entity.turtle.shamble", "entity.turtle.shamble_baby", "entity.turtle.swim");
+		}
+		if (ConfigEntities.enableFrogs) {
+			config.addModernSoundEvents("entity.frog.ambient", "entity.frog.death", "entity.frog.eat", "entity.frog.hurt", "entity.frog.lay_spawn", "entity.frog.long_jump",
+					"entity.frog.step", "entity.frog.tongue", "entity.tadpole.death", "entity.tadpole.flop", "entity.tadpole.grow_up", "entity.tadpole.hurt",
+					"item.bucket.empty_tadpole", "item.bucket.fill_tadpole");
+		}
+		if (ConfigEntities.enableFish) {
+			config.addModernSoundEvents("entity.fish.swim", "item.bucket.empty_fish", "item.bucket.fill_fish", "entity.cod.death", "entity.cod.flop", "entity.cod.hurt",
+					"entity.salmon.death", "entity.salmon.flop", "entity.salmon.hurt", "entity.tropical_fish.death", "entity.tropical_fish.flop", "entity.tropical_fish.hurt",
+					"entity.puffer_fish.blow_out", "entity.puffer_fish.blow_up", "entity.puffer_fish.death", "entity.puffer_fish.flop", "entity.puffer_fish.hurt",
+					"entity.puffer_fish.sting");
+		}
+		if (ConfigEntities.enableGlowSquids) {
+			config.addModernSoundEvents("entity.glow_squid.ambient", "entity.glow_squid.death", "entity.glow_squid.hurt", "entity.glow_squid.squirt", "item.glow_ink_sac.use",
+					"item.ink_sac.use");
+		}
+		if (ConfigEntities.enableNautilus) {
+			config.addModernSoundEvents("entity.nautilus.ambient", "entity.nautilus.ambient_land", "entity.nautilus.dash", "entity.nautilus.dash_land",
+					"entity.nautilus.dash_ready", "entity.nautilus.dash_ready_land", "entity.nautilus.death", "entity.nautilus.death_land", "entity.nautilus.eat",
+					"entity.nautilus.hurt", "entity.nautilus.hurt_land", "entity.nautilus.riding", "entity.nautilus.swim");
+			config.addModernSoundEvents("entity.baby_nautilus.ambient", "entity.baby_nautilus.ambient_land", "entity.baby_nautilus.death",
+					"entity.baby_nautilus.death_land", "entity.baby_nautilus.eat", "entity.baby_nautilus.hurt", "entity.baby_nautilus.hurt_land", "entity.baby_nautilus.swim");
+			config.addModernSoundEvents("entity.zombie_nautilus.ambient", "entity.zombie_nautilus.ambient_land", "entity.zombie_nautilus.dash",
+					"entity.zombie_nautilus.dash_land", "entity.zombie_nautilus.dash_ready", "entity.zombie_nautilus.dash_ready_land", "entity.zombie_nautilus.death",
+					"entity.zombie_nautilus.death_land", "entity.zombie_nautilus.eat", "entity.zombie_nautilus.hurt", "entity.zombie_nautilus.hurt_land",
+					"entity.zombie_nautilus.riding", "entity.zombie_nautilus.swim");
+			config.addModernSoundEvents("item.armor.equip_nautilus", "item.armor.unequip_nautilus", "item.nautilus_saddle_equip",
+					"item.nautilus_saddle_underwater_equip", "item.saddle.unequip");
+		}
+		if (ConfigEntities.enableDolphins) {
+			config.addModernSoundEvents("entity.dolphin.ambient", "entity.dolphin.ambient_water", "entity.dolphin.attack", "entity.dolphin.death", "entity.dolphin.eat",
+					"entity.dolphin.hurt", "entity.dolphin.jump", "entity.dolphin.play", "entity.dolphin.splash", "entity.dolphin.swim");
+		}
+		if (ConfigEntities.enableAxolotls) {
+			config.addModernSoundEvents("entity.axolotl.attack", "entity.axolotl.death", "entity.axolotl.hurt", "entity.axolotl.idle_air", "entity.axolotl.idle_water",
+					"entity.axolotl.splash", "entity.axolotl.swim", "item.bucket.fill_axolotl", "item.bucket.empty_axolotl");
+		}
+		if (ConfigEntities.enableAllays) {
+			for (String sound : new String[]{"ambient_with_item", "ambient_without_item", "death", "hurt", "item_given", "item_taken", "item_thrown"}) {
+				config.addModernSoundEvents("entity.allay." + sound);
+			}
+		}
+		if (ConfigEntities.enableCopperGolems) {
+			for (String sound : new String[]{"death", "hurt", "spin", "step"}) {
+				config.addModernSoundEvents("entity.copper_golem." + sound, "entity.copper_golem_weathered." + sound, "entity.copper_golem_oxidized." + sound);
+			}
+			for (String sound : new String[]{"item_drop", "item_no_drop", "no_item_get", "no_item_no_get", "shear", "spawn"}) {
+				config.addModernSoundEvents("entity.copper_golem." + sound);
+			}
+		}
+		if (ConfigEntities.enableArmadillos) {
+			for (String sound : new String[]{"ambient", "brush", "death", "eat", "hurt", "hurt_reduced", "land", "peek", "roll", "scute_drop", "step", "unroll_finish", "unroll_start"}) {
+				config.addModernSoundEvents("entity.armadillo." + sound);
+			}
+			config.addModernSoundEvents("item.armor.equip_wolf", "item.armor.unequip_wolf", "item.wolf_armor.break", "item.wolf_armor.crack", "item.wolf_armor.damage",
+					"item.wolf_armor.repair");
+		}
+		if (ConfigEntities.enableSniffers) {
+			config.addModernSoundEvents("entity.sniffer.death", "entity.sniffer.digging", "entity.sniffer.digging_stop", "entity.sniffer.drop_seed", "entity.sniffer.eat",
+					"entity.sniffer.happy", "entity.sniffer.hurt", "entity.sniffer.idle", "entity.sniffer.scenting", "entity.sniffer.searching",
+					"entity.sniffer.sniffing", "entity.sniffer.step", "block.sniffer_egg.plop");
+		}
+		if (ConfigEntities.enableStriders) {
+			config.addModernSoundEvents("entity.strider.ambient", "entity.strider.death", "entity.strider.eat", "entity.strider.happy", "entity.strider.hurt",
+					"entity.strider.retreat", "entity.strider.saddle", "entity.strider.step", "entity.strider.step_lava", "item.saddle.unequip");
+		}
+		if (ConfigEntities.enableHoglins) {
+			config.addModernSoundEvents("entity.hoglin.ambient", "entity.hoglin.angry", "entity.hoglin.attack", "entity.hoglin.death", "entity.hoglin.hurt",
+					"entity.hoglin.retreat", "entity.hoglin.step");
+			config.addModernSoundEvents("entity.hoglin.converted_to_zombified", "entity.zoglin.ambient", "entity.zoglin.angry", "entity.zoglin.attack",
+					"entity.zoglin.death", "entity.zoglin.hurt", "entity.zoglin.step");
+		}
+		if (ConfigEntities.enablePiglins) {
+			config.addModernSoundEvents("entity.piglin.admiring_item", "entity.piglin.ambient", "entity.piglin.angry", "entity.piglin.celebrate",
+					"entity.piglin.converted_to_zombified", "entity.piglin.death", "entity.piglin.hurt", "entity.piglin.jealous", "entity.piglin.retreat", "entity.piglin.step");
+			config.addModernSoundEvents("entity.piglin_brute.ambient", "entity.piglin_brute.angry", "entity.piglin_brute.converted_to_zombified", "entity.piglin_brute.death",
+					"entity.piglin_brute.hurt", "entity.piglin_brute.step");
+		}
+		if (ConfigEntities.enableVindicators) {
+			config.addModernSoundEvents("entity.vindicator.ambient", "entity.vindicator.death", "entity.vindicator.hurt");
+		}
+		if (ConfigEntities.enablePillagers) {
+			config.addModernSoundEvents("entity.pillager.ambient", "entity.pillager.death", "entity.pillager.hurt");
+		}
+		if (ConfigEntities.enableRavagers) {
+			config.addModernSoundEvents("entity.ravager.ambient", "entity.ravager.attack", "entity.ravager.death", "entity.ravager.hurt", "entity.ravager.roar", "entity.ravager.step", "entity.ravager.stunned");
+		}
+		if (ConfigEntities.enableHappyGhasts) {
+			config.addModernSoundEvents("entity.happy_ghast.ambient", "entity.happy_ghast.death", "entity.happy_ghast.equip", "entity.happy_ghast.harness_goggles_down",
+					"entity.happy_ghast.harness_goggles_up", "entity.happy_ghast.hurt", "entity.happy_ghast.unequip", "entity.ghastling.ambient",
+					"entity.ghastling.death", "entity.ghastling.hurt", "entity.ghastling.spawn");
+		}
+		if (ConfigEntities.enableCreakings) {
+			config.addModernSoundEvents("entity.creaking.activate", "entity.creaking.ambient", "entity.creaking.attack", "entity.creaking.deactivate", "entity.creaking.death",
+					"entity.creaking.freeze", "entity.creaking.spawn", "entity.creaking.step", "entity.creaking.sway", "entity.creaking.twitch",
+					"entity.creaking.unfreeze", "block.creaking_heart.hurt", "block.creaking_heart.spawn");
+		}
+		if (ConfigEntities.enableBogged) {
+			config.addModernSoundEvents("entity.bogged.ambient", "entity.bogged.death", "entity.bogged.hurt", "entity.bogged.shear", "entity.bogged.step");
+		}
+		if (ConfigEntities.enableParched) {
+			config.addModernSoundEvents("entity.parched.ambient", "entity.parched.death", "entity.parched.hurt", "entity.parched.step");
+		}
+		if (ConfigEntities.enableDrowned) {
+			config.addModernSoundEvents("entity.drowned.ambient", "entity.drowned.ambient_water", "entity.drowned.converted_to_zombie", "entity.drowned.death",
+					"entity.drowned.death_water", "entity.drowned.hurt", "entity.drowned.hurt_water", "entity.drowned.shoot", "entity.drowned.step", "entity.drowned.swim",
+					"entity.zombie.destroy_egg");
+		}
+		if (ConfigEntities.enableFrostbites) {
+			config.addModernSoundEvents("entity.frostbite.ambient", "entity.frostbite.converted_to_zombie", "entity.frostbite.death", "entity.frostbite.hurt", "entity.frostbite.step",
+					"entity.frostbite.throw", "entity.ice_ball.break", "entity.ice_ball.throw", "entity.zombie.converted_to_frostbite", "event.mob_effect.freezing");
+		}
+		if (ConfigEntities.enableSulfurCubes) {
+			config.addModernSoundEvents("entity.sulfur_cube.absorb", "entity.sulfur_cube.bounce", "entity.sulfur_cube.death", "entity.sulfur_cube.eject", "entity.sulfur_cube.hurt",
+					"entity.sulfur_cube.jump", "entity.sulfur_cube.squish", "entity.small_sulfur_cube.death", "entity.small_sulfur_cube.eat", "entity.small_sulfur_cube.hurt",
+					"entity.small_sulfur_cube.jump", "entity.small_sulfur_cube.squish", "item.bucket.fill_sulfur_cube", "item.bucket.empty_sulfur_cube",
+					"entity.sulfur_cube.bouncy.hit", "entity.sulfur_cube.bouncy.push", "entity.sulfur_cube.explosive.hit", "entity.sulfur_cube.explosive.push",
+					"entity.sulfur_cube.fast_flat.hit", "entity.sulfur_cube.fast_flat.push", "entity.sulfur_cube.fast_sliding.hit", "entity.sulfur_cube.fast_sliding.push",
+					"entity.sulfur_cube.high_resistance.hit", "entity.sulfur_cube.high_resistance.push", "entity.sulfur_cube.hot.hit", "entity.sulfur_cube.hot.push",
+					"entity.sulfur_cube.light.hit", "entity.sulfur_cube.light.push", "entity.sulfur_cube.regular.hit", "entity.sulfur_cube.regular.push",
+					"entity.sulfur_cube.slow_bouncy.hit", "entity.sulfur_cube.slow_bouncy.push", "entity.sulfur_cube.slow_flat.hit", "entity.sulfur_cube.slow_flat.push",
+					"entity.sulfur_cube.slow_sliding.hit", "entity.sulfur_cube.slow_sliding.push", "entity.sulfur_cube.sticky.hit", "entity.sulfur_cube.sticky.push");
+		}
+		if (ConfigEntities.enableGuardians) {
+			config.addModernSoundEvents("entity.guardian.ambient", "entity.guardian.ambient_land", "entity.guardian.attack", "entity.guardian.death", "entity.guardian.death_land",
+					"entity.guardian.flop", "entity.guardian.hurt", "entity.guardian.hurt_land");
+			config.addModernSoundEvents("entity.elder_guardian.ambient", "entity.elder_guardian.ambient_land", "entity.elder_guardian.curse", "entity.elder_guardian.death",
+					"entity.elder_guardian.death_land", "entity.elder_guardian.flop", "entity.elder_guardian.hurt", "entity.elder_guardian.hurt_land");
+		}
+		if (ConfigEntities.enablePhantoms) {
+			config.addModernSoundEvents("entity.phantom.ambient", "entity.phantom.bite", "entity.phantom.death", "entity.phantom.flap", "entity.phantom.hurt", "entity.phantom.swoop");
+		}
+		if (ConfigEntities.enableEndermite) {
+			config.addModernSoundEvents("entity.endermite.ambient", "entity.endermite.death", "entity.endermite.hurt", "entity.endermite.step");
+		}
+		if (ConfigEntities.enableWardens) {
+			config.addModernSoundEvents("entity.warden.agitated", "entity.warden.ambient", "entity.warden.angry", "entity.warden.attack_impact", "entity.warden.death", "entity.warden.dig",
+					"entity.warden.emerge", "entity.warden.heartbeat", "entity.warden.hurt", "entity.warden.listening", "entity.warden.listening_angry", "entity.warden.nearby_close",
+					"entity.warden.nearby_closer", "entity.warden.nearby_closest", "entity.warden.roar", "entity.warden.sniff", "entity.warden.sonic_boom", "entity.warden.sonic_charge",
+					"entity.warden.step", "entity.warden.tendril_clicks");
+		}
+		if (ConfigEntities.enableBreezes) {
+			config.addModernSoundEvents("entity.breeze.charge", "entity.breeze.death", "entity.breeze.deflect", "entity.breeze.hurt", "entity.breeze.idle_air", "entity.breeze.idle_ground",
+					"entity.breeze.inhale", "entity.breeze.jump", "entity.breeze.land", "entity.breeze.shoot", "entity.breeze.slide", "entity.breeze.whirl", "entity.breeze.wind_burst",
+					"entity.wind_charge.throw");
+		}
+		if (ConfigEntities.enableBreezes || ConfigBlocksItems.enableMace) {
+			config.addModernSoundEvents("entity.wind_charge.wind_burst");
+		}
+		if (ConfigBlocksItems.enableMace) {
+			config.addModernSoundEvents("item.mace.smash_air", "item.mace.smash_ground", "item.mace.smash_ground_heavy");
+		}
+		if (ConfigEntities.enableEvokers) {
+			config.addModernSoundEvents("entity.evoker.ambient", "entity.evoker.cast_spell", "entity.evoker.death", "entity.evoker.hurt", "entity.evoker.prepare_attack",
+					"entity.evoker.prepare_summon", "entity.evoker.prepare_wololo", "entity.evoker_fangs.attack");
+			config.addModernSoundEvents("entity.vex.ambient", "entity.vex.charge", "entity.vex.death", "entity.vex.hurt");
+		}
+		if (ConfigEntities.enableIllusioners) {
+			config.addModernSoundEvents("entity.illusioner.ambient", "entity.illusioner.cast_spell", "entity.illusioner.death", "entity.illusioner.hurt",
+					"entity.illusioner.mirror_move", "entity.illusioner.prepare_blindness", "entity.illusioner.prepare_mirror");
+		}
+		if (ConfigEntities.enableDragonFireball) {
+			config.addModernSoundEvents("entity.dragon_fireball.explode", "entity.ender_dragon.shoot", "item.bottle.fill_dragonbreath");
+		}
 		if (ConfigSounds.registerAllModernSounds) {
 			config.addModernSoundEvents(ModernSoundEvents.getAll().toArray(new String[0]));
 		}

@@ -1,12 +1,14 @@
 package ganymedes01.etfuturum.tileentities;
 
 import ganymedes01.etfuturum.EtFuturum;
+import ganymedes01.etfuturum.ModItems;
 import ganymedes01.etfuturum.blocks.IDegradable;
 import ganymedes01.etfuturum.core.utils.DyeUtils;
 import ganymedes01.etfuturum.lib.Reference;
 import ganymedes01.etfuturum.network.HangingSignOpenMessage;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
+import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
@@ -32,6 +34,7 @@ public class TileEntityHangingSign extends TileEntitySynced {
 
 	private final String[][] text = {createLines(), createLines()};
 	private final int[] colors = {BLACK, BLACK};
+	private final boolean[] glowing = {false, false};
 	private boolean waxed;
 	/** The player who may change the text at the moment. */
 	private UUID editor;
@@ -54,6 +57,13 @@ public class TileEntityHangingSign extends TileEntitySynced {
 	}
 
 	/**
+	 * @return If a glow ink sac was used on the text
+	 */
+	public boolean isGlowing(int side) {
+		return glowing[side];
+	}
+
+	/**
 	 * Called when a player clicks on the sign.
 	 */
 	public boolean use(EntityPlayer player, int side) {
@@ -67,7 +77,13 @@ public class TileEntityHangingSign extends TileEntitySynced {
 		}
 		int color = DyeUtils.getWoolColor(stack);
 		boolean wax = stack != null && IDegradable.isWaxableMaterial(stack);
-		if (color >= 0 && hasText(side)) {
+		boolean glowInk = stack != null && ModItems.GLOW_INK_SAC.isEnabled() && stack.getItem() == ModItems.GLOW_INK_SAC.get();
+		if (hasText(side) && (glowInk ? !glowing[side] : glowing[side] && isInkSac(stack))) {
+			glowing[side] = glowInk;
+			worldObj.playSoundEffect(xCoord + 0.5D, yCoord + 0.5D, zCoord + 0.5D, Reference.MCAssetVer + (glowInk ? ":item.glow_ink_sac.use" : ":item.ink_sac.use"), 1, 1);
+		} else if (glowInk && hasText(side)) {
+			return true;
+		} else if (color >= 0 && hasText(side)) {
 			if (colors[side] == color) {
 				return true;
 			}
@@ -85,6 +101,13 @@ public class TileEntityHangingSign extends TileEntitySynced {
 		}
 		markForSync();
 		return true;
+	}
+
+	/**
+	 * Ink sacs are the black dye of 1.7.10 as well, they only dye the text once it doesn't glow.
+	 */
+	private static boolean isInkSac(ItemStack stack) {
+		return stack != null && stack.getItem() == Items.dye && stack.getItemDamage() == 0;
 	}
 
 	private boolean hasText(int side) {
@@ -134,6 +157,7 @@ public class TileEntityHangingSign extends TileEntitySynced {
 			}
 			tag.setTag("messages", messages);
 			tag.setByte("color", (byte) colors[side]);
+			tag.setBoolean("has_glowing_text", glowing[side]);
 			nbt.setTag(TAG_NAMES[side], tag);
 		}
 		nbt.setBoolean("is_waxed", waxed);
@@ -149,6 +173,7 @@ public class TileEntityHangingSign extends TileEntitySynced {
 				text[side][i] = messages.getStringTagAt(i);
 			}
 			colors[side] = tag.hasKey("color") ? tag.getByte("color") & 15 : BLACK;
+			glowing[side] = tag.getBoolean("has_glowing_text");
 		}
 		waxed = nbt.getBoolean("is_waxed");
 	}

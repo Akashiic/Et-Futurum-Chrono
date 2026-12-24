@@ -33,6 +33,7 @@ import ganymedes01.etfuturum.recipes.crafting.RecipeAddPattern;
 import ganymedes01.etfuturum.recipes.crafting.RecipeDecoratedPot;
 import ganymedes01.etfuturum.recipes.crafting.RecipeDuplicatePattern;
 import ganymedes01.etfuturum.recipes.crafting.RecipeDyedShulkerBox;
+import ganymedes01.etfuturum.recipes.crafting.RecipeWolfArmorDye;
 import ganymedes01.etfuturum.recipes.crafting.RecipeFixedFireworks;
 import ganymedes01.etfuturum.recipes.crafting.RecipeTippedArrow;
 import ganymedes01.etfuturum.recipes.crafting.ShapedEtFuturumRecipe;
@@ -56,6 +57,7 @@ import net.minecraft.util.WeightedRandomFishable;
 import net.minecraftforge.common.ChestGenHooks;
 import net.minecraftforge.common.FishingHooks;
 import net.minecraftforge.oredict.OreDictionary;
+import org.apache.commons.lang3.ArrayUtils;
 import net.minecraftforge.oredict.RecipeSorter;
 import net.minecraftforge.oredict.RecipeSorter.Category;
 import net.minecraftforge.oredict.ShapedOreRecipe;
@@ -75,6 +77,25 @@ public class ModRecipes {
 	public static final String[] woodTypes = new String[]{"oak", "spruce", "birch", "jungle", "acacia", "dark_oak"};
 	public static final String[] modernWoodTypes = new String[]{"crimson", "warped", "mangrove", "cherry"};
 	private static final boolean[] modernWoodTypesEnabled = new boolean[7];
+
+	/**
+	 * @return The colour of a dye of any mod in the order of wool, or -1 if it is none
+	 */
+	public static int getDyeColor(ItemStack stack) {
+		if (stack == null || stack.getItem() == null) {
+			return -1;
+		}
+		if (stack.getItem() == Items.dye) {
+			return ~stack.getItemDamage() & 15;
+		}
+		for (int id : OreDictionary.getOreIDs(stack)) {
+			int dye = ArrayUtils.indexOf(ore_dyes, OreDictionary.getOreName(id));
+			if (dye >= 0) {
+				return 15 - dye;
+			}
+		}
+		return -1;
+	}
 
 	public static void init() {
 		modernWoodTypesEnabled[0] = ConfigExperiments.enableCrimsonBlocks;
@@ -527,6 +548,11 @@ public class ModRecipes {
 		addShapedRecipe(ModBlocks.LODESTONE.newItemStack(), "xxx", "xix", "xxx", 'x', new ItemStack(Blocks.stonebrick, 1, 3), 'i', "ingotIron");
 		addShapelessRecipe(new ItemStack(Items.pumpkin_seeds, 4), ModBlocks.PUMPKIN.newItemStack());
 		addShapelessRecipe(new ItemStack(Items.pumpkin_pie), ModBlocks.PUMPKIN.newItemStack(), Items.sugar, Items.egg);
+		for (ModItems egg : new ModItems[]{ModItems.BROWN_EGG, ModItems.BLUE_EGG}) {
+			addShapedRecipe(new ItemStack(Items.cake), "MMM", "SES", "WWW", 'M', Items.milk_bucket, 'S', Items.sugar, 'E', egg.newItemStack(), 'W', Items.wheat);
+			addShapelessRecipe(new ItemStack(Items.pumpkin_pie), Blocks.pumpkin, Items.sugar, egg.newItemStack());
+			addShapelessRecipe(new ItemStack(Items.pumpkin_pie), ModBlocks.PUMPKIN.newItemStack(), Items.sugar, egg.newItemStack());
+		}
 
 		addPlantAndCaveRecipes();
 	}
@@ -555,7 +581,28 @@ public class ModRecipes {
 		addShapedRecipe(ModBlocks.DRIED_GHAST.newItemStack(), "xxx", "xsx", "xxx", 'x', Items.ghast_tear, 's', Blocks.soul_sand);
 		addShapedRecipe(ModBlocks.CREAKING_HEART.newItemStack(), "l", "r", "l", 'l', ModBlocks.PALE_OAK_LOG.newItemStack(), 'r', ModBlocks.RESIN_BLOCK.newItemStack());
 		addShapedRecipe(ModItems.BRUSH.newItemStack(), "f", "c", "s", 'f', Items.feather, 'c', "ingotCopper", 's', "stickWood");
+		addShapedRecipe(ModItems.CROSSBOW.newItemStack(), "#&#", "~$~", " # ", '#', "stickWood", '&', "ingotIron", '~', Items.string, '$', Blocks.tripwire_hook);
+		addShapedRecipe(ModItems.SPECTRAL_ARROW.newItemStack(2), " # ", "#X#", " # ", '#', "dustGlowstone", 'X', Items.arrow);
+		addShapelessRecipe(ModItems.GLOW_ITEM_FRAME.newItemStack(), Items.item_frame, ModItems.GLOW_INK_SAC.newItemStack());
+		addShapedRecipe(ModItems.MACE.newItemStack(), "#", "I", '#', ModBlocks.HEAVY_CORE.newItemStack(), 'I', ModItems.BREEZE_ROD.newItemStack());
+		addShapelessRecipe(ModItems.WIND_CHARGE.newItemStack(4), ModItems.BREEZE_ROD.newItemStack());
 		addShapedRecipe(ModItems.TURTLE_HELMET.newItemStack(), "xxx", "x x", 'x', ModItems.TURTLE_SCUTE.newItemStack());
+		if (ConfigExperiments.enableWarpedBlocks) {
+			addShapedRecipe(ModItems.WARPED_FUNGUS_ON_A_STICK.newItemStack(), "f ", " w", 'f', Items.fishing_rod, 'w', ModBlocks.NETHER_FUNGUS.newItemStack(1, 1));
+		}
+		if (ModItems.WOLF_ARMOR.isEnabled()) {
+			addShapedRecipe(ModItems.WOLF_ARMOR.newItemStack(), "x  ", "xxx", "x x", 'x', ModItems.ARMADILLO_SCUTE.newItemStack());
+			RecipeSorter.register(Reference.MOD_ID + ".RecipeWolfArmorDye", RecipeWolfArmorDye.class, Category.SHAPELESS, "after:minecraft:shapeless");
+			GameRegistry.addRecipe(new RecipeWolfArmorDye());
+		}
+		if (ModItems.CUSHION.isEnabled()) {
+			for (int i = 0; i < dye_names.length; i++) {
+				ModBlocks slab = ModBlocks.WOOL_SLABS[i / 8];
+				addShapedRecipe(ModItems.CUSHION.newItemStack(1, i), "xxx", 'x', slab.isEnabled() ? slab.newItemStack(1, i % 8) : new ItemStack(Blocks.carpet, 1, i));
+				addShapelessRecipe(ModItems.CUSHION.newItemStack(1, i), ModItems.CUSHION.newItemStack(1, OreDictionary.WILDCARD_VALUE), ore_dyes[15 - i]);
+			}
+			GameRegistry.registerFuelHandler(fuel -> fuel.getItem() == ModItems.CUSHION.get() ? 50 : 0);
+		}
 		if (ModItems.HARNESS.isEnabled()) {
 			for (int i = 0; i < dye_names.length; i++) {
 				addShapedRecipe(ModItems.HARNESS.newItemStack(1, i), "lll", "gwg", 'l', Items.leather, 'g', "blockGlassColorless", 'w', new ItemStack(Blocks.wool, 1, i));

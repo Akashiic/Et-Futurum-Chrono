@@ -5,9 +5,16 @@ import cpw.mods.fml.client.FMLClientHandler;
 import cpw.mods.fml.client.registry.ClientRegistry;
 import cpw.mods.fml.client.registry.RenderingRegistry;
 import cpw.mods.fml.common.FMLCommonHandler;
+import ganymedes01.etfuturum.ModItems;
 import ganymedes01.etfuturum.ModBlocks;
+import ganymedes01.etfuturum.ModItems;
 import ganymedes01.etfuturum.api.event.GlowLichenHighlightEvent;
+import ganymedes01.etfuturum.client.CamelRidingHandler;
+import ganymedes01.etfuturum.client.DarknessFog;
+import ganymedes01.etfuturum.client.DrowningZombieShaker;
 import ganymedes01.etfuturum.client.DryFoliageColors;
+import ganymedes01.etfuturum.client.TotemAnimation;
+import ganymedes01.etfuturum.client.gui.NautilusDashBar;
 import ganymedes01.etfuturum.client.model.ModelShulker;
 
 import ganymedes01.etfuturum.client.renderer.block.BlockAmethystClusterRenderer;
@@ -44,36 +51,100 @@ import ganymedes01.etfuturum.client.renderer.block.BlockSculkShriekerRenderer;
 import ganymedes01.etfuturum.client.renderer.block.BlockStonecutterRenderer;
 import ganymedes01.etfuturum.client.renderer.block.BlockTrapDoorRenderer;
 import ganymedes01.etfuturum.client.renderer.block.BlockWaterPlantRenderer;
+import ganymedes01.etfuturum.client.renderer.GlowOutlineRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.AllayRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.ArmadilloRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.ArmourStandRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.AxolotlRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.BeeRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.BlockDisplayRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.BoggedRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.BreezeRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.BrownMooshroomRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.CamelHuskRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.CamelRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.ChestBoatRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.ChickenVariantRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.CodRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.CopperGolemRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.CowVariantRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.CreakingRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.DolphinRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.DragonFireballRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.DrownedRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.ElderGuardianRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.EndermiteRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.FallingDripstoneRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.FoxRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.FrogRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.FrostbiteRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.GuardianRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.CushionRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.GlowItemFrameRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.GlowSquidRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.HappyGhastRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.HoglinRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.InvisibleRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.ItemDisplayEntityRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.MannequinRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.NautilusRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.OminousItemSpawnerRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.PigVariantRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.PiglinRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.HuskRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.IllagerRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.LingeringEffectRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.LingeringPotionRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.NewBoatRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.NewSnowGolemRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.CatRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.GoatRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.LlamaRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.LlamaSpitRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.PandaRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.ParrotRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.PhantomRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.RavagerRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.PlacedEndCrystalRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.PolarBearRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.ShoulderParrotRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.PufferfishRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.RabbitRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.SalmonRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.ShulkerBulletRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.ShulkerRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.SnifferRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.SquidRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.SpectralArrowRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.SpinAttackRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.StrayRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.StriderRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.SulfurCubeRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.TadpoleRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.TechnobladeCrownRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.TextDisplayRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.TridentRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.TropicalFishRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.TurtleRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.EvokerFangsRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.IllusionerRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.ParchedRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.VexRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.WanderingTraderRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.VillagerZombieRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.WardenRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.VariantEggRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.WindChargeRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.WolfVariantRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.ZombieNautilusRenderer;
 import ganymedes01.etfuturum.client.renderer.item.Item3DBedRenderer;
 import ganymedes01.etfuturum.client.renderer.item.ItemBannerRenderer;
 import ganymedes01.etfuturum.client.renderer.item.ItemBowRenderer;
+import ganymedes01.etfuturum.client.renderer.item.ItemCrossbowRenderer;
+import ganymedes01.etfuturum.client.renderer.item.ItemMaceRenderer;
 import ganymedes01.etfuturum.client.renderer.item.ItemShulkerBoxRenderer;
 import ganymedes01.etfuturum.client.renderer.item.ItemSkullRenderer;
+import ganymedes01.etfuturum.client.renderer.item.ItemTridentRenderer;
 import ganymedes01.etfuturum.client.renderer.tileentity.TileEntityBannerRenderer;
 import ganymedes01.etfuturum.client.renderer.tileentity.TileEntityBellRenderer;
 import ganymedes01.etfuturum.client.renderer.tileentity.TileEntityCampfireRenderer;
@@ -98,33 +169,96 @@ import ganymedes01.etfuturum.client.skins.NewSkinManager;
 import ganymedes01.etfuturum.client.subtitle.GuiSubtitles;
 import ganymedes01.etfuturum.compat.CompatDashboard;
 import ganymedes01.etfuturum.compat.ModsList;
+import ganymedes01.etfuturum.configuration.configs.ConfigBlocksItems;
+import ganymedes01.etfuturum.configuration.configs.ConfigEntities;
 import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
 import ganymedes01.etfuturum.configuration.configs.ConfigMixins;
 import ganymedes01.etfuturum.core.handlers.ClientEventHandler;
 
+import ganymedes01.etfuturum.entities.EntityAllay;
+import ganymedes01.etfuturum.entities.EntityArmadillo;
 import ganymedes01.etfuturum.entities.EntityArmourStand;
+import ganymedes01.etfuturum.entities.EntityAxolotl;
 import ganymedes01.etfuturum.entities.EntityBee;
+import ganymedes01.etfuturum.entities.EntityBlockDisplay;
+import ganymedes01.etfuturum.entities.EntityBogged;
+import ganymedes01.etfuturum.entities.EntityBreeze;
+import ganymedes01.etfuturum.entities.EntityBreezeWindCharge;
 import ganymedes01.etfuturum.entities.EntityBrownMooshroom;
+import ganymedes01.etfuturum.entities.EntityCamel;
+import ganymedes01.etfuturum.entities.EntityCamelHusk;
+import ganymedes01.etfuturum.entities.EntityCod;
+import ganymedes01.etfuturum.entities.EntityCopperGolem;
 import ganymedes01.etfuturum.entities.EntityCreaking;
+import ganymedes01.etfuturum.entities.EntityCrossbowArrow;
+import ganymedes01.etfuturum.entities.EntityDolphin;
+import ganymedes01.etfuturum.entities.EntityDragonBreath;
+import ganymedes01.etfuturum.entities.EntityDragonFireball;
+import ganymedes01.etfuturum.entities.EntityDrowned;
+import ganymedes01.etfuturum.entities.EntityElderGuardian;
 import ganymedes01.etfuturum.entities.EntityEndermite;
 import ganymedes01.etfuturum.entities.EntityFallingDripstone;
 import ganymedes01.etfuturum.entities.EntityFox;
 import ganymedes01.etfuturum.entities.EntityFrog;
+import ganymedes01.etfuturum.entities.EntityFrostbite;
+import ganymedes01.etfuturum.entities.EntityGuardian;
+import ganymedes01.etfuturum.entities.EntityCushion;
+import ganymedes01.etfuturum.entities.EntityGlowItemFrame;
+import ganymedes01.etfuturum.entities.EntityGlowSquid;
 import ganymedes01.etfuturum.entities.EntityHappyGhast;
+import ganymedes01.etfuturum.entities.EntityHoglin;
 import ganymedes01.etfuturum.entities.EntityHusk;
+import ganymedes01.etfuturum.entities.EntityIceBall;
+import ganymedes01.etfuturum.entities.EntityInteraction;
+import ganymedes01.etfuturum.entities.EntityItemDisplay;
 import ganymedes01.etfuturum.entities.EntityLingeringEffect;
 import ganymedes01.etfuturum.entities.EntityLingeringPotion;
+import ganymedes01.etfuturum.entities.EntityMannequin;
+import ganymedes01.etfuturum.entities.EntityNautilus;
 import ganymedes01.etfuturum.entities.EntityNewBoat;
 import ganymedes01.etfuturum.entities.EntityNewBoatWithChest;
 import ganymedes01.etfuturum.entities.EntityNewSnowGolem;
+import ganymedes01.etfuturum.entities.EntityCat;
+import ganymedes01.etfuturum.entities.EntityGoat;
+import ganymedes01.etfuturum.entities.EntityLlama;
+import ganymedes01.etfuturum.entities.EntityLlamaSpit;
+import ganymedes01.etfuturum.entities.EntityOminousItemSpawner;
+import ganymedes01.etfuturum.entities.EntityPanda;
+import ganymedes01.etfuturum.entities.EntityParrot;
+import ganymedes01.etfuturum.entities.EntityPhantom;
+import ganymedes01.etfuturum.entities.EntityPiglin;
+import ganymedes01.etfuturum.entities.EntityPiglinBrute;
+import ganymedes01.etfuturum.entities.EntityPillager;
 import ganymedes01.etfuturum.entities.EntityPlacedEndCrystal;
+import ganymedes01.etfuturum.entities.EntityPolarBear;
+import ganymedes01.etfuturum.entities.EntityPufferfish;
 import ganymedes01.etfuturum.entities.EntityRabbit;
+import ganymedes01.etfuturum.entities.EntityRavager;
+import ganymedes01.etfuturum.entities.EntitySalmon;
 import ganymedes01.etfuturum.entities.EntityShulker;
 import ganymedes01.etfuturum.entities.EntityShulkerBullet;
 import ganymedes01.etfuturum.entities.EntitySniffer;
+import ganymedes01.etfuturum.entities.EntitySpectralArrow;
 import ganymedes01.etfuturum.entities.EntityStray;
+import ganymedes01.etfuturum.entities.EntityStrider;
+import ganymedes01.etfuturum.entities.EntitySulfurCube;
 import ganymedes01.etfuturum.entities.EntityTadpole;
+import ganymedes01.etfuturum.entities.EntityTextDisplay;
+import ganymedes01.etfuturum.entities.EntityThrownTrident;
+import ganymedes01.etfuturum.entities.EntityTropicalFish;
 import ganymedes01.etfuturum.entities.EntityTurtle;
+import ganymedes01.etfuturum.entities.EntityEvoker;
+import ganymedes01.etfuturum.entities.EntityEvokerFangs;
+import ganymedes01.etfuturum.entities.EntityIllusioner;
+import ganymedes01.etfuturum.entities.EntityParched;
+import ganymedes01.etfuturum.entities.EntityVariantEgg;
+import ganymedes01.etfuturum.entities.EntityVex;
+import ganymedes01.etfuturum.entities.EntityWarden;
+import ganymedes01.etfuturum.entities.EntityWanderingTrader;
+import ganymedes01.etfuturum.entities.EntityZoglin;
+import ganymedes01.etfuturum.entities.EntityVindicator;
+import ganymedes01.etfuturum.entities.EntityWindCharge;
+import ganymedes01.etfuturum.entities.EntityZombieNautilus;
 import ganymedes01.etfuturum.entities.EntityZombieVillager;
 import ganymedes01.etfuturum.lib.RenderIDs;
 import ganymedes01.etfuturum.spectator.SpectatorModeClient;
@@ -152,10 +286,16 @@ import ganymedes01.etfuturum.world.nether.biome.utils.BiomeFogEventHandler;
 import net.minecraft.block.BlockBed;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.entity.RenderManager;
+import net.minecraft.client.renderer.entity.RenderSnowball;
 import net.minecraft.client.renderer.texture.TextureManager;
 import net.minecraft.client.renderer.tileentity.TileEntitySpecialRenderer;
 import net.minecraft.client.resources.IReloadableResourceManager;
+import net.minecraft.entity.monster.EntityPigZombie;
+import net.minecraft.entity.passive.EntityChicken;
+import net.minecraft.entity.passive.EntityCow;
 import net.minecraft.entity.passive.EntityPig;
+import net.minecraft.entity.passive.EntityWolf;
+import net.minecraft.entity.passive.EntitySquid;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
@@ -190,8 +330,23 @@ public class ClientProxy extends CommonProxy {
 			}
 		}
 		
+		if (ModItems.TOTEM_OF_UNDYING.isEnabled()) {
+			FMLCommonHandler.instance().bus().register(TotemAnimation.INSTANCE);
+			MinecraftForge.EVENT_BUS.register(TotemAnimation.INSTANCE);
+		}
 		MinecraftForge.EVENT_BUS.register(new GlowLichenHighlightEvent());
 		MinecraftForge.EVENT_BUS.register(BiomeFogEventHandler.INSTANCE);
+		if (ConfigEntities.enableWardens) {
+			FMLCommonHandler.instance().bus().register(DarknessFog.INSTANCE);
+			MinecraftForge.EVENT_BUS.register(DarknessFog.INSTANCE);
+		}
+		if (ConfigBlocksItems.enableSpectralArrows && ConfigFunctions.enableGlowingOutline) {
+			FMLCommonHandler.instance().bus().register(GlowOutlineRenderer.INSTANCE);
+			MinecraftForge.EVENT_BUS.register(GlowOutlineRenderer.INSTANCE);
+		}
+		if (ConfigEntities.enableParrots) {
+			MinecraftForge.EVENT_BUS.register(new ShoulderParrotRenderer());
+		}
 	}
 
 	@Override
@@ -206,6 +361,16 @@ public class ClientProxy extends CommonProxy {
 		MinecraftForgeClient.registerItemRenderer(Item.getItemFromBlock(ModBlocks.BANNER.get()), new ItemBannerRenderer());
 		MinecraftForgeClient.registerItemRenderer(Items.skull, new ItemSkullRenderer());
 		MinecraftForgeClient.registerItemRenderer(Items.bow, new ItemBowRenderer());
+		if (ModItems.CROSSBOW.isEnabled()) {
+			MinecraftForgeClient.registerItemRenderer(ModItems.CROSSBOW.get(), new ItemCrossbowRenderer());
+		}
+		if (ModItems.MACE.isEnabled()) {
+			MinecraftForgeClient.registerItemRenderer(ModItems.MACE.get(), new ItemMaceRenderer());
+		}
+		if (ModItems.TRIDENT.isEnabled()) {
+			MinecraftForgeClient.registerItemRenderer(ModItems.TRIDENT.get(), new ItemTridentRenderer());
+			MinecraftForge.EVENT_BUS.register(SpinAttackRenderer.INSTANCE);
+		}
 		MinecraftForgeClient.registerItemRenderer(Item.getItemFromBlock(ModBlocks.SHULKER_BOX.get()), new ItemShulkerBoxRenderer());
 		if (ConfigFunctions.inventoryBedModels) {
 			MinecraftForgeClient.registerItemRenderer(Items.bed, new Item3DBedRenderer((BlockBed) Blocks.bed));
@@ -292,6 +457,14 @@ public class ClientProxy extends CommonProxy {
 
 	private void registerEntityRenderers() {
 		RenderingRegistry.registerEntityRenderingHandler(EntityArmourStand.class, new ArmourStandRenderer());
+		if (ConfigBlocksItems.enableGlowItemFrames) {
+			GlowItemFrameRenderer frameRenderer = new GlowItemFrameRenderer();
+			RenderingRegistry.registerEntityRenderingHandler(EntityGlowItemFrame.class, frameRenderer);
+			MinecraftForge.EVENT_BUS.register(frameRenderer);
+		}
+		if (ConfigBlocksItems.enableCushions) {
+			RenderingRegistry.registerEntityRenderingHandler(EntityCushion.class, new CushionRenderer());
+		}
 		RenderingRegistry.registerEntityRenderingHandler(EntityEndermite.class, new EndermiteRenderer());
 		RenderingRegistry.registerEntityRenderingHandler(EntityRabbit.class, new RabbitRenderer());
 		RenderingRegistry.registerEntityRenderingHandler(EntityHusk.class, new HuskRenderer());
@@ -308,14 +481,103 @@ public class ClientProxy extends CommonProxy {
 		RenderingRegistry.registerEntityRenderingHandler(EntityBee.class, new BeeRenderer());
 		RenderingRegistry.registerEntityRenderingHandler(EntityNewSnowGolem.class, new NewSnowGolemRenderer());
 		RenderingRegistry.registerEntityRenderingHandler(EntityFox.class, new FoxRenderer());
+		RenderingRegistry.registerEntityRenderingHandler(EntityPolarBear.class, new PolarBearRenderer());
+		RenderingRegistry.registerEntityRenderingHandler(EntityPanda.class, new PandaRenderer());
+		RenderingRegistry.registerEntityRenderingHandler(EntityGoat.class, new GoatRenderer());
+		RenderingRegistry.registerEntityRenderingHandler(EntityParrot.class, new ParrotRenderer());
+		RenderingRegistry.registerEntityRenderingHandler(EntityCat.class, new CatRenderer());
+		RenderingRegistry.registerEntityRenderingHandler(EntityLlama.class, new LlamaRenderer());
+		RenderingRegistry.registerEntityRenderingHandler(EntityLlamaSpit.class, new LlamaSpitRenderer());
+		RenderingRegistry.registerEntityRenderingHandler(EntityWanderingTrader.class, new WanderingTraderRenderer());
 		RenderingRegistry.registerEntityRenderingHandler(EntityTurtle.class, new TurtleRenderer());
 		RenderingRegistry.registerEntityRenderingHandler(EntityFrog.class, new FrogRenderer());
 		RenderingRegistry.registerEntityRenderingHandler(EntityTadpole.class, new TadpoleRenderer());
+		RenderingRegistry.registerEntityRenderingHandler(EntityCod.class, new CodRenderer());
+		RenderingRegistry.registerEntityRenderingHandler(EntitySalmon.class, new SalmonRenderer());
+		RenderingRegistry.registerEntityRenderingHandler(EntityTropicalFish.class, new TropicalFishRenderer());
+		RenderingRegistry.registerEntityRenderingHandler(EntityPufferfish.class, new PufferfishRenderer());
+		RenderingRegistry.registerEntityRenderingHandler(EntityGlowSquid.class, new GlowSquidRenderer());
+		RenderingRegistry.registerEntityRenderingHandler(EntityDolphin.class, new DolphinRenderer());
+		RenderingRegistry.registerEntityRenderingHandler(EntityNautilus.class, new NautilusRenderer());
+		RenderingRegistry.registerEntityRenderingHandler(EntityZombieNautilus.class, new ZombieNautilusRenderer());
+		RenderingRegistry.registerEntityRenderingHandler(EntityAxolotl.class, new AxolotlRenderer());
+		if (ConfigEntities.enableBabySquids) {
+			RenderingRegistry.registerEntityRenderingHandler(EntitySquid.class, new SquidRenderer());
+		}
+		RenderingRegistry.registerEntityRenderingHandler(EntityAllay.class, new AllayRenderer());
+		RenderingRegistry.registerEntityRenderingHandler(EntityCopperGolem.class, new CopperGolemRenderer());
+		RenderingRegistry.registerEntityRenderingHandler(EntityArmadillo.class, new ArmadilloRenderer());
 		RenderingRegistry.registerEntityRenderingHandler(EntitySniffer.class, new SnifferRenderer());
+		RenderingRegistry.registerEntityRenderingHandler(EntityStrider.class, new StriderRenderer());
+		RenderingRegistry.registerEntityRenderingHandler(EntityHoglin.class, new HoglinRenderer<EntityHoglin>("hoglin"));
+		RenderingRegistry.registerEntityRenderingHandler(EntityZoglin.class, new HoglinRenderer<EntityZoglin>("zoglin"));
+		RenderingRegistry.registerEntityRenderingHandler(EntityPiglin.class, new PiglinRenderer("piglin_adult", "piglin_baby"));
+		RenderingRegistry.registerEntityRenderingHandler(EntityPiglinBrute.class, new PiglinRenderer("piglin_brute", null));
+		if (ConfigEntities.enableZombifiedPiglinLook) {
+			RenderingRegistry.registerEntityRenderingHandler(EntityPigZombie.class, new PiglinRenderer("zombified_piglin_adult", "zombified_piglin_baby"));
+		}
+		RenderingRegistry.registerEntityRenderingHandler(EntityCamel.class, new CamelRenderer());
+		RenderingRegistry.registerEntityRenderingHandler(EntityCamelHusk.class, new CamelHuskRenderer());
+		if (ConfigEntities.enableCamels) {
+			CamelRidingHandler ridingHandler = new CamelRidingHandler();
+			MinecraftForge.EVENT_BUS.register(ridingHandler);
+			FMLCommonHandler.instance().bus().register(ridingHandler);
+		}
 		RenderingRegistry.registerEntityRenderingHandler(EntityHappyGhast.class, new HappyGhastRenderer());
 		RenderingRegistry.registerEntityRenderingHandler(EntityCreaking.class, new CreakingRenderer());
+		RenderingRegistry.registerEntityRenderingHandler(EntitySpectralArrow.class, new SpectralArrowRenderer());
+		RenderingRegistry.registerEntityRenderingHandler(EntityCrossbowArrow.class, new SpectralArrowRenderer());
+		RenderingRegistry.registerEntityRenderingHandler(EntityThrownTrident.class, new TridentRenderer());
+		RenderingRegistry.registerEntityRenderingHandler(EntityPhantom.class, new PhantomRenderer());
+		RenderingRegistry.registerEntityRenderingHandler(EntityWarden.class, new WardenRenderer());
+		RenderingRegistry.registerEntityRenderingHandler(EntityBreeze.class, new BreezeRenderer());
+		RenderingRegistry.registerEntityRenderingHandler(EntityOminousItemSpawner.class, new OminousItemSpawnerRenderer());
+		RenderingRegistry.registerEntityRenderingHandler(EntityWindCharge.class, new WindChargeRenderer());
+		RenderingRegistry.registerEntityRenderingHandler(EntityBreezeWindCharge.class, new WindChargeRenderer());
+		RenderingRegistry.registerEntityRenderingHandler(EntityVindicator.class, new IllagerRenderer<EntityVindicator>("vindicator"));
+		RenderingRegistry.registerEntityRenderingHandler(EntityPillager.class, new IllagerRenderer<EntityPillager>("pillager"));
+		RenderingRegistry.registerEntityRenderingHandler(EntityRavager.class, new RavagerRenderer());
+		RenderingRegistry.registerEntityRenderingHandler(EntityVex.class, new VexRenderer());
+		RenderingRegistry.registerEntityRenderingHandler(EntityEvoker.class, new IllagerRenderer<EntityEvoker>("evoker"));
+		RenderingRegistry.registerEntityRenderingHandler(EntityEvokerFangs.class, new EvokerFangsRenderer());
+		RenderingRegistry.registerEntityRenderingHandler(EntityIllusioner.class, new IllusionerRenderer());
+		RenderingRegistry.registerEntityRenderingHandler(EntityParched.class, new ParchedRenderer());
+		RenderingRegistry.registerEntityRenderingHandler(EntityBogged.class, new BoggedRenderer());
+		RenderingRegistry.registerEntityRenderingHandler(EntityDrowned.class, new DrownedRenderer());
+		RenderingRegistry.registerEntityRenderingHandler(EntityFrostbite.class, new FrostbiteRenderer());
+		RenderingRegistry.registerEntityRenderingHandler(EntitySulfurCube.class, new SulfurCubeRenderer());
+		if (ConfigEntities.enableFrostbites) {
+			RenderingRegistry.registerEntityRenderingHandler(EntityIceBall.class, new RenderSnowball(ModItems.ICE_BALL.get()));
+		}
+		if (ConfigEntities.enableDrowned || ConfigEntities.enableFrostbites) {
+			MinecraftForge.EVENT_BUS.register(new DrowningZombieShaker());
+		}
 
-		RenderingRegistry.registerEntityRenderingHandler(EntityPig.class, new TechnobladeCrownRenderer());
+		if (ConfigEntities.enableNautilus) {
+			MinecraftForge.EVENT_BUS.register(NautilusDashBar.INSTANCE);
+		}
+
+		RenderingRegistry.registerEntityRenderingHandler(EntityGuardian.class, new GuardianRenderer());
+		RenderingRegistry.registerEntityRenderingHandler(EntityElderGuardian.class, new ElderGuardianRenderer());
+		RenderingRegistry.registerEntityRenderingHandler(EntityPig.class, ConfigEntities.enablePigVariants ? new PigVariantRenderer() : new TechnobladeCrownRenderer());
+		RenderingRegistry.registerEntityRenderingHandler(EntityDragonFireball.class, new DragonFireballRenderer());
+		RenderingRegistry.registerEntityRenderingHandler(EntityDragonBreath.class, new LingeringEffectRenderer());
+		if (ConfigEntities.enableWolfVariants) {
+			RenderingRegistry.registerEntityRenderingHandler(EntityWolf.class, new WolfVariantRenderer());
+		}
+		if (ConfigEntities.enableCowVariants) {
+			RenderingRegistry.registerEntityRenderingHandler(EntityCow.class, new CowVariantRenderer());
+		}
+		if (ConfigEntities.enableChickenVariants) {
+			RenderingRegistry.registerEntityRenderingHandler(EntityChicken.class, new ChickenVariantRenderer());
+			RenderingRegistry.registerEntityRenderingHandler(EntityVariantEgg.class, new VariantEggRenderer());
+		}
+
+		RenderingRegistry.registerEntityRenderingHandler(EntityBlockDisplay.class, new BlockDisplayRenderer());
+		RenderingRegistry.registerEntityRenderingHandler(EntityItemDisplay.class, new ItemDisplayEntityRenderer());
+		RenderingRegistry.registerEntityRenderingHandler(EntityTextDisplay.class, new TextDisplayRenderer());
+		RenderingRegistry.registerEntityRenderingHandler(EntityInteraction.class, new InvisibleRenderer());
+		RenderingRegistry.registerEntityRenderingHandler(EntityMannequin.class, new MannequinRenderer());
 
 		RenderingRegistry.registerEntityRenderingHandler(EntityFallingDripstone.class, new FallingDripstoneRenderer());
 

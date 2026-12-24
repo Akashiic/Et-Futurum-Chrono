@@ -88,7 +88,7 @@ public class BlockSeagrass extends BlockWaterPlant implements IGrowable, ISheara
 	/**
 	 * There are no warm oceans in this version, but other mods can add them.
 	 */
-	private static boolean isWarmOcean(BiomeGenBase biome) {
+	public static boolean isWarmOcean(BiomeGenBase biome) {
 		return BiomeDictionary.isBiomeOfType(biome, BiomeDictionary.Type.OCEAN) && BiomeDictionary.isBiomeOfType(biome, BiomeDictionary.Type.HOT);
 	}
 

@@ -269,6 +269,16 @@
 			{"name": "minecraft_26.4.1:mob/evocation_illager/cast2", "volume": 0.6, "pitch": 1.8}
 		]
 	},
+	"entity.parrot.imitate.frostbite": {
+		"category": "neutral",
+		"replace": true,
+		"sounds": [
+			{"name": "minecraft_26.4.1:mob/frostbite/ambient1", "volume": 0.7, "pitch": 1.8},
+			{"name": "minecraft_26.4.1:mob/frostbite/ambient2", "volume": 0.7, "pitch": 1.8},
+			{"name": "minecraft_26.4.1:mob/frostbite/ambient3", "volume": 0.7, "pitch": 1.8},
+			{"name": "minecraft_26.4.1:mob/frostbite/ambient4", "volume": 0.7, "pitch": 1.8}
+		]
+	},
 	"entity.parrot.imitate.ghast": {
 		"category": "neutral",
 		"replace": true,

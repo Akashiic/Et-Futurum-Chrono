@@ -15,6 +15,8 @@ public class AnimatedPart extends ModelRenderer {
 	private static final float DEGREES = 180F / (float) Math.PI;
 
 	public float scaleX = 1, scaleY = 1, scaleZ = 1;
+	/** Only draws the children, not its own boxes. */
+	public boolean skipDraw;
 
 	private final ModelBase model;
 	private final Map<String, AnimatedPart> parts;
@@ -45,7 +47,11 @@ public class AnimatedPart extends ModelRenderer {
 	}
 
 	public AnimatedPart child(String name, float x, float y, float z, float angleX) {
-		AnimatedPart part = new AnimatedPart(model, parts, x, y, z, angleX, 0, 0);
+		return child(name, x, y, z, angleX, 0, 0);
+	}
+
+	public AnimatedPart child(String name, float x, float y, float z, float angleX, float angleY, float angleZ) {
+		AnimatedPart part = new AnimatedPart(model, parts, x, y, z, angleX, angleY, angleZ);
 		addChild(part);
 		parts.put(name, part);
 		return part;
@@ -57,6 +63,16 @@ public class AnimatedPart extends ModelRenderer {
 
 	public AnimatedPart box(int u, int v, float x, float y, float z, int width, int height, int depth, float grow) {
 		setTextureOffset(u, v).addBox(x, y, z, width, height, depth, grow);
+		return this;
+	}
+
+	/**
+	 * Adds a box whose texture is flipped.
+	 */
+	public AnimatedPart mirroredBox(int u, int v, float x, float y, float z, int width, int height, int depth, float grow) {
+		mirror = true;
+		box(u, v, x, y, z, width, height, depth, grow);
+		mirror = false;
 		return this;
 	}
 
@@ -89,7 +105,7 @@ public class AnimatedPart extends ModelRenderer {
 
 	@Override
 	public void render(float scale) {
-		if (isHidden || !showModel || scaleX == 0 || scaleY == 0 || scaleZ == 0) {
+		if (isHidden || !showModel || skipDraw && childModels == null || scaleX == 0 || scaleY == 0 || scaleZ == 0) {
 			return;
 		}
 		float x = rotationPointX;
@@ -115,7 +131,13 @@ public class AnimatedPart extends ModelRenderer {
 		// The transform is already applied, super only has to draw the boxes and the children.
 		setRotationPoint(0, 0, 0);
 		rotateAngleX = rotateAngleY = rotateAngleZ = 0;
-		super.render(scale);
+		if (skipDraw) {
+			for (Object child : childModels) {
+				((ModelRenderer) child).render(scale);
+			}
+		} else {
+			super.render(scale);
+		}
 		setRotationPoint(x, y, z);
 		rotateAngleX = angleX;
 		rotateAngleY = angleY;

@@ -4,6 +4,7 @@ import ganymedes01.etfuturum.client.model.AnimatedModel;
 import net.minecraft.client.renderer.entity.RenderLiving;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLiving;
+import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.util.ResourceLocation;
 
 /**
@@ -30,9 +31,30 @@ public abstract class AnimatedMobRenderer<T extends EntityLiving> extends Render
 
 	protected abstract ResourceLocation getMobTexture(T entity);
 
+	protected AnimatedModel<T> getModel(T entity) {
+		return entity.isChild() ? babyModel : adultModel;
+	}
+
+	/**
+	 * @return If it shivers, like zombies that turn into villagers
+	 */
+	protected boolean isShaking(T entity) {
+		return false;
+	}
+
 	@Override
+	@SuppressWarnings("unchecked")
+	protected void rotateCorpse(EntityLivingBase entity, float age, float yaw, float partialTicks) {
+		if (isShaking((T) entity)) {
+			yaw += (float) (Math.cos(entity.ticksExisted * 3.25D) * Math.PI * 0.4D);
+		}
+		super.rotateCorpse(entity, age, yaw, partialTicks);
+	}
+
+	@Override
+	@SuppressWarnings("unchecked")
 	public void doRender(EntityLiving entity, double x, double y, double z, float yaw, float partialTicks) {
-		mainModel = entity.isChild() ? babyModel : adultModel;
+		mainModel = getModel((T) entity);
 		super.doRender(entity, x, y, z, yaw, partialTicks);
 	}
 

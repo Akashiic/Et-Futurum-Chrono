@@ -6,11 +6,14 @@ import ganymedes01.etfuturum.ModItems;
 import ganymedes01.etfuturum.client.model.quad.FurnitureModels;
 import ganymedes01.etfuturum.client.model.quad.QuadModel;
 import ganymedes01.etfuturum.client.sound.ModSounds;
+import ganymedes01.etfuturum.entities.EntityFrostbite;
+import ganymedes01.etfuturum.entities.EntityPolarBear;
+import ganymedes01.etfuturum.entities.EntitySulfurCube;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
-import net.minecraft.entity.boss.EntityWither;
+import net.minecraft.entity.EnumCreatureAttribute;
 import net.minecraft.entity.item.EntityFallingBlock;
 import net.minecraft.entity.monster.EntityBlaze;
 import net.minecraft.entity.monster.EntityMagmaCube;
@@ -49,6 +52,8 @@ public class BlockPowderSnow extends BlockQuadModel {
 	private static final float[][] LANDING_BOXES = {{0, 0, 0, 16, 14.4F, 16}};
 	private static final String FROZEN_TICKS_TAG = "etfuturum_frozen_ticks";
 	private static final String LAST_FROZEN_TAG = "etfuturum_last_frozen";
+	private static final String LAST_INSIDE_TAG = "etfuturum_last_in_powder_snow";
+	private static final float EFFECT_DAMAGE = 1.5F;
 	public static final DamageSource FREEZE = new DamageSource("etfuturum.freeze").setDamageBypassesArmor();
 	/** One for each combination of sides that are visible, with a bit for each {@link ForgeDirection}. */
 	private static final QuadModel[] MODELS = createModels();
@@ -100,25 +105,73 @@ public class BlockPowderSnow extends BlockQuadModel {
 		return (int) Math.max(data.getInteger(FROZEN_TICKS_TAG) - THAW_SPEED * elapsed, 0);
 	}
 
-	private static boolean canFreeze(EntityLivingBase entity) {
-		if (entity instanceof EntitySnowman || entity instanceof EntityWither || entity instanceof EntityPlayer player && player.capabilities.isCreativeMode) {
+	public static boolean canFreeze(EntityLivingBase entity) {
+		if (entity instanceof EntitySnowman || entity instanceof EntityPolarBear || entity.getCreatureAttribute() == EnumCreatureAttribute.UNDEAD || entity instanceof EntityPlayer player && player.capabilities.isCreativeMode) {
 			return false;
 		}
+		if (entity instanceof EntitySulfurCube cube && cube.hasBlock()) {
+			return false;
+		}
+		return !hasWarmArmor(entity);
+	}
+
+	public static boolean hasWarmArmor(EntityLivingBase entity) {
 		for (int slot = 1; slot <= 4; slot++) {
 			ItemStack armor = entity.getEquipmentInSlot(slot);
 			if (armor != null && armor.getItem() instanceof ItemArmor itemArmor && itemArmor.getArmorMaterial() == ItemArmor.ArmorMaterial.CLOTH) {
-				return false;
+				return true;
 			}
 		}
-		return true;
+		return false;
+	}
+
+	/**
+	 * @return If it touched powder snow in this tick or in the one before, no matter if it can freeze
+	 */
+	public static boolean isInside(Entity entity) {
+		NBTTagCompound data = entity.getEntityData();
+		return data.hasKey(LAST_INSIDE_TAG) && entity.worldObj.getTotalWorldTime() - data.getLong(LAST_INSIDE_TAG) <= 1;
 	}
 
 	private static boolean canWalkOn(Entity entity) {
 		if (!(entity instanceof EntityLivingBase living)) {
 			return false;
 		}
+		if (entity instanceof EntityFrostbite) {
+			return true;
+		}
 		ItemStack boots = living.getEquipmentInSlot(1);
 		return boots != null && boots.getItem() == Items.leather_boots;
+	}
+
+	/**
+	 * Lets the entity freeze by one more tick, without powder snow.
+	 */
+	public static void freezeByEffect(EntityLivingBase entity) {
+		if (!entity.isBurning() && canFreeze(entity)) {
+			freeze(entity, true, EFFECT_DAMAGE);
+		}
+	}
+
+	/**
+	 * Counts only once in each tick.
+	 *
+	 * @param freezes If false, it thaws at once
+	 */
+	private static void freeze(Entity entity, boolean freezes, float damage) {
+		NBTTagCompound data = entity.getEntityData();
+		long time = entity.worldObj.getTotalWorldTime();
+		long lastTime = data.getLong(LAST_FROZEN_TAG);
+		if (time == lastTime) {
+			return;
+		}
+		int added = time > lastTime && time - lastTime <= MAX_DELAY ? (int) (time - lastTime) : 1;
+		int ticks = freezes ? Math.min(getFrozenTicks(entity) + added, TICKS_TO_FREEZE) : 0;
+		data.setInteger(FROZEN_TICKS_TAG, ticks);
+		data.setLong(LAST_FROZEN_TAG, time);
+		if (ticks >= TICKS_TO_FREEZE && !entity.worldObj.isRemote && time / DAMAGE_INTERVAL != lastTime / DAMAGE_INTERVAL) {
+			entity.attackEntityFrom(FREEZE, entity instanceof EntityBlaze || entity instanceof EntityMagmaCube ? damage * 5 : damage);
+		}
 	}
 
 	private boolean areFeetInside(World world, Entity entity) {
@@ -136,18 +189,14 @@ public class BlockPowderSnow extends BlockQuadModel {
 		if (entity instanceof EntityPlayer player && player.capabilities.isFlying) {
 			return;
 		}
-		NBTTagCompound data = entity.getEntityData();
-		long time = world.getTotalWorldTime();
-		long lastTime = data.getLong(LAST_FROZEN_TAG);
-		boolean freezes = entity instanceof EntityLivingBase living && canFreeze(living);
-		if (time != lastTime) { //It is called for each block the entity touches
-			int added = time > lastTime && time - lastTime <= MAX_DELAY ? (int) (time - lastTime) : 1;
-			int ticks = freezes ? Math.min(getFrozenTicks(entity) + added, TICKS_TO_FREEZE) : 0;
-			data.setInteger(FROZEN_TICKS_TAG, ticks);
-			data.setLong(LAST_FROZEN_TAG, time);
-			if (ticks >= TICKS_TO_FREEZE && !world.isRemote && time / DAMAGE_INTERVAL != lastTime / DAMAGE_INTERVAL) {
-				entity.attackEntityFrom(FREEZE, entity instanceof EntityBlaze || entity instanceof EntityMagmaCube ? 5 : 1);
+		entity.getEntityData().setLong(LAST_INSIDE_TAG, world.getTotalWorldTime());
+		freeze(entity, entity instanceof EntityLivingBase living && canFreeze(living), 1);
+		if (entity instanceof EntityFrostbite frostbite) {
+			entity.fallDistance = 0;
+			if (entity.isCollidedHorizontally || frostbite.isJumping) {
+				entity.motionY = CLIMB_SPEED;
 			}
+			return;
 		}
 		if (!(entity instanceof EntityLivingBase) || areFeetInside(world, entity)) {
 			entity.fallDistance = 0;

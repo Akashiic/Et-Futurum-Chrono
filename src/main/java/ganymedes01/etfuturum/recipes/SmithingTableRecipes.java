@@ -2,6 +2,7 @@ package ganymedes01.etfuturum.recipes;
 
 import ganymedes01.etfuturum.ModItems;
 import ganymedes01.etfuturum.configuration.configs.ConfigBlocksItems;
+import ganymedes01.etfuturum.items.ItemNautilusArmor;
 import net.minecraft.block.Block;
 import net.minecraft.init.Items;
 import net.minecraft.inventory.InventoryCrafting;
@@ -36,6 +37,10 @@ public class SmithingTableRecipes {
 			SmithingTableRecipes.getInstance().addRecipe(new ItemStack(ModItems.NETHERITE_CHESTPLATE.get()), "ingotNetherite", new ItemStack(Items.diamond_chestplate, 1, OreDictionary.WILDCARD_VALUE));
 			SmithingTableRecipes.getInstance().addRecipe(new ItemStack(ModItems.NETHERITE_LEGGINGS.get()), "ingotNetherite", new ItemStack(Items.diamond_leggings, 1, OreDictionary.WILDCARD_VALUE));
 			SmithingTableRecipes.getInstance().addRecipe(new ItemStack(ModItems.NETHERITE_BOOTS.get()), "ingotNetherite", new ItemStack(Items.diamond_boots, 1, OreDictionary.WILDCARD_VALUE));
+
+			if (ModItems.NAUTILUS_ARMOR.isEnabled()) {
+				SmithingTableRecipes.getInstance().addRecipe(ModItems.NAUTILUS_ARMOR.newItemStack(1, ItemNautilusArmor.Tier.NETHERITE.ordinal()), "ingotNetherite", ModItems.NAUTILUS_ARMOR.newItemStack(1, ItemNautilusArmor.Tier.DIAMOND.ordinal()));
+			}
 		}
 	}
 

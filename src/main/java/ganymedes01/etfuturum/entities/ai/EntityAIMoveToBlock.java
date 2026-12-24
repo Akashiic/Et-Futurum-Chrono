@@ -15,12 +15,18 @@ public abstract class EntityAIMoveToBlock extends EntityAIBase {
 	protected BlockPos destinationBlock;
 	private boolean isAboveDestination;
 	private final int searchLength;
+	private final int searchHeight;
 
 	public EntityAIMoveToBlock(EntityCreature creature, double speedIn, int length) {
+		this(creature, speedIn, length, 1);
+	}
+
+	public EntityAIMoveToBlock(EntityCreature creature, double speedIn, int length, int height) {
 		destinationBlock = BlockPos.ORIGIN;
 		theEntity = creature;
 		movementSpeed = speedIn;
 		searchLength = length;
+		searchHeight = height;
 		setMutexBits(5);
 	}
 
@@ -52,7 +58,7 @@ public abstract class EntityAIMoveToBlock extends EntityAIBase {
 
 	@Override
 	public void updateTask() {
-		if (theEntity.getDistanceSq(destinationBlock.up().getX(), destinationBlock.up().getY(), destinationBlock.up().getZ()) > 1.0D) {
+		if (!isAtDestination()) {
 			isAboveDestination = false;
 			timeoutCounter++;
 
@@ -64,6 +70,10 @@ public abstract class EntityAIMoveToBlock extends EntityAIBase {
 		}
 	}
 
+	protected boolean isAtDestination() {
+		return theEntity.getDistanceSq(destinationBlock.up().getX(), destinationBlock.up().getY(), destinationBlock.up().getZ()) <= 1.0D;
+	}
+
 	protected boolean getIsAboveDestination() {
 		return isAboveDestination;
 	}
@@ -72,7 +82,7 @@ public abstract class EntityAIMoveToBlock extends EntityAIBase {
 		int i = searchLength;
 		BlockPos blockpos = new BlockPos(theEntity);
 
-		for (int j = 0; j <= 1; j = j > 0 ? -j : 1 - j)
+		for (int j = 0; j <= searchHeight; j = j > 0 ? -j : 1 - j)
 			for (int k = 0; k < i; ++k)
 				for (int l = 0; l <= k; l = l > 0 ? -l : 1 - l)
 					for (int i1 = l < k && l > -k ? k : 0; i1 <= k; i1 = i1 > 0 ? -i1 : 1 - i1) {

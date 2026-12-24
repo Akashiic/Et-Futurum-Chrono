@@ -1,8 +1,11 @@
 package ganymedes01.etfuturum.entities.ai;
 
+import ganymedes01.etfuturum.compat.CompatBelowCore;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.EntityCreature;
+import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.util.DamageSource;
 import net.minecraft.util.MathHelper;
 import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
@@ -26,8 +29,27 @@ public final class AquaticMovement {
 	 * The vanilla check leaves out the upper and lower 0.4 blocks of an entity, so flat mobs would often not be in the water. The mobs that use
 	 * this can't be pushed by water.
 	 */
-	public static boolean isTouchingWater(EntityLivingBase entity) {
+	public static boolean isTouchingWater(Entity entity) {
 		return entity.worldObj.isAABBInMaterial(entity.boundingBox.contract(0.001D, 0.001D, 0.001D), Material.water);
+	}
+
+	/**
+	 * Does what a mob needs when it falls into water, if it doesn't use the vanilla check.
+	 */
+	public static void splash(EntityLivingBase entity, String sound) {
+		Random random = entity.getRNG();
+		double speed = Math.sqrt((entity.motionX * entity.motionX + entity.motionZ * entity.motionZ) * 0.2D + entity.motionY * entity.motionY);
+		entity.playSound(sound, (float) Math.min(speed * 0.2D, 1), 1 + (random.nextFloat() - random.nextFloat()) * 0.4F);
+		if (!entity.worldObj.isRemote) {
+			return;
+		}
+		double surface = MathHelper.floor_double(entity.boundingBox.minY) + 1;
+		for (int i = 0; i < 1 + entity.width * 20; i++) {
+			entity.worldObj.spawnParticle("bubble", entity.posX + (random.nextDouble() * 2 - 1) * entity.width, surface, entity.posZ + (random.nextDouble() * 2 - 1) * entity.width,
+					entity.motionX, entity.motionY - random.nextFloat() * 0.2F, entity.motionZ);
+			entity.worldObj.spawnParticle("splash", entity.posX + (random.nextDouble() * 2 - 1) * entity.width, surface, entity.posZ + (random.nextDouble() * 2 - 1) * entity.width,
+					entity.motionX, entity.motionY, entity.motionZ);
+		}
 	}
 
 	/**
@@ -44,6 +66,43 @@ public final class AquaticMovement {
 			entity.motionY = CLIMB_OUT_SPEED;
 		}
 		updateLimbs(entity, 4);
+	}
+
+	/**
+	 * Lets a mob that lies on land jump around. Call it on the server before the mob moves.
+	 *
+	 * @return If it has jumped
+	 */
+	public static boolean flop(EntityLivingBase entity) {
+		if (entity.isInWater() || !entity.onGround || !entity.isCollidedVertically) {
+			return false;
+		}
+		Random random = entity.getRNG();
+		entity.motionX += (random.nextFloat() * 2 - 1) * 0.05F;
+		entity.motionY += 0.4D;
+		entity.motionZ += (random.nextFloat() * 2 - 1) * 0.05F;
+		entity.onGround = false;
+		entity.isAirBorne = true;
+		return true;
+	}
+
+	/**
+	 * Lets a mob that breathes water lose its air on land. Call it after onEntityUpdate, which fills it up again.
+	 *
+	 * @param air    How much air it had before
+	 * @param isWet  If the mob gets its air back
+	 * @param damage What hurts the mob once it has no air left
+	 */
+	public static void updateAir(EntityLivingBase entity, int air, int fullAir, boolean isWet, DamageSource damage) {
+		if (!entity.isEntityAlive() || isWet) {
+			entity.setAir(fullAir);
+			return;
+		}
+		entity.setAir(--air);
+		if (air <= -20) {
+			entity.setAir(0);
+			entity.attackEntityFrom(damage, 2);
+		}
 	}
 
 	/**
@@ -66,6 +125,7 @@ public final class AquaticMovement {
 	 */
 	public static Vec3 findTarget(EntityCreature entity, int range, int height, Vec3 towards, double maxAngle, Predicate<Vec3> condition) {
 		Random random = entity.getRNG();
+		int minY = CompatBelowCore.getMinY(entity.worldObj);
 		Vec3 best = null;
 		float bestWeight = Float.NEGATIVE_INFINITY;
 		for (int i = 0; i < TARGET_TRIES; i++) {
@@ -75,7 +135,7 @@ public final class AquaticMovement {
 			int x = MathHelper.floor_double(entity.posX + Math.cos(angle) * distance);
 			int y = MathHelper.floor_double(entity.boundingBox.minY) + random.nextInt(2 * height + 1) - height;
 			int z = MathHelper.floor_double(entity.posZ + Math.sin(angle) * distance);
-			if (y < 1 || !entity.worldObj.blockExists(x, y, z)) {
+			if (y <= minY || !entity.worldObj.blockExists(x, y, z)) {
 				continue;
 			}
 			Vec3 target = Vec3.createVectorHelper(x + 0.5D, y, z + 0.5D);
@@ -100,6 +160,25 @@ public final class AquaticMovement {
 		}
 		return world.getBlock(x, y, z).getBlocksMovement(world, x, y, z) && !world.getBlock(x, y, z).getMaterial().isLiquid()
 				&& world.getBlock(x, y - 1, z).getMaterial().isSolid();
+	}
+
+	/**
+	 * @return If the block is air, with solid ground at most that many blocks below
+	 */
+	public static boolean isAboveGround(World world, Vec3 target, int maxHeight) {
+		int x = MathHelper.floor_double(target.xCoord);
+		int y = MathHelper.floor_double(target.yCoord);
+		int z = MathHelper.floor_double(target.zCoord);
+		if (!world.isAirBlock(x, y, z)) {
+			return false;
+		}
+		for (int i = 1; i <= maxHeight; i++) {
+			Material material = world.getBlock(x, y - i, z).getMaterial();
+			if (material != Material.air) {
+				return material.isSolid();
+			}
+		}
+		return false;
 	}
 
 	public static boolean isWater(World world, Vec3 target) {

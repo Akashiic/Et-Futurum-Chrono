@@ -46,6 +46,7 @@ public enum ModsList {
 	BACKHAND("backhand"),
 	LIQUIDLOGGED("liquidlogged"),
 	NEOSTATES("neostates"),
+	BELOW_CORE("akashicbellow"),
 	DASHBOARD("dashboard"),
 
 	NOTFINE("notfine"),

@@ -37,6 +37,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.Random;
+import java.util.TreeMap;
 import java.util.UUID;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
@@ -198,6 +199,35 @@ public class Utils {
 		}
 
 		return raytraceresult;
+	}
+
+	/**
+	 * @return every entity that the given one flies through in this tick, up to the first block in its way, nearest first
+	 */
+	@SuppressWarnings("unchecked")
+	public static List<Entity> getEntitiesInPath(Entity mover, double grow, Predicate<Entity> filter) {
+		Vec3 start = Vec3.createVectorHelper(mover.posX, mover.posY, mover.posZ);
+		Vec3 end = start.addVector(mover.motionX, mover.motionY, mover.motionZ);
+		MovingObjectPosition block = mover.worldObj.func_147447_a/*rayTraceBlocks*/(Vec3.createVectorHelper(start.xCoord, start.yCoord, start.zCoord), Vec3.createVectorHelper(end.xCoord, end.yCoord, end.zCoord), false, true, false);
+		if (block != null) {
+			end = block.hitVec;
+		}
+		TreeMap<Double, Entity> found = new TreeMap<>();
+		for (Entity entity : (List<Entity>) mover.worldObj.getEntitiesWithinAABBExcludingEntity(mover, mover.boundingBox.addCoord(mover.motionX, mover.motionY, mover.motionZ).expand(1, 1, 1))) {
+			if (!entity.canBeCollidedWith() || !filter.test(entity)) {
+				continue;
+			}
+			AxisAlignedBB box = entity.boundingBox.expand(grow, grow, grow);
+			MovingObjectPosition hit = box.calculateIntercept(start, end);
+			if (hit != null || box.isVecInside(start)) {
+				double distance = hit == null ? 0 : start.squareDistanceTo(hit.hitVec);
+				while (found.containsKey(distance)) {
+					distance = Math.nextUp(distance);
+				}
+				found.put(distance, entity);
+			}
+		}
+		return new ArrayList<>(found.values());
 	}
 
 	public static void rotateTowardsMovement(Entity p_188803_0_, float p_188803_1_) {

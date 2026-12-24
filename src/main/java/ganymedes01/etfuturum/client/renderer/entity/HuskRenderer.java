@@ -9,27 +9,38 @@ import net.minecraft.util.ResourceLocation;
 import org.lwjgl.opengl.GL11;
 
 public class HuskRenderer extends RenderBiped {
-	public static final ResourceLocation texture;
-	private final float scale;
+
+	private static final ResourceLocation TEXTURE = new ResourceLocation("textures/entity/husk.png");
+	private static final float SCALE = 1.0625F;
 
 	public HuskRenderer() {
-		super(new ModelZombie(), 0.4f);
-		this.scale = 1.1f;
+		super(new ModelZombie(), 0.5F);
+	}
+
+	/**
+	 * Creates the armor, which has to raise its arms too.
+	 */
+	@Override
+	protected void func_82421_b() {
+		field_82423_g = new ModelZombie(1, true);
+		field_82425_h = new ModelZombie(0.5F, true);
 	}
 
 	@Override
-	protected void preRenderCallback(EntityLivingBase par1EntityLiving, float par2) {
-		if ((par1EntityLiving instanceof EntityHusk)) {
-			GL11.glScalef(this.scale, this.scale, this.scale);
+	protected void preRenderCallback(EntityLivingBase entity, float partialTicks) {
+		GL11.glScalef(SCALE, SCALE, SCALE);
+	}
+
+	@Override
+	protected void rotateCorpse(EntityLivingBase entity, float age, float yaw, float partialTicks) {
+		if (((EntityHusk) entity).isTurningIntoZombie()) {
+			yaw += (float) (Math.cos(entity.ticksExisted * 3.25D) * Math.PI * 0.4D);
 		}
+		super.rotateCorpse(entity, age, yaw, partialTicks);
 	}
 
 	@Override
-	protected ResourceLocation getEntityTexture(final Entity p_110775_1_) {
-		return texture;
-	}
-
-	static {
-		texture = new ResourceLocation("textures/entity/zombie/husk.png");
+	protected ResourceLocation getEntityTexture(Entity entity) {
+		return TEXTURE;
 	}
 }

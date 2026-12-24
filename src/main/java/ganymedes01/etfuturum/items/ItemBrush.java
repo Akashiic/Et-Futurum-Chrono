@@ -1,10 +1,14 @@
 package ganymedes01.etfuturum.items;
 
 import ganymedes01.etfuturum.blocks.BlockSuspicious;
+import ganymedes01.etfuturum.configuration.configs.ConfigBlocksItems;
+import ganymedes01.etfuturum.configuration.configs.ConfigEntities;
+import ganymedes01.etfuturum.dispenser.DispenserBehaviourBrush;
 import ganymedes01.etfuturum.lib.Reference;
 import ganymedes01.etfuturum.vibration.VibrationEvent;
 import ganymedes01.etfuturum.vibration.VibrationManager;
 import net.minecraft.block.Block;
+import net.minecraft.block.BlockDispenser;
 import net.minecraft.block.BlockGravel;
 import net.minecraft.block.BlockSand;
 import net.minecraft.entity.player.EntityPlayer;
@@ -30,6 +34,9 @@ public class ItemBrush extends BaseItem {
 		super("brush");
 		setMaxStackSize(1);
 		setMaxDamage(DURABILITY);
+		if (ConfigBlocksItems.enableSuspiciousBlocks && ConfigEntities.enableArmadillos) {
+			BlockDispenser.dispenseBehaviorRegistry.putObject(this, new DispenserBehaviourBrush());
+		}
 	}
 
 	private MovingObjectPosition getTarget(World world, EntityPlayer player) {
