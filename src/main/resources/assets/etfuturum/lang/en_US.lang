@@ -3272,6 +3272,7 @@ entity.etfuturum.ominous_item_spawner.name=Ominous Item Spawner
 entity.etfuturum.block_display.name=Block Display
 entity.etfuturum.item_display.name=Item Display
 entity.etfuturum.text_display.name=Text Display
+entity.etfuturum.interaction.name=Interaction
 subtitle.block.trial_spawner.about_to_spawn_item=Ominous item prepares
 subtitle.block.trial_spawner.spawn_item=Ominous item drops
 subtitle.block.trial_spawner.spawn_item_begin=Ominous item appears

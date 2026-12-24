@@ -201,6 +201,10 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("cats.MixinEntityOcelot");
 		}
 
+		if (ConfigEntities.enableInteractionEntities) {
+			mixins.add("interactions.MixinNetHandlerPlayServer");
+		}
+
 		if (ConfigEntities.enableBabySquids) {
 			mixins.add("babysquids.MixinEntitySquid");
 		}

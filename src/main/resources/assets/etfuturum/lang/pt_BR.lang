@@ -1803,6 +1803,7 @@ entity.etfuturum.ominous_item_spawner.name=Gerador de Itens Sombrios
 entity.etfuturum.block_display.name=Display de Bloco
 entity.etfuturum.item_display.name=Display de Item
 entity.etfuturum.text_display.name=Display de Texto
+entity.etfuturum.interaction.name=Interação
 subtitle.block.trial_spawner.about_to_spawn_item=Item sombrio se prepara
 subtitle.block.trial_spawner.spawn_item=Item sombrio largado
 subtitle.block.trial_spawner.spawn_item_begin=Item sombrio aparece
