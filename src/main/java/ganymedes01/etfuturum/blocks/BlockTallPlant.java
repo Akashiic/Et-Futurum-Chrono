@@ -3,12 +3,12 @@ package ganymedes01.etfuturum.blocks;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import ganymedes01.etfuturum.EtFuturum;
+import ganymedes01.etfuturum.compat.CompatWater;
 import ganymedes01.etfuturum.core.utils.Utils;
 import ganymedes01.etfuturum.lib.RenderIDs;
 import net.minecraft.block.BlockBush;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.init.Blocks;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.IIcon;
@@ -83,10 +83,10 @@ public abstract class BlockTallPlant extends BlockBush implements IQuadModelBloc
 			if (!isUpper(meta)) {
 				dropBlockAsItem(world, x, y, z, meta, 0);
 				if (world.getBlock(x, y + 1, z) == this) {
-					world.setBlock(x, y + 1, z, Blocks.air, 0, 2);
+					world.setBlock(x, y + 1, z, CompatWater.getBlockLeftBehind(world, x, y + 1, z), 0, 2);
 				}
 			}
-			world.setBlock(x, y, z, Blocks.air, 0, 2);
+			world.setBlock(x, y, z, CompatWater.getBlockLeftBehind(world, x, y, z), 0, 2);
 		}
 	}
 
@@ -111,7 +111,7 @@ public abstract class BlockTallPlant extends BlockBush implements IQuadModelBloc
 				}
 			}
 		} else if (player.capabilities.isCreativeMode && world.getBlock(x, y + 1, z) == this) {
-			world.setBlock(x, y + 1, z, Blocks.air, 0, 2);
+			world.setBlock(x, y + 1, z, CompatWater.getBlockLeftBehind(world, x, y + 1, z), 0, 2);
 		}
 		super.onBlockHarvested(world, x, y, z, meta, player);
 	}

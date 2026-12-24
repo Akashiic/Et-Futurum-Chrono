@@ -3,6 +3,7 @@ package ganymedes01.etfuturum.blocks;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import ganymedes01.etfuturum.EtFuturum;
+import ganymedes01.etfuturum.compat.CompatWater;
 import ganymedes01.etfuturum.core.utils.Utils;
 import ganymedes01.etfuturum.entities.EntityFallingDripstone;
 import ganymedes01.etfuturum.lib.RenderIDs;
@@ -10,7 +11,6 @@ import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.entity.Entity;
-import net.minecraft.init.Blocks;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.IIcon;
@@ -214,7 +214,7 @@ public abstract class BaseSpeleothem extends Block {
 		for (int fallY = y; isSpeleothem(world, x, fallY, z, true); fallY--) {
 			int meta = world.getBlockMetadata(x, fallY, z);
 			boolean tip = getThickness(meta) == TIP || getThickness(meta) == TIP_MERGE;
-			world.setBlock(x, fallY, z, Blocks.air, 0, 2); //The remaining blocks fall as well so they do not need an update
+			world.setBlock(x, fallY, z, CompatWater.getBlockLeftBehind(world, x, fallY, z), 0, 2); //The remaining blocks fall as well so they do not need an update
 			world.notifyBlockChange(x, fallY, z, this);
 			EntityFallingDripstone entity = new EntityFallingDripstone(world, x + 0.5D, fallY + 0.5D, z + 0.5D, this, tip ? TIP : meta);
 			if (tip) {
