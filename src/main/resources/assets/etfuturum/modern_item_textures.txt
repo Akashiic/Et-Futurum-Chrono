@@ -247,6 +247,7 @@ armadillo_spawn_egg = armadillo_spawn_egg
 bat_spawn_egg = bat_spawn_egg
 bee_spawn_egg = bee_spawn_egg
 blaze_spawn_egg = blaze_spawn_egg
+breeze_spawn_egg = breeze_spawn_egg
 cave_spider_spawn_egg = cave_spider_spawn_egg
 chicken_spawn_egg = chicken_spawn_egg
 cow_spawn_egg = cow_spawn_egg

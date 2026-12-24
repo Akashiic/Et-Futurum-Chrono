@@ -51,6 +51,7 @@ import ganymedes01.etfuturum.entities.EntityAxolotl;
 import ganymedes01.etfuturum.entities.EntityBee;
 import ganymedes01.etfuturum.entities.EntityBoostingFireworkRocket;
 import ganymedes01.etfuturum.entities.EntityBogged;
+import ganymedes01.etfuturum.entities.EntityBreeze;
 import ganymedes01.etfuturum.entities.EntityBreezeWindCharge;
 import ganymedes01.etfuturum.entities.EntityBrownMooshroom;
 import ganymedes01.etfuturum.entities.EntityCamel;
@@ -672,6 +673,7 @@ public class CommonProxy implements IGuiHandler {
 		if (ConfigEntities.enableBreezes) {
 			ModEntityList.registerEntity(EntityWindCharge.class, "wind_charge", 88, EtFuturum.instance, 64, 10, true);
 			ModEntityList.registerEntity(EntityBreezeWindCharge.class, "breeze_wind_charge", 89, EtFuturum.instance, 64, 10, true);
+			ModEntityList.registerEntity(EntityBreeze.class, "breeze", 90, EtFuturum.instance, 160, 3, true, 0xAF94DF, 0x9166DF);
 		}
 
 		if (ConfigEntities.enableEvokers) {

@@ -255,3 +255,6 @@ particles/gust_8 = particle/gust_8
 particles/gust_9 = particle/gust_9
 particles/gust_10 = particle/gust_10
 particles/gust_11 = particle/gust_11
+entity/breeze = entity/breeze/breeze
+entity/breeze_eyes = entity/breeze/breeze_eyes
+entity/breeze_wind = entity/breeze/breeze_wind

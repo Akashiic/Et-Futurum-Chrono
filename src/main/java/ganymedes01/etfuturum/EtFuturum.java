@@ -1498,7 +1498,9 @@ public class EtFuturum {
 					"entity.warden.step", "entity.warden.tendril_clicks");
 		}
 		if (ConfigEntities.enableBreezes) {
-			config.addModernSoundEvents("entity.breeze.wind_burst", "entity.wind_charge.throw");
+			config.addModernSoundEvents("entity.breeze.charge", "entity.breeze.death", "entity.breeze.deflect", "entity.breeze.hurt", "entity.breeze.idle_air", "entity.breeze.idle_ground",
+					"entity.breeze.inhale", "entity.breeze.jump", "entity.breeze.land", "entity.breeze.shoot", "entity.breeze.slide", "entity.breeze.whirl", "entity.breeze.wind_burst",
+					"entity.wind_charge.throw");
 		}
 		if (ConfigEntities.enableBreezes) {
 			config.addModernSoundEvents("entity.wind_charge.wind_burst");
