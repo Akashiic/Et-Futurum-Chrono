@@ -36,11 +36,28 @@ final class CompatNeoStates {
 		}
 	}
 
-	/**
-	 * Neo States decides by the class of a block if it can hold water, and remembers the answer in the block. There is no method to add
-	 * other blocks yet, so the answer is set before it is asked for the first time.
-	 */
 	static void init() {
+		MethodHandle register;
+		try {
+			register = MethodHandles.publicLookup().findStatic(Class.forName(API), "registerWaterHolder", MethodType.methodType(boolean.class, Block.class, int[].class));
+		} catch (ReflectiveOperationException | LinkageError e) {
+			initWithoutRegistry();
+			return;
+		}
+		CompatWater.forEachWaterloggable(block -> {
+			try {
+				boolean registered = (boolean) register.invokeExact(block, CompatWater.getClosedFaces(block));
+			} catch (Throwable t) {
+				throw new IllegalStateException(t);
+			}
+		});
+	}
+
+	/**
+	 * Before version 5 of its API, Neo States only decides by the class of a block if it can hold water, and remembers the answer in the
+	 * block. So the answer is set before it is asked for the first time.
+	 */
+	private static void initWithoutRegistry() {
 		MethodHandle setHolder;
 		try {
 			setHolder = MethodHandles.publicLookup().findVirtual(Class.forName(HOLDER_FLAG), "neostates$holder", MethodType.methodType(void.class, byte.class))
@@ -87,12 +104,15 @@ final class CompatNeoStates {
 		}
 	}
 
-	static void fillWater(World world, int x, int y, int z) {
+	/**
+	 * @return If anything has changed
+	 */
+	static boolean setWater(World world, int x, int y, int z, boolean water) {
 		if (SET_WATERLOGGED == null) {
-			return;
+			return false;
 		}
 		try {
-			boolean changed = (boolean) SET_WATERLOGGED.invokeExact(world, x, y, z, true);
+			return (boolean) SET_WATERLOGGED.invokeExact(world, x, y, z, water);
 		} catch (Throwable t) {
 			throw new IllegalStateException(t);
 		}

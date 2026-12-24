@@ -2,6 +2,7 @@ package ganymedes01.etfuturum.blocks;
 
 import ganymedes01.etfuturum.EtFuturum;
 import ganymedes01.etfuturum.ModBlocks;
+import ganymedes01.etfuturum.compat.CompatWater;
 import ganymedes01.etfuturum.core.utils.Utils;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.MapColor;
@@ -40,12 +41,17 @@ public class BlockConcretePowder extends BaseSubtypesSand {
 
 	private boolean setBlock(World world, int x, int y, int z) {
 		for (ForgeDirection dir : ForgeDirection.VALID_DIRECTIONS) {
-			if (dir != ForgeDirection.DOWN && world.getBlock(x + dir.offsetX, y + dir.offsetY, z + dir.offsetZ).getMaterial() == Material.water) {
+			if (dir != ForgeDirection.DOWN && isTouchedByWater(world, x + dir.offsetX, y + dir.offsetY, z + dir.offsetZ, dir.getOpposite())) {
 				world.setBlock(x, y, z, ModBlocks.CONCRETE.get(), world.getBlockMetadata(x, y, z), 3);
 				return true;
 			}
 		}
 		return false;
+	}
+
+	private static boolean isTouchedByWater(World world, int x, int y, int z, ForgeDirection side) {
+		Block block = world.getBlock(x, y, z);
+		return block.getMaterial() == Material.water || CompatWater.isWaterlogged(world, x, y, z) && !block.isSideSolid(world, x, y, z, side);
 	}
 
 	@Override
