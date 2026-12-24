@@ -9,6 +9,7 @@ import ganymedes01.etfuturum.ModItems;
 import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.ModItems;
 import ganymedes01.etfuturum.api.event.GlowLichenHighlightEvent;
+import ganymedes01.etfuturum.client.CamelRidingHandler;
 import ganymedes01.etfuturum.client.DarknessFog;
 import ganymedes01.etfuturum.client.DrowningZombieShaker;
 import ganymedes01.etfuturum.client.DryFoliageColors;
@@ -55,6 +56,7 @@ import ganymedes01.etfuturum.client.renderer.entity.AxolotlRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.BeeRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.BoggedRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.BrownMooshroomRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.CamelRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.ChestBoatRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.CodRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.CreakingRenderer;
@@ -152,6 +154,7 @@ import ganymedes01.etfuturum.entities.EntityBee;
 import ganymedes01.etfuturum.entities.EntityBogged;
 import ganymedes01.etfuturum.entities.EntityBreezeWindCharge;
 import ganymedes01.etfuturum.entities.EntityBrownMooshroom;
+import ganymedes01.etfuturum.entities.EntityCamel;
 import ganymedes01.etfuturum.entities.EntityCod;
 import ganymedes01.etfuturum.entities.EntityCreaking;
 import ganymedes01.etfuturum.entities.EntityDolphin;
@@ -438,6 +441,12 @@ public class ClientProxy extends CommonProxy {
 		RenderingRegistry.registerEntityRenderingHandler(EntityPiglinBrute.class, new PiglinRenderer("piglin_brute", null));
 		if (ConfigEntities.enableZombifiedPiglinLook) {
 			RenderingRegistry.registerEntityRenderingHandler(EntityPigZombie.class, new PiglinRenderer("zombified_piglin_adult", "zombified_piglin_baby"));
+		}
+		RenderingRegistry.registerEntityRenderingHandler(EntityCamel.class, new CamelRenderer());
+		if (ConfigEntities.enableCamels) {
+			CamelRidingHandler ridingHandler = new CamelRidingHandler();
+			MinecraftForge.EVENT_BUS.register(ridingHandler);
+			FMLCommonHandler.instance().bus().register(ridingHandler);
 		}
 		RenderingRegistry.registerEntityRenderingHandler(EntityHappyGhast.class, new HappyGhastRenderer());
 		RenderingRegistry.registerEntityRenderingHandler(EntityCreaking.class, new CreakingRenderer());

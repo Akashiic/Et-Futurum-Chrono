@@ -96,7 +96,7 @@ public class CatSpawner {
 	/**
 	 * Goes up and down from the height of the player, because villages are not flat.
 	 */
-	private static int findGround(World world, int x, int y, int z) {
+	static int findGround(World world, int x, int y, int z) {
 		for (int i = 0; i <= HEIGHT_RANGE * 2; i++) {
 			int height = y + (i % 2 == 0 ? i / 2 : -(i + 1) / 2);
 			if (height > 0 && World.doesBlockHaveSolidTopSurface(world, x, height - 1, z) && isFree(world, x, height, z) && isFree(world, x, height + 1, z)) {

@@ -34,7 +34,7 @@ import net.minecraftforge.common.util.ForgeDirection;
 /**
  * The babies are called ghastlings. They fly around players and adults, the adults carry up to four players if they wear a harness.
  */
-public class EntityHappyGhast extends EntityAnimal {
+public class EntityHappyGhast extends EntityAnimal implements SeatedMount {
 
 	public static final int MAX_RIDERS = 4;
 
@@ -72,7 +72,7 @@ public class EntityHappyGhast extends EntityAnimal {
 	private static final int TICKS_PER_SECOND = 20;
 
 	/** The riders behind the first one, a mob can only have one. */
-	private final EntityHappyGhastSeat[] seats = new EntityHappyGhastSeat[MAX_RIDERS];
+	private final EntityMobSeat[] seats = new EntityMobSeat[MAX_RIDERS];
 	private final FlightHelper flight;
 	private final SlowMotion slowMotion = new SlowMotion();
 	/** The riders of the last tick, by seat. */
@@ -260,7 +260,7 @@ public class EntityHappyGhast extends EntityAnimal {
 	}
 
 	private boolean isRider(Entity entity) {
-		return entity.ridingEntity == this || entity.ridingEntity instanceof EntityHappyGhastSeat seat && seat.getGhast() == this;
+		return entity.ridingEntity == this || entity.ridingEntity instanceof EntityMobSeat seat && seat.getMount() == this;
 	}
 
 	private void addRider(EntityPlayer player) {
@@ -272,7 +272,7 @@ public class EntityHappyGhast extends EntityAnimal {
 			if (slot < 0) {
 				return;
 			}
-			EntityHappyGhastSeat seat = new EntityHappyGhastSeat(worldObj, this, slot);
+			EntityMobSeat seat = new EntityMobSeat(worldObj, this, slot);
 			seats[slot] = seat;
 			worldObj.spawnEntityInWorld(seat);
 			player.mountEntity(seat);
@@ -302,7 +302,7 @@ public class EntityHappyGhast extends EntityAnimal {
 			}
 		}
 		for (int i = 1; i < MAX_RIDERS; i++) {
-			EntityHappyGhastSeat seat = seats[i];
+			EntityMobSeat seat = seats[i];
 			if (seat == null) {
 				continue;
 			}
@@ -329,11 +329,9 @@ public class EntityHappyGhast extends EntityAnimal {
 		}
 	}
 
-	/**
-	 * The player is saved together with the mob it rides, so it has to leave it to the others.
-	 */
+	@Override
 	public void onRiderLogout(EntityPlayer player) {
-		for (EntityHappyGhastSeat seat : seats) {
+		for (EntityMobSeat seat : seats) {
 			if (seat != null) {
 				player.mountEntity(null);
 				return;
@@ -351,7 +349,8 @@ public class EntityHappyGhast extends EntityAnimal {
 	/**
 	 * Puts a rider on one of the four sides: front, right, back and left.
 	 */
-	void placeRider(Entity rider, int slot) {
+	@Override
+	public void placeRider(Entity rider, int slot) {
 		float angle = (renderYawOffset + slot * 90) * RADIANS;
 		rider.setPosition(posX - MathHelper.sin(angle) * RIDER_DISTANCE, boundingBox.maxY - RIDER_DEPTH + rider.getYOffset(), posZ + MathHelper.cos(angle) * RIDER_DISTANCE);
 	}
@@ -386,7 +385,7 @@ public class EntityHappyGhast extends EntityAnimal {
 	}
 
 	private boolean isAbove(EntityPlayer player, double margin, double height) {
-		return !(player.ridingEntity instanceof EntityHappyGhast) && !(player.ridingEntity instanceof EntityHappyGhastSeat)
+		return !(player.ridingEntity instanceof EntityHappyGhast) && !(player.ridingEntity instanceof EntityMobSeat)
 				&& player.boundingBox.minY >= boundingBox.maxY - TOP_TOLERANCE && player.boundingBox.minY <= boundingBox.maxY + height
 				&& Math.abs(player.posX - posX) <= width / 2 + margin && Math.abs(player.posZ - posZ) <= width / 2 + margin;
 	}

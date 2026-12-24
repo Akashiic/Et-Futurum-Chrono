@@ -1379,6 +1379,11 @@ public class EtFuturum {
 			config.addModernSoundEvents("entity.llama.ambient", "entity.llama.angry", "entity.llama.chest", "entity.llama.death", "entity.llama.eat",
 					"entity.llama.hurt", "entity.llama.spit", "entity.llama.step", "entity.llama.swag");
 		}
+		if (ConfigEntities.enableCamels) {
+			for (String sound : new String[]{"ambient", "dash", "dash_ready", "death", "eat", "hurt", "saddle", "sit", "stand", "step", "step_sand"}) {
+				config.addModernSoundEvents("entity.camel." + sound);
+			}
+		}
 		if (ConfigEntities.enableWanderingTraders) {
 			for (String sound : new String[]{"ambient", "death", "disappeared", "drink_milk", "drink_potion", "hurt", "no", "reappeared", "trade", "yes"}) {
 				config.addModernSoundEvents("entity.wandering_trader." + sound);

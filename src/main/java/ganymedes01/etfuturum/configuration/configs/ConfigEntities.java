@@ -30,6 +30,7 @@ public class ConfigEntities extends ConfigBase {
 	public static boolean enableParrots;
 	public static boolean enableCats;
 	public static boolean enableLlamas;
+	public static boolean enableCamels;
 	public static boolean enableWanderingTraders;
 	public static boolean enableSquidInk;
 	public static boolean enableFoxes;
@@ -124,6 +125,8 @@ public class ConfigEntities extends ConfigBase {
 
 		enableLlamas = getBoolean("enableLlamas", catNeutral, true, "They live in the hills and on savanna plateaus. Ride them until they are tamed, then they carry chests and wear carpets. The ones that are not on a lead follow the one that is. They spit at whoever hurts them, and wolves are afraid of them.");
 
+		enableCamels = getBoolean("enableCamels", catPassive, true, "They live in deserts, and one appears in each desert village. With a saddle they carry two players out of reach of most monsters, walk over fences and dash instead of jumping. They are bred with cactus.");
+
 		enableWanderingTraders = getBoolean("enableWanderingTraders", catPassive, true, "Now and then they come to a player with two llamas, stay for two days, and trade things from far away. Use the gamerule doTraderSpawning to turn that off for a world.");
 
 		enableStriders = getBoolean("enableStriders", catPassive, true, "Also enables the warped fungus on a stick. Striders walk on the lava of the Nether, and can be ridden with a saddle. They eat warped fungus, so enableWarpedBlocks in experiments.cfg has to be enabled as well for that.");
@@ -173,7 +176,7 @@ public class ConfigEntities extends ConfigBase {
 
 		hasLlamas = enableLlamas || enableWanderingTraders;
 		hasRaiders = enableVindicators || enablePillagers || enableRavagers || enableEvokers || enableIllusioners;
-		needsModernTextures = enableArmadillos || enableCats || hasLlamas || enableParrots || enableGoats || enablePandas || enablePolarBears || enableTurtles || enableFrogs || enableFish || enableAxolotls || enableDolphins || enableGlowSquids || enableBabySquids || enableSniffers || enableHappyGhasts || enableCreakings || enableStriders || enableHoglins || enablePiglins || enableZombifiedPiglinLook || enablePhantoms || enableWardens || enableBreezes || enableEndermite || enableBogged || enableDrowned || enableGuardians || enableStray || enableHusk || hasRaiders;
+		needsModernTextures = enableArmadillos || enableCats || hasLlamas || enableParrots || enableGoats || enablePandas || enablePolarBears || enableTurtles || enableFrogs || enableFish || enableAxolotls || enableDolphins || enableGlowSquids || enableBabySquids || enableSniffers || enableHappyGhasts || enableCreakings || enableStriders || enableHoglins || enablePiglins || enableZombifiedPiglinLook || enablePhantoms || enableWardens || enableBreezes || enableEndermite || enableBogged || enableDrowned || enableGuardians || enableStray || enableHusk || hasRaiders || enableCamels;
 	}
 
 }

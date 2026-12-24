@@ -301,6 +301,7 @@ polar_bear_spawn_egg = polar_bear_spawn_egg
 wandering_trader_spawn_egg = wandering_trader_spawn_egg
 trader_llama_spawn_egg = trader_llama_spawn_egg
 llama_spawn_egg = llama_spawn_egg
+camel_spawn_egg = camel_spawn_egg
 cat_spawn_egg = cat_spawn_egg
 parrot_spawn_egg = parrot_spawn_egg
 panda_spawn_egg = panda_spawn_egg

@@ -1,57 +1,61 @@
 package ganymedes01.etfuturum.entities;
 
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityLiving;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.world.World;
 
 /**
- * Carries one of the players behind the first one. It only exists as long as somebody sits on it.
+ * Carries one of the riders behind the first one. It only exists as long as somebody sits on it.
  */
-public class EntityHappyGhastSeat extends Entity {
+public class EntityMobSeat extends Entity {
 
-	private static final int GHAST = 16;
+	private static final int MOUNT = 16;
 	private static final int SLOT = 17;
 
-	private EntityHappyGhast ghast;
+	private EntityLiving mount;
 
-	public EntityHappyGhastSeat(World world) {
+	public EntityMobSeat(World world) {
 		super(world);
 		setSize(0, 0);
 		noClip = true;
 	}
 
-	EntityHappyGhastSeat(World world, EntityHappyGhast ghast, int slot) {
+	/**
+	 * @param mount Has to be a {@link SeatedMount}
+	 */
+	EntityMobSeat(World world, EntityLiving mount, int slot) {
 		this(world);
-		this.ghast = ghast;
-		dataWatcher.updateObject(GHAST, ghast.getEntityId());
+		this.mount = mount;
+		dataWatcher.updateObject(MOUNT, mount.getEntityId());
 		dataWatcher.updateObject(SLOT, slot);
 		follow();
 	}
 
 	@Override
 	protected void entityInit() {
-		dataWatcher.addObject(GHAST, 0);
+		dataWatcher.addObject(MOUNT, 0);
 		dataWatcher.addObject(SLOT, 0);
 	}
 
-	public EntityHappyGhast getGhast() {
-		if (ghast == null && worldObj.isRemote && worldObj.getEntityByID(dataWatcher.getWatchableObjectInt(GHAST)) instanceof EntityHappyGhast entity) {
-			ghast = entity;
+	public EntityLiving getMount() {
+		if (mount == null && worldObj.isRemote && worldObj.getEntityByID(dataWatcher.getWatchableObjectInt(MOUNT)) instanceof EntityLiving entity && entity instanceof SeatedMount) {
+			mount = entity;
 		}
-		return ghast;
+		return mount;
 	}
 
 	private void follow() {
 		prevPosX = lastTickPosX = posX;
 		prevPosY = lastTickPosY = posY;
 		prevPosZ = lastTickPosZ = posZ;
-		setPosition(ghast.posX, ghast.boundingBox.maxY, ghast.posZ);
-		prevRotationYaw = rotationYaw = ghast.rotationYaw;
+		setPosition(mount.posX, mount.boundingBox.maxY, mount.posZ);
+		prevRotationYaw = rotationYaw = mount.rotationYaw;
 	}
 
 	@Override
 	public void onUpdate() {
-		if (getGhast() != null && !ghast.isDead) {
+		if (getMount() != null && !mount.isDead) {
 			follow();
 		} else if (!worldObj.isRemote) {
 			setDead();
@@ -63,17 +67,17 @@ public class EntityHappyGhastSeat extends Entity {
 
 	@Override
 	public void updateRiderPosition() {
-		if (riddenByEntity != null && getGhast() != null) {
-			ghast.placeRider(riddenByEntity, dataWatcher.getWatchableObjectInt(SLOT));
+		if (riddenByEntity != null && getMount() != null) {
+			((SeatedMount) mount).placeRider(riddenByEntity, dataWatcher.getWatchableObjectInt(SLOT));
 		}
 	}
 
 	/**
-	 * The client moves it with the ghast instead.
+	 * The client moves it with the mob instead.
 	 */
 	@Override
 	public void setPositionAndRotation2(double x, double y, double z, float yaw, float pitch, int increments) {
-		if (getGhast() == null) {
+		if (getMount() == null) {
 			super.setPositionAndRotation2(x, y, z, yaw, pitch, increments);
 		}
 	}

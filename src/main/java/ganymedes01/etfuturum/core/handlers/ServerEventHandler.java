@@ -60,7 +60,6 @@ import ganymedes01.etfuturum.entities.EntityDrowned;
 import ganymedes01.etfuturum.entities.EntityEndermite;
 import ganymedes01.etfuturum.entities.EntityFox;
 import ganymedes01.etfuturum.entities.EntityFrog;
-import ganymedes01.etfuturum.entities.EntityHappyGhast;
 import ganymedes01.etfuturum.entities.EntityHusk;
 import ganymedes01.etfuturum.entities.EntityLingeringEffect;
 import ganymedes01.etfuturum.entities.EntityNewBoat;
@@ -78,6 +77,7 @@ import ganymedes01.etfuturum.entities.LavaSpawner;
 import ganymedes01.etfuturum.entities.WaterSpawner;
 import ganymedes01.etfuturum.entities.ZombieDrowning;
 import ganymedes01.etfuturum.entities.MobConversion;
+import ganymedes01.etfuturum.entities.SeatedMount;
 import ganymedes01.etfuturum.entities.ai.EntityAICustomAvoidEntity;
 import ganymedes01.etfuturum.entities.ai.EntityAIAvoidLlama;
 import ganymedes01.etfuturum.entities.ai.EntityAIOpenCustomDoor;
@@ -2157,8 +2157,8 @@ public class ServerEventHandler {
 
 	@SubscribeEvent
 	public void onPlayerLogout(cpw.mods.fml.common.gameevent.PlayerEvent.PlayerLoggedOutEvent event) {
-		if (event.player.ridingEntity instanceof EntityHappyGhast ghast) {
-			ghast.onRiderLogout(event.player);
+		if (event.player.ridingEntity instanceof SeatedMount mount) {
+			mount.onRiderLogout(event.player);
 		}
 	}
 

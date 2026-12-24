@@ -8,6 +8,7 @@ import ganymedes01.etfuturum.api.mappings.MultiBlockSoundContainer;
 import ganymedes01.etfuturum.client.sound.ModSounds;
 import ganymedes01.etfuturum.client.sound.ModernSoundEvents;
 import ganymedes01.etfuturum.configuration.configs.ConfigSounds;
+import ganymedes01.etfuturum.entities.EntityCamel;
 import ganymedes01.etfuturum.entities.EntityCat;
 import ganymedes01.etfuturum.lib.Reference;
 import net.minecraft.block.Block;
@@ -124,7 +125,7 @@ public class MobSoundHandler {
 		if (entity instanceof EntityCow cow) {
 			return getCowSound(cow, name);
 		}
-		if (entity instanceof EntityHorse horse) {
+		if (entity instanceof EntityHorse horse && !(horse instanceof EntityCamel)) {
 			return getHorseSound(horse, name);
 		}
 		if (entity instanceof EntityIronGolem golem && ConfigSounds.mobInteractionSounds && name.equals("mob.irongolem.hit") && hasCracked(golem)) {

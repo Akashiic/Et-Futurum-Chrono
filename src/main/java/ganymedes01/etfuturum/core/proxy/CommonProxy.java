@@ -52,6 +52,7 @@ import ganymedes01.etfuturum.entities.EntityBoostingFireworkRocket;
 import ganymedes01.etfuturum.entities.EntityBogged;
 import ganymedes01.etfuturum.entities.EntityBreezeWindCharge;
 import ganymedes01.etfuturum.entities.EntityBrownMooshroom;
+import ganymedes01.etfuturum.entities.EntityCamel;
 import ganymedes01.etfuturum.entities.EntityCod;
 import ganymedes01.etfuturum.entities.EntityCrossbowArrow;
 import ganymedes01.etfuturum.entities.EntityCrossbowFirework;
@@ -66,7 +67,6 @@ import ganymedes01.etfuturum.entities.EntityFrog;
 import ganymedes01.etfuturum.entities.EntityGuardian;
 import ganymedes01.etfuturum.entities.EntityGlowSquid;
 import ganymedes01.etfuturum.entities.EntityHappyGhast;
-import ganymedes01.etfuturum.entities.EntityHappyGhastSeat;
 import ganymedes01.etfuturum.entities.EntityHoglin;
 import ganymedes01.etfuturum.entities.EntityHusk;
 import ganymedes01.etfuturum.entities.EntityItemUninflammable;
@@ -107,6 +107,7 @@ import ganymedes01.etfuturum.entities.EntityTurtle;
 import ganymedes01.etfuturum.entities.EntityEvoker;
 import ganymedes01.etfuturum.entities.EntityEvokerFangs;
 import ganymedes01.etfuturum.entities.EntityIllusioner;
+import ganymedes01.etfuturum.entities.EntityMobSeat;
 import ganymedes01.etfuturum.entities.EntityVex;
 import ganymedes01.etfuturum.entities.EntityWarden;
 import ganymedes01.etfuturum.entities.EntityWanderingTrader;
@@ -170,6 +171,7 @@ import ganymedes01.etfuturum.tileentities.TileEntityTrialSpawner;
 import ganymedes01.etfuturum.tileentities.TileEntityVault;
 import ganymedes01.etfuturum.tileentities.TileEntityWoodSign;
 import ganymedes01.etfuturum.vibration.VibrationEventHandler;
+import ganymedes01.etfuturum.world.CamelSpawner;
 import ganymedes01.etfuturum.world.CatSpawner;
 import ganymedes01.etfuturum.world.PatrolSpawner;
 import ganymedes01.etfuturum.world.WanderingTraderSpawner;
@@ -563,6 +565,13 @@ public class CommonProxy implements IGuiHandler {
 			EntityRegistry.addSpawn(EntityLlama.class, 8, 4, 4, EnumCreatureType.creature, withMutations(BiomeGenBase.savannaPlateau));
 		}
 
+		if (ConfigEntities.enableCamels) {
+			BiomeGenBase[] deserts = Arrays.stream(BiomeDictionary.getBiomesForType(Type.SANDY)).filter(CamelSpawner::isDesert).toArray(BiomeGenBase[]::new);
+			ModEntityList.registerEntity(EntityCamel.class, "camel", 83, EtFuturum.instance, 160, 3, true, 0xFCC369, 0xCB9337);
+			EntityRegistry.addSpawn(EntityCamel.class, 1, 1, 1, EnumCreatureType.creature, deserts);
+			FMLCommonHandler.instance().bus().register(CamelSpawner.INSTANCE);
+		}
+
 		if (ConfigEntities.enableWanderingTraders) {
 			ModEntityList.registerEntity(EntityTraderLlama.class, "trader_llama", 49, EtFuturum.instance, 160, 3, true, 0xEAA430, 0x456296);
 			ModEntityList.registerEntity(EntityWanderingTrader.class, "wandering_trader", 55, EtFuturum.instance, 160, 3, true, 0x456296, 0xEAA430);
@@ -624,7 +633,10 @@ public class CommonProxy implements IGuiHandler {
 
 		if (ConfigEntities.enableHappyGhasts) {
 			ModEntityList.registerEntity(EntityHappyGhast.class, "happy_ghast", 27, EtFuturum.instance, 128, 3, true, 0xF9F9F9, 0xB08A6B);
-			ModEntityList.registerEntity(EntityHappyGhastSeat.class, "happy_ghast_seat", 28, EtFuturum.instance, 128, 3, false);
+		}
+
+		if (ConfigEntities.enableHappyGhasts || ConfigEntities.enableCamels) {
+			ModEntityList.registerEntity(EntityMobSeat.class, "mob_seat", 28, EtFuturum.instance, 160, 3, false);
 		}
 
 		if (ConfigEntities.enableCreakings) {

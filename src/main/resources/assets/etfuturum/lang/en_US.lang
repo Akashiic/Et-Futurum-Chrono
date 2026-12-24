@@ -2982,6 +2982,7 @@ instrument.etfuturum.call_goat_horn=Call
 instrument.etfuturum.yearn_goat_horn=Yearn
 instrument.etfuturum.dream_goat_horn=Dream
 entity.etfuturum.cat.name=Cat
+entity.etfuturum.camel.name=Camel
 entity.etfuturum.llama.name=Llama
 entity.etfuturum.llama_spit.name=Llama Spit
 entity.etfuturum.trader_llama.name=Trader Llama
