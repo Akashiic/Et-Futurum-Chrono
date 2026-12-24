@@ -3,12 +3,13 @@ package ganymedes01.etfuturum.client.model;
 import ganymedes01.etfuturum.client.animation.AnimatedPart;
 import ganymedes01.etfuturum.core.utils.Utils;
 import ganymedes01.etfuturum.entities.EntityCat;
+import net.minecraft.entity.passive.EntityOcelot;
 import net.minecraft.util.MathHelper;
 
 /**
- * Cats, and their collar, which is a bit bigger.
+ * Cats, and their collar, which is a bit bigger. Also small ocelots.
  */
-public class ModelCat extends AnimatedModel<EntityCat> {
+public class ModelCat<T extends EntityOcelot> extends AnimatedModel<T> {
 
 	private static final float COLLAR_SIZE = 0.01F;
 	private static final float WALK_SPEED = 0.6662F;
@@ -61,9 +62,9 @@ public class ModelCat extends AnimatedModel<EntityCat> {
 	}
 
 	@Override
-	protected void animate(EntityCat cat, float limbSwing, float limbSwingAmount, float age, float headYaw, float headPitch) {
-		boolean isSneaking = cat.isSneaking();
-		boolean isSprinting = !isSneaking && cat.isSprinting();
+	protected void animate(T ocelot, float limbSwing, float limbSwingAmount, float age, float headYaw, float headPitch) {
+		boolean isSneaking = ocelot.isSneaking();
+		boolean isSprinting = !isSneaking && ocelot.isSprinting();
 		if (isSneaking || isSprinting) {
 			if (isSneaking) {
 				body.rotationPointY += 1;
@@ -79,14 +80,19 @@ public class ModelCat extends AnimatedModel<EntityCat> {
 		}
 		head.rotateAngleX = headPitch * RADIANS;
 		head.rotateAngleY = headYaw * RADIANS;
-		if (!cat.isSitting()) {
+		if (!ocelot.isSitting()) {
 			walk(limbSwing, limbSwingAmount, isSneaking, isSprinting);
 		} else if (isBaby) {
 			sitAsBaby();
 		} else {
 			sit();
 		}
-		float partialTicks = age - cat.ticksExisted;
+		if (ocelot instanceof EntityCat cat) {
+			rest(cat, age - cat.ticksExisted);
+		}
+	}
+
+	private void rest(EntityCat cat, float partialTicks) {
 		float lying = cat.getLyingAmount(partialTicks);
 		if (lying > 0) {
 			if (isBaby) {
