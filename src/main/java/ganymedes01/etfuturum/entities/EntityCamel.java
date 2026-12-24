@@ -425,7 +425,7 @@ public class EntityCamel extends EntityHorse implements SeatedMount {
 		if (rider == null) {
 			seat.setDead();
 			seat = null;
-		} else if (riddenByEntity == null) {
+		} else if (riddenByEntity == null && seat.canMoveToFront()) {
 			rider.mountEntity(this);
 			seat.setDead();
 			seat = null;

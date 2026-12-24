@@ -291,6 +291,7 @@ public class EntityHappyGhast extends EntityAnimal implements SeatedMount {
 
 	private void updateRiders() {
 		boolean riderLeft = false;
+		boolean hasRiders = riddenByEntity != null;
 		for (int i = 0; i < MAX_RIDERS; i++) {
 			Entity rider = lastRiders[i];
 			if (rider != null && !isRider(rider)) {
@@ -310,15 +311,18 @@ public class EntityHappyGhast extends EntityAnimal implements SeatedMount {
 			if (seat.isDead || rider == null) {
 				seat.setDead();
 				seats[i] = null;
-			} else if (riddenByEntity == null) {
-				rider.mountEntity(this);
-				seat.setDead();
-				seats[i] = null;
+			} else {
+				hasRiders = true;
+				if (riddenByEntity == null && seat.canMoveToFront()) {
+					rider.mountEntity(this);
+					seat.setDead();
+					seats[i] = null;
+				}
 			}
 		}
 		if (riderLeft) {
 			setStillTimeout(STILL_TIME);
-			if (riddenByEntity == null) {
+			if (!hasRiders) {
 				detachHome();
 				playSound(getSound("harness_goggles_up"), 1, 1);
 			}

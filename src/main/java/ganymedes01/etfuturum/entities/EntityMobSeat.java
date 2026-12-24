@@ -13,7 +13,10 @@ public class EntityMobSeat extends Entity {
 	private static final int MOUNT = 16;
 	private static final int SLOT = 17;
 
+	private static final int MOVE_DELAY = 3;
+
 	private EntityLiving mount;
+	private int freeTicks;
 
 	public EntityMobSeat(World world) {
 		super(world);
@@ -45,6 +48,15 @@ public class EntityMobSeat extends Entity {
 		return mount;
 	}
 
+	/**
+	 * Clients have to know first that the last rider left, else they would throw off the new one as well.
+	 *
+	 * @return If the rider can take the free place on the mob itself
+	 */
+	public boolean canMoveToFront() {
+		return freeTicks >= MOVE_DELAY;
+	}
+
 	private void follow() {
 		prevPosX = lastTickPosX = posX;
 		prevPosY = lastTickPosY = posY;
@@ -60,6 +72,7 @@ public class EntityMobSeat extends Entity {
 		} else if (!worldObj.isRemote) {
 			setDead();
 		}
+		freeTicks = mount != null && mount.riddenByEntity == null ? freeTicks + 1 : 0;
 		if (!worldObj.isRemote && riddenByEntity == null) {
 			setDead();
 		}
