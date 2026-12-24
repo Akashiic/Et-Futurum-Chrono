@@ -5,7 +5,6 @@ import com.llamalad7.mixinextras.injector.WrapWithCondition;
 import com.mojang.authlib.GameProfile;
 import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
 import ganymedes01.etfuturum.pose.PlayerPoses;
-import net.minecraft.block.material.Material;
 import net.minecraft.client.entity.AbstractClientPlayer;
 import net.minecraft.client.entity.EntityPlayerSP;
 import net.minecraft.util.MovementInput;
@@ -62,7 +61,7 @@ public abstract class MixinEntityPlayerSP extends AbstractClientPlayer {
 
 	@ModifyExpressionValue(method = "onLivingUpdate", at = @At(value = "FIELD", target = "Lnet/minecraft/client/entity/EntityPlayerSP;onGround:Z", ordinal = 0))
 	private boolean startSprintingUnderWater(boolean onGround) {
-		return onGround || ConfigFunctions.enableSwimming && isInsideOfMaterial(Material.water);
+		return onGround || ConfigFunctions.enableSwimming && PlayerPoses.isUnderWater(this);
 	}
 
 	//Swimmers neither stop at walls nor at the ground

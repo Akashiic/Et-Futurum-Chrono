@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.core.proxy;
 
+import ganymedes01.etfuturum.client.PlayerPushing;
 import ganymedes01.etfuturum.client.renderer.entity.ModernHorseRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.ModernSheepRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.ModernOcelotRenderer;
@@ -358,6 +359,9 @@ public class ClientProxy extends CommonProxy {
 		if (ModItems.TOTEM_OF_UNDYING.isEnabled()) {
 			FMLCommonHandler.instance().bus().register(TotemAnimation.INSTANCE);
 			MinecraftForge.EVENT_BUS.register(TotemAnimation.INSTANCE);
+		}
+		if (ConfigFunctions.enablePlayerPushing) {
+			FMLCommonHandler.instance().bus().register(PlayerPushing.INSTANCE);
 		}
 		MinecraftForge.EVENT_BUS.register(new GlowLichenHighlightEvent());
 		MinecraftForge.EVENT_BUS.register(BiomeFogEventHandler.INSTANCE);

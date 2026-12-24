@@ -2,6 +2,7 @@ package ganymedes01.etfuturum.pose;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import ganymedes01.etfuturum.EtFuturum;
+import ganymedes01.etfuturum.compat.CompatWater;
 import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
 import ganymedes01.etfuturum.ducks.IPosedPlayer;
 import ganymedes01.etfuturum.elytra.IElytraPlayer;
@@ -61,7 +62,18 @@ public final class PlayerPoses {
 
 	private static boolean shouldSwim(EntityPlayer player, boolean swimming) {
 		return player.isSprinting() && player.isInWater() && !player.isRiding() && !player.capabilities.isFlying && !SpectatorMode.isSpectator(player)
-				&& (swimming || player.isInsideOfMaterial(Material.water));
+				&& (swimming || isUnderWater(player));
+	}
+
+	/**
+	 * @return If the eyes are in water, also in that of another block
+	 */
+	public static boolean isUnderWater(EntityPlayer player) {
+		if (player.isInsideOfMaterial(Material.water)) {
+			return true;
+		}
+		return player.isInWater() && CompatWater.isWaterlogged(player.worldObj, MathHelper.floor_double(player.posX),
+				MathHelper.floor_double(player.posY + player.getEyeHeight()), MathHelper.floor_double(player.posZ));
 	}
 
 	private static void update(EntityPlayer player, PoseState state) {
@@ -165,7 +177,7 @@ public final class PlayerPoses {
 	}
 
 	private static boolean isWaterAt(EntityPlayer player, double height) {
-		return player.worldObj.getBlock(MathHelper.floor_double(player.posX), MathHelper.floor_double(player.boundingBox.minY + height), MathHelper.floor_double(player.posZ)).getMaterial() == Material.water;
+		return CompatWater.isWater(player.worldObj, MathHelper.floor_double(player.posX), MathHelper.floor_double(player.boundingBox.minY + height), MathHelper.floor_double(player.posZ));
 	}
 
 	@SubscribeEvent

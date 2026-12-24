@@ -21,11 +21,14 @@ public final class SwimPose {
 	private static final float PULL_END = 22;
 	private static final float SPREAD = 1.8707964F;
 
+	/** The arm in front of the camera stays where it is. */
+	public static boolean isFirstPerson;
+
 	private SwimPose() {
 	}
 
 	private static float getAmount(EntityPlayer player, float partialTicks) {
-		if (player.isPlayerSleeping() || EtFuturumPlayer.get(player).isSpinAttacking() || isGliding(player)) {
+		if (isFirstPerson || player.isPlayerSleeping() || EtFuturumPlayer.get(player).isSpinAttacking() || isGliding(player)) {
 			return 0;
 		}
 		return PlayerPoses.getState(player).getSwimAmount(partialTicks);
