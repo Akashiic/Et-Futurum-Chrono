@@ -20,8 +20,9 @@ import java.util.Random;
 
 /**
  * 1.7.10 mixes the colors of all effects. Here every effect shows its own: the server sends the color of another one twice a second.
+ * Hodgepodge replaces updatePotionEffects at the default priority, so this has to be applied after it.
  */
-@Mixin(EntityLivingBase.class)
+@Mixin(value = EntityLivingBase.class, priority = 1100)
 public abstract class MixinEntityLivingBase extends Entity {
 
 	@Unique

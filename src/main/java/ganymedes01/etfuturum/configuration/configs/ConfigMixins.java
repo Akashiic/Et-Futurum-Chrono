@@ -41,6 +41,7 @@ public class ConfigMixins extends ConfigBase {
 	public static boolean flowerPotFixes;
 	public static boolean soulFire;
 	public static boolean hideSingleLevelEnchants;
+	public static boolean newConnectionFix;
 	public static boolean fireproofItems;
 	public static boolean thinPanes;
 	public static boolean colorGrassBlockItemSides;
@@ -126,6 +127,7 @@ public class ConfigMixins extends ConfigBase {
 		arrowFallingFix = getBoolean("arrowFallingFix", catFixes, true, "Prevents arrows from falling off of blocks too easily\nModified classes: net.minecraft.entity.EntityArrow");
 		collidedThrowableFix = getBoolean("collidedThrowableFix", catFixes, true, "Fixes EntityThrowable entities not calling onEntityCollidedWithBlock, causing them to not trigger target blocks or chime amethyst.\nModified classes: net.minecraft.entity.projectile.EntityThrowable");
 		hideSingleLevelEnchants = getBoolean("hideSingleLevelEnchants", catFixes, true, "Fixes enchantments with only one possible level displaying a level in their name. E.G. \"Silk Touch I\" becomes \"Silk Touch\".\nModified Classes: net.minecraft.enchantment.Enchantment");
+		newConnectionFix = getBoolean("newConnectionFix", catFixes, true, "Fixes players rarely waiting forever when they join a world or server, because the server forgot the connection.\nModified classes: net.minecraft.network.NetworkSystem");
 		enablePlayersSleepingPecentageGamerule = getBoolean("enablePlayersSleepingPecentageGamerule", catBackport, true, "You nappa, you get slappa");
         enableJumpClimbing = getBoolean("enableClimbingPlants", catBackport, true, "Allows players to simply hold jump to climb up climable blocks instead of having to collide with something horizontally.");
 	}

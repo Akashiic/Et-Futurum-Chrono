@@ -2,6 +2,7 @@ package ganymedes01.etfuturum.client.gui;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import ganymedes01.etfuturum.client.OpenGLHelper;
+import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
 import ganymedes01.etfuturum.core.utils.Logger;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Gui;
@@ -90,13 +91,14 @@ public final class EffectIcons {
 		GL11.glEnable(GL11.GL_ALPHA_TEST);
 		OpenGLHelper.enableBlend();
 		OpenGLHelper.blendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
-		int width = event.resolution.getScaledWidth();
+		int right = event.resolution.getScaledWidth() - ConfigFunctions.effectIconsX;
+		int top = 1 + ConfigFunctions.effectIconsY;
 		int good = 0;
 		int bad = 0;
 		for (PotionEffect effect : effects) {
 			boolean isBad = Potion.potionTypes[effect.getPotionID()].isBadEffect();
-			int x = width - DISTANCE * (isBad ? ++bad : ++good);
-			draw(mc, effect, x, isBad ? 1 + ROW_DISTANCE : 1);
+			int x = right - DISTANCE * (isBad ? ++bad : ++good);
+			draw(mc, effect, x, isBad ? top + ROW_DISTANCE : top);
 		}
 		GL11.glColor4f(1, 1, 1, 1);
 		OpenGLHelper.disableBlend();
