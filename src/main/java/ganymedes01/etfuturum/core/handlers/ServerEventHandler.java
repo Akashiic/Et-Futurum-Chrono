@@ -2168,6 +2168,14 @@ public class ServerEventHandler {
 		}
 	}
 
+	/**
+	 * Other mods depend on this name: Backhand calls it for each hit on a player with a totem in the off hand, and mods can block totems
+	 * by stopping it with a mixin. {@link TotemEventHandler} calls it when the entity is about to die, the only time that it uses a totem.
+	 */
+	public void handleTotemCheck(final EntityLivingBase entity, final LivingHurtEvent event) {
+		TotemEventHandler.INSTANCE.checkTotem(entity, event);
+	}
+
 	@SubscribeEvent
 	public void onDrops(BlockEvent.HarvestDropsEvent event) {
 		if (event.block == Blocks.double_stone_slab) {

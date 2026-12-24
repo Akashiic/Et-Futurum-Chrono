@@ -18,6 +18,7 @@ import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
 import net.minecraft.stats.StatList;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
+import net.minecraftforge.event.entity.living.LivingHurtEvent;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -33,6 +34,7 @@ public final class TotemEventHandler {
 
 	/** They get the effects at the end of the tick, as the damage can come from an effect while the game goes through all of them. */
 	private final List<EntityLivingBase> saved = new ArrayList<>();
+	private EntityLivingBase dying;
 
 	private TotemEventHandler() {
 	}
@@ -56,13 +58,32 @@ public final class TotemEventHandler {
 	@SubscribeEvent(priority = EventPriority.HIGHEST)
 	public void onDeath(LivingDeathEvent event) {
 		EntityLivingBase entity = event.entityLiving;
-		if (entity.worldObj.isRemote || event.source.canHarmInCreative() || !useTotem(entity)) {
+		if (entity.worldObj.isRemote || event.source.canHarmInCreative()) {
+			return;
+		}
+		LivingHurtEvent lastHit = new LivingHurtEvent(entity, event.source, entity.getMaxHealth());
+		dying = entity;
+		try {
+			ServerEventHandler.INSTANCE.handleTotemCheck(entity, lastHit);
+		} finally {
+			dying = null;
+		}
+		if (!lastHit.isCanceled()) {
 			return;
 		}
 		event.setCanceled(true);
 		entity.setHealth(Math.max(entity.getMaxHealth() * ConfigFunctions.totemHealPercent / 100F, 0.5F));
 		saved.add(entity);
 		EtFuturum.networkWrapper.sendToAllAround(new TotemMessage(entity.getEntityId()), new TargetPoint(entity.dimension, entity.posX, entity.posY, entity.posZ, EFFECT_RANGE));
+	}
+
+	/**
+	 * Cancels the event if a totem was used. Does nothing for a hit that is not yet known to kill.
+	 */
+	void checkTotem(EntityLivingBase entity, LivingHurtEvent event) {
+		if (entity == dying && useTotem(entity)) {
+			event.setCanceled(true);
+		}
 	}
 
 	private static boolean isTotem(ItemStack stack) {

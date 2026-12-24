@@ -3,6 +3,7 @@ package ganymedes01.etfuturum.client.model;
 import ganymedes01.etfuturum.client.animation.AnimatedPart;
 import ganymedes01.etfuturum.client.animation.KeyframeAnimation;
 import ganymedes01.etfuturum.entities.EntityRabbit;
+import net.minecraft.client.model.ModelRenderer;
 
 import java.util.Map;
 
@@ -13,6 +14,12 @@ public class ModelRabbit extends AnimatedModel<EntityRabbit> {
 
 	private final KeyframeAnimation hop;
 	private final KeyframeAnimation headTilt;
+
+	/** JourneyMap reads these four by name to draw its map icon. The head already has the ears, so the others are empty. */
+	protected ModelRenderer rabbitHead;
+	protected final ModelRenderer rabbitRightEar = new ModelRenderer(this);
+	protected final ModelRenderer rabbitLeftEar = new ModelRenderer(this);
+	protected final ModelRenderer rabbitNose = new ModelRenderer(this);
 
 	private ModelRabbit(int textureSize, String prefix) {
 		super(textureSize, textureSize);
@@ -34,6 +41,7 @@ public class ModelRabbit extends AnimatedModel<EntityRabbit> {
 		AnimatedPart backLegs = root.child("backlegs", 0, 23, 4);
 		backLegs.child("right_hind_leg", -3, 0.5F, 0).child("right_haunch", 0, -0.5F, 0, 0, PI / 8, 0).box(20, 24, -1, 0, -5, 2, 1, 6);
 		backLegs.child("left_hind_leg", 3, 0.5F, 0).child("left_haunch", 0, -0.5F, 0, 0, -PI / 8, 0).box(36, 24, -1, 0, -5, 2, 1, 6);
+		model.rabbitHead = head;
 		return model;
 	}
 
@@ -52,6 +60,7 @@ public class ModelRabbit extends AnimatedModel<EntityRabbit> {
 		AnimatedPart backLegs = root.child("backlegs", 0, 23, 2);
 		backLegs.child("left_hind_leg", 1.5F, 0.5F, 0.5F, 0, PI, 0).child("left_haunch", 1, 0, 0.5F, 0, -PI / 4, 0).box(10, 17, -2, -0.5F, 0, 2, 1, 3);
 		backLegs.child("right_hind_leg", -1.5F, 0.5F, 0.5F, 0, PI, 0).child("right_haunch", 0.5F, 0, -0.9F, 0, PI / 4, 0).box(0, 17, -2, -0.5F, 0, 2, 1, 3);
+		model.rabbitHead = head;
 		return model;
 	}
 
