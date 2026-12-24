@@ -74,6 +74,7 @@ import ganymedes01.etfuturum.client.renderer.entity.FallingDripstoneRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.FoxRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.FrogRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.GuardianRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.CushionRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.GlowItemFrameRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.GlowSquidRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.HappyGhastRenderer;
@@ -184,6 +185,7 @@ import ganymedes01.etfuturum.entities.EntityFallingDripstone;
 import ganymedes01.etfuturum.entities.EntityFox;
 import ganymedes01.etfuturum.entities.EntityFrog;
 import ganymedes01.etfuturum.entities.EntityGuardian;
+import ganymedes01.etfuturum.entities.EntityCushion;
 import ganymedes01.etfuturum.entities.EntityGlowItemFrame;
 import ganymedes01.etfuturum.entities.EntityGlowSquid;
 import ganymedes01.etfuturum.entities.EntityHappyGhast;
@@ -431,6 +433,9 @@ public class ClientProxy extends CommonProxy {
 			GlowItemFrameRenderer frameRenderer = new GlowItemFrameRenderer();
 			RenderingRegistry.registerEntityRenderingHandler(EntityGlowItemFrame.class, frameRenderer);
 			MinecraftForge.EVENT_BUS.register(frameRenderer);
+		}
+		if (ConfigBlocksItems.enableCushions) {
+			RenderingRegistry.registerEntityRenderingHandler(EntityCushion.class, new CushionRenderer());
 		}
 		RenderingRegistry.registerEntityRenderingHandler(EntityEndermite.class, new EndermiteRenderer());
 		RenderingRegistry.registerEntityRenderingHandler(EntityRabbit.class, new RabbitRenderer());

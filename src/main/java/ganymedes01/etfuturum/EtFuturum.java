@@ -1264,6 +1264,9 @@ public class EtFuturum {
 			config.addModernSoundEvents("item.crossbow.hit", "item.crossbow.loading_end", "item.crossbow.loading_middle", "item.crossbow.loading_start", "item.crossbow.quick_charge_1",
 					"item.crossbow.quick_charge_2", "item.crossbow.quick_charge_3", "item.crossbow.shoot");
 		}
+		if (ConfigBlocksItems.enableCushions) {
+			config.addModernSoundEvents("entity.cushion.break", "entity.cushion.get_up", "entity.cushion.place", "entity.cushion.sit");
+		}
 		if (ConfigBlocksItems.enableGlowItemFrames && ConfigSounds.paintingItemFramePlacing) {
 			config.addModernSoundEvents("entity.glow_item_frame.add_item", "entity.glow_item_frame.break", "entity.glow_item_frame.place", "entity.glow_item_frame.remove_item",
 					"entity.glow_item_frame.rotate_item");

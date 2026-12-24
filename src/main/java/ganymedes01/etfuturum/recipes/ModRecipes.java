@@ -590,6 +590,14 @@ public class ModRecipes {
 			RecipeSorter.register(Reference.MOD_ID + ".RecipeWolfArmorDye", RecipeWolfArmorDye.class, Category.SHAPELESS, "after:minecraft:shapeless");
 			GameRegistry.addRecipe(new RecipeWolfArmorDye());
 		}
+		if (ModItems.CUSHION.isEnabled()) {
+			for (int i = 0; i < dye_names.length; i++) {
+				ModBlocks slab = ModBlocks.WOOL_SLABS[i / 8];
+				addShapedRecipe(ModItems.CUSHION.newItemStack(1, i), "xxx", 'x', slab.isEnabled() ? slab.newItemStack(1, i % 8) : new ItemStack(Blocks.carpet, 1, i));
+				addShapelessRecipe(ModItems.CUSHION.newItemStack(1, i), ModItems.CUSHION.newItemStack(1, OreDictionary.WILDCARD_VALUE), ore_dyes[15 - i]);
+			}
+			GameRegistry.registerFuelHandler(fuel -> fuel.getItem() == ModItems.CUSHION.get() ? 50 : 0);
+		}
 		if (ModItems.HARNESS.isEnabled()) {
 			for (int i = 0; i < dye_names.length; i++) {
 				addShapedRecipe(ModItems.HARNESS.newItemStack(1, i), "lll", "gwg", 'l', Items.leather, 'g', "blockGlassColorless", 'w', new ItemStack(Blocks.wool, 1, i));

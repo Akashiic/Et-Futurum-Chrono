@@ -6,6 +6,7 @@ import cpw.mods.fml.common.gameevent.PlayerEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 import ganymedes01.etfuturum.api.elytra.IElytraPlayer;
 import ganymedes01.etfuturum.entities.EntityArmourStand;
+import ganymedes01.etfuturum.entities.EntityCushion;
 import ganymedes01.etfuturum.entities.EntityNewBoat;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockBed;
@@ -161,7 +162,7 @@ public class VibrationEventHandler {
 		} else if (entity instanceof EntityLeashKnot) {
 			emitAt(VibrationEvent.BLOCK_ATTACH, entity, getActorNear(entity));
 		} else if (entity instanceof EntityBoat || entity instanceof EntityNewBoat || entity instanceof EntityMinecart || entity instanceof EntityHanging
-				|| entity instanceof EntityArmourStand || entity instanceof EntityEnderCrystal) {
+				|| entity instanceof EntityArmourStand || entity instanceof EntityEnderCrystal || entity instanceof EntityCushion) {
 			emitAt(VibrationEvent.ENTITY_PLACE, entity, getActorNear(entity));
 		} else if (entity instanceof EntityLiving) {
 			Entity actor = getActorNear(entity);

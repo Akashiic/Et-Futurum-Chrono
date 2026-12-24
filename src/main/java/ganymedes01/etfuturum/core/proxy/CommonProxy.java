@@ -73,6 +73,7 @@ import ganymedes01.etfuturum.entities.EntityFallingDripstone;
 import ganymedes01.etfuturum.entities.EntityFox;
 import ganymedes01.etfuturum.entities.EntityFrog;
 import ganymedes01.etfuturum.entities.EntityGuardian;
+import ganymedes01.etfuturum.entities.EntityCushion;
 import ganymedes01.etfuturum.entities.EntityGlowItemFrame;
 import ganymedes01.etfuturum.entities.EntityGlowSquid;
 import ganymedes01.etfuturum.entities.EntityHappyGhast;
@@ -433,6 +434,10 @@ public class CommonProxy implements IGuiHandler {
 
 		if (ConfigBlocksItems.enableGlowItemFrames) {
 			ModEntityList.registerEntity(EntityGlowItemFrame.class, "glow_item_frame", 67, EtFuturum.instance, 160, Integer.MAX_VALUE, false);
+		}
+
+		if (ConfigBlocksItems.enableCushions) {
+			ModEntityList.registerEntity(EntityCushion.class, "cushion", 68, EtFuturum.instance, 160, Integer.MAX_VALUE, false);
 		}
 
 		if (ConfigEntities.enableEndermite) {

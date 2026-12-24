@@ -99,6 +99,9 @@ public final class WindBurst {
 	}
 
 	private static boolean canPush(Entity entity, boolean affectsObjects) {
+		if (entity instanceof EntityCushion) {
+			return false;
+		}
 		if (entity instanceof EntityItem || entity instanceof EntityArmourStand || entity instanceof EntityHanging) {
 			return affectsObjects && !(entity instanceof EntityHanging);
 		}
