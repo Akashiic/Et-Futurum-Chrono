@@ -247,6 +247,10 @@ public class CustomParticles {
 		return spawnParticle(world, new GlowInkFX(world, x, y, z, mX, mY, mZ));
 	}
 
+	public static EntityFX spawnDolphinTrail(World world, double x, double y, double z) {
+		return spawnParticle(world, new DolphinFX(world, x, y, z));
+	}
+
 	public static EntityFX spawnFirefly(World world, double x, double y, double z) {
 		return spawnParticle(world, new FireflyFX(world, x, y, z));
 	}

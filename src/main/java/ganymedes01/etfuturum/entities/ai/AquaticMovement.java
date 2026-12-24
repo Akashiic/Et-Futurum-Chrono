@@ -2,6 +2,7 @@ package ganymedes01.etfuturum.entities.ai;
 
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.EntityCreature;
+import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.MathHelper;
@@ -27,8 +28,27 @@ public final class AquaticMovement {
 	 * The vanilla check leaves out the upper and lower 0.4 blocks of an entity, so flat mobs would often not be in the water. The mobs that use
 	 * this can't be pushed by water.
 	 */
-	public static boolean isTouchingWater(EntityLivingBase entity) {
+	public static boolean isTouchingWater(Entity entity) {
 		return entity.worldObj.isAABBInMaterial(entity.boundingBox.contract(0.001D, 0.001D, 0.001D), Material.water);
+	}
+
+	/**
+	 * Does what a mob needs when it falls into water, if it doesn't use the vanilla check.
+	 */
+	public static void splash(EntityLivingBase entity, String sound) {
+		Random random = entity.getRNG();
+		double speed = Math.sqrt((entity.motionX * entity.motionX + entity.motionZ * entity.motionZ) * 0.2D + entity.motionY * entity.motionY);
+		entity.playSound(sound, (float) Math.min(speed * 0.2D, 1), 1 + (random.nextFloat() - random.nextFloat()) * 0.4F);
+		if (!entity.worldObj.isRemote) {
+			return;
+		}
+		double surface = MathHelper.floor_double(entity.boundingBox.minY) + 1;
+		for (int i = 0; i < 1 + entity.width * 20; i++) {
+			entity.worldObj.spawnParticle("bubble", entity.posX + (random.nextDouble() * 2 - 1) * entity.width, surface, entity.posZ + (random.nextDouble() * 2 - 1) * entity.width,
+					entity.motionX, entity.motionY - random.nextFloat() * 0.2F, entity.motionZ);
+			entity.worldObj.spawnParticle("splash", entity.posX + (random.nextDouble() * 2 - 1) * entity.width, surface, entity.posZ + (random.nextDouble() * 2 - 1) * entity.width,
+					entity.motionX, entity.motionY, entity.motionZ);
+		}
 	}
 
 	/**

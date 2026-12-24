@@ -50,7 +50,7 @@ public class SwimmingMoveHelper extends EntityMoveHelper {
 			return;
 		}
 		float yaw = (float) (Math.atan2(z, x) * 180 / Math.PI) - 90;
-		mob.rotationYaw = rotate(mob.rotationYaw, yaw, yawStep);
+		mob.rotationYaw = MathHelper.wrapAngleTo180_float(rotate(mob.rotationYaw, yaw, yawStep));
 		mob.renderYawOffset = mob.rotationYawHead = mob.rotationYaw;
 		float moveSpeed = (float) (speed * mob.getEntityAttribute(SharedMonsterAttributes.movementSpeed).getAttributeValue());
 		if (mob.isInWater()) {
