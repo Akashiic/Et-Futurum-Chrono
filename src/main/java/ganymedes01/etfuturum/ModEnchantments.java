@@ -7,10 +7,13 @@ import ganymedes01.etfuturum.configuration.configs.ConfigEnchantsPotions;
 import ganymedes01.etfuturum.configuration.configs.ConfigMechanics;
 import ganymedes01.etfuturum.configuration.configs.ConfigModCompat;
 import ganymedes01.etfuturum.enchantment.CrossbowEnchantment;
+import ganymedes01.etfuturum.enchantment.Curse;
+import ganymedes01.etfuturum.enchantment.DepthStrider;
 import ganymedes01.etfuturum.enchantment.FrostWalker;
 import ganymedes01.etfuturum.enchantment.Lunge;
 import ganymedes01.etfuturum.enchantment.MaceEnchantment;
 import ganymedes01.etfuturum.enchantment.Mending;
+import ganymedes01.etfuturum.enchantment.SoulSpeed;
 import ganymedes01.etfuturum.enchantment.SweepingEdge;
 import ganymedes01.etfuturum.enchantment.SwiftSneak;
 import ganymedes01.etfuturum.enchantment.TridentEnchantment;
@@ -48,6 +51,10 @@ public class ModEnchantments {
 	public static Enchantment breach;
 	public static Enchantment windBurst;
 	public static Enchantment lunge;
+	public static Enchantment depthStrider;
+	public static Enchantment soulSpeed;
+	public static Enchantment bindingCurse;
+	public static Enchantment vanishingCurse;
 	public static Enchantment sweepingEdge;
 
 	private static final Map<EntityLivingBase, double[]> prevMoveCache = new WeakHashMap<>();
@@ -87,6 +94,18 @@ public class ModEnchantments {
 		}
 		if (ConfigBlocksItems.enableSpears && ConfigEnchantsPotions.enableLunge) {
 			lunge = new Lunge();
+		}
+		if (ConfigEnchantsPotions.enableDepthStrider) {
+			depthStrider = new DepthStrider();
+		}
+		if (ConfigEnchantsPotions.enableSoulSpeed) {
+			soulSpeed = new SoulSpeed();
+		}
+		if (ConfigEnchantsPotions.enableBindingCurse) {
+			bindingCurse = new Curse(ConfigEnchantsPotions.bindingCurseID, "binding_curse", true);
+		}
+		if (ConfigEnchantsPotions.enableVanishingCurse) {
+			vanishingCurse = new Curse(ConfigEnchantsPotions.vanishingCurseID, "vanishing_curse", false);
 		}
 		if (ConfigMechanics.enableSweepAttack && ConfigEnchantsPotions.enableSweepingEdge)
 			sweepingEdge = new SweepingEdge();

@@ -29,9 +29,17 @@ public class SpriteFX extends EtFuturumFXParticle {
 	/**
 	 * Rises like the bubbles of other effects.
 	 */
-	static SpriteFX createTrialOmen(World world, double x, double y, double z) {
+	static SpriteFX createEffect(World world, double x, double y, double z, String texture) {
 		return new SpriteFX(world, x, y, z, particleRand.nextGaussian() * 0.01D, 0.02D + particleRand.nextDouble() * 0.02D, particleRand.nextGaussian() * 0.01D,
-				(int) (8 / (particleRand.nextDouble() * 0.8D + 0.2D)), randomScale() * 0.75F, "trial_omen", 1, true, false);
+				(int) (8 / (particleRand.nextDouble() * 0.8D + 0.2D)), randomScale() * 0.75F, texture, 1, true, false);
+	}
+
+	/**
+	 * Escapes from below the feet of those who run on soul sand.
+	 */
+	static SpriteFX createSoul(World world, double x, double y, double z) {
+		return new SpriteFX(world, x, y, z, particleRand.nextGaussian() * 0.01D, 0.1D, particleRand.nextGaussian() * 0.01D, (int) (8 / (particleRand.nextDouble() * 0.8D + 0.2D)) + 4,
+				randomScale() * 1.5F, "soul", 11, false, false);
 	}
 
 	/**

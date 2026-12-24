@@ -287,6 +287,7 @@ public class ConfigFunctions extends ConfigBase {
 	}
 
 	public static boolean needsModernTextures() {
-		return enableEffectIcons || enableFallingLeaves || ConfigEnchantsPotions.modernEffectColors;
+		return enableEffectIcons || enableFallingLeaves || ConfigEnchantsPotions.modernEffectColors
+				|| ConfigEnchantsPotions.enableTrialEffects || ConfigEnchantsPotions.enableLuck || ConfigEnchantsPotions.enableSoulSpeed;
 	}
 }

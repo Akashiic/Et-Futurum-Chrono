@@ -46,6 +46,7 @@ import ganymedes01.etfuturum.core.handlers.ServerEventHandler;
 import ganymedes01.etfuturum.core.handlers.SweepAttackHandler;
 import ganymedes01.etfuturum.core.handlers.TotemEventHandler;
 import ganymedes01.etfuturum.core.handlers.TridentEventHandler;
+import ganymedes01.etfuturum.core.handlers.EffectHandler;
 import ganymedes01.etfuturum.core.handlers.UndeadHorseHandler;
 import ganymedes01.etfuturum.core.handlers.WolfArmorHandler;
 import ganymedes01.etfuturum.core.handlers.WorldEventHandler;
@@ -654,6 +655,8 @@ public class CommonProxy implements IGuiHandler {
 			EntityRegistry.addSpawn(EntityWolf.class, 8, 2, 4, EnumCreatureType.creature, withMutations(BiomeGenBase.jungleEdge));
 			EntityRegistry.addSpawn(EntityWolf.class, 2, 4, 8, EnumCreatureType.creature, withMutations(BiomeGenBase.mesaPlateau_F));
 		}
+
+		EffectHandler.INSTANCE.register();
 
 		if (ConfigEntities.enableSkeletonHorseTraps || ConfigEntities.enableZombieHorses) {
 			UndeadHorseHandler.INSTANCE.register();

@@ -2,8 +2,10 @@ package ganymedes01.etfuturum.mixins.early.effectparticles;
 
 import ganymedes01.etfuturum.core.utils.NamedParticles;
 import ganymedes01.etfuturum.potion.ModPotions;
+import net.minecraft.block.Block;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.init.Blocks;
 import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
 import net.minecraft.world.World;
@@ -76,11 +78,33 @@ public abstract class MixinEntityLivingBase extends Entity {
 	@Redirect(method = "updatePotionEffects", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/World;spawnParticle(Ljava/lang/String;DDDDDD)V"))
 	private void spawnOwnParticle(World world, String name, double x, double y, double z, double red, double green, double blue) {
 		int color = dataWatcher.getWatchableObjectInt(ETFUTURUM$COLOR_WATCHER);
-		if (ModPotions.trialOmen != null && color == ModPotions.trialOmen.getLiquidColor()) {
+		if (etfuturum$hasColor(ModPotions.trialOmen, color)) {
 			name = NamedParticles.TRIAL_OMEN;
-		} else if (ModPotions.freezing != null && color == ModPotions.freezing.getLiquidColor()) {
+		} else if (etfuturum$hasColor(ModPotions.freezing, color)) {
 			name = NamedParticles.FREEZING;
+		} else if (etfuturum$hasColor(ModPotions.infested, color)) {
+			name = NamedParticles.INFESTED;
+		} else if (etfuturum$hasColor(ModPotions.windCharged, color)) {
+			name = NamedParticles.SMALL_GUST;
+		} else if (etfuturum$hasColor(ModPotions.oozing, color)) {
+			name = "slime";
+		} else if (etfuturum$hasColor(ModPotions.weaving, color)) {
+			//The numbers above are its color, but this one takes a speed
+			world.spawnParticle("blockcrack_" + Block.getIdFromBlock(Blocks.web) + "_0", x, y, z, 0, 0, 0);
+			return;
 		}
 		world.spawnParticle(name, x, y, z, red, green, blue);
+	}
+
+	/**
+	 * The game calculates the color with floats, so it can be off by one.
+	 */
+	@Unique
+	private static boolean etfuturum$hasColor(Potion potion, int color) {
+		if (potion == null) {
+			return false;
+		}
+		int own = potion.getLiquidColor();
+		return Math.abs((own >> 16 & 255) - (color >> 16 & 255)) <= 1 && Math.abs((own >> 8 & 255) - (color >> 8 & 255)) <= 1 && Math.abs((own & 255) - (color & 255)) <= 1;
 	}
 }

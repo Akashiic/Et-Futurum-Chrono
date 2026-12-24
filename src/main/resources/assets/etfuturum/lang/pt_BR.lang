@@ -15,6 +15,10 @@ enchantment.density=Densidade
 enchantment.breach=Ruptura
 enchantment.sweeping_edge=Alcance
 enchantment.wind_burst=Rajada de Vento
+enchantment.soul_speed=Velocidade das Almas
+enchantment.waterWalker=Passos Profundos
+enchantment.binding_curse=§cMaldição do Ligamento
+enchantment.vanishing_curse=§cMaldição do Desaparecimento
 enchantment.lunge=Estocada
 
 # Containers
@@ -1889,6 +1893,30 @@ subtitle.entity.breeze.slide=Vórtice desliza
 subtitle.entity.breeze.whirl=Vórtice gira
 subtitle.entity.parrot.imitate.breeze=Papagaio imita um Vórtice
 
+# Effects, potions and enchantments up to 26.4
+potion.infested=Infestação
+potion.infested.postfix=Poção de Infestação
+item.etfuturum.tipped_arrow.potion.infested.name=Flecha de Infestação
+potion.oozing=Pegajosidade
+potion.oozing.postfix=Poção de Pegajosidade
+item.etfuturum.tipped_arrow.potion.oozing.name=Flecha de Pegajosidade
+potion.weaving=Tecelagem
+potion.weaving.postfix=Poção de Tecelagem
+item.etfuturum.tipped_arrow.potion.weaving.name=Flecha de Tecelagem
+potion.wind_charged=Ventania
+potion.wind_charged.postfix=Poção de Ventania
+item.etfuturum.tipped_arrow.potion.wind_charged.name=Flecha de Ventania
+potion.luck=Sorte
+potion.luck.postfix=Poção de Sorte
+item.etfuturum.tipped_arrow.potion.luck.name=Flecha de Sorte
+potion.unluck=Má Sorte
+potion.unluck.postfix=Poção de Má Sorte
+item.etfuturum.tipped_arrow.potion.unluck.name=Flecha de Má Sorte
+potion.turtle_master.postfix=Poção do Mestre-Tartaruga
+item.etfuturum.tipped_arrow.potion.turtle_master.name=Flecha do Mestre-Tartaruga
+potion.potency.4=V
+potion.potency.5=VI
+subtitle.particle.soul_escape=Alma escapa
 etfuturum.villager.none=Aldeão
 etfuturum.villager.nitwit=Palerma
 etfuturum.villager.armorer=Armeiro

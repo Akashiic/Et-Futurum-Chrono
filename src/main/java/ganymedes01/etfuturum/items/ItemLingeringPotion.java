@@ -8,6 +8,7 @@ import ganymedes01.etfuturum.configuration.configs.ConfigBlocksItems;
 import ganymedes01.etfuturum.core.utils.Utils;
 import ganymedes01.etfuturum.dispenser.DispenserBehaviourLingeringPotion;
 import ganymedes01.etfuturum.entities.EntityLingeringPotion;
+import ganymedes01.etfuturum.potion.ModernPotion;
 import net.minecraft.block.BlockDispenser;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.creativetab.CreativeTabs;
@@ -122,6 +123,10 @@ public class ItemLingeringPotion extends ItemPotion {
 		List<PotionEffect> list = getEffects(stack);
 		String s1;
 
+		String ownName = ModernPotion.getOwnName(stack);
+		if (ownName != null) {
+			return s + StatCollector.translateToLocal(ownName + ".postfix").trim();
+		}
 		if (list != null && !list.isEmpty()) {
 			s1 = list.get(0).getEffectName();
 			s1 = s1 + ".postfix";
