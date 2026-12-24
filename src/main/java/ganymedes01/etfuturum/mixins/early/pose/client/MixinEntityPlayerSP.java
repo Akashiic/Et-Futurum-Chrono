@@ -31,7 +31,7 @@ public abstract class MixinEntityPlayerSP extends AbstractClientPlayer {
 		super(world, profile);
 	}
 
-	@Inject(method = "onLivingUpdate", at = @At(value = "INVOKE", target = "Lnet/minecraft/util/MovementInput;updatePlayerMoveState()V", shift = At.Shift.AFTER))
+	@Inject(method = {"onLivingUpdate", "localOnLivingUpdate"}, at = @At(value = "INVOKE", target = "Lnet/minecraft/util/MovementInput;updatePlayerMoveState()V", shift = At.Shift.AFTER))
 	private void changeInput(CallbackInfo ci) {
 		boolean swimming = PlayerPoses.getState(this).isSwimming();
 		if (movementInput.sneak) {
@@ -59,13 +59,13 @@ public abstract class MixinEntityPlayerSP extends AbstractClientPlayer {
 		movementInput.moveStrafe *= factor;
 	}
 
-	@ModifyExpressionValue(method = "onLivingUpdate", at = @At(value = "FIELD", target = "Lnet/minecraft/client/entity/EntityPlayerSP;onGround:Z", ordinal = 0))
+	@ModifyExpressionValue(method = {"onLivingUpdate", "localOnLivingUpdate"}, at = @At(value = "FIELD", target = "Lnet/minecraft/client/entity/EntityPlayerSP;onGround:Z", ordinal = 0))
 	private boolean startSprintingUnderWater(boolean onGround) {
 		return onGround || ConfigFunctions.enableSwimming && PlayerPoses.isUnderWater(this);
 	}
 
 	//Swimmers neither stop at walls nor at the ground
-	@WrapWithCondition(method = "onLivingUpdate", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/entity/EntityPlayerSP;setSprinting(Z)V"))
+	@WrapWithCondition(method = {"onLivingUpdate", "localOnLivingUpdate"}, at = @At(value = "INVOKE", target = "Lnet/minecraft/client/entity/EntityPlayerSP;setSprinting(Z)V"))
 	private boolean keepSwimming(EntityPlayerSP player, boolean sprinting) {
 		return sprinting || !PlayerPoses.getState(player).isSwimming() || !isInWater()
 				|| getFoodStats().getFoodLevel() <= 6 && !capabilities.allowFlying
