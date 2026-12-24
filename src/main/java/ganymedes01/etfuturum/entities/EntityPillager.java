@@ -9,7 +9,6 @@ import ganymedes01.etfuturum.items.ItemCrossbow;
 import ganymedes01.etfuturum.lib.Reference;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.monster.EntityIronGolem;
-import net.minecraft.entity.passive.EntityVillager;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
@@ -64,7 +63,7 @@ public class EntityPillager extends EntityIllager implements ICrossbowUser {
 		}
 		addIdleTasks(15, 15);
 		addTarget(2, EntityPlayer.class, true);
-		addTarget(3, EntityVillager.class, false);
+		addVillagerTargets(3, false);
 		addTarget(3, EntityIronGolem.class, true);
 	}
 

@@ -1362,9 +1362,14 @@ public class EtFuturum {
 				config.addModernSoundEvents("entity.baby_cat.stray_ambient");
 			}
 		}
-		if (ConfigEntities.enableLlamas) {
+		if (ConfigEntities.hasLlamas) {
 			config.addModernSoundEvents("entity.llama.ambient", "entity.llama.angry", "entity.llama.chest", "entity.llama.death", "entity.llama.eat",
 					"entity.llama.hurt", "entity.llama.spit", "entity.llama.step", "entity.llama.swag");
+		}
+		if (ConfigEntities.enableWanderingTraders) {
+			for (String sound : new String[]{"ambient", "death", "disappeared", "drink_milk", "drink_potion", "hurt", "no", "reappeared", "trade", "yes"}) {
+				config.addModernSoundEvents("entity.wandering_trader." + sound);
+			}
 		}
 		if (ConfigEntities.enableTurtles) {
 			config.addModernSoundEvents("entity.turtle.ambient_land", "entity.turtle.death", "entity.turtle.death_baby", "entity.turtle.hurt", "entity.turtle.hurt_baby",

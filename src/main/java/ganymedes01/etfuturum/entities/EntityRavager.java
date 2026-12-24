@@ -68,7 +68,7 @@ public class EntityRavager extends EntityRaider {
 		tasks.addTask(6, new EntityAIWatchClosest(this, EntityPlayer.class, 6));
 		tasks.addTask(10, new EntityAIWatchClosest(this, EntityLiving.class, 8));
 		addTarget(3, EntityPlayer.class, true);
-		addTarget(4, EntityVillager.class, true);
+		addVillagerTargets(4, true);
 		addTarget(4, EntityIronGolem.class, true);
 	}
 

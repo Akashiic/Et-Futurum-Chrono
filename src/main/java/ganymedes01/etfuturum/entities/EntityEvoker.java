@@ -9,7 +9,6 @@ import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.monster.EntityIronGolem;
 import net.minecraft.entity.passive.EntitySheep;
-import net.minecraft.entity.passive.EntityVillager;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.scoreboard.Team;
 import net.minecraft.util.AxisAlignedBB;
@@ -34,7 +33,7 @@ public class EntityEvoker extends EntitySpellcasterIllager {
 		tasks.addTask(6, new WololoTask());
 		addIdleTasks(3, 8);
 		addTarget(2, EntityPlayer.class, LONG_MEMORY);
-		addTarget(3, EntityVillager.class, false);
+		addVillagerTargets(3, false);
 		addTarget(3, EntityIronGolem.class, false);
 	}
 

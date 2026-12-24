@@ -12,7 +12,6 @@ import net.minecraft.entity.ai.EntityAINearestAttackableTarget;
 import net.minecraft.entity.ai.attributes.AttributeModifier;
 import net.minecraft.entity.ai.attributes.IAttributeInstance;
 import net.minecraft.entity.monster.EntityIronGolem;
-import net.minecraft.entity.passive.EntityVillager;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Items;
 import net.minecraft.item.Item;
@@ -68,7 +67,7 @@ public class EntityVindicator extends EntityIllager {
 		});
 		addIdleTasks(3, 8);
 		addTarget(2, EntityPlayer.class, true);
-		addTarget(3, EntityVillager.class, true);
+		addVillagerTargets(3, true);
 		addTarget(3, EntityIronGolem.class, true);
 		targetTasks.addTask(4, new EntityAINearestAttackableTarget(this, EntityLivingBase.class, 0, true, true, target -> canAttack((EntityLivingBase) target)) {
 			@Override

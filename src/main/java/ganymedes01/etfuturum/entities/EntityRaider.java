@@ -1,6 +1,7 @@
 package ganymedes01.etfuturum.entities;
 
 import ganymedes01.etfuturum.ModBlocks;
+import ganymedes01.etfuturum.configuration.configs.ConfigEntities;
 import ganymedes01.etfuturum.entities.ai.EntityAIPatrol;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
@@ -10,6 +11,7 @@ import net.minecraft.entity.ai.EntityAIHurtByTarget;
 import net.minecraft.entity.ai.EntityAINearestAttackableTarget;
 import net.minecraft.entity.ai.EntityAISwimming;
 import net.minecraft.entity.monster.EntityMob;
+import net.minecraft.entity.passive.EntityVillager;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.ChunkCoordinates;
@@ -60,6 +62,13 @@ public abstract class EntityRaider extends EntityMob {
 	 */
 	protected final void addTarget(int priority, Class<? extends Entity> type, boolean checkSight) {
 		targetTasks.addTask(priority, createTargetTask(type, TARGET_CHANCE, checkSight));
+	}
+
+	protected final void addVillagerTargets(int priority, boolean checkSight) {
+		addTarget(priority, EntityVillager.class, checkSight);
+		if (ConfigEntities.enableWanderingTraders) {
+			addTarget(priority, EntityWanderingTrader.class, checkSight);
+		}
 	}
 
 	/**

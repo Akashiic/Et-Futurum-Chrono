@@ -92,6 +92,7 @@ import ganymedes01.etfuturum.entities.EntityStray;
 import ganymedes01.etfuturum.entities.EntityStrider;
 import ganymedes01.etfuturum.entities.EntityTadpole;
 import ganymedes01.etfuturum.entities.EntityTippedArrow;
+import ganymedes01.etfuturum.entities.EntityTraderLlama;
 import ganymedes01.etfuturum.entities.EntityTropicalFish;
 import ganymedes01.etfuturum.entities.EntityTurtle;
 import ganymedes01.etfuturum.entities.EntityEvoker;
@@ -99,6 +100,7 @@ import ganymedes01.etfuturum.entities.EntityEvokerFangs;
 import ganymedes01.etfuturum.entities.EntityIllusioner;
 import ganymedes01.etfuturum.entities.EntityVex;
 import ganymedes01.etfuturum.entities.EntityWarden;
+import ganymedes01.etfuturum.entities.EntityWanderingTrader;
 import ganymedes01.etfuturum.entities.EntityZoglin;
 import ganymedes01.etfuturum.entities.EntityVindicator;
 import ganymedes01.etfuturum.entities.EntityZombieVillager;
@@ -160,6 +162,7 @@ import ganymedes01.etfuturum.tileentities.TileEntityWoodSign;
 import ganymedes01.etfuturum.vibration.VibrationEventHandler;
 import ganymedes01.etfuturum.world.CatSpawner;
 import ganymedes01.etfuturum.world.PatrolSpawner;
+import ganymedes01.etfuturum.world.WanderingTraderSpawner;
 import ganymedes01.etfuturum.world.PhantomSpawner;
 import ganymedes01.etfuturum.world.SurvivalSources;
 import ganymedes01.etfuturum.world.WardenSummoner;
@@ -531,9 +534,19 @@ public class CommonProxy implements IGuiHandler {
 
 		if (ConfigEntities.enableLlamas) {
 			ModEntityList.registerEntity(EntityLlama.class, "llama", 47, EtFuturum.instance, 160, 3, true, 0xC09E7D, 0x995F40);
-			ModEntityList.registerEntity(EntityLlamaSpit.class, "llama_spit", 48, EtFuturum.instance, 64, 10, true);
 			EntityRegistry.addSpawn(EntityLlama.class, 5, 4, 6, EnumCreatureType.creature, withMutations(BiomeGenBase.extremeHills, BiomeGenBase.extremeHillsEdge, BiomeGenBase.extremeHillsPlus));
 			EntityRegistry.addSpawn(EntityLlama.class, 8, 4, 4, EnumCreatureType.creature, withMutations(BiomeGenBase.savannaPlateau));
+		}
+
+		if (ConfigEntities.enableWanderingTraders) {
+			ModEntityList.registerEntity(EntityTraderLlama.class, "trader_llama", 49, EtFuturum.instance, 160, 3, true, 0xEAA430, 0x456296);
+			ModEntityList.registerEntity(EntityWanderingTrader.class, "wandering_trader", 55, EtFuturum.instance, 160, 3, true, 0x456296, 0xEAA430);
+			MinecraftForge.EVENT_BUS.register(WanderingTraderSpawner.INSTANCE);
+			FMLCommonHandler.instance().bus().register(WanderingTraderSpawner.INSTANCE);
+		}
+
+		if (ConfigEntities.hasLlamas) {
+			ModEntityList.registerEntity(EntityLlamaSpit.class, "llama_spit", 48, EtFuturum.instance, 64, 10, true);
 		}
 
 		if (ConfigEntities.enableTurtles) {

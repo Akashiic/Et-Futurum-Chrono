@@ -95,6 +95,32 @@ public final class MobEquipmentRenderer {
 		TileEntityRendererDispatcher.instance.renderTileEntityAt(BANNER, -0.5D, -0.5D, -0.5D, 0);
 	}
 
+	/**
+	 * Draws a flat item in front of the folded arms of villagers.
+	 */
+	public static void renderInCrossedArms(EntityLivingBase entity, ItemStack stack, ModelRenderer arms) {
+		if (stack == null || stack.getItem() == null) {
+			return;
+		}
+		GL11.glPushMatrix();
+		arms.postRender(PIXEL);
+		GL11.glRotatef(0.75F * 180 / (float) Math.PI, 1, 0, 0);
+		GL11.glScalef(1.07F, 1.07F, 1.07F);
+		GL11.glTranslatef(0, 0.13F, -0.34F);
+		GL11.glRotatef(180, 1, 0, 0);
+		GL11.glTranslatef(0, 0.125F, 0);
+		GL11.glScalef(0.5F, 0.5F, 0.5F);
+		GL11.glTranslatef(-0.5F, -0.5F, PIXEL / 2);
+		//Undoes what the item renderer does to put an item into a hand
+		GL11.glTranslatef(0.9375F, 0.0625F, 0);
+		GL11.glRotatef(-335, 0, 0, 1);
+		GL11.glRotatef(-50, 0, 1, 0);
+		GL11.glScalef(1 / 1.5F, 1 / 1.5F, 1 / 1.5F);
+		GL11.glTranslatef(0, 0.3F, 0);
+		renderItem(entity, stack);
+		GL11.glPopMatrix();
+	}
+
 	public static void renderInHand(EntityLivingBase entity, ItemStack stack, ModelRenderer arm) {
 		GL11.glPushMatrix();
 		arm.postRender(PIXEL);

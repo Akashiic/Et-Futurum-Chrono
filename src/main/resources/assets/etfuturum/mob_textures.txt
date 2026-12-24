@@ -75,6 +75,7 @@ entity/llama_trader = entity/equipment/llama_body/trader_llama
 entity/llama_baby_trader = entity/equipment/llama_body/trader_llama_baby
 entity/llama_spit = entity/llama/llama_spit
 gui/llama_carpet_slot = gui/sprites/container/slot/llama_armor
+entity/wandering_trader = entity/wandering_trader/wandering_trader
 entity/turtle_adult = entity/turtle/turtle
 entity/turtle_baby = entity/turtle/turtle_baby
 models/armor/turtle_layer_1 = entity/equipment/humanoid/turtle_scute

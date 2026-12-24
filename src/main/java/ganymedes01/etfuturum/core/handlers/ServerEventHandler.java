@@ -71,6 +71,7 @@ import ganymedes01.etfuturum.entities.EntityStray;
 import ganymedes01.etfuturum.entities.EntityTippedArrow;
 import ganymedes01.etfuturum.entities.EntityTippedArrowSkeleton;
 import ganymedes01.etfuturum.entities.EntityRaider;
+import ganymedes01.etfuturum.entities.EntityWanderingTrader;
 import ganymedes01.etfuturum.entities.EntityZombieVillager;
 import ganymedes01.etfuturum.entities.LavaSpawner;
 import ganymedes01.etfuturum.entities.WaterSpawner;
@@ -116,6 +117,8 @@ import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.EntityTrackerEntry;
 import net.minecraft.entity.SharedMonsterAttributes;
+import net.minecraft.entity.ai.EntityAIAttackOnCollide;
+import net.minecraft.entity.ai.EntityAINearestAttackableTarget;
 import net.minecraft.entity.ai.EntityAIOpenDoor;
 import net.minecraft.entity.ai.EntityAITargetNonTamed;
 import net.minecraft.entity.ai.EntityAITasks.EntityAITaskEntry;
@@ -1723,7 +1726,11 @@ public class ServerEventHandler {
 
 	@SubscribeEvent
 	public void spawnEvent(EntityJoinWorldEvent event) {
-		if (ConfigEntities.enableLlamas && event.entity instanceof EntityWolf wolf) {
+		if (ConfigEntities.enableWanderingTraders && event.entity instanceof EntityZombie zombie && !(zombie instanceof EntityPigZombie)) {
+			zombie.tasks.addTask(4, new EntityAIAttackOnCollide(zombie, EntityWanderingTrader.class, 1, true));
+			zombie.targetTasks.addTask(2, new EntityAINearestAttackableTarget(zombie, EntityWanderingTrader.class, 0, false));
+		}
+		if (ConfigEntities.hasLlamas && event.entity instanceof EntityWolf wolf) {
 			wolf.tasks.addTask(3, new EntityAIAvoidLlama(wolf));
 		}
 		if (event.entity instanceof EntityPig pig) {

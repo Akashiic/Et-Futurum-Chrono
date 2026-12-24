@@ -30,6 +30,7 @@ public class ConfigEntities extends ConfigBase {
 	public static boolean enableParrots;
 	public static boolean enableCats;
 	public static boolean enableLlamas;
+	public static boolean enableWanderingTraders;
 	public static boolean enableSquidInk;
 	public static boolean enableFoxes;
 	public static boolean enableTurtles;
@@ -64,6 +65,8 @@ public class ConfigEntities extends ConfigBase {
 	public static boolean enableRavagers;
 	/** If there is any mob that villagers have to run from. */
 	public static boolean hasRaiders;
+	/** Also if only the llamas of wandering traders exist. */
+	public static boolean hasLlamas;
 	public static boolean needsModernTextures;
 
 	static final String catHostile = "hostile";
@@ -116,6 +119,8 @@ public class ConfigEntities extends ConfigBase {
 
 		enableLlamas = getBoolean("enableLlamas", catNeutral, true, "They live in the hills and on savanna plateaus. Ride them until they are tamed, then they carry chests and wear carpets. The ones that are not on a lead follow the one that is. They spit at whoever hurts them, and wolves are afraid of them.");
 
+		enableWanderingTraders = getBoolean("enableWanderingTraders", catPassive, true, "Now and then they come to a player with two llamas, stay for two days, and trade things from far away. Use the gamerule doTraderSpawning to turn that off for a world.");
+
 		enableStriders = getBoolean("enableStriders", catPassive, true, "Also enables the warped fungus on a stick. Striders walk on the lava of the Nether, and can be ridden with a saddle. They eat warped fungus, so enableWarpedBlocks in experiments.cfg has to be enabled as well for that.");
 		striderSpawnWeight = getInt("striderSpawnWeight", catPassive, 60, 0, 1000, "How often striders spawn on the lava of Nether biomes, compared to other animals there. There are never more of them than of the animals in other dimensions. 0 = they don't spawn by themselves.");
 
@@ -158,8 +163,9 @@ public class ConfigEntities extends ConfigBase {
 		enableNetherEndermen = getBoolean("enableNetherEndermen", catMisc, true, "Allow endermen to rarely spawn in the Nether");
 		enableSquidInk = getBoolean("enableSquidInk", catMisc, true, "Squid now produce a cloud of floating black ink particles when attacked.");
 
+		hasLlamas = enableLlamas || enableWanderingTraders;
 		hasRaiders = enableVindicators || enablePillagers || enableRavagers || enableEvokers || enableIllusioners;
-		needsModernTextures = enableCats || enableLlamas || enableParrots || enableGoats || enablePandas || enablePolarBears || enableTurtles || enableFrogs || enableFish || enableAxolotls || enableDolphins || enableGlowSquids || enableBabySquids || enableSniffers || enableHappyGhasts || enableCreakings || enableStriders || enableHoglins || enablePiglins || enableZombifiedPiglinLook || enablePhantoms || enableWardens || enableEndermite || enableBogged || enableStray || enableHusk || hasRaiders;
+		needsModernTextures = enableCats || hasLlamas || enableParrots || enableGoats || enablePandas || enablePolarBears || enableTurtles || enableFrogs || enableFish || enableAxolotls || enableDolphins || enableGlowSquids || enableBabySquids || enableSniffers || enableHappyGhasts || enableCreakings || enableStriders || enableHoglins || enablePiglins || enableZombifiedPiglinLook || enablePhantoms || enableWardens || enableEndermite || enableBogged || enableStray || enableHusk || hasRaiders;
 	}
 
 }
