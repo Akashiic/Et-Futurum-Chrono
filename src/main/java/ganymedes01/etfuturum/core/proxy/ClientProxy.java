@@ -52,10 +52,6 @@ import ganymedes01.etfuturum.client.renderer.block.BlockStonecutterRenderer;
 import ganymedes01.etfuturum.client.renderer.block.BlockTrapDoorRenderer;
 import ganymedes01.etfuturum.client.renderer.block.BlockWaterPlantRenderer;
 import ganymedes01.etfuturum.client.renderer.GlowOutlineRenderer;
-import ganymedes01.etfuturum.client.renderer.entity.VariantEggRenderer;
-import ganymedes01.etfuturum.client.renderer.entity.PigVariantRenderer;
-import ganymedes01.etfuturum.client.renderer.entity.ChickenVariantRenderer;
-import ganymedes01.etfuturum.client.renderer.entity.CowVariantRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.AllayRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.ArmadilloRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.ArmourStandRenderer;
@@ -67,8 +63,10 @@ import ganymedes01.etfuturum.client.renderer.entity.BrownMooshroomRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.CamelHuskRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.CamelRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.ChestBoatRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.ChickenVariantRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.CodRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.CopperGolemRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.CowVariantRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.CreakingRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.DolphinRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.DrownedRenderer;
@@ -86,6 +84,7 @@ import ganymedes01.etfuturum.client.renderer.entity.HappyGhastRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.HoglinRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.NautilusRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.OminousItemSpawnerRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.PigVariantRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.PiglinRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.HuskRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.IllagerRenderer;
@@ -127,7 +126,9 @@ import ganymedes01.etfuturum.client.renderer.entity.VexRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.WanderingTraderRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.VillagerZombieRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.WardenRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.VariantEggRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.WindChargeRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.WolfVariantRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.ZombieNautilusRenderer;
 import ganymedes01.etfuturum.client.renderer.item.Item3DBedRenderer;
 import ganymedes01.etfuturum.client.renderer.item.ItemBannerRenderer;
@@ -278,6 +279,7 @@ import net.minecraft.entity.monster.EntityPigZombie;
 import net.minecraft.entity.passive.EntityChicken;
 import net.minecraft.entity.passive.EntityCow;
 import net.minecraft.entity.passive.EntityPig;
+import net.minecraft.entity.passive.EntityWolf;
 import net.minecraft.entity.passive.EntitySquid;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
@@ -542,6 +544,9 @@ public class ClientProxy extends CommonProxy {
 		RenderingRegistry.registerEntityRenderingHandler(EntityGuardian.class, new GuardianRenderer());
 		RenderingRegistry.registerEntityRenderingHandler(EntityElderGuardian.class, new ElderGuardianRenderer());
 		RenderingRegistry.registerEntityRenderingHandler(EntityPig.class, ConfigEntities.enablePigVariants ? new PigVariantRenderer() : new TechnobladeCrownRenderer());
+		if (ConfigEntities.enableWolfVariants) {
+			RenderingRegistry.registerEntityRenderingHandler(EntityWolf.class, new WolfVariantRenderer());
+		}
 		if (ConfigEntities.enableCowVariants) {
 			RenderingRegistry.registerEntityRenderingHandler(EntityCow.class, new CowVariantRenderer());
 		}

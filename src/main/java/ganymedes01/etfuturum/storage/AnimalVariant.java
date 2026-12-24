@@ -1,10 +1,13 @@
 package ganymedes01.etfuturum.storage;
 
+import com.google.common.collect.ImmutableSet;
 import ganymedes01.etfuturum.lib.Reference;
 import net.minecraft.entity.Entity;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.world.World;
 import net.minecraftforge.common.IExtendedEntityProperties;
+
+import java.util.Set;
 
 /**
  * Which of its looks an animal of this version has. A look this version of the mod doesn't know is kept, and drawn like the normal one.
@@ -15,6 +18,17 @@ public final class AnimalVariant implements IExtendedEntityProperties {
 	public static final String DEFAULT = "";
 	public static final String WARM = "warm";
 	public static final String COLD = "cold";
+
+	public static final String ASHEN = "ashen";
+	public static final String BLACK = "black";
+	public static final String CHESTNUT = "chestnut";
+	public static final String RUSTY = "rusty";
+	public static final String SNOWY = "snowy";
+	public static final String SPOTTED = "spotted";
+	public static final String STRIPED = "striped";
+	public static final String WOODS = "woods";
+	/** The looks of wolves, except the normal one. */
+	public static final Set<String> WOLVES = ImmutableSet.of(ASHEN, BLACK, CHESTNUT, RUSTY, SNOWY, SPOTTED, STRIPED, WOODS);
 
 	private static final String PROPERTIES_NAME = Reference.MOD_ID + ":animal_variant";
 	/** The same as in newer versions. */

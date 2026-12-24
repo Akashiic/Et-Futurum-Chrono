@@ -204,6 +204,7 @@ import net.minecraft.entity.monster.EntityEnderman;
 import net.minecraft.entity.monster.EntityMagmaCube;
 import net.minecraft.entity.monster.EntitySkeleton;
 import net.minecraft.entity.monster.EntityZombie;
+import net.minecraft.entity.passive.EntityWolf;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
 import net.minecraft.world.World;
@@ -612,6 +613,12 @@ public class CommonProxy implements IGuiHandler {
 
 		if (ConfigEntities.enableChickenVariants) {
 			ModEntityList.registerEntity(EntityVariantEgg.class, "variant_egg", 56, EtFuturum.instance, 64, 10, true);
+		}
+
+		if (ConfigEntities.enableWolfVariants) {
+			EntityRegistry.addSpawn(EntityWolf.class, 8, 4, 8, EnumCreatureType.creature, withMutations(BiomeGenBase.savannaPlateau));
+			EntityRegistry.addSpawn(EntityWolf.class, 8, 2, 4, EnumCreatureType.creature, withMutations(BiomeGenBase.jungleEdge));
+			EntityRegistry.addSpawn(EntityWolf.class, 2, 4, 8, EnumCreatureType.creature, withMutations(BiomeGenBase.mesaPlateau_F));
 		}
 
 		if (ConfigEntities.enableSkeletonHorseTraps || ConfigEntities.enableZombieHorses) {
