@@ -192,6 +192,14 @@ public class EntityNewBoat extends Entity {
 		}
 	}
 
+	/**
+	 * These are not put into boats by touching them.
+	 */
+	private static boolean staysOut(Entity entity) {
+		return entity instanceof EntityPlayer || entity instanceof EntityWaterMob || entity instanceof EntityGlowSquid || entity instanceof EntityFish || entity instanceof EntityDolphin || entity instanceof EntityGuardian
+				|| entity instanceof EntityTadpole || entity instanceof EntityAbstractNautilus || entity instanceof EntityCreaking || entity instanceof EntitySulfurCube;
+	}
+
 	public List<EntityLivingBase> getPassengers() {
 		List<EntityLivingBase> list = new ArrayList<EntityLivingBase>();
 		if (riddenByEntity instanceof EntityLivingBase) {
@@ -512,7 +520,7 @@ public class EntityNewBoat extends Entity {
 				Entity entity = list.get(j);
 
 				if (entity.ridingEntity != this) {
-					if (flag && this.getPassengers().size() < 2 && !entity.isRiding() && entity.width < this.width && entity instanceof EntityLivingBase && !(entity instanceof EntityWaterMob) && !(entity instanceof EntityPlayer)) {
+					if (flag && this.getPassengers().size() < 2 && !entity.isRiding() && entity.width < this.width && entity instanceof EntityLivingBase && !staysOut(entity)) {
 						if (canEntitySit(entity)) {
 							addToBoat(entity);
 						}
