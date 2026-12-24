@@ -128,7 +128,7 @@ public class ConfigEntities extends ConfigBase {
 
 		enableLlamas = getBoolean("enableLlamas", catNeutral, true, "They live in the hills and on savanna plateaus. Ride them until they are tamed, then they carry chests and wear carpets. The ones that are not on a lead follow the one that is. They spit at whoever hurts them, and wolves are afraid of them.");
 
-		enableCamels = getBoolean("enableCamels", catPassive, true, "They live in deserts, and one appears in each desert village. With a saddle they carry two players out of reach of most monsters, walk over fences and dash instead of jumping. They are bred with cactus.");
+		enableCamels = getBoolean("enableCamels", catPassive, true, "They live in deserts, and one appears in each desert village. With a saddle they carry two players out of reach of most monsters, walk over fences and dash instead of jumping. They are bred with cactus. Also enables camel husks, on which some husks of the desert ride, together with a parched if that is enabled.");
 
 		enableWanderingTraders = getBoolean("enableWanderingTraders", catPassive, true, "Now and then they come to a player with two llamas, stay for two days, and trade things from far away. Use the gamerule doTraderSpawning to turn that off for a world.");
 

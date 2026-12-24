@@ -11,7 +11,9 @@ import net.minecraft.entity.projectile.EntityArrow;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.potion.PotionEffect;
+import net.minecraft.util.MathHelper;
 import net.minecraft.util.MovingObjectPosition;
+import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
 
 import java.util.ArrayList;
@@ -23,6 +25,7 @@ public abstract class EntityTippedArrowSkeleton extends EntitySkeleton {
 
 	private static final int SHOT_TASK_PRIORITY = 4;
 	private static final float SHOT_RANGE = 15;
+	private static final double RIDER_CLEARANCE = 2.2D;
 
 	protected EntityTippedArrowSkeleton(World world) {
 		super(world);
@@ -87,8 +90,27 @@ public abstract class EntityTippedArrowSkeleton extends EntitySkeleton {
 			arrow = new EntityArrow(worldObj, this, target, 1.6F, inaccuracy);
 		}
 		MobArrows.applyBow(arrow, this, power);
+		aimPastRiders(arrow, target);
 		playSound("random.bow", 1, 1 / (rand.nextFloat() * 0.4F + 0.8F));
 		worldObj.spawnEntityInWorld(arrow);
+	}
+
+	/**
+	 * On the back of a camel the other rider would be in the way.
+	 */
+	private void aimPastRiders(EntityArrow arrow, EntityLivingBase target) {
+		if (!(ridingEntity instanceof EntityMobSeat seat) || seat.getMount() == null || seat.getMount().riddenByEntity == null) {
+			return;
+		}
+		double speed = MathHelper.sqrt_double(arrow.motionX * arrow.motionX + arrow.motionZ * arrow.motionZ);
+		if (speed == 0 || getDistanceToEntity(target) < RIDER_CLEARANCE * 2) {
+			return;
+		}
+		double time = RIDER_CLEARANCE / speed;
+		Vec3 end = Vec3.createVectorHelper(arrow.posX + arrow.motionX * time, arrow.posY + arrow.motionY * time, arrow.posZ + arrow.motionZ * time);
+		if (worldObj.rayTraceBlocks(Vec3.createVectorHelper(arrow.posX, arrow.posY, arrow.posZ), end) == null) {
+			arrow.setPosition(end.xCoord, end.yCoord, end.zCoord);
+		}
 	}
 
 	private ItemStack createArrow() {

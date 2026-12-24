@@ -56,6 +56,7 @@ import ganymedes01.etfuturum.elytra.IElytraPlayer;
 
 import ganymedes01.etfuturum.entities.EntityBoostingFireworkRocket;
 import ganymedes01.etfuturum.entities.EntityBrownMooshroom;
+import ganymedes01.etfuturum.entities.EntityCamelHusk;
 import ganymedes01.etfuturum.entities.EntityDrowned;
 import ganymedes01.etfuturum.entities.EntityEndermite;
 import ganymedes01.etfuturum.entities.EntityFox;
@@ -561,6 +562,11 @@ public class ServerEventHandler {
 	@SubscribeEvent
 	public void livingAttack(LivingAttackEvent event) {
 		if (event.source == DamageSource.wither && event.entityLiving instanceof EntitySkeleton && ((EntitySkeleton) event.entityLiving).getSkeletonType() == 1) {
+			event.setCanceled(true);
+			return;
+		}
+
+		if (event.source instanceof EntityDamageSourceIndirect && event.source.getEntity() != null && EntityCamelHusk.rideTogether(event.source.getEntity(), event.entityLiving)) {
 			event.setCanceled(true);
 			return;
 		}
@@ -1627,6 +1633,8 @@ public class ServerEventHandler {
 					}
 				}
 			}
+		} else if (entity instanceof EntityHusk husk) {
+			husk.setSpawnsNaturally();
 		} else if (ConfigEntities.enableStray && !ConfigWorld.oldStraySpawning && EntityList.getEntityID(entity) == 51 /*Skeleton ID*/ && world.rand.nextFloat() < .80F && world.canBlockSeeTheSky(x, y + 1, z)) {
 			Chunk chunk = world.getChunkFromBlockCoords(x, z);
 			BiomeDictionary.Type[] biomeTags = BiomeDictionary.getTypesForBiome(chunk.getBiomeGenForWorldCoords(x & 15, z & 15, world.getWorldChunkManager()));
@@ -1642,6 +1650,7 @@ public class ServerEventHandler {
 			if (ArrayUtils.contains(biomeTags, BiomeDictionary.Type.HOT) && ArrayUtils.contains(biomeTags, BiomeDictionary.Type.DRY) && ArrayUtils.contains(biomeTags, BiomeDictionary.Type.SANDY)) {
 				EntityHusk husk = new EntityHusk(world);
 				replaceEntity(entity, husk, world, event);
+				husk.setSpawnsNaturally();
 				husk.onSpawnWithEgg(null);
 				event.setResult(Result.DENY);
 			}

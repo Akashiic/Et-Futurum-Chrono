@@ -58,6 +58,7 @@ import ganymedes01.etfuturum.client.renderer.entity.BeeRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.BoggedRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.BreezeRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.BrownMooshroomRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.CamelHuskRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.CamelRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.ChestBoatRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.CodRenderer;
@@ -160,6 +161,7 @@ import ganymedes01.etfuturum.entities.EntityBreeze;
 import ganymedes01.etfuturum.entities.EntityBreezeWindCharge;
 import ganymedes01.etfuturum.entities.EntityBrownMooshroom;
 import ganymedes01.etfuturum.entities.EntityCamel;
+import ganymedes01.etfuturum.entities.EntityCamelHusk;
 import ganymedes01.etfuturum.entities.EntityCod;
 import ganymedes01.etfuturum.entities.EntityCreaking;
 import ganymedes01.etfuturum.entities.EntityDolphin;
@@ -450,6 +452,7 @@ public class ClientProxy extends CommonProxy {
 			RenderingRegistry.registerEntityRenderingHandler(EntityPigZombie.class, new PiglinRenderer("zombified_piglin_adult", "zombified_piglin_baby"));
 		}
 		RenderingRegistry.registerEntityRenderingHandler(EntityCamel.class, new CamelRenderer());
+		RenderingRegistry.registerEntityRenderingHandler(EntityCamelHusk.class, new CamelHuskRenderer());
 		if (ConfigEntities.enableCamels) {
 			CamelRidingHandler ridingHandler = new CamelRidingHandler();
 			MinecraftForge.EVENT_BUS.register(ridingHandler);

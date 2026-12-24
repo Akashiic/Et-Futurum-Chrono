@@ -100,6 +100,7 @@ public class EntityParrot extends EntityTameable implements INoGravityEntity {
 		IMITATIONS.put(EntityZombie.class, "zombie");
 		IMITATIONS.put(EntityBogged.class, "bogged");
 		IMITATIONS.put(EntityBreeze.class, "breeze");
+		IMITATIONS.put(EntityCamelHusk.class, "camel_husk");
 		IMITATIONS.put(EntityCreaking.class, "creaking");
 		IMITATIONS.put(EntityDrowned.class, "drowned");
 		IMITATIONS.put(EntityElderGuardian.class, "elder_guardian");
@@ -127,7 +128,7 @@ public class EntityParrot extends EntityTameable implements INoGravityEntity {
 	/**
 	 * The sounds of parrots that imitate a mob, without the part that all of them have in common.
 	 */
-	public static final String[] IMITATED_MOBS = {"blaze", "bogged", "breeze", "creaking", "creeper", "drowned", "elder_guardian", "ender_dragon", "endermite", "evoker", "ghast", "guardian", "hoglin", "husk", "illusioner", "magma_cube", "parched", "phantom",
+	public static final String[] IMITATED_MOBS = {"blaze", "bogged", "breeze", "camel_husk", "creaking", "creeper", "drowned", "elder_guardian", "ender_dragon", "endermite", "evoker", "ghast", "guardian", "hoglin", "husk", "illusioner", "magma_cube", "parched", "phantom",
 			"piglin", "piglin_brute", "pillager", "ravager", "shulker", "silverfish", "skeleton", "slime", "spider", "stray", "vex", "vindicator", "warden", "witch", "wither", "wither_skeleton", "zoglin", "zombie", "zombie_horse", "zombie_villager"};
 
 	private final SlowMotion slowMotion = new SlowMotion();
@@ -463,7 +464,7 @@ public class EntityParrot extends EntityTameable implements INoGravityEntity {
 	 * @return The sound of a parrot that imitates that mob, or null if they don't
 	 */
 	private static String getImitation(EntityLiving mob) {
-		if (mob instanceof EntityHorse horse) {
+		if (mob instanceof EntityHorse horse && !(horse instanceof EntityCamel)) {
 			return horse.getHorseType() == 3 ? "zombie_horse" : null;
 		}
 		String imitation = IMITATIONS.get(mob.getClass());

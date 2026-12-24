@@ -55,6 +55,7 @@ import ganymedes01.etfuturum.entities.EntityBreeze;
 import ganymedes01.etfuturum.entities.EntityBreezeWindCharge;
 import ganymedes01.etfuturum.entities.EntityBrownMooshroom;
 import ganymedes01.etfuturum.entities.EntityCamel;
+import ganymedes01.etfuturum.entities.EntityCamelHusk;
 import ganymedes01.etfuturum.entities.EntityCod;
 import ganymedes01.etfuturum.entities.EntityCrossbowArrow;
 import ganymedes01.etfuturum.entities.EntityCrossbowFirework;
@@ -571,6 +572,7 @@ public class CommonProxy implements IGuiHandler {
 		if (ConfigEntities.enableCamels) {
 			ModEntityList.registerEntity(EntityCamel.class, "camel", 83, EtFuturum.instance, 160, 3, true, 0xFCC369, 0xCB9337);
 			EntityRegistry.addSpawn(EntityCamel.class, 1, 1, 1, EnumCreatureType.creature, getDeserts());
+			ModEntityList.registerEntity(EntityCamelHusk.class, "camel_husk", 84, EtFuturum.instance, 160, 3, true, 0x988457, 0x5F4A2E);
 			FMLCommonHandler.instance().bus().register(CamelSpawner.INSTANCE);
 		}
 

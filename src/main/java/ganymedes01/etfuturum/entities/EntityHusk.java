@@ -1,10 +1,13 @@
 package ganymedes01.etfuturum.entities;
 
+import ganymedes01.etfuturum.ModItems;
+import ganymedes01.etfuturum.configuration.configs.ConfigEntities;
 import ganymedes01.etfuturum.lib.Reference;
 import ganymedes01.etfuturum.world.RegionalDifficulty;
 import net.minecraft.block.Block;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.IEntityLivingData;
 import net.minecraft.entity.monster.EntityZombie;
 import net.minecraft.item.ItemStack;
 import net.minecraft.potion.Potion;
@@ -20,6 +23,8 @@ public class EntityHusk extends EntityZombie {
 
 	private static final int CONVERTING = 16;
 	private static final int HUNGER_TIME = 140;
+	/** Newer versions try it once for each group, with a chance of 10%. */
+	private static final float CAMEL_CHANCE = 0.04F;
 
 	/*
 	 * We set this to true to force the brightness to be 0 in onLivingUpdate so the husk does not burn.
@@ -27,6 +32,7 @@ public class EntityHusk extends EntityZombie {
 	 * what other code sees when it gets the entity brightness.
 	 */
 	private boolean ignoreSunlight;
+	private boolean spawnsNaturally;
 
 	public EntityHusk(World world) {
 		super(world);
@@ -51,6 +57,34 @@ public class EntityHusk extends EntityZombie {
 	@Override
 	public boolean canBreatheUnderwater() {
 		return true;
+	}
+
+	/**
+	 * Called before {@link #onSpawnWithEgg}, only these can come with a camel.
+	 */
+	public void setSpawnsNaturally() {
+		spawnsNaturally = true;
+	}
+
+	@Override
+	public IEntityLivingData onSpawnWithEgg(IEntityLivingData data) {
+		data = super.onSpawnWithEgg(data);
+		if (spawnsNaturally && ConfigEntities.enableCamels && !isChild() && ridingEntity == null && rand.nextFloat() < CAMEL_CHANCE) {
+			EntityCamelHusk.spawnWithRiders(this);
+		}
+		spawnsNaturally = false;
+		return data;
+	}
+
+	@Override
+	protected void dropFewItems(boolean hitByPlayer, int looting) {
+		super.dropFewItems(hitByPlayer, looting);
+		if (ridingEntity instanceof EntityCamelHusk && ModItems.RABBIT_FOOT.isEnabled()) {
+			int count = rand.nextInt(2) + rand.nextInt(looting + 1);
+			if (count > 0) {
+				entityDropItem(ModItems.RABBIT_FOOT.newItemStack(count), 0);
+			}
+		}
 	}
 
 	@Override

@@ -1381,7 +1381,7 @@ public class EtFuturum {
 		}
 		if (ConfigEntities.enableCamels) {
 			for (String sound : new String[]{"ambient", "dash", "dash_ready", "death", "eat", "hurt", "saddle", "sit", "stand", "step", "step_sand"}) {
-				config.addModernSoundEvents("entity.camel." + sound);
+				config.addModernSoundEvents("entity.camel." + sound, "entity.camel_husk." + sound);
 			}
 		}
 		if (ConfigEntities.enableWanderingTraders) {
