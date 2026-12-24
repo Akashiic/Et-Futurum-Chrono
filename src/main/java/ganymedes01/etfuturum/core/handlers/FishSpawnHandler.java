@@ -4,6 +4,7 @@ import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import ganymedes01.etfuturum.configuration.configs.ConfigEntities;
 import ganymedes01.etfuturum.entities.EntityCod;
 import ganymedes01.etfuturum.entities.EntityFish;
+import ganymedes01.etfuturum.entities.EntityPufferfish;
 import ganymedes01.etfuturum.entities.EntitySalmon;
 import ganymedes01.etfuturum.entities.EntityTropicalFish;
 import net.minecraft.block.material.Material;
@@ -74,10 +75,12 @@ public class FishSpawnHandler {
 				entries.add(new SpawnListEntry(EntitySalmon.class, 15, 1, 5));
 			} else if (biome.temperature >= WARM || BiomeDictionary.isBiomeOfType(biome, Type.HOT)) {
 				entries.add(new SpawnListEntry(EntityTropicalFish.class, 25, 8, 8));
+				entries.add(new SpawnListEntry(EntityPufferfish.class, 15, 1, 3));
 			} else {
 				entries.add(new SpawnListEntry(EntityCod.class, 13, 3, 6));
 				entries.add(new SpawnListEntry(EntitySalmon.class, 5, 1, 5));
 				entries.add(new SpawnListEntry(EntityTropicalFish.class, 8, 8, 8));
+				entries.add(new SpawnListEntry(EntityPufferfish.class, 2, 1, 3));
 			}
 		} else if (BiomeDictionary.isBiomeOfType(biome, Type.RIVER)) {
 			entries.add(new SpawnListEntry(EntitySalmon.class, 5, 1, 5));

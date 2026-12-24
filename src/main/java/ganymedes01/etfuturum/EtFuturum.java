@@ -1318,7 +1318,9 @@ public class EtFuturum {
 		}
 		if (ConfigEntities.enableFish) {
 			config.addModernSoundEvents("entity.fish.swim", "item.bucket.empty_fish", "item.bucket.fill_fish", "entity.cod.death", "entity.cod.flop", "entity.cod.hurt",
-					"entity.salmon.death", "entity.salmon.flop", "entity.salmon.hurt", "entity.tropical_fish.death", "entity.tropical_fish.flop", "entity.tropical_fish.hurt");
+					"entity.salmon.death", "entity.salmon.flop", "entity.salmon.hurt", "entity.tropical_fish.death", "entity.tropical_fish.flop", "entity.tropical_fish.hurt",
+					"entity.puffer_fish.blow_out", "entity.puffer_fish.blow_up", "entity.puffer_fish.death", "entity.puffer_fish.flop", "entity.puffer_fish.hurt",
+					"entity.puffer_fish.sting");
 		}
 		if (ConfigEntities.enableSniffers) {
 			config.addModernSoundEvents("entity.sniffer.death", "entity.sniffer.digging", "entity.sniffer.digging_stop", "entity.sniffer.drop_seed", "entity.sniffer.eat",

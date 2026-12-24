@@ -58,6 +58,7 @@ import ganymedes01.etfuturum.entities.EntityNewBoatSeat;
 import ganymedes01.etfuturum.entities.EntityNewBoatWithChest;
 import ganymedes01.etfuturum.entities.EntityNewSnowGolem;
 import ganymedes01.etfuturum.entities.EntityPlacedEndCrystal;
+import ganymedes01.etfuturum.entities.EntityPufferfish;
 import ganymedes01.etfuturum.entities.EntityRabbit;
 import ganymedes01.etfuturum.entities.EntityRespawnedDragon;
 import ganymedes01.etfuturum.entities.EntitySalmon;
@@ -455,6 +456,7 @@ public class CommonProxy implements IGuiHandler {
 			ModEntityList.registerEntity(EntityCod.class, "cod", 30, EtFuturum.instance, 64, 3, true, 0xC1A76A, 0xE5C48B);
 			ModEntityList.registerEntity(EntitySalmon.class, "salmon", 31, EtFuturum.instance, 64, 3, true, 0xA00F10, 0x0E8474);
 			ModEntityList.registerEntity(EntityTropicalFish.class, "tropical_fish", 32, EtFuturum.instance, 64, 3, true, 0xEF6915, 0xFFF9EF);
+			ModEntityList.registerEntity(EntityPufferfish.class, "pufferfish", 33, EtFuturum.instance, 64, 3, true, 0xF6B201, 0x37C3F2);
 			FishSpawnHandler.INSTANCE.register();
 		}
 
