@@ -3,6 +3,7 @@ package ganymedes01.etfuturum.client.particle;
 import ganymedes01.etfuturum.core.utils.RandomXoshiro256StarStar;
 import ganymedes01.etfuturum.lib.Reference;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.particle.EntityCloudFX;
 import net.minecraft.client.particle.EntityFX;
 import net.minecraft.client.particle.EntityFlameFX;
 import net.minecraft.util.MathHelper;
@@ -65,6 +66,13 @@ public class CustomParticles {
 
 	public static EntityFX spawnDrippingParticleWithSound(World world, double x, double y, double z, String sound, int color, boolean splashes) {
 		EntityFX particle = new CustomDripFX(world, x, y, z, sound, color, splashes);
+		return spawnParticle(world, particle);
+	}
+
+	public static EntityFX spawnSneeze(World world, double x, double y, double z, double mX, double mY, double mZ) {
+		EntityFX particle = new EntityCloudFX(world, x, y, z, mX, mY, mZ);
+		particle.setRBGColorF(200 / 255F, 50 / 255F, 120 / 255F);
+		particle.setAlphaF(0.4F);
 		return spawnParticle(world, particle);
 	}
 

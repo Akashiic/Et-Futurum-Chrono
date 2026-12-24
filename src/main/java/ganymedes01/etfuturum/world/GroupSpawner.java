@@ -2,7 +2,9 @@ package ganymedes01.etfuturum.world;
 
 import cpw.mods.fml.common.IWorldGenerator;
 import cpw.mods.fml.common.registry.GameRegistry;
+import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.configuration.configs.ConfigEntities;
+import ganymedes01.etfuturum.entities.EntityPanda;
 import ganymedes01.etfuturum.entities.EntityPolarBear;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.IEntityLivingData;
@@ -26,12 +28,14 @@ public class GroupSpawner implements IWorldGenerator {
 	private static final int TRIES = 8;
 	private static final int SPREAD = 5;
 	private static final float POLAR_BEAR_CHANCE = 0.1F;
+	private static final float PANDA_CHANCE = 0.05F;
+	private static final int BAMBOO_SAMPLES = 16;
 
 	private GroupSpawner() {
 	}
 
 	public static void register() {
-		if (ConfigEntities.enablePolarBears) {
+		if (ConfigEntities.enablePolarBears || ConfigEntities.enablePandas) {
 			GameRegistry.registerWorldGenerator(new GroupSpawner(), Integer.MAX_VALUE);
 		}
 	}
@@ -47,6 +51,16 @@ public class GroupSpawner implements IWorldGenerator {
 				int bearZ = z + random.nextInt(16);
 				if (world.getBlock(bearX, world.getTopSolidOrLiquidBlock(bearX, bearZ) - 1, bearZ) == Blocks.ice) {
 					spawnGroup(world, random, x, z, bearX, bearZ, EntityPolarBear::new);
+				}
+			}
+		} else if (ConfigEntities.enablePandas && ModBlocks.BAMBOO.isEnabled() && BiomeDictionary.isBiomeOfType(biome, Type.JUNGLE) && random.nextFloat() < PANDA_CHANCE) {
+			//The more bamboo there is, the more likely one of these positions has some
+			for (int i = 0; i < BAMBOO_SAMPLES; i++) {
+				int bambooX = x + random.nextInt(16);
+				int bambooZ = z + random.nextInt(16);
+				if (world.getBlock(bambooX, world.getTopSolidOrLiquidBlock(bambooX, bambooZ) - 1, bambooZ) == ModBlocks.BAMBOO.get()) {
+					spawnGroup(world, random, x, z, bambooX, bambooZ, EntityPanda::new);
+					break;
 				}
 			}
 		}

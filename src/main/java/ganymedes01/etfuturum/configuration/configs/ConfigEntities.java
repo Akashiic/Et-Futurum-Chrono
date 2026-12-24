@@ -25,6 +25,7 @@ public class ConfigEntities extends ConfigBase {
 	public static boolean enableShearableSnowGolems;
 	public static boolean enableBees;
 	public static boolean enablePolarBears;
+	public static boolean enablePandas;
 	public static boolean enableSquidInk;
 	public static boolean enableFoxes;
 	public static boolean enableTurtles;
@@ -86,6 +87,7 @@ public class ConfigEntities extends ConfigBase {
 		//neutral
 		enableBees = getBoolean("enableBees", catNeutral, true, "");
 		enablePolarBears = getBoolean("enablePolarBears", catNeutral, true, "They live in snowy plains and on frozen oceans, protect their cubs and hunt foxes.");
+		enablePandas = getBoolean("enablePandas", catNeutral, true, "They live in jungles, mostly where bamboo grows. They eat bamboo and only breed near it, so it has to be enabled as well for that.");
 
 		frogspawnMob = getString("frogspawnMob", catMisc, "etfuturum.tadpole", "The name of the mob that comes out of frogspawn, as in the command /summon. If it is empty or the mob doesn't exist, nothing hatches.");
 		turtleEggMob = getString("turtleEggMob", catMisc, "etfuturum.turtle", "The name of the mob that comes out of turtle eggs, as in the command /summon. If it is empty or the mob doesn't exist, nothing hatches.");
@@ -112,7 +114,7 @@ public class ConfigEntities extends ConfigBase {
 		enableNetherEndermen = getBoolean("enableNetherEndermen", catMisc, true, "Allow endermen to rarely spawn in the Nether");
 		enableSquidInk = getBoolean("enableSquidInk", catMisc, true, "Squid now produce a cloud of floating black ink particles when attacked.");
 
-		needsModernTextures = enablePolarBears || enableTurtles || enableFrogs || enableFish || enableSniffers || enableHappyGhasts || enableCreakings || enableStriders || enableHoglins || enablePhantoms || enableBogged || enableStray || enableHusk;
+		needsModernTextures = enablePandas || enablePolarBears || enableTurtles || enableFrogs || enableFish || enableSniffers || enableHappyGhasts || enableCreakings || enableStriders || enableHoglins || enablePhantoms || enableBogged || enableStray || enableHusk;
 	}
 
 }

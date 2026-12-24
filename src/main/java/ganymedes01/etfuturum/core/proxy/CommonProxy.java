@@ -59,6 +59,7 @@ import ganymedes01.etfuturum.entities.EntityNewBoat;
 import ganymedes01.etfuturum.entities.EntityNewBoatSeat;
 import ganymedes01.etfuturum.entities.EntityNewBoatWithChest;
 import ganymedes01.etfuturum.entities.EntityNewSnowGolem;
+import ganymedes01.etfuturum.entities.EntityPanda;
 import ganymedes01.etfuturum.entities.EntityPhantom;
 import ganymedes01.etfuturum.entities.EntityPlacedEndCrystal;
 import ganymedes01.etfuturum.entities.EntityPolarBear;
@@ -455,6 +456,12 @@ public class CommonProxy implements IGuiHandler {
 			Stream<BiomeGenBase> iceSpikes = Stream.of(BiomeGenBase.getBiomeGenArray()).skip(BiomeGenBase.icePlains.biomeID + 128).limit(1).filter(BiomeGenSnow.class::isInstance);
 			EntityRegistry.addSpawn(EntityPolarBear.class, 1, 1, 2, EnumCreatureType.creature,
 					Stream.concat(snowyBiomes, iceSpikes).distinct().toArray(BiomeGenBase[]::new));
+		}
+
+		if (ConfigEntities.enablePandas) {
+			ModEntityList.registerEntity(EntityPanda.class, "panda", 41, EtFuturum.instance, 160, 3, true, 0xE7E7E7, 0x1B1B22);
+			EntityRegistry.addSpawn(EntityPanda.class, 1, 1, 2, EnumCreatureType.creature,
+					Arrays.stream(BiomeDictionary.getBiomesForType(Type.JUNGLE)).filter(biome -> biome != BiomeGenBase.jungleEdge).toArray(BiomeGenBase[]::new));
 		}
 
 		if (ConfigEntities.enableTurtles) {
