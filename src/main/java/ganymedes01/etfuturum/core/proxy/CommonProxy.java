@@ -69,6 +69,7 @@ import ganymedes01.etfuturum.entities.EntityPlacedEndCrystal;
 import ganymedes01.etfuturum.entities.EntityPolarBear;
 import ganymedes01.etfuturum.entities.EntityPufferfish;
 import ganymedes01.etfuturum.entities.EntityRabbit;
+import ganymedes01.etfuturum.entities.EntityRavager;
 import ganymedes01.etfuturum.entities.EntityRespawnedDragon;
 import ganymedes01.etfuturum.entities.EntitySalmon;
 import ganymedes01.etfuturum.entities.EntityShulker;
@@ -571,6 +572,10 @@ public class CommonProxy implements IGuiHandler {
 				MinecraftForge.EVENT_BUS.register(PatrolSpawner.INSTANCE);
 				FMLCommonHandler.instance().bus().register(PatrolSpawner.INSTANCE);
 			}
+		}
+
+		if (ConfigEntities.enableRavagers) {
+			ModEntityList.registerEntity(EntityRavager.class, "ravager", 72, EtFuturum.instance, 160, 3, true, 0x757470, 0x5B5049);
 		}
 
 		//make magmas slightly more common, hopefully.

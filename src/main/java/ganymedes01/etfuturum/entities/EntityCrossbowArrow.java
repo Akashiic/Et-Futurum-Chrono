@@ -8,6 +8,8 @@ import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.init.Items;
+import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.MathHelper;
@@ -27,6 +29,7 @@ public class EntityCrossbowArrow extends EntityTippedArrow {
 
 	public EntityCrossbowArrow(World world) {
 		super(world);
+		setArrow(new ItemStack(Items.arrow));
 	}
 
 	public EntityCrossbowArrow(World world, EntityLivingBase shooter) {
