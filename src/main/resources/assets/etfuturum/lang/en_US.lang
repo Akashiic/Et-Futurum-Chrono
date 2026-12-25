@@ -3634,3 +3634,10 @@ etfuturum.merchant.level.5=Master
 etfuturum.merchant.title=%s - %s
 etfuturum.merchant.trades=Trades
 etfuturum.merchant.deprecated=Villagers restock up to two times per day.
+
+options.attackIndicator=Attack Indicator
+options.attack.crosshair=Crosshair
+options.attack.hotbar=Hotbar
+item.modifiers.mainhand=When in Main Hand:
+attribute.modifier.equals.0=%s %s
+attribute.name.generic.attackSpeed=Attack Speed

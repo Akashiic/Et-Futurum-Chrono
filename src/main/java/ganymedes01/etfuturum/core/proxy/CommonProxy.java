@@ -27,6 +27,7 @@ import ganymedes01.etfuturum.client.gui.inventory.GuiSmithing;
 import ganymedes01.etfuturum.client.gui.inventory.GuiSmithingTable;
 import ganymedes01.etfuturum.client.gui.inventory.GuiSmoker;
 import ganymedes01.etfuturum.client.gui.inventory.GuiStonecutter;
+import ganymedes01.etfuturum.combat.AttackCooldown;
 import ganymedes01.etfuturum.configuration.configs.ConfigBlocksItems;
 import ganymedes01.etfuturum.configuration.configs.ConfigEntities;
 import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
@@ -327,6 +328,10 @@ public class CommonProxy implements IGuiHandler {
 			FMLCommonHandler.instance().bus().register(SpearCombat.INSTANCE);
 			MinecraftForge.EVENT_BUS.register(SpearCombat.INSTANCE);
 		}
+		if (ConfigMechanics.enableAttackCooldown) {
+			MinecraftForge.EVENT_BUS.register(AttackCooldown.INSTANCE);
+		}
+		FMLCommonHandler.instance().bus().register(AttackCooldown.INSTANCE);
 		if (ConfigMechanics.enableSweepAttack) {
 			MinecraftForge.EVENT_BUS.register(SweepAttackHandler.INSTANCE);
 		}

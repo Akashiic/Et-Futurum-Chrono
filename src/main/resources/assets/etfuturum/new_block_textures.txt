@@ -1076,3 +1076,10 @@ gui/sprites/container/bundle/slot_background = gui/sprites/container/bundle/slot
 gui/sprites/container/bundle/slot_highlight_back = gui/sprites/container/bundle/slot_highlight_back
 gui/sprites/container/bundle/slot_highlight_front = gui/sprites/container/bundle/slot_highlight_front
 misc/spyglass_scope = misc/spyglass_scope
+
+# Attack indicator
+gui/sprites/hud/crosshair_attack_indicator_background = gui/sprites/hud/crosshair_attack_indicator_background
+gui/sprites/hud/crosshair_attack_indicator_full = gui/sprites/hud/crosshair_attack_indicator_full
+gui/sprites/hud/crosshair_attack_indicator_progress = gui/sprites/hud/crosshair_attack_indicator_progress
+gui/sprites/hud/hotbar_attack_indicator_background = gui/sprites/hud/hotbar_attack_indicator_background
+gui/sprites/hud/hotbar_attack_indicator_progress = gui/sprites/hud/hotbar_attack_indicator_progress

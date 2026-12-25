@@ -48,6 +48,7 @@ import ganymedes01.etfuturum.command.CommandFill;
 import ganymedes01.etfuturum.command.CommandLocate;
 import ganymedes01.etfuturum.command.ModernCommands;
 
+import ganymedes01.etfuturum.combat.WeaponDamage;
 import ganymedes01.etfuturum.compat.CompatBaublesExpanded;
 import ganymedes01.etfuturum.compat.CompatMisc;
 import ganymedes01.etfuturum.compat.CompatRPLEEventHandler;
@@ -103,6 +104,8 @@ import ganymedes01.etfuturum.network.BundleSelectHandler;
 import ganymedes01.etfuturum.network.BundleSelectMessage;
 import ganymedes01.etfuturum.network.ChestBoatOpenInventoryHandler;
 import ganymedes01.etfuturum.network.ChestBoatOpenInventoryMessage;
+import ganymedes01.etfuturum.network.CombatRulesHandler;
+import ganymedes01.etfuturum.network.CombatRulesMessage;
 import ganymedes01.etfuturum.network.DeathPositionHandler;
 import ganymedes01.etfuturum.network.DeathPositionMessage;
 import ganymedes01.etfuturum.network.ElderGuardianCurseHandler;
@@ -416,6 +419,7 @@ public class EtFuturum {
 		networkWrapper.registerMessage(MerchantOffersHandler.class, MerchantOffersMessage.class, 60, Side.CLIENT);
 		networkWrapper.registerMessage(VillagerLookHandler.class, VillagerLookMessage.class, 61, Side.CLIENT);
 		networkWrapper.registerMessage(RaidBarHandler.class, RaidBarMessage.class, 62, Side.CLIENT);
+		networkWrapper.registerMessage(CombatRulesHandler.class, CombatRulesMessage.class, 63, Side.CLIENT);
 		networkWrapper.registerMessage(SmashHandler.class, SmashMessage.class, 31, Side.CLIENT);
 		networkWrapper.registerMessage(SpearJabHandler.class, SpearJabMessage.class, 41, Side.SERVER);
 		networkWrapper.registerMessage(ItemCooldownHandler.class, ItemCooldownMessage.class, 43, Side.CLIENT);
@@ -486,6 +490,9 @@ public class EtFuturum {
 			((ItemFood) Items.baked_potato).healAmount = 5;
 		}
 
+		if (ConfigMechanics.enableModernWeaponDamage) {
+			WeaponDamage.apply(true);
+		}
 		if (ConfigMechanics.enableModernStrength) {
 			ModPotions.updateStrength();
 		}

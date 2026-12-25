@@ -35,6 +35,8 @@ import ganymedes01.etfuturum.blocks.BlockSeagrass;
 import ganymedes01.etfuturum.blocks.BlockWaterPlant;
 import ganymedes01.etfuturum.blocks.IOperatorBlock;
 import ganymedes01.etfuturum.client.sound.ModSounds;
+import ganymedes01.etfuturum.combat.AttackCharge;
+import ganymedes01.etfuturum.combat.AttackCooldown;
 import ganymedes01.etfuturum.compat.CompatWater;
 import ganymedes01.etfuturum.compat.ExternalContent;
 import ganymedes01.etfuturum.compat.ModsList;
@@ -2023,6 +2025,14 @@ public class ServerEventHandler {
 		converted.playSound(Reference.MCAssetVer + ":entity.mooshroom.convert", 1, 1);
 	}
 
+	/**
+	 * With the attack cooldown, the sound of a normal attack depends on how far it has recharged.
+	 */
+	private static boolean hasOwnSounds(Entity attacker) {
+		AttackCharge charge = attacker instanceof EntityPlayer player ? AttackCooldown.getCharge(player) : null;
+		return charge != null && charge.isAttacking();
+	}
+
 	@SubscribeEvent
 	public void livingHurtEvent(LivingHurtEvent event) {
 		EntityLivingBase targetEntity = event.entityLiving;
@@ -2037,7 +2047,7 @@ public class ServerEventHandler {
 		}
 
 		// --- Attack a living entity --- //
-		if (ConfigSounds.combatSounds && event.source.damageType.equals("player")) {
+		if (ConfigSounds.combatSounds && event.source.damageType.equals("player") && !hasOwnSounds(event.source.getEntity())) {
 			EntityPlayer playerSource = (EntityPlayer) event.source.getEntity();
 			World world = playerSource.worldObj;
 			double x = targetEntity.posX;

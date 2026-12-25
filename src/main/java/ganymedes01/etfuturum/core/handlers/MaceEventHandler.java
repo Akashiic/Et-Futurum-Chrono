@@ -93,6 +93,14 @@ public final class MaceEventHandler {
 		}
 	}
 
+	/**
+	 * @return What the fall has added to the damage of the attack that is about to happen
+	 */
+	public static double getSmashDamage(EntityPlayer player) {
+		AttributeModifier modifier = player.getEntityAttribute(SharedMonsterAttributes.attackDamage).getModifier(SMASH_ID);
+		return modifier == null ? 0 : modifier.getAmount();
+	}
+
 	private static void removeSmashDamage(EntityPlayer player) {
 		IAttributeInstance attribute = player.getEntityAttribute(SharedMonsterAttributes.attackDamage);
 		AttributeModifier modifier = attribute.getModifier(SMASH_ID);

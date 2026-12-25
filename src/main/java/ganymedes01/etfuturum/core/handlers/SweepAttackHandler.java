@@ -3,6 +3,8 @@ package ganymedes01.etfuturum.core.handlers;
 import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import ganymedes01.etfuturum.ModEnchantments;
+import ganymedes01.etfuturum.combat.AttackCharge;
+import ganymedes01.etfuturum.combat.AttackCooldown;
 import ganymedes01.etfuturum.core.utils.NamedParticles;
 import ganymedes01.etfuturum.entities.EntityArmourStand;
 import ganymedes01.etfuturum.lib.Reference;
@@ -30,7 +32,7 @@ public final class SweepAttackHandler {
 
 	public static final SweepAttackHandler INSTANCE = new SweepAttackHandler();
 
-	/** How long a sword takes to recharge in newer versions, where only a recharged one sweeps. */
+	/** Without the attack cooldown. This is how long a sword takes to recharge with it, and only a recharged one sweeps. */
 	private static final int RECHARGE_TIME = 11;
 	private static final double MAX_DISTANCE_SQ = 9;
 
@@ -50,7 +52,8 @@ public final class SweepAttackHandler {
 		}
 		Attack last = attacks.get(player);
 		long time = player.worldObj.getTotalWorldTime();
-		boolean recharged = last == null || Math.abs(time - last.time) >= RECHARGE_TIME;
+		AttackCharge charge = AttackCooldown.getCharge(player);
+		boolean recharged = charge != null ? AttackCharge.isFull(charge.getAttackStrength()) : last == null || Math.abs(time - last.time) >= RECHARGE_TIME;
 		attacks.put(player, new Attack(time, recharged && canSweep(player, event.target) ? event.target.getEntityId() : -1));
 	}
 
@@ -66,20 +69,29 @@ public final class SweepAttackHandler {
 	}
 
 	/**
+	 * @return If this attack hits the others too, once the target was hurt
+	 */
+	public boolean willSweep(EntityPlayer player, Entity target) {
+		Attack attack = attacks.get(player);
+		return attack != null && attack.target == target.getEntityId();
+	}
+
+	/**
 	 * Runs once the target was hurt.
 	 */
 	@SuppressWarnings("unchecked")
 	public void afterAttack(EntityPlayer player, Entity target) {
-		Attack attack = attacks.get(player);
-		if (player.worldObj.isRemote || attack == null || attack.target != target.getEntityId()) {
+		if (player.worldObj.isRemote || !willSweep(player, target)) {
 			return;
 		}
-		attack.target = -1;
+		attacks.get(player).target = -1;
 		player.worldObj.playSoundAtEntity(player, Reference.MCAssetVer + ":entity.player.attack.sweep", 1, 1);
 
 		ItemStack sword = player.getCurrentEquippedItem();
 		int level = ModEnchantments.sweepingEdge == null ? 0 : EnchantmentHelper.getEnchantmentLevel(ModEnchantments.sweepingEdge.effectId, sword);
-		float damage = 1 + level / (level + 1F) * (float) player.getEntityAttribute(SharedMonsterAttributes.attackDamage).getAttributeValue();
+		AttackCharge charge = AttackCooldown.getCharge(player);
+		float strength = charge == null ? 1 : charge.getAttackStrength();
+		float damage = 1 + level / (level + 1F) * (float) player.getEntityAttribute(SharedMonsterAttributes.attackDamage).getAttributeValue() * AttackCharge.getDamageFactor(strength);
 		int fire = EnchantmentHelper.getFireAspectModifier(player);
 		float lookX = -MathHelper.sin(player.rotationYaw * (float) Math.PI / 180);
 		float lookZ = MathHelper.cos(player.rotationYaw * (float) Math.PI / 180);
@@ -89,7 +101,7 @@ public final class SweepAttackHandler {
 				continue;
 			}
 			float bonus = EnchantmentHelper.getEnchantmentModifierLiving(player, nearby);
-			if (nearby.attackEntityFrom(DamageSource.causePlayerDamage(player), damage + bonus)) {
+			if (nearby.attackEntityFrom(DamageSource.causePlayerDamage(player), (damage + bonus) * strength)) {
 				nearby.knockBack(player, damage, -lookX, -lookZ);
 				if (fire > 0) {
 					nearby.setFire(fire * 4);

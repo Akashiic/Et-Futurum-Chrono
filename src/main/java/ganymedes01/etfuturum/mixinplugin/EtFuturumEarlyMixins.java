@@ -34,6 +34,11 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 
 	public static final MixinEnvironment.Side side = MixinEnvironment.getCurrentEnvironment().getSide();
 
+	static {
+		//Kunftig had the attack cooldown before this mod. Versions from then would weaken every attack a second time.
+		System.setProperty("kunftig.combat.disable", "true");
+	}
+
 	public void initConfigs() {
 		final String configDir = "config" + File.separator + MOD_ID;
 
@@ -464,6 +469,16 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 
 		if (ConfigMechanics.enableSweepAttack) {
 			mixins.add("combat.MixinEntityPlayer");
+		}
+
+		if (ConfigMechanics.enableAttackCooldown) {
+			mixins.add("attackcooldown.MixinEntityPlayer");
+			mixins.add("attackcooldown.MixinNetHandlerPlayServer");
+			if (side == MixinEnvironment.Side.CLIENT) {
+				mixins.add("attackcooldown.client.MixinItemRenderer");
+				mixins.add("attackcooldown.client.MixinMinecraft");
+				mixins.add("attackcooldown.client.MixinPlayerControllerMP");
+			}
 		}
 
 		if (ConfigMechanics.enableVillagerJobs) {
