@@ -58,6 +58,10 @@ public class GuiEditHangingSign extends GuiScreen {
 		}
 	}
 
+	public boolean isEditing(int x, int y, int z) {
+		return sign.x == x && sign.y == y && sign.z == z;
+	}
+
 	@Override
 	@SuppressWarnings("unchecked")
 	public void initGui() {
