@@ -48,11 +48,13 @@ import ganymedes01.etfuturum.entities.EntityAbstractNautilus;
 import ganymedes01.etfuturum.entities.EntityBee;
 import ganymedes01.etfuturum.entities.EntityLlama;
 import ganymedes01.etfuturum.entities.EntityNewBoatWithChest;
+import ganymedes01.etfuturum.inventory.ContainerCartographyTable;
 import ganymedes01.etfuturum.items.ItemHoneyBottle;
 import ganymedes01.etfuturum.lib.Reference;
 import ganymedes01.etfuturum.network.ChestBoatOpenInventoryMessage;
 import ganymedes01.etfuturum.potion.ModPotions;
 import ganymedes01.etfuturum.tileentities.TileEntityShulkerBox;
+import ganymedes01.etfuturum.trim.ArmorTrim;
 import ganymedes01.etfuturum.world.nether.biome.utils.NetherBiomeManager;
 import ganymedes01.etfuturum.world.nether.dimension.WorldProviderEFRNether;
 import net.minecraft.block.Block;
@@ -85,6 +87,7 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.event.ClickEvent;
 import net.minecraft.event.ClickEvent.Action;
 import net.minecraft.init.Blocks;
+import net.minecraft.init.Items;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.launchwrapper.Launch;
@@ -116,6 +119,7 @@ import org.lwjgl.opengl.GL11;
 
 import java.io.File;
 import java.lang.ref.WeakReference;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
@@ -431,6 +435,18 @@ public class ClientEventHandler {
 //				//It keeps crashing when I go to item search, I give up
 //			}
 //		}
+		if (event.itemStack.getItem() == Items.filled_map && ContainerCartographyTable.isLocked(event.itemStack)) {
+			event.toolTip.add(EnumChatFormatting.GRAY + I18n.format("filled_map.locked"));
+		}
+		ArmorTrim trim = ArmorTrim.get(event.itemStack);
+		if (trim != null) {
+			String[] lines = {
+					EnumChatFormatting.GRAY + I18n.format("item.etfuturum.smithing_template.upgrade"),
+					" " + trim.material.color + I18n.format("trim_pattern." + trim.pattern.name),
+					" " + trim.material.color + I18n.format("trim_material." + trim.material.name)
+			};
+			event.toolTip.addAll(1, Arrays.asList(lines));
+		}
 		if (ConfigFunctions.enableExtraF3HTooltips && event.showAdvancedItemTooltips) {
 			event.toolTip.add("\u00a78" + Item.itemRegistry.getNameForObject(event.itemStack.getItem()));
 			if (event.itemStack.stackTagCompound != null && !event.itemStack.stackTagCompound.hasNoTags()) {

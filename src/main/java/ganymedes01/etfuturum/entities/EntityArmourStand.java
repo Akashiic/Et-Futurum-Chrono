@@ -476,7 +476,7 @@ public class EntityArmourStand extends EntityLiving {
 		return (dataWatcher.getWatchableObjectByte(30) & 2) != 0;
 	}
 
-	private void setShowArms(boolean p_175413_1_) {
+	public void setShowArms(boolean p_175413_1_) {
 		byte b0 = dataWatcher.getWatchableObjectByte(30);
 
 		if (p_175413_1_)
@@ -491,7 +491,7 @@ public class EntityArmourStand extends EntityLiving {
 		return (dataWatcher.getWatchableObjectByte(30) & 4) != 0;
 	}
 
-	private void setNoBasePlate(boolean p_175426_1_) {
+	public void setNoBasePlate(boolean p_175426_1_) {
 		byte b0 = dataWatcher.getWatchableObjectByte(30);
 
 		if (p_175426_1_)

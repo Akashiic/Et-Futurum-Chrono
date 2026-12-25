@@ -34,6 +34,7 @@ import ganymedes01.etfuturum.client.gui.NautilusDashBar;
 import ganymedes01.etfuturum.client.gui.RaidBars;
 import ganymedes01.etfuturum.client.model.ModelShulker;
 
+import ganymedes01.etfuturum.client.renderer.ArmorTrimRenderer;
 import ganymedes01.etfuturum.client.renderer.block.BlockAmethystClusterRenderer;
 import ganymedes01.etfuturum.client.renderer.block.BlockAzaleaRenderer;
 import ganymedes01.etfuturum.client.renderer.block.BlockBambooRenderer;
@@ -380,7 +381,11 @@ public class ClientProxy extends CommonProxy {
 		registerItemRenderers();
 		registerBlockRenderers();
 		registerEntityRenderers();
-		((IReloadableResourceManager) Minecraft.getMinecraft().getResourceManager()).registerReloadListener(new DryFoliageColors());
+		IReloadableResourceManager resourceManager = (IReloadableResourceManager) Minecraft.getMinecraft().getResourceManager();
+		resourceManager.registerReloadListener(new DryFoliageColors());
+		if (ModItems.SMITHING_TEMPLATE.isEnabled()) {
+			resourceManager.registerReloadListener(new ArmorTrimRenderer());
+		}
 	}
 
 	private void registerItemRenderers() {

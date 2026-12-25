@@ -1,14 +1,18 @@
 package ganymedes01.etfuturum.world;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
+import ganymedes01.etfuturum.EtFuturum;
 import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.ModItems;
 import ganymedes01.etfuturum.configuration.configs.ConfigEntities;
 import ganymedes01.etfuturum.configuration.configs.ConfigWorld;
 import ganymedes01.etfuturum.core.utils.HorizontalFacing;
+import ganymedes01.etfuturum.items.ItemBannerPattern;
 import ganymedes01.etfuturum.items.ItemNautilusArmor;
 import ganymedes01.etfuturum.items.ItemPotterySherd;
+import ganymedes01.etfuturum.items.ItemSmithingTemplate;
 import ganymedes01.etfuturum.tileentities.TileEntityGlowLichen;
+import ganymedes01.etfuturum.trim.TrimPattern;
 import ganymedes01.etfuturum.world.generate.structure.WorldGenShipwreck;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.monster.EntityMagmaCube;
@@ -20,6 +24,8 @@ import net.minecraftforge.common.ChestGenHooks;
 import net.minecraftforge.common.util.ForgeDirection;
 import net.minecraftforge.event.entity.living.LivingDropsEvent;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Random;
 
 /**
@@ -37,6 +43,8 @@ import java.util.Random;
  * <li>Piglin heads: from piglins, so only if piglins are disabled</li>
  * <li>Heart of the sea: from buried treasure</li>
  * <li>Nautilus armor: from buried treasure and ocean ruins</li>
+ * <li>Smithing templates and banner patterns: from ancient cities, bastions, end cities, mansions, outposts, trail ruins, trial chambers and
+ * cartographers</li>
  * </ul>
  */
 public final class SurvivalSources {
@@ -52,6 +60,7 @@ public final class SurvivalSources {
 	public static void initLoot() {
 		initFurnitureLoot();
 		initSeaLoot();
+		initTemplateLoot();
 		if (ModBlocks.SCULK_CATALYST.isEnabled()) {
 			addLoot(ModBlocks.SCULK_CATALYST.newItemStack(), 1, ConfigWorld.sculkCatalystChestWeight, ChestGenHooks.DUNGEON_CHEST, ChestGenHooks.STRONGHOLD_CORRIDOR, ChestGenHooks.STRONGHOLD_CROSSING);
 		}
@@ -76,6 +85,34 @@ public final class SurvivalSources {
 			addNautilusArmor(ItemNautilusArmor.Tier.IRON, (weight + 1) / 2);
 			addNautilusArmor(ItemNautilusArmor.Tier.GOLDEN, (weight + 3) / 4);
 			addNautilusArmor(ItemNautilusArmor.Tier.DIAMOND, (weight + 9) / 10);
+		}
+	}
+
+	private static void initTemplateLoot() {
+		if (ConfigWorld.smithingTemplateChestWeight <= 0) {
+			return;
+		}
+		List<ItemStack> overworld = new ArrayList<>();
+		List<ItemStack> nether = new ArrayList<>();
+		if (ModItems.SMITHING_TEMPLATE.isEnabled()) {
+			for (TrimPattern pattern : new TrimPattern[]{TrimPattern.SENTRY, TrimPattern.VEX, TrimPattern.WARD, TrimPattern.SILENCE, TrimPattern.SPIRE,
+					TrimPattern.WAYFINDER, TrimPattern.RAISER, TrimPattern.SHAPER, TrimPattern.HOST, TrimPattern.BOLT, TrimPattern.FLOW}) {
+				overworld.add(ItemSmithingTemplate.newStack(pattern, 1));
+			}
+			nether.add(ModItems.SMITHING_TEMPLATE.newItemStack());
+			nether.add(ItemSmithingTemplate.newStack(TrimPattern.SNOUT, 1));
+		}
+		if (ModItems.BANNER_PATTERN.isEnabled()) {
+			for (ItemBannerPattern.Type type : new ItemBannerPattern.Type[]{ItemBannerPattern.Type.GLOBE, ItemBannerPattern.Type.FLOW, ItemBannerPattern.Type.GUSTER}) {
+				overworld.add(ModItems.BANNER_PATTERN.newItemStack(1, type.ordinal()));
+			}
+			nether.add(ModItems.BANNER_PATTERN.newItemStack(1, ItemBannerPattern.Type.PIGLIN.ordinal()));
+		}
+		if (!overworld.isEmpty()) {
+			for (String chest : new String[]{ChestGenHooks.DUNGEON_CHEST, ChestGenHooks.MINESHAFT_CORRIDOR, ChestGenHooks.STRONGHOLD_CROSSING}) {
+				ChestGenHooks.addItem(chest, new RandomContent(overworld, ConfigWorld.smithingTemplateChestWeight));
+			}
+			ChestGenHooks.addItem(EtFuturum.NETHER_FORTRESS, new RandomContent(nether, ConfigWorld.smithingTemplateChestWeight));
 		}
 	}
 
@@ -139,6 +176,21 @@ public final class SurvivalSources {
 					resin.setSideMap(1 << direction.getOpposite().ordinal());
 				}
 			}
+		}
+	}
+
+	private static class RandomContent extends WeightedRandomChestContent {
+
+		private final List<ItemStack> stacks;
+
+		private RandomContent(List<ItemStack> stacks, int weight) {
+			super(stacks.get(0), 1, 1, weight);
+			this.stacks = stacks;
+		}
+
+		@Override
+		protected ItemStack[] generateChestContent(Random random, IInventory inventory) {
+			return new ItemStack[]{stacks.get(random.nextInt(stacks.size())).copy()};
 		}
 	}
 

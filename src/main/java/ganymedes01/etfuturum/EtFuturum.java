@@ -135,6 +135,7 @@ import ganymedes01.etfuturum.potion.ModPotions;
 import ganymedes01.etfuturum.potion.ModernPotion;
 import ganymedes01.etfuturum.recipes.ModRecipes;
 import ganymedes01.etfuturum.recipes.SmithingTableRecipes;
+import ganymedes01.etfuturum.recipes.StonecutterRecipes;
 import ganymedes01.etfuturum.spectator.SpectatorMode;
 import ganymedes01.etfuturum.world.EtFuturumLateWorldGenerator;
 import ganymedes01.etfuturum.world.EtFuturumWorldGenerator;
@@ -297,8 +298,29 @@ public class EtFuturum {
 		AssetDirectorAPI.register(config);
 	}
 
-	static final String NETHER_FORTRESS = "netherFortress";
+	public static final String NETHER_FORTRESS = "netherFortress";
 	private Field fortressWeightedField;
+
+	/**
+	 * Without Forge's support for it, the fortress has a list of its own.
+	 */
+	@SuppressWarnings("unchecked")
+	private void fillFortressChests() {
+		if (fortressWeightedField == null) {
+			return;
+		}
+		try {
+			Field contents = ChestGenHooks.class.getDeclaredField("contents");
+			contents.setAccessible(true);
+			List<WeightedRandomChestContent> loot = (List<WeightedRandomChestContent>) contents.get(ChestGenHooks.getInfo(NETHER_FORTRESS));
+			if (!loot.isEmpty()) {
+				fortressWeightedField.set(null, loot.toArray(new WeightedRandomChestContent[0]));
+			}
+		} catch (Exception e) {
+			System.out.println("Failed to fill Nether fortress loot table:");
+			e.printStackTrace();
+		}
+	}
 
 	@EventHandler
 	@SuppressWarnings("unchecked")
@@ -512,25 +534,6 @@ public class EtFuturum {
 
 		if (ConfigBlocksItems.enablePigstep) {
 			ChestGenHooks.addItem(NETHER_FORTRESS, new WeightedRandomChestContent(ModItems.PIGSTEP_RECORD.get(), 0, 1, 1, 5));
-
-			if (fortressWeightedField != null) {
-				try {
-					Field contents = ChestGenHooks.class.getDeclaredField("contents");
-					contents.setAccessible(true);
-					ArrayList<WeightedRandomChestContent> fortressContentList;
-					fortressContentList = (ArrayList<WeightedRandomChestContent>) contents.get(ChestGenHooks.getInfo("netherFortress"));
-					if (!fortressContentList.isEmpty()) {
-						WeightedRandomChestContent[] fortressChest = new WeightedRandomChestContent[fortressContentList.size()];
-						for (int i = 0; i < fortressContentList.size(); i++) {
-							fortressChest[i] = fortressContentList.get(i);
-						}
-						fortressWeightedField.set(null, fortressChest);
-					}
-				} catch (Exception e) {
-					System.out.println("Failed to fill Nether fortress loot table:");
-					e.printStackTrace();
-				}
-			}
 		}
 
 		for (ModBlocks block : ModBlocks.VALUES) {
@@ -550,6 +553,7 @@ public class EtFuturum {
 
 		EtFuturumLootTables.init();
 		SurvivalSources.initLoot();
+		fillFortressChests();
 		if (ConfigEntities.enablePiglins) {
 			PiglinItems.init();
 		}
@@ -559,6 +563,7 @@ public class EtFuturum {
 		StrippedLogRegistry.init();
 		RawOreRegistry.init();
 		SmithingTableRecipes.init();
+		StonecutterRecipes.init();
 		CompostingRegistry.init();
 		BeePlantRegistry.init();
 		PistonBehaviorRegistry.init();
@@ -1394,8 +1399,20 @@ public class EtFuturum {
 		if (ConfigSounds.blockAmbience) {
 			config.addModernSoundEvents("block.deadbush.idle", "block.ice.ambient", "block.poplar_leaves.ambient", "block.sand.idle");
 		}
+		if (ConfigBlocksItems.enableStonecutter) {
+			config.addModernSoundEvents("ui.stonecutter.select_recipe", "ui.stonecutter.take_result");
+		}
+		if (ConfigBlocksItems.enableLoom) {
+			config.addModernSoundEvents("ui.loom.select_pattern", "ui.loom.take_result");
+		}
+		if (ConfigBlocksItems.enableLodestoneCompass) {
+			config.addModernSoundEvents("item.lodestone_compass.lock");
+		}
+		if (ConfigSounds.interfaceSounds || ConfigBlocksItems.enableCartographyTable) {
+			config.addModernSoundEvents("ui.cartography_table.take_result");
+		}
 		if (ConfigSounds.interfaceSounds) {
-			config.addModernSoundEvents("ui.cartography_table.take_result", "ui.hud.bubble_pop", "ui.toast.challenge_complete", "ui.toast.in", "ui.toast.out");
+			config.addModernSoundEvents("ui.hud.bubble_pop", "ui.toast.challenge_complete", "ui.toast.in", "ui.toast.out");
 		}
 		config.addModernSoundEvents("block.bamboo_wood_pressure_plate.click_off", "block.bamboo_wood_pressure_plate.click_on", "block.cave_vines.pick_berries", "block.chest.open",
 				"block.hanging_sign.waxed_interact_fail", "block.note_block.imitate.creeper", "block.note_block.imitate.ender_dragon", "block.note_block.imitate.piglin",

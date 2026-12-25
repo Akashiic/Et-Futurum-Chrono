@@ -11,6 +11,7 @@ import ganymedes01.etfuturum.compat.cthandlers.CTComposting;
 import ganymedes01.etfuturum.compat.cthandlers.CTEnchantingFuels;
 import ganymedes01.etfuturum.compat.cthandlers.CTSmithingTable;
 import ganymedes01.etfuturum.compat.cthandlers.CTSmoker;
+import ganymedes01.etfuturum.compat.cthandlers.CTStonecutter;
 import ganymedes01.etfuturum.recipes.BlastFurnaceRecipes;
 import ganymedes01.etfuturum.recipes.ModRecipes;
 import ganymedes01.etfuturum.recipes.SmokerRecipes;
@@ -35,6 +36,7 @@ public class CompatCraftTweaker {
 		MineTweakerAPI.registerClass(CTBlastFurnace.class);
 		MineTweakerAPI.registerClass(CTSmoker.class);
 		MineTweakerAPI.registerClass(CTSmithingTable.class);
+		MineTweakerAPI.registerClass(CTStonecutter.class);
 		MineTweakerAPI.registerClass(CTBrewingFuels.class);
 		MineTweakerAPI.registerClass(CTEnchantingFuels.class);
 		MineTweakerAPI.registerClass(CTComposting.class);
