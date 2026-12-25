@@ -39,6 +39,10 @@ public class EntityCrossbowArrow extends EntityTippedArrow {
 	/**
 	 * It goes through this many entities.
 	 */
+	public boolean isPiercing() {
+		return piercing > 0;
+	}
+
 	public void setPiercing(int level) {
 		piercing = level;
 	}

@@ -45,6 +45,7 @@ import java.util.Random;
  * <li>Nautilus armor: from buried treasure and ocean ruins</li>
  * <li>Smithing templates and banner patterns: from ancient cities, bastions, end cities, mansions, outposts, trail ruins, trial chambers and
  * cartographers</li>
+ * <li>Echo shards: from ancient cities</li>
  * </ul>
  */
 public final class SurvivalSources {
@@ -61,6 +62,9 @@ public final class SurvivalSources {
 		initFurnitureLoot();
 		initSeaLoot();
 		initTemplateLoot();
+		if (ModItems.ECHO_SHARD.isEnabled()) {
+			addLoot(ModItems.ECHO_SHARD.newItemStack(), 3, ConfigWorld.echoShardChestWeight, ChestGenHooks.DUNGEON_CHEST, ChestGenHooks.STRONGHOLD_CORRIDOR, ChestGenHooks.STRONGHOLD_CROSSING);
+		}
 		if (ModBlocks.SCULK_CATALYST.isEnabled()) {
 			addLoot(ModBlocks.SCULK_CATALYST.newItemStack(), 1, ConfigWorld.sculkCatalystChestWeight, ChestGenHooks.DUNGEON_CHEST, ChestGenHooks.STRONGHOLD_CORRIDOR, ChestGenHooks.STRONGHOLD_CROSSING);
 		}

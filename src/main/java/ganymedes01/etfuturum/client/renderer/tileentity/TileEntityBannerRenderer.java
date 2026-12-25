@@ -29,10 +29,20 @@ public class TileEntityBannerRenderer extends TileEntitySpecialRenderer {
 	 * @return The texture with all patterns, or null
 	 */
 	public static ResourceLocation getTexture(TileEntityBanner banner) {
+		return getTexture(banner, "", BASE_TEXTURE, "textures/entity/banner/");
+	}
+
+	/**
+	 * @param prefix Tells apart textures with the same patterns
+	 * @param base   What the patterns are drawn on
+	 * @param folder Has a mask for each pattern
+	 */
+	public static ResourceLocation getTexture(TileEntityBanner banner, String prefix, ResourceLocation base, String folder) {
 		String s = banner.getPatternResourceLocation();
 
 		if (s.isEmpty())
 			return null;
+		s = prefix + s;
 		TimedBannerTexture texture = CANVAS_TEXTURES.get(s);
 		if (texture == null) {
 			if (CANVAS_TEXTURES.size() >= 256) {
@@ -59,11 +69,11 @@ public class TileEntityBannerRenderer extends TileEntitySpecialRenderer {
 			Iterator<EnumBannerPattern> patters = list1.iterator();
 
 			while (patters.hasNext())
-				arraylist.add("textures/entity/banner/" + patters.next().getPatternName() + ".png");
+				arraylist.add(folder + patters.next().getPatternName() + ".png");
 
 			texture = new TimedBannerTexture();
 			texture.texture = new ResourceLocation(s);
-			Minecraft.getMinecraft().getTextureManager().loadTexture(texture.texture, new LayeredColorMaskTexture(BASE_TEXTURE, arraylist, list));
+			Minecraft.getMinecraft().getTextureManager().loadTexture(texture.texture, new LayeredColorMaskTexture(base, arraylist, list));
 			CANVAS_TEXTURES.put(s, texture);
 		}
 

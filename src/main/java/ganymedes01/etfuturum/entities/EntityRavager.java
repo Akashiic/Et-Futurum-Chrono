@@ -29,7 +29,7 @@ import java.util.function.BiPredicate;
 /**
  * A beast that illagers ride. It breaks leaves and crops in its way. Who blocks its attack can stun it, after that it roars.
  */
-public class EntityRavager extends EntityRaider {
+public class EntityRavager extends EntityRaider implements IBlockedByShield {
 
 	public static final int ATTACK_TIME = 10;
 	public static final int STUN_TIME = 40;
@@ -234,9 +234,10 @@ public class EntityRavager extends EntityRaider {
 	}
 
 	/**
-	 * There are no shields, but swords can block.
+	 * Swords can also block.
 	 */
-	private void onBlocked(EntityPlayer player) {
+	@Override
+	public void onBlocked(EntityPlayer player) {
 		if (roarTicks > 0) {
 			return;
 		}

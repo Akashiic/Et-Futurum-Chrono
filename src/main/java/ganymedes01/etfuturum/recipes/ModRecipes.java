@@ -35,11 +35,13 @@ import ganymedes01.etfuturum.lib.EnumColor;
 import ganymedes01.etfuturum.lib.Reference;
 
 import ganymedes01.etfuturum.recipes.crafting.RecipeAddPattern;
+import ganymedes01.etfuturum.recipes.crafting.RecipeBundleDye;
 import ganymedes01.etfuturum.recipes.crafting.RecipeDecoratedPot;
 import ganymedes01.etfuturum.recipes.crafting.RecipeDuplicatePattern;
 import ganymedes01.etfuturum.recipes.crafting.RecipeDyedShulkerBox;
 import ganymedes01.etfuturum.recipes.crafting.RecipeArmorDye;
 import ganymedes01.etfuturum.recipes.crafting.RecipeFixedFireworks;
+import ganymedes01.etfuturum.recipes.crafting.RecipeShieldDecoration;
 import ganymedes01.etfuturum.recipes.crafting.RecipeTippedArrow;
 import ganymedes01.etfuturum.recipes.crafting.ShapedEtFuturumRecipe;
 import ganymedes01.etfuturum.recipes.crafting.ShapelessEtFuturumRecipe;
@@ -604,6 +606,22 @@ public class ModRecipes {
 		if (ModItems.WOLF_ARMOR.isEnabled()) {
 			addShapedRecipe(ModItems.WOLF_ARMOR.newItemStack(), "x  ", "xxx", "x x", 'x', ModItems.ARMADILLO_SCUTE.newItemStack());
 		}
+		if (ModItems.SHIELD.isEnabled()) {
+			addShapedRecipe(ModItems.SHIELD.newItemStack(), "wiw", "www", " w ", 'w', "plankWood", 'i', "ingotIron");
+			if (ModBlocks.BANNER.isEnabled()) {
+				RecipeSorter.register(Reference.MOD_ID + ".RecipeShieldDecoration", RecipeShieldDecoration.class, Category.SHAPELESS, "after:minecraft:shapeless");
+				GameRegistry.addRecipe(new RecipeShieldDecoration());
+			}
+		}
+		if (ModItems.BUNDLE.isEnabled()) {
+			addShapedRecipe(ModItems.BUNDLE.newItemStack(), "s", "l", 's', Items.string, 'l', Items.leather);
+			RecipeSorter.register(Reference.MOD_ID + ".RecipeBundleDye", RecipeBundleDye.class, Category.SHAPELESS, "after:minecraft:shapeless");
+			for (int i = 0; i < dye_names.length; i++) {
+				GameRegistry.addRecipe(new RecipeBundleDye(i));
+			}
+		}
+		addShapedRecipe(ModItems.SPYGLASS.newItemStack(), "a", "c", "c", 'a', ModItems.AMETHYST_SHARD.isEnabled() ? ModItems.AMETHYST_SHARD.newItemStack() : new ItemStack(Blocks.glass_pane), 'c', ModItems.COPPER_INGOT.isEnabled() ? "ingotCopper" : "ingotIron");
+		addShapedRecipe(ModItems.RECOVERY_COMPASS.newItemStack(), "eee", "ece", "eee", 'e', ModItems.ECHO_SHARD.newItemStack(), 'c', Items.compass);
 		if (ModItems.WOLF_ARMOR.isEnabled() || ModItems.LEATHER_HORSE_ARMOR.isEnabled()) {
 			RecipeSorter.register(Reference.MOD_ID + ".RecipeArmorDye", RecipeArmorDye.class, Category.SHAPELESS, "after:minecraft:shapeless");
 			GameRegistry.addRecipe(new RecipeArmorDye());

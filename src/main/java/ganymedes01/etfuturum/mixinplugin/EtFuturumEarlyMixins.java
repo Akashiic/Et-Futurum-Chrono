@@ -379,6 +379,14 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("darkspawns.MixinEntityMob");
 		}
 
+		if (ConfigBlocksItems.enableShield || ConfigBlocksItems.enableBundles) {
+			mixins.add("itemuse.MixinEntityPlayer");
+		}
+
+		if (ConfigBlocksItems.enableBundles) {
+			mixins.add("bundles.MixinContainer");
+		}
+
 		if (ConfigMixins.newConnectionFix) {
 			mixins.add("earlyconnection.MixinNetworkSystem");
 		}
@@ -454,6 +462,27 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			if (ConfigBlocksItems.enableTrident) {
 				mixins.add("trident.client.MixinModelBiped");
 				mixins.add("trident.client.MixinRenderPlayer");
+			}
+
+			mixins.add("itemoverlay.client.MixinRenderItem");
+
+			if (ConfigBlocksItems.enableShield || ConfigBlocksItems.enableBundles) {
+				mixins.add("itemuse.client.MixinItemRenderer");
+			}
+
+			if (ConfigBlocksItems.enableShield) {
+				mixins.add("shield.client.MixinModelBiped");
+			}
+
+			if (ConfigBlocksItems.enableBundles) {
+				mixins.add("bundles.client.MixinGuiScreen");
+				mixins.add("bundles.client.MixinGuiContainer");
+				mixins.add("bundles.client.MixinEntityClientPlayerMP");
+			}
+
+			if (ConfigBlocksItems.enableSpyglass) {
+				mixins.add("spyglass.client.MixinEntityRenderer");
+				mixins.add("spyglass.client.MixinModelBiped");
 			}
 
 			if (ConfigBlocksItems.enableSpears) {

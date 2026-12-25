@@ -25,7 +25,7 @@ import java.util.List;
 /**
  * What hoglins turn into outside of the Nether. Attacks nearly everything that lives.
  */
-public class EntityZoglin extends EntityMob implements IHoglin {
+public class EntityZoglin extends EntityMob implements IBlockedByShield, IHoglin {
 
 	private static final int BABY = 16;
 
@@ -138,6 +138,13 @@ public class EntityZoglin extends EntityMob implements IHoglin {
 			attackAnimationTicks = ATTACK_ANIMATION_DURATION;
 		} else {
 			super.handleHealthUpdate(id);
+		}
+	}
+
+	@Override
+	public void onBlocked(EntityPlayer player) {
+		if (!isChild()) {
+			IHoglin.throwTarget(this, player);
 		}
 	}
 
