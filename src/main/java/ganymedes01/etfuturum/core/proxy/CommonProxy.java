@@ -29,6 +29,7 @@ import ganymedes01.etfuturum.client.gui.inventory.GuiSmoker;
 import ganymedes01.etfuturum.client.gui.inventory.GuiStonecutter;
 import ganymedes01.etfuturum.configuration.configs.ConfigBlocksItems;
 import ganymedes01.etfuturum.configuration.configs.ConfigEntities;
+import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
 import ganymedes01.etfuturum.configuration.configs.ConfigMechanics;
 import ganymedes01.etfuturum.configuration.configs.ConfigMixins;
 import ganymedes01.etfuturum.configuration.configs.ConfigTweaks;
@@ -157,6 +158,8 @@ import ganymedes01.etfuturum.entities.EntityZombieNautilus;
 import ganymedes01.etfuturum.entities.EntityZombieVillager;
 import ganymedes01.etfuturum.entities.ModEntityList;
 import ganymedes01.etfuturum.entities.WaterSpawner;
+import ganymedes01.etfuturum.gamerule.GameRuleEventHandler;
+import ganymedes01.etfuturum.leash.LeashEventHandler;
 import ganymedes01.etfuturum.inventory.ContainerAnvil;
 import ganymedes01.etfuturum.inventory.ContainerBlastFurnace;
 import ganymedes01.etfuturum.inventory.ContainerCartographyTable;
@@ -300,6 +303,13 @@ public class CommonProxy implements IGuiHandler {
 		}
 		if (ModItems.SHIELD.isEnabled()) {
 			MinecraftForge.EVENT_BUS.register(ShieldEventHandler.INSTANCE);
+		}
+		if (ConfigFunctions.enableModernLeads) {
+			MinecraftForge.EVENT_BUS.register(LeashEventHandler.INSTANCE);
+		}
+		if (ConfigFunctions.enableModernGameRules) {
+			MinecraftForge.EVENT_BUS.register(GameRuleEventHandler.INSTANCE);
+			FMLCommonHandler.instance().bus().register(GameRuleEventHandler.INSTANCE);
 		}
 		if (ModItems.BUNDLE.isEnabled()) {
 			FMLCommonHandler.instance().bus().register(BundleSelectHandler.EVENTS);

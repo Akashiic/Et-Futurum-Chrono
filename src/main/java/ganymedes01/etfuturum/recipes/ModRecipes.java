@@ -48,8 +48,12 @@ import ganymedes01.etfuturum.recipes.crafting.ShapelessEtFuturumRecipe;
 import ganymedes01.etfuturum.spear.SpearType;
 import ganymedes01.etfuturum.trim.TrimPattern;
 import net.minecraft.block.Block;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
+import net.minecraft.inventory.Container;
+import net.minecraft.inventory.IInventory;
+import net.minecraft.inventory.InventoryCrafting;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.crafting.CraftingManager;
@@ -160,6 +164,11 @@ public class ModRecipes {
 			GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(Items.wooden_door, 3), "xx", "xx", "xx", 'x', "plankWood"));
 			removeFirstRecipeFor(Items.iron_door);
 			GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(Items.iron_door, 3), "xx", "xx", "xx", 'x', "ingotIron"));
+		}
+
+		if (ConfigFunctions.enableModernLeads && !ModsList.GTNH.isLoaded()) {
+			removeOldLeadRecipe();
+			GameRegistry.addRecipe(new ItemStack(Items.lead, 2), "xx ", "xx ", "  x", 'x', Items.string);
 		}
 
 		if (ConfigBlocksItems.enableVanillaFences && !ModsList.GTNH.isLoaded()) {
@@ -2063,6 +2072,34 @@ public class ModRecipes {
 
 	private static void removeFirstRecipeFor(Item item) {
 		removeFirstRecipeFor(item, OreDictionary.WILDCARD_VALUE);
+	}
+
+	/**
+	 * Other mods have recipes for leads too, which can come first.
+	 */
+	private static void removeOldLeadRecipe() {
+		InventoryCrafting grid = new InventoryCrafting(new Container() {
+			@Override
+			public boolean canInteractWith(EntityPlayer player) {
+				return false;
+			}
+
+			@Override
+			public void onCraftMatrixChanged(IInventory inventory) {
+			}
+		}, 3, 3);
+		for (int slot : new int[]{0, 1, 3, 8}) {
+			grid.setInventorySlotContents(slot, new ItemStack(Items.string));
+		}
+		grid.setInventorySlotContents(4, new ItemStack(Items.slime_ball));
+		Iterator<IRecipe> iterator = CraftingManager.getInstance().getRecipeList().iterator();
+		while (iterator.hasNext()) {
+			IRecipe recipe = iterator.next();
+			if (recipe != null && recipe.getRecipeOutput() != null && recipe.getRecipeOutput().getItem() == Items.lead && recipe.matches(grid, null)) {
+				iterator.remove();
+				return;
+			}
+		}
 	}
 
 	private static void removeFirstRecipeFor(Item item, int meta) {

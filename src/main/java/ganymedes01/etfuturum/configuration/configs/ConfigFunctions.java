@@ -161,6 +161,12 @@ public class ConfigFunctions extends ConfigBase {
 	public static boolean enableNewTextures;
 	public static boolean enableLangReplacements;
 	public static boolean enableFillCommand;
+	public static boolean enableModernSigns;
+	public static boolean enableSignEditing;
+	public static boolean enableModernLeads;
+	public static boolean enableModernDispensers;
+	public static boolean enableModernGameRules;
+	public static boolean enableModernCommands;
 	public static boolean enableUpdateChecker;
 	public static boolean enableAttackedAtYawFix = true; //Servers should always send the packet, it's up to the client to disable handling of this feature
 	public static boolean enableSubtitles;
@@ -217,6 +223,12 @@ public class ConfigFunctions extends ConfigBase {
 		fireworkRecipeFixes = getBoolean("fireworkRecipeFixes", catChanges, true, "Fixes fireworks not being able to have an extra duration without a star, and they'll output 3 instead of 1. Note: This currently does NOT update NEI, it'll still show the old recipe outputs.");
         petDeathMessages = getBoolean("petDeathMessages", catChanges, true, "Sends a death message to the owner of a tamed mob when the mob dies while the player is online.");
 
+		enableModernSigns = getBoolean("enableModernSigns", catChanges, true, "Signs have text on both sides, which can be dyed, made to glow with a glow ink sac, and protected from changes with wax.");
+		enableSignEditing = getBoolean("enableSignEditing", catChanges, true, "Signs can be edited again by clicking on them. Needs enableModernSigns. Turn it off if clicks on signs do something else on your server and open the text as well.");
+		enableModernLeads = getBoolean("enableModernLeads", catChanges, true, "Leads can be used on boats (the ones of this mod), tie mobs to each other when sneaking, are cut by shears, are taken off a fence together, and break after 12 blocks instead of 10. Two leads are made of 5 string.");
+		enableModernDispensers = getBoolean("enableModernDispensers", catChanges, true, "Dispensers use shears, glass bottles, honeycomb, glowstone and water bottles on what is in front of them, put saddles, armor and chests on horses, and place carved pumpkins that complete a golem.");
+		enableModernGameRules = getBoolean("enableModernGameRules", catChanges, true, "Adds game rules of newer versions, for example doImmediateRespawn, fallDamage, pvp, tntExplodes and maxEntityCramming. Like in the newer versions more than 24 mobs in one place hurt each other (maxEntityCramming, 0 turns it off), and TNT destroys no drops (tntExplosionDropDecay, true is how it was).");
+
 		//settings
 		enableNetheriteFlammable = getBoolean("enableNetheriteFlammable", catSettings, false, "Set to true to disable the fireproof item entity Netherite/ancient debris etc uses");
 		enableRecipeForPrismarine = getBoolean("enablePrismarineRecipes", catSettings, true, "Recipe for prismarine if you want it without the temples, or want it craftable alongside temples.");
@@ -251,6 +263,7 @@ public class ConfigFunctions extends ConfigBase {
 
 		//commands
 		enableFillCommand = getBoolean("enableFillCommand", catCommands, true, "Enable the /fill command.");
+		enableModernCommands = getBoolean("enableModernCommands", catCommands, true, "Enable commands of newer versions: /clone, /damage, /execute, /particle, /random, /ride, /rotate, /stopsound and /tag, and targets for /kill. They accept @e and @s, for example @e[type=Cow,r=10]. One that another mod already has is left out.");
 
 		enableSubtitles = getBoolean("enableSubtitles", catClient, false, "Enable subtitles");
 		subtitleBlacklist = getString("subtitleBlacklist", catClient, "^(dig\\.*)", "Regex of subtitles to blacklist");

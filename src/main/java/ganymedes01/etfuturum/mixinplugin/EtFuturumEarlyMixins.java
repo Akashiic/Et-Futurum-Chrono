@@ -383,6 +383,34 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("itemuse.MixinEntityPlayer");
 		}
 
+		if (ConfigFunctions.enableModernGameRules) {
+			mixins.add("gamerules.MixinBlockDynamicLiquid");
+			mixins.add("gamerules.MixinBlockPortal");
+			mixins.add("gamerules.MixinBlockTNT");
+			mixins.add("gamerules.MixinBlockVine");
+			mixins.add("gamerules.MixinCommandBase");
+			mixins.add("gamerules.MixinEntityLivingBase");
+			mixins.add("gamerules.MixinEntityPlayerMP");
+			mixins.add("gamerules.MixinExplosion");
+			mixins.add("gamerules.MixinMobSpawnerBaseLogic");
+			mixins.add("gamerules.MixinWorldServer");
+		}
+
+		if (ConfigFunctions.enableModernCommands) {
+			mixins.add("commands.MixinCommandBase");
+		}
+
+		if (ConfigFunctions.enableModernLeads) {
+			mixins.add("leads.MixinEntityLiving");
+			mixins.add("leads.MixinEntityCreature");
+			mixins.add("leads.MixinItemLead");
+		}
+
+		if (ConfigFunctions.enableModernSigns) {
+			mixins.add("signs.MixinTileEntitySign");
+			mixins.add("signs.MixinBlockSign");
+		}
+
 		if (ConfigBlocksItems.enableBundles) {
 			mixins.add("bundles.MixinContainer");
 		}
@@ -468,6 +496,14 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 
 			if (ConfigBlocksItems.enableShield || ConfigBlocksItems.enableBundles) {
 				mixins.add("itemuse.client.MixinItemRenderer");
+			}
+
+			if (ConfigFunctions.enableModernLeads) {
+				mixins.add("leads.client.MixinRenderLiving");
+			}
+
+			if (ConfigFunctions.enableModernSigns) {
+				mixins.add("signs.client.MixinTileEntitySignRenderer");
 			}
 
 			if (ConfigBlocksItems.enableShield) {

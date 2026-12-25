@@ -160,6 +160,22 @@ public interface IDegradable {
 		return slimeball && EtFuturum.hasDictTag(stack, "slimeball");
 	}
 
+	/**
+	 * Waxes the block without a player.
+	 *
+	 * @return If it wasn't waxed yet
+	 */
+	default boolean wax(World world, int x, int y, int z) {
+		int meta = getCopperMeta(world, x, y, z, world.getBlockMetadata(x, y, z));
+		if (meta >= 8) {
+			return false;
+		}
+		int waxedMeta = meta % 8 + 8;
+		setCopperBlock(getCopperBlockFromMeta(waxedMeta), getFinalCopperMeta(world, x, y, z, waxedMeta, world.getBlockMetadata(x, y, z)), world, x, y, z);
+		world.playSoundEffect(x + 0.5D, y + 0.5D, z + 0.5D, Reference.MCAssetVer + ":item.honeycomb.wax_on", 1, 1);
+		return true;
+	}
+
 	default boolean tryWaxOnWaxOff(World world, int x, int y, int z, EntityPlayer entityPlayer) {
 		boolean flag = false;
 		boolean flag2 = false;
