@@ -36,6 +36,10 @@ import ganymedes01.etfuturum.client.DrowningZombieShaker;
 import ganymedes01.etfuturum.client.DryFoliageColors;
 import ganymedes01.etfuturum.client.TotemAnimation;
 import ganymedes01.etfuturum.client.gui.NautilusDashBar;
+import ganymedes01.etfuturum.client.combat.AttackIndicator;
+import ganymedes01.etfuturum.client.combat.AttackIndicatorOption;
+import ganymedes01.etfuturum.client.combat.CombatRules;
+import ganymedes01.etfuturum.client.combat.WeaponTooltip;
 import ganymedes01.etfuturum.client.gui.RaidBars;
 import ganymedes01.etfuturum.client.model.ModelShulker;
 
@@ -625,6 +629,13 @@ public class ClientProxy extends CommonProxy {
 
 		if (ConfigEntities.enableNautilus) {
 			MinecraftForge.EVENT_BUS.register(NautilusDashBar.INSTANCE);
+		}
+		FMLCommonHandler.instance().bus().register(CombatRules.INSTANCE);
+		if (ConfigMechanics.enableAttackCooldown) {
+			FMLCommonHandler.instance().bus().register(AttackIndicator.INSTANCE);
+			MinecraftForge.EVENT_BUS.register(AttackIndicator.INSTANCE);
+			MinecraftForge.EVENT_BUS.register(AttackIndicatorOption.INSTANCE);
+			MinecraftForge.EVENT_BUS.register(WeaponTooltip.INSTANCE);
 		}
 		if (ConfigMechanics.enableRaids) {
 			MinecraftForge.EVENT_BUS.register(RaidBars.INSTANCE);

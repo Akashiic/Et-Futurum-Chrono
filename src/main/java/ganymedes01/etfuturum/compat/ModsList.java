@@ -5,6 +5,7 @@ import cpw.mods.fml.common.versioning.ComparableVersion;
 
 public enum ModsList {
 	ENDERLICIOUS("enderlicious"),
+	ANGELICA("angelica"),
 	IRON_CHEST("IronChest"),
 	NETHERLICIOUS("netherlicious"),
 	AETHER_LEGACY("aether_legacy"),

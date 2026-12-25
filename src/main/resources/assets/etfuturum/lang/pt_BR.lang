@@ -2170,3 +2170,10 @@ etfuturum.merchant.level.5=Mestre
 etfuturum.merchant.title=%s – %s
 etfuturum.merchant.trades=Trocas
 etfuturum.merchant.deprecated=Reabastecimento até duas vezes ao dia.
+
+options.attackIndicator=Indicador de ataque
+options.attack.crosshair=Mira
+options.attack.hotbar=Barra
+item.modifiers.mainhand=Na mão principal:
+attribute.modifier.equals.0=%2$s: %1$s
+attribute.name.generic.attackSpeed=Velocidade de Ataque

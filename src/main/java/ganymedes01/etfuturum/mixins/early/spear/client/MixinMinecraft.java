@@ -1,6 +1,7 @@
 package ganymedes01.etfuturum.mixins.early.spear.client;
 
 import ganymedes01.etfuturum.EtFuturum;
+import ganymedes01.etfuturum.client.combat.AttackIndicator;
 import ganymedes01.etfuturum.items.ItemSpear;
 import ganymedes01.etfuturum.network.SpearJabMessage;
 import ganymedes01.etfuturum.spear.SpearCombat;
@@ -32,6 +33,7 @@ public class MixinMinecraft {
 		if (SpearCombat.canJab(thePlayer, 0)) {
 			EtFuturum.networkWrapper.sendToServer(new SpearJabMessage());
 			SpearCombat.jab(thePlayer);
+			AttackIndicator.restart();
 			thePlayer.swingItem();
 		}
 		ci.cancel();
