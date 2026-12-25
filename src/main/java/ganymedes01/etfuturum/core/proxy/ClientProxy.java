@@ -1,11 +1,16 @@
 package ganymedes01.etfuturum.core.proxy;
 
+import ganymedes01.etfuturum.client.PlayerPushing;
 import ganymedes01.etfuturum.client.renderer.entity.ModernHorseRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.ModernSheepRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.ModernOcelotRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.MooshroomRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.ModernVillagerRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.ModernZombieRenderer;
+import ganymedes01.etfuturum.client.renderer.item.ItemBundleRenderer;
+import ganymedes01.etfuturum.client.renderer.item.ItemShieldRenderer;
+import ganymedes01.etfuturum.client.renderer.item.ItemSpyglassRenderer;
+import ganymedes01.etfuturum.client.renderer.item.SpyglassView;
 import net.minecraft.entity.passive.EntityHorse;
 import net.minecraft.entity.passive.EntitySheep;
 import net.minecraft.entity.passive.EntityOcelot;
@@ -34,6 +39,7 @@ import ganymedes01.etfuturum.client.gui.NautilusDashBar;
 import ganymedes01.etfuturum.client.gui.RaidBars;
 import ganymedes01.etfuturum.client.model.ModelShulker;
 
+import ganymedes01.etfuturum.client.renderer.ArmorTrimRenderer;
 import ganymedes01.etfuturum.client.renderer.block.BlockAmethystClusterRenderer;
 import ganymedes01.etfuturum.client.renderer.block.BlockAzaleaRenderer;
 import ganymedes01.etfuturum.client.renderer.block.BlockBambooRenderer;
@@ -354,6 +360,9 @@ public class ClientProxy extends CommonProxy {
 			FMLCommonHandler.instance().bus().register(TotemAnimation.INSTANCE);
 			MinecraftForge.EVENT_BUS.register(TotemAnimation.INSTANCE);
 		}
+		if (ConfigFunctions.enablePlayerPushing) {
+			FMLCommonHandler.instance().bus().register(PlayerPushing.INSTANCE);
+		}
 		MinecraftForge.EVENT_BUS.register(new GlowLichenHighlightEvent());
 		MinecraftForge.EVENT_BUS.register(BiomeFogEventHandler.INSTANCE);
 		if (ConfigEntities.enableWardens) {
@@ -380,7 +389,11 @@ public class ClientProxy extends CommonProxy {
 		registerItemRenderers();
 		registerBlockRenderers();
 		registerEntityRenderers();
-		((IReloadableResourceManager) Minecraft.getMinecraft().getResourceManager()).registerReloadListener(new DryFoliageColors());
+		IReloadableResourceManager resourceManager = (IReloadableResourceManager) Minecraft.getMinecraft().getResourceManager();
+		resourceManager.registerReloadListener(new DryFoliageColors());
+		if (ModItems.SMITHING_TEMPLATE.isEnabled()) {
+			resourceManager.registerReloadListener(new ArmorTrimRenderer());
+		}
 	}
 
 	private void registerItemRenderers() {
@@ -389,6 +402,17 @@ public class ClientProxy extends CommonProxy {
 		MinecraftForgeClient.registerItemRenderer(Items.bow, new ItemBowRenderer());
 		if (ModItems.CROSSBOW.isEnabled()) {
 			MinecraftForgeClient.registerItemRenderer(ModItems.CROSSBOW.get(), new ItemCrossbowRenderer());
+		}
+		if (ModItems.SHIELD.isEnabled()) {
+			MinecraftForgeClient.registerItemRenderer(ModItems.SHIELD.get(), new ItemShieldRenderer());
+		}
+		if (ModItems.BUNDLE.isEnabled()) {
+			MinecraftForgeClient.registerItemRenderer(ModItems.BUNDLE.get(), new ItemBundleRenderer());
+		}
+		if (ModItems.SPYGLASS.isEnabled()) {
+			MinecraftForgeClient.registerItemRenderer(ModItems.SPYGLASS.get(), new ItemSpyglassRenderer());
+			MinecraftForge.EVENT_BUS.register(SpyglassView.INSTANCE);
+			FMLCommonHandler.instance().bus().register(SpyglassView.INSTANCE);
 		}
 		if (ModItems.MACE.isEnabled()) {
 			MinecraftForgeClient.registerItemRenderer(ModItems.MACE.get(), new ItemMaceRenderer());

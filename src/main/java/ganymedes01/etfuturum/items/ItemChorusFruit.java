@@ -1,6 +1,8 @@
 package ganymedes01.etfuturum.items;
 
+import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
 import ganymedes01.etfuturum.lib.Reference;
+import ganymedes01.etfuturum.storage.ItemCooldowns;
 import net.minecraft.block.Block;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
@@ -12,6 +14,8 @@ import net.minecraftforge.event.entity.living.EnderTeleportEvent;
 
 public class ItemChorusFruit extends BaseFood {
 
+	private static final int COOLDOWN = 20;
+
 	public ItemChorusFruit() {
 		super(4, 0.3F, false);
 		setAlwaysEdible();
@@ -19,8 +23,16 @@ public class ItemChorusFruit extends BaseFood {
 	}
 
 	@Override
+	public ItemStack onItemRightClick(ItemStack stack, World world, EntityPlayer player) {
+		return ItemCooldowns.isActive(player, this) ? stack : super.onItemRightClick(stack, world, player);
+	}
+
+	@Override
 	public ItemStack onEaten(ItemStack stack, World world, EntityPlayer player) {
 		ItemStack result = super.onEaten(stack, world, player);
+		if (ConfigFunctions.enableItemCooldowns) {
+			ItemCooldowns.start(player, this, COOLDOWN);
+		}
 		for (int i = 0; i < 16; i++) {
 			double xx = player.posX + (player.getRNG().nextDouble() - 0.5D) * 64.0D;
 			double yy = player.posY + (player.getRNG().nextInt(64) - 32);

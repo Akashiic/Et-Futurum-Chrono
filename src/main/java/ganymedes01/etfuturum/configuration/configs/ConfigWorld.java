@@ -80,6 +80,8 @@ public class ConfigWorld extends ConfigBase {
 	public static int heavyCoreChestWeight;
 	public static int heartOfTheSeaChestWeight;
 	public static int nautilusArmorChestWeight;
+	public static int smithingTemplateChestWeight;
+	public static int echoShardChestWeight;
 	public static boolean zombiePigmanPiglinHead;
 	public static boolean bambooWorldgen;
 
@@ -239,6 +241,8 @@ public class ConfigWorld extends ConfigBase {
 		heavyCoreChestWeight = getInt("heavyCoreChestWeight", catSurvivalSources, 1, 0, 100, "How often heavy cores are in the chests of strongholds. 0 = never.");
 		heartOfTheSeaChestWeight = getInt("heartOfTheSeaChestWeight", catSurvivalSources, 5, 0, 100, "How often the heart of the sea is in the treasure chests of shipwrecks and in the chests of dungeons. 0 = never.");
 		nautilusArmorChestWeight = getInt("nautilusArmorChestWeight", catSurvivalSources, 10, 0, 100, "How often nautilus armor is in the treasure chests of shipwrecks. This is the weight of copper armor, iron has half of it, gold a quarter and diamond a tenth. 0 = never.");
+		echoShardChestWeight = getInt("echoShardChestWeight", catSurvivalSources, 4, 0, 100, "How often echo shards are in the chests of dungeons and strongholds, because there are no ancient cities yet. 0 = never.");
+		smithingTemplateChestWeight = getInt("smithingTemplateChestWeight", catSurvivalSources, 3, 0, 100, "How often smithing templates and banner patterns of structures that are not in the mod yet are in the chests of dungeons, mineshafts, strongholds and nether fortresses. The item is random. 0 = never.");
 		zombiePigmanPiglinHead = getBoolean("zombiePigmanPiglinHead", catSurvivalSources, true, "Zombie pigmen drop a piglin head when they are killed by a charged creeper. Requires enableSkullDrop. Only used if piglins are disabled, they drop it themselves.");
 
 		tileReplacementMode = getInt("tileReplacementMode", catMisc, 0, -1, 1, "Replace old Brewing Stands/Enchanting Tables/Daylight Sensors/Beacons with new one on the fly.\n-1 = Disabled, no conversion even if the replacement tile entities are on\n0 = Convert the vanilla tile entities to their Et Futurum versions\n1 = Convert Et Futurum replacement tile entities back to default ones. Useful if you want to turn those off.");

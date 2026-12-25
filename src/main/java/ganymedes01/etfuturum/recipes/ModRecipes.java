@@ -1,5 +1,7 @@
 package ganymedes01.etfuturum.recipes;
 
+import ganymedes01.etfuturum.items.ItemBannerPattern;
+import ganymedes01.etfuturum.items.ItemSmithingTemplate;
 import ganymedes01.etfuturum.items.ItemSpear;
 import ganymedes01.etfuturum.potion.ModernEffectColors;
 import ganymedes01.etfuturum.configuration.configs.ConfigEnchantsPotions;
@@ -33,18 +35,25 @@ import ganymedes01.etfuturum.lib.EnumColor;
 import ganymedes01.etfuturum.lib.Reference;
 
 import ganymedes01.etfuturum.recipes.crafting.RecipeAddPattern;
+import ganymedes01.etfuturum.recipes.crafting.RecipeBundleDye;
 import ganymedes01.etfuturum.recipes.crafting.RecipeDecoratedPot;
 import ganymedes01.etfuturum.recipes.crafting.RecipeDuplicatePattern;
 import ganymedes01.etfuturum.recipes.crafting.RecipeDyedShulkerBox;
 import ganymedes01.etfuturum.recipes.crafting.RecipeArmorDye;
 import ganymedes01.etfuturum.recipes.crafting.RecipeFixedFireworks;
+import ganymedes01.etfuturum.recipes.crafting.RecipeShieldDecoration;
 import ganymedes01.etfuturum.recipes.crafting.RecipeTippedArrow;
 import ganymedes01.etfuturum.recipes.crafting.ShapedEtFuturumRecipe;
 import ganymedes01.etfuturum.recipes.crafting.ShapelessEtFuturumRecipe;
 import ganymedes01.etfuturum.spear.SpearType;
+import ganymedes01.etfuturum.trim.TrimPattern;
 import net.minecraft.block.Block;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
+import net.minecraft.inventory.Container;
+import net.minecraft.inventory.IInventory;
+import net.minecraft.inventory.InventoryCrafting;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.crafting.CraftingManager;
@@ -155,6 +164,11 @@ public class ModRecipes {
 			GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(Items.wooden_door, 3), "xx", "xx", "xx", 'x', "plankWood"));
 			removeFirstRecipeFor(Items.iron_door);
 			GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(Items.iron_door, 3), "xx", "xx", "xx", 'x', "ingotIron"));
+		}
+
+		if (ConfigFunctions.enableModernLeads && !ModsList.GTNH.isLoaded()) {
+			removeOldLeadRecipe();
+			GameRegistry.addRecipe(new ItemStack(Items.lead, 2), "xx ", "xx ", "  x", 'x', Items.string);
 		}
 
 		if (ConfigBlocksItems.enableVanillaFences && !ModsList.GTNH.isLoaded()) {
@@ -601,6 +615,22 @@ public class ModRecipes {
 		if (ModItems.WOLF_ARMOR.isEnabled()) {
 			addShapedRecipe(ModItems.WOLF_ARMOR.newItemStack(), "x  ", "xxx", "x x", 'x', ModItems.ARMADILLO_SCUTE.newItemStack());
 		}
+		if (ModItems.SHIELD.isEnabled()) {
+			addShapedRecipe(ModItems.SHIELD.newItemStack(), "wiw", "www", " w ", 'w', "plankWood", 'i', "ingotIron");
+			if (ModBlocks.BANNER.isEnabled()) {
+				RecipeSorter.register(Reference.MOD_ID + ".RecipeShieldDecoration", RecipeShieldDecoration.class, Category.SHAPELESS, "after:minecraft:shapeless");
+				GameRegistry.addRecipe(new RecipeShieldDecoration());
+			}
+		}
+		if (ModItems.BUNDLE.isEnabled()) {
+			addShapedRecipe(ModItems.BUNDLE.newItemStack(), "s", "l", 's', Items.string, 'l', Items.leather);
+			RecipeSorter.register(Reference.MOD_ID + ".RecipeBundleDye", RecipeBundleDye.class, Category.SHAPELESS, "after:minecraft:shapeless");
+			for (int i = 0; i < dye_names.length; i++) {
+				GameRegistry.addRecipe(new RecipeBundleDye(i));
+			}
+		}
+		addShapedRecipe(ModItems.SPYGLASS.newItemStack(), "a", "c", "c", 'a', ModItems.AMETHYST_SHARD.isEnabled() ? ModItems.AMETHYST_SHARD.newItemStack() : new ItemStack(Blocks.glass_pane), 'c', ModItems.COPPER_INGOT.isEnabled() ? "ingotCopper" : "ingotIron");
+		addShapedRecipe(ModItems.RECOVERY_COMPASS.newItemStack(), "eee", "ece", "eee", 'e', ModItems.ECHO_SHARD.newItemStack(), 'c', Items.compass);
 		if (ModItems.WOLF_ARMOR.isEnabled() || ModItems.LEATHER_HORSE_ARMOR.isEnabled()) {
 			RecipeSorter.register(Reference.MOD_ID + ".RecipeArmorDye", RecipeArmorDye.class, Category.SHAPELESS, "after:minecraft:shapeless");
 			GameRegistry.addRecipe(new RecipeArmorDye());
@@ -1907,6 +1937,18 @@ public class ModRecipes {
 		addShapedRecipe(ModItems.COPPER_AXE.newItemStack(), "xx", "xs", " s", 'x', "ingotCopper", 's', "stickWood");
 		addShapedRecipe(ModItems.COPPER_HOE.newItemStack(), "xx", " s", " s", 'x', "ingotCopper", 's', "stickWood");
 		addShapedRecipe(ModItems.COPPER_SWORD.newItemStack(), "x", "x", "s", 'x', "ingotCopper", 's', "stickWood");
+		addBannerPatternRecipe(ItemBannerPattern.Type.CREEPER, new ItemStack(Items.skull, 1, 4));
+		addBannerPatternRecipe(ItemBannerPattern.Type.SKULL, new ItemStack(Items.skull, 1, 1));
+		addBannerPatternRecipe(ItemBannerPattern.Type.FLOWER, new ItemStack(Blocks.red_flower, 1, 8));
+		addBannerPatternRecipe(ItemBannerPattern.Type.MOJANG, new ItemStack(Items.golden_apple, 1, 1));
+		addBannerPatternRecipe(ItemBannerPattern.Type.FIELD_MASONED, new ItemStack(Blocks.brick_block));
+		addBannerPatternRecipe(ItemBannerPattern.Type.BORDURE_INDENTED, new ItemStack(Blocks.vine));
+		if (ModItems.SMITHING_TEMPLATE.isEnabled()) {
+			addTemplateRecipe(ModItems.SMITHING_TEMPLATE.newItemStack(), new ItemStack(Blocks.netherrack));
+			for (TrimPattern pattern : TrimPattern.VALUES) {
+				addTemplateRecipe(ItemSmithingTemplate.newStack(pattern, 1), getTemplateBlock(pattern));
+			}
+		}
 		addShapedRecipe(ModItems.LEATHER_HORSE_ARMOR.newItemStack(), "x x", "xxx", "x x", 'x', Items.leather);
 
 		if (ConfigBlocksItems.enableGearSmelting) {
@@ -1943,6 +1985,45 @@ public class ModRecipes {
 		if (validateItems(input) && validateItems(output)) {
 			GameRegistry.addSmelting(input, output, exp);
 		}
+	}
+
+	private static void addBannerPatternRecipe(ItemBannerPattern.Type type, ItemStack ingredient) {
+		if (ModItems.BANNER_PATTERN.isEnabled()) {
+			addShapelessRecipe(ModItems.BANNER_PATTERN.newItemStack(1, type.ordinal()), Items.paper, ingredient);
+		}
+	}
+
+	/**
+	 * Copies a smithing template.
+	 */
+	private static void addTemplateRecipe(ItemStack template, Object block) {
+		ItemStack result = template.copy();
+		result.stackSize = 2;
+		addShapedRecipe(result, "dtd", "dbd", "ddd", 'd', "gemDiamond", 't', template, 'b', block);
+	}
+
+	/**
+	 * @return A block of the structure with the template, or one like it if that is disabled
+	 */
+	private static Object getTemplateBlock(TrimPattern pattern) {
+		return switch (pattern) {
+			case BOLT -> ConfigBlocksItems.enableCopper ? "blockCopper" : new ItemStack(Blocks.cobblestone);
+			case COAST, SENTRY, VEX -> new ItemStack(Blocks.cobblestone);
+			case DUNE -> new ItemStack(Blocks.sandstone);
+			case EYE -> new ItemStack(Blocks.end_stone);
+			case FLOW -> ModItems.BREEZE_ROD.isEnabled() ? ModItems.BREEZE_ROD.newItemStack() : new ItemStack(Items.blaze_rod);
+			case HOST, RAISER, SHAPER, WAYFINDER -> new ItemStack(Blocks.hardened_clay);
+			case RIB -> new ItemStack(Blocks.netherrack);
+			case SILENCE, WARD -> getEnabledOr(ModBlocks.COBBLED_DEEPSLATE, Blocks.cobblestone);
+			case SNOUT -> getEnabledOr(ModBlocks.BLACKSTONE, Blocks.nether_brick);
+			case SPIRE -> getEnabledOr(ModBlocks.PURPUR_BLOCK, Blocks.end_stone);
+			case TIDE -> getEnabledOr(ModBlocks.PRISMARINE_BLOCK, Blocks.lapis_block);
+			case WILD -> new ItemStack(Blocks.mossy_cobblestone);
+		};
+	}
+
+	private static ItemStack getEnabledOr(ModBlocks block, Block other) {
+		return block.isEnabled() ? block.newItemStack() : new ItemStack(other);
 	}
 
 	private static void addShapedRecipe(ItemStack output, Object... objects) {
@@ -1991,6 +2072,34 @@ public class ModRecipes {
 
 	private static void removeFirstRecipeFor(Item item) {
 		removeFirstRecipeFor(item, OreDictionary.WILDCARD_VALUE);
+	}
+
+	/**
+	 * Other mods have recipes for leads too, which can come first.
+	 */
+	private static void removeOldLeadRecipe() {
+		InventoryCrafting grid = new InventoryCrafting(new Container() {
+			@Override
+			public boolean canInteractWith(EntityPlayer player) {
+				return false;
+			}
+
+			@Override
+			public void onCraftMatrixChanged(IInventory inventory) {
+			}
+		}, 3, 3);
+		for (int slot : new int[]{0, 1, 3, 8}) {
+			grid.setInventorySlotContents(slot, new ItemStack(Items.string));
+		}
+		grid.setInventorySlotContents(4, new ItemStack(Items.slime_ball));
+		Iterator<IRecipe> iterator = CraftingManager.getInstance().getRecipeList().iterator();
+		while (iterator.hasNext()) {
+			IRecipe recipe = iterator.next();
+			if (recipe != null && recipe.getRecipeOutput() != null && recipe.getRecipeOutput().getItem() == Items.lead && recipe.matches(grid, null)) {
+				iterator.remove();
+				return;
+			}
+		}
 	}
 
 	private static void removeFirstRecipeFor(Item item, int meta) {

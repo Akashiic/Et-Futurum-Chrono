@@ -60,6 +60,16 @@ public class ConfigBlocksItems extends ConfigBase {
 	public static boolean enableTrident;
 	public static boolean enableMace;
 	public static boolean enableSpears;
+	public static boolean enableLodestoneCompass;
+	public static boolean enableBannerPatterns;
+	public static boolean enableSmithingTemplates;
+	public static boolean enableShield;
+	public static boolean enableBundles;
+	public static boolean enableSpyglass;
+	public static boolean enableRecoveryCompass;
+	public static boolean enableDebugStick;
+	public static boolean netheriteNeedsTemplate;
+	public static boolean trimModdedArmor;
 	public static boolean enableCopperEquipment;
 	public static boolean enableHorseArmors;
 	public static boolean enableGearSmelting;
@@ -386,7 +396,7 @@ public class ConfigBlocksItems extends ConfigBase {
 		enableWoolStairsAndSlabs = getBoolean("enableWoolStairsAndSlabs", catBlockMisc, true, "");
 		enableConcreteStairsAndSlabs = getBoolean("enableConcreteStairsAndSlabs", catBlockMisc, true, "Requires enableConcrete.");
 		enableDriedKelpBlock = getBoolean("enableDriedKelpBlock", catBlockMisc, true, "");
-		enableLodestone = getBoolean("enableLodestone", catBlockMisc, true, "Only decorative for now.");
+		enableLodestone = getBoolean("enableLodestone", catBlockMisc, true, "A compass that is used on it becomes a lodestone compass, if enableLodestoneCompass is on. Without that it is only decorative.");
 
 		// Check if we enable wood variants at all. Used by blocks where all the wood is 1 ID
 		woodVariants = ConfigExperiments.enableCrimsonBlocks || ConfigExperiments.enableWarpedBlocks || ConfigExperiments.enableMangroveBlocks || enableCherryBlocks || enableBambooBlocks || enablePaleOakBlocks || enablePoplarBlocks;
@@ -414,8 +424,8 @@ public class ConfigBlocksItems extends ConfigBase {
 		enableShulkerBoxes = getBoolean("enableShulkerBoxes", catBlockFunc, true, "If Shulkers are disabled, a custom recipe will be required to obtain Shulker shells.");
 		enablePotionCauldron = getBoolean("enablePotionCauldron", catBlockFunc, true, "A port of potion cauldrons from Bedrock Edition. Used to make tipped arrows and store potions.");
 		//Note the above option has an extra check in preInit to ensure Iron Chests is loaded. We can't do this here because Loader doesn't even exist yet since we initialize these configs while Mixins and ASM are being applied.
-		enableStonecutter = getBoolean("enableStonecutter", catBlockFunc, true, "Currently DOES NOT HAVE ANY FUNCTIONALITY. Decoration ONLY!");
-		enableSmithingTable = getBoolean("enableSmithingTable", catBlockFunc, true, "If this is disabled, netherite items will not be craftable unless added by CraftTweaker. This introduces the smithing GUI from versions prior to 1.20. It is compatible with CraftTweaker." +
+		enableStonecutter = getBoolean("enableStonecutter", catBlockFunc, true, "Cuts stone and copper into stairs, slabs, walls and other shapes, often for less than on the crafting table. Compatible with CraftTweaker, the functions are \"mods.etfuturum.stonecutter.addRecipe(output, input)\" and \"mods.etfuturum.stonecutter.remove(output)\".");
+		enableSmithingTable = getBoolean("enableSmithingTable", catBlockFunc, true, "If this is disabled, netherite items will not be craftable unless added by CraftTweaker. This introduces the smithing GUI from versions prior to 1.20, or the one with templates if enableSmithingTemplates is on. It is compatible with CraftTweaker." +
 				"\nThe mod prefix is \"mods.etfuturum.smithingTable\", and the functions are \"addRecipe\" or \"addRecipeNoNBT\". \"addRecipe\" will copy all NBT data from the first slot to the output. (and damage if the first slot and output are damageable items) You can remove recipes using the \"remove\" function and an ItemStack." +
 				"\nCurrently CraftTweaker support is limited, so some features from CraftTweaker may not work. .noReturn() and .anyDamage().onlyDamaged() are known to not work." +
 				"\nHowever anyDamage() by itself does work, and is required for tool inputs to actually copy their damage over to the output." +
@@ -434,8 +444,8 @@ public class ConfigBlocksItems extends ConfigBase {
 				"\n\nAdditionally the bone meal drop when harvesting a full composting bin can be changed. It drops one item from the \"composting\" loot table, and can be modified with CraftTweaker's \"addChestLoot\" function." +
 				"\nBy default bone meal is the only item in this loot table, with a weight of 10. You can learn more about CraftTweaker loot table modification here: https://www.mcdrama.net/archiveformal/MineTweaker3/wiki/tutorials/1710/loot_and_seeds.html"
 		);
-		enableCartographyTable = getBoolean("enableCartographyTable", catBlockFunc, true, "Currently DOES NOT HAVE ANY FUNCTIONALITY. Decoration ONLY!");
-		enableLoom = getBoolean("enableLoom", catBlockFunc, true, "Currently DOES NOT HAVE ANY FUNCTIONALITY. Decoration ONLY!");
+		enableCartographyTable = getBoolean("enableCartographyTable", catBlockFunc, true, "Zooms maps out with one paper, copies them with an empty map and locks them with a glass pane, so that they no longer change.");
+		enableLoom = getBoolean("enableLoom", catBlockFunc, true, "Puts patterns on banners with one dye each. It is only decorative if enableBanners is off. The recipes on the crafting table still work.");
 		enableDyedBeds = getBoolean("enableDyedBeds", catBlockFunc, true, "Ability to craft differently colored beds out of wool. Mixed wool colors = red bed");
 
 		enableEnchantingTable = getBoolean("enableNewEnchantingTable", catBlockFunc, true, "Uses lapis as payment and has enchant previews and adjusted level costs. Requires tile entity replacement to be enabled in \"function.cfg\". It is compatible with CraftTweaker for adding and removing fuels." +
@@ -488,6 +498,16 @@ public class ConfigBlocksItems extends ConfigBase {
 		enableTrident = getBoolean("enableTrident", catItemMisc, true, "A weapon that can also be thrown. There is no recipe, only drowned have it.");
 		enableMace = getBoolean("enableMace", catItemMisc, true, "A weapon that does more damage the further its user falls before the hit. It is made of a heavy core and a breeze rod, so the recipe needs breezes and heavy cores.");
 		enableSpears = getBoolean("enableSpears", catItemMisc, true, "Weapons with a long reach. Hold the attack button to jab everyone in a line. Hold the use button to keep the spear forward: the faster you move, for example on a horse, the more damage it does. Zombies, husks, piglins and riders use them.");
+		enableLodestoneCompass = getBoolean("enableLodestoneCompass", catItemMisc, true, "Points to the lodestone it was used on, in the same dimension. Requires enableLodestone.");
+		enableBannerPatterns = getBoolean("enableBannerPatterns", catItemMisc, true, "Items for the loom with the patterns that are not in its list. They are not used up. Requires enableBanners and enableLoom.");
+		enableSmithingTemplates = getBoolean("enableSmithingTemplates", catItemMisc, true, "Gives the smithing table a third slot and adds the 18 templates that decorate armor, and the one for netherite. Requires enableSmithingTable.");
+		enableShield = getBoolean("enableShield", catItemMisc, true, "Stops all damage from the front while it is used. It works in the main hand, and in the off hand if a mod like Backhand adds one. Banners can be put on it.");
+		enableBundles = getBoolean("enableBundles", catItemMisc, true, "Bundles in 17 colors hold as many items as one stack, of any kinds. The mouse wheel selects what to take out.");
+		enableSpyglass = getBoolean("enableSpyglass", catItemMisc, true, "Shows what is far away while it is used.");
+		enableRecoveryCompass = getBoolean("enableRecoveryCompass", catItemMisc, true, "Points to where the player last died, in the same dimension. It is made of echo shards, see echoShardChestWeight.");
+		enableDebugStick = getBoolean("enableDebugStick", catItemMisc, true, "Changes the metadata of blocks. It only works for operators in creative mode. Some blocks of other mods may not expect every value.");
+		netheriteNeedsTemplate = getBoolean("netheriteNeedsTemplate", catItemMisc, false, "Upgrading diamond gear to netherite uses up a netherite upgrade template, as in new versions. It is off because the bastions where it is found are not in the mod yet. Requires enableSmithingTemplates.");
+		trimModdedArmor = getBoolean("trimModdedArmor", catItemMisc, false, "Armor of other mods can be decorated with smithing templates too. If it has a model of its own the decoration can look wrong.");
 		enableCopperEquipment = getBoolean("enableCopperEquipment", catItemMisc, true, "Copper tools, weapons and armor, between stone or leather and iron. They are made and repaired with any copper ingot.");
 		enableHorseArmors = getBoolean("enableHorseArmors", catItemMisc, true, "Leather, copper and netherite armor for horses. Leather can be dyed. Copper has no recipe.");
 		enableGearSmelting = getBoolean("enableGearSmelting", catItemMisc, true, "Iron, chain, gold and copper equipment can be smelted into one nugget.");
@@ -556,7 +576,7 @@ public class ConfigBlocksItems extends ConfigBase {
 				|| enableCandles || enableHangingSigns || enableShelves || enableBell || enableCampfires || enableChiseledBookshelf || enableCrafter || enableDecoratedPot
 				|| enableMobHeads || enableGrindstone || enableHeavyCore || enableLectern || enablePowderSnow || enableRespawnAnchor || enableScaffolding || enableStrawBed
 				|| enableCorals || enableKelp || enableSeagrass || enableSeaPickle || enableConduit
-				|| enableFrogspawn || enableDriedGhast || enableSnifferEgg || enableTurtleEgg || enableSuspiciousBlocks || enableCrossbow || enableTrident || enableMace || enableSpears || enableCopperEquipment || enableHorseArmors || enableCreakingHeart || enableTrialChamberBlocks
+				|| enableFrogspawn || enableDriedGhast || enableSnifferEgg || enableTurtleEgg || enableSuspiciousBlocks || enableCrossbow || enableTrident || enableMace || enableSpears || enableLodestoneCompass || enableShield || enableBundles || enableSpyglass || enableRecoveryCompass || enableStonecutter || enableCartographyTable || enableLoom || enableSmithingTemplates || enableCopperEquipment || enableHorseArmors || enableCreakingHeart || enableTrialChamberBlocks
 				|| enableNewCommandBlocks || enableStructureBlocks || enableTestBlocks
 				|| enableSpectralArrows || enableGlowItemFrames || enableCushions || enableBounce || enableFlurry;
 	}

@@ -24,6 +24,8 @@ import ganymedes01.etfuturum.items.DebugTestItem;
 import ganymedes01.etfuturum.items.ItemArmorStand;
 import ganymedes01.etfuturum.items.ItemArrowTipped;
 import ganymedes01.etfuturum.items.ItemBamboo;
+import ganymedes01.etfuturum.items.ItemBannerPattern;
+import ganymedes01.etfuturum.items.ItemBundle;
 import ganymedes01.etfuturum.items.ItemCoopersMallet;
 import ganymedes01.etfuturum.items.ItemBarrelUpgrade;
 import ganymedes01.etfuturum.items.ItemBeetrootSeeds;
@@ -31,6 +33,7 @@ import ganymedes01.etfuturum.items.ItemBeetrootSoup;
 import ganymedes01.etfuturum.items.ItemBrush;
 import ganymedes01.etfuturum.items.ItemCrossbow;
 import ganymedes01.etfuturum.items.ItemChorusFruit;
+import ganymedes01.etfuturum.items.ItemDebugStick;
 import ganymedes01.etfuturum.items.ItemDriedKelp;
 import ganymedes01.etfuturum.items.ItemCushion;
 import ganymedes01.etfuturum.items.ItemGlowItemFrame;
@@ -44,9 +47,14 @@ import ganymedes01.etfuturum.items.ItemHoneyBottle;
 import ganymedes01.etfuturum.items.ItemHorseArmor;
 import ganymedes01.etfuturum.items.ItemIceBall;
 import ganymedes01.etfuturum.items.ItemLingeringPotion;
+import ganymedes01.etfuturum.items.ItemLodestoneCompass;
 import ganymedes01.etfuturum.items.ItemMace;
 import ganymedes01.etfuturum.items.ItemMobBucket;
+import ganymedes01.etfuturum.items.ItemRecoveryCompass;
+import ganymedes01.etfuturum.items.ItemShield;
+import ganymedes01.etfuturum.items.ItemSmithingTemplate;
 import ganymedes01.etfuturum.items.ItemSpear;
+import ganymedes01.etfuturum.items.ItemSpyglass;
 import ganymedes01.etfuturum.items.ItemSulfurCubeBucket;
 import ganymedes01.etfuturum.items.ItemNautilusArmor;
 import ganymedes01.etfuturum.items.ItemNetheriteIngot;
@@ -61,6 +69,7 @@ import ganymedes01.etfuturum.items.ItemSuspiciousStew;
 import ganymedes01.etfuturum.items.ItemSweetBerries;
 import ganymedes01.etfuturum.items.ItemTrident;
 import ganymedes01.etfuturum.items.ItemTropicalFishBucket;
+import ganymedes01.etfuturum.items.ItemUncommon;
 import ganymedes01.etfuturum.items.ItemVariantEgg;
 import ganymedes01.etfuturum.items.ItemWindCharge;
 import ganymedes01.etfuturum.items.ItemWolfArmor;
@@ -282,6 +291,15 @@ public enum ModItems {
 	LEATHER_HORSE_ARMOR(ConfigBlocksItems.enableHorseArmors, new ItemHorseArmor(ItemHorseArmor.Type.LEATHER)),
 	COPPER_HORSE_ARMOR(ConfigBlocksItems.enableHorseArmors, new ItemHorseArmor(ItemHorseArmor.Type.COPPER)),
 	NETHERITE_HORSE_ARMOR(ConfigBlocksItems.enableHorseArmors && ConfigBlocksItems.enableNetherite, new ItemHorseArmor(ItemHorseArmor.Type.NETHERITE)),
+	LODESTONE_COMPASS(ConfigBlocksItems.enableLodestone && ConfigBlocksItems.enableLodestoneCompass, new ItemLodestoneCompass()),
+	BANNER_PATTERN(ConfigBlocksItems.enableBanners && ConfigBlocksItems.enableLoom && ConfigBlocksItems.enableBannerPatterns, new ItemBannerPattern()),
+	SMITHING_TEMPLATE(ConfigBlocksItems.enableSmithingTable && ConfigBlocksItems.enableSmithingTemplates, new ItemSmithingTemplate()),
+	SHIELD(ConfigBlocksItems.enableShield, new ItemShield()),
+	BUNDLE(ConfigBlocksItems.enableBundles, new ItemBundle()),
+	SPYGLASS(ConfigBlocksItems.enableSpyglass, new ItemSpyglass()),
+	ECHO_SHARD(ConfigBlocksItems.enableRecoveryCompass, new ItemUncommon("echo_shard")),
+	RECOVERY_COMPASS(ConfigBlocksItems.enableRecoveryCompass, new ItemRecoveryCompass()),
+	DEBUG_STICK(ConfigBlocksItems.enableDebugStick, new ItemDebugStick()),
 	DEBUGGING_TOOL(Reference.DEV_ENVIRONMENT, new DebugTestItem());
 
 	public static final ModItems[] CHEST_BOATS = new ModItems[]{OAK_CHEST_BOAT, SPRUCE_CHEST_BOAT, BIRCH_CHEST_BOAT, JUNGLE_CHEST_BOAT, ACACIA_CHEST_BOAT, DARK_OAK_CHEST_BOAT, MANGROVE_CHEST_BOAT, CHERRY_CHEST_BOAT, BAMBOO_CHEST_RAFT, PALE_OAK_CHEST_BOAT, POPLAR_CHEST_BOAT};

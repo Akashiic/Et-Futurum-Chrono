@@ -1,9 +1,9 @@
 package ganymedes01.etfuturum.client.renderer.entity;
 
 import ganymedes01.etfuturum.client.model.ModelTrident;
+import ganymedes01.etfuturum.client.renderer.ModelGlint;
 import ganymedes01.etfuturum.entities.EntityThrownTrident;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.OpenGlHelper;
 import net.minecraft.client.renderer.entity.Render;
 import net.minecraft.entity.Entity;
 import net.minecraft.util.ResourceLocation;
@@ -13,7 +13,6 @@ import org.lwjgl.opengl.GL12;
 public class TridentRenderer extends Render {
 
 	private static final ResourceLocation TEXTURE = new ResourceLocation("textures/entity/trident.png");
-	private static final ResourceLocation GLINT = new ResourceLocation("textures/misc/enchanted_item_glint.png");
 	private static final ModelTrident MODEL = new ModelTrident();
 
 	@Override
@@ -36,43 +35,11 @@ public class TridentRenderer extends Render {
 		GL11.glColor4f(1, 1, 1, 1);
 		MODEL.render();
 		if (enchanted) {
-			renderGlint();
+			ModelGlint.render(MODEL::render);
 		}
 		if (!rescale) {
 			GL11.glDisable(GL12.GL_RESCALE_NORMAL);
 		}
-	}
-
-	/**
-	 * The way armor shines.
-	 */
-	private static void renderGlint() {
-		float ticks = Minecraft.getMinecraft().thePlayer.ticksExisted + Minecraft.getMinecraft().timer.renderPartialTicks;
-		Minecraft.getMinecraft().getTextureManager().bindTexture(GLINT);
-		GL11.glEnable(GL11.GL_BLEND);
-		GL11.glDepthFunc(GL11.GL_EQUAL);
-		GL11.glDepthMask(false);
-		GL11.glDisable(GL11.GL_LIGHTING);
-		OpenGlHelper.glBlendFunc(GL11.GL_SRC_COLOR, GL11.GL_ONE, GL11.GL_ONE, GL11.GL_ZERO);
-		GL11.glColor4f(0.38F, 0.19F, 0.608F, 1);
-		for (int layer = 0; layer < 2; layer++) {
-			GL11.glMatrixMode(GL11.GL_TEXTURE);
-			GL11.glLoadIdentity();
-			GL11.glScalef(0.33333334F, 0.33333334F, 0.33333334F);
-			GL11.glRotatef(30 - layer * 60, 0, 0, 1);
-			GL11.glTranslatef(0, ticks * (0.001F + layer * 0.003F) * 20, 0);
-			GL11.glMatrixMode(GL11.GL_MODELVIEW);
-			MODEL.render();
-		}
-		GL11.glMatrixMode(GL11.GL_TEXTURE);
-		GL11.glLoadIdentity();
-		GL11.glMatrixMode(GL11.GL_MODELVIEW);
-		GL11.glColor4f(1, 1, 1, 1);
-		OpenGlHelper.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA, GL11.GL_ONE, GL11.GL_ZERO);
-		GL11.glEnable(GL11.GL_LIGHTING);
-		GL11.glDepthMask(true);
-		GL11.glDepthFunc(GL11.GL_LEQUAL);
-		GL11.glDisable(GL11.GL_BLEND);
 	}
 
 	@Override

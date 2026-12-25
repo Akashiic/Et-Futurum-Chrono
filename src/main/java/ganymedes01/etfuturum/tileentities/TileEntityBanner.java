@@ -100,6 +100,16 @@ public class TileEntityBanner extends TileEntity {
 		return nbttagcompound != null && nbttagcompound.hasKey("Patterns") ? nbttagcompound.getTagList("Patterns", 10).tagCount() : 0;
 	}
 
+	public static void addPattern(ItemStack stack, EnumBannerPattern pattern, int color) {
+		NBTTagCompound nbt = ItemBlockBanner.getSubTag(stack, "BlockEntityTag", true);
+		NBTTagList patterns = nbt.getTagList("Patterns", 10);
+		NBTTagCompound patternNbt = new NBTTagCompound();
+		patternNbt.setString("Pattern", pattern.getPatternID());
+		patternNbt.setInteger("Color", color);
+		patterns.appendTag(patternNbt);
+		nbt.setTag("Patterns", patterns);
+	}
+
 	public List<EnumBannerPattern> getPatternList() {
 		initializeBannerData();
 		return patternList;
@@ -211,7 +221,12 @@ public class TileEntityBanner extends TileEntity {
 		BRICKS("bricks", "bri", new ItemStack(Blocks.brick_block)),
 		SKULL("skull", "sku", new ItemStack(Items.skull, 1, 1)),
 		FLOWER("flower", "flo", new ItemStack(Blocks.red_flower, 1, 8)),
-		MOJANG("mojang", "moj", new ItemStack(Items.golden_apple, 1, 1));
+		MOJANG("mojang", "moj", new ItemStack(Items.golden_apple, 1, 1)),
+		//Only with the loom
+		GLOBE("globe", "glb"),
+		PIGLIN("piglin", "pig"),
+		FLOW("flow", "flw"),
+		GUSTER("guster", "gus");
 
 		public static final EnumBannerPattern[] VALUES = values();
 

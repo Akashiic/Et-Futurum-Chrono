@@ -13,18 +13,23 @@ import ganymedes01.etfuturum.ModItems;
 import ganymedes01.etfuturum.client.gui.inventory.GuiAnvil;
 import ganymedes01.etfuturum.client.gui.inventory.GuiBarrel;
 import ganymedes01.etfuturum.client.gui.inventory.GuiBlastFurnace;
+import ganymedes01.etfuturum.client.gui.inventory.GuiCartographyTable;
 import ganymedes01.etfuturum.client.gui.inventory.GuiCrafter;
 import ganymedes01.etfuturum.client.gui.inventory.GuiEnchantment;
 import ganymedes01.etfuturum.client.gui.inventory.GuiGrindstone;
 import ganymedes01.etfuturum.client.gui.inventory.GuiLectern;
 import ganymedes01.etfuturum.client.gui.inventory.GuiLlama;
+import ganymedes01.etfuturum.client.gui.inventory.GuiLoom;
 import ganymedes01.etfuturum.client.gui.inventory.GuiNautilus;
 import ganymedes01.etfuturum.client.gui.inventory.GuiNewBrewingStand;
 import ganymedes01.etfuturum.client.gui.inventory.GuiShulkerBox;
+import ganymedes01.etfuturum.client.gui.inventory.GuiSmithing;
 import ganymedes01.etfuturum.client.gui.inventory.GuiSmithingTable;
 import ganymedes01.etfuturum.client.gui.inventory.GuiSmoker;
+import ganymedes01.etfuturum.client.gui.inventory.GuiStonecutter;
 import ganymedes01.etfuturum.configuration.configs.ConfigBlocksItems;
 import ganymedes01.etfuturum.configuration.configs.ConfigEntities;
+import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
 import ganymedes01.etfuturum.configuration.configs.ConfigMechanics;
 import ganymedes01.etfuturum.configuration.configs.ConfigMixins;
 import ganymedes01.etfuturum.configuration.configs.ConfigTweaks;
@@ -40,9 +45,11 @@ import ganymedes01.etfuturum.core.handlers.MobSoundHandler;
 import ganymedes01.etfuturum.core.handlers.ParrotShoulderHandler;
 import ganymedes01.etfuturum.core.handlers.PiglinEventHandler;
 import ganymedes01.etfuturum.core.handlers.RaidEventHandler;
+import ganymedes01.etfuturum.core.handlers.RecoveryCompassHandler;
 import ganymedes01.etfuturum.core.handlers.RespawnEventHandler;
 import ganymedes01.etfuturum.core.handlers.SculkEventHandler;
 import ganymedes01.etfuturum.core.handlers.ServerEventHandler;
+import ganymedes01.etfuturum.core.handlers.ShieldEventHandler;
 import ganymedes01.etfuturum.core.handlers.SweepAttackHandler;
 import ganymedes01.etfuturum.core.handlers.TotemEventHandler;
 import ganymedes01.etfuturum.core.handlers.TridentEventHandler;
@@ -151,18 +158,26 @@ import ganymedes01.etfuturum.entities.EntityZombieNautilus;
 import ganymedes01.etfuturum.entities.EntityZombieVillager;
 import ganymedes01.etfuturum.entities.ModEntityList;
 import ganymedes01.etfuturum.entities.WaterSpawner;
+import ganymedes01.etfuturum.gamerule.GameRuleEventHandler;
+import ganymedes01.etfuturum.leash.LeashEventHandler;
 import ganymedes01.etfuturum.inventory.ContainerAnvil;
 import ganymedes01.etfuturum.inventory.ContainerBlastFurnace;
+import ganymedes01.etfuturum.inventory.ContainerCartographyTable;
 import ganymedes01.etfuturum.inventory.ContainerChestGeneric;
 import ganymedes01.etfuturum.inventory.ContainerCrafter;
 import ganymedes01.etfuturum.inventory.ContainerEnchantment;
 import ganymedes01.etfuturum.inventory.ContainerGrindstone;
 import ganymedes01.etfuturum.inventory.ContainerLlama;
+import ganymedes01.etfuturum.inventory.ContainerLoom;
 import ganymedes01.etfuturum.inventory.ContainerNautilus;
 import ganymedes01.etfuturum.inventory.ContainerNewBrewingStand;
+import ganymedes01.etfuturum.inventory.ContainerSmithing;
 import ganymedes01.etfuturum.inventory.ContainerSmithingTable;
 import ganymedes01.etfuturum.inventory.ContainerSmoker;
+import ganymedes01.etfuturum.inventory.ContainerStonecutter;
 import ganymedes01.etfuturum.lib.GUIIDs;
+import ganymedes01.etfuturum.network.BundleSelectHandler;
+import ganymedes01.etfuturum.pose.PlayerPoses;
 import ganymedes01.etfuturum.spear.SpearCombat;
 import ganymedes01.etfuturum.spectator.SpectatorMode;
 
@@ -286,6 +301,27 @@ public class CommonProxy implements IGuiHandler {
 		}
 		if (ModItems.MACE.isEnabled()) {
 			MinecraftForge.EVENT_BUS.register(MaceEventHandler.INSTANCE);
+		}
+		if (ModItems.SHIELD.isEnabled()) {
+			MinecraftForge.EVENT_BUS.register(ShieldEventHandler.INSTANCE);
+		}
+		if (ConfigFunctions.arePlayerPosesEnabled()) {
+			MinecraftForge.EVENT_BUS.register(PlayerPoses.INSTANCE);
+		}
+
+		if (ConfigFunctions.enableModernLeads) {
+			MinecraftForge.EVENT_BUS.register(LeashEventHandler.INSTANCE);
+		}
+		if (ConfigFunctions.enableModernGameRules) {
+			MinecraftForge.EVENT_BUS.register(GameRuleEventHandler.INSTANCE);
+			FMLCommonHandler.instance().bus().register(GameRuleEventHandler.INSTANCE);
+		}
+		if (ModItems.BUNDLE.isEnabled()) {
+			FMLCommonHandler.instance().bus().register(BundleSelectHandler.EVENTS);
+		}
+		if (ModItems.RECOVERY_COMPASS.isEnabled()) {
+			FMLCommonHandler.instance().bus().register(RecoveryCompassHandler.INSTANCE);
+			MinecraftForge.EVENT_BUS.register(RecoveryCompassHandler.INSTANCE);
 		}
 		if (ConfigBlocksItems.enableSpears) {
 			FMLCommonHandler.instance().bus().register(SpearCombat.INSTANCE);
@@ -921,8 +957,11 @@ public class CommonProxy implements IGuiHandler {
 					new ContainerBlastFurnace(player.inventory, (TileEntityBlastFurnace) world.getTileEntity(x, y, z));
 			case GUIIDs.SHULKER_BOX ->
 					new ContainerChestGeneric(player.inventory, (TileEntityShulkerBox) world.getTileEntity(x, y, z), ((TileEntityShulkerBox) world.getTileEntity(x, y, z)).getRowSize(), ((TileEntityShulkerBox) world.getTileEntity(x, y, z)).getSizeInventory() != 27);
-			case GUIIDs.SMITHING_TABLE -> new ContainerSmithingTable(player.inventory, world);
+			case GUIIDs.SMITHING_TABLE -> ModItems.SMITHING_TEMPLATE.isEnabled() ? new ContainerSmithing(player.inventory, world, x, y, z) : new ContainerSmithingTable(player.inventory, world);
 			case GUIIDs.GRINDSTONE -> new ContainerGrindstone(player.inventory, world, x, y, z);
+			case GUIIDs.STONECUTTER -> new ContainerStonecutter(player.inventory, world, x, y, z);
+			case GUIIDs.CARTOGRAPHY_TABLE -> new ContainerCartographyTable(player.inventory, world, x, y, z);
+			case GUIIDs.LOOM -> new ContainerLoom(player.inventory, world, x, y, z);
 			case GUIIDs.LLAMA -> world.getEntityByID(x) instanceof EntityLlama llama ? new ContainerLlama(player.inventory, llama, y) : null;
 			case GUIIDs.NAUTILUS -> world.getEntityByID(x) instanceof EntityAbstractNautilus nautilus ? new ContainerNautilus(player.inventory, nautilus) : null;
 			case GUIIDs.CRAFTER -> new ContainerCrafter(player.inventory, (TileEntityCrafter) world.getTileEntity(x, y, z));
@@ -943,8 +982,11 @@ public class CommonProxy implements IGuiHandler {
 					new GuiBlastFurnace(player.inventory, (TileEntityBlastFurnace) world.getTileEntity(x, y, z));
 			case GUIIDs.SHULKER_BOX ->
 					new GuiShulkerBox(player.inventory, (TileEntityShulkerBox) world.getTileEntity(x, y, z));
-			case GUIIDs.SMITHING_TABLE -> new GuiSmithingTable(new ContainerSmithingTable(player.inventory, world));
+			case GUIIDs.SMITHING_TABLE -> ModItems.SMITHING_TEMPLATE.isEnabled() ? new GuiSmithing(new ContainerSmithing(player.inventory, world, x, y, z)) : new GuiSmithingTable(new ContainerSmithingTable(player.inventory, world));
 			case GUIIDs.GRINDSTONE -> new GuiGrindstone(new ContainerGrindstone(player.inventory, world, x, y, z));
+			case GUIIDs.STONECUTTER -> new GuiStonecutter(new ContainerStonecutter(player.inventory, world, x, y, z));
+			case GUIIDs.CARTOGRAPHY_TABLE -> new GuiCartographyTable(new ContainerCartographyTable(player.inventory, world, x, y, z));
+			case GUIIDs.LOOM -> new GuiLoom(new ContainerLoom(player.inventory, world, x, y, z));
 			case GUIIDs.LECTERN -> new GuiLectern(player, (TileEntityLectern) world.getTileEntity(x, y, z));
 			case GUIIDs.LLAMA -> world.getEntityByID(x) instanceof EntityLlama llama ? new GuiLlama(new ContainerLlama(player.inventory, llama, y)) : null;
 			case GUIIDs.NAUTILUS -> world.getEntityByID(x) instanceof EntityAbstractNautilus nautilus ? new GuiNautilus(new ContainerNautilus(player.inventory, nautilus)) : null;

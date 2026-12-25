@@ -13,6 +13,9 @@ public class NewBoatRenderer extends Render {
 
 	private static final ResourceLocation DEFAULT_TEXTURE = new ResourceLocation("minecraft:textures/entity/boat/oak.png"); //If the resource location is null for some reason
 
+	private static final double LEASH_HEIGHT = 0.88D;
+	private static final double LEASH_FORWARD = 0.5D;
+
 	public NewBoatRenderer() {
 		super();
 		this.shadowSize = 0.5F;
@@ -48,6 +51,10 @@ public class NewBoatRenderer extends Render {
 
 		GL11.glPopMatrix();
 		this.renderMultipass(entity, x, y, z, entityYaw, partialTicks);
+		Entity holder = entity.getLeash().getHolder();
+		if (holder != null) {
+			LeashRenderer.render(entity, holder, x, y, z, entity.height * LEASH_HEIGHT, entity.width * LEASH_FORWARD, partialTicks);
+		}
 	}
 
 	protected void renderExtraBoatContents(EntityNewBoat boat, float partialTicks) {

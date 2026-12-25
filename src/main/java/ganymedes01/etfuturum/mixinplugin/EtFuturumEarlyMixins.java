@@ -218,6 +218,11 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("skeletons.MixinEntitySkeleton");
 		}
 
+		if (ConfigBlocksItems.enableCartographyTable) {
+			mixins.add("cartography.MixinMapData");
+			mixins.add("cartography.MixinItemMap");
+		}
+
 		if (ConfigEnchantsPotions.enableDepthStrider) {
 			mixins.add("depthstrider.MixinEntityLivingBase");
 		}
@@ -374,6 +379,63 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("darkspawns.MixinEntityMob");
 		}
 
+		if (ConfigBlocksItems.enableShield || ConfigBlocksItems.enableBundles) {
+			mixins.add("itemuse.MixinEntityPlayer");
+		}
+
+		if (ConfigFunctions.enableModernGameRules) {
+			mixins.add("gamerules.MixinBlockDynamicLiquid");
+			mixins.add("gamerules.MixinBlockPortal");
+			mixins.add("gamerules.MixinBlockTNT");
+			mixins.add("gamerules.MixinBlockVine");
+			mixins.add("gamerules.MixinCommandBase");
+			mixins.add("gamerules.MixinEntityLivingBase");
+			mixins.add("gamerules.MixinEntityPlayerMP");
+			mixins.add("gamerules.MixinExplosion");
+			mixins.add("gamerules.MixinMobSpawnerBaseLogic");
+			mixins.add("gamerules.MixinWorldServer");
+		}
+
+		if (ConfigFunctions.enableModernCommands) {
+			mixins.add("commands.MixinCommandBase");
+		}
+
+		if (ConfigFunctions.arePlayerPosesEnabled()) {
+			mixins.add("pose.MixinEntityPlayer");
+			mixins.add("pose.MixinEntity");
+			if (ConfigFunctions.enableSwimming) {
+				mixins.add("pose.MixinEntityLivingBase");
+			}
+		}
+
+		if (ConfigFunctions.enableModernStepHeight) {
+			mixins.add("playermovement.MixinEntity");
+			mixins.add("playermovement.MixinEntityPlayer");
+		}
+
+		if (ConfigFunctions.enableItemCooldowns) {
+			mixins.add("itemcooldown.MixinItemEnderPearl");
+		}
+
+		if (ConfigFunctions.enableArmorSwap) {
+			mixins.add("armorswap.MixinItemArmor");
+		}
+
+		if (ConfigFunctions.enableModernLeads) {
+			mixins.add("leads.MixinEntityLiving");
+			mixins.add("leads.MixinEntityCreature");
+			mixins.add("leads.MixinItemLead");
+		}
+
+		if (ConfigFunctions.enableModernSigns) {
+			mixins.add("signs.MixinTileEntitySign");
+			mixins.add("signs.MixinBlockSign");
+		}
+
+		if (ConfigBlocksItems.enableBundles) {
+			mixins.add("bundles.MixinContainer");
+		}
+
 		if (ConfigMixins.newConnectionFix) {
 			mixins.add("earlyconnection.MixinNetworkSystem");
 		}
@@ -451,6 +513,52 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 				mixins.add("trident.client.MixinRenderPlayer");
 			}
 
+			mixins.add("itemoverlay.client.MixinRenderItem");
+
+			if (ConfigBlocksItems.enableShield || ConfigBlocksItems.enableBundles) {
+				mixins.add("itemuse.client.MixinItemRenderer");
+			}
+
+			if (ConfigFunctions.arePlayerPosesEnabled()) {
+				mixins.add("pose.client.MixinEntityPlayerSP");
+				mixins.add("pose.client.MixinEntityRenderer");
+				mixins.add("pose.client.MixinRenderPlayer");
+				mixins.add("pose.client.MixinModelBiped");
+			}
+
+			if (ConfigFunctions.enableModernSneakingLook) {
+				mixins.add("sneakpose.client.MixinModelBiped");
+				mixins.add("sneakpose.client.MixinRenderPlayer");
+			}
+
+			if (ConfigFunctions.enableModernPlayerTurning) {
+				mixins.add("playermovement.client.MixinEntityLivingBase");
+				mixins.add("playermovement.client.MixinEntityOtherPlayerMP");
+			}
+
+			if (ConfigFunctions.enableModernLeads) {
+				mixins.add("leads.client.MixinRenderLiving");
+			}
+
+			if (ConfigFunctions.enableModernSigns) {
+				mixins.add("signs.client.MixinTileEntitySignRenderer");
+			}
+
+			if (ConfigBlocksItems.enableShield) {
+				mixins.add("shield.client.MixinModelBiped");
+			}
+
+			if (ConfigBlocksItems.enableBundles) {
+				mixins.add("bundles.client.MixinGuiScreen");
+				mixins.add("bundles.client.MixinGuiContainer");
+				mixins.add("bundles.client.MixinEntityClientPlayerMP");
+			}
+
+			if (ConfigBlocksItems.enableSpyglass) {
+				mixins.add("spyglass.client.MixinEntityRenderer");
+				mixins.add("spyglass.client.MixinModelBiped");
+			}
+
 			if (ConfigBlocksItems.enableSpears) {
 				mixins.add("spear.client.MixinMinecraft");
 				mixins.add("spear.client.MixinEntityPlayer");
@@ -462,6 +570,11 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 
 			if (ConfigBlocksItems.enableHorseArmors) {
 				mixins.add("horsearmor.client.MixinEntityHorse");
+			}
+
+			if (ConfigBlocksItems.enableSmithingTable && ConfigBlocksItems.enableSmithingTemplates) {
+				mixins.add("armortrims.client.MixinRendererLivingEntity");
+				mixins.add("armortrims.client.MixinRenderItem");
 			}
 
 			if (ConfigEnchantsPotions.enableSwiftSneak) {

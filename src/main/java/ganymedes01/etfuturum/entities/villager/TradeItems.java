@@ -2,6 +2,7 @@ package ganymedes01.etfuturum.entities.villager;
 
 import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.ModItems;
+import ganymedes01.etfuturum.items.ItemBannerPattern;
 import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
@@ -56,6 +57,7 @@ final class TradeItems {
 			case "polished_andesite" -> get(ModBlocks.STONE, 6);
 			case "rabbit" -> get(ModItems.RABBIT_RAW);
 			case "mutton" -> get(ModItems.MUTTON_RAW);
+			case "globe_banner_pattern" -> get(ModItems.BANNER_PATTERN, ItemBannerPattern.Type.GLOBE.ordinal());
 			default -> findByName(name);
 		};
 	}
@@ -108,7 +110,11 @@ final class TradeItems {
 	}
 
 	private static ItemStack get(ModItems item) {
-		return item.isEnabled() ? item.newItemStack() : null;
+		return get(item, 0);
+	}
+
+	private static ItemStack get(ModItems item, int meta) {
+		return item.isEnabled() ? item.newItemStack(1, meta) : null;
 	}
 
 	private static ItemStack get(ModBlocks block, int meta) {

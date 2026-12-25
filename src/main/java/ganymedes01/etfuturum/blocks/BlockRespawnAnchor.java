@@ -92,18 +92,28 @@ public class BlockRespawnAnchor extends BaseBlock {
 				&& world.getBlock(x, y, z) != Blocks.fire && world.getBlock(x, y + 1, z) != Blocks.fire;
 	}
 
+	/**
+	 * @param player Who charges it, null for a dispenser
+	 * @return False if it is full
+	 */
+	public boolean charge(World world, int x, int y, int z, EntityPlayer player) {
+		int charges = getCharges(world.getBlockMetadata(x, y, z));
+		if (charges >= MAX_CHARGES) {
+			return false;
+		}
+		setCharges(world, x, y, z, charges + 1);
+		world.playSoundEffect(x + 0.5D, y + 0.5D, z + 0.5D, Reference.MCAssetVer + ":block.respawn_anchor.charge", 1, 1);
+		VibrationManager.emit(world, VibrationEvent.BLOCK_CHANGE, x + 0.5D, y + 0.5D, z + 0.5D, player, this);
+		return true;
+	}
+
 	@Override
 	public boolean onBlockActivated(World world, int x, int y, int z, EntityPlayer player, int side, float hitX, float hitY, float hitZ) {
 		int charges = getCharges(world.getBlockMetadata(x, y, z));
 		ItemStack stack = player.getHeldItem();
 		if (charges < MAX_CHARGES && stack != null && stack.getItem() == Item.getItemFromBlock(Blocks.glowstone)) {
-			if (!world.isRemote) {
-				setCharges(world, x, y, z, charges + 1);
-				world.playSoundEffect(x + 0.5D, y + 0.5D, z + 0.5D, Reference.MCAssetVer + ":block.respawn_anchor.charge", 1, 1);
-				VibrationManager.emit(world, VibrationEvent.BLOCK_CHANGE, x + 0.5D, y + 0.5D, z + 0.5D, player, this);
-				if (!player.capabilities.isCreativeMode) {
-					stack.stackSize--;
-				}
+			if (!world.isRemote && charge(world, x, y, z, player) && !player.capabilities.isCreativeMode) {
+				stack.stackSize--;
 			}
 			return true;
 		}

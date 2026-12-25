@@ -4,7 +4,7 @@ import ganymedes01.etfuturum.configuration.configs.ConfigEntities;
 import ganymedes01.etfuturum.dispenser.DispenserBehaviourWindCharge;
 import ganymedes01.etfuturum.entities.EntityWindCharge;
 import ganymedes01.etfuturum.lib.Reference;
-import ganymedes01.etfuturum.storage.EtFuturumPlayer;
+import ganymedes01.etfuturum.storage.ItemCooldowns;
 import net.minecraft.block.BlockDispenser;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
@@ -25,9 +25,10 @@ public class ItemWindCharge extends BaseItem {
 
 	@Override
 	public ItemStack onItemRightClick(ItemStack stack, World world, EntityPlayer player) {
-		if (!EtFuturumPlayer.get(player).startWindChargeCooldown(world.getTotalWorldTime(), COOLDOWN)) {
+		if (ItemCooldowns.isActive(player, this)) {
 			return stack;
 		}
+		ItemCooldowns.start(player, this, COOLDOWN);
 		if (!world.isRemote) {
 			EntityWindCharge charge = new EntityWindCharge(world, player);
 			Vec3 look = player.getLookVec();

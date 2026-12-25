@@ -46,6 +46,7 @@ import ganymedes01.etfuturum.client.sound.ModernSoundEvents;
 import ganymedes01.etfuturum.client.subtitle.ModernSubtitles;
 import ganymedes01.etfuturum.command.CommandFill;
 import ganymedes01.etfuturum.command.CommandLocate;
+import ganymedes01.etfuturum.command.ModernCommands;
 
 import ganymedes01.etfuturum.compat.CompatBaublesExpanded;
 import ganymedes01.etfuturum.compat.CompatMisc;
@@ -71,6 +72,7 @@ import ganymedes01.etfuturum.core.utils.IInitAction;
 import ganymedes01.etfuturum.core.utils.Logger;
 import ganymedes01.etfuturum.dispenser.DispenserBehaviourSulfurCube;
 import ganymedes01.etfuturum.dispenser.DispenserBehaviourWitherSpawning;
+import ganymedes01.etfuturum.dispenser.ModernDispenserUses;
 import ganymedes01.etfuturum.entities.EntityParrot;
 import ganymedes01.etfuturum.entities.ModEntityList;
 import ganymedes01.etfuturum.entities.PiglinItems;
@@ -79,6 +81,10 @@ import ganymedes01.etfuturum.lib.Reference;
 
 import ganymedes01.etfuturum.entities.villager.VillagerJob;
 import ganymedes01.etfuturum.entities.villager.VillagerTrades;
+import ganymedes01.etfuturum.network.PlayerPoseHandler;
+import ganymedes01.etfuturum.network.PlayerPoseMessage;
+import ganymedes01.etfuturum.network.StopSoundHandler;
+import ganymedes01.etfuturum.network.StopSoundMessage;
 import ganymedes01.etfuturum.network.AnimalVariantHandler;
 import ganymedes01.etfuturum.network.AnimalVariantMessage;
 import ganymedes01.etfuturum.network.ArmourStandInteractHandler;
@@ -93,14 +99,20 @@ import ganymedes01.etfuturum.network.BlockEditorUpdateHandler;
 import ganymedes01.etfuturum.network.BlockEditorUpdateMessage;
 import ganymedes01.etfuturum.network.BoatMoveHandler;
 import ganymedes01.etfuturum.network.BoatMoveMessage;
+import ganymedes01.etfuturum.network.BundleSelectHandler;
+import ganymedes01.etfuturum.network.BundleSelectMessage;
 import ganymedes01.etfuturum.network.ChestBoatOpenInventoryHandler;
 import ganymedes01.etfuturum.network.ChestBoatOpenInventoryMessage;
+import ganymedes01.etfuturum.network.DeathPositionHandler;
+import ganymedes01.etfuturum.network.DeathPositionMessage;
 import ganymedes01.etfuturum.network.ElderGuardianCurseHandler;
 import ganymedes01.etfuturum.network.ElderGuardianCurseMessage;
 import ganymedes01.etfuturum.network.HangingSignOpenHandler;
 import ganymedes01.etfuturum.network.HangingSignOpenMessage;
 import ganymedes01.etfuturum.network.HangingSignUpdateHandler;
 import ganymedes01.etfuturum.network.HangingSignUpdateMessage;
+import ganymedes01.etfuturum.network.ItemCooldownHandler;
+import ganymedes01.etfuturum.network.ItemCooldownMessage;
 import ganymedes01.etfuturum.network.LecternHandler;
 import ganymedes01.etfuturum.network.LecternMessage;
 import ganymedes01.etfuturum.network.MerchantOffersHandler;
@@ -135,6 +147,7 @@ import ganymedes01.etfuturum.potion.ModPotions;
 import ganymedes01.etfuturum.potion.ModernPotion;
 import ganymedes01.etfuturum.recipes.ModRecipes;
 import ganymedes01.etfuturum.recipes.SmithingTableRecipes;
+import ganymedes01.etfuturum.recipes.StonecutterRecipes;
 import ganymedes01.etfuturum.spectator.SpectatorMode;
 import ganymedes01.etfuturum.world.EtFuturumLateWorldGenerator;
 import ganymedes01.etfuturum.world.EtFuturumWorldGenerator;
@@ -297,8 +310,29 @@ public class EtFuturum {
 		AssetDirectorAPI.register(config);
 	}
 
-	static final String NETHER_FORTRESS = "netherFortress";
+	public static final String NETHER_FORTRESS = "netherFortress";
 	private Field fortressWeightedField;
+
+	/**
+	 * Without Forge's support for it, the fortress has a list of its own.
+	 */
+	@SuppressWarnings("unchecked")
+	private void fillFortressChests() {
+		if (fortressWeightedField == null) {
+			return;
+		}
+		try {
+			Field contents = ChestGenHooks.class.getDeclaredField("contents");
+			contents.setAccessible(true);
+			List<WeightedRandomChestContent> loot = (List<WeightedRandomChestContent>) contents.get(ChestGenHooks.getInfo(NETHER_FORTRESS));
+			if (!loot.isEmpty()) {
+				fortressWeightedField.set(null, loot.toArray(new WeightedRandomChestContent[0]));
+			}
+		} catch (Exception e) {
+			System.out.println("Failed to fill Nether fortress loot table:");
+			e.printStackTrace();
+		}
+	}
 
 	@EventHandler
 	@SuppressWarnings("unchecked")
@@ -384,6 +418,11 @@ public class EtFuturum {
 		networkWrapper.registerMessage(RaidBarHandler.class, RaidBarMessage.class, 62, Side.CLIENT);
 		networkWrapper.registerMessage(SmashHandler.class, SmashMessage.class, 31, Side.CLIENT);
 		networkWrapper.registerMessage(SpearJabHandler.class, SpearJabMessage.class, 41, Side.SERVER);
+		networkWrapper.registerMessage(ItemCooldownHandler.class, ItemCooldownMessage.class, 43, Side.CLIENT);
+		networkWrapper.registerMessage(BundleSelectHandler.class, BundleSelectMessage.class, 44, Side.SERVER);
+		networkWrapper.registerMessage(DeathPositionHandler.class, DeathPositionMessage.class, 45, Side.CLIENT);
+		networkWrapper.registerMessage(StopSoundHandler.class, StopSoundMessage.class, 46, Side.CLIENT);
+		networkWrapper.registerMessage(PlayerPoseHandler.class, PlayerPoseMessage.class, 47, Side.CLIENT);
 		networkWrapper.registerMessage(SpearHitHandler.class, SpearHitMessage.class, 42, Side.CLIENT);
 
 		if (!Reference.SNAPSHOT_BUILD && !Reference.DEV_ENVIRONMENT) {
@@ -512,25 +551,6 @@ public class EtFuturum {
 
 		if (ConfigBlocksItems.enablePigstep) {
 			ChestGenHooks.addItem(NETHER_FORTRESS, new WeightedRandomChestContent(ModItems.PIGSTEP_RECORD.get(), 0, 1, 1, 5));
-
-			if (fortressWeightedField != null) {
-				try {
-					Field contents = ChestGenHooks.class.getDeclaredField("contents");
-					contents.setAccessible(true);
-					ArrayList<WeightedRandomChestContent> fortressContentList;
-					fortressContentList = (ArrayList<WeightedRandomChestContent>) contents.get(ChestGenHooks.getInfo("netherFortress"));
-					if (!fortressContentList.isEmpty()) {
-						WeightedRandomChestContent[] fortressChest = new WeightedRandomChestContent[fortressContentList.size()];
-						for (int i = 0; i < fortressContentList.size(); i++) {
-							fortressChest[i] = fortressContentList.get(i);
-						}
-						fortressWeightedField.set(null, fortressChest);
-					}
-				} catch (Exception e) {
-					System.out.println("Failed to fill Nether fortress loot table:");
-					e.printStackTrace();
-				}
-			}
 		}
 
 		for (ModBlocks block : ModBlocks.VALUES) {
@@ -550,6 +570,7 @@ public class EtFuturum {
 
 		EtFuturumLootTables.init();
 		SurvivalSources.initLoot();
+		fillFortressChests();
 		if (ConfigEntities.enablePiglins) {
 			PiglinItems.init();
 		}
@@ -559,6 +580,7 @@ public class EtFuturum {
 		StrippedLogRegistry.init();
 		RawOreRegistry.init();
 		SmithingTableRecipes.init();
+		StonecutterRecipes.init();
 		CompostingRegistry.init();
 		BeePlantRegistry.init();
 		PistonBehaviorRegistry.init();
@@ -582,6 +604,10 @@ public class EtFuturum {
 			if (item.isEnabled() && item.get() instanceof IInitAction) {
 				((IInitAction) item.get()).onLoadAction();
 			}
+		}
+
+		if (ConfigFunctions.enableModernDispensers) {
+			ModernDispenserUses.registerAll();
 		}
 
 		if (ConfigEntities.enableSulfurCubes) {
@@ -827,6 +853,9 @@ public class EtFuturum {
 	public void serverStarting(FMLServerStartingEvent event) {
 		if (ConfigFunctions.enableFillCommand) {
 			event.registerServerCommand(new CommandFill());
+		}
+		if (ConfigFunctions.enableModernCommands) {
+			ModernCommands.register(event);
 		}
 		if (CommandLocate.hasTargets()) {
 			event.registerServerCommand(new CommandLocate());
@@ -1082,8 +1111,6 @@ public class EtFuturum {
 		config.addSoundEvent(ver, "entity.item_frame.rotate_item", "player");
 		config.addSoundEvent(ver, "entity.painting.break", "player");
 		config.addSoundEvent(ver, "entity.painting.place", "player");
-		config.addSoundEvent(ver, "entity.leash_knot.break", "player");
-		config.addSoundEvent(ver, "entity.leash_knot.place", "player");
 		config.addSoundEvent(ver, "entity.ender_eye.death", "neutral");
 		config.addSoundEvent(ver, "entity.ender_eye.launch", "neutral");
 		config.addSoundEvent(ver, "entity.fishing_bobber.retrieve", "neutral");
@@ -1394,8 +1421,29 @@ public class EtFuturum {
 		if (ConfigSounds.blockAmbience) {
 			config.addModernSoundEvents("block.deadbush.idle", "block.ice.ambient", "block.poplar_leaves.ambient", "block.sand.idle");
 		}
+		if (ConfigBlocksItems.enableStonecutter) {
+			config.addModernSoundEvents("ui.stonecutter.select_recipe", "ui.stonecutter.take_result");
+		}
+		if (ConfigBlocksItems.enableLoom) {
+			config.addModernSoundEvents("ui.loom.select_pattern", "ui.loom.take_result");
+		}
+		if (ConfigBlocksItems.enableShield) {
+			config.addModernSoundEvents("item.shield.block", "item.shield.break");
+		}
+		if (ConfigBlocksItems.enableBundles) {
+			config.addModernSoundEvents("item.bundle.drop_contents", "item.bundle.insert", "item.bundle.insert_fail", "item.bundle.remove_one");
+		}
+		if (ConfigBlocksItems.enableSpyglass) {
+			config.addModernSoundEvents("item.spyglass.stop_using", "item.spyglass.use");
+		}
+		if (ConfigBlocksItems.enableLodestoneCompass) {
+			config.addModernSoundEvents("item.lodestone_compass.lock");
+		}
+		if (ConfigSounds.interfaceSounds || ConfigBlocksItems.enableCartographyTable) {
+			config.addModernSoundEvents("ui.cartography_table.take_result");
+		}
 		if (ConfigSounds.interfaceSounds) {
-			config.addModernSoundEvents("ui.cartography_table.take_result", "ui.hud.bubble_pop", "ui.toast.challenge_complete", "ui.toast.in", "ui.toast.out");
+			config.addModernSoundEvents("ui.hud.bubble_pop", "ui.toast.challenge_complete", "ui.toast.in", "ui.toast.out");
 		}
 		config.addModernSoundEvents("block.bamboo_wood_pressure_plate.click_off", "block.bamboo_wood_pressure_plate.click_on", "block.cave_vines.pick_berries", "block.chest.open",
 				"block.hanging_sign.waxed_interact_fail", "block.note_block.imitate.creeper", "block.note_block.imitate.ender_dragon", "block.note_block.imitate.piglin",
@@ -1404,7 +1452,7 @@ public class EtFuturum {
 				"block.note_block.trumpet_weathered", "block.pumpkin.carve", "entity.armor_stand.break", "entity.armor_stand.fall", "entity.armor_stand.hit",
 				"entity.armor_stand.place", "entity.donkey.eat", "entity.mooshroom.eat", "entity.mooshroom.suspicious_milk", "entity.mule.eat", "entity.player.hurt_freeze",
 				"entity.player.teleport", "entity.witch.throw", "entity.zombie_horse.eat", "event.mob_effect.bad_omen", "event.mob_effect.trial_omen", "item.armor.equip_copper",
-				"item.lead.break", "item.lead.tied", "item.lead.untied", "music_disc.bounce", "music_disc.flurry", "music_disc.relic");
+				"item.lead.break", "item.lead.tied", "item.lead.untied", "item.shears.snip", "music_disc.bounce", "music_disc.flurry", "music_disc.relic");
 
 		if (ConfigEntities.enablePolarBears) {
 			config.addModernSoundEvents("entity.polar_bear.ambient", "entity.polar_bear.ambient_baby", "entity.polar_bear.death", "entity.polar_bear.hurt",

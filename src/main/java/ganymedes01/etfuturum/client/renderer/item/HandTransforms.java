@@ -44,4 +44,16 @@ final class HandTransforms {
 		GL11.glScalef(2.5F, 2.5F, 2.5F);
 		GL11.glRotatef(-45, 0, 1, 0);
 	}
+
+	/**
+	 * What the display section of a model says, with the position in pixels.
+	 */
+	static void display(float rotationX, float rotationY, float rotationZ, float x, float y, float z, float scale) {
+		GL11.glTranslatef(x * PIXEL, y * PIXEL, z * PIXEL);
+		GL11.glRotatef(rotationX, 1, 0, 0);
+		GL11.glRotatef(rotationY, 0, 1, 0);
+		GL11.glRotatef(rotationZ, 0, 0, 1);
+		GL11.glScalef(scale, scale, scale);
+		GL11.glTranslatef(-0.5F, -0.5F, -0.5F);
+	}
 }
