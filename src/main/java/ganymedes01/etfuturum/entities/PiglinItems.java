@@ -1,6 +1,7 @@
 package ganymedes01.etfuturum.entities;
 
 import ganymedes01.etfuturum.ModBlocks;
+import ganymedes01.etfuturum.ModEnchantments;
 import ganymedes01.etfuturum.ModItems;
 import ganymedes01.etfuturum.blocks.BlockBarrel;
 import ganymedes01.etfuturum.blocks.BlockCampfire;
@@ -9,6 +10,7 @@ import ganymedes01.etfuturum.ducks.ISoulFireInfo;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockChest;
 import net.minecraft.block.BlockEnderChest;
+import net.minecraft.enchantment.EnchantmentData;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
@@ -68,6 +70,11 @@ public final class PiglinItems {
 	}
 
 	private static void initBartering() {
+		if (ModEnchantments.soulSpeed != null) {
+			//They are enchanted in getBarter, because Forge would put any enchantment on the book
+			addBarter(new ItemStack(Items.enchanted_book), 1, 1, 5);
+			addBarter(new ItemStack(Items.iron_boots), 1, 1, 8);
+		}
 		addBarter(new ItemStack(Items.potionitem, 1, 8195), 1, 1, 8);
 		addBarter(new ItemStack(Items.potionitem, 1, 16387), 1, 1, 8);
 		addBarter(new ItemStack(Items.potionitem), 1, 1, 10);
@@ -103,7 +110,18 @@ public final class PiglinItems {
 	 * @return What a piglin gives for one gold ingot, or null if there is nothing
 	 */
 	public static ItemStack getBarter(Random rand) {
-		return ChestGenHooks.getOneItem(BARTERING, rand);
+		ItemStack stack = ChestGenHooks.getOneItem(BARTERING, rand);
+		if (stack == null || ModEnchantments.soulSpeed == null) {
+			return stack;
+		}
+		int level = 1 + rand.nextInt(ModEnchantments.soulSpeed.getMaxLevel());
+		if (stack.getItem() == Items.enchanted_book) {
+			return Items.enchanted_book.getEnchantedItemStack(new EnchantmentData(ModEnchantments.soulSpeed, level));
+		}
+		if (stack.getItem() == Items.iron_boots && !stack.isItemEnchanted()) {
+			stack.addEnchantment(ModEnchantments.soulSpeed, level);
+		}
+		return stack;
 	}
 
 	/**

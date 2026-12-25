@@ -7,6 +7,7 @@ import ganymedes01.etfuturum.EtFuturum;
 import ganymedes01.etfuturum.configuration.configs.ConfigBlocksItems;
 import ganymedes01.etfuturum.core.utils.Utils;
 import ganymedes01.etfuturum.dispenser.DispenserBehaviourTippedArrow;
+import ganymedes01.etfuturum.potion.ModernPotion;
 import net.minecraft.block.BlockDispenser;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.creativetab.CreativeTabs;
@@ -139,7 +140,7 @@ public class ItemArrowTipped extends Item {
 			j = iterator.next();
 			list.add(new ItemStack(item, 1, j));
 		}
-
+		ModernPotion.addItems(list, item, false);
 	}
 
 	@Override
@@ -175,6 +176,11 @@ public class ItemArrowTipped extends Item {
 	public String getUnlocalizedName(ItemStack stack) {
 
 		String s = "item.etfuturum.tipped_arrow";
+
+		String ownName = ModernPotion.getOwnName(stack);
+		if (ownName != null) {
+			return s + "." + ownName;
+		}
 
 		List<PotionEffect> list = getEffects(stack);
 		String s1;

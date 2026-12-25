@@ -20,6 +20,10 @@ public class ConfigEnchantsPotions extends ConfigBase {
 	public static boolean enableBreach;
 	public static boolean enableWindBurst;
 	public static boolean enableLunge;
+	public static boolean enableDepthStrider;
+	public static boolean enableSoulSpeed;
+	public static boolean enableBindingCurse;
+	public static boolean enableVanishingCurse;
 	public static boolean enableSweepingEdge;
 	public static int mendingID;
 	public static int frostWalkerID;
@@ -35,6 +39,10 @@ public class ConfigEnchantsPotions extends ConfigBase {
 	public static int breachID;
 	public static int windBurstID;
 	public static int lungeID;
+	public static int depthStriderID;
+	public static int soulSpeedID;
+	public static int bindingCurseID;
+	public static int vanishingCurseID;
 	public static int sweepingEdgeID;
 	public static boolean modernEffectColors;
 	public static int levitationID;
@@ -49,6 +57,15 @@ public class ConfigEnchantsPotions extends ConfigBase {
 	public static int breathOfTheNautilusID;
 	public static int glowingID;
 	public static int freezingID;
+	public static boolean enableTrialEffects;
+	public static int infestedID;
+	public static int oozingID;
+	public static int weavingID;
+	public static int windChargedID;
+	public static boolean enableLuck;
+	public static int luckID;
+	public static int unluckID;
+	public static boolean enableTurtleMaster;
 
 	static final String catEnchants = "enchantments";
 	static final String catPotions = "potions";
@@ -94,6 +111,14 @@ public class ConfigEnchantsPotions extends ConfigBase {
 		windBurstID = getInt("windBurstID", catEnchants, getDefaultEnchantmentID(241), 0, Short.MAX_VALUE, "");
 		enableLunge = getBoolean("lunge", catEnchants, true, "Only used if spears are enabled.");
 		lungeID = getInt("lungeID", catEnchants, getDefaultEnchantmentID(242), 0, Short.MAX_VALUE, "");
+		enableDepthStrider = getBoolean("depthStrider", catEnchants, true, "Turn it off if another mod adds it too.");
+		depthStriderID = getInt("depthStriderID", catEnchants, getDefaultEnchantmentID(243), 0, Short.MAX_VALUE, "");
+		enableSoulSpeed = getBoolean("soulSpeed", catEnchants, true, "Only piglins give it, for gold.");
+		soulSpeedID = getInt("soulSpeedID", catEnchants, getDefaultEnchantmentID(244), 0, Short.MAX_VALUE, "");
+		enableBindingCurse = getBoolean("bindingCurse", catEnchants, true, "Armor with it can not be taken off, except in creative mode.");
+		bindingCurseID = getInt("bindingCurseID", catEnchants, getDefaultEnchantmentID(245), 0, Short.MAX_VALUE, "");
+		enableVanishingCurse = getBoolean("vanishingCurse", catEnchants, true, "Items with it disappear when the owner dies.");
+		vanishingCurseID = getInt("vanishingCurseID", catEnchants, getDefaultEnchantmentID(246), 0, Short.MAX_VALUE, "");
 		enableSweepingEdge = getBoolean("sweepingEdge", catEnchants, true, "Only used if sweep attacks are enabled.");
 		sweepingEdgeID = getInt("sweepingEdgeID", catEnchants, getDefaultEnchantmentID(247), 0, Short.MAX_VALUE, "");
 
@@ -109,6 +134,15 @@ public class ConfigEnchantsPotions extends ConfigBase {
 		breathOfTheNautilusID = getInt("breathOfTheNautilusID", catPotions, getDefaultPotionID(118), 0, Short.MAX_VALUE, "Only used if nautiluses are enabled.");
 		glowingID = getInt("glowingID", catPotions, getDefaultPotionID(119), 0, Short.MAX_VALUE, "Only used if spectral arrows are enabled.");
 		freezingID = getInt("freezingID", catPotions, getDefaultPotionID(120), 0, Short.MAX_VALUE, "Only used if frostbites are enabled.");
+		enableTrialEffects = getBoolean("trialEffects", catPotions, true, "The effects infested, oozing, weaving and wind charged with their potions, brewed from stone, slime blocks, cobwebs and breeze rods.");
+		infestedID = getInt("infestedID", catPotions, getDefaultPotionID(121), 0, Short.MAX_VALUE, "");
+		oozingID = getInt("oozingID", catPotions, getDefaultPotionID(122), 0, Short.MAX_VALUE, "");
+		weavingID = getInt("weavingID", catPotions, getDefaultPotionID(123), 0, Short.MAX_VALUE, "");
+		windChargedID = getInt("windChargedID", catPotions, getDefaultPotionID(124), 0, Short.MAX_VALUE, "");
+		enableLuck = getBoolean("luck", catPotions, true, "The effects luck and bad luck, which change what is fished, and the potion of luck, which can only be found in creative mode.");
+		luckID = getInt("luckID", catPotions, getDefaultPotionID(125), 0, Short.MAX_VALUE, "");
+		unluckID = getInt("unluckID", catPotions, getDefaultPotionID(126), 0, Short.MAX_VALUE, "");
+		enableTurtleMaster = getBoolean("turtleMaster", catPotions, true, "The potion of the turtle master, brewed from a turtle shell.");
 		raidOmenID = getInt("raidOmenID", catPotions, getDefaultPotionID(110), 0, Short.MAX_VALUE, "Only used if raids are enabled.");
 		heroOfTheVillageID = getInt("heroOfTheVillageID", catPotions, getDefaultPotionID(127), 0, Short.MAX_VALUE, "Only used if raids are enabled.");
 	}

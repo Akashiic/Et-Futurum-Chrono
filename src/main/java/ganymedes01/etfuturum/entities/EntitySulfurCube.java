@@ -6,6 +6,7 @@ import cpw.mods.fml.relauncher.SideOnly;
 import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.ModItems;
 import ganymedes01.etfuturum.client.particle.CustomParticles;
+import ganymedes01.etfuturum.core.handlers.EffectHandler;
 import ganymedes01.etfuturum.core.handlers.GoldenDandelionHandler;
 import ganymedes01.etfuturum.entities.ai.CubeMoveHelper;
 import ganymedes01.etfuturum.entities.ai.CubeTasks;
@@ -263,6 +264,9 @@ public class EntitySulfurCube extends EntityAgeable implements IBucketable {
 
 	private void explode() {
 		clearLeashed(true, true);
+		if (!worldObj.isRemote) {
+			EffectHandler.onRemoved(this);
+		}
 		setDead();
 		worldObj.newExplosion(this, posX, posY + height / 16, posZ, EXPLOSION_POWER, false, worldObj.getGameRules().getGameRuleBooleanValue("mobGriefing"));
 	}

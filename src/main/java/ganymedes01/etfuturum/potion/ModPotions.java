@@ -47,6 +47,12 @@ public class ModPotions extends Potion {
 	public static Potion breathOfTheNautilus;
 	public static Potion glowing;
 	public static Potion freezing;
+	public static Potion infested;
+	public static Potion oozing;
+	public static Potion weaving;
+	public static Potion windCharged;
+	public static Potion luck;
+	public static Potion unluck;
 	public static Potion raidOmen;
 	public static Potion heroOfTheVillage;
 
@@ -85,6 +91,27 @@ public class ModPotions extends Potion {
 		if (ConfigEntities.enableFrostbites) {
 			freezing = new PotionFreezing("freezing", ConfigEnchantsPotions.freezingID);
 		}
+		if (ConfigEnchantsPotions.enableTrialEffects) {
+			infested = new PotionMarker("infested", ConfigEnchantsPotions.infestedID, true, 0x8C9B8C, false);
+			oozing = new PotionMarker("oozing", ConfigEnchantsPotions.oozingID, true, 0x99FFA3, false);
+			weaving = new PotionMarker("weaving", ConfigEnchantsPotions.weavingID, true, 0x78695A, true);
+			windCharged = new PotionMarker("wind_charged", ConfigEnchantsPotions.windChargedID, true, 0xBDC9FF, false);
+		}
+		if (ConfigEnchantsPotions.enableLuck) {
+			luck = new PotionMarker("luck", ConfigEnchantsPotions.luckID, false, 0x59C106, false);
+			unluck = new PotionMarker("unluck", ConfigEnchantsPotions.unluckID, true, 0xC0A44D, false);
+		}
+	}
+
+	/**
+	 * @return How much better, or worse if below 0, the effects make what someone fishes
+	 */
+	public static int getLuck(EntityLivingBase entity) {
+		return getLevel(entity, luck) - getLevel(entity, unluck);
+	}
+
+	private static int getLevel(EntityLivingBase entity, Potion potion) {
+		return potion != null && entity.isPotionActive(potion) ? entity.getActivePotionEffect(potion).getAmplifier() + 1 : 0;
 	}
 
 	/**
@@ -112,7 +139,8 @@ public class ModPotions extends Potion {
 	 * Tells about conflicts, which the game doesn't notice: the last mod to register an ID gets it, and the other effect does nothing or turns into that one.
 	 */
 	public static void checkConflicts() {
-		for (Potion potion : new Potion[]{levitation, conduitPower, badOmen, trialOmen, slowFalling, dolphinsGrace, darkness, breathOfTheNautilus, glowing, freezing, raidOmen, heroOfTheVillage}) {
+		for (Potion potion : new Potion[]{levitation, conduitPower, badOmen, trialOmen, slowFalling, dolphinsGrace, darkness, breathOfTheNautilus, glowing, freezing,
+				infested, oozing, weaving, windCharged, luck, unluck, raidOmen, heroOfTheVillage}) {
 			if (potion == null) {
 				continue;
 			}

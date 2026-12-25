@@ -58,6 +58,7 @@ import ganymedes01.etfuturum.configuration.ConfigBase;
 
 import ganymedes01.etfuturum.configuration.configs.ConfigEntities;
 import ganymedes01.etfuturum.configuration.configs.ConfigBlocksItems;
+import ganymedes01.etfuturum.configuration.configs.ConfigEnchantsPotions;
 import ganymedes01.etfuturum.configuration.configs.ConfigExperiments;
 import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
 import ganymedes01.etfuturum.configuration.configs.ConfigMechanics;
@@ -131,6 +132,7 @@ import ganymedes01.etfuturum.network.WindBurstMessage;
 import ganymedes01.etfuturum.network.WoodSignOpenHandler;
 import ganymedes01.etfuturum.network.WoodSignOpenMessage;
 import ganymedes01.etfuturum.potion.ModPotions;
+import ganymedes01.etfuturum.potion.ModernPotion;
 import ganymedes01.etfuturum.recipes.ModRecipes;
 import ganymedes01.etfuturum.recipes.SmithingTableRecipes;
 import ganymedes01.etfuturum.spectator.SpectatorMode;
@@ -329,6 +331,7 @@ public class EtFuturum {
 		ModItems.init();
 		ModEnchantments.init();
 		ModPotions.init();
+		ModernPotion.initIngredients();
 		SpectatorMode.init();
 
 		if (event.getSide() == Side.CLIENT) {
@@ -1299,6 +1302,12 @@ public class EtFuturum {
 		if (ConfigBlocksItems.enableCrossbow) {
 			config.addModernSoundEvents("item.crossbow.hit", "item.crossbow.loading_end", "item.crossbow.loading_middle", "item.crossbow.loading_start", "item.crossbow.quick_charge_1",
 					"item.crossbow.quick_charge_2", "item.crossbow.quick_charge_3", "item.crossbow.shoot");
+		}
+		if (ConfigEnchantsPotions.enableSoulSpeed) {
+			config.addModernSoundEvents("particle.soul_escape");
+		}
+		if (ConfigEnchantsPotions.enableTrialEffects) {
+			config.addModernSoundEvents("entity.breeze.wind_burst");
 		}
 		if (ConfigMechanics.enableVillagerJobs) {
 			config.addModernSoundEvents("entity.villager.work_armorer", "entity.villager.work_butcher", "entity.villager.work_cartographer", "entity.villager.work_cleric", "entity.villager.work_farmer",

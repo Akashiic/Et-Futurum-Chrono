@@ -20,6 +20,7 @@ enchantment.density=Density
 enchantment.breach=Breach
 enchantment.sweeping_edge=Sweeping Edge
 enchantment.wind_burst=Wind Burst
+enchantment.soul_speed=Soul Speed
 enchantment.lunge=Lunge
 
 # Potions
@@ -3358,6 +3359,30 @@ subtitle.entity.breeze.slide=Breeze slides
 subtitle.entity.breeze.whirl=Breeze whirls
 subtitle.entity.parrot.imitate.breeze=Parrot whirs
 
+# Effects, potions and enchantments up to 26.4
+potion.infested=Infested
+potion.infested.postfix=Potion of Infestation
+item.etfuturum.tipped_arrow.potion.infested.name=Arrow of Infestation
+potion.oozing=Oozing
+potion.oozing.postfix=Potion of Oozing
+item.etfuturum.tipped_arrow.potion.oozing.name=Arrow of Oozing
+potion.weaving=Weaving
+potion.weaving.postfix=Potion of Weaving
+item.etfuturum.tipped_arrow.potion.weaving.name=Arrow of Weaving
+potion.wind_charged=Wind Charged
+potion.wind_charged.postfix=Potion of Wind Charging
+item.etfuturum.tipped_arrow.potion.wind_charged.name=Arrow of Wind Charging
+potion.luck=Luck
+potion.luck.postfix=Potion of Luck
+item.etfuturum.tipped_arrow.potion.luck.name=Arrow of Luck
+potion.unluck=Bad Luck
+potion.unluck.postfix=Potion of Bad Luck
+item.etfuturum.tipped_arrow.potion.unluck.name=Arrow of Bad Luck
+potion.turtle_master.postfix=Potion of the Turtle Master
+item.etfuturum.tipped_arrow.potion.turtle_master.name=Arrow of the Turtle Master
+potion.potency.4=V
+potion.potency.5=VI
+subtitle.particle.soul_escape=Soul escapes
 etfuturum.villager.none=Villager
 etfuturum.villager.nitwit=Nitwit
 etfuturum.villager.armorer=Armorer

@@ -136,7 +136,7 @@ public class CustomParticles {
 	}
 
 	public static EntityFX spawnTrialOmen(World world, double x, double y, double z) {
-		return spawnParticle(world, SpriteFX.createTrialOmen(world, x, y, z));
+		return spawnParticle(world, SpriteFX.createEffect(world, x, y, z, "trial_omen"));
 	}
 
 	public static EntityFX spawnTrialSpawnerDetection(World world, double x, double y, double z, boolean ominous) {
@@ -159,6 +159,9 @@ public class CustomParticles {
 			case NamedParticles.RESET_GROWTH -> spawnParticle(world, SpriteFX.createGrowth(world, x, y, z, true));
 			case NamedParticles.TRIAL_OMEN -> spawnTrialOmen(world, x, y, z);
 			case NamedParticles.FREEZING -> spawnParticle(world, new FreezingFX(world, x, y, z));
+			case NamedParticles.INFESTED -> spawnParticle(world, SpriteFX.createEffect(world, x, y, z, "infested"));
+			case NamedParticles.SMALL_GUST -> spawnParticle(world, new AnimatedFX(world, x, y, z, 0, 0, 0, 12 + rand.nextInt(4), 1.5F, "textures/particles/small_gust.png", 7));
+			case NamedParticles.SOUL -> spawnParticle(world, SpriteFX.createSoul(world, x, y, z));
 			case NamedParticles.SWEEP_ATTACK -> spawnParticle(world, new SweepAttackFX(world, x, y, z));
 			default -> {
 			}
