@@ -2,15 +2,10 @@ package ganymedes01.etfuturum.blocks;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
-import ganymedes01.etfuturum.EtFuturum;
 import ganymedes01.etfuturum.client.sound.ModSounds;
 import ganymedes01.etfuturum.configuration.configs.ConfigExperiments;
-import ganymedes01.etfuturum.core.utils.Utils;
-import net.minecraft.block.Block;
-import net.minecraft.block.BlockBush;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.creativetab.CreativeTabs;
-import net.minecraft.init.Blocks;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
@@ -18,12 +13,10 @@ import net.minecraft.tileentity.TileEntityFlowerPot;
 import net.minecraft.util.IIcon;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
-import net.minecraftforge.common.EnumPlantType;
-import net.minecraftforge.common.util.ForgeDirection;
 
 import java.util.List;
 
-public class BlockNetherRoots extends BlockBush implements ISubBlocksBlock {
+public class BlockNetherRoots extends BlockNetherPlant implements ISubBlocksBlock {
 
 	private IIcon[] icons;
 	private IIcon[] pottedIcons;
@@ -31,23 +24,20 @@ public class BlockNetherRoots extends BlockBush implements ISubBlocksBlock {
 	private static final String name = "roots"; //Bypass stupid MC dev warning for no translation key
 
 	public BlockNetherRoots() {
-		Utils.setBlockSound(this, ModSounds.soundNetherRoots);
+		super(ModSounds.soundNetherRoots, 0.75F, 0.8125F);
 		setBlockName(name);
 		setBlockTextureName(name);
-		setCreativeTab(EtFuturum.creativeTabBlocks);
-		this.setBlockBounds(0.1F, 0.0F, 0.1F, 0.9F, 0.8F, 0.9F);
 	}
 
 	@Override
-	public EnumPlantType getPlantType(IBlockAccess world, int x, int y, int z) {
-		return EnumPlantType.Nether;
+	public boolean isReplaceable(IBlockAccess world, int x, int y, int z) {
+		return true;
 	}
 
 	@Override
-	public boolean canBlockStay(World worldIn, int x, int y, int z) {
-		Block block = worldIn.getBlock(x, y - 1, z);
-		return block == Blocks.mycelium || block.canSustainPlant(worldIn, x, y - 1, z, ForgeDirection.UP, this)
-				|| block.canSustainPlant(worldIn, x, y - 1, z, ForgeDirection.UP, Blocks.tallgrass);
+	public boolean canReplace(World world, int x, int y, int z, int side, ItemStack stack) {
+		//It gives way to other blocks, but not to itself
+		return (world.getBlock(x, y, z) != this || stack != null && stack.getItemDamage() != world.getBlockMetadata(x, y, z)) && super.canReplace(world, x, y, z, side, stack);
 	}
 
 	@Override

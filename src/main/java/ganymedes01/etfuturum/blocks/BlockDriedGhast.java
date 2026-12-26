@@ -2,6 +2,7 @@ package ganymedes01.etfuturum.blocks;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
+import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.client.model.quad.MobBlockModels;
 import ganymedes01.etfuturum.client.model.quad.QuadModel;
 import ganymedes01.etfuturum.client.sound.ModSounds;
@@ -12,6 +13,7 @@ import ganymedes01.etfuturum.lib.Reference;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.init.Blocks;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
@@ -102,23 +104,20 @@ public class BlockDriedGhast extends BlockQuadModel {
 	@SideOnly(Side.CLIENT)
 	public void randomDisplayTick(World world, int x, int y, int z, Random random) {
 		boolean water = CompatWater.isSubmerged(world, x, y, z);
-		if (random.nextInt(AMBIENT_SOUND_CHANCE) == 0) {
+		if (random.nextInt(AMBIENT_SOUND_CHANCE) == 0 && (water || isSoulBlock(world.getBlock(x, y - 1, z)))) {
 			world.playSound(x + 0.5D, y + 0.5D, z + 0.5D, Reference.MCAssetVer + ":block.dried_ghast." + (water ? "ambient_water" : "ambient"), 1, 1, false);
 		}
-		if (random.nextInt(PARTICLE_CHANCE) != 0) {
-			return;
-		}
-		double posX = x + 0.5D + (random.nextDouble() - 0.5D) * 0.75D;
-		double posY = y + 0.5D + random.nextDouble() * 0.2D;
-		double posZ = z + 0.5D + (random.nextDouble() - 0.5D) * 0.75D;
-		if (!water) {
-			world.spawnParticle("smoke", posX, posY, posZ, 0, 0, 0);
-		} else {
-			world.spawnParticle("bubble", posX, posY, posZ, 0, 0.1D, 0);
-			if (getHydration(world.getBlockMetadata(x, y, z)) == MAX_HYDRATION) {
-				world.spawnParticle("happyVillager", posX, posY, posZ, 0, 0, 0);
+		if (random.nextInt(PARTICLE_CHANCE) == 0) {
+			if (water) {
+				world.spawnParticle("happyVillager", x + 0.5D + (random.nextFloat() * 2 - 1) / 3, y + 0.9D, z + 0.5D + (random.nextFloat() * 2 - 1) / 3, 0, random.nextFloat(), 0);
+			} else {
+				world.spawnParticle("smoke", x + 0.5D, y + 0.5D, z + 0.5D, 0, 0.02D, 0);
 			}
 		}
+	}
+
+	private static boolean isSoulBlock(Block block) {
+		return block == Blocks.soul_sand || block == ModBlocks.SOUL_SOIL.get();
 	}
 
 	@Override

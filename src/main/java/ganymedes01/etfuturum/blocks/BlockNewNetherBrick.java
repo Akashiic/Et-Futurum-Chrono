@@ -10,7 +10,7 @@ public class BlockNewNetherBrick extends BaseSubtypesBlock {
 
 	public BlockNewNetherBrick() {
 		super(Material.rock, "red_nether_bricks", "cracked_nether_bricks", "chiseled_nether_bricks");
-		this.setResistance(6);
+		this.setResistance(10);
 		this.setHardness(2);
 		setStepSound(ConfigSounds.newBlockSounds ? ModSounds.soundNetherBricks : soundTypePiston);
 		this.setHarvestLevel("pickaxe", 0);

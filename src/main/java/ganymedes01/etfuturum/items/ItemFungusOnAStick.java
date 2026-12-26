@@ -2,6 +2,7 @@ package ganymedes01.etfuturum.items;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
+import ganymedes01.etfuturum.advancement.NetherAdvancement;
 import ganymedes01.etfuturum.entities.EntityStrider;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Items;
@@ -31,6 +32,7 @@ public class ItemFungusOnAStick extends BaseItem {
 	@Override
 	public ItemStack onItemRightClick(ItemStack stack, World world, EntityPlayer player) {
 		if (!world.isRemote && player.ridingEntity instanceof EntityStrider strider && strider.boost()) {
+			NetherAdvancement.RIDE_STRIDER.award(player);
 			stack.damageItem(1, player);
 			if (stack.stackSize == 0) {
 				ItemStack rod = new ItemStack(Items.fishing_rod);
