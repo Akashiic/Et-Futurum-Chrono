@@ -7,11 +7,15 @@ import ganymedes01.etfuturum.blocks.BlockBarrel;
 import ganymedes01.etfuturum.blocks.BlockCampfire;
 import ganymedes01.etfuturum.blocks.BlockShulkerBox;
 import ganymedes01.etfuturum.ducks.ISoulFireInfo;
+import ganymedes01.etfuturum.items.ItemNautilusArmor;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockChest;
 import net.minecraft.block.BlockEnderChest;
 import net.minecraft.enchantment.EnchantmentData;
 import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.SharedMonsterAttributes;
+import net.minecraft.entity.ai.attributes.AttributeModifier;
+import net.minecraft.entity.ai.attributes.IAttributeInstance;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.Item;
@@ -25,6 +29,7 @@ import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Random;
 import java.util.Set;
+import java.util.function.BooleanSupplier;
 
 /**
  * What piglins think about items and blocks, and what they give for gold.
@@ -36,6 +41,10 @@ public final class PiglinItems {
 
 	private static final int COMMON = 40;
 	private static final int GOLD_RAW_ORE = 2;
+	private static final double OLD_SWORD_DAMAGE = 4;
+	private static final double OLD_AXE_DAMAGE = 3;
+	private static final double SWORD_DAMAGE = 3;
+	private static final double AXE_DAMAGE = 6;
 
 	private static final Set<Item> LOVED = new HashSet<>();
 	private static final Set<Item> REPELLENTS = new HashSet<>();
@@ -136,7 +145,11 @@ public final class PiglinItems {
 			return false;
 		}
 		Item item = stack.getItem();
-		return LOVED.contains(item) || isGoldArmor(item) || isRawGold(stack);
+		return LOVED.contains(item) || isGoldArmor(item) || isRawGold(stack) || isGoldNautilusArmor(stack);
+	}
+
+	private static boolean isGoldNautilusArmor(ItemStack stack) {
+		return stack.getItem() instanceof ItemNautilusArmor && ItemNautilusArmor.Tier.byId(stack.getItemDamage()) == ItemNautilusArmor.Tier.GOLDEN;
 	}
 
 	private static boolean isRawGold(ItemStack stack) {
@@ -145,10 +158,57 @@ public final class PiglinItems {
 	}
 
 	/**
+	 * @return How much more attack damage a golden sword or axe has in newer versions. 0 if it already has that or if another mod has changed it.
+	 */
+	private static double getMissingDamage(ItemStack stack) {
+		if (stack.getItem() == Items.golden_sword && getAttackDamage(stack) == OLD_SWORD_DAMAGE) {
+			return SWORD_DAMAGE - OLD_SWORD_DAMAGE;
+		}
+		return stack.getItem() == Items.golden_axe && getAttackDamage(stack) == OLD_AXE_DAMAGE ? AXE_DAMAGE - OLD_AXE_DAMAGE : 0;
+	}
+
+	private static double getAttackDamage(ItemStack stack) {
+		double damage = 0;
+		for (Object modifier : stack.getAttributeModifiers().get(SharedMonsterAttributes.attackDamage.getAttributeUnlocalizedName())) {
+			damage += ((AttributeModifier) modifier).getAmount();
+		}
+		return damage;
+	}
+
+	/**
+	 * @return What it adds to the attack damage of piglins
+	 */
+	public static double getWeaponDamage(ItemStack stack) {
+		return getAttackDamage(stack) + getMissingDamage(stack);
+	}
+
+	/**
+	 * Lets it hit with the damage that its golden weapon has in newer versions, no matter what it is for players.
+	 */
+	public static boolean hitWithWeapon(EntityLivingBase mob, BooleanSupplier hit) {
+		double missing = mob.getHeldItem() == null ? 0 : getMissingDamage(mob.getHeldItem());
+		if (missing == 0) {
+			return hit.getAsBoolean();
+		}
+		IAttributeInstance damage = mob.getEntityAttribute(SharedMonsterAttributes.attackDamage);
+		AttributeModifier modifier = new AttributeModifier("Golden weapon damage", missing, 0).setSaved(false);
+		damage.applyModifier(modifier);
+		try {
+			return hit.getAsBoolean();
+		} finally {
+			damage.removeModifier(modifier);
+		}
+	}
+
+	/**
 	 * @return If it is something that burns with soul fire
 	 */
 	public static boolean isRepellent(ItemStack stack) {
 		return stack != null && REPELLENTS.contains(stack.getItem());
+	}
+
+	public static boolean isPiglinHead(ItemStack stack) {
+		return stack != null && ModBlocks.PIGLIN_HEAD.isEnabled() && stack.getItem() == ModBlocks.PIGLIN_HEAD.getItem();
 	}
 
 	public static boolean isFood(ItemStack stack) {
@@ -167,6 +227,13 @@ public final class PiglinItems {
 			}
 		}
 		return false;
+	}
+
+	/**
+	 * @return If none of them spawn on it. The warped one is the same block with other metadata, and does not matter.
+	 */
+	public static boolean isNetherWartBlock(World world, int x, int y, int z) {
+		return ModBlocks.NETHER_WART.isEnabled() && world.getBlock(x, y, z) == ModBlocks.NETHER_WART.get() && world.getBlockMetadata(x, y, z) == 0;
 	}
 
 	public static boolean isRepellent(World world, int x, int y, int z) {

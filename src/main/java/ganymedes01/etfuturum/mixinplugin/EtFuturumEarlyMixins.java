@@ -91,6 +91,7 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 		List<String> mixins = new ArrayList<>();
 
 		mixins.add("netherwood.MixinBlockStaticLiquid");
+		mixins.add("structures.MapGenBaseAccessor");
 
 		if (ConfigFunctions.enableNetherAdvancements) {
 			mixins.add("advancements.MixinTileEntityBeacon");
@@ -230,6 +231,11 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 
 		if (ConfigEntities.enableSquidInk) {
 			mixins.add("squidink.MixinEntitySquid");
+		}
+
+		if (ConfigEntities.enableModernZombifiedPiglins) {
+			mixins.add("zombifiedpiglins.MixinEntityPigZombie");
+			mixins.add("zombifiedpiglins.MixinBlockPortal");
 		}
 
 		if (ConfigEntities.enableModernSkeletonAI) {
