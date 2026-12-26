@@ -234,6 +234,7 @@ import ganymedes01.etfuturum.world.WanderingTraderSpawner;
 import ganymedes01.etfuturum.world.PhantomSpawner;
 import ganymedes01.etfuturum.world.SurvivalSources;
 import ganymedes01.etfuturum.world.WardenSummoner;
+import ganymedes01.etfuturum.world.portal.PortalEventHandler;
 import net.minecraft.entity.EnumCreatureType;
 import net.minecraft.entity.monster.EntityEnderman;
 import net.minecraft.entity.monster.EntityMagmaCube;
@@ -356,6 +357,8 @@ public class CommonProxy implements IGuiHandler {
 
 		MinecraftForge.EVENT_BUS.register(AnimalVariantEvents.INSTANCE);
 		MinecraftForge.EVENT_BUS.register(VillagerEventHandler.INSTANCE);
+		MinecraftForge.EVENT_BUS.register(PortalEventHandler.INSTANCE);
+		FMLCommonHandler.instance().bus().register(PortalEventHandler.INSTANCE);
 		MinecraftForge.EVENT_BUS.register(RaidEventHandler.INSTANCE);
 		FMLCommonHandler.instance().bus().register(RaidEventHandler.INSTANCE);
 		if (ConfigEntities.enableDragonFireball) {
