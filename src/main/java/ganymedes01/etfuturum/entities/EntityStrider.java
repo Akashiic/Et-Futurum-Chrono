@@ -557,7 +557,7 @@ public class EntityStrider extends EntityAnimal {
 	private class GoToLavaTask extends EntityAIMoveToBlock {
 
 		private GoToLavaTask() {
-			super(EntityStrider.this, 1, 8);
+			super(EntityStrider.this, 1, 8, 2);
 		}
 
 		@Override

@@ -8,12 +8,17 @@ import net.minecraft.entity.IEntityLivingData;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.ChunkCoordinates;
 import net.minecraft.util.MathHelper;
+import net.minecraft.util.WeightedRandom;
 import net.minecraft.world.ChunkCoordIntPair;
 import net.minecraft.world.WorldServer;
 import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraftforge.event.ForgeEventFactory;
 
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Random;
 import java.util.Set;
 
 /**
@@ -27,6 +32,8 @@ public final class LavaSpawner {
 	private static final int CHUNKS_PER_CAP = 256;
 	private static final int SPREAD = 6;
 	private static final double MIN_DISTANCE = 24;
+	private static final int NEW_CHUNK_TRIES = 4;
+	private static final int NEW_CHUNK_SPREAD = 5;
 
 	private LavaSpawner() {
 	}
@@ -58,7 +65,10 @@ public final class LavaSpawner {
 		}
 		int free = EnumCreatureType.creature.getMaxNumberOfCreature() * chunks.size() / CHUNKS_PER_CAP + 1 - world.countEntities(EnumCreatureType.creature, true);
 		int spawned = 0;
-		for (ChunkCoordIntPair chunk : chunks) {
+		// otherwise the chunks in the northwest would always get them
+		List<ChunkCoordIntPair> shuffledChunks = new ArrayList<>(chunks);
+		Collections.shuffle(shuffledChunks, world.rand);
+		for (ChunkCoordIntPair chunk : shuffledChunks) {
 			if (spawned >= free) {
 				break;
 			}
@@ -72,6 +82,83 @@ public final class LavaSpawner {
 			}
 		}
 		return spawned;
+	}
+
+	/**
+	 * Puts striders on the lava of a new chunk, for generators. Has to be called when the chunk and those around it have their blocks, like other animals.
+	 * Only does something if the biome has striders in its list of animals.
+	 *
+	 * @param rand The one of the chunk
+	 * @return How many striders have spawned, without the babies on their backs
+	 */
+	public static int spawnInNewChunk(WorldServer world, int chunkX, int chunkZ, Random rand) {
+		if (!world.getGameRules().getGameRuleBooleanValue("doMobSpawning") || !world.func_73046_m().getCanSpawnAnimals()) {
+			return 0;
+		}
+		int minX = chunkX << 4;
+		int minZ = chunkZ << 4;
+		BiomeGenBase biome = world.getBiomeGenForCoords(minX + 8, minZ + 8);
+		List<BiomeGenBase.SpawnListEntry> entries = new ArrayList<>();
+		for (Object entry : biome.getSpawnableList(EnumCreatureType.creature)) {
+			if (((BiomeGenBase.SpawnListEntry) entry).itemWeight > 0) {
+				entries.add((BiomeGenBase.SpawnListEntry) entry);
+			}
+		}
+		if (entries.isEmpty()) {
+			return 0;
+		}
+		int spawned = 0;
+		while (rand.nextFloat() < biome.getSpawningChance()) {
+			BiomeGenBase.SpawnListEntry entry = (BiomeGenBase.SpawnListEntry) WeightedRandom.getRandomItem(rand, entries);
+			if (EntityStrider.class.isAssignableFrom(entry.entityClass)) {
+				spawned += spawnNewGroup(world, minX, minZ, MathHelper.getRandomIntegerInRange(rand, entry.minGroupCount, entry.maxGroupCount), rand);
+			}
+		}
+		return spawned;
+	}
+
+	private static int spawnNewGroup(WorldServer world, int minX, int minZ, int size, Random rand) {
+		int startX = rand.nextInt(16);
+		int startZ = rand.nextInt(16);
+		int x = startX;
+		int z = startZ;
+		int spawned = 0;
+		IEntityLivingData data = null;
+		for (int i = 0; i < size; i++) {
+			boolean hasSpawned = false;
+			for (int tries = 0; tries < NEW_CHUNK_TRIES && !hasSpawned; tries++) {
+				int y = getHighestSurface(world, minX + x, minZ + z);
+				if (y > 0) {
+					EntityStrider strider = new EntityStrider(world);
+					double half = strider.width;
+					strider.setLocationAndAngles(minX + MathHelper.clamp_double(x, half, 16 - half), y + EntityStrider.LAVA_HEIGHT, minZ + MathHelper.clamp_double(z, half, 16 - half), rand.nextFloat() * 360, 0);
+					if (strider.getCanSpawnHere() && world.spawnEntityInWorld(strider)) {
+						data = strider.onSpawnWithEgg(data);
+						hasSpawned = true;
+						spawned++;
+					}
+				}
+				do {
+					x = startX + rand.nextInt(NEW_CHUNK_SPREAD) - rand.nextInt(NEW_CHUNK_SPREAD);
+					z = startZ + rand.nextInt(NEW_CHUNK_SPREAD) - rand.nextInt(NEW_CHUNK_SPREAD);
+				} while (x < 0 || x > 15 || z < 0 || z > 15);
+			}
+		}
+		return spawned;
+	}
+
+	/**
+	 * @return The height of the first thing below the highest air under the ceiling, or -1 if it is not lava
+	 */
+	private static int getHighestSurface(WorldServer world, int x, int z) {
+		int y = world.provider.getActualHeight() - 1;
+		while (y > 0 && !world.isAirBlock(x, y, z)) {
+			y--;
+		}
+		while (y > 0 && world.isAirBlock(x, y, z)) {
+			y--;
+		}
+		return y > 0 && world.getBlock(x, y, z).getMaterial() == Material.lava ? y : -1;
 	}
 
 	private static int spawnGroup(WorldServer world, int x, int y, int z) {
