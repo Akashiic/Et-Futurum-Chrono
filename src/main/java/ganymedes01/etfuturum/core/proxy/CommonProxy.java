@@ -231,9 +231,9 @@ import ganymedes01.etfuturum.world.WanderingTraderSpawner;
 import ganymedes01.etfuturum.world.PhantomSpawner;
 import ganymedes01.etfuturum.world.SurvivalSources;
 import ganymedes01.etfuturum.world.WardenSummoner;
+import ganymedes01.etfuturum.world.nether.spawn.NetherSpawnHandler;
+import ganymedes01.etfuturum.world.nether.spawn.NetherSpawnLists;
 import net.minecraft.entity.EnumCreatureType;
-import net.minecraft.entity.monster.EntityEnderman;
-import net.minecraft.entity.monster.EntityMagmaCube;
 import net.minecraft.entity.monster.EntitySkeleton;
 import net.minecraft.entity.monster.EntityZombie;
 import net.minecraft.entity.passive.EntityWolf;
@@ -250,7 +250,6 @@ import org.apache.commons.lang3.ArrayUtils;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import java.util.Locale;
 import java.util.Objects;
 import java.util.stream.Stream;
 
@@ -577,13 +576,6 @@ public class CommonProxy implements IGuiHandler {
 			}
 		}
 
-		if (ConfigEntities.enableNetherEndermen) {
-			EntityRegistry.addSpawn(EntityEnderman.class, 1, 4, 4, EnumCreatureType.monster, BiomeGenBase.hell);
-//			if (ModBlocks.NYLIUM.isEnabled()) {
-//				EntityEnderman.setCarriable(ModBlocks.NYLIUM.get(), true);
-//			}
-		}
-
 		if (ConfigBlocksItems.enableLingeringPotions) {
 			ModEntityList.registerEntity(EntityLingeringPotion.class, "lingering_potion", 6, EtFuturum.instance, 64, 10, true);
 			ModEntityList.registerEntity(EntityLingeringEffect.class, "lingering_effect", 7, EtFuturum.instance, 64, 1, true);
@@ -790,9 +782,6 @@ public class CommonProxy implements IGuiHandler {
 
 		if (ConfigEntities.enableStriders) {
 			ModEntityList.registerEntity(EntityStrider.class, "strider", 50, EtFuturum.instance, 80, 3, true, 0x9C3436, 0x4D494D);
-			if (ConfigEntities.striderSpawnWeight > 0) {
-				EntityRegistry.addSpawn(EntityStrider.class, ConfigEntities.striderSpawnWeight, 1, 2, EnumCreatureType.creature, BiomeDictionary.getBiomesForType(Type.NETHER));
-			}
 		}
 
 		if (ConfigEntities.enablePhantoms) {
@@ -863,26 +852,11 @@ public class CommonProxy implements IGuiHandler {
 		if (ConfigEntities.enableHoglins) {
 			ModEntityList.registerEntity(EntityHoglin.class, "hoglin", 51, EtFuturum.instance, 80, 3, true, 0xC66E55, 0x5F6464);
 			ModEntityList.registerEntity(EntityZoglin.class, "zoglin", 52, EtFuturum.instance, 80, 3, true, 0xC66E55, 0xE6E6E6);
-			BiomeGenBase[] crimsonForests = getCrimsonForests();
-			if (crimsonForests.length > 0) {
-				if (ConfigEntities.hoglinSpawnWeight > 0) {
-					EntityRegistry.addSpawn(EntityHoglin.class, ConfigEntities.hoglinSpawnWeight, 3, 4, EnumCreatureType.monster, crimsonForests);
-				}
-			} else if (ConfigEntities.hoglinWastesSpawnWeight > 0) {
-				EntityRegistry.addSpawn(EntityHoglin.class, ConfigEntities.hoglinWastesSpawnWeight, 1, 2, EnumCreatureType.monster, BiomeGenBase.hell);
-			}
 		}
 
 		if (ConfigEntities.enablePiglins) {
 			ModEntityList.registerEntity(EntityPiglin.class, "piglin", 53, EtFuturum.instance, 80, 3, true, 0x995F40, 0xF9F3A4);
 			ModEntityList.registerEntity(EntityPiglinBrute.class, "piglin_brute", 54, EtFuturum.instance, 80, 3, true, 0x592A10, 0xF9F3A4);
-			BiomeGenBase[] crimsonForests = getCrimsonForests();
-			if (ConfigEntities.piglinSpawnWeight > 0 && crimsonForests.length > 0) {
-				EntityRegistry.addSpawn(EntityPiglin.class, ConfigEntities.piglinSpawnWeight, 3, 4, EnumCreatureType.monster, crimsonForests);
-			}
-			if (ConfigEntities.piglinWastesSpawnWeight > 0) {
-				EntityRegistry.addSpawn(EntityPiglin.class, ConfigEntities.piglinWastesSpawnWeight, 4, 4, EnumCreatureType.monster, BiomeGenBase.hell);
-			}
 		}
 
 		if (ConfigEntities.enableVindicators) {
@@ -919,15 +893,9 @@ public class CommonProxy implements IGuiHandler {
 			ModEntityList.registerEntity(EntityMannequin.class, "mannequin", 97, EtFuturum.instance, 160, 3, true);
 		}
 
-		//make magmas slightly more common, hopefully.
-		EntityRegistry.removeSpawn(EntityMagmaCube.class, EnumCreatureType.monster, BiomeGenBase.hell);
-		EntityRegistry.addSpawn(EntityMagmaCube.class, 2, 4, 4, EnumCreatureType.monster, BiomeGenBase.hell);
+		NetherSpawnLists.register();
+		MinecraftForge.EVENT_BUS.register(NetherSpawnHandler.INSTANCE);
 	}
-	private static BiomeGenBase[] getCrimsonForests() {
-		return Arrays.stream(BiomeDictionary.getBiomesForType(Type.NETHER))
-				.filter(biome -> biome.biomeName != null && biome.biomeName.toLowerCase(Locale.ENGLISH).contains("crimson forest")).toArray(BiomeGenBase[]::new);
-	}
-
 
 	/**
 	 * @return These biomes and their rare variants, as far as they exist
