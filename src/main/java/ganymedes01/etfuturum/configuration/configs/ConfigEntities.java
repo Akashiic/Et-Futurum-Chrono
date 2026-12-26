@@ -93,6 +93,8 @@ public class ConfigEntities extends ConfigBase {
 	public static int piglinSpawnWeight;
 	public static boolean enableModernZombifiedPiglins;
 	public static int piglinWastesSpawnWeight;
+	public static int maxModdedNetherSpawns;
+	public static String[] moddedNetherSpawnWeights;
 	public static boolean enableZombifiedPiglinLook;
 	public static boolean enableVindicators;
 	public static boolean enablePillagers;
@@ -138,6 +140,8 @@ public class ConfigEntities extends ConfigBase {
 		piglinSpawnWeight = getInt("piglinSpawnWeight", catHostile, 5, 0, 1000, "How often piglins spawn in crimson forests, compared to the other monsters there. Which biomes those are is explained at hoglinSpawnWeight. 0 = they don't spawn there.");
 		enableModernZombifiedPiglins = getBoolean("enableModernZombifiedPiglins", catHostile, true, "Zombie pigmen behave like the zombified piglins of newer versions. Only those near one that was hurt or sees its enemy get angry, not all of them within 32 blocks. They are slower, calm down after they have lost their enemy or when the player dies, walk through lava, some have a golden spear, and they have their own sounds and drops. Portals only create them while a player is within 128 blocks. See also the game rules universalAnger and forgiveDeadPlayers.\nModified Classes: net.minecraft.entity.monster.EntityPigZombie net.minecraft.block.BlockPortal");
 		piglinWastesSpawnWeight = getInt("piglinWastesSpawnWeight", catHostile, 15, 0, 1000, "How often piglins spawn in the normal Nether. For comparison, zombie pigmen have 100 and ghasts have 50. 0 = they don't spawn there.");
+		maxModdedNetherSpawns = getInt("maxModdedNetherSpawns", catHostile, 26, 0, 100, "How many percent of the spawns in each Nether biome can be mobs of other mods, if another mod like VitaGenesis generates the new Nether. Without a limit there would be almost nothing else in the forests. Those that a mod adds to the normal Nether spawn in all of its biomes. 0 = only the mobs of newer versions, 100 = no limit.");
+		moddedNetherSpawnWeights = getStringList("moddedNetherSpawnWeights", catHostile, new String[0], "Changes how common mobs of other mods are among each other in the new Nether, see maxModdedNetherSpawns. One mob per line, with its name as in the command /summon or its class, for example Thaumcraft.Firebat=5. 0 = it doesn't spawn there.");
 		enableZombifiedPiglinLook = getBoolean("enableZombifiedPiglinLook", catHostile, true, "Zombie pigmen look like the zombified piglins of newer versions. Only changes how they are drawn.");
 
 		//passive

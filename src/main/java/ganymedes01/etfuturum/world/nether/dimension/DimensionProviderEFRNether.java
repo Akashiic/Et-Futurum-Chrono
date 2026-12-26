@@ -1,16 +1,10 @@
 package ganymedes01.etfuturum.world.nether.dimension;
 
 import ganymedes01.etfuturum.compat.ModsList;
-import ganymedes01.etfuturum.configuration.configs.ConfigEntities;
-import ganymedes01.etfuturum.configuration.configs.ConfigExperiments;
 import ganymedes01.etfuturum.configuration.configs.ConfigWorld;
 import ganymedes01.etfuturum.core.utils.Logger;
-import ganymedes01.etfuturum.entities.EntityHoglin;
 import ganymedes01.etfuturum.world.nether.biome.utils.NetherBiomeManager;
-import cpw.mods.fml.common.registry.EntityRegistry;
-import net.minecraft.entity.EnumCreatureType;
 import net.minecraft.world.World;
-import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraft.world.biome.WorldChunkManager;
 import net.minecraft.world.gen.ChunkProviderHell;
 import net.minecraftforge.common.DimensionManager;
@@ -107,12 +101,6 @@ public class DimensionProviderEFRNether {
 		}
 		DimensionManager.unregisterProviderType(NETHER);
 		DimensionManager.registerProviderType(NETHER, WorldProviderEFRNether.class, true);
-
-		//The crimson forest exists, but nothing generates it, so hoglins need their other place
-		if (ConfigEntities.enableHoglins && ConfigEntities.hoglinWastesSpawnWeight > 0 && NetherBiomeManager.crimsonForest != null
-				&& generator == null && !ConfigExperiments.netherDimensionProvider) {
-			EntityRegistry.addSpawn(EntityHoglin.class, ConfigEntities.hoglinWastesSpawnWeight, 1, 2, EnumCreatureType.monster, BiomeGenBase.hell);
-		}
 	}
 
 	/**
