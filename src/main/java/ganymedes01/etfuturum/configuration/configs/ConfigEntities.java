@@ -74,6 +74,12 @@ public class ConfigEntities extends ConfigBase {
 	public static boolean enableBogged;
 	public static boolean enableParched;
 	public static boolean enableModernSkeletonAI;
+	public static boolean enableModernWitherSkeletons;
+	public static boolean enableModernEndermen;
+	public static boolean endermenKeepBlocks;
+	public static boolean enableModernGhasts;
+	public static boolean enableModernBlazes;
+	public static boolean enableModernMagmaCubes;
 	public static boolean enableSkeletonHorseTraps;
 	public static boolean enableZombieHorses;
 	public static boolean enableDrowned;
@@ -191,7 +197,13 @@ public class ConfigEntities extends ConfigBase {
 		enableIllusioners = getBoolean("enableIllusioners", catHostile, true, "Illagers with a bow that turn invisible and show images of themselves. Newer versions don't spawn them either, only spawn eggs, spawners and commands do.");
 		enableBogged = getBoolean("enableBogged", catHostile, true, "Skeletons with mushrooms and poisonous arrows, which spawn in swamps");
 		enableParched = getBoolean("enableParched", catHostile, true, "The skeletons of the desert. They spawn on the surface, don't burn in the sun, and their arrows give weakness.");
-		enableModernSkeletonAI = getBoolean("enableModernSkeletonAI", catHostile, true, "Skeletons, strays, bogged and parched walk sideways and back away while they shoot. They always draw their bow fully, so from nearby they hit harder but less often. Skeletons of other mods don't change.\nModified Classes: net.minecraft.entity.monster.EntitySkeleton");
+		enableModernSkeletonAI = getBoolean("enableModernSkeletonAI", catHostile, true, "Skeletons, strays, bogged and parched walk sideways and back away while they shoot. They always draw their bow fully, so from nearby they hit harder but less often. They attack iron golems and run away from wolves. Skeletons of other mods don't change.\nModified Classes: net.minecraft.entity.monster.EntitySkeleton");
+		enableModernWitherSkeletons = getBoolean("enableModernWitherSkeletons", catHostile, true, "Wither skeletons attack piglins, looting makes their skulls more likely than before, and their size changes a little.\nModified Classes: net.minecraft.entity.monster.EntitySkeleton");
+		enableModernEndermen = getBoolean("enableModernEndermen", catHostile, true, "Endermen freeze while the player that they attack looks at them, stay angry for a while, can't be hit by anything that flies, drop the block that they carry, and only take blocks that they can reach. They also take blocks of newer versions, like nylium. Endermen of other mods don't change.\nModified Classes: net.minecraft.entity.monster.EntityEnderman");
+		endermenKeepBlocks = getBoolean("endermenKeepBlocks", catHostile, true, "Endermen that carry a block don't despawn, and don't count for the limit of monsters. Turn it off if too many of them gather in a world. Needs enableModernEndermen.");
+		enableModernGhasts = getBoolean("enableModernGhasts", catHostile, true, "Ghasts only notice players at about their own height, but follow them until they have lost sight of them, aim exactly and are not as loud. Ghasts of other mods don't change.\nModified Classes: net.minecraft.entity.monster.EntityGhast");
+		enableModernBlazes = getBoolean("enableModernBlazes", catHostile, true, "Blazes notice players from up to 48 blocks away, call others when they are hurt, and wander around. Blazes of other mods don't change.\nModified Classes: net.minecraft.entity.monster.EntityBlaze");
+		enableModernMagmaCubes = getBoolean("enableModernMagmaCubes", catHostile, true, "Magma cubes swim in lava, get faster with their size, attack iron golems, and are larger more often on higher difficulties. Those of other mods don't change.\nModified Classes: net.minecraft.entity.monster.EntityMagmaCube");
 		enableSkeletonHorseTraps = getBoolean("enableSkeletonHorseTraps", catHostile, true, "In thunderstorms, lightning rarely leaves a skeleton horse behind. When a player comes close, it turns into four of them with armed skeletons on them. Without their riders the horses are tame. Uses the skeleton horses that this version already has.");
 		enableZombieHorses = getBoolean("enableZombieHorses", catHostile, true, "Some zombies of plains and savannas ride on a zombie horse. Without its rider it can be tamed like a horse, likes red mushrooms and burns in the sun until it is tame. Uses the zombie horses that this version already has.");
 		enableDrowned = getBoolean("enableDrowned", catHostile, true, "Zombies that live in oceans and rivers, some of them throw tridents. Zombies sink in water and turn into them if they stay under it for a while.");

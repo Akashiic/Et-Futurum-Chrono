@@ -46,6 +46,7 @@ import ganymedes01.etfuturum.core.handlers.MaceEventHandler;
 import ganymedes01.etfuturum.core.handlers.FishSpawnHandler;
 import ganymedes01.etfuturum.core.handlers.GoldenDandelionHandler;
 import ganymedes01.etfuturum.core.handlers.MobSoundHandler;
+import ganymedes01.etfuturum.core.handlers.NetherMobHandler;
 import ganymedes01.etfuturum.core.handlers.ParrotShoulderHandler;
 import ganymedes01.etfuturum.core.handlers.PiglinEventHandler;
 import ganymedes01.etfuturum.core.handlers.RaidEventHandler;
@@ -162,6 +163,7 @@ import ganymedes01.etfuturum.entities.EntityZombieNautilus;
 import ganymedes01.etfuturum.entities.EntityZombieVillager;
 import ganymedes01.etfuturum.entities.ModEntityList;
 import ganymedes01.etfuturum.entities.WaterSpawner;
+import ganymedes01.etfuturum.entities.ai.EndermanBlocks;
 import ganymedes01.etfuturum.gamerule.GameRuleEventHandler;
 import ganymedes01.etfuturum.leash.LeashEventHandler;
 import ganymedes01.etfuturum.inventory.ContainerAnvil;
@@ -267,6 +269,8 @@ public class CommonProxy implements IGuiHandler {
 		MinecraftForge.EVENT_BUS.register(ServerEventHandler.INSTANCE);
 
 		MinecraftForge.EVENT_BUS.register(MobSoundHandler.INSTANCE);
+
+		MinecraftForge.EVENT_BUS.register(NetherMobHandler.INSTANCE);
 
 		FMLCommonHandler.instance().bus().register(WorldEventHandler.INSTANCE);
 		MinecraftForge.TERRAIN_GEN_BUS.register(WorldEventHandler.INSTANCE);
@@ -594,9 +598,9 @@ public class CommonProxy implements IGuiHandler {
 
 		if (ConfigEntities.enableNetherEndermen) {
 			EntityRegistry.addSpawn(EntityEnderman.class, 1, 4, 4, EnumCreatureType.monster, BiomeGenBase.hell);
-//			if (ModBlocks.NYLIUM.isEnabled()) {
-//				EntityEnderman.setCarriable(ModBlocks.NYLIUM.get(), true);
-//			}
+		}
+		if (ConfigEntities.enableModernEndermen) {
+			EndermanBlocks.registerCarriable();
 		}
 
 		if (ConfigBlocksItems.enableLingeringPotions) {
@@ -804,7 +808,7 @@ public class CommonProxy implements IGuiHandler {
 		}
 
 		if (ConfigEntities.enableStriders) {
-			ModEntityList.registerEntity(EntityStrider.class, "strider", 50, EtFuturum.instance, 80, 3, true, 0x9C3436, 0x4D494D);
+			ModEntityList.registerEntity(EntityStrider.class, "strider", 50, EtFuturum.instance, 160, 3, true, 0x9C3436, 0x4D494D);
 			if (ConfigEntities.striderSpawnWeight > 0) {
 				EntityRegistry.addSpawn(EntityStrider.class, ConfigEntities.striderSpawnWeight, 1, 2, EnumCreatureType.creature, BiomeDictionary.getBiomesForType(Type.NETHER));
 			}
@@ -876,8 +880,8 @@ public class CommonProxy implements IGuiHandler {
 		}
 
 		if (ConfigEntities.enableHoglins) {
-			ModEntityList.registerEntity(EntityHoglin.class, "hoglin", 51, EtFuturum.instance, 80, 3, true, 0xC66E55, 0x5F6464);
-			ModEntityList.registerEntity(EntityZoglin.class, "zoglin", 52, EtFuturum.instance, 80, 3, true, 0xC66E55, 0xE6E6E6);
+			ModEntityList.registerEntity(EntityHoglin.class, "hoglin", 51, EtFuturum.instance, 128, 3, true, 0xC66E55, 0x5F6464);
+			ModEntityList.registerEntity(EntityZoglin.class, "zoglin", 52, EtFuturum.instance, 128, 3, true, 0xC66E55, 0xE6E6E6);
 			BiomeGenBase[] crimsonForests = getCrimsonForests();
 			if (crimsonForests.length > 0) {
 				if (ConfigEntities.hoglinSpawnWeight > 0) {
