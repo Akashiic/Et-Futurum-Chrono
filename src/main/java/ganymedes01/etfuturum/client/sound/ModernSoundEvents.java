@@ -37,6 +37,10 @@ public class ModernSoundEvents {
 	 * The music of each biome, registered under the etfuturum domain.
 	 */
 	public static final String BIOME_MUSIC = "modern_biome_music.json";
+	/**
+	 * The music of the records of Netherlicious, registered under the etfuturum domain. It is the music of the game, these just never were records in it.
+	 */
+	public static final String NETHERLICIOUS_RECORDS = "netherlicious_records.json";
 
 	/**
 	 * Events that play other events. AssetDirector can't register them, so here they have the files of the ones they play.

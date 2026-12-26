@@ -10,10 +10,12 @@ import ganymedes01.etfuturum.compat.nei.BannerPatternHandler;
 import ganymedes01.etfuturum.compat.nei.BlastFurnaceRecipeHandler;
 import ganymedes01.etfuturum.compat.nei.ComposterHandler;
 import ganymedes01.etfuturum.compat.nei.SmokerRecipeHandler;
+import ganymedes01.etfuturum.compat.netherlicious.NetherliciousMigration;
 import ganymedes01.etfuturum.configuration.configs.ConfigWorld;
 import ganymedes01.etfuturum.lib.Reference;
 import net.minecraft.block.BlockSlab;
 import net.minecraft.init.Items;
+import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraftforge.oredict.OreDictionary;
@@ -60,6 +62,10 @@ public class NEIEtFuturumConfig implements IConfigureNEI {
 			if (mb.isEnabled() && mb.get() instanceof BlockSlab && mb.name().toLowerCase().contains("double")) {
 				API.hideItem(mb.newItemStack(1, OreDictionary.WILDCARD_VALUE));
 			}
+		}
+
+		for (Item item : NetherliciousMigration.getHiddenItems()) {
+			API.hideItem(new ItemStack(item, 1, OreDictionary.WILDCARD_VALUE));
 		}
 
 		if (ModBlocks.BANNER.isEnabled()) {

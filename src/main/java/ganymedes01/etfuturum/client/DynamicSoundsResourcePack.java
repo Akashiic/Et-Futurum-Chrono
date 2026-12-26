@@ -6,6 +6,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonPrimitive;
 import ganymedes01.etfuturum.client.sound.ModernSoundEvents;
+import ganymedes01.etfuturum.compat.netherlicious.NetherliciousMigration;
 import ganymedes01.etfuturum.configuration.configs.ConfigSounds;
 import ganymedes01.etfuturum.lib.Reference;
 import net.minecraft.client.Minecraft;
@@ -60,6 +61,9 @@ public class DynamicSoundsResourcePack implements IResourcePack {
 		}
 		if (ConfigSounds.biomeMusic) {
 			addAll(Reference.MOD_ID, ModernSoundEvents.BIOME_MUSIC);
+		}
+		if (NetherliciousMigration.isActive()) {
+			addAll(Reference.MOD_ID, ModernSoundEvents.NETHERLICIOUS_RECORDS);
 		}
 		if (!ModernSoundEvents.getRegisteredNestedEvents().isEmpty()) {
 			addAll(Reference.MCAssetVer, ModernSoundEvents.getRegisteredNestedEvents());

@@ -1,6 +1,7 @@
 package ganymedes01.etfuturum.configuration.configs;
 
 import com.google.common.collect.Lists;
+import ganymedes01.etfuturum.compat.netherlicious.MigrationMode;
 import ganymedes01.etfuturum.configuration.ConfigBase;
 
 import java.io.File;
@@ -24,6 +25,8 @@ public class ConfigModCompat extends ConfigBase {
 	public static boolean dynamicSurroundingsNether;
 
 	public static short soulFireColor;
+
+	public static MigrationMode netherliciousMigration;
 
 	static final String catMisc = "misc";
 	static final String catRPLE = "RPLE";
@@ -74,5 +77,12 @@ public class ConfigModCompat extends ConfigBase {
 				"\nUseful if you have mods like Chisel or Botania which feature these same stones but not the stairs and other variants.");
 		disableCopperOreAndIngotOnly = getBoolean("disableCopperOreAndIngotOnly", catMisc, false, "Disables copper ingots and ores, but leaves the blocks and other stuff." +
 				"\nUseful if you prefer another mod's copper, but want to use the oxidizing copper building blocks.");
+
+		netherliciousMigration = MigrationMode.byName(getString("netherliciousMigration", catMisc, "refuse", """
+				What to do with worlds that have blocks, items and mobs of Netherlicious after that mod was removed. Does nothing while Netherlicious is installed.
+				refuse = Don't load the world, so nothing is lost by accident.
+				convert = Turn everything into the blocks, items and mobs of this mod and of vanilla. Each chunk and inventory is converted when it is loaded, so leave this on. It uses about 210 block IDs. Make a backup first, this can't be undone.
+				remove = Let Forge delete everything.
+				This has to be the same on the server and on all clients.""", new String[]{"refuse", "convert", "remove"}));
 	}
 }
