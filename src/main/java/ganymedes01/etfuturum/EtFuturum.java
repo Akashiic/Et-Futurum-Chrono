@@ -13,6 +13,7 @@ import cpw.mods.fml.common.event.FMLLoadCompleteEvent;
 import cpw.mods.fml.common.event.FMLMissingMappingsEvent;
 import cpw.mods.fml.common.event.FMLPostInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
+import cpw.mods.fml.common.event.FMLServerAboutToStartEvent;
 import cpw.mods.fml.common.event.FMLServerStartingEvent;
 import cpw.mods.fml.common.event.FMLServerStoppedEvent;
 import cpw.mods.fml.common.network.NetworkRegistry;
@@ -56,6 +57,7 @@ import ganymedes01.etfuturum.compat.CompatTinkersConstruct;
 import ganymedes01.etfuturum.compat.CompatWaila;
 import ganymedes01.etfuturum.compat.ExternalContent;
 import ganymedes01.etfuturum.compat.ModsList;
+import ganymedes01.etfuturum.compat.netherlicious.NetherliciousMigration;
 import ganymedes01.etfuturum.configuration.ConfigBase;
 
 import ganymedes01.etfuturum.configuration.configs.ConfigEntities;
@@ -366,6 +368,7 @@ public class EtFuturum {
 
 		ModBlocks.init();
 		ModItems.init();
+		NetherliciousMigration.preInit();
 		ModEnchantments.init();
 		ModPotions.init();
 		ModernPotion.initIngredients();
@@ -601,6 +604,7 @@ public class EtFuturum {
 	@SuppressWarnings("unchecked")
 	public void onLoadComplete(FMLLoadCompleteEvent e) {
 		ModPotions.checkConflicts();
+		NetherliciousMigration.resolve();
 
 		for (ModBlocks block : ModBlocks.VALUES) {
 			if (block.isEnabled() && block.get() instanceof IInitAction) {
@@ -793,6 +797,9 @@ public class EtFuturum {
 	@EventHandler
 	public void onMissingMapping(FMLMissingMappingsEvent e) {
 		for (FMLMissingMappingsEvent.MissingMapping mapping : e.getAll()) {
+			if (NetherliciousMigration.onMissingMapping(mapping)) {
+				continue;
+			}
 			if (mapping.name.startsWith("etfuturum")) {
 				if (Block.getBlockById(mapping.id) != null && mapping.type == GameRegistry.Type.ITEM) {
 					mapping.ignore();
@@ -854,6 +861,11 @@ public class EtFuturum {
 		}
 
 		return null;
+	}
+
+	@EventHandler
+	public void serverAboutToStart(FMLServerAboutToStartEvent event) {
+		NetherliciousMigration.checkBeforeWorldLoads();
 	}
 
 	@EventHandler
@@ -1022,6 +1034,9 @@ public class EtFuturum {
 		}
 		if (ConfigSounds.biomeMusic) {
 			config.addFilesOf(ModernSoundEvents.BIOME_MUSIC);
+		}
+		if (NetherliciousMigration.isActive()) {
+			config.addFilesOf(ModernSoundEvents.NETHERLICIOUS_RECORDS);
 		}
 
 		config.addSoundEvent(ver, "weather.rain", "weather");

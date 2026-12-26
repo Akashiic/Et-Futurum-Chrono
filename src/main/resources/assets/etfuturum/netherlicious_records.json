@@ -1,0 +1,26 @@
+{
+	"music_disc.netherlicious.rubedo": {
+		"category": "record",
+		"sounds": [
+			{"name": "minecraft_26.4.1:music/game/nether/nether_wastes/rubedo", "stream": true}
+		]
+	},
+	"music_disc.netherlicious.so_below": {
+		"category": "record",
+		"sounds": [
+			{"name": "minecraft_26.4.1:music/game/nether/soulsand_valley/so_below", "stream": true}
+		]
+	},
+	"music_disc.netherlicious.chrysopoeia": {
+		"category": "record",
+		"sounds": [
+			{"name": "minecraft_26.4.1:music/game/nether/crimson_forest/chrysopoeia", "stream": true}
+		]
+	},
+	"music_disc.netherlicious.infinite_amethyst": {
+		"category": "record",
+		"sounds": [
+			{"name": "minecraft_26.4.1:music/game/infinite_amethyst", "stream": true}
+		]
+	}
+}

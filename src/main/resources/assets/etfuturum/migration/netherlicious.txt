@@ -1,0 +1,346 @@
+# What each block and item of Netherlicious becomes. Read by LegacyTable.
+#
+# [blocks]  name  bits that are copied  metadata=block#metadata ...
+#   The metadata on the left is compared without the copied bits, and the copied bits are added to the one on the right.
+#   * is every other metadata. Names without a mod id are from this mod.
+# [items]   name  damage=item#damage ...
+#   #= copies the damage. egg:name is the spawn egg of a mob, none removes the item and legacy keeps it as an item of this mod.
+#   Items of blocks that are not listed here use the line of their block.
+
+[blocks]
+# Ground and stone
+BrittleBedrock 0 *=minecraft:bedrock#0
+CrimsonNylium 0 *=nylium#0
+WarpedNylium 0 *=nylium#1
+FoxfireNylium 0 *=nylium#1
+SoulSoil 0 *=soul_soil#0
+SoulFarmland 7 *=minecraft:farmland#0
+Basalt 12 1=basalt#1 *=basalt#0
+BasaltBricks 0 0=blackstone#2 1=blackstone#3 2=blackstone#4 3=blackstone#2 4=blackstone#3 5=blackstone#4 *=smooth_basalt#0
+Blackstone 0 1=blackstone#1 2=blackstone#4 3=blackstone#2 4=blackstone#3 5=gilded_blackstone#0 6=blackstone#2 7=blackstone#4 8=blackstone#1 *=blackstone#0
+Nether_Gravel 0 *=minecraft:gravel#0
+Ash 0 *=soul_soil#0
+SoulSandstone 0 0=minecraft:sandstone#0 2=minecraft:sandstone#1 *=minecraft:sandstone#2
+Netherbricks 0 0=red_netherbrick#1 1=red_netherbrick#2 *=red_netherbrick#0
+NewNetherbrick1 0 0=red_netherbrick#2 1-4=minecraft:nether_brick#0 *=red_netherbrick#0
+NewNetherbrick2 0 0-4=red_netherbrick#0 *=blackstone#2
+QuartzBricks 0 1=smooth_quartz#0 2=minecraft:quartz_block#0 3=minecraft:quartz_block#1 5=smooth_quartz#0 *=quartz_bricks#0
+QuartzPillar 0 4-7=minecraft:quartz_block#3 8-11=minecraft:quartz_block#4 *=minecraft:quartz_block#2
+CryingBlackstone 0 *=crying_obsidian#0
+CryingObsidian 0 *=crying_obsidian#0
+BoneBlock 12 *=bone#0
+Gloomstone 0 *=minecraft:glowstone#0
+NetherGoldOre 0 *=nether_gold_ore#0
+NetherIronOre 0 *=minecraft:iron_ore#0
+VoidQuartzOre 0 *=minecraft:quartz_ore#0
+MagmaBlock 0 *=magma#0
+BlackstoneVent 0 5=magma#0 *=blackstone#0
+BasaltVent 0 5=magma#0 *=basalt#0
+NetherrackVent 0 5=magma#0 *=minecraft:netherrack#0
+
+# Wood and fungus
+ShroomLight 0 *=shroomlight#0
+Wartblock 0 1-2=nether_wart#1 *=nether_wart#0
+SporeCushion 0 1-2=nether_wart#1 *=nether_wart#0
+Mossblock 0 1-2=nether_wart#1 *=nether_wart#0
+Stem 12 0=crimson_stem#0 1=crimson_stem#2 2=warped_stem#0 *=warped_stem#2
+Stem2 12 0=warped_stem#0 1=warped_stem#2 2=crimson_stem#0 *=crimson_stem#2
+FullWood 0 1=crimson_stem#3 2=warped_stem#1 3=warped_stem#3 4=warped_stem#1 5=warped_stem#3 6=crimson_stem#1 7=crimson_stem#3 *=crimson_stem#1
+Planks 0 1-2=wood_planks#1 *=wood_planks#0
+
+# Crystals and glass
+NetherCrystal 0 5-9=budding_amethyst#0 *=amethyst_block#0
+CrystalClusterWhite 0 0=amethyst_cluster_1#0 2=amethyst_cluster_1#1 3=amethyst_cluster_1#2 4=amethyst_cluster_1#3 5=amethyst_cluster_1#4 6=amethyst_cluster_1#5 1=amethyst_cluster_2#6 7=amethyst_cluster_2#7 8=amethyst_cluster_2#8 9=amethyst_cluster_2#9 10=amethyst_cluster_2#10 *=amethyst_cluster_2#11
+CrystalClusterBlue 0 0=amethyst_cluster_1#0 2=amethyst_cluster_1#1 3=amethyst_cluster_1#2 4=amethyst_cluster_1#3 5=amethyst_cluster_1#4 6=amethyst_cluster_1#5 1=amethyst_cluster_2#6 7=amethyst_cluster_2#7 8=amethyst_cluster_2#8 9=amethyst_cluster_2#9 10=amethyst_cluster_2#10 *=amethyst_cluster_2#11
+CrystalClusterGreen 0 0=amethyst_cluster_1#0 2=amethyst_cluster_1#1 3=amethyst_cluster_1#2 4=amethyst_cluster_1#3 5=amethyst_cluster_1#4 6=amethyst_cluster_1#5 1=amethyst_cluster_2#6 7=amethyst_cluster_2#7 8=amethyst_cluster_2#8 9=amethyst_cluster_2#9 10=amethyst_cluster_2#10 *=amethyst_cluster_2#11
+CrystalClusterYellow 0 0=amethyst_cluster_1#0 2=amethyst_cluster_1#1 3=amethyst_cluster_1#2 4=amethyst_cluster_1#3 5=amethyst_cluster_1#4 6=amethyst_cluster_1#5 1=amethyst_cluster_2#6 7=amethyst_cluster_2#7 8=amethyst_cluster_2#8 9=amethyst_cluster_2#9 10=amethyst_cluster_2#10 *=amethyst_cluster_2#11
+CrystalClusterMagenta 0 0=amethyst_cluster_1#0 2=amethyst_cluster_1#1 3=amethyst_cluster_1#2 4=amethyst_cluster_1#3 5=amethyst_cluster_1#4 6=amethyst_cluster_1#5 1=amethyst_cluster_2#6 7=amethyst_cluster_2#7 8=amethyst_cluster_2#8 9=amethyst_cluster_2#9 10=amethyst_cluster_2#10 *=amethyst_cluster_2#11
+CrystalLamp 0 0-4=minecraft:glowstone#0 5-9=minecraft:redstone_lamp#0 *=minecraft:lit_redstone_lamp#0
+TintedGlass 0 *=tinted_glass#0
+
+# Slabs
+BlackstoneSingleSlab 8 1=blackstone_slab#1 2=blackstone_slab#2 *=blackstone_slab#0
+BlackstoneDoubleSlab 8 1=double_blackstone_slab#1 2=double_blackstone_slab#2 *=double_blackstone_slab#0
+PlankSingleSlab 8 1-2=wood_slab#1 *=wood_slab#0
+PlankDoubleSlab 8 1-2=double_wood_slab#1 *=double_wood_slab#0
+BrickSingleSlab 8 3=blackstone_slab#2 *=red_netherbrick_slab#0
+BrickDoubleSlab 8 3=double_blackstone_slab#2 *=double_red_netherbrick_slab#0
+BrickSingleSlab2 8 0=minecraft:stone_slab#6 4=blackstone_slab#2 *=red_netherbrick_slab#0
+BrickDoubleSlab2 0 0=minecraft:double_stone_slab#6 8=minecraft:double_stone_slab#6 4=double_blackstone_slab#2 12=double_blackstone_slab#2 *=double_red_netherbrick_slab#0
+SoulSandstoneSingleSlab 8 *=minecraft:stone_slab#1
+SoulSandstoneDoubleSlab 0 *=minecraft:double_stone_slab#1
+BasaltSingleSlab 8 1=blackstone_slab#1 2-3=blackstone_slab#2 5=blackstone_slab#1 *=blackstone_slab#0
+BasaltDoubleSlab 8 1=double_blackstone_slab#1 2-3=double_blackstone_slab#2 5=double_blackstone_slab#1 *=double_blackstone_slab#0
+QuartzSingleSlab 8 1=smooth_quartz_slab#0 4=smooth_quartz_slab#0 *=minecraft:stone_slab#7
+QuartzDoubleSlab 0 1=double_smooth_quartz_slab#0 4=double_smooth_quartz_slab#0 9=double_smooth_quartz_slab#0 12=double_smooth_quartz_slab#0 *=minecraft:double_stone_slab#7
+
+# Stairs
+CrimsonStairs 7 *=crimson_stairs#0
+WarpedStairs 7 *=warped_stairs#0
+FoxfireStairs 7 *=warped_stairs#0
+RedWartbrickStairs 7 *=red_netherbrick_stairs#0
+WarpedWartbrickStairs 7 *=red_netherbrick_stairs#0
+FoxfireWartbrickStairs 7 *=red_netherbrick_stairs#0
+BlackNetherbrickStairs 7 *=polished_blackstone_brick_stairs#0
+SmoothNetherbrickStairs 7 *=minecraft:nether_brick_stairs#0
+SmoothRedNetherbrickStairs 7 *=red_netherbrick_stairs#0
+SmoothWarpedNetherbrickStairs 7 *=red_netherbrick_stairs#0
+SmoothFoxfireNetherbrickStairs 7 *=red_netherbrick_stairs#0
+SmoothBlackNetherbrickStairs 7 *=polished_blackstone_brick_stairs#0
+BlackstoneStairs 7 *=blackstone_stairs#0
+PolishedBlackstoneStairs 7 *=polished_blackstone_stairs#0
+BlackstoneBrickStairs 7 *=polished_blackstone_brick_stairs#0
+SoulSandstoneStairs 7 *=minecraft:sandstone_stairs#0
+SmoothSoulSandstoneStairs 7 *=minecraft:sandstone_stairs#0
+BasaltStairs 7 *=blackstone_stairs#0
+PolishedBasaltStairs 7 *=polished_blackstone_stairs#0
+BasaltBrickStairs 7 *=polished_blackstone_brick_stairs#0
+PolishedBasaltBrickStairs 7 *=polished_blackstone_brick_stairs#0
+SmoothBasaltStairs 7 *=blackstone_stairs#0
+PolishedSmoothBasaltStairs 7 *=polished_blackstone_stairs#0
+QuartzBrickStairs 7 *=minecraft:quartz_stairs#0
+QuartzSmoothStairs 7 *=smooth_quartz_stairs#0
+QuartzVoidStairs 7 *=minecraft:quartz_stairs#0
+QuartzVoidBrickStairs 7 *=minecraft:quartz_stairs#0
+QuartzVoidSmoothStairs 7 *=smooth_quartz_stairs#0
+
+# Walls, fences and doors
+Wall 0 1=blackstone_wall#1 2=blackstone_wall#2 *=blackstone_wall#0
+NetherbrickWall 0 0=nether_brick_wall#0 4-5=nether_brick_wall#0 12-14=blackstone_wall#2 *=red_nether_brick_wall#0
+SoulSandstoneWall 0 *=stone_wall#2
+BasaltWall 0 1=blackstone_wall#1 2-3=blackstone_wall#2 5=blackstone_wall#1 *=blackstone_wall#0
+QuartzWall 0 *=stone_wall_2#1
+CrimsonFence 0 *=wood_fence#0
+WarpedFence 0 *=wood_fence#1
+FoxfireFence 0 *=wood_fence#1
+RedNetherbrickFence 0 *=minecraft:nether_brick_fence#0
+WarpedNetherbrickFence 0 *=minecraft:nether_brick_fence#0
+FoxfireNetherbrickFence 0 *=minecraft:nether_brick_fence#0
+BlackNetherbrickFence 0 *=minecraft:nether_brick_fence#0
+crimsonFenceGate 7 *=crimson_fence_gate#0
+warpedFenceGate 7 *=warped_fence_gate#0
+foxfireFenceGate 7 *=warped_fence_gate#0
+crimson_trapdoor 15 *=crimson_trapdoor#0
+warped_trapdoor 15 *=warped_trapdoor#0
+foxfire_trapdoor 15 *=warped_trapdoor#0
+doorcrimson 15 *=crimson_door#0
+doorwarped 15 *=warped_door#0
+doorfoxfire 15 *=warped_door#0
+
+# Lights
+SoulTorch 7 *=soul_torch#0
+FoxfireTorch 7 *=soul_torch#0
+ShadowTorch 7 *=soul_torch#0
+BoneTorch 7 *=minecraft:torch#0
+SoulBoneTorch 7 *=soul_torch#0
+FoxfireBoneTorch 7 *=soul_torch#0
+ShadowBoneTorch 7 *=soul_torch#0
+EmptyLantern 1 *=lantern#0
+EmptyLanternGold 1 *=lantern#0
+EmptyLanternEfrine 1 *=lantern#0
+Lantern 1 *=lantern#0
+LanternGold 1 *=lantern#0
+LanternEfrine 1 *=lantern#0
+SoulLantern 1 *=soul_lantern#0
+SoulLanternGold 1 *=soul_lantern#0
+SoulLanternEfrine 1 *=soul_lantern#0
+FoxfireLantern 1 *=soul_lantern#0
+FoxfireLanternGold 1 *=soul_lantern#0
+FoxfireLanternEfrine 1 *=soul_lantern#0
+GlowstoneLantern 1 *=lantern#0
+GlowstoneLanternGold 1 *=lantern#0
+GlowstoneLanternEfrine 1 *=lantern#0
+RedstoneLantern 1 *=lantern#0
+RedstoneLanternOn 1 *=lantern#0
+RedstoneLanternGold 1 *=lantern#0
+RedstoneLanternGoldOn 1 *=lantern#0
+RedstoneLanternEfrine 1 *=lantern#0
+RedstoneLanternEfrineOn 1 *=lantern#0
+ShadowLantern 1 *=soul_lantern#0
+ShadowLanternGold 1 *=soul_lantern#0
+ShadowLanternEfrine 1 *=soul_lantern#0
+SoulFire 15 *=minecraft:fire#0
+FoxFire 15 *=minecraft:fire#0
+ShadowFire 15 *=minecraft:fire#0
+
+# Chains, buttons and plates
+Chain 0 *=chain#0
+ChainPowered 0 *=chain#0
+ChainGold 0 *=chain#0
+ChainPoweredGold 0 *=chain#0
+ChainEfrine 0 *=chain#0
+ChainPoweredEfrine 0 *=chain#0
+pressurePlateCrimson 1 *=crimson_pressure_plate#0
+pressurePlateWarped 1 *=warped_pressure_plate#0
+pressurePlateFoxfire 1 *=warped_pressure_plate#0
+pressurePlateBlackstone 1 *=polished_blackstone_pressure_plate#0
+crimsonButton 15 *=crimson_button#0
+warpedButton 15 *=warped_button#0
+foxfireButton 15 *=warped_button#0
+blackstoneButton 15 *=polished_blackstone_button#0
+
+# Plants
+CrimsonMoss 0 *=minecraft:air#0
+WarpedMoss 0 *=minecraft:air#0
+FoxfireMoss 0 *=minecraft:air#0
+GroundCover 0 *=minecraft:air#0
+Sprouts 0 *=nether_sprouts#0
+Roots 0 1=nether_roots#1 6-14=nether_roots#1 *=nether_roots#0
+NetherGrass 0 4-11=nether_roots#1 *=nether_roots#0
+Plants 0 0=nether_roots#1 *=nether_roots#0
+Plants2 0 0=nether_roots#0 3=nether_roots#0 *=nether_roots#1
+Fungus 0 1-2=nether_fungus#1 *=nether_fungus#0
+WeepingVines 0 *=weeping_vines#0
+TwistingVines 0 *=twisting_vines#0
+WitherRose 0 *=wither_rose#0
+FoxfireLily 0 *=minecraft:waterlily#0
+GloomHibiscus 0 *=nether_roots#1
+NetherFlowerShrub 0 0-1=nether_fungus#0 *=nether_fungus#1
+DoublePlants 0 0=nether_roots#0 2=nether_roots#1 4=nether_roots#1 6=nether_roots#0 8=nether_roots#1 10=nether_roots#1 *=minecraft:air#0
+PotPlants 0 *=minecraft:flower_pot#0
+GhastlyGourd 0 *=minecraft:pumpkin#0
+CarvedGourd 3 *=minecraft:pumpkin#0
+GourdLantern 3 *=minecraft:lit_pumpkin#0
+GourdLanternSoul 3 *=minecraft:lit_pumpkin#0
+GourdLanternFoxfire 3 *=minecraft:lit_pumpkin#0
+GourdLanternShadow 3 *=minecraft:lit_pumpkin#0
+GhastlyGourdStem 7 *=minecraft:pumpkin_stem#0
+InfernalReed 15 *=minecraft:reeds#0
+DevilishMaize 7 *=minecraft:wheat#0
+AbyssalOat 7 *=minecraft:wheat#0
+HellderBerryBush 3 *=sweet_berry_bush#0
+CrimsonWartCrop 3 *=minecraft:nether_wart#0
+WarpedWartCrop 3 *=minecraft:nether_wart#0
+SoggyWartCrop 3 *=minecraft:nether_wart#0
+
+# Blocks that hold something
+RespawnAnchor 0 *=respawn_anchor#0
+NetherBeacon 0 *=minecraft:beacon#0
+netherlicious.crimsonSignStanding 15 *=crimson_sign#0
+netherlicious.crimsonSignWall 7 *=crimson_wall_sign#0
+netherlicious.warpedSignStanding 15 *=warped_sign#0
+netherlicious.warpedSignWall 7 *=warped_wall_sign#0
+netherlicious.foxfireSignStanding 15 *=warped_sign#0
+netherlicious.foxfireSignWall 7 *=warped_wall_sign#0
+CrimsonBarrel 7 *=barrel#0
+WarpedBarrel 7 *=barrel#0
+FoxfireBarrel 7 *=barrel#0
+CrimsonChest 7 *=minecraft:chest#0
+WarpedChest 7 *=minecraft:chest#0
+FoxfireChest 7 *=minecraft:chest#0
+FurnaceBlackstone 7 *=minecraft:furnace#0
+FurnaceBlackstoneLit 7 *=minecraft:lit_furnace#0
+NetherBookshelf 0 *=minecraft:bookshelf#0
+NetherCraftingTable 0 *=minecraft:crafting_table#0
+spectralDew 0 *=minecraft:air#0
+
+# There is nothing like these, so they stay
+EfrineOre 0 *=legacy
+EfrineBlock 0 *=legacy
+
+[items]
+# Items of blocks that are not the item of the new block
+SoulFarmland *=soul_soil#0
+CrystalClusterWhite 0=amethyst_cluster_1#0 *=amethyst_cluster_2#6
+CrystalClusterBlue 0=amethyst_cluster_1#0 *=amethyst_cluster_2#6
+CrystalClusterGreen 0=amethyst_cluster_1#0 *=amethyst_cluster_2#6
+CrystalClusterYellow 0=amethyst_cluster_1#0 *=amethyst_cluster_2#6
+CrystalClusterMagenta 0=amethyst_cluster_1#0 *=amethyst_cluster_2#6
+QuartzPillar *=minecraft:quartz_block#2
+CrystalLamp 0-4=minecraft:glowstone#0 *=minecraft:redstone_lamp#0
+doorcrimson *=crimson_door#0
+doorwarped *=warped_door#0
+doorfoxfire *=warped_door#0
+SoulFire *=none
+FoxFire *=none
+ShadowFire *=none
+CrimsonMoss *=nether_sprouts#0
+WarpedMoss *=nether_sprouts#0
+FoxfireMoss *=nether_sprouts#0
+GroundCover *=nether_sprouts#0
+DoublePlants 2=nether_roots#1 4=nether_roots#1 8=nether_roots#1 10=nether_roots#1 *=nether_roots#0
+PotPlants *=minecraft:flower_pot#0
+GhastlyGourdStem *=minecraft:pumpkin_seeds#0
+InfernalReed *=minecraft:reeds#0
+DevilishMaize *=minecraft:wheat_seeds#0
+AbyssalOat *=minecraft:wheat_seeds#0
+HellderBerryBush *=sweet_berries#0
+CrimsonWartCrop *=minecraft:nether_wart#0
+WarpedWartCrop *=minecraft:nether_wart#0
+SoggyWartCrop *=minecraft:nether_wart#0
+netherlicious.crimsonSignStanding *=crimson_sign#0
+netherlicious.crimsonSignWall *=crimson_sign#0
+netherlicious.warpedSignStanding *=warped_sign#0
+netherlicious.warpedSignWall *=warped_sign#0
+netherlicious.foxfireSignStanding *=warped_sign#0
+netherlicious.foxfireSignWall *=warped_sign#0
+FurnaceBlackstoneLit *=minecraft:furnace#0
+spectralDew *=none
+
+crimsonSign *=crimson_sign#0
+warpedSign *=warped_sign#0
+foxfireSign *=warped_sign#0
+door_crimson *=crimson_door#0
+door_warped *=warped_door#0
+door_foxfire *=warped_door#0
+SpectralBucket *=minecraft:bucket#0
+FungalTreat *=nether_fungus#0
+FlintAndSteelSoul *=minecraft:flint_and_steel#=
+FlintAndSteelFoxfire *=minecraft:flint_and_steel#=
+FlintAndSteelShadow *=minecraft:flint_and_steel#=
+NetherSpawnEgg 0=egg:etfuturum.strider 1=egg:etfuturum.hoglin 2=egg:etfuturum.zoglin 17=egg:etfuturum.piglin 18=egg:PigZombie *=none
+dye 0=dye#3 1=dye#1 *=dye#0
+GloomstoneDust *=minecraft:glowstone_dust#0
+VoidQuartzItem *=minecraft:quartz#0
+FoxfirePowder *=minecraft:blaze_powder#0
+CrystalShard *=amethyst_shard#0
+Pigstep *=pigstep_record#0
+AbyssalOatItem *=minecraft:wheat#0
+WartItem *=minecraft:nether_wart#0
+DevilishMaizeItem *=minecraft:wheat#0
+HellderBerryItem *=sweet_berries#0
+InfernalReedItem *=minecraft:reeds#0
+AbyssalOatSeeds *=minecraft:wheat_seeds#0
+GhastlyGourdSeeds *=minecraft:pumpkin_seeds#0
+DevilishMaizeSeeds *=minecraft:wheat_seeds#0
+HellderBerrySeeds *=sweet_berries#0
+StriderFlankRaw *=minecraft:beef#0
+StriderFlankCooked *=minecraft:cooked_beef#0
+GhastlyPie *=minecraft:pumpkin_pie#0
+AbyssalBread *=minecraft:bread#0
+CookieHellderberry *=minecraft:cookie#0
+RoastedWart *=minecraft:nether_wart#0
+RoastedDevilishMaize *=minecraft:bread#0
+DevilishPopcornRaw *=minecraft:wheat#0
+DevilishPopcorn *=minecraft:bread#0
+StewCrimson *=minecraft:mushroom_stew#0
+StewWarped *=minecraft:mushroom_stew#0
+StewFoxfire *=minecraft:mushroom_stew#0
+JuiceHellderberry *=minecraft:glass_bottle#0
+
+Nugget 0=nugget_iron#0 *=legacy
+Ingot *=legacy
+Materials *=legacy
+Rubedo *=legacy
+SoBelow *=legacy
+Chrisopoeia *=legacy
+InfiniteAmethyst *=legacy
+EfrineHelmet *=legacy
+EfrineChestPlate *=legacy
+EfrineLeggings *=legacy
+EfrineBoots *=legacy
+HeavyBlazeHelmet *=legacy
+HeavyBlazeChestPlate *=legacy
+HeavyBlazeLeggings *=legacy
+HeavyBlazeBoots *=legacy
+GlassesWhite *=legacy
+GlassesBlue *=legacy
+GlassesGreen *=legacy
+GlassesYellow *=legacy
+GlassesMagenta *=legacy
+GlassesDealmaker *=legacy
+EfrineShovel *=legacy
+EfrinePickaxe *=legacy
+EfrineAxe *=legacy
+EfrineHoe *=legacy
+EfrineSword *=legacy
