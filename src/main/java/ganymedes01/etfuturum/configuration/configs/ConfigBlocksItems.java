@@ -272,6 +272,17 @@ public class ConfigBlocksItems extends ConfigBase {
 		configCats.add(getCategory(catItemMisc));
 	}
 
+	/**
+	 * For options that were in experiments.cfg before. Players keep what they had set there, because worlds can depend on which blocks exist.
+	 */
+	private boolean getMovedBoolean(String name, String category, String comment) {
+		Boolean old = ConfigExperiments.removeMoved(name);
+		if (old != null && !hasKey(category, name)) {
+			get(category, name, true).set(old);
+		}
+		return getBoolean(name, category, true, comment);
+	}
+
 	@Override
 	protected void syncConfigOptions() {
 		//Natural Blocks
@@ -301,8 +312,8 @@ public class ConfigBlocksItems extends ConfigBase {
 		enableAmethyst = getBoolean("enableAmethyst", catBlockNatural, true, "Enables tinted glass, amethyst blocks, budding amethyst and amethyst crystals. Also enables the item too.");
 		enableMud = getBoolean("enableMud", catBlockNatural, true, "Enables mud, packed mud and mud bricks, as well as the mud brick stairs, slabs and walls.");
 //		enableMoss = getBoolean("enableMoss", catBlockNatural, true, "Enables moss blocks and carpets");
-//		enableCrimsonBlocks = getBoolean("enableCrimsonBlocks", catBlockMisc, true, "Enables the crimson nylium, wood, and plants. This must be on for the crimson forest biome to generate unless Netherlicious is installed.\nThe nether wart block is still a separate toggle, both this and the wart toggle must be turned off to disable the nether wart block, because crimson trees need the wart blocks.");
-//		enableWarpedBlocks = getBoolean("enableWarpedBlocks", catBlockMisc, true, "Enables the warped nylium, wood, and plants. This must be on for the warped forest biome to generate unless Netherlicious is installed.");
+		ConfigExperiments.enableCrimsonBlocks = getMovedBoolean("enableCrimsonBlocks", catBlockNatural, "Enables the crimson nylium, wood, and plants. This must be on for the crimson forest biome.\nThe nether wart block is still a separate toggle, but it is always on together with these blocks, because crimson trees need it.");
+		ConfigExperiments.enableWarpedBlocks = getMovedBoolean("enableWarpedBlocks", catBlockNatural, "Enables the warped nylium, wood, and plants. This must be on for the warped forest biome.");
 		enableBlackstone = getBoolean("enableBlackstone", catBlockMisc, true, "This must be on for the basalt deltas biome to generate unless Netherlicious is installed.");
 		enableSoulSoil = getBoolean("enableSoulSoil", catBlockNatural, true, "Not required for the Soul Sand Valley to generate.");
 		enableSoulLighting = getBoolean("enableSoulLighting", catBlockNatural, true, "Soul torches and soul lanterns.");
@@ -314,11 +325,7 @@ public class ConfigBlocksItems extends ConfigBase {
 		}
 
 		boolean masterNetherToggle = getBoolean("masterNetherToggle", catBlockNatural, true,
-				"NOTE: Currently the content below is referring to some things which are behind an experimental toggle." +
-						"\nAdditionally the new nether is NOT compatible with Netherlicious yet. The comment below refers to the plans for when the features below are complete." +
-						"\n" +
-						"Set this to false to easily turn off all Nether blocks. This also turns off all Nether biomes because they require the blocks to generate.\n" +
-						"My biomes have compat with Netherlicious (read world.cfg for more info) but if you don't want any compat or EFR Nether stuff at all turn this off.\n" +
+				"Set this to false to easily turn off all Nether blocks. This also turns off the Nether biomes that need them, and keeps other mods from generating the new Nether.\n" +
 						"This disables the following toggles: enableCrimsonBlocks, enableWarpedBlocks, enableBlackstone, enableSoulSoil, enableSoulLighting and enableBasalt.\n" +
 						"Amethyst geodes use smooth basalt so go to world.cfg to change the outer block to something else or they won't generate.\n" +
 						"This also turns off Nether wart blocks even though they are older, because Netherlicious also has those.");
