@@ -1,6 +1,7 @@
 package ganymedes01.etfuturum.world.generate.decorate;
 
 import ganymedes01.etfuturum.ModBlocks;
+import ganymedes01.etfuturum.blocks.BaseNetherVines;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockNetherrack;
 import net.minecraft.util.MathHelper;
@@ -49,7 +50,7 @@ public class WorldGenTwistingVines extends WorldGenerator {
 						i1 = 1;
 					}
 
-					placeTwistingVinesColumn(world, rand, xOff, yOff, zOff, i1/*, 17, 25*/);
+					placeTwistingVinesColumn(world, rand, xOff, yOff, zOff, i1, 17, 25);
 				}
 			}
 
@@ -71,20 +72,8 @@ public class WorldGenTwistingVines extends WorldGenerator {
 //		return true;
 //	}
 
-	//Originally this was named place WEEPING vines column. Mojang getting lazy with copied code without at least renaming it...
-	public static void placeTwistingVinesColumn(World world, Random rand, int x, int y, int z, int size/*, int minAge, int maxAge*/) {
-		for (int i = 0; i <= size; ++i) {
-			if (world.isAirBlock(x, y + i, z)) {
-				if (i == size || !world.isAirBlock(x, y + i + 1, z)) {
-					//My twisting vines don't have an age value. However 1 is no-grow weeping vines, so we use that instead if the age is 25 (max age)
-					//So at the end of natural vine growth we'll just set them all to not grow any more. Not exactly vanilla but whatever
-					world.setBlock(x, y + i, z, ModBlocks.TWISTING_VINES.get(), 1, 2);
-					break;
-				} else {
-					world.setBlock(x, y + i, z, ModBlocks.TWISTING_VINES.get());
-				}
-			}
-		}
+	public static void placeTwistingVinesColumn(World world, Random rand, int x, int y, int z, int size, int minAge, int maxAge) {
+		((BaseNetherVines) ModBlocks.TWISTING_VINES.get()).placeColumn(world, rand, x, y, z, size, minAge, maxAge);
 	}
 
 	private static boolean isInvalidPlacementLocation(World world, int x, int y, int z) {

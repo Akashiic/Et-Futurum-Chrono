@@ -1,12 +1,17 @@
 package ganymedes01.etfuturum.blocks;
 
+import ganymedes01.etfuturum.ModBlocks;
+import ganymedes01.etfuturum.advancement.NetherAdvancement;
 import ganymedes01.etfuturum.client.particle.CustomParticles;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
+import ganymedes01.etfuturum.compat.CompatWater;
 import ganymedes01.etfuturum.core.handlers.RespawnEventHandler;
 import ganymedes01.etfuturum.lib.Reference;
 import ganymedes01.etfuturum.vibration.VibrationEvent;
 import ganymedes01.etfuturum.vibration.VibrationManager;
+import net.minecraft.block.Block;
+import net.minecraft.block.BlockFire;
 import net.minecraft.block.material.MapColor;
 import net.minecraft.block.material.Material;
 import net.minecraft.client.renderer.texture.IIconRegister;
@@ -76,20 +81,53 @@ public class BlockRespawnAnchor extends BaseBlock {
 	 * @return A safe position next to the anchor, or null if there is none
 	 */
 	public static ChunkCoordinates findSpawnPosition(World world, int x, int y, int z) {
+		ChunkCoordinates position = findSpawnPosition(world, x, y, z, true);
+		return position != null ? position : findSpawnPosition(world, x, y, z, false);
+	}
+
+	private static ChunkCoordinates findSpawnPosition(World world, int x, int y, int z, boolean avoidDanger) {
 		for (int height : SPAWN_HEIGHTS) {
 			for (int[] offset : SPAWN_OFFSETS) {
-				if (isSafe(world, x + offset[0], y + height, z + offset[1])) {
+				if (isSafe(world, x + offset[0], y + height, z + offset[1], avoidDanger)) {
 					return new ChunkCoordinates(x + offset[0], y + height, z + offset[1]);
 				}
 			}
 		}
-		return isSafe(world, x, y + 1, z) ? new ChunkCoordinates(x, y + 1, z) : null;
+		return isSafe(world, x, y + 1, z, avoidDanger) ? new ChunkCoordinates(x, y + 1, z) : null;
 	}
 
-	private static boolean isSafe(World world, int x, int y, int z) {
+	private static boolean isSafe(World world, int x, int y, int z, boolean avoidDanger) {
 		AxisAlignedBB player = AxisAlignedBB.getBoundingBox(x + 0.2D, y, z + 0.2D, x + 0.8D, y + 1.8D, z + 0.8D);
-		return world.isSideSolid(x, y - 1, z, ForgeDirection.UP) && world.func_147461_a/*getCollidingBlockBounds*/(player).isEmpty() && !world.isAnyLiquid(player)
-				&& world.getBlock(x, y, z) != Blocks.fire && world.getBlock(x, y + 1, z) != Blocks.fire;
+		if (!world.isSideSolid(x, y - 1, z, ForgeDirection.UP) || !world.func_147461_a/*getCollidingBlockBounds*/(player).isEmpty()) {
+			return false;
+		}
+		return !avoidDanger || !isDangerous(world, x, y - 1, z) && !isDangerous(world, x, y, z) && !isDangerous(world, x, y + 1, z);
+	}
+
+	private static boolean isDangerous(World world, int x, int y, int z) {
+		Block block = world.getBlock(x, y, z);
+		return block.getMaterial() == Material.lava || block instanceof BlockFire || block == Blocks.cactus || block == ModBlocks.MAGMA.get()
+				|| block instanceof BlockCampfire || block == ModBlocks.SWEET_BERRY_BUSH.get() || block == ModBlocks.WITHER_ROSE.get();
+	}
+
+	/**
+	 * Has to be called after the anchor is gone. Water that would flow into its place keeps the explosion from breaking blocks.
+	 */
+	private static boolean isInWater(World world, int x, int y, int z) {
+		return CompatWater.isWater(world, x, y + 1, z) || wouldFlow(world, x + 1, y, z) || wouldFlow(world, x - 1, y, z)
+				|| wouldFlow(world, x, y, z + 1) || wouldFlow(world, x, y, z - 1);
+	}
+
+	private static boolean wouldFlow(World world, int x, int y, int z) {
+		if (CompatWater.isWaterlogged(world, x, y, z)) {
+			return true;
+		}
+		if (world.getBlock(x, y, z).getMaterial() != Material.water) {
+			return false;
+		}
+		int meta = world.getBlockMetadata(x, y, z);
+		//A level of 7 is the shallowest water, falling water has 8 added to it
+		return meta == 0 || meta != 7 && !CompatWater.isWater(world, x, y - 1, z);
 	}
 
 	/**
@@ -103,6 +141,9 @@ public class BlockRespawnAnchor extends BaseBlock {
 		}
 		setCharges(world, x, y, z, charges + 1);
 		world.playSoundEffect(x + 0.5D, y + 0.5D, z + 0.5D, Reference.MCAssetVer + ":block.respawn_anchor.charge", 1, 1);
+		if (charges + 1 == MAX_CHARGES && player != null) {
+			NetherAdvancement.CHARGE_RESPAWN_ANCHOR.award(player);
+		}
 		VibrationManager.emit(world, VibrationEvent.BLOCK_CHANGE, x + 0.5D, y + 0.5D, z + 0.5D, player, this);
 		return true;
 	}
@@ -125,7 +166,8 @@ public class BlockRespawnAnchor extends BaseBlock {
 		}
 		if (!canUseIn(world)) {
 			world.setBlockToAir(x, y, z);
-			world.newExplosion(null, x + 0.5D, y + 0.5D, z + 0.5D, 5, true, true);
+			boolean inWater = isInWater(world, x, y, z);
+			world.newExplosion(null, x + 0.5D, y + 0.5D, z + 0.5D, 5, !inWater, !inWater);
 		} else if (player instanceof EntityPlayerMP && RespawnEventHandler.INSTANCE.setAnchor((EntityPlayerMP) player, x, y, z)) {
 			world.playSoundEffect(x + 0.5D, y + 0.5D, z + 0.5D, Reference.MCAssetVer + ":block.respawn_anchor.set_spawn", 1, 1);
 			player.addChatComponentMessage(new ChatComponentTranslation("message.etfuturum.spawn_set"));

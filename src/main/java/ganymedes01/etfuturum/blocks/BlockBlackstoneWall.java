@@ -7,7 +7,7 @@ import net.minecraft.util.IIcon;
 public class BlockBlackstoneWall extends BaseWall {
 	public BlockBlackstoneWall() {
 		super(Material.rock, "blackstone", "polished_blackstone", "polished_blackstone_bricks");
-		setResistance(6.0F);
+		setResistance(10.0F);
 		setHardness(1.5F);
 		setHardnesses(2.0F, 1);
 	}
