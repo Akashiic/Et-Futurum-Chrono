@@ -223,6 +223,28 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("skeletons.MixinEntitySkeleton");
 		}
 
+		if (ConfigEntities.enableModernWitherSkeletons) {
+			mixins.add("skeletons.MixinEntitySkeleton_WitherSize");
+		}
+
+		// Blocks with an id above 255 would change into other ones, no matter which mod makes endermen take them
+		mixins.add("endermen.MixinEntityEnderman_CarriedBlock");
+		if (ConfigEntities.enableModernEndermen) {
+			mixins.add("endermen.MixinEntityEnderman_AI");
+		}
+
+		if (ConfigEntities.enableModernGhasts) {
+			mixins.add("ghasts.MixinEntityGhast");
+		}
+
+		if (ConfigEntities.enableModernBlazes) {
+			mixins.add("blazes.MixinEntityBlaze");
+		}
+
+		if (ConfigEntities.enableModernMagmaCubes) {
+			mixins.add("magmacubes.MixinEntityMagmaCube");
+		}
+
 		if (ConfigBlocksItems.enableCartographyTable) {
 			mixins.add("cartography.MixinMapData");
 			mixins.add("cartography.MixinItemMap");
