@@ -7,6 +7,7 @@ import cpw.mods.fml.common.gameevent.TickEvent;
 import cpw.mods.fml.relauncher.Side;
 import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.ModItems;
+import ganymedes01.etfuturum.core.utils.StructureHelper;
 import ganymedes01.etfuturum.entities.EntityStrider;
 import ganymedes01.etfuturum.potion.ModPotions;
 import ganymedes01.etfuturum.world.nether.biome.utils.NetherBiomeManager;
@@ -215,7 +216,7 @@ public class NetherAdvancementHandler {
 			return false;
 		}
 		IChunkProvider generator = ((WorldServer) world).theChunkProviderServer.currentChunkProvider;
-		return generator instanceof ChunkProviderHell && ((ChunkProviderHell) generator).genNetherBridge.hasStructureAt(x, y, z);
+		return generator instanceof ChunkProviderHell && StructureHelper.hasStructureAt(((ChunkProviderHell) generator).genNetherBridge, x, y, z);
 	}
 
 	@SubscribeEvent

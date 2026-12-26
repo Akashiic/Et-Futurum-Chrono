@@ -91,6 +91,7 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 		List<String> mixins = new ArrayList<>();
 
 		mixins.add("netherwood.MixinBlockStaticLiquid");
+		mixins.add("structures.MapGenBaseAccessor");
 
 		if (ConfigFunctions.enableNetherAdvancements) {
 			mixins.add("advancements.MixinTileEntityBeacon");
