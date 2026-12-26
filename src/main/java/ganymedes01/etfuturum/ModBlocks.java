@@ -338,9 +338,9 @@ public enum ModBlocks {
 	SMOOTH_RED_SANDSTONE(ConfigBlocksItems.enableRedSandstone, new BaseBlock(Material.rock).setUnlocalizedNameWithPrefix("smooth_red_sandstone")
 			.setBlockTextureName("red_sandstone_top").setHardness(2F).setResistance(6F)),
 	SMOOTH_QUARTZ(ConfigBlocksItems.enableSmoothQuartz, new BaseBlock(Material.rock).setUnlocalizedNameWithPrefix("smooth_quartz")
-			.setBlockTextureName("quartz_block_bottom").setHardness(2F).setResistance(6F)),
+			.setBlockTextureName("quartz_block_bottom").setHardness(2F).setResistance(10F)),
 	QUARTZ_BRICKS(ConfigBlocksItems.enableQuartzBricks, new BaseBlock(Material.rock).setNames("quartz_bricks")
-			.setHardness(.8F).setResistance(.8F)),
+			.setHardness(.8F)),
 	LOG_STRIPPED(ConfigBlocksItems.enableStrippedLogs, new BlockStrippedOldLog()),
 	LOG2_STRIPPED(ConfigBlocksItems.enableStrippedLogs, new BlockStrippedNewLog()),
 	BARK(ConfigBlocksItems.enableBarkLogs, new BlockWoodBarkOld()),
@@ -414,7 +414,7 @@ public enum ModBlocks {
 	RAW_ORE_BLOCK(ConfigBlocksItems.enableRawOres, new BlockRawOre()),
 	BASALT(ConfigBlocksItems.enableBasalt, new BlockBasalt()),
 	SMOOTH_BASALT(ConfigBlocksItems.enableBasalt, new BaseBlock(Material.rock).setNames("smooth_basalt")
-			.setBlockSound(ModSounds.soundBasalt).setHardness(1.25F).setResistance(4.2F)),
+			.setBlockSound(ModSounds.soundBasalt).setHardness(1.25F).setResistance(7F)),
 	CALCITE(ConfigBlocksItems.enableCalcite, new BaseBlock(Material.rock).setNames("calcite")
 			.setBlockSound(ModSounds.soundCalcite).setHardness(0.75F).setResistance(0.75F)),
 	POLISHED_CALCITE(ConfigBlocksItems.enableCalcite, new BaseSubtypesBlock(Material.rock, "polished_calcite", "polished_calcite_bricks")
@@ -493,10 +493,10 @@ public enum ModBlocks {
 	SMOOTH_QUARTZ_SLAB(ConfigBlocksItems.enableSmoothQuartz, new BlockSmoothQuartzSlab(false)),
 	DOUBLE_SMOOTH_QUARTZ_SLAB(ConfigBlocksItems.enableSmoothQuartz, new BlockSmoothQuartzSlab(true)),
 	RED_NETHERBRICK_SLAB(ConfigBlocksItems.enableNewNetherBricks, new BaseSlab(false, Material.rock, "red_nether_bricks")
-			.setResistance(6).setHardness(2.0F),
+			.setResistance(10).setHardness(2.0F),
 			BaseSlabItemBlock.class),
 	DOUBLE_RED_NETHERBRICK_SLAB(ConfigBlocksItems.enableNewNetherBricks, new BaseSlab(true, Material.rock, "red_nether_bricks")
-			.setResistance(6).setHardness(2.0F),
+			.setResistance(10).setHardness(2.0F),
 			BaseSlabItemBlock.class),
 	END_BRICK_SLAB(ConfigBlocksItems.enableChorusFruit, new BaseSlab(false, Material.rock, "end_bricks")
 			.setResistance(9).setHardness(3.0F),
@@ -642,7 +642,7 @@ public enum ModBlocks {
 
 	STONE_WALL(ConfigBlocksItems.enableExtraVanillaWalls, new BlockStoneWall()),
 	NETHER_BRICK_WALL(ConfigBlocksItems.enableExtraVanillaWalls, new BaseWall(Material.rock, "nether_brick")
-			.setBlockSound(ModSounds.soundNetherBricks).setHardness(2F).setResistance(6F)),
+			.setBlockSound(ModSounds.soundNetherBricks).setHardness(2F).setResistance(10F)),
 	STONE_WALL_2(ConfigBlocksItems.enableStones, new BaseWall(Material.rock, "granite", "diorite", "andesite")
 			.setHardness(1.5F).setResistance(6.0F)),
 	RED_SANDSTONE_WALL(ConfigBlocksItems.enableRedSandstone, new BaseWall(Material.rock, "red_sandstone")
@@ -650,7 +650,7 @@ public enum ModBlocks {
 	PRISMARINE_WALL(ConfigBlocksItems.enablePrismarine, new BaseWall(Material.rock, "prismarine")
 			.setHardness(1.5F).setResistance(10.0F)),
 	RED_NETHER_BRICK_WALL(ConfigBlocksItems.enableNewNetherBricks, new BaseWall( Material.rock, "red_nether_bricks")
-			.setBlockSound(ModSounds.soundNetherBricks).setHardness(2F).setResistance(6F)),
+			.setBlockSound(ModSounds.soundNetherBricks).setHardness(2F).setResistance(10F)),
 	END_BRICK_WALL(ConfigBlocksItems.enableChorusFruit, new BaseWall(Material.rock, "end_bricks")
 			.setHardness(3.0F).setResistance(9.0F)),
 	DEEPSLATE_WALL(ConfigBlocksItems.enableDeepslate, new BaseWall(Material.rock, "cobbled_deepslate", "polished_deepslate")

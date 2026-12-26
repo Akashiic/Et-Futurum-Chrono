@@ -3,15 +3,20 @@ package ganymedes01.etfuturum.configuration.configs;
 import com.google.common.collect.Lists;
 import ganymedes01.etfuturum.configuration.ConfigBase;
 import ganymedes01.etfuturum.lib.Reference;
+import net.minecraftforge.common.config.ConfigCategory;
 
 import java.io.File;
 import java.util.List;
+import java.util.Locale;
 
 public class ConfigExperiments extends ConfigBase {
 
 	private static final String catExperiments = "EXPERIMENTAL FEATURES -- TREAD CAREFULLY";
 	private static final List<String> enabledFeatures = Lists.newLinkedList();
 	public static boolean enableSculk;
+	/**
+	 * These two are in blocksitems.cfg by now, {@link ConfigBlocksItems} sets them. They are still here because of all the places that use them.
+	 */
 	public static boolean enableCrimsonBlocks;
 	public static boolean enableWarpedBlocks;
 	public static boolean enableMangroveBlocks;
@@ -41,16 +46,30 @@ public class ConfigExperiments extends ConfigBase {
 
 	@Override
 	protected void syncConfigOptions() {
-		enableCrimsonBlocks = getBoolean("enableCrimsonBlocks", catExperiments, true, "Enables the crimson nylium, wood, and plants. This must be on for the crimson forest biome to generate unless Netherlicious is installed.\nThe nether wart block is still a separate toggle, both this and the wart toggle must be turned off to disable the nether wart block, because crimson trees need the wart blocks.");
-		enableWarpedBlocks = getBoolean("enableWarpedBlocks", catExperiments, true, "Enables the warped nylium, wood, and plants. This must be on for the warped forest biome to generate unless Netherlicious is installed. Requires newNether to be enabled without Netherlicious.");
 		enableMangroveBlocks = getBoolean("enableMangroveBlocks", catExperiments, true, "Enables mangrove wood and all of its wood subtypes, and the roots (+ muddy versions). Propagules grow into mangrove trees, which also generate in swamps (see mangroveTreeRarity).");
 		enableSculk = getBoolean("enableSculk", catExperiments, true, "Enables sculk, sculk veins, sculk sensors, calibrated sculk sensors, sculk shriekers and the sculk catalyst, which turns the experience of mobs that die near it into more sculk. Sensors react to vibrations like steps or placed blocks. Shriekers only summon wardens if world generation or a command made them able to (see enableWardenSummoning). They do not generate naturally.");
 		enableDripstone = getBoolean("enableDripstone", catExperiments, true, "Enables dripstone blocks and pointed dripstone, which grows, falls and fills cauldrons. Generates in caves (see dripstoneClusterRarity).");
 		enableMossAzalea = getBoolean("enableMossAzalea", catExperiments, true, "Enables moss and azalea. Bonemeal spreads moss and grows azaleas into trees. They do not generate naturally.");
 		enableLightningRod = getBoolean("enableLightningRod", catExperiments, true, "Enables the lightning rod. It attracts lightning in a radius of 128 blocks and emits a redstone signal when it is struck.");
 
-		netherDimensionProvider = getBoolean("netherDimensionProvider", catExperiments, false, "Enables the Nether dimension provider override needed for supplying custom biomes. This is partially ignored if Netherlicious is installed. Netherlicious has compat to generate Et Futurum Requiem biomes with Netherlicious blocks.\nThis is so you can have vanilla-style biomes in Netherlicious while Requiem is installed. Turning this off or setting each individual biome ID to -1 will prevent my version of Nether biomes from generating. Don't forget to turn off my Nether blocks in blocksitems.cfg since my biomes will generate with Netherlicious blocks if available. [not implemented yet]");
+		netherDimensionProvider = getBoolean("netherDimensionProvider", catExperiments, false, "Generates the Nether with the old generator of this mod, which has the shape of the vanilla Nether with new biomes in it. It is not used if another mod like VitaGenesis generates the Nether, or if Netherlicious is installed. Needs enableNewNether in world.cfg, where the IDs and weights of the biomes are as well.");
 		endDimensionProvider = getBoolean("endDimensionProvider", catExperiments, false, "Enables outer end island generation from 1.9. A gateway to the outer islands appears each time a dragon is killed, up to 20. The new dragon fight is currently not implemented.");
+	}
+
+	/**
+	 * Takes an option out of this file that is in another one by now.
+	 *
+	 * @return Its value, null if it is not in the file
+	 */
+	static Boolean removeMoved(String name) {
+		ConfigCategory category = EXPERIMENTS.getCategory(catExperiments.toLowerCase(Locale.ENGLISH)); //That is how it is in the file
+		if (!category.containsKey(name)) {
+			return null;
+		}
+		boolean value = category.get(name).getBoolean(true);
+		category.remove(name);
+		EXPERIMENTS.save();
+		return value;
 	}
 
 	@Override

@@ -14,7 +14,6 @@ import java.io.File;
 
 public class ConfigWorld extends ConfigBase {
 
-	//TODO: CHANGE THIS
 	public static boolean enableNewNether;
 
 	public static String fossilBlockID;
@@ -109,7 +108,7 @@ public class ConfigWorld extends ConfigBase {
 		super(file);
 		setCategoryComment(catClient, "Client-side only effects.");
 		setCategoryComment(catGeneration, "Generation settings.");
-		setCategoryComment(catBiomes, "Biome ID and weight settings. These do not disable the respective blocks, go to blocksitems.cfg to disable their blocks. Nether biomes can currently only be enabled via experiments.cfg");
+		setCategoryComment(catBiomes, "Biome ID and weight settings. These do not disable the respective blocks, go to blocksitems.cfg to disable their blocks. The weights are only used by netherDimensionProvider in experiments.cfg");
 		setCategoryComment(catMisc, "For things that affect the world but don't belong in any other category.");
 		setCategoryComment(catSurvivalSources, "Ways to get blocks in survival that come from mobs or structures which are not in the mod yet. They will be replaced when the real sources are added.");
 
@@ -219,10 +218,11 @@ public class ConfigWorld extends ConfigBase {
 		poplarTreeRarity = getInt("poplarTreeRarity", catGeneration, 72, 0, Byte.MAX_VALUE, "How rare should poplar trees be? 1/x chance per chunk, 1 means a tree attempts to appear every chunk. 0 = no poplar trees. They will spawn in temperate forests.");
 		bambooWorldgen = getBoolean("bambooWorldgen", catGeneration, true, "Whether bamboo should naturally spawn in the overworld. Turning this off allows you to use bamboo based blocks without bamboo world gen for mod compatability.");
 
-		crimsonForestID = getInt("crimsonForestID", catBiomes, 200, -1, 65536, "Set to -1 to disable the generation of Crimson Forests. To use an ID above 255, EndlessIDs is required.");
-		warpedForestID = getInt("warpedForestID", catBiomes, 201, -1, 65536, "Set to -1 to disable the generation of Warped Forests. To use an ID above 255, EndlessIDs is required.");
-		soulSandValleyID = getInt("soulSandValleyID", catBiomes, 202, -1, 65536, "Set to -1 to disable the generation of Soul Sand Valleys. To use an ID above 255, EndlessIDs is required.");
-		basaltDeltasID = getInt("basaltDeltasID", catBiomes, 203, -1, 65536, "Set to -1 to disable the generation of Basalt Deltas. To use an ID above 255, EndlessIDs is required.");
+		enableNewNether = getBoolean("enableNewNether", catBiomes, true, "Registers the four new Nether biomes, and a Nether that another mod like VitaGenesis can generate. Without such a mod the terrain stays as it is. Has to be the same for all players and the server. Does nothing if Netherlicious is installed.");
+		crimsonForestID = getInt("crimsonForestID", catBiomes, 3176, -1, 65535, "Set to -1 to disable Crimson Forests, which also keeps other mods from generating the new Nether. IDs above 255 need EndlessIDs, without it 200 is used instead of them. Has to be the same for all players and the server, and must not change once the biome is in a world.");
+		warpedForestID = getInt("warpedForestID", catBiomes, 3178, -1, 65535, "Set to -1 to disable Warped Forests, which also keeps other mods from generating the new Nether. IDs above 255 need EndlessIDs, without it 201 is used instead of them. Has to be the same for all players and the server, and must not change once the biome is in a world.");
+		soulSandValleyID = getInt("soulSandValleyID", catBiomes, 3177, -1, 65535, "Set to -1 to disable Soul Sand Valleys, which also keeps other mods from generating the new Nether. IDs above 255 need EndlessIDs, without it 202 is used instead of them. Has to be the same for all players and the server, and must not change once the biome is in a world.");
+		basaltDeltasID = getInt("basaltDeltasID", catBiomes, 3175, -1, 65535, "Set to -1 to disable Basalt Deltas, which also keeps other mods from generating the new Nether. IDs above 255 need EndlessIDs, without it 203 is used instead of them. Has to be the same for all players and the server, and must not change once the biome is in a world.");
 
 
 		netherWastesWeight = getInt("netherWastesWeight", catBiomes, 30, 1, Byte.MAX_VALUE, "How likely the Nether Wastes biome should generate compared to other Nether biomes.");

@@ -18,7 +18,6 @@ public class BlockNetherwart extends BaseSubtypesBlock {
 	public BlockNetherwart() {
 		super(Material.grass, "nether_wart_block", "warped_wart_block");
 		setHardness(1F);
-		setResistance(5F);
 		setBlockSound(ModSounds.soundWartBlock);
 		setNames("wart_block");
 		setCreativeTab(EtFuturum.creativeTabBlocks);

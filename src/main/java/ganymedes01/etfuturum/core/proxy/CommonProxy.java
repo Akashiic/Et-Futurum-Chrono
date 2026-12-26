@@ -9,6 +9,8 @@ import cpw.mods.fml.relauncher.Side;
 import ganymedes01.etfuturum.EtFuturum;
 import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.ModItems;
+import ganymedes01.etfuturum.advancement.NetherAdvancement;
+import ganymedes01.etfuturum.advancement.NetherAdvancementHandler;
 
 import ganymedes01.etfuturum.client.gui.inventory.GuiAnvil;
 import ganymedes01.etfuturum.client.gui.inventory.GuiBarrel;
@@ -35,6 +37,7 @@ import ganymedes01.etfuturum.configuration.configs.ConfigMechanics;
 import ganymedes01.etfuturum.configuration.configs.ConfigMixins;
 import ganymedes01.etfuturum.configuration.configs.ConfigTweaks;
 import ganymedes01.etfuturum.configuration.configs.ConfigWorld;
+import ganymedes01.etfuturum.core.handlers.MagmaSpawnHandler;
 import ganymedes01.etfuturum.core.handlers.AnimalVariantEvents;
 import ganymedes01.etfuturum.core.handlers.DragonFireballHandler;
 import ganymedes01.etfuturum.core.handlers.EntityEventHandler;
@@ -290,6 +293,15 @@ public class CommonProxy implements IGuiHandler {
 		if (ModBlocks.RESPAWN_ANCHOR.isEnabled()) {
 			FMLCommonHandler.instance().bus().register(RespawnEventHandler.INSTANCE);
 			MinecraftForge.EVENT_BUS.register(RespawnEventHandler.INSTANCE);
+		}
+
+		if (ModBlocks.MAGMA.isEnabled()) {
+			MinecraftForge.EVENT_BUS.register(MagmaSpawnHandler.INSTANCE);
+		}
+		if (ConfigFunctions.enableNetherAdvancements) {
+			NetherAdvancement.register();
+			FMLCommonHandler.instance().bus().register(NetherAdvancementHandler.INSTANCE);
+			MinecraftForge.EVENT_BUS.register(NetherAdvancementHandler.INSTANCE);
 		}
 
 		if (ModItems.TOTEM_OF_UNDYING.isEnabled()) {

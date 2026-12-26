@@ -3,6 +3,7 @@ package ganymedes01.etfuturum.blocks;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import ganymedes01.etfuturum.client.particle.CustomParticles;
+import ganymedes01.etfuturum.core.utils.Utils;
 import net.minecraft.block.material.Material;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
@@ -14,10 +15,16 @@ public class BlockCryingObsidian extends BaseBlock {
 	public BlockCryingObsidian() {
 		super(Material.rock);
 		setNames("crying_obsidian");
+		Utils.setLightLevel(this, 10);
 	}
 
 	private static double getOffset(int direction, Random random) {
 		return direction == 0 ? random.nextDouble() : 0.5D + direction * 0.6D;
+	}
+
+	@Override
+	public int getMobilityFlag() {
+		return 2; //Pistons can't move it
 	}
 
 	@Override

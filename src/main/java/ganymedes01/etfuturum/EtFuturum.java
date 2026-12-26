@@ -13,6 +13,7 @@ import cpw.mods.fml.common.event.FMLLoadCompleteEvent;
 import cpw.mods.fml.common.event.FMLMissingMappingsEvent;
 import cpw.mods.fml.common.event.FMLPostInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
+import cpw.mods.fml.common.event.FMLServerAboutToStartEvent;
 import cpw.mods.fml.common.event.FMLServerStartingEvent;
 import cpw.mods.fml.common.event.FMLServerStoppedEvent;
 import cpw.mods.fml.common.network.NetworkRegistry;
@@ -384,9 +385,7 @@ public class EtFuturum {
 			DynamicSoundsResourcePack.inject();
 		}
 
-		if (ConfigExperiments.netherDimensionProvider) {
-			NetherBiomeManager.init();
-		}
+		NetherBiomeManager.init();
 
 		GameRegistry.registerWorldGenerator(EtFuturumWorldGenerator.INSTANCE, 0);
 		GameRegistry.registerWorldGenerator(EtFuturumLateWorldGenerator.INSTANCE, Integer.MAX_VALUE);
@@ -688,9 +687,8 @@ public class EtFuturum {
 
 		CompatMisc.runModHooksLoadComplete();
 
-		if (ConfigExperiments.netherDimensionProvider && !ModsList.NETHERLICIOUS.isLoaded()) {
-			DimensionProviderEFRNether.init();
-		}
+		DimensionProviderEFRNether.loadComplete();
+		ModRecipes.loadComplete();
 
 		if (ConfigExperiments.endDimensionProvider) {
 			DimensionProviderEFREnd.init(); // Come back to
@@ -854,6 +852,11 @@ public class EtFuturum {
 		}
 
 		return null;
+	}
+
+	@EventHandler
+	public void serverAboutToStart(FMLServerAboutToStartEvent event) {
+		DimensionProviderEFRNether.serverAboutToStart();
 	}
 
 	@EventHandler
