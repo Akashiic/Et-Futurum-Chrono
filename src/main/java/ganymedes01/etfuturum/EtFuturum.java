@@ -688,6 +688,7 @@ public class EtFuturum {
 		CompatMisc.runModHooksLoadComplete();
 
 		DimensionProviderEFRNether.loadComplete();
+		ModRecipes.loadComplete();
 
 		if (ConfigExperiments.endDimensionProvider) {
 			DimensionProviderEFREnd.init(); // Come back to

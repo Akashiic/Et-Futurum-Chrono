@@ -11,6 +11,7 @@ import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.ModItems;
 import ganymedes01.etfuturum.blocks.BlockModernSapling;
 import ganymedes01.etfuturum.api.DeepslateOreRegistry;
+import ganymedes01.etfuturum.api.NetherAPI;
 import ganymedes01.etfuturum.api.RawOreRegistry;
 import ganymedes01.etfuturum.blocks.BaseSlab;
 import ganymedes01.etfuturum.blocks.IDegradable;
@@ -134,6 +135,15 @@ public class ModRecipes {
 		registerFurnitureRecipes();
 		tweakRecipes();
 		registerLoot();
+	}
+
+	/**
+	 * For what depends on the mods that register something at this one until postInit.
+	 */
+	public static void loadComplete() {
+		if (!NetherAPI.hasGenerator() && !ConfigExperiments.netherDimensionProvider) { //A way to get soul soil without new Nether
+			addShapelessRecipe(ModBlocks.SOUL_SOIL.newItemStack(5), Blocks.dirt, Blocks.soul_sand, Blocks.soul_sand, Blocks.soul_sand, Blocks.soul_sand);
+		}
 	}
 
 	private static void registerLoot() {
@@ -1647,10 +1657,6 @@ public class ModRecipes {
 		}
 
 		addShapelessRecipe(new ItemStack(Items.dye, 1, 9), ModBlocks.PINK_PETALS.get());
-
-		if (!ConfigExperiments.netherDimensionProvider) { //A way to get soul soil without new Nether
-			addShapelessRecipe(ModBlocks.SOUL_SOIL.newItemStack(5), Blocks.dirt, Blocks.soul_sand, Blocks.soul_sand, Blocks.soul_sand, Blocks.soul_sand);
-		}
 
 		if (ConfigModCompat.moddedDeepslateOres) { //OreDict-based registration is only used when mod support is enabled
 			DeepslateOreRegistry.addOreByOreDict("oreCoal", ModBlocks.DEEPSLATE_COAL_ORE.get());
