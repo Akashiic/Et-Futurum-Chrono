@@ -95,15 +95,13 @@ public class CustomParticles {
 	}
 
 	public static EntityFX spawnCrimsonSpore(World world, double x, double y, double z) {
-		double d0 = rand.nextFloat() * 0.5D * rand.nextFloat() * 0.1D * 5.0D;
-		EntityFX particle = new BiomeFX(world, x, y, z, rand.nextGaussian() * 0.05D, d0, rand.nextGaussian() * 0.05D, 0.02F);
+		EntityFX particle = new BiomeFX(world, x, y, z, rand.nextGaussian() * 1.0E-6D, rand.nextGaussian() * 1.0E-4D, rand.nextGaussian() * 1.0E-6D);
 		particle.setRBGColorF(0.9F, 0.4F, 0.5F);
 		return spawnParticle(world, particle);
 	}
 
 	public static EntityFX spawnWarpedSpore(World world, double x, double y, double z) {
-		double d0 = rand.nextFloat() * 0.5D * rand.nextFloat() * 0.1D * 5.0D;
-		EntityFX particle = new BiomeFX(world, x, y, z, rand.nextGaussian() * 0.05D, d0, rand.nextGaussian() * 0.05D, 0.001F);
+		EntityFX particle = new BiomeFX(world, x, y, z, 0, rand.nextFloat() * rand.nextFloat() * -0.19D, 0);
 		particle.setRBGColorF(0.1F, 0.1F, 0.3F);
 		return spawnParticle(world, particle);
 	}

@@ -26,7 +26,6 @@ public class BlockTarget extends BaseBlock {
 		setNames("target");
 		setStepSound(soundTypeGrass);
 		setHardness(0.5F);
-		setResistance(0.5F);
 		HoeRegistry.addToHoeArray(this);
 	}
 
@@ -39,7 +38,7 @@ public class BlockTarget extends BaseBlock {
 
 	@Override
 	public IIcon getIcon(int side, int meta) {
-		return side == 1 ? topIcon : blockIcon;
+		return side <= 1 ? topIcon : blockIcon;
 	}
 
 	@Override
@@ -59,8 +58,18 @@ public class BlockTarget extends BaseBlock {
 		return n - MathHelper.floor_double(n);
 	}
 
-	private static int determinePower(World world, int x, int y, int z, Entity e) {
-		MovingObjectPosition hit = world.func_147447_a/*rayTraceBlocks*/(Vec3.createVectorHelper(e.posX, e.posY, e.posZ), Vec3.createVectorHelper(x + 0.5, y + 0.5, z + 0.5), true, false, false);
+	/**
+	 * The projectile is somewhere inside or in front of the block when this gets called, so follow its path to where it entered.
+	 */
+	private MovingObjectPosition findImpact(World world, int x, int y, int z, Entity e) {
+		Vec3 from = Vec3.createVectorHelper(e.posX - e.motionX, e.posY - e.motionY, e.posZ - e.motionZ);
+		Vec3 to = Vec3.createVectorHelper(e.posX + e.motionX, e.posY + e.motionY, e.posZ + e.motionZ);
+		MovingObjectPosition hit = collisionRayTrace(world, x, y, z, from, to);
+		return hit != null ? hit : collisionRayTrace(world, x, y, z, Vec3.createVectorHelper(e.posX, e.posY, e.posZ), Vec3.createVectorHelper(x + 0.5, y + 0.5, z + 0.5));
+	}
+
+	private int determinePower(World world, int x, int y, int z, Entity e) {
+		MovingObjectPosition hit = findImpact(world, x, y, z, e);
 		if (hit != null && hit.typeOfHit == MovingObjectPosition.MovingObjectType.BLOCK) {
 			double xDiff = Math.abs(fractionalPos(hit.hitVec.xCoord) - 0.5);
 			double yDiff = Math.abs(fractionalPos(hit.hitVec.yCoord) - 0.5);

@@ -1,7 +1,7 @@
 package ganymedes01.etfuturum.client.sound;
 
+import ganymedes01.etfuturum.client.NetherAmbience;
 import ganymedes01.etfuturum.lib.Reference;
-import ganymedes01.etfuturum.world.nether.biome.utils.NetherBiomeManager;
 import net.minecraft.block.material.Material;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.audio.ISound;
@@ -97,18 +97,8 @@ public class BiomeMusic {
 		return MusicType.GAME.getMusicTickerLocation();
 	}
 
-	private static ResourceLocation getNetherMusic(BiomeGenBase biome) {
-		String name = "nether_wastes";
-		if (biome == NetherBiomeManager.crimsonForest) {
-			name = "crimson_forest";
-		} else if (biome == NetherBiomeManager.warpedForest) {
-			name = "warped_forest";
-		} else if (biome == NetherBiomeManager.soulSandValley) {
-			name = "soul_sand_valley";
-		} else if (biome == NetherBiomeManager.basaltDeltas) {
-			name = "basalt_deltas";
-		}
-		return new ResourceLocation(Reference.MCAssetVer + ":music.nether." + name);
+	public static ResourceLocation getNetherMusic(BiomeGenBase biome) {
+		return new ResourceLocation(Reference.MCAssetVer + ":music.nether." + NetherAmbience.of(biome).name);
 	}
 
 	private static boolean isOceanOrRiver(BiomeGenBase biome) {

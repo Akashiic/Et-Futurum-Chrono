@@ -14,7 +14,7 @@ import java.util.Random;
 public class BlockGildedBlackstone extends BaseBlock {
 	public BlockGildedBlackstone() {
 		super(Material.rock);
-		setResistance(6.0F);
+		setResistance(10.0F);
 		setHardness(1.5F);
 		setBlockSound(ModSounds.soundGildedBlackstone);
 		setNames("gilded_blackstone");

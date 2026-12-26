@@ -73,6 +73,13 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 		CompatLwjgl3ify.doLwjgl3ifyCompat();
 	}
 
+	/**
+	 * Without loading a class, that would be too early.
+	 */
+	private static boolean isCraftBukkit() {
+		return Launch.classLoader.getResource("org/bukkit/craftbukkit/v1_7_R4/CraftTravelAgent.class") != null;
+	}
+
 	@Override
 	public String getMixinConfig() {
 		return "mixins." + MOD_ID + ".early.json";
@@ -89,6 +96,13 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("netherlicious.MixinItemStack");
 			mixins.add("netherlicious.MixinTileEntity");
 			mixins.add("netherlicious.MixinEntityList");
+		}
+
+		mixins.add("netherwood.MixinBlockStaticLiquid");
+		mixins.add("structures.MapGenBaseAccessor");
+
+		if (ConfigFunctions.enableNetherAdvancements) {
+			mixins.add("advancements.MixinTileEntityBeacon");
 		}
 
 		if (ConfigMixins.endPortalFix) {
@@ -227,8 +241,35 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("squidink.MixinEntitySquid");
 		}
 
+		if (ConfigEntities.enableModernZombifiedPiglins) {
+			mixins.add("zombifiedpiglins.MixinEntityPigZombie");
+			mixins.add("zombifiedpiglins.MixinBlockPortal");
+		}
+
 		if (ConfigEntities.enableModernSkeletonAI) {
 			mixins.add("skeletons.MixinEntitySkeleton");
+		}
+
+		if (ConfigEntities.enableModernWitherSkeletons) {
+			mixins.add("skeletons.MixinEntitySkeleton_WitherSize");
+		}
+
+		// Blocks with an id above 255 would change into other ones, no matter which mod makes endermen take them
+		mixins.add("endermen.MixinEntityEnderman_CarriedBlock");
+		if (ConfigEntities.enableModernEndermen) {
+			mixins.add("endermen.MixinEntityEnderman_AI");
+		}
+
+		if (ConfigEntities.enableModernGhasts) {
+			mixins.add("ghasts.MixinEntityGhast");
+		}
+
+		if (ConfigEntities.enableModernBlazes) {
+			mixins.add("blazes.MixinEntityBlaze");
+		}
+
+		if (ConfigEntities.enableModernMagmaCubes) {
+			mixins.add("magmacubes.MixinEntityMagmaCube");
 		}
 
 		if (ConfigBlocksItems.enableCartographyTable) {
@@ -396,6 +437,13 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("itemuse.MixinEntityPlayer");
 		}
 
+		if (ConfigMechanics.enableModernPortals) {
+			mixins.add("portal.MixinBlockPortal");
+			mixins.add("portal.MixinEntity");
+			mixins.add("portal.MixinEntityPlayerMP");
+			mixins.add(isCraftBukkit() ? "portal.MixinTeleporter_CraftBukkit" : "portal.MixinTeleporter");
+		}
+
 		if (ConfigFunctions.enableModernGameRules) {
 			mixins.add("gamerules.MixinBlockDynamicLiquid");
 			mixins.add("gamerules.MixinBlockPortal");
@@ -518,6 +566,8 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			if (ConfigSounds.biomeMusic) {
 				mixins.add("sounds.client.MixinMusicTicker");
 			}
+
+			mixins.add("particlelimit.client.MixinEffectRenderer");
 
 			if (ConfigMixins.boundedBlockBreakingParticles) {
 				mixins.add("boundedparticles.client.MixinEffectRenderer");

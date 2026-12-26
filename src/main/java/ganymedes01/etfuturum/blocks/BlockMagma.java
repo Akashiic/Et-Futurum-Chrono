@@ -1,5 +1,7 @@
 package ganymedes01.etfuturum.blocks;
 
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import ganymedes01.etfuturum.EtFuturum;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
@@ -18,13 +20,21 @@ public class BlockMagma extends BaseBlock {
 	public BlockMagma() {
 		super(Material.rock);
 		setHardness(0.5F);
-		setResistance(0.5F);
 		setLightLevel(0.2F);
 		setNames("magma");
 		setCreativeTab(EtFuturum.creativeTabBlocks);
 	}
 
 	public static final DamageSource HOT_FLOOR = (new DamageSource("hotFloor")).setFireDamage();
+
+	/**
+	 * It glows, so it always looks fully lit.
+	 */
+	@Override
+	@SideOnly(Side.CLIENT)
+	public int getMixedBrightnessForBlock(IBlockAccess world, int x, int y, int z) {
+		return 0xF000F0;
+	}
 
 	@Override
 	public boolean isFireSource(World world, int x, int y, int z, ForgeDirection side) {

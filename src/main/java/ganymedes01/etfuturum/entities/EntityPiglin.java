@@ -1,27 +1,22 @@
 package ganymedes01.etfuturum.entities;
 
-import ganymedes01.etfuturum.ModBlocks;
-import ganymedes01.etfuturum.ModEnchantments;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import ganymedes01.etfuturum.ModItems;
-import ganymedes01.etfuturum.entities.ai.EntityAICrossbowAttack;
+import ganymedes01.etfuturum.api.AdvancementAPI;
+import ganymedes01.etfuturum.entities.ai.EntityAICrossbowFight;
 import ganymedes01.etfuturum.entities.ai.EntityAIMeleeAttack;
 import ganymedes01.etfuturum.entities.ai.EntityAIMoveAway;
 import ganymedes01.etfuturum.entities.ai.EntityAISpearAttack;
 import ganymedes01.etfuturum.entities.ai.NearbyBlocks;
 import ganymedes01.etfuturum.items.ItemCrossbow;
 import ganymedes01.etfuturum.lib.Reference;
-import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
-import net.minecraft.entity.EnumCreatureAttribute;
 import net.minecraft.entity.IEntityLivingData;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.EntityAIBase;
-import net.minecraft.entity.ai.EntityAILookIdle;
-import net.minecraft.entity.ai.EntityAIWander;
-import net.minecraft.entity.ai.EntityAIWatchClosest;
-import net.minecraft.entity.ai.RandomPositionGenerator;
 import net.minecraft.entity.ai.attributes.AttributeModifier;
 import net.minecraft.entity.ai.attributes.IAttributeInstance;
 import net.minecraft.entity.item.EntityItem;
@@ -29,7 +24,6 @@ import net.minecraft.entity.monster.EntityPigZombie;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Items;
 import net.minecraft.item.Item;
-import net.minecraft.item.ItemArmor;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
@@ -57,7 +51,6 @@ public class EntityPiglin extends EntityAbstractPiglin implements ICrossbowUser 
 	private static final int SPEAR_CHANCE = 10;
 	private static final float ARMOR_CHANCE = 0.1F;
 	private static final float DANCE_CHANCE = 0.1F;
-	private static final int PIERCING_CHANCE = 300;
 	private static final int INVENTORY_SIZE = 8;
 	private static final int REPELLENT_RANGE = 8;
 	private static final int REPELLENT_HEIGHT = 4;
@@ -65,6 +58,7 @@ public class EntityPiglin extends EntityAbstractPiglin implements ICrossbowUser 
 	private static final int AVOID_DISTANCE = 12;
 	private static final int ITEM_DISTANCE = 9;
 	private static final int BACK_UP_DISTANCE = 5;
+	private static final int CROSSBOW_DISTANCE = 8;
 	private static final int JEALOUS_DISTANCE = 14;
 	private static final int ADMIRE_TIME = 119;
 	private static final int ADMIRING_DISABLED_TIME = 400;
@@ -75,6 +69,8 @@ public class EntityPiglin extends EntityAbstractPiglin implements ICrossbowUser 
 	private static final int TARGET_INTERVAL = 5;
 	private static final int PICKUP_INTERVAL = 4;
 	private static final int REPELLENT_INTERVAL = 2 * SENSE_INTERVAL;
+	private static final byte OFFHAND_SWING_EVENT = 90;
+	private static final int SWING_TICKS = 6;
 
 	private enum Activity {
 		ADMIRE, FIGHT, AVOID, CELEBRATE, RIDE, IDLE
@@ -86,6 +82,7 @@ public class EntityPiglin extends EntityAbstractPiglin implements ICrossbowUser 
 	private boolean ignoresLoot;
 	private boolean wasRemoved;
 	private int chargeTicks;
+	private int offhandSwingTicks;
 
 	/* What it sees */
 	private EntityLivingBase nemesis;
@@ -116,6 +113,7 @@ public class EntityPiglin extends EntityAbstractPiglin implements ICrossbowUser 
 
 	public EntityPiglin(World world) {
 		super(world);
+		experienceValue = 5;
 		setCanPickUpLoot(true);
 		updateSize();
 		huntCooldown = getRandomTime(30, 120);
@@ -128,7 +126,7 @@ public class EntityPiglin extends EntityAbstractPiglin implements ICrossbowUser 
 		});
 		tasks.addTask(2, new AdmireTask());
 		if (ModItems.CROSSBOW.isEnabled()) {
-			tasks.addTask(3, new EntityAICrossbowAttack<>(this, 1, 8) {
+			tasks.addTask(3, new EntityAICrossbowFight<>(this, 1) {
 				@Override
 				public boolean shouldExecute() {
 					return activity == Activity.FIGHT && super.shouldExecute();
@@ -136,7 +134,12 @@ public class EntityPiglin extends EntityAbstractPiglin implements ICrossbowUser 
 			});
 		}
 		if (ModItems.GOLDEN_SPEAR.isEnabled()) {
-			tasks.addTask(2, new EntityAISpearAttack(this, 1));
+			tasks.addTask(3, new EntityAISpearAttack(this, 1) {
+				@Override
+				public boolean shouldExecute() {
+					return activity == Activity.FIGHT && super.shouldExecute();
+				}
+			});
 		}
 		tasks.addTask(3, new EntityAIMeleeAttack(this, 1) {
 			@Override
@@ -157,11 +160,18 @@ public class EntityPiglin extends EntityAbstractPiglin implements ICrossbowUser 
 		});
 		tasks.addTask(5, new CelebrateTask());
 		tasks.addTask(5, new MountTask());
-		tasks.addTask(7, new EntityAIWander(this, IDLE_SPEED));
 		tasks.addTask(8, new WatchLovedItemTask());
-		tasks.addTask(9, new EntityAIWatchClosest(this, EntityPlayer.class, 8));
-		tasks.addTask(9, new EntityAIWatchClosest(this, EntityPiglin.class, 8));
-		tasks.addTask(10, new EntityAILookIdle(this));
+		addIdleTasks(7, 9).add(2, () -> playerWithLovedItem == null && walkToLookTarget());
+	}
+
+	@Override
+	protected boolean canWalkAround() {
+		return activity == Activity.IDLE || activity == Activity.AVOID;
+	}
+
+	@Override
+	protected boolean canLookAround() {
+		return canWalkAround() || activity == Activity.CELEBRATE || activity == Activity.RIDE && ridingEntity != null;
 	}
 
 	@Override
@@ -254,6 +264,23 @@ public class EntityPiglin extends EntityAbstractPiglin implements ICrossbowUser 
 		return getHeldItem() != null && getHeldItem().getItem() instanceof ItemCrossbow;
 	}
 
+	/**
+	 * @return How far the arm that throws items has moved, 0 to 1
+	 */
+	public float getOffhandSwing(float partialTicks) {
+		return offhandSwingTicks == 0 ? 0 : MathHelper.clamp_float((SWING_TICKS - offhandSwingTicks + partialTicks) / SWING_TICKS, 0, 1);
+	}
+
+	@Override
+	@SideOnly(Side.CLIENT)
+	public void handleHealthUpdate(byte event) {
+		if (event == OFFHAND_SWING_EVENT) {
+			offhandSwingTicks = SWING_TICKS;
+		} else {
+			super.handleHealthUpdate(event);
+		}
+	}
+
 	public boolean isDancing() {
 		return getPiglinFlag(DANCING);
 	}
@@ -281,6 +308,7 @@ public class EntityPiglin extends EntityAbstractPiglin implements ICrossbowUser 
 		nbt.setBoolean("CannotHunt", cannotHunt);
 		nbt.setInteger("HuntCooldown", huntCooldown);
 		nbt.setInteger("AdmireTime", admireTime);
+		nbt.setInteger("AdmiringDisabledTime", admiringDisabledTime);
 		if (getOffhandItem() != null) {
 			nbt.setTag("OffhandItem", getOffhandItem().writeToNBT(new NBTTagCompound()));
 		}
@@ -305,6 +333,7 @@ public class EntityPiglin extends EntityAbstractPiglin implements ICrossbowUser 
 			huntCooldown = nbt.getInteger("HuntCooldown");
 		}
 		admireTime = nbt.getInteger("AdmireTime");
+		admiringDisabledTime = nbt.getInteger("AdmiringDisabledTime");
 		setOffhandItem(ItemStack.loadItemStackFromNBT(nbt.getCompoundTag("OffhandItem")));
 		NBTTagList items = nbt.getTagList("Inventory", 10);
 		for (int i = 0; i < inventory.length; i++) {
@@ -319,7 +348,7 @@ public class EntityPiglin extends EntityAbstractPiglin implements ICrossbowUser 
 		int x = MathHelper.floor_double(posX);
 		int y = MathHelper.floor_double(boundingBox.minY);
 		int z = MathHelper.floor_double(posZ);
-		return worldObj.getBlock(x, y - 1, z) != ModBlocks.NETHER_WART.get() && worldObj.difficultySetting != EnumDifficulty.PEACEFUL
+		return !PiglinItems.isNetherWartBlock(worldObj, x, y - 1, z) && worldObj.difficultySetting != EnumDifficulty.PEACEFUL
 				&& worldObj.checkNoEntityCollision(boundingBox) && worldObj.getCollidingBoundingBoxes(this, boundingBox).isEmpty() && !worldObj.isAnyLiquid(boundingBox);
 	}
 
@@ -347,14 +376,6 @@ public class EntityPiglin extends EntityAbstractPiglin implements ICrossbowUser 
 		}
 	}
 
-	@Override
-	protected void enchantEquipment() {
-		super.enchantEquipment();
-		if (hasCrossbow() && !getHeldItem().isItemEnchanted() && ModEnchantments.piercing != null && rand.nextInt(PIERCING_CHANCE) == 0) {
-			getHeldItem().addEnchantment(ModEnchantments.piercing, 1);
-		}
-	}
-
 	/* Ticks */
 
 	/**
@@ -377,6 +398,7 @@ public class EntityPiglin extends EntityAbstractPiglin implements ICrossbowUser 
 		ignoresLoot = false;
 		if (worldObj.isRemote) {
 			chargeTicks = isChargingCrossbow() ? chargeTicks + 1 : 0;
+			offhandSwingTicks = Math.max(0, offhandSwingTicks - 1);
 		} else if (isEntityAlive() && (ticksExisted + getEntityId()) % PICKUP_INTERVAL == 0 && canPickUpLoot() && worldObj.getGameRules().getGameRuleBooleanValue("mobGriefing")) {
 			pickUpItems();
 		}
@@ -387,21 +409,26 @@ public class EntityPiglin extends EntityAbstractPiglin implements ICrossbowUser 
 	protected void updateAITasks() {
 		updateTimers();
 		EntityLivingBase oldTarget = getAttackTarget();
-		if (oldTarget != null && !oldTarget.isEntityAlive()) {
+		if (oldTarget != null && hasDied(oldTarget)) {
 			celebrate(oldTarget);
+		} else if (oldTarget != null && !oldTarget.isEntityAlive()) {
+			changeTarget(null);
 		}
-		if (isTimeToLookAround()) {
+		boolean looksAround = isTimeToLookAround();
+		if (looksAround) {
 			lookAround();
 		}
 		updateFears();
 		updateAdmiring();
 		if (isNearZombified()) {
 			changeTarget(null);
-		} else if ((ticksExisted + getEntityId()) % TARGET_INTERVAL == 0) {
+		} else if ((ticksExisted + getEntityId()) % TARGET_INTERVAL == 0 && (activity == Activity.IDLE || activity == Activity.CELEBRATE || activity == Activity.FIGHT)) {
 			changeTarget(isAdult() ? findTarget() : null);
 		}
 		if (activity == Activity.IDLE) {
-			startHunting();
+			if (looksAround) {
+				startHunting();
+			}
 			startRiding();
 		}
 		updateRiding();
@@ -458,14 +485,18 @@ public class EntityPiglin extends EntityAbstractPiglin implements ICrossbowUser 
 		zombified = null;
 		prey = null;
 		babyHoglin = null;
+		nearestPlayer = null;
 		playerWithoutGold = null;
 		playerWithLovedItem = null;
 		visibleHoglins = 0;
 		visiblePiglins = 0;
 		for (EntityLivingBase other : getVisibleEntities()) {
 			if (other instanceof EntityPlayer player) {
-				if (isAttackable(player) && !PiglinItems.isWearingGold(player)) {
-					playerWithoutGold = (EntityPlayer) getNearer(playerWithoutGold, player);
+				if (isAttackable(player)) {
+					nearestPlayer = (EntityPlayer) getNearer(nearestPlayer, player);
+					if (!PiglinItems.isWearingGold(player)) {
+						playerWithoutGold = (EntityPlayer) getNearer(playerWithoutGold, player);
+					}
 				}
 				if (PiglinItems.isLoved(player.getHeldItem())) {
 					playerWithLovedItem = (EntityPlayer) getNearer(playerWithLovedItem, player);
@@ -554,8 +585,8 @@ public class EntityPiglin extends EntityAbstractPiglin implements ICrossbowUser 
 	}
 
 	private EntityLivingBase findTarget() {
-		if (getAngryAt() != null) {
-			return getAngryAt();
+		if (getAngerTarget() != null) {
+			return getAngerTarget();
 		} else if (nemesis != null && isAttackable(nemesis)) {
 			return nemesis;
 		}
@@ -580,7 +611,11 @@ public class EntityPiglin extends EntityAbstractPiglin implements ICrossbowUser 
 		List<EntityPiglin> piglins = player.worldObj.getEntitiesWithinAABB(EntityPiglin.class, player.boundingBox.expand(SENSE_RANGE, SENSE_RANGE, SENSE_RANGE));
 		for (EntityPiglin piglin : piglins) {
 			if (piglin.activity == Activity.IDLE && (!onlyIfSeen || piglin.canEntityBeSeen(player))) {
-				piglin.setAngryAt(player);
+				if (hasUniversalAnger(player.worldObj)) {
+					piglin.setAngryAtNearestPlayer(player);
+				} else {
+					piglin.setAngryAt(player);
+				}
 			}
 		}
 	}
@@ -632,6 +667,11 @@ public class EntityPiglin extends EntityAbstractPiglin implements ICrossbowUser 
 		}
 	}
 
+	@Override
+	protected boolean canReach(EntityLivingBase target) {
+		return hasCrossbow() && getDistanceSqToEntity(target) < CROSSBOW_DISTANCE * CROSSBOW_DISTANCE && getEntitySenses().canSee(target) || super.canReach(target);
+	}
+
 	/* Hunting */
 
 	private void stopHunting() {
@@ -663,7 +703,9 @@ public class EntityPiglin extends EntityAbstractPiglin implements ICrossbowUser 
 		if (victim instanceof EntityHoglin && new Random(victim.getEntityId() * 0x9E3779B97F4A7C15L).nextFloat() < DANCE_CHANCE) {
 			setPiglinFlag(DANCING, true);
 		}
-		calmDown();
+		if (isForgiven(victim)) {
+			calmDown();
+		}
 		changeTarget(null);
 	}
 
@@ -726,7 +768,7 @@ public class EntityPiglin extends EntityAbstractPiglin implements ICrossbowUser 
 		} else if (PiglinItems.isCurrency(stack)) {
 			return !isHoldingLovedItem();
 		} else if (stack.getItem() == Items.gold_nugget) {
-			return addToInventory(stack, true) == 0;
+			return addToInventory(stack, true) < stack.stackSize;
 		} else if (PiglinItems.isFood(stack)) {
 			return eatCooldown == 0 && addToInventory(stack, true) < stack.stackSize;
 		} else if (PiglinItems.isLoved(stack)) {
@@ -757,6 +799,9 @@ public class EntityPiglin extends EntityAbstractPiglin implements ICrossbowUser 
 		}
 		if (PiglinItems.isLoved(taken)) {
 			timeToReachItem = 0;
+			if (item.func_145800_j/*getThrower*/() != null) {
+				awardDistraction(worldObj.getPlayerEntityByName(item.func_145800_j/*getThrower*/()));
+			}
 			admire(taken);
 		} else if (PiglinItems.isFood(taken) && eatCooldown == 0) {
 			eatCooldown = EAT_COOLDOWN;
@@ -765,55 +810,20 @@ public class EntityPiglin extends EntityAbstractPiglin implements ICrossbowUser 
 		}
 	}
 
-	private boolean isPreferred(ItemStack stack) {
-		return PiglinItems.isLoved(stack) || isAdult() && stack.getItem() instanceof ItemCrossbow;
+	private void awardDistraction(EntityPlayer player) {
+		if (player != null && isAdult() && !PiglinItems.isWearingGold(player)) {
+			AdvancementAPI.award(player, "distract_piglin");
+		}
 	}
 
-	private boolean isBetterEquipment(ItemStack stack) {
-		int slot = getArmorPosition(stack);
-		ItemStack current = getEquipmentInSlot(slot);
-		if (current == null) {
-			return true;
-		} else if (isPreferred(stack) != isPreferred(current)) {
-			return isPreferred(stack);
-		}
-		float difference;
-		if (slot == 0) {
-			difference = getWeaponDamage(stack) - getWeaponDamage(current);
-		} else if (stack.getItem() instanceof ItemArmor armor && current.getItem() instanceof ItemArmor currentArmor) {
-			difference = armor.damageReduceAmount - currentArmor.damageReduceAmount;
-		} else {
-			return false;
-		}
-		return difference > 0 || difference == 0 && stack.getItem() == current.getItem() && stack.isItemStackDamageable()
-				&& (stack.getItemDamage() < current.getItemDamage() || stack.isItemEnchanted() && !current.isItemEnchanted());
+	@Override
+	protected boolean isPreferred(ItemStack stack) {
+		return PiglinItems.isLoved(stack) || isPreferredWeapon(stack);
 	}
 
-	private static float getWeaponDamage(ItemStack stack) {
-		double damage = 0;
-		for (Object modifier : stack.getAttributeModifiers().get(SharedMonsterAttributes.attackDamage.getAttributeUnlocalizedName())) {
-			damage += ((AttributeModifier) modifier).getAmount();
-		}
-		return (float) damage + EnchantmentHelper.func_152377_a/*getDamageModifier*/(stack, EnumCreatureAttribute.UNDEFINED);
-	}
-
-	private boolean equipIfBetter(ItemStack stack) {
-		if (!isBetterEquipment(stack)) {
-			return false;
-		}
-		int slot = getArmorPosition(stack);
-		ItemStack current = getEquipmentInSlot(slot);
-		if (current != null && rand.nextFloat() - 0.1F < equipmentDropChances[slot]) {
-			entityDropItem(current, 0);
-		}
-		equip(slot, stack);
-		return true;
-	}
-
-	private void equip(int slot, ItemStack stack) {
-		setCurrentItemOrArmor(slot, stack);
-		equipmentDropChances[slot] = 2;
-		func_110163_bv/*enablePersistence*/();
+	@Override
+	protected boolean isPreferredWeapon(ItemStack stack) {
+		return isAdult() && (stack.getItem() instanceof ItemCrossbow || ModItems.GOLDEN_SPEAR.isEnabled() && stack.getItem() == ModItems.GOLDEN_SPEAR.get());
 	}
 
 	/**
@@ -852,6 +862,14 @@ public class EntityPiglin extends EntityAbstractPiglin implements ICrossbowUser 
 		}
 	}
 
+	/**
+	 * Unlike that of other monsters, its equipment doesn't give more.
+	 */
+	@Override
+	protected int getExperiencePoints(EntityPlayer player) {
+		return experienceValue;
+	}
+
 	private void dropInventory() {
 		for (int i = 0; i < inventory.length; i++) {
 			if (inventory[i] != null) {
@@ -865,7 +883,8 @@ public class EntityPiglin extends EntityAbstractPiglin implements ICrossbowUser 
 	 * @param player The one to throw it to, or null if it doesn't matter where it goes
 	 */
 	private void throwItem(ItemStack stack, EntityPlayer player) {
-		Vec3 target = player == null ? RandomPositionGenerator.findRandomTarget(this, 4, 2) : Vec3.createVectorHelper(player.posX, player.boundingBox.minY, player.posZ);
+		worldObj.setEntityState(this, OFFHAND_SWING_EVENT);
+		Vec3 target = player == null ? findLand(4, 2) : Vec3.createVectorHelper(player.posX, player.boundingBox.minY, player.posZ);
 		if (target == null) {
 			target = Vec3.createVectorHelper(posX, posY, posZ);
 		}
@@ -957,6 +976,7 @@ public class EntityPiglin extends EntityAbstractPiglin implements ICrossbowUser 
 			}
 			ItemStack taken = held.copy();
 			taken.stackSize = 1;
+			awardDistraction(player);
 			admire(taken);
 			getNavigator().clearPathEntity();
 			if (!player.capabilities.isCreativeMode && --held.stackSize <= 0) {
@@ -1087,10 +1107,7 @@ public class EntityPiglin extends EntityAbstractPiglin implements ICrossbowUser 
 			if (getDistanceSq(celebrateAt.posX + 0.5D, celebrateAt.posY, celebrateAt.posZ + 0.5D) > distance * distance) {
 				getNavigator().tryMoveToXYZ(celebrateAt.posX + 0.5D, celebrateAt.posY, celebrateAt.posZ + 0.5D, isDancing() ? IDLE_SPEED : 1);
 			} else if (rand.nextInt(3) == 0) {
-				Vec3 target = RandomPositionGenerator.findRandomTarget(EntityPiglin.this, 2, 1);
-				if (target != null) {
-					getNavigator().tryMoveToXYZ(target.xCoord, target.yCoord, target.zCoord, IDLE_SPEED);
-				}
+				stroll(2, 1);
 			}
 		}
 	}

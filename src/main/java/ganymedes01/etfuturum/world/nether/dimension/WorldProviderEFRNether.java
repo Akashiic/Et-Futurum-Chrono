@@ -1,58 +1,35 @@
 package ganymedes01.etfuturum.world.nether.dimension;
 
-import net.minecraft.entity.player.EntityPlayerMP;
-import net.minecraft.init.Blocks;
+import ganymedes01.etfuturum.configuration.configs.ConfigExperiments;
 import net.minecraft.world.WorldProviderHell;
+import net.minecraft.world.WorldServer;
 import net.minecraft.world.chunk.IChunkProvider;
 
+/**
+ * Everything that is not about the terrain is vanilla, many mods depend on that.
+ */
 public class WorldProviderEFRNether extends WorldProviderHell {
 	@Override
 	public void registerWorldChunkManager() {
-		this.worldChunkMgr = new NetherWorldChunkManager(worldObj);
-		this.isHellWorld = true;
-		this.hasNoSky = true;
-		this.dimensionId = -1;
+		super.registerWorldChunkManager();
+		//Clients get the biomes with the chunks, and don't know the seed. The world doesn't know yet if it is remote.
+		if (worldObj instanceof WorldServer) {
+			if (DimensionProviderEFRNether.hasGenerator()) {
+				worldChunkMgr = DimensionProviderEFRNether.createChunkManager(worldObj);
+			} else if (ConfigExperiments.netherDimensionProvider) {
+				worldChunkMgr = new NetherWorldChunkManager(worldObj);
+			}
+		}
 	}
 
 	@Override
 	public IChunkProvider createChunkGenerator() {
-		return new NetherChunkProvider(this.worldObj, this.worldObj.getSeed());
-	}
-
-	@Override
-	protected void generateLightBrightnessTable() {
-		float minBrightness = (float) (1.0F / 10000000.0F * Math.pow(75, 3.2F) + 0.002F);
-		for (int i = 0; i <= 15; i++) {
-			float f1 = 1F - (i * i) / (15F * 15F);
-			this.lightBrightnessTable[i] = ((1F - f1) / (f1 * 6F + 1F) * (1F - minBrightness) + minBrightness);
+		if (DimensionProviderEFRNether.hasGenerator()) {
+			return DimensionProviderEFRNether.createGenerator(worldObj);
 		}
-		System.arraycopy(this.lightBrightnessTable, 0, new float[16], 0, 16);
+		if (ConfigExperiments.netherDimensionProvider) {
+			return new NetherChunkProvider(worldObj, worldObj.getSeed());
+		}
+		return super.createChunkGenerator();
 	}
-
-	@Override
-	public boolean getWorldHasVoidParticles() {
-		return false;
-	}
-
-	@Override
-	public boolean canRespawnHere() {
-		return false;
-	}
-
-	@Override
-	public boolean canCoordinateBeSpawn(int x, int z) {
-		return this.worldObj.getTopBlock(x, z) != Blocks.bedrock && this.worldObj.getTopBlock(x, z) != Blocks.air;
-	}
-
-	@Override
-	public int getRespawnDimension(EntityPlayerMP player) {
-		return super.getRespawnDimension(player);
-
-	}
-
-	@Override
-	public int getActualHeight() {
-		return 128;
-	}
-
 }

@@ -2,16 +2,9 @@ package ganymedes01.etfuturum.entities;
 
 import ganymedes01.etfuturum.entities.ai.EntityAIMeleeAttack;
 import ganymedes01.etfuturum.lib.Reference;
-import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.IEntityLivingData;
 import net.minecraft.entity.SharedMonsterAttributes;
-import net.minecraft.entity.ai.EntityAILookIdle;
-import net.minecraft.entity.ai.EntityAIMoveTowardsRestriction;
-import net.minecraft.entity.ai.EntityAIWander;
-import net.minecraft.entity.ai.EntityAIWatchClosest;
-import net.minecraft.entity.ai.attributes.AttributeModifier;
-import net.minecraft.entity.ai.attributes.IAttributeInstance;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Items;
@@ -28,16 +21,18 @@ import java.util.List;
  */
 public class EntityPiglinBrute extends EntityAbstractPiglin {
 
-	/** Golden axes have more attack damage in newer versions. */
-	private static final AttributeModifier AXE_DAMAGE = new AttributeModifier("Piglin brute axe damage", 3, 0).setSaved(false);
-
+	private static final int SENSE_RANGE = 12;
 	private static final int HOME_DISTANCE = 5;
+	private static final int MAX_HOME_DISTANCE = 100;
+	private static final int GO_HOME_INTERVAL = 80;
+	private static final int HOME_STROLL_INTERVAL = 180;
 	private static final int TARGET_INTERVAL = 5;
 	private static final int PICKUP_INTERVAL = 20;
 	private static final float ANGRY_SOUND_CHANCE = 0.0125F;
 
 	private EntityLivingBase nemesis;
-	private EntityPlayer player;
+	private int nextWayHome;
+	private int nextHomeStroll;
 	private boolean ignoresLoot;
 
 	public EntityPiglinBrute(World world) {
@@ -46,11 +41,54 @@ public class EntityPiglinBrute extends EntityAbstractPiglin {
 		experienceValue = 20;
 		setCanPickUpLoot(true);
 		tasks.addTask(3, new EntityAIMeleeAttack(this, 1));
-		tasks.addTask(7, new EntityAIMoveTowardsRestriction(this, IDLE_SPEED));
-		tasks.addTask(8, new EntityAIWander(this, IDLE_SPEED));
-		tasks.addTask(9, new EntityAIWatchClosest(this, EntityPlayer.class, 8));
-		tasks.addTask(9, new EntityAIWatchClosest(this, EntityAbstractPiglin.class, 8));
-		tasks.addTask(10, new EntityAILookIdle(this));
+		addIdleTasks(7, 9).add(2, this::walkToOtherBrute).add(2, this::walkHome).add(2, this::strollAroundHome);
+	}
+
+	private boolean walkToOtherBrute() {
+		return walkTo(findNearestVisible(EntityPiglinBrute.class), 2);
+	}
+
+	private boolean isNearHome(int distance) {
+		ChunkCoordinates home = getHomePosition();
+		return hasHome() && getDistanceSq(home.posX + 0.5D, home.posY + 0.5D, home.posZ + 0.5D) < distance * distance;
+	}
+
+	private boolean walkHome() {
+		if (!isNearHome(MAX_HOME_DISTANCE)) {
+			return false;
+		}
+		if (ticksExisted > nextWayHome) {
+			nextWayHome = ticksExisted + GO_HOME_INTERVAL;
+			ChunkCoordinates home = getHomePosition();
+			walkTo(home.posX + 0.5D, home.posY, home.posZ + 0.5D, 2);
+		}
+		return true;
+	}
+
+	private boolean strollAroundHome() {
+		if (!isNearHome(HOME_DISTANCE)) {
+			return false;
+		}
+		if (ticksExisted > nextHomeStroll) {
+			nextHomeStroll = ticksExisted + HOME_STROLL_INTERVAL;
+			stroll(8, 6);
+		}
+		return true;
+	}
+
+	@Override
+	protected boolean canWalkAround() {
+		return getAttackTarget() == null;
+	}
+
+	@Override
+	protected boolean canLookAround() {
+		return getAttackTarget() == null;
+	}
+
+	@Override
+	protected double getSenseRange() {
+		return SENSE_RANGE;
 	}
 
 	@Override
@@ -59,6 +97,7 @@ public class EntityPiglinBrute extends EntityAbstractPiglin {
 		getEntityAttribute(SharedMonsterAttributes.maxHealth).setBaseValue(50);
 		getEntityAttribute(SharedMonsterAttributes.movementSpeed).setBaseValue(0.35D);
 		getEntityAttribute(SharedMonsterAttributes.attackDamage).setBaseValue(7);
+		getEntityAttribute(SharedMonsterAttributes.followRange).setBaseValue(SENSE_RANGE);
 	}
 
 	@Override
@@ -86,6 +125,7 @@ public class EntityPiglinBrute extends EntityAbstractPiglin {
 		if (!nbt.hasKey("CanPickUpLoot")) {
 			setCanPickUpLoot(true);
 		}
+		getEntityAttribute(SharedMonsterAttributes.followRange).setBaseValue(SENSE_RANGE);
 		int[] home = nbt.getIntArray("Home");
 		if (home.length == 3) {
 			setHomeArea(home[0], home[1], home[2], HOME_DISTANCE);
@@ -97,7 +137,6 @@ public class EntityPiglinBrute extends EntityAbstractPiglin {
 		data = super.onSpawnWithEgg(data);
 		setHomeArea(MathHelper.floor_double(posX), MathHelper.floor_double(boundingBox.minY), MathHelper.floor_double(posZ), HOME_DISTANCE);
 		addRandomArmor();
-		enchantEquipment();
 		return data;
 	}
 
@@ -109,20 +148,6 @@ public class EntityPiglinBrute extends EntityAbstractPiglin {
 	/* Fighting */
 
 	@Override
-	public boolean attackEntityAsMob(Entity target) {
-		if (getHeldItem() == null || getHeldItem().getItem() != Items.golden_axe) {
-			return super.attackEntityAsMob(target);
-		}
-		IAttributeInstance damage = getEntityAttribute(SharedMonsterAttributes.attackDamage);
-		damage.applyModifier(AXE_DAMAGE);
-		try {
-			return super.attackEntityAsMob(target);
-		} finally {
-			damage.removeModifier(AXE_DAMAGE);
-		}
-	}
-
-	@Override
 	protected void onHurtBy(EntityLivingBase attacker) {
 		if (!(attacker instanceof EntityAbstractPiglin)) {
 			retaliate(attacker);
@@ -130,10 +155,10 @@ public class EntityPiglinBrute extends EntityAbstractPiglin {
 	}
 
 	private EntityLivingBase findTarget() {
-		if (getAngryAt() != null) {
-			return getAngryAt();
-		} else if (player != null && isAttackable(player)) {
-			return player;
+		if (getAngerTarget() != null) {
+			return getAngerTarget();
+		} else if (getNearestPlayer() != null) {
+			return getNearestPlayer();
 		}
 		return nemesis != null && isAttackable(nemesis) ? nemesis : null;
 	}
@@ -142,12 +167,12 @@ public class EntityPiglinBrute extends EntityAbstractPiglin {
 	protected void updateAITasks() {
 		if (isTimeToLookAround()) {
 			nemesis = null;
-			player = null;
+			nearestPlayer = null;
 			for (EntityLivingBase other : getVisibleEntities()) {
 				if (!(other instanceof EntityPlayer seen)) {
 					nemesis = getNearer(nemesis, other);
 				} else if (isAttackable(seen)) {
-					player = (EntityPlayer) getNearer(player, seen);
+					nearestPlayer = (EntityPlayer) getNearer(nearestPlayer, seen);
 				}
 			}
 		}
@@ -177,7 +202,7 @@ public class EntityPiglinBrute extends EntityAbstractPiglin {
 		ignoresLoot = true;
 		super.onLivingUpdate();
 		ignoresLoot = false;
-		if (!worldObj.isRemote && isEntityAlive() && getHeldItem() == null && (ticksExisted + getEntityId()) % PICKUP_INTERVAL == 0 && canPickUpLoot()
+		if (!worldObj.isRemote && isEntityAlive() && (ticksExisted + getEntityId()) % PICKUP_INTERVAL == 0 && canPickUpLoot()
 				&& worldObj.getGameRules().getGameRuleBooleanValue("mobGriefing")) {
 			pickUpAxe();
 		}
@@ -189,11 +214,8 @@ public class EntityPiglinBrute extends EntityAbstractPiglin {
 	@SuppressWarnings("unchecked")
 	private void pickUpAxe() {
 		for (EntityItem item : (List<EntityItem>) worldObj.getEntitiesWithinAABB(EntityItem.class, boundingBox.expand(1, 0, 1))) {
-			if (item.isEntityAlive() && item.delayBeforeCanPickup <= 0 && item.getEntityItem() != null && item.getEntityItem().getItem() == Items.golden_axe) {
+			if (item.isEntityAlive() && item.delayBeforeCanPickup <= 0 && item.getEntityItem() != null && item.getEntityItem().getItem() == Items.golden_axe && equipIfBetter(item.getEntityItem())) {
 				onItemPickup(item, 1);
-				setCurrentItemOrArmor(0, item.getEntityItem());
-				equipmentDropChances[0] = 2;
-				func_110163_bv/*enablePersistence*/();
 				item.setDead();
 				return;
 			}

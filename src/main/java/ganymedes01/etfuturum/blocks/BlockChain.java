@@ -17,7 +17,7 @@ public class BlockChain extends BaseBlock {
 		super(Material.iron);
 		setUnlocalizedNameWithPrefix(name);
 		setBlockTextureName(textureName);
-		setResistance(6F);
+		setResistance(10F);
 		setHardness(5F);
 		setBlockSound(ModSounds.soundChain);
 	}

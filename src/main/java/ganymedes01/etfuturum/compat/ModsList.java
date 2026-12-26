@@ -49,6 +49,7 @@ public enum ModsList {
 	NEOSTATES("neostates"),
 	BELOW_CORE("akashicbellow"),
 	DASHBOARD("dashboard"),
+	DYNAMIC_SURROUNDINGS("dsurround"),
 
 	NOTFINE("notfine"),
 	NOT_ENOUGH_IDS("neid"),

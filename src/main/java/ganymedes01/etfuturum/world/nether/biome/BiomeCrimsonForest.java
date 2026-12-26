@@ -10,11 +10,11 @@ public class BiomeCrimsonForest extends NetherBiomeBase {
 	public BiomeCrimsonForest(int id) {
 		super(id, NetherForestDecorator.newCrimsonForestDecorator());
 		this.setColor(0xFA9418);
-		fogSkyColor = 0xAD0808;
+		fogSkyColor = 0x330303;
 		this.topBlock = ModBlocks.NYLIUM.get();
 		this.fillerBlock = Blocks.netherrack;
 
 		spawnableMonsterList.clear();
 		this.spawnableMonsterList.add(new SpawnListEntry(EntityPigZombie.class, 1, 2, 4));
 	}
-}
+}

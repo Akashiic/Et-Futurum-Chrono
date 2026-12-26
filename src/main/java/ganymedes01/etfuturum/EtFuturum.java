@@ -387,9 +387,7 @@ public class EtFuturum {
 			DynamicSoundsResourcePack.inject();
 		}
 
-		if (ConfigExperiments.netherDimensionProvider) {
-			NetherBiomeManager.init();
-		}
+		NetherBiomeManager.init();
 
 		GameRegistry.registerWorldGenerator(EtFuturumWorldGenerator.INSTANCE, 0);
 		GameRegistry.registerWorldGenerator(EtFuturumLateWorldGenerator.INSTANCE, Integer.MAX_VALUE);
@@ -692,9 +690,8 @@ public class EtFuturum {
 
 		CompatMisc.runModHooksLoadComplete();
 
-		if (ConfigExperiments.netherDimensionProvider && !ModsList.NETHERLICIOUS.isLoaded()) {
-			DimensionProviderEFRNether.init();
-		}
+		DimensionProviderEFRNether.loadComplete();
+		ModRecipes.loadComplete();
 
 		if (ConfigExperiments.endDimensionProvider) {
 			DimensionProviderEFREnd.init(); // Come back to
@@ -866,6 +863,7 @@ public class EtFuturum {
 	@EventHandler
 	public void serverAboutToStart(FMLServerAboutToStartEvent event) {
 		NetherliciousMigration.checkBeforeWorldLoads();
+		DimensionProviderEFRNether.serverAboutToStart();
 	}
 
 	@EventHandler
@@ -1604,6 +1602,9 @@ public class EtFuturum {
 					"entity.piglin.converted_to_zombified", "entity.piglin.death", "entity.piglin.hurt", "entity.piglin.jealous", "entity.piglin.retreat", "entity.piglin.step");
 			config.addModernSoundEvents("entity.piglin_brute.ambient", "entity.piglin_brute.angry", "entity.piglin_brute.converted_to_zombified", "entity.piglin_brute.death",
 					"entity.piglin_brute.hurt", "entity.piglin_brute.step");
+		}
+		if (ConfigEntities.enableModernZombifiedPiglins) {
+			config.addModernSoundEvents("entity.zombified_piglin.ambient", "entity.zombified_piglin.angry", "entity.zombified_piglin.death", "entity.zombified_piglin.hurt");
 		}
 		if (ConfigEntities.enableVindicators) {
 			config.addModernSoundEvents("entity.vindicator.ambient", "entity.vindicator.death", "entity.vindicator.hurt");

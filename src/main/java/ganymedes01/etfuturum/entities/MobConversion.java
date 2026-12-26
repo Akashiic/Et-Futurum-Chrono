@@ -66,7 +66,7 @@ public enum MobConversion {
 	/**
 	 * The new mob has the equipment, name, effects and age of the old one, but all of its health.
 	 *
-	 * @param sound Without the version
+	 * @param sound Without the version, or null if there is none
 	 * @return If it worked. A mod can forbid the new mob, then the old one stays and its time starts again.
 	 */
 	public static boolean convert(EntityLiving mob, EntityLiving newMob, String sound) {
@@ -112,7 +112,9 @@ public enum MobConversion {
 			if (rider != null) {
 				rider.mountEntity(newMob);
 			}
-			newMob.worldObj.playSoundAtEntity(newMob, Reference.MCAssetVer + ":" + sound, 2, 1 + (newMob.getRNG().nextFloat() - newMob.getRNG().nextFloat()) * 0.2F);
+			if (sound != null) {
+				newMob.worldObj.playSoundAtEntity(newMob, Reference.MCAssetVer + ":" + sound, 2, 1 + (newMob.getRNG().nextFloat() - newMob.getRNG().nextFloat()) * 0.2F);
+			}
 		}
 		return true;
 	}

@@ -5,10 +5,12 @@ import cpw.mods.fml.relauncher.SideOnly;
 import ganymedes01.etfuturum.EtFuturum;
 import ganymedes01.etfuturum.client.sound.ModSounds;
 import ganymedes01.etfuturum.configuration.configs.ConfigExperiments;
-import ganymedes01.etfuturum.world.generate.decorate.WorldGenNetherGrass;
-import ganymedes01.etfuturum.world.generate.decorate.WorldGenTwistingVines;
+import ganymedes01.etfuturum.core.utils.WoodVariant;
+import ganymedes01.etfuturum.world.generate.decorate.NyliumVegetation;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockMushroom;
+import net.minecraft.block.BlockSlab;
+import net.minecraft.block.BlockStairs;
 import net.minecraft.block.IGrowable;
 import net.minecraft.block.material.Material;
 import net.minecraft.client.renderer.texture.IIconRegister;
@@ -19,7 +21,6 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.util.IIcon;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
-import net.minecraft.world.gen.feature.WorldGenerator;
 import net.minecraftforge.common.EnumPlantType;
 import net.minecraftforge.common.IPlantable;
 import net.minecraftforge.common.util.ForgeDirection;
@@ -34,7 +35,6 @@ public class BlockNylium extends BaseSubtypesBlock implements IGrowable {
 	public BlockNylium() {
 		super(Material.rock, "crimson_nylium", "warped_nylium");
 		setHardness(0.4F);
-		setResistance(0.4F);
 		setNames("nylium");
 		setCreativeTab(EtFuturum.creativeTabBlocks);
 		setBlockSound(ModSounds.soundNylium);
@@ -44,10 +44,21 @@ public class BlockNylium extends BaseSubtypesBlock implements IGrowable {
 	@Override
 	public void updateTick(World world, int x, int y, int z, Random rand) {
 		super.updateTick(world, x, y, z, rand);
-		Block block = world.getBlock(x, y + 1, z);
-		if (block.isOpaqueCube() || block.getMaterial() == Material.snow || block.getMaterial() == Material.craftedSnow) {
-			world.setBlock(x, y, z, Blocks.netherrack, 0, 2);
+		if (isCovered(world, x, y + 1, z)) {
+			world.setBlock(x, y, z, Blocks.netherrack, 0, 3);
 		}
+	}
+
+	/**
+	 * @return If the block closes the whole top of the nylium below it
+	 */
+	private static boolean isCovered(World world, int x, int y, int z) {
+		Block block = world.getBlock(x, y, z);
+		if (block.isOpaqueCube() || block.getMaterial() == Material.snow || block.getMaterial() == Material.craftedSnow) {
+			return true;
+		}
+		int meta = world.getBlockMetadata(x, y, z);
+		return block instanceof BlockSlab && (meta & 8) == 0 || block instanceof BlockStairs && (meta & 4) == 0;
 	}
 
 	@Override
@@ -75,7 +86,7 @@ public class BlockNylium extends BaseSubtypesBlock implements IGrowable {
 
 	@Override
 	public boolean canSustainPlant(IBlockAccess world, int x, int y, int z, ForgeDirection direction, IPlantable plantable) {
-		return plantable.getPlantType(world, x, y, z) == EnumPlantType.Nether || plantable instanceof BlockMushroom;
+		return plantable != Blocks.nether_wart && plantable.getPlantType(world, x, y, z) == EnumPlantType.Nether || plantable instanceof BlockMushroom;
 	}
 
 	@Override
@@ -120,29 +131,37 @@ public class BlockNylium extends BaseSubtypesBlock implements IGrowable {
 	}
 
 	/**
-	 * Turns netherrack into the type of a random nylium block next to it.
+	 * Turns netherrack into the type of nylium next to it, or a random one if there are both.
 	 *
 	 * @return Whether there was any nylium
 	 */
 	public boolean spreadToNetherrack(World world, int x, int y, int z) {
-		if (world.getBlock(x, y + 1, z).isOpaqueCube()) {
+		Block above = world.getBlock(x, y + 1, z);
+		if (above.isOpaqueCube() || above.getMaterial().isLiquid() || above.getMaterial() == Material.leaves) {
 			return false;
 		}
-		int found = 0;
-		int meta = 0;
+		boolean crimson = false;
+		boolean warped = false;
 		for (int offX = -1; offX <= 1; offX++) {
 			for (int offY = -1; offY <= 1; offY++) {
 				for (int offZ = -1; offZ <= 1; offZ++) {
-					if (world.getBlock(x + offX, y + offY, z + offZ) == this && world.rand.nextInt(++found) == 0) {
-						meta = world.getBlockMetadata(x + offX, y + offY, z + offZ);
+					if (world.getBlock(x + offX, y + offY, z + offZ) == this) {
+						if (world.getBlockMetadata(x + offX, y + offY, z + offZ) == 0) {
+							crimson = true;
+						} else {
+							warped = true;
+						}
 					}
 				}
 			}
 		}
-		if (found > 0 && !world.isRemote) {
-			world.setBlock(x, y, z, this, meta, 3);
+		if (!crimson && !warped) {
+			return false;
 		}
-		return found > 0;
+		if (!world.isRemote) {
+			world.setBlock(x, y, z, this, crimson && (!warped || world.rand.nextBoolean()) ? 0 : 1, 3);
+		}
+		return true;
 	}
 
 	/**
@@ -150,10 +169,7 @@ public class BlockNylium extends BaseSubtypesBlock implements IGrowable {
 	 */
 	@Override
 	public boolean func_149851_a(World world, int x, int y, int z, boolean isClient) {
-		if (!world.isAirBlock(x, y + 1, z) || (world.getBlockMetadata(x, y, z) == 0 && !ConfigExperiments.enableCrimsonBlocks)) {
-			return false;
-		}
-		return world.getBlockMetadata(x, y, z) != 1 || ConfigExperiments.enableWarpedBlocks;
+		return world.isAirBlock(x, y + 1, z) && (world.getBlockMetadata(x, y, z) == 0 ? WoodVariant.CRIMSON : WoodVariant.WARPED).isEnabled();
 	}
 
 	/**
@@ -164,22 +180,11 @@ public class BlockNylium extends BaseSubtypesBlock implements IGrowable {
 		return true;
 	}
 
-	private final WorldGenerator crimsonGrass = new WorldGenNetherGrass(true);
-	private final WorldGenerator warpedGrass = new WorldGenNetherGrass(false);
-	private final WorldGenerator twistingVines = new WorldGenTwistingVines(3, 1, 2);
-
 	/**
 	 * MCP name: {@code fertilize}
 	 */
 	@Override
 	public void func_149853_b(World world, Random rand, int x, int y, int z) {
-		if (world.getBlockMetadata(x, y, z) == 0) {
-			crimsonGrass.generate(world, rand, x, y + 1, z);
-		} else {
-			warpedGrass.generate(world, rand, x, y + 1, z);
-			if (rand.nextInt(8) == 0) {
-				twistingVines.generate(world, rand, x, y + 1, z);
-			}
-		}
+		NyliumVegetation.grow(world, rand, x, y + 1, z, world.getBlockMetadata(x, y, z) == 0);
 	}
 }
