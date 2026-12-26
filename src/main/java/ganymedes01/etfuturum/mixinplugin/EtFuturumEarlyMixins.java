@@ -71,6 +71,13 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 		CompatLwjgl3ify.doLwjgl3ifyCompat();
 	}
 
+	/**
+	 * Without loading a class, that would be too early.
+	 */
+	private static boolean isCraftBukkit() {
+		return Launch.classLoader.getResource("org/bukkit/craftbukkit/v1_7_R4/CraftTravelAgent.class") != null;
+	}
+
 	@Override
 	public String getMixinConfig() {
 		return "mixins." + MOD_ID + ".early.json";
@@ -386,6 +393,13 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 
 		if (ConfigBlocksItems.enableShield || ConfigBlocksItems.enableBundles) {
 			mixins.add("itemuse.MixinEntityPlayer");
+		}
+
+		if (ConfigMechanics.enableModernPortals) {
+			mixins.add("portal.MixinBlockPortal");
+			mixins.add("portal.MixinEntity");
+			mixins.add("portal.MixinEntityPlayerMP");
+			mixins.add(isCraftBukkit() ? "portal.MixinTeleporter_CraftBukkit" : "portal.MixinTeleporter");
 		}
 
 		if (ConfigFunctions.enableModernGameRules) {
