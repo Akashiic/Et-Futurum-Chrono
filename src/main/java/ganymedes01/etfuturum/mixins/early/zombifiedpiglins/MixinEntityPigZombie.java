@@ -1,6 +1,5 @@
 package ganymedes01.etfuturum.mixins.early.zombifiedpiglins;
 
-import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.ducks.IZombifiedPiglin;
 import ganymedes01.etfuturum.entities.PiglinItems;
 import ganymedes01.etfuturum.entities.ZombifiedPiglinMind;
@@ -210,8 +209,8 @@ public abstract class MixinEntityPigZombie extends EntityZombie implements IZomb
 
 	@Inject(method = "getCanSpawnHere", at = @At("RETURN"), cancellable = true)
 	private void avoidNetherWart(CallbackInfoReturnable<Boolean> cir) {
-		if (cir.getReturnValueZ() && etfuturum$mind != null && ModBlocks.NETHER_WART.isEnabled()
-				&& worldObj.getBlock(MathHelper.floor_double(posX), MathHelper.floor_double(boundingBox.minY) - 1, MathHelper.floor_double(posZ)) == ModBlocks.NETHER_WART.get()) {
+		if (cir.getReturnValueZ() && etfuturum$mind != null
+				&& PiglinItems.isNetherWartBlock(worldObj, MathHelper.floor_double(posX), MathHelper.floor_double(boundingBox.minY) - 1, MathHelper.floor_double(posZ))) {
 			cir.setReturnValue(false);
 		}
 	}

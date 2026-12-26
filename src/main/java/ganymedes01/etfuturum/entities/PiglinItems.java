@@ -229,6 +229,13 @@ public final class PiglinItems {
 		return false;
 	}
 
+	/**
+	 * @return If none of them spawn on it. The warped one is the same block with other metadata, and does not matter.
+	 */
+	public static boolean isNetherWartBlock(World world, int x, int y, int z) {
+		return ModBlocks.NETHER_WART.isEnabled() && world.getBlock(x, y, z) == ModBlocks.NETHER_WART.get() && world.getBlockMetadata(x, y, z) == 0;
+	}
+
 	public static boolean isRepellent(World world, int x, int y, int z) {
 		Block block = world.getBlock(x, y, z);
 		if (block == Blocks.air || block == Blocks.netherrack) {

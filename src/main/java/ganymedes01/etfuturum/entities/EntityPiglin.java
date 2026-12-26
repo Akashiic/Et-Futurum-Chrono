@@ -2,7 +2,6 @@ package ganymedes01.etfuturum.entities;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
-import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.ModItems;
 import ganymedes01.etfuturum.api.AdvancementAPI;
 import ganymedes01.etfuturum.entities.ai.EntityAICrossbowFight;
@@ -349,7 +348,7 @@ public class EntityPiglin extends EntityAbstractPiglin implements ICrossbowUser 
 		int x = MathHelper.floor_double(posX);
 		int y = MathHelper.floor_double(boundingBox.minY);
 		int z = MathHelper.floor_double(posZ);
-		return worldObj.getBlock(x, y - 1, z) != ModBlocks.NETHER_WART.get() && worldObj.difficultySetting != EnumDifficulty.PEACEFUL
+		return !PiglinItems.isNetherWartBlock(worldObj, x, y - 1, z) && worldObj.difficultySetting != EnumDifficulty.PEACEFUL
 				&& worldObj.checkNoEntityCollision(boundingBox) && worldObj.getCollidingBoundingBoxes(this, boundingBox).isEmpty() && !worldObj.isAnyLiquid(boundingBox);
 	}
 
