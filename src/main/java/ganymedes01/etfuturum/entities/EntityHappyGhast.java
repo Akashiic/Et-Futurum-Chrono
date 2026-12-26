@@ -263,7 +263,7 @@ public class EntityHappyGhast extends EntityAnimal implements SeatedMount {
 		return entity.ridingEntity == this || entity.ridingEntity instanceof EntityMobSeat seat && seat.getMount() == this;
 	}
 
-	private void addRider(EntityPlayer player) {
+	public void addRider(EntityPlayer player) {
 		if (riddenByEntity == null) {
 			playSound(getSound("harness_goggles_down"), 1, 1);
 			player.mountEntity(this);

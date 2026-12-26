@@ -17,6 +17,12 @@ public interface IHoglin {
 	byte ATTACK_EVENT = 4;
 	int ATTACK_ANIMATION_DURATION = 10;
 	float BABY_CHANCE = 0.2F;
+	float WIDTH = 1.3964844F;
+	float HEIGHT = 1.4F;
+	float BABY_WIDTH = 0.75F;
+	float BABY_HEIGHT = 0.85F;
+	/** How long they are after someone who has hurt them. */
+	int RETALIATION_TIME = 200;
 	double ATTACK_DAMAGE = 6;
 	double BABY_ATTACK_DAMAGE = 0.5D;
 
