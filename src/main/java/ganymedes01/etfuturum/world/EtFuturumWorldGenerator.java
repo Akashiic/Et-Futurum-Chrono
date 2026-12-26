@@ -3,6 +3,7 @@ package ganymedes01.etfuturum.world;
 import com.google.common.collect.Lists;
 import cpw.mods.fml.common.IWorldGenerator;
 import ganymedes01.etfuturum.ModBlocks;
+import ganymedes01.etfuturum.api.NetherAPI;
 import ganymedes01.etfuturum.blocks.BlockChorusFlower;
 import ganymedes01.etfuturum.command.CommandLocate;
 import ganymedes01.etfuturum.command.LocateTarget;
@@ -556,7 +557,7 @@ public class EtFuturumWorldGenerator implements IWorldGenerator {
 			}
 		}
 
-		if (world.provider instanceof WorldProviderHell) {
+		if (world.provider instanceof WorldProviderHell && !NetherAPI.isGenerated(world)) {
 			if (ModBlocks.MAGMA.isEnabled()) {
 				this.generateOre(magmaGen, world, rand, chunkX, chunkZ, 4, 23, 37);
 			}

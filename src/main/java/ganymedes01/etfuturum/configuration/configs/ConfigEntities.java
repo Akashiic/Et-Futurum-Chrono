@@ -125,7 +125,7 @@ public class ConfigEntities extends ConfigBase {
 	@Override
 	protected void syncConfigOptions() {
 		enableHoglins = getBoolean("enableHoglins", catHostile, true, "Also enables zoglins, which hoglins turn into outside of the Nether. Hoglins attack players and drop porkchops and leather. They stay away from warped fungi, Nether portals and respawn anchors, and are bred with crimson fungus.");
-		hoglinSpawnWeight = getInt("hoglinSpawnWeight", catHostile, 9, 0, 1000, "How often hoglins spawn in crimson forests, compared to the other monsters there. That is the one of this mod (see netherDimensionProvider in experiments.cfg), and any other Nether biome that has \"crimson forest\" in its name. 0 = they don't spawn there.");
+		hoglinSpawnWeight = getInt("hoglinSpawnWeight", catHostile, 9, 0, 1000, "How often hoglins spawn in crimson forests, compared to the other monsters there. That is the one of this mod (see enableNewNether in world.cfg), and any other Nether biome that has \"crimson forest\" in its name. 0 = they don't spawn there.");
 		hoglinWastesSpawnWeight = getInt("hoglinWastesSpawnWeight", catHostile, 3, 0, 1000, "How often hoglins spawn in the normal Nether if there are no crimson forests. For comparison, zombie pigmen have 100 and ghasts have 50. 0 = they don't spawn there, use that if the Nether is too dangerous with them.");
 		enablePiglins = getBoolean("enablePiglins", catHostile, true, "Also enables piglin brutes, which only come from spawn eggs, spawners and commands. Piglins attack players who don't wear gold armor or who take their gold, give items for gold ingots, hunt hoglins and are afraid of soul fire. Outside of the Nether, they turn into zombie pigmen. They only fight with swords if crossbows are disabled.");
 		piglinSpawnWeight = getInt("piglinSpawnWeight", catHostile, 5, 0, 1000, "How often piglins spawn in crimson forests, compared to the other monsters there. Which biomes those are is explained at hoglinSpawnWeight. 0 = they don't spawn there.");
@@ -165,7 +165,7 @@ public class ConfigEntities extends ConfigBase {
 
 		enableWanderingTraders = getBoolean("enableWanderingTraders", catPassive, true, "Now and then they come to a player with two llamas, stay for two days, and trade things from far away. Use the gamerule doTraderSpawning to turn that off for a world.");
 
-		enableStriders = getBoolean("enableStriders", catPassive, true, "Also enables the warped fungus on a stick. Striders walk on the lava of the Nether, and can be ridden with a saddle. They eat warped fungus, so enableWarpedBlocks in experiments.cfg has to be enabled as well for that.");
+		enableStriders = getBoolean("enableStriders", catPassive, true, "Also enables the warped fungus on a stick. Striders walk on the lava of the Nether, and can be ridden with a saddle. They eat warped fungus, so enableWarpedBlocks in blocksitems.cfg has to be enabled as well for that.");
 		striderSpawnWeight = getInt("striderSpawnWeight", catPassive, 60, 0, 1000, "How often striders spawn on the lava of Nether biomes, compared to other animals there. There are never more of them than of the animals in other dimensions. 0 = they don't spawn by themselves.");
 
 		//neutral
