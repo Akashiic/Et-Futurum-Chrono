@@ -1593,6 +1593,9 @@ public class EtFuturum {
 			config.addModernSoundEvents("entity.piglin_brute.ambient", "entity.piglin_brute.angry", "entity.piglin_brute.converted_to_zombified", "entity.piglin_brute.death",
 					"entity.piglin_brute.hurt", "entity.piglin_brute.step");
 		}
+		if (ConfigEntities.enableModernZombifiedPiglins) {
+			config.addModernSoundEvents("entity.zombified_piglin.ambient", "entity.zombified_piglin.angry", "entity.zombified_piglin.death", "entity.zombified_piglin.hurt");
+		}
 		if (ConfigEntities.enableVindicators) {
 			config.addModernSoundEvents("entity.vindicator.ambient", "entity.vindicator.death", "entity.vindicator.hurt");
 		}

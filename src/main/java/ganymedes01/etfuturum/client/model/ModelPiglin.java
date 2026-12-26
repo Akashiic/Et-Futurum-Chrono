@@ -1,9 +1,11 @@
 package ganymedes01.etfuturum.client.model;
 
 import ganymedes01.etfuturum.client.animation.AnimatedPart;
+import ganymedes01.etfuturum.ducks.IZombifiedPiglin;
 import ganymedes01.etfuturum.entities.EntityAbstractPiglin;
 import ganymedes01.etfuturum.entities.EntityPiglin;
 import net.minecraft.client.model.ModelBiped;
+import net.minecraft.client.model.ModelRenderer;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.SharedMonsterAttributes;
@@ -21,7 +23,7 @@ public class ModelPiglin extends ModelBiped {
 	private static final float BABY_EAR_ANGLE = 5 * RADIANS;
 	private static final float ADULT_EAR_ANGLE = 30 * RADIANS;
 
-	/** Angry zombie pigmen are faster, and that is all that clients know about their anger. */
+	/** Without the behavior of newer versions, angry zombie pigmen are faster, and that is all that clients know about their anger. */
 	private static final UUID PIGMAN_ANGER = UUID.fromString("49455A49-7EC5-45BA-B886-3B90B23A1718");
 
 	private final boolean isBaby;
@@ -158,7 +160,7 @@ public class ModelPiglin extends ModelBiped {
 			pose(piglin, age);
 		} else {
 			punch();
-			boolean isAngry = entity instanceof EntityLivingBase living && living.getEntityAttribute(SharedMonsterAttributes.movementSpeed).getModifier(PIGMAN_ANGER) != null;
+			boolean isAngry = entity instanceof IZombifiedPiglin zombified && zombified.etfuturum$isAggressive() || entity instanceof EntityLivingBase living && living.getEntityAttribute(SharedMonsterAttributes.movementSpeed).getModifier(PIGMAN_ANGER) != null;
 			WeaponPose.stretchOut(bipedRightArm, bipedLeftArm, isBaby && hasWeapon ? 0 : isAngry ? -PI / 1.5F : -PI / 2.25F, onGround);
 			WeaponPose.bob(bipedRightArm, bipedLeftArm, age);
 		}
@@ -201,6 +203,9 @@ public class ModelPiglin extends ModelBiped {
 			return;
 		}
 		punch();
+		if (piglin instanceof EntityPiglin thrower && onGround <= 0) {
+			punch(bipedLeftArm, bipedRightArm, thrower.getOffhandSwing(partialTicks), -1);
+		}
 		WeaponPose.bob(bipedRightArm, bipedLeftArm, age);
 		switch (pose) {
 			case ATTACKING_WITH_MELEE_WEAPON -> bipedRightArm.rotateAngleX = -1.8F;
@@ -233,26 +238,32 @@ public class ModelPiglin extends ModelBiped {
 		bipedBody.rotationPointY += beat * 0.35F;
 	}
 
+	private void punch() {
+		punch(bipedRightArm, bipedLeftArm, onGround, 1);
+	}
+
 	/**
 	 * The normal hit, with the whole upper body.
+	 *
+	 * @param side -1 if it is mirrored
 	 */
-	private void punch() {
-		if (onGround <= 0) {
+	private void punch(ModelRenderer hand, ModelRenderer otherHand, float progress, int side) {
+		if (progress <= 0) {
 			return;
 		}
-		float turn = MathHelper.sin(MathHelper.sqrt_float(onGround) * PI * 2) * 0.2F;
+		float turn = MathHelper.sin(MathHelper.sqrt_float(progress) * PI * 2) * 0.2F * side;
 		bipedBody.rotateAngleY = turn;
 		bipedRightArm.rotationPointX = -MathHelper.cos(turn) * armRadius;
 		bipedRightArm.rotationPointZ = MathHelper.sin(turn) * armRadius;
 		bipedLeftArm.rotationPointX = -bipedRightArm.rotationPointX;
 		bipedLeftArm.rotationPointZ = -bipedRightArm.rotationPointZ;
-		float rest = (1 - onGround) * (1 - onGround);
+		float rest = (1 - progress) * (1 - progress);
 		float hit = MathHelper.sin((1 - rest * rest) * PI);
-		float reach = MathHelper.sin(onGround * PI) * (0.7F - bipedHead.rotateAngleX) * 0.75F;
-		bipedRightArm.rotateAngleX -= hit * 1.2F + reach;
-		bipedRightArm.rotateAngleY = turn * 3;
-		bipedRightArm.rotateAngleZ = -MathHelper.sin(onGround * PI) * 0.4F;
-		bipedLeftArm.rotateAngleY = turn;
-		bipedLeftArm.rotateAngleX += turn;
+		float reach = MathHelper.sin(progress * PI) * (0.7F - bipedHead.rotateAngleX) * 0.75F;
+		hand.rotateAngleX -= hit * 1.2F + reach;
+		hand.rotateAngleY = turn * 3;
+		hand.rotateAngleZ = -MathHelper.sin(progress * PI) * 0.4F * side;
+		otherHand.rotateAngleY = turn;
+		otherHand.rotateAngleX += turn * side;
 	}
 }
