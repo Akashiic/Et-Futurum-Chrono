@@ -14,6 +14,7 @@ import cpw.mods.fml.common.event.FMLMissingMappingsEvent;
 import cpw.mods.fml.common.event.FMLPostInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 import cpw.mods.fml.common.event.FMLServerAboutToStartEvent;
+import cpw.mods.fml.common.event.FMLServerStartedEvent;
 import cpw.mods.fml.common.event.FMLServerStartingEvent;
 import cpw.mods.fml.common.event.FMLServerStoppedEvent;
 import cpw.mods.fml.common.network.NetworkRegistry;
@@ -160,6 +161,7 @@ import ganymedes01.etfuturum.world.SurvivalSources;
 import ganymedes01.etfuturum.world.end.dimension.DimensionProviderEFREnd;
 import ganymedes01.etfuturum.world.nether.biome.utils.NetherBiomeManager;
 import ganymedes01.etfuturum.world.nether.dimension.DimensionProviderEFRNether;
+import ganymedes01.etfuturum.world.nether.spawn.NetherSpawnLists;
 import ganymedes01.etfuturum.world.structure.OceanMonument;
 import makamys.mclib.core.MCLib;
 import makamys.mclib.core.MCLibModules;
@@ -688,6 +690,7 @@ public class EtFuturum {
 		CompatMisc.runModHooksLoadComplete();
 
 		DimensionProviderEFRNether.loadComplete();
+		NetherSpawnLists.loadComplete();
 		ModRecipes.loadComplete();
 
 		if (ConfigExperiments.endDimensionProvider) {
@@ -870,6 +873,11 @@ public class EtFuturum {
 		if (CommandLocate.hasTargets()) {
 			event.registerServerCommand(new CommandLocate());
 		}
+	}
+
+	@EventHandler
+	public void serverStarted(FMLServerStartedEvent event) {
+		NetherSpawnLists.serverStarted();
 	}
 
 	@EventHandler

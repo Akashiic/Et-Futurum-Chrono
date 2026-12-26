@@ -9,7 +9,7 @@ public class Logger {
 	 * Taken from Village Names with permission from AstroTibs
 	 */
 	public static void log(Level logLevel, Object object) {
-		FMLLog.log(Reference.MOD_NAME, logLevel, String.valueOf(object));
+		FMLLog.log(Reference.MOD_NAME, logLevel, "%s", object);
 	}
 
 	public static void all(Object object) {

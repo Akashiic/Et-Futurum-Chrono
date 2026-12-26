@@ -1,8 +1,6 @@
 package ganymedes01.etfuturum.world.nether.biome;
 
 import ganymedes01.etfuturum.world.nether.biome.decorator.NetherBiomeDecorator;
-import net.minecraft.entity.Entity;
-import net.minecraft.entity.EnumCreatureType;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraftforge.common.BiomeDictionary;
@@ -24,11 +22,11 @@ public class NetherBiomeBase extends BiomeGenBase {
 
 		BiomeDictionary.registerBiomeType(this, BiomeDictionary.Type.NETHER);
 
+		//Filled by NetherSpawnLists
 		this.spawnableMonsterList.clear();
 		this.spawnableCreatureList.clear();
 		this.spawnableWaterCreatureList.clear();
 		this.spawnableCaveCreatureList.clear();
-		this.spawnableMonsterList.addAll(BiomeGenBase.hell.getSpawnableList(EnumCreatureType.monster));
 	}
 
 	public void populate(World world, Random rand, int x, int z) {
@@ -43,9 +41,5 @@ public class NetherBiomeBase extends BiomeGenBase {
 	@Override
 	public int getSkyColorByTemp(float par1) {
 		return this.fogSkyColor;
-	}
-
-	protected void removeMonster(Class<? extends Entity> entity) {
-		spawnableMonsterList.removeIf(entry -> entry.entityClass == entity);
 	}
 }
