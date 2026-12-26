@@ -62,6 +62,7 @@ import ganymedes01.etfuturum.core.handlers.UndeadHorseHandler;
 import ganymedes01.etfuturum.core.handlers.WolfArmorHandler;
 import ganymedes01.etfuturum.core.handlers.WorldEventHandler;
 import ganymedes01.etfuturum.core.handlers.VillagerEventHandler;
+import ganymedes01.etfuturum.core.handlers.ZombifiedPiglinEventHandler;
 import ganymedes01.etfuturum.core.utils.Logger;
 import ganymedes01.etfuturum.core.utils.Utils;
 
@@ -369,7 +370,9 @@ public class CommonProxy implements IGuiHandler {
 
 		if (ConfigEntities.enablePiglins) {
 			MinecraftForge.EVENT_BUS.register(PiglinEventHandler.INSTANCE);
+			FMLCommonHandler.instance().bus().register(PiglinEventHandler.INSTANCE);
 		}
+		MinecraftForge.EVENT_BUS.register(ZombifiedPiglinEventHandler.INSTANCE);
 
 		MinecraftForge.EVENT_BUS.register(SurvivalSources.INSTANCE);
 

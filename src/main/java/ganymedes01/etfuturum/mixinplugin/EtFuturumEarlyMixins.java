@@ -229,6 +229,11 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("skeletons.MixinEntitySkeleton");
 		}
 
+		if (ConfigEntities.enableModernZombifiedPiglins) {
+			mixins.add("zombifiedpiglins.MixinEntityPigZombie");
+			mixins.add("zombifiedpiglins.MixinBlockPortal");
+		}
+
 		if (ConfigBlocksItems.enableCartographyTable) {
 			mixins.add("cartography.MixinMapData");
 			mixins.add("cartography.MixinItemMap");

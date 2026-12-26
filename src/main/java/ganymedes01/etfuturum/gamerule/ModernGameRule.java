@@ -27,7 +27,9 @@ public enum ModernGameRule {
 	VINES_SPREAD("doVinesSpread", "true"),
 	WATER_SOURCES("waterSourceConversion", "true"),
 	LAVA_SOURCES("lavaSourceConversion", "false"),
-	SNOW_HEIGHT("snowAccumulationHeight", "1");
+	SNOW_HEIGHT("snowAccumulationHeight", "1"),
+	UNIVERSAL_ANGER("universalAnger", "false"),
+	FORGIVE_DEAD_PLAYERS("forgiveDeadPlayers", "true");
 
 	public final String ruleName;
 	private final String defaultValue;
