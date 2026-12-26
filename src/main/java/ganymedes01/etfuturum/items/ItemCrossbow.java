@@ -95,10 +95,12 @@ public class ItemCrossbow extends BaseItem {
 	}
 
 	/**
-	 * For mobs, which do not need any.
+	 * For mobs, which do not need any. What is already in it stays there, so they shoot the fireworks of a crossbow that someone else has loaded.
 	 */
 	public static void loadArrow(ItemStack crossbow) {
-		load(crossbow, new ItemStack(Items.arrow));
+		if (!isCharged(crossbow)) {
+			load(crossbow, new ItemStack(Items.arrow));
+		}
 	}
 
 	public static void load(ItemStack crossbow, ItemStack ammo) {
@@ -197,7 +199,7 @@ public class ItemCrossbow extends BaseItem {
 		if (quickCharge == 0 && ticks == MathHelper.ceiling_float_int(chargeTicks * MIDDLE_SOUND)) {
 			playSound(user, "loading_middle", 0.5F, 1);
 		}
-		if (ticks == chargeTicks) {
+		if (ticks == chargeTicks && !isCharged(stack)) {
 			playSound(user, "loading_end", 1, 1 / (user.getRNG().nextFloat() * 0.5F + 1) + 0.2F);
 		}
 	}
@@ -236,7 +238,8 @@ public class ItemCrossbow extends BaseItem {
 	public static void shootAt(EntityLiving shooter, ItemStack crossbow, EntityLivingBase target, float speed) {
 		double x = target.posX - shooter.posX;
 		double z = target.posZ - shooter.posZ;
-		double y = target.boundingBox.minY + target.height / 3 - (shooter.posY + shooter.getEyeHeight() - 0.1D) + MathHelper.sqrt_double(x * x + z * z) * 0.2D;
+		double start = shooter.posY + shooter.getEyeHeight() - (hasFirework(getProjectiles(crossbow)) ? 0.15D : 0.1D);
+		double y = target.boundingBox.minY + target.height / 3 - start + MathHelper.sqrt_double(x * x + z * z) * 0.2D;
 		shoot(shooter, crossbow, Vec3.createVectorHelper(x, y, z).normalize(), speed, 14 - shooter.worldObj.difficultySetting.getDifficultyId() * 4);
 		if (crossbow.stackSize <= 0 && shooter.getHeldItem() == crossbow) {
 			shooter.setCurrentItemOrArmor(0, null);
