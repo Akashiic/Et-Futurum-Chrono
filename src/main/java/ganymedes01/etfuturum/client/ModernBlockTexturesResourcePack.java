@@ -31,6 +31,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -70,6 +71,8 @@ public class ModernBlockTexturesResourcePack implements IResourcePack {
 	private static final byte[] JOINED_FRAMES_ANIMATION = "{\"animation\": {}}".getBytes(StandardCharsets.UTF_8);
 
 	private final Map<String, List<Layer>> overrides;
+	/** What this thread is opening. Packs of other mods can look for the new textures among the old ones, which leads back here. */
+	private final ThreadLocal<Set<String>> opening = ThreadLocal.withInitial(HashSet::new);
 	private boolean modernJarFailed;
 
 	private ModernBlockTexturesResourcePack(Map<String, List<Layer>> overrides) {
@@ -210,11 +213,15 @@ public class ModernBlockTexturesResourcePack implements IResourcePack {
 	 * Opens a texture, or its .mcmeta, of the newer version.
 	 */
 	private InputStream openModern(String name) throws IOException {
-		if (isHiddenByOldTexture(name)) {
+		if (isHiddenByOldTexture(name) || !opening.get().add(name)) {
 			return openModernJar(name);
 		}
-		ResourceLocation resLoc = new ResourceLocation("minecraft_" + Reference.MODERN_TEXTURES_VERSION, TEXTURES_FOLDER + name);
-		return Minecraft.getMinecraft().getResourceManager().getResource(resLoc).getInputStream();
+		try {
+			ResourceLocation resLoc = new ResourceLocation("minecraft_" + Reference.MODERN_TEXTURES_VERSION, TEXTURES_FOLDER + name);
+			return Minecraft.getMinecraft().getResourceManager().getResource(resLoc).getInputStream();
+		} finally {
+			opening.get().remove(name);
+		}
 	}
 
 	/**

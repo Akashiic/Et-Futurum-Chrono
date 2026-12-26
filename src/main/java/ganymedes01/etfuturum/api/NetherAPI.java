@@ -1,12 +1,15 @@
 package ganymedes01.etfuturum.api;
 
+import ganymedes01.etfuturum.entities.LavaSpawner;
 import ganymedes01.etfuturum.world.nether.biome.utils.NetherBiomeManager;
 import ganymedes01.etfuturum.world.nether.dimension.DimensionProviderEFRNether;
 import net.minecraft.world.World;
+import net.minecraft.world.WorldServer;
 import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraft.world.biome.WorldChunkManager;
 import net.minecraft.world.gen.ChunkProviderHell;
 
+import java.util.Random;
 import java.util.function.Function;
 
 /**
@@ -18,7 +21,7 @@ public final class NetherAPI {
 	/**
 	 * Goes up when something is added.
 	 */
-	public static final int VERSION = 1;
+	public static final int VERSION = 2;
 
 	public static final String NETHER_WASTES = "nether_wastes";
 	public static final String CRIMSON_FOREST = "crimson_forest";
@@ -72,5 +75,16 @@ public final class NetherAPI {
 			case BASALT_DELTAS -> NetherBiomeManager.basaltDeltas;
 			default -> throw new IllegalArgumentException("Unknown Nether biome: " + name);
 		};
+	}
+
+	/**
+	 * Puts the striders on the lava of a new chunk. Has to be called once for each chunk, when it has all of its blocks. Loads no other chunks.
+	 *
+	 * @param rand The one of the chunk
+	 * @return How many striders there are now, without the babies on their backs
+	 * @since 2
+	 */
+	public static int spawnInNewChunk(WorldServer world, int chunkX, int chunkZ, Random rand) {
+		return LavaSpawner.spawnInNewChunk(world, chunkX, chunkZ, rand);
 	}
 }
