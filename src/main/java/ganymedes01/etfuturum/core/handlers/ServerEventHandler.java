@@ -51,6 +51,7 @@ import ganymedes01.etfuturum.configuration.configs.ConfigTweaks;
 import ganymedes01.etfuturum.configuration.configs.ConfigWorld;
 import ganymedes01.etfuturum.core.utils.ItemStackMap;
 import ganymedes01.etfuturum.core.utils.ItemStackSet;
+import ganymedes01.etfuturum.core.utils.StructureHelper;
 import ganymedes01.etfuturum.core.utils.Utils;
 import ganymedes01.etfuturum.core.utils.helpers.OperatorBlocks;
 import ganymedes01.etfuturum.elytra.IElytraEntityTrackerEntry;
@@ -1762,7 +1763,7 @@ public class ServerEventHandler {
 					return;
 				}
 				for (MapGenNetherBridge bridge : list) {
-					if (bridge.hasStructureAt(x, y, z)) {
+					if (StructureHelper.hasStructureAt(bridge, x, y, z)) {
 						return;
 					}
 				}
