@@ -22,6 +22,7 @@ public class PuffFX extends EntityFX {
 	private double friction = 0.96D;
 	private double gravityChange = 1;
 	private double frictionChange = 1;
+	private int brightness = -1;
 
 	/**
 	 * Moves randomly at first, like any particle.
@@ -123,6 +124,7 @@ public class PuffFX extends EntityFX {
 		prevPosX = posX;
 		prevPosY = posY;
 		prevPosZ = posZ;
+		brightness = -1;
 		if (particleAge++ >= particleMaxAge) {
 			setDead();
 			return;
@@ -135,6 +137,17 @@ public class PuffFX extends EntityFX {
 		motionX *= friction;
 		motionY *= friction;
 		motionZ *= friction;
+	}
+
+	/**
+	 * Looked up once per tick instead of every frame.
+	 */
+	@Override
+	public int getBrightnessForRender(float partialTicks) {
+		if (brightness == -1) {
+			brightness = super.getBrightnessForRender(partialTicks);
+		}
+		return brightness;
 	}
 
 	@Override

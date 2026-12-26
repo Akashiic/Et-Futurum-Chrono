@@ -29,6 +29,9 @@ public class ConfigWorld extends ConfigBase {
 	public static boolean modernLightmapGamma;
 	public static boolean modernBlockLightTint;
 	public static boolean modernNightVision;
+	public static boolean netherFog;
+	public static boolean lavaFog;
+	public static boolean netherParticles;
 	public static boolean enableAirDebris;
 	public static int debrisMax = 3;
 	public static int maxNetherGoldPerCluster;
@@ -128,6 +131,9 @@ public class ConfigWorld extends ConfigBase {
 		modernLightmapGamma = getBoolean("modernLightmapGamma", catClient, true, "Replaces the vanilla brightness-slider curve with the modern hue and saturation preserving one.");
 		modernBlockLightTint = getBoolean("modernBlockLightTint", catClient, true, "Adjust block light color and gradient to match modern Minecraft.");
 		modernNightVision = getBoolean("modernNightVision", catClient, true, "Adjust night vision to match modern Minecraft.");
+		netherFog = getBoolean("netherFog", catClient, true, "Each biome of the Nether has the color of fog of newer versions, and the fog always ends at 96 blocks no matter the render distance.");
+		lavaFog = getBoolean("lavaFog", catClient, true, "See as far inside of lava as in newer versions: almost nothing, or up to 5 blocks with fire resistance.");
+		netherParticles = getBoolean("netherParticles", catClient, true, "Spores and ashes in the air of the biomes of the Nether.");
 		enableAirDebris = getBoolean("enableAirDebris", catGeneration, false, "Can ancient debris generate next to air?");
 		maxStonesPerCluster = getInt("maxStonesPerCluster", catGeneration, 32, 0, 64, "Max vein size for Granite/Andesite/Diorite blocks in a cluster");
 		smallDebrisMax = getInt("smallDebrisMax", catGeneration, 2, 0, 64, "The max vein size for the first, typically smaller debris veins which generate from Y 8 to 119");

@@ -1,6 +1,5 @@
 package ganymedes01.etfuturum.core.handlers;
 
-import com.google.common.collect.ImmutableList;
 import com.google.common.collect.Lists;
 import cpw.mods.fml.client.FMLClientHandler;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
@@ -17,6 +16,8 @@ import ganymedes01.etfuturum.blocks.BlockPowderSnow;
 import ganymedes01.etfuturum.blocks.BlockShulkerBox;
 import ganymedes01.etfuturum.blocks.IDegradable;
 import ganymedes01.etfuturum.client.EndFlashState;
+import ganymedes01.etfuturum.client.NetherAmbience;
+import ganymedes01.etfuturum.client.NetherFog;
 import ganymedes01.etfuturum.client.OpenGLHelper;
 import ganymedes01.etfuturum.client.SpawnChunkProgress;
 import ganymedes01.etfuturum.client.loading.LoadingScreenHooks;
@@ -24,14 +25,15 @@ import ganymedes01.etfuturum.client.loading.LoadingScreenStateTracker;
 import ganymedes01.etfuturum.client.WorldIconManager;
 import ganymedes01.etfuturum.client.gui.GuiConfigWarning;
 import ganymedes01.etfuturum.client.gui.GuiGamemodeSwitcher;
-import ganymedes01.etfuturum.client.particle.CustomParticles;
 import ganymedes01.etfuturum.client.particle.DeferredBubbleFX;
+import ganymedes01.etfuturum.client.particle.NetherParticles;
 import ganymedes01.etfuturum.client.renderer.entity.elytra.LayerBetterElytra;
-import ganymedes01.etfuturum.client.sound.AmbienceLoop;
 import ganymedes01.etfuturum.client.sound.BeeFlySound;
+import ganymedes01.etfuturum.client.sound.BiomeMusic;
 import ganymedes01.etfuturum.client.sound.EndFlashSound;
 import ganymedes01.etfuturum.client.sound.ElytraSound;
 import ganymedes01.etfuturum.client.sound.ModSounds;
+import ganymedes01.etfuturum.client.sound.NetherSounds;
 import ganymedes01.etfuturum.client.sound.UnderwaterAmbience;
 import ganymedes01.etfuturum.configuration.ConfigBase;
 import ganymedes01.etfuturum.configuration.configs.ConfigBlocksItems;
@@ -41,7 +43,6 @@ import ganymedes01.etfuturum.configuration.configs.ConfigMixins;
 import ganymedes01.etfuturum.configuration.configs.ConfigSounds;
 import ganymedes01.etfuturum.configuration.configs.ConfigWorld;
 import ganymedes01.etfuturum.core.utils.Logger;
-import ganymedes01.etfuturum.core.utils.RandomXoshiro256StarStar;
 import ganymedes01.etfuturum.core.utils.Utils;
 import ganymedes01.etfuturum.elytra.IElytraPlayer;
 import ganymedes01.etfuturum.entities.EntityAbstractNautilus;
@@ -55,8 +56,6 @@ import ganymedes01.etfuturum.network.ChestBoatOpenInventoryMessage;
 import ganymedes01.etfuturum.potion.ModPotions;
 import ganymedes01.etfuturum.tileentities.TileEntityShulkerBox;
 import ganymedes01.etfuturum.trim.ArmorTrim;
-import ganymedes01.etfuturum.world.nether.biome.utils.NetherBiomeManager;
-import ganymedes01.etfuturum.world.nether.dimension.WorldProviderEFRNether;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockBasePressurePlate;
 import net.minecraft.block.BlockButton;
@@ -80,7 +79,6 @@ import net.minecraft.client.particle.EntityDiggingFX;
 import net.minecraft.client.particle.EntityFX;
 import net.minecraft.client.renderer.ActiveRenderInfo;
 import net.minecraft.client.renderer.Tessellator;
-import net.minecraft.client.renderer.texture.TextureMap;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
@@ -98,9 +96,7 @@ import net.minecraft.util.MathHelper;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldProviderEnd;
-import net.minecraft.world.WorldProviderHell;
 import net.minecraft.world.biome.BiomeGenBase;
-import net.minecraft.world.chunk.Chunk;
 import net.minecraftforge.client.event.GuiOpenEvent;
 import net.minecraftforge.client.event.RenderGameOverlayEvent;
 import net.minecraftforge.client.event.RenderPlayerEvent;
@@ -120,7 +116,6 @@ import org.lwjgl.opengl.GL11;
 import java.io.File;
 import java.lang.ref.WeakReference;
 import java.util.Arrays;
-import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
@@ -134,9 +129,11 @@ public class ClientEventHandler {
 
 	public static final ClientEventHandler INSTANCE = new ClientEventHandler();
 	private final Minecraft mc = FMLClientHandler.instance().getClient();
-	private final Random rand = new RandomXoshiro256StarStar();
 	private final EndFlashState endFlashState = new EndFlashState();
 	private final UnderwaterAmbience underwaterAmbience = new UnderwaterAmbience();
+	private final NetherParticles netherParticles = new NetherParticles();
+	private final NetherSounds netherSounds = new NetherSounds();
+	private PositionedSound musicOverride;
 	private boolean wasInEnd;
 	private boolean showedDebugWarning;
 	private int currPage;
@@ -156,11 +153,6 @@ public class ClientEventHandler {
 
 
 	private ClientEventHandler() {
-		netherAmbienceLoops = new HashMap<>();
-		netherAmbienceLoops.put(NetherBiomeManager.crimsonForest, new AmbienceLoop("crimson_forest", 50, 90));
-		netherAmbienceLoops.put(NetherBiomeManager.warpedForest, new AmbienceLoop("warped_forest", 50, 90));
-		netherAmbienceLoops.put(NetherBiomeManager.soulSandValley, new AmbienceLoop("soul_sand_valley", 50, 90));
-		netherAmbienceLoops.put(NetherBiomeManager.basaltDeltas, new AmbienceLoop("basalt_deltas", 50, 90));
 	}
 
 	private boolean wasShowingDebugInfo, wasShowingProfiler;
@@ -224,30 +216,15 @@ public class ClientEventHandler {
 		applyNextEntitySound();
 		underwaterAmbience.tick(mc, player);
 
-		if (ConfigSounds.netherAmbience && world.provider.dimensionId == -1 && (world.provider.getClass() == WorldProviderHell.class || world.provider.getClass() == WorldProviderEFRNether.class)) {
-			Chunk chunk = world.getChunkFromBlockCoords(MathHelper.floor_double(player.posX), MathHelper.floor_double(player.posZ));
-			if (!chunk.isChunkLoaded) {
-				if (netherAmbienceLoop != null && mc.getSoundHandler().isSoundPlaying(netherAmbienceLoop)) {
-					mc.getSoundHandler().stopSound(netherAmbienceLoop);
-				}
-				netherAmbienceLoop = null;
-				currentBiome = null;
-				prevAmbientBiome = null;
-				return;
-			}
-
-			int x = MathHelper.floor_double(player.posX);
-			int z = MathHelper.floor_double(player.posZ);
-			currentBiome = world.getBiomeGenForCoords(x, z);
-
-			handleBiomeParticles();
-
-			if (player.ticksExisted % 5 == 4) {
-				handleNetherAmbienceLoop();
-				prevAmbientBiome = currentBiome;
-			}
+		NetherFog.INSTANCE.tick(world, mc.renderViewEntity);
+		boolean inNether = NetherAmbience.isNether(world);
+		if (inNether && ConfigWorld.netherParticles) {
+			netherParticles.tick(mc, world, mc.renderViewEntity);
+		}
+		if (inNether && ConfigSounds.netherAmbience) {
+			netherSounds.tick(mc, world, player);
 		} else {
-			netherAmbienceLoop = null;
+			netherSounds.reset();
 		}
 
 		tickEndFlashes(world);
@@ -267,101 +244,6 @@ public class ClientEventHandler {
 
 		if (mc.currentScreen == null && currPage > -1) {
 			currPage = -1;
-		}
-	}
-
-	private final AmbienceLoop defaultNetherAmbienceLoop = new AmbienceLoop("nether_wastes", 40, 80);
-	private final List<String> netherAmbienceLoopNames = ImmutableList.of("nether_wastes", "crimson_forest", "warped_forest", "soul_sand_valley", "basalt_deltas");
-
-	private final Map<BiomeGenBase, AmbienceLoop> netherAmbienceLoops;
-	private AmbienceLoop netherAmbienceLoop;
-	private BiomeGenBase prevAmbientBiome;
-	private BiomeGenBase currentBiome;
-	PositionedSound musicOverride;
-
-	private void handleBiomeParticles() {
-		if (mc.gameSettings.particleSetting == 0) { //Fancy particle logic
-			byte b0 = 16;
-
-			for (int l = 0; l < 200; ++l) {
-				double i1 = mc.thePlayer.posX + MathHelper.getRandomDoubleInRange(rand, -b0, b0);
-				double j1 = mc.thePlayer.posY + MathHelper.getRandomDoubleInRange(rand, -b0, b0);
-				double k1 = mc.thePlayer.posZ + MathHelper.getRandomDoubleInRange(rand, -b0, b0);
-				int x = MathHelper.floor_double(i1);
-				int y = MathHelper.floor_double(j1);
-				int z = MathHelper.floor_double(k1);
-				Block block = mc.theWorld.getBlock(x, y, z);
-
-				if (block.getMaterial() == Material.air) {
-					if (j1 >= 0 && j1 <= 255) {
-						BiomeGenBase biome = mc.theWorld.getBiomeGenForCoords(x, z);
-						if (biome == NetherBiomeManager.crimsonForest && rand.nextBoolean()) {
-							CustomParticles.spawnCrimsonSpore(mc.theWorld, i1, j1, k1);
-						} else if (biome == NetherBiomeManager.warpedForest && rand.nextFloat() <= 0.375F) {
-							CustomParticles.spawnWarpedSpore(mc.theWorld, i1, j1, k1);
-						} else if (biome == NetherBiomeManager.soulSandValley && rand.nextFloat() <= 0.04F) {
-							CustomParticles.spawnAshParticle(mc.theWorld, i1, j1, k1, false);
-						} else if (biome == NetherBiomeManager.basaltDeltas && rand.nextFloat() <= 0.8F) {
-							CustomParticles.spawnAshParticle(mc.theWorld, i1, j1, k1, true);
-						}
-					}
-				}
-			}
-		} else if (mc.gameSettings.particleSetting == 1) { //Fast particle logic (check biome at the player position once instead of at every particle
-			byte b0 = 16;
-			BiomeGenBase biome = currentBiome;
-
-			int density = 0;
-			if (biome == NetherBiomeManager.crimsonForest) {
-				density = 100;
-			} else if (biome == NetherBiomeManager.warpedForest) {
-				density = 75;
-			} else if (biome == NetherBiomeManager.soulSandValley) {
-				density = 4;
-			} else if (biome == NetherBiomeManager.basaltDeltas) {
-				density = 80;
-			}
-
-			for (int l = 0; l < density; ++l) {
-				double i1 = mc.thePlayer.posX + MathHelper.getRandomDoubleInRange(rand, -b0, b0);
-				double j1 = mc.thePlayer.posY + MathHelper.getRandomDoubleInRange(rand, -b0, b0);
-				double k1 = mc.thePlayer.posZ + MathHelper.getRandomDoubleInRange(rand, -b0, b0);
-				int x = MathHelper.floor_double(i1);
-				int y = MathHelper.floor_double(j1);
-				int z = MathHelper.floor_double(k1);
-				Block block = mc.theWorld.getBlock(x, y, z);
-
-				if (block.getMaterial() == Material.air) {
-					if (j1 >= 0 && j1 <= 255) {
-						if (biome == NetherBiomeManager.crimsonForest) {
-							CustomParticles.spawnCrimsonSpore(mc.theWorld, i1, j1, k1);
-						} else if (biome == NetherBiomeManager.warpedForest) {
-							CustomParticles.spawnWarpedSpore(mc.theWorld, i1, j1, k1);
-						} else if (biome == NetherBiomeManager.basaltDeltas && rand.nextFloat() <= 0.8F) {
-							CustomParticles.spawnAshParticle(mc.theWorld, i1, j1, k1, true);
-						} else if (biome == NetherBiomeManager.soulSandValley) {
-							CustomParticles.spawnAshParticle(mc.theWorld, i1, j1, k1, false);
-						}
-					}
-				}
-			}
-		}
-	}
-
-	private void handleNetherAmbienceLoop() {
-		if (netherAmbienceLoop == null || !mc.getSoundHandler().isSoundPlaying(netherAmbienceLoop)) {
-			if (netherAmbienceLoop != null) {
-				mc.getSoundHandler().stopSound(netherAmbienceLoop);
-			}
-			netherAmbienceLoop = netherAmbienceLoops.getOrDefault(currentBiome, defaultNetherAmbienceLoop).createNew();
-			netherAmbienceLoop.skipFadeIn();
-			mc.getSoundHandler().playSound(netherAmbienceLoop);
-			return;
-		}
-		if (prevAmbientBiome != currentBiome) {
-			netherAmbienceLoop.fadeOut();
-			netherAmbienceLoop = netherAmbienceLoops.getOrDefault(currentBiome, defaultNetherAmbienceLoop).createNew();
-			mc.getSoundHandler().playSound(netherAmbienceLoop);
 		}
 	}
 
@@ -399,26 +281,6 @@ public class ClientEventHandler {
 
 	public static float getEndFlashYAngle() {
 		return INSTANCE.endFlashState.getYAngle();
-	}
-
-	private String getAmbienceMood() {
-		if (netherAmbienceLoop == null || !netherAmbienceLoop.hasCaveSoundOverride()) {
-			return null;
-		}
-		if (netherAmbienceLoopNames.contains(netherAmbienceLoop.getName())) {
-			return Reference.MCAssetVer + ":ambient." + netherAmbienceLoop.getName() + ".mood";
-		}
-		return null;
-	}
-
-	private String getAmbientMusicOverride() {
-		if (netherAmbienceLoop == null || !netherAmbienceLoop.hasMusicOverride()) {
-			return null;
-		}
-		if (netherAmbienceLoopNames.contains(netherAmbienceLoop.getName())) {
-			return Reference.MCAssetVer + ":music.nether." + netherAmbienceLoop.getName();
-		}
-		return null;
 	}
 
 	@SubscribeEvent
@@ -668,22 +530,19 @@ public class ClientEventHandler {
 						event.sound.getVolume(), event.sound.getPitch(), x + 0.5F, y + 0.5F, z + 0.5F);
 			}
 
-			if (!ConfigSounds.biomeMusic && event.name.startsWith("music.game")) { //Just override overworld or Nether music, not other music types
-				if (musicOverride == null || !mc.getSoundHandler().isSoundPlaying(musicOverride)) {
-					String music = getAmbientMusicOverride();
-					if (music != null) {
-						musicOverride = PositionedSoundRecord.func_147673_a(new ResourceLocation(music)); // createPositionedSoundRecord
+			if (ConfigSounds.netherAmbience && NetherAmbience.isNether(world)) {
+				if (!ConfigSounds.biomeMusic && event.name.startsWith("music.game")) { //Just override overworld or Nether music, not other music types
+					if (musicOverride == null || !mc.getSoundHandler().isSoundPlaying(musicOverride)) {
+						BiomeGenBase biome = world.getBiomeGenForCoords(MathHelper.floor_double(mc.thePlayer.posX), MathHelper.floor_double(mc.thePlayer.posZ));
+						musicOverride = PositionedSoundRecord.func_147673_a(BiomeMusic.getNetherMusic(biome)); // createPositionedSoundRecord
 						event.result = musicOverride;
+					} else {
+						event.result = null;
 					}
-				} else {
-					event.result = null;
 				}
-			}
 
-			if (event.name.equals("ambient.cave.cave")) {
-				if (getAmbienceMood() != null) {
-					event.result = new PositionedSoundRecord(new ResourceLocation(getAmbienceMood()),
-							event.sound.getVolume(), event.sound.getPitch(), x + 0.5F, y + 0.5F, z + 0.5F);
+				if (event.name.equals("ambient.cave.cave")) {
+					event.result = null; //NetherSounds decides when to play the ones of the biomes
 				}
 			}
 		}

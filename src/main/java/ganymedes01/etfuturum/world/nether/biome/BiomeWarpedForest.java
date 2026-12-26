@@ -10,7 +10,7 @@ public class BiomeWarpedForest extends NetherBiomeBase {
 	public BiomeWarpedForest(int id) {
 		super(id, NetherForestDecorator.newWarpedForestDecorator());
 		this.setColor(0x49907B);
-		fogSkyColor = 0x5700AF;
+		fogSkyColor = 0x1A051A;
 		this.topBlock = ModBlocks.NYLIUM.get();
 		this.field_150604_aj = 1; // topBlockMetadata
 		this.fillerBlock = Blocks.netherrack;
