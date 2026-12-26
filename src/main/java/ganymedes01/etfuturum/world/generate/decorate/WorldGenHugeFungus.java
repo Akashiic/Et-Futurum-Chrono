@@ -3,9 +3,7 @@ package ganymedes01.etfuturum.world.generate.decorate;
 import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.blocks.BlockNylium;
 import net.minecraft.block.Block;
-import net.minecraft.block.BlockFlower;
-import net.minecraft.block.BlockLeavesBase;
-import net.minecraft.block.BlockSapling;
+import net.minecraft.block.BlockDoublePlant;
 import net.minecraft.block.material.Material;
 import net.minecraft.init.Blocks;
 import net.minecraft.util.MathHelper;
@@ -48,18 +46,12 @@ public class WorldGenHugeFungus extends WorldGenAbstractTree {
 				i *= 2;
 			}
 
-//			if (!planted) {
-//				int j = chunkgenerator.getGenDepth(); //Probably refers to generating below y 0 which we will not need
-//				if (blockpos1.getY() + i + 1 >= j) {
-//					return false;
-//				}
-//			}
+			if (!planted && y + i + 1 >= world.provider.getActualHeight()) {
+				return false;
+			}
 
 			boolean flag = !planted && random.nextFloat() < 0.06F;
 			world.setBlock(x, y, z, Blocks.air);
-			if (!planted) {
-				world.setBlock(x, y - 1, z, Blocks.netherrack);
-			}
 			this.placeStem(world, random, x, y, z, i, flag);
 			this.placeHat(world, random, x, y, z, i, flag);
 			return true;
@@ -69,8 +61,25 @@ public class WorldGenHugeFungus extends WorldGenAbstractTree {
 
 	@Override
 	protected boolean isReplaceable(World world, int x, int y, int z) {
+		return world.getBlock(x, y, z).isReplaceable(world, x, y, z);
+	}
+
+	/**
+	 * The stem also grows through small plants.
+	 */
+	private boolean canStemReplace(World world, int x, int y, int z) {
 		Block block = world.getBlock(x, y, z);
-		return block instanceof BlockLeavesBase || block instanceof BlockSapling || block instanceof BlockFlower || block.isReplaceable(world, x, y, z);
+		return block.isReplaceable(world, x, y, z) || block.getMaterial() == Material.plants && !(block instanceof BlockDoublePlant)
+				|| block == ModBlocks.MOSS_CARPET.get() || block == ModBlocks.AZALEA.get();
+	}
+
+	/**
+	 * A fungus grown by a player drops what was in its way, unless that floats in the air.
+	 */
+	private void breakReplacedBlock(World world, int x, int y, int z) {
+		if (planted && !world.isAirBlock(x, y - 1, z)) {
+			world.func_147480_a/*destroyBlock*/(x, y, z, true);
+		}
 	}
 
 	private void placeStem(World world, Random rand, int x, int y, int z, int p_285249_, boolean p_285355_) {
@@ -84,12 +93,9 @@ public class WorldGenHugeFungus extends WorldGenAbstractTree {
 					int offX = x + j;
 					int offY = y + l;
 					int offZ = z + k;
-					if (isReplaceable(world, offX, offY, offZ)) {
+					if (canStemReplace(world, offX, offY, offZ)) {
 						if (planted) {
-							if (!world.isAirBlock(offX, offY - 1, offZ)) {
-								world.setBlockToAir(offX, offY, offZ);
-							}
-
+							breakReplacedBlock(world, offX, offY, offZ);
 							setBlockAndNotifyAdequately(world, offX, offY, offZ, log, logMeta);
 						} else if (flag) {
 							if (rand.nextFloat() < 0.1F) {
@@ -131,10 +137,7 @@ public class WorldGenHugeFungus extends WorldGenAbstractTree {
 					int offY = y + k;
 					int offZ = z + j1;
 					if (isReplaceable(world, offX, offY, offZ)) {
-//						if (planted && !p_285200_.isAirBlock(mutableblockpos.getX(), mutableblockpos.getY() - 1, mutableblockpos.getZ())) {
-//							p_285200_.setBlockToAir(mutableblockpos.getX(), mutableblockpos.getY(), mutableblockpos.getZ());
-//						}
-
+						breakReplacedBlock(world, offX, offY, offZ);
 						if (flag5) {
 							if (!flag3) {
 								this.placeHatDropBlock(world, rand, offX, offY, offZ, flag);
@@ -176,12 +179,12 @@ public class WorldGenHugeFungus extends WorldGenAbstractTree {
 	}
 
 	private static void tryPlaceWeepingVines(World world, Random rand, int x, int y, int z) {
-		if (world.getBlock(x, y - 1, z).getMaterial() == Material.air) {
+		if (world.isAirBlock(x, y - 1, z)) {
 			int i = MathHelper.getRandomIntegerInRange(rand, 1, 5);
 			if (rand.nextInt(7) == 0) {
 				i *= 2;
 			}
-			WorldGenWeepingVines.placeWeepingVinesColumn(world, rand, x, y, z, i/*, 23, 25*/);
+			WorldGenWeepingVines.placeWeepingVinesColumn(world, rand, x, y - 1, z, i, 23, 25);
 		}
 	}
 }

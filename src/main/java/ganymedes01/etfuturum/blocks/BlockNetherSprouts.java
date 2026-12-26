@@ -1,41 +1,32 @@
 package ganymedes01.etfuturum.blocks;
 
-import ganymedes01.etfuturum.EtFuturum;
 import ganymedes01.etfuturum.client.sound.ModSounds;
 import ganymedes01.etfuturum.core.utils.Utils;
-import net.minecraft.block.Block;
-import net.minecraft.block.BlockBush;
-import net.minecraft.init.Blocks;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
-import net.minecraftforge.common.EnumPlantType;
 import net.minecraftforge.common.IShearable;
-import net.minecraftforge.common.util.ForgeDirection;
 
 import java.util.ArrayList;
 import java.util.Random;
 
-public class BlockNetherSprouts extends BlockBush implements IShearable {
+public class BlockNetherSprouts extends BlockNetherPlant implements IShearable {
 
 	public BlockNetherSprouts() {
-		Utils.setBlockSound(this, ModSounds.soundNetherSprouts);
+		super(ModSounds.soundNetherSprouts, 0.75F, 0.1875F);
 		setBlockName(Utils.getUnlocalisedName("nether_sprouts"));
 		setBlockTextureName("nether_sprouts");
-		setCreativeTab(EtFuturum.creativeTabBlocks);
-		this.setBlockBounds(0.1F, 0.0F, 0.1F, 0.9F, 0.3F, 0.9F);
 	}
 
 	@Override
-	public EnumPlantType getPlantType(IBlockAccess world, int x, int y, int z) {
-		return EnumPlantType.Nether;
+	public boolean isReplaceable(IBlockAccess world, int x, int y, int z) {
+		return true;
 	}
 
 	@Override
-	public boolean canBlockStay(World worldIn, int x, int y, int z) {
-		Block block = worldIn.getBlock(x, y - 1, z);
-		return block == Blocks.mycelium || block.canSustainPlant(worldIn, x, y - 1, z, ForgeDirection.UP, this)
-				|| block.canSustainPlant(worldIn, x, y - 1, z, ForgeDirection.UP, Blocks.tallgrass);
+	public boolean canReplace(World world, int x, int y, int z, int side, ItemStack stack) {
+		//It gives way to other blocks, but not to itself
+		return world.getBlock(x, y, z) != this && super.canReplace(world, x, y, z, side, stack);
 	}
 
 	@Override
