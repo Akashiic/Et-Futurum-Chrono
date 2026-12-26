@@ -517,6 +517,8 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 				mixins.add("sounds.client.MixinMusicTicker");
 			}
 
+			mixins.add("particlelimit.client.MixinEffectRenderer");
+
 			if (ConfigMixins.boundedBlockBreakingParticles) {
 				mixins.add("boundedparticles.client.MixinEffectRenderer");
 			}

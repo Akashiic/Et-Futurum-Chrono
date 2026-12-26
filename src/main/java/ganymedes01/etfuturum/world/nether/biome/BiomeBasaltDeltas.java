@@ -8,7 +8,7 @@ import net.minecraft.entity.monster.EntityMagmaCube;
 public class BiomeBasaltDeltas extends NetherBiomeBase {
 	public BiomeBasaltDeltas(int id) {
 		super(id, new BasaltDeltasDecorator());
-		fogSkyColor = 0x534868;
+		fogSkyColor = 0x685F70;
 		topBlock = ModBlocks.BLACKSTONE.get();
 		fillerBlock = ModBlocks.BASALT.get();
 
