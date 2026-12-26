@@ -21,7 +21,7 @@ public class BlockLodestone extends Block {
 		super(Material.rock);
 		setHardness(3.5F);
 		setResistance(3.5F);
-		setHarvestLevel("pickaxe", 1);
+		setHarvestLevel("pickaxe", 0);
 		setBlockName(Utils.getUnlocalisedName("lodestone"));
 		setBlockTextureName("lodestone");
 		setCreativeTab(EtFuturum.creativeTabBlocks);
@@ -31,6 +31,11 @@ public class BlockLodestone extends Block {
 	@Override
 	public boolean onBlockActivated(World world, int x, int y, int z, EntityPlayer player, int side, float hitX, float hitY, float hitZ) {
 		return ItemLodestoneCompass.useOnLodestone(player, world, x, y, z);
+	}
+
+	@Override
+	public int getMobilityFlag() {
+		return 2; //Pistons can't move it
 	}
 
 	@Override

@@ -312,10 +312,10 @@ public class ServerEventHandler {
 		double y = entity.posY;
 		double z = entity.posZ;
 		if (ConfigBlocksItems.enableMagmaBlock) {
-			if (!entity.isImmuneToFire() && !entity.isSneaking() && entity.onGround && entity.worldObj.getBlock(MathHelper.floor_double(x), (int) (y - .45D), MathHelper.floor_double(z)) == ModBlocks.MAGMA.get()) {
-				if (ConfigEnchantsPotions.enableFrostWalker && EnchantmentHelper.getEnchantmentLevel(ConfigEnchantsPotions.frostWalkerID, entity.getEquipmentInSlot(1)) == 0) {
-					entity.attackEntityFrom(BlockMagma.HOT_FLOOR, 1);
-				}
+			if (entity.onGround && !entity.isImmuneToFire() && !entity.isSneaking()
+					&& entity.worldObj.getBlock(MathHelper.floor_double(x), MathHelper.floor_double(entity.boundingBox.minY - .2D), MathHelper.floor_double(z)) == ModBlocks.MAGMA.get()
+					&& !(ConfigEnchantsPotions.enableFrostWalker && EnchantmentHelper.getEnchantmentLevel(ConfigEnchantsPotions.frostWalkerID, entity.getEquipmentInSlot(1)) > 0)) {
+				entity.attackEntityFrom(BlockMagma.HOT_FLOOR, 1);
 			}
 		}
 
@@ -2332,6 +2332,10 @@ public class ServerEventHandler {
 			noBurnItems.add(ModBlocks.WARPED_TRAPDOOR.newItemStack(1, OreDictionary.WILDCARD_VALUE));
 			noBurnItems.add(ModBlocks.CRIMSON_SIGN.newItemStack(1, OreDictionary.WILDCARD_VALUE));
 			noBurnItems.add(ModBlocks.WARPED_SIGN.newItemStack(1, OreDictionary.WILDCARD_VALUE));
+			noBurnItems.add(ModBlocks.CRIMSON_HANGING_SIGN.newItemStack(1, OreDictionary.WILDCARD_VALUE));
+			noBurnItems.add(ModBlocks.WARPED_HANGING_SIGN.newItemStack(1, OreDictionary.WILDCARD_VALUE));
+			noBurnItems.add(ModBlocks.CRIMSON_SHELF.newItemStack(1, OreDictionary.WILDCARD_VALUE));
+			noBurnItems.add(ModBlocks.WARPED_SHELF.newItemStack(1, OreDictionary.WILDCARD_VALUE));
 
 			for (ModBlocks bed : ModBlocks.BEDS) {
 				if (bed.isEnabled()) {

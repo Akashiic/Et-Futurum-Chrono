@@ -8,7 +8,7 @@ public class BlockBlackstoneSlab extends BaseSlab {
 	public BlockBlackstoneSlab(boolean isDouble) {
 		super(isDouble, Material.rock, "blackstone", "polished_blackstone", "polished_blackstone_bricks");
 		setHardness(2.0F);
-		setResistance(6.0F);
+		setResistance(10.0F);
 	}
 
 	@Override

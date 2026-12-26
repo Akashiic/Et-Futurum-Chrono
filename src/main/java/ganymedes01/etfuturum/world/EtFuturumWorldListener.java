@@ -97,13 +97,17 @@ public class EtFuturumWorldListener implements IWorldAccess {
 		if (!world.isRemote && ConfigMechanics.enableVillagerJobs) {
 			WorkSites.onBlockChanged(world, x, y, z);
 		}
-		if (replacements.isEmpty() || !world.blockExists(x, y, z) /*|| !world.getChunkFromBlockCoords(x, z).isChunkLoaded*/)
+		if (!world.blockExists(x, y, z) /*|| !world.getChunkFromBlockCoords(x, z).isChunkLoaded*/)
 			return;
 
 		handleBasaltFromLava(x, y, z);
+		handleBrittleIceFromWater(x, y, z);
 		for (ForgeDirection dir : Utils.FORGE_DIRECTIONS) {
 			handleBubbleColumnCreation(x + dir.offsetX, y + dir.offsetY, z + dir.offsetZ);
 		}
+
+		if (replacements.isEmpty())
+			return;
 
 		Block replacement;
 		TileEntity tile;
@@ -152,6 +156,27 @@ public class EtFuturumWorldListener implements IWorldAccess {
 				}
 			}
 		}
+	}
+
+	/**
+	 * Water next to blue ice freezes.
+	 */
+	private void handleBrittleIceFromWater(int x, int y, int z) {
+		if (world.isRemote || !ModBlocks.BLUE_ICE.isEnabled() || !ModBlocks.BRITTLE_ICE.isEnabled()) {
+			return;
+		}
+		Block block = world.getBlock(x, y, z);
+		if (block != Blocks.water && block != Blocks.flowing_water) {
+			return;
+		}
+		Block ice = ModBlocks.BLUE_ICE.get();
+		if (isLoadedBlock(x + 1, y, z, ice) || isLoadedBlock(x - 1, y, z, ice) || isLoadedBlock(x, y, z + 1, ice) || isLoadedBlock(x, y, z - 1, ice)) {
+			world.setBlock(x, y, z, ModBlocks.BRITTLE_ICE.get());
+		}
+	}
+
+	private boolean isLoadedBlock(int x, int y, int z, Block block) {
+		return world.blockExists(x, y, z) && world.getBlock(x, y, z) == block;
 	}
 
 	/**

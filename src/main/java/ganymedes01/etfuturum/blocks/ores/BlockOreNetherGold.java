@@ -28,7 +28,7 @@ public class BlockOreNetherGold extends Block {
 
 	@Override
 	public int getExpDrop(IBlockAccess worldIn, int meta, int fortune) {
-		return MathHelper.getRandomIntegerInRange(rand, 2, 5);
+		return MathHelper.getRandomIntegerInRange(rand, 0, 1);
 	}
 
 	@Override
