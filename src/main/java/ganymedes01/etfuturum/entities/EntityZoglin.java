@@ -1,6 +1,7 @@
 package ganymedes01.etfuturum.entities;
 
 import ganymedes01.etfuturum.entities.ai.EntityAIHeadbutt;
+import ganymedes01.etfuturum.entities.ai.EntityAIIdleWalk;
 import ganymedes01.etfuturum.lib.Reference;
 import net.minecraft.block.Block;
 import net.minecraft.entity.Entity;
@@ -9,7 +10,6 @@ import net.minecraft.entity.EnumCreatureAttribute;
 import net.minecraft.entity.IEntityLivingData;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.EntityAILookIdle;
-import net.minecraft.entity.ai.EntityAIWander;
 import net.minecraft.entity.ai.EntityAIWatchClosest;
 import net.minecraft.entity.monster.EntityCreeper;
 import net.minecraft.entity.monster.EntityMob;
@@ -34,6 +34,7 @@ public class EntityZoglin extends EntityMob implements IBlockedByShield, IHoglin
 	private static final int TARGET_INTERVAL = 20;
 
 	private int attackAnimationTicks;
+	private int targetTime;
 	private boolean wasFighting;
 
 	public EntityZoglin(World world) {
@@ -41,7 +42,7 @@ public class EntityZoglin extends EntityMob implements IBlockedByShield, IHoglin
 		isImmuneToFire = true;
 		updateSize();
 		tasks.addTask(1, new EntityAIHeadbutt(this));
-		tasks.addTask(2, new EntityAIWander(this, IDLE_SPEED));
+		tasks.addTask(2, new EntityAIIdleWalk(this, IDLE_SPEED));
 		tasks.addTask(3, new EntityAIWatchClosest(this, EntityPlayer.class, 8));
 		tasks.addTask(4, new EntityAILookIdle(this));
 	}
@@ -71,9 +72,9 @@ public class EntityZoglin extends EntityMob implements IBlockedByShield, IHoglin
 
 	private void updateSize() {
 		if (isChild()) {
-			setSize(0.75F, 0.85F);
+			setSize(BABY_WIDTH, BABY_HEIGHT);
 		} else {
-			setSize(1.3964844F, 1.4F);
+			setSize(WIDTH, HEIGHT);
 		}
 	}
 
@@ -162,6 +163,7 @@ public class EntityZoglin extends EntityMob implements IBlockedByShield, IHoglin
 		if (hurt && !worldObj.isRemote && isEntityAlive() && source.getEntity() instanceof EntityLivingBase attacker && attacker != this
 				&& IHoglin.isAttackable(attacker) && !IHoglin.isMuchFurtherThanTarget(this, attacker)) {
 			setAttackTarget(attacker);
+			targetTime = RETALIATION_TIME;
 		}
 		return hurt;
 	}
@@ -177,9 +179,10 @@ public class EntityZoglin extends EntityMob implements IBlockedByShield, IHoglin
 	@Override
 	protected void updateAITasks() {
 		EntityLivingBase target = getAttackTarget();
-		if (target != null && !IHoglin.isAttackable(target)) {
+		if (target != null && (!IHoglin.isAttackable(target) || targetTime > 0 && --targetTime == 0)) {
 			setAttackTarget(null);
 		} else if (target == null && (ticksExisted + getEntityId()) % TARGET_INTERVAL == 0) {
+			targetTime = 0;
 			setAttackTarget(findTarget());
 		}
 		super.updateAITasks();
@@ -212,11 +215,12 @@ public class EntityZoglin extends EntityMob implements IBlockedByShield, IHoglin
 		return Items.rotten_flesh;
 	}
 
+	/**
+	 * Babies drop it as well.
+	 */
 	@Override
 	protected void dropFewItems(boolean hitByPlayer, int looting) {
-		if (!isChild()) {
-			dropItem(getDropItem(), 1 + rand.nextInt(3) + rand.nextInt(looting + 1));
-		}
+		dropItem(getDropItem(), 1 + rand.nextInt(3) + rand.nextInt(looting + 1));
 	}
 
 	/* Sounds */

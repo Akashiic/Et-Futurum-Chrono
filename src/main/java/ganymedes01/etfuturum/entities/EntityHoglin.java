@@ -1,21 +1,23 @@
 package ganymedes01.etfuturum.entities;
 
 import ganymedes01.etfuturum.ModBlocks;
+import ganymedes01.etfuturum.entities.ai.EntityAIFollowAdult;
 import ganymedes01.etfuturum.entities.ai.EntityAIHeadbutt;
+import ganymedes01.etfuturum.entities.ai.EntityAIIdleWalk;
 import ganymedes01.etfuturum.entities.ai.EntityAIMoveAway;
 import ganymedes01.etfuturum.entities.ai.NearbyBlocks;
+import ganymedes01.etfuturum.entities.ai.PlayerSearch;
 import ganymedes01.etfuturum.lib.Reference;
 import net.minecraft.block.Block;
+import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityAgeable;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.EnumCreatureType;
 import net.minecraft.entity.IEntityLivingData;
 import net.minecraft.entity.SharedMonsterAttributes;
-import net.minecraft.entity.ai.EntityAIFollowParent;
 import net.minecraft.entity.ai.EntityAILookIdle;
 import net.minecraft.entity.ai.EntityAIMate;
-import net.minecraft.entity.ai.EntityAIWander;
 import net.minecraft.entity.ai.EntityAIWatchClosest;
 import net.minecraft.entity.monster.IMob;
 import net.minecraft.entity.passive.EntityAnimal;
@@ -34,7 +36,6 @@ import net.minecraft.util.MathHelper;
 import net.minecraft.util.Vec3;
 import net.minecraft.world.EnumDifficulty;
 import net.minecraft.world.World;
-import net.minecraft.world.biome.BiomeGenBase;
 
 import java.util.List;
 
@@ -45,14 +46,13 @@ public class EntityHoglin extends EntityAnimal implements IBlockedByShield, IMob
 
 	private static final int IMMUNE = 16;
 
-	private static final float BABY_SCALE = 0.57F;
 	private static final double IDLE_SPEED = 0.4D;
 	private static final double FOLLOW_SPEED = 0.6D;
 	private static final double AVOID_SPEED = 1;
 	private static final double RETREAT_SPEED = 1.3D;
 	private static final int TARGET_RANGE = 16;
 	private static final int TARGET_INTERVAL = 10;
-	private static final int SENSE_INTERVAL = 40;
+	private static final int SENSE_INTERVAL = 20;
 	private static final int REPELLENT_RANGE = 8;
 	private static final int REPELLENT_HEIGHT = 4;
 	private static final int PACIFY_TIME = 200;
@@ -60,10 +60,10 @@ public class EntityHoglin extends EntityAnimal implements IBlockedByShield, IMob
 	private static final int MAX_RETREAT_TIME = 400;
 	private static final int RETREAT_DISTANCE = 15;
 	private static final int HUNTER_DISTANCE = 8;
-	private static final int MAX_IDLE_AGE = 100;
 	private static final int CONVERSION_TIME = 300;
 
 	private int attackAnimationTicks;
+	private int targetTime;
 	private int timeInOverworld;
 	private boolean cannotBeHunted;
 	private boolean isBreeding;
@@ -77,7 +77,7 @@ public class EntityHoglin extends EntityAnimal implements IBlockedByShield, IMob
 
 	public EntityHoglin(World world) {
 		super(world);
-		setSize(1.3964844F, 1.4F);
+		setScaleForAge(false);
 		tasks.addTask(1, new EntityAIMoveAway(this, RETREAT_SPEED, RETREAT_DISTANCE) {
 			@Override
 			protected Vec3 getThreat() {
@@ -111,8 +111,8 @@ public class EntityHoglin extends EntityAnimal implements IBlockedByShield, IMob
 				return hunter == null || !hunter.isEntityAlive() || isChild() ? null : Vec3.createVectorHelper(hunter.posX, hunter.posY, hunter.posZ);
 			}
 		});
-		tasks.addTask(6, new EntityAIFollowParent(this, FOLLOW_SPEED));
-		tasks.addTask(7, new EntityAIWander(this, IDLE_SPEED));
+		tasks.addTask(6, new EntityAIFollowAdult(this, FOLLOW_SPEED));
+		tasks.addTask(7, new EntityAIIdleWalk(this, IDLE_SPEED));
 		tasks.addTask(8, new EntityAIWatchClosest(this, EntityPlayer.class, 8));
 		tasks.addTask(9, new EntityAILookIdle(this));
 	}
@@ -184,7 +184,12 @@ public class EntityHoglin extends EntityAnimal implements IBlockedByShield, IMob
 
 	@Override
 	public void setScaleForAge(boolean isBaby) {
-		setScale(isBaby ? BABY_SCALE : 1);
+		if (isBaby) {
+			setSize(BABY_WIDTH, BABY_HEIGHT);
+		} else {
+			setSize(WIDTH, HEIGHT);
+		}
+		setScale(1);
 	}
 
 	@Override
@@ -215,8 +220,7 @@ public class EntityHoglin extends EntityAnimal implements IBlockedByShield, IMob
 		int y = MathHelper.floor_double(boundingBox.minY);
 		int z = MathHelper.floor_double(posZ);
 		Block ground = worldObj.getBlock(x, y - 1, z);
-		boolean isRightGround = worldObj.getBiomeGenForCoords(x, z) == BiomeGenBase.hell ? ground == Blocks.netherrack || ground == ModBlocks.NYLIUM.get() : ground != ModBlocks.NETHER_WART.get();
-		return isRightGround && worldObj.difficultySetting != EnumDifficulty.PEACEFUL && worldObj.checkNoEntityCollision(boundingBox)
+		return ground != ModBlocks.NETHER_WART.get() && worldObj.difficultySetting != EnumDifficulty.PEACEFUL && worldObj.checkNoEntityCollision(boundingBox)
 				&& worldObj.getCollidingBoundingBoxes(this, boundingBox).isEmpty() && !worldObj.isAnyLiquid(boundingBox);
 	}
 
@@ -303,7 +307,7 @@ public class EntityHoglin extends EntityAnimal implements IBlockedByShield, IMob
 		playSound(getSound("attack"), getSoundVolume(), getSoundPitch());
 		boolean hurt = IHoglin.hurtAndThrow(this, target);
 		if (isAdult() && target instanceof EntityLivingBase living) {
-			if (target instanceof IHoglinHunter && isOutnumbered()) {
+			if (target instanceof EntityPiglin && isOutnumbered()) {
 				retreatFrom(living);
 				for (EntityHoglin hoglin : getVisibleAdults()) {
 					hoglin.retreatFromNearest(living);
@@ -322,18 +326,26 @@ public class EntityHoglin extends EntityAnimal implements IBlockedByShield, IMob
 			pacifiedTime = 0;
 			if (isChild()) {
 				retreatFromNearest(attacker);
-			} else if ((avoidTarget == null || !(attacker instanceof IHoglinHunter)) && !(attacker instanceof EntityHoglin) && !IHoglin.isMuchFurtherThanTarget(this, attacker) && IHoglin.isAttackable(attacker)) {
-				setAttackTarget(attacker);
+			} else if ((avoidTarget == null || !(attacker instanceof EntityPiglin)) && !(attacker instanceof EntityHoglin) && !IHoglin.isMuchFurtherThanTarget(this, attacker) && IHoglin.isAttackable(attacker)) {
+				attackForAWhile(attacker);
 				callOthers(attacker);
 			}
 		}
 		return hurt;
 	}
 
+	/**
+	 * Players that it has noticed by itself are attacked for as long as possible, but this wears off.
+	 */
+	private void attackForAWhile(EntityLivingBase target) {
+		setAttackTarget(target);
+		targetTime = RETALIATION_TIME;
+	}
+
 	private void callOthers(EntityLivingBase target) {
 		for (EntityHoglin hoglin : getVisibleAdults()) {
 			if (!hoglin.isPacified() && IHoglin.isAttackable(target)) {
-				hoglin.setAttackTarget(getNearer(hoglin, hoglin.getAttackTarget(), target));
+				hoglin.attackForAWhile(getNearer(hoglin, hoglin.getAttackTarget(), target));
 			}
 		}
 	}
@@ -347,7 +359,7 @@ public class EntityHoglin extends EntityAnimal implements IBlockedByShield, IMob
 	@SuppressWarnings("unchecked")
 	private List<EntityLivingBase> getVisibleHunters() {
 		return worldObj.selectEntitiesWithinAABB(EntityLivingBase.class, boundingBox.expand(TARGET_RANGE, TARGET_RANGE, TARGET_RANGE),
-				other -> other instanceof IHoglinHunter piglin && piglin.isAdult() && other.isEntityAlive() && canEntityBeSeen(other));
+				other -> other instanceof EntityPiglin piglin && piglin.isAdult() && other.isEntityAlive() && canEntityBeSeen(other));
 	}
 
 	private boolean isOutnumbered() {
@@ -392,18 +404,19 @@ public class EntityHoglin extends EntityAnimal implements IBlockedByShield, IMob
 		if (pacifiedTime > 0) {
 			pacifiedTime--;
 		}
-		if ((ticksExisted + getEntityId()) % SENSE_INTERVAL == 0 && getAge() < MAX_IDLE_AGE) {
+		if ((ticksExisted + getEntityId()) % SENSE_INTERVAL == 0) {
 			look();
 		}
 		if (avoidTarget != null && (--avoidTime <= 0 || !avoidTarget.isEntityAlive())) {
 			avoidTarget = null;
 		}
 		EntityLivingBase target = getAttackTarget();
-		if (target != null && !IHoglin.isAttackable(target)) {
+		if (target != null && (!IHoglin.isAttackable(target) || targetTime > 0 && --targetTime == 0)) {
 			setAttackTarget(null);
 		} else if (target == null && avoidTarget == null && !isPacified() && !isBreeding && (ticksExisted + getEntityId()) % TARGET_INTERVAL == 0) {
-			EntityPlayer player = worldObj.getClosestVulnerablePlayerToEntity(this, TARGET_RANGE);
-			if (player != null && canEntityBeSeen(player)) {
+			EntityPlayer player = PlayerSearch.findNearest(this, TARGET_RANGE, this::canEntityBeSeen);
+			if (player != null) {
+				targetTime = 0;
 				setAttackTarget(player);
 			}
 		}
@@ -525,7 +538,7 @@ public class EntityHoglin extends EntityAnimal implements IBlockedByShield, IMob
 
 	@Override
 	protected Item getDropItem() {
-		return isBurning() ? Items.cooked_porkchop : Items.porkchop;
+		return isBurning() || func_94060_bK/*getKiller*/() != null && EnchantmentHelper.getFireAspectModifier(func_94060_bK/*getKiller*/()) > 0 ? Items.cooked_porkchop : Items.porkchop;
 	}
 
 	@Override
