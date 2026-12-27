@@ -580,6 +580,10 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("villagers.MixinEntityPlayerMP");
 			mixins.add("villagers.MixinEntityVillager");
 			mixins.add("villagers.MixinMerchantRecipe");
+			if (ConfigMechanics.enableVillagerRoutine) {
+				mixins.add("villagers.MixinVillage");
+				mixins.add("villagers.MixinVillageSiege");
+			}
 		}
 
 		if (ConfigMechanics.enableDragonPhases) {

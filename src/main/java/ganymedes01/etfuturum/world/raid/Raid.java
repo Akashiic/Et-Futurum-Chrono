@@ -495,7 +495,10 @@ public class Raid {
 	private void frightenVillagers(World world) {
 		if (spawnedWaves > 0) {
 			for (EntityVillager villager : getVillagers(world)) {
-				if (random.nextInt(100 / VILLAGER_INTERVAL) == 0) {
+				if (!world.canBlockSeeTheSky(MathHelper.floor_double(villager.posX), MathHelper.floor_double(villager.boundingBox.maxY), MathHelper.floor_double(villager.posZ))) {
+				continue;
+			}
+			if (random.nextInt(100 / VILLAGER_INTERVAL) == 0) {
 					((WorldServer) world).func_147487_a/*spawnParticle*/("splash", villager.posX, villager.posY + 1.5D, villager.posZ, 5, 0.3D, 0.4D, 0.3D, 0.1D);
 				}
 			}
@@ -507,8 +510,7 @@ public class Raid {
 			if (random.nextInt(100 / VILLAGER_INTERVAL) == 0) {
 				villager.playSound(Reference.MCAssetVer + ":entity.villager.celebrate", 1, villager.isChild() ? 1.5F : 1);
 			}
-			if (random.nextInt(200 / VILLAGER_INTERVAL) == 0
-					&& world.canBlockSeeTheSky(MathHelper.floor_double(villager.posX), MathHelper.floor_double(villager.boundingBox.maxY), MathHelper.floor_double(villager.posZ))) {
+			if (random.nextInt(200 / VILLAGER_INTERVAL) == 0) {
 				world.spawnEntityInWorld(new EntityFireworkRocket(world, villager.posX, villager.posY + villager.getEyeHeight(), villager.posZ, createFirework()));
 			}
 		}

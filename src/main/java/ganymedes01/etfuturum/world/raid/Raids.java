@@ -1,7 +1,7 @@
 package ganymedes01.etfuturum.world.raid;
 
 import ganymedes01.etfuturum.configuration.configs.ConfigMechanics;
-import ganymedes01.etfuturum.entities.villager.WorkSites;
+import ganymedes01.etfuturum.entities.villager.VillagePlaces;
 import ganymedes01.etfuturum.gamerule.DoRaids;
 import ganymedes01.etfuturum.lib.Reference;
 import net.minecraft.entity.Entity;
@@ -135,7 +135,7 @@ public class Raids extends WorldSavedData {
 		long totalX = 0;
 		long totalY = 0;
 		long totalZ = 0;
-		List<ChunkCoordinates> sites = WorkSites.get(world).getUsed(x, y, z, CENTER_RANGE);
+		List<ChunkCoordinates> sites = VillagePlaces.get(world).getUsed(x, y, z, CENTER_RANGE);
 		for (ChunkCoordinates site : sites) {
 			totalX += site.posX;
 			totalY += site.posY;
@@ -150,10 +150,11 @@ public class Raids extends WorldSavedData {
 	}
 
 	/**
-	 * @return If someone works there, or if it is what this version thinks is a village
+	 * @return If someone lives or works there, or if it is what this version thinks is a village
 	 */
 	public static boolean isVillage(World world, int x, int y, int z) {
-		return !WorkSites.get(world).getUsed(x, y, z, WORK_RANGE).isEmpty() || findVillage(world, x, y, z, 0) != null;
+		VillagePlaces places = VillagePlaces.get(world);
+		return (ConfigMechanics.enableVillagerRoutine ? places.isVillage(x, y, z) : !places.getUsed(x, y, z, WORK_RANGE).isEmpty()) || findVillage(world, x, y, z, 0) != null;
 	}
 
 	private static Village findVillage(World world, int x, int y, int z, int range) {
@@ -166,7 +167,7 @@ public class Raids extends WorldSavedData {
 	 */
 	static ChunkCoordinates findNearbyVillage(World world, ChunkCoordinates center, int range) {
 		ChunkCoordinates closest = null;
-		for (ChunkCoordinates site : WorkSites.get(world).getUsed(center.posX, center.posY, center.posZ, range)) {
+		for (ChunkCoordinates site : VillagePlaces.get(world).getUsed(center.posX, center.posY, center.posZ, range)) {
 			if (closest == null || site.getDistanceSquaredToChunkCoordinates(center) < closest.getDistanceSquaredToChunkCoordinates(center)) {
 				closest = site;
 			}

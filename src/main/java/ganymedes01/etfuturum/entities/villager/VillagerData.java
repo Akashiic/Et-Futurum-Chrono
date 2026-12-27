@@ -160,6 +160,17 @@ public final class VillagerData implements IExtendedEntityProperties {
 	}
 
 	/**
+	 * A child looks like where it was born, or like one of its parents.
+	 */
+	public static void inheritBiome(EntityVillager child, EntityVillager parent, EntityVillager partner) {
+		VillagerData data = get(child);
+		VillagerData from = child.getRNG().nextBoolean() ? null : get(child.getRNG().nextBoolean() ? parent : partner);
+		if (data != null) {
+			data.biome = from == null ? null : from.getBiome();
+		}
+	}
+
+	/**
 	 * On the client, as told by the server.
 	 */
 	public void setLook(VillagerJob newJob, int newLevel, String newBiome, boolean isUnhappy) {
@@ -395,8 +406,8 @@ public final class VillagerData implements IExtendedEntityProperties {
 
 	private void checkWorkSite() {
 		World world = villager.worldObj;
-		WorkSites sites = WorkSites.get(world);
-		if (workSite != null && (!sites.claim(workSite, villager) || world.blockExists(workSite.posX, workSite.posY, workSite.posZ)
+		VillagePlaces places = VillagePlaces.get(world);
+		if (workSite != null && (!places.claim(VillagePlaces.Kind.WORK, workSite, villager) || world.blockExists(workSite.posX, workSite.posY, workSite.posZ)
 				&& VillagerJob.byBlock(world.getBlock(workSite.posX, workSite.posY, workSite.posZ)) != getJob())) {
 			leaveWorkSite();
 		}
@@ -407,7 +418,7 @@ public final class VillagerData implements IExtendedEntityProperties {
 
 	public void leaveWorkSite() {
 		if (workSite != null) {
-			WorkSites.get(villager.worldObj).release(workSite, villager);
+			VillagePlaces.get(villager.worldObj).release(workSite, villager);
 			workSite = null;
 		}
 	}
@@ -421,15 +432,22 @@ public final class VillagerData implements IExtendedEntityProperties {
 		return workSite != null && villager.getDistanceSq(workSite.posX + 0.5D, workSite.posY + 0.5D, workSite.posZ + 0.5D) < WORK_DISTANCE * WORK_DISTANCE;
 	}
 
-	private void work() {
+	/**
+	 * It is at its place to work and uses it.
+	 */
+	public void work() {
+		villager.playSound(Reference.MCAssetVer + ":entity.villager.work_" + getJob().getName(), 1, villager.isChild() ? 1.5F : 1);
+		restock(RESTOCKS_PER_DAY);
+	}
+
+	private void checkWork() {
 		long time = villager.worldObj.getTotalWorldTime();
 		if (isWorkTime() && Math.abs(time - lastWork) >= WORK_INTERVAL) {
-			if (isAtWork()) {
+			if (!ConfigMechanics.enableVillagerRoutine && isAtWork()) {
 				lastWork = time;
 				if (villager.getRNG().nextBoolean()) {
-					villager.playSound(Reference.MCAssetVer + ":entity.villager.work_" + getJob().getName(), 1, 1);
 					villager.getLookHelper().setLookPosition(workSite.posX + 0.5D, workSite.posY + 0.5D, workSite.posZ + 0.5D, 30, 30);
-					restock(RESTOCKS_PER_DAY);
+					work();
 				}
 			} else if (!hadWorkSite) {
 				//Villages of this version have no places to work at
@@ -449,7 +467,15 @@ public final class VillagerData implements IExtendedEntityProperties {
 		return gossips.getReputation(player.getUniqueID());
 	}
 
-	private void talk() {
+	/**
+	 * Both hear some of what the other one knows.
+	 */
+	public void exchangeGossips(VillagerData other) {
+		gossips.hear(other.gossips, villager.getRNG(), GOSSIP_COUNT);
+		other.gossips.hear(gossips, villager.getRNG(), GOSSIP_COUNT);
+	}
+
+	private void forget() {
 		long time = villager.worldObj.getTotalWorldTime();
 		if (lastDecay == 0 || time < lastDecay) {
 			lastDecay = time;
@@ -457,6 +483,10 @@ public final class VillagerData implements IExtendedEntityProperties {
 			gossips.decay();
 			lastDecay = time;
 		}
+	}
+
+	private void talk() {
+		long time = villager.worldObj.getTotalWorldTime();
 		if (Math.abs(time - lastGossip) < GOSSIP_INTERVAL || villager.getRNG().nextInt(5) != 0) {
 			return;
 		}
@@ -465,8 +495,7 @@ public final class VillagerData implements IExtendedEntityProperties {
 			if (data != null && Math.abs(time - data.lastGossip) >= GOSSIP_INTERVAL) {
 				lastGossip = time;
 				data.lastGossip = time;
-				gossips.hear(data.gossips, villager.getRNG(), GOSSIP_COUNT);
-				data.gossips.hear(gossips, villager.getRNG(), GOSSIP_COUNT);
+				exchangeGossips(data);
 				return;
 			}
 		}
@@ -481,9 +510,12 @@ public final class VillagerData implements IExtendedEntityProperties {
 		}
 		checkWorkSite();
 		if (!villager.isChild()) {
-			work();
+			checkWork();
 		}
-		talk();
+		forget();
+		if (!ConfigMechanics.enableVillagerRoutine) {
+			talk();
+		}
 	}
 
 	/* Saving */

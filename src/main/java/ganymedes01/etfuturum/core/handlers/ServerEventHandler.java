@@ -83,6 +83,7 @@ import ganymedes01.etfuturum.entities.MobConversion;
 import ganymedes01.etfuturum.entities.SeatedMount;
 import ganymedes01.etfuturum.entities.ai.EntityAIAvoidLlama;
 import ganymedes01.etfuturum.entities.villager.EntityAIFearRaiders;
+import ganymedes01.etfuturum.entities.villager.routine.VillagerMind;
 import ganymedes01.etfuturum.entities.ai.EntityAIOfferFlower;
 import ganymedes01.etfuturum.entities.ai.EntityAIOpenCustomDoor;
 import ganymedes01.etfuturum.gamerule.DoWeatherCycle;
@@ -1758,7 +1759,7 @@ public class ServerEventHandler {
 					break;
 				}
 			}
-			if (ConfigEntities.hasRaiders) {
+			if (ConfigEntities.hasRaiders && VillagerMind.get(villager) == null) {
 				villager.tasks.addTask(1, new EntityAIFearRaiders(villager));
 			}
 		} else if (!event.world.isRemote && ModBlocks.CONCRETE_POWDER.isEnabled()
