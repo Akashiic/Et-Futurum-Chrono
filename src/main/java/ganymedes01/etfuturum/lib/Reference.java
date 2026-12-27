@@ -9,6 +9,8 @@ public class Reference {
 	//May be inlined later
 	public static final String MOD_ID = "etfuturum";
 	public static final String MOD_NAME = "Et Futurum Requiem";
+	/** Name players see in the mod list, Waila and item tooltips. This mod's content is vanilla in newer versions, so it's shown as such. Has to match mcmod.info; logs use MOD_NAME. */
+	public static final String DISPLAY_NAME = "Minecraft";
 	public static final String VERSION_NUMBER = Tags.VERSION;
 	public static final String MOD_GROUP = "ganymedes01.etfuturum";
 	/** Minecraft version the vanilla block textures are replaced with, and the newest blocks come from. See ModernBlockTexturesResourcePack. */
