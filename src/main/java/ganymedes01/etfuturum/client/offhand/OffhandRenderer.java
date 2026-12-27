@@ -2,6 +2,7 @@ package ganymedes01.etfuturum.client.offhand;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
+import ganymedes01.etfuturum.client.hand.HandMirror;
 import ganymedes01.etfuturum.client.renderer.entity.MobEquipmentRenderer;
 import ganymedes01.etfuturum.items.ItemCrossbow;
 import ganymedes01.etfuturum.mixins.early.offhand.client.EntityPlayerAccessor;
@@ -26,7 +27,6 @@ public final class OffhandRenderer {
 	private static final float PIXEL = 0.0625F;
 
 	private static ItemRenderer renderer;
-	private static boolean isMirrored;
 	private static boolean isInFirstPerson;
 
 	private OffhandRenderer() {
@@ -109,7 +109,7 @@ public final class OffhandRenderer {
 				GL11.glPopMatrix();
 			}
 		} finally {
-			stopMirroring();
+			HandMirror.setMirrored(false);
 			isInFirstPerson = false;
 		}
 	}
@@ -164,44 +164,6 @@ public final class OffhandRenderer {
 	}
 
 	/**
-	 * Everything that is drawn after this is a mirror image, until the matrix is restored.
-	 */
-	public static void mirror() {
-		GL11.glScalef(-1, 1, 1);
-		setMirrored(true);
-	}
-
-	static void stopMirroring() {
-		setMirrored(false);
-	}
-
-	private static void setMirrored(boolean mirrored) {
-		if (mirrored != isMirrored) {
-			isMirrored = mirrored;
-			GL11.glFrontFace(mirrored ? GL11.GL_CW : GL11.GL_CCW);
-		}
-	}
-
-	/**
-	 * Draws something that has its middle at x = 0 and would look wrong as a mirror image, like blocks.
-	 */
-	public static void drawUnmirrored(Runnable draw) {
-		if (!isMirrored) {
-			draw.run();
-			return;
-		}
-		GL11.glPushMatrix();
-		GL11.glScalef(-1, 1, 1);
-		stopMirroring();
-		try {
-			draw.run();
-		} finally {
-			setMirrored(true);
-			GL11.glPopMatrix();
-		}
-	}
-
-	/**
 	 * Draws the item into the left hand of the model.
 	 */
 	public static void renderInThirdPerson(RenderPlayer renderPlayer, EntityPlayer player) {
@@ -212,11 +174,11 @@ public final class OffhandRenderer {
 		ItemStack drawn = player.fishEntity != null && Offhand.isOnlyInOffhand(player, Items.fishing_rod) ? new ItemStack(Items.stick) : stack;
 		GL11.glPushMatrix();
 		renderPlayer.modelBipedMain.bipedLeftArm.postRender(PIXEL);
-		mirror();
+		HandMirror.mirror();
 		try {
 			Offhand.run(player, () -> MobEquipmentRenderer.renderInHand(player, drawn));
 		} finally {
-			stopMirroring();
+			HandMirror.setMirrored(false);
 			GL11.glPopMatrix();
 		}
 	}

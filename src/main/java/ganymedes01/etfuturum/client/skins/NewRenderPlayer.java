@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.client.skins;
 
+import ganymedes01.etfuturum.client.hand.HandMirror;
 import ganymedes01.etfuturum.client.model.ModelPlayer;
 import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
 import ganymedes01.etfuturum.lib.Reference;
@@ -10,6 +11,7 @@ import net.minecraft.client.renderer.entity.RenderPlayer;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.ResourceLocation;
+import org.lwjgl.opengl.GL11;
 
 public class NewRenderPlayer extends RenderPlayer {
 
@@ -75,9 +77,21 @@ public class NewRenderPlayer extends RenderPlayer {
 		setModel(player);
 		Minecraft.getMinecraft().getTextureManager().bindTexture(getEntityTexture(player));
 
+		if (HandMirror.isMirrored() && modelBipedMain instanceof ModelPlayer) {
+			//The left arm has its own part of the skin
+			HandMirror.drawUnmirrored(() -> renderLeftArm(player));
+			return;
+		}
 		super.renderFirstPersonArm(player);
 
 		// This call is not needed at all due to bipedRightArmwear being a Child of bipedRightArm, therefore moving and rendering with it automatically already.
 		//((ModelPlayer) modelBipedMain).bipedRightArmwear.render(0.0625F);
+	}
+
+	private void renderLeftArm(EntityPlayer player) {
+		GL11.glColor4f(1, 1, 1, 1);
+		modelBipedMain.onGround = 0;
+		modelBipedMain.setRotationAngles(0, 0, 0, 0, 0, 0.0625F, player);
+		modelBipedMain.bipedLeftArm.render(0.0625F);
 	}
 }

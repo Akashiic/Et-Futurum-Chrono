@@ -3,6 +3,7 @@ package ganymedes01.etfuturum.client.renderer.tileentity;
 import ganymedes01.etfuturum.blocks.BlockCopperChest;
 import ganymedes01.etfuturum.blocks.IDegradableStages;
 import ganymedes01.etfuturum.client.model.ModelCopperChest;
+import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
 import ganymedes01.etfuturum.core.utils.HorizontalFacing;
 import ganymedes01.etfuturum.tileentities.TileEntityCopperChest;
 import net.minecraft.block.Block;
@@ -23,6 +24,7 @@ public class TileEntityCopperChestRenderer extends TileEntitySpecialRenderer imp
 	private static final int SINGLE = 0;
 	private static final int LEFT = 1;
 	private static final int RIGHT = 2;
+	private static final int WEST = 3;
 	private static final int EAST = 1;
 	private static final int SOUTH = 2;
 	private static final int STAGES = 4;
@@ -86,8 +88,11 @@ public class TileEntityCopperChestRenderer extends TileEntitySpecialRenderer imp
 		if (type == ItemRenderType.ENTITY || type == ItemRenderType.INVENTORY) {
 			GL11.glTranslatef(-0.5F, -0.5F, -0.5F);
 		}
-		boolean held = type == ItemRenderType.EQUIPPED || type == ItemRenderType.EQUIPPED_FIRST_PERSON;
-		render(((BlockCopperChest) Block.getBlockFromItem(stack.getItem())).getStage(), SINGLE, held ? EAST : SOUTH, 0);
+		int facing = SOUTH;
+		if (type == ItemRenderType.EQUIPPED || type == ItemRenderType.EQUIPPED_FIRST_PERSON) {
+			facing = type == ItemRenderType.EQUIPPED_FIRST_PERSON && ConfigFunctions.enableModernFirstPersonHand ? WEST : EAST;
+		}
+		render(((BlockCopperChest) Block.getBlockFromItem(stack.getItem())).getStage(), SINGLE, facing, 0);
 		GL11.glPopMatrix();
 	}
 }

@@ -1,7 +1,7 @@
 package ganymedes01.etfuturum.client.renderer.item;
 
 import ganymedes01.etfuturum.client.model.ModelShield;
-import ganymedes01.etfuturum.client.offhand.OffhandRenderer;
+import ganymedes01.etfuturum.client.hand.HandMirror;
 import ganymedes01.etfuturum.client.renderer.ModelGlint;
 import ganymedes01.etfuturum.client.renderer.tileentity.TileEntityBannerRenderer;
 import ganymedes01.etfuturum.items.ItemShield;
@@ -78,7 +78,7 @@ public class ItemShieldRenderer implements IItemRenderer {
 			GL11.glEnable(GL11.GL_LIGHTING);
 			GL11.glEnable(GL11.GL_DEPTH_TEST);
 		}
-		OffhandRenderer.drawUnmirrored(() -> renderModel(stack));
+		HandMirror.drawUnmirrored(() -> renderModel(stack));
 		if (type == ItemRenderType.INVENTORY) {
 			GL11.glDisable(GL11.GL_LIGHTING);
 		}

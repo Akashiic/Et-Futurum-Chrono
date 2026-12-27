@@ -3,6 +3,7 @@ package ganymedes01.etfuturum.client.renderer.item;
 import ganymedes01.etfuturum.client.renderer.entity.TridentRenderer;
 import ganymedes01.etfuturum.entities.ITridentUser;
 import ganymedes01.etfuturum.items.ItemTrident;
+import ganymedes01.etfuturum.storage.EtFuturumPlayer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
@@ -71,6 +72,10 @@ public class ItemTridentRenderer implements IItemRenderer {
 			GL11.glTranslatef(0, 0, charge * 0.2F);
 			GL11.glScalef(1, 1, 1 + charge * 0.2F);
 			GL11.glRotatef(-45, 0, 1, 0);
+		} else if (EtFuturumPlayer.get(player).isSpinAttacking()) {
+			GL11.glTranslatef(-0.4F, 0.8F, 0.3F);
+			GL11.glRotatef(65, 0, 1, 0);
+			GL11.glRotatef(-85, 0, 0, 1);
 		}
 		GL11.glTranslatef(-3 * PIXEL, 17 * PIXEL, PIXEL);
 		GL11.glRotatef(-90, 0, 1, 0);
