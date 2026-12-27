@@ -30,8 +30,8 @@ public final class OverworldAPI {
 
 	/**
 	 * Tells this mod that the ground of a world is that of 26.4.1. Then it leaves to the generator of that world what is under the ground there: the
-	 * deepslate layer, tuff, geodes, dripstone, glow lichen, cave vines and fossils. Has to be called each time that the world is loaded, on the
-	 * server, before its first chunk is populated.
+	 * deepslate layer, tuff, geodes, dripstone, glow lichen, cave vines and fossils. In the biomes that 26.4.1 has, it also leaves the trees, flowers,
+	 * bamboo, berry bushes and mud to it. Has to be called each time that the world is loaded, on the server, before its first chunk is populated.
 	 *
 	 * @param ores If the generator also makes the ores of vanilla. Then this mod adds no copper, no gold in badlands and no granite, diorite and
 	 *             andesite there.
