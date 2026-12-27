@@ -4,6 +4,7 @@ import com.gtnewhorizon.gtnhmixins.IEarlyMixinLoader;
 import cpw.mods.fml.relauncher.IFMLLoadingPlugin;
 import ganymedes01.etfuturum.Tags;
 import ganymedes01.etfuturum.compat.CompatLwjgl3ify;
+import ganymedes01.etfuturum.compat.backhand.BackhandShim;
 import ganymedes01.etfuturum.compat.netherlicious.MigrationMode;
 import ganymedes01.etfuturum.configuration.ConfigBase;
 import ganymedes01.etfuturum.configuration.configs.ConfigBlocksItems;
@@ -535,6 +536,44 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 				mixins.add("attackcooldown.client.MixinMinecraft");
 				mixins.add("attackcooldown.client.MixinPlayerControllerMP");
 			}
+		}
+
+		if (ConfigMechanics.enableOffhand) {
+			mixins.add("offhand.MixinContainer");
+			mixins.add("offhand.MixinContainerPlayer");
+			mixins.add("offhand.MixinEntityAIBeg");
+			mixins.add("offhand.MixinEntityAITempt");
+			mixins.add("offhand.MixinEntityFishHook");
+			mixins.add("offhand.MixinEntityLivingBase");
+			mixins.add("offhand.MixinEntityPlayer");
+			if (ConfigMechanics.backhandCompat && BackhandShim.install()) {
+				mixins.add("offhand.MixinEntityPlayer_Backhand");
+			}
+			mixins.add("offhand.MixinInventoryPlayer");
+			mixins.add("offhand.MixinItemInWorldManager");
+			mixins.add("offhand.MixinNetHandlerPlayServer");
+			mixins.add("offhand.S2FPacketSetSlotAccessor");
+			mixins.add("offhand.S30PacketWindowItemsAccessor");
+			if (side == MixinEnvironment.Side.CLIENT) {
+				mixins.add("offhand.client.EntityPlayerAccessor");
+				mixins.add("offhand.client.ItemRendererAccessor");
+				mixins.add("offhand.client.MixinEntityOtherPlayerMP");
+				mixins.add("offhand.client.MixinEntityPlayer");
+				mixins.add("offhand.client.MixinEntityRenderer");
+				mixins.add("offhand.client.MixinGuiContainer");
+				mixins.add("offhand.client.MixinGuiContainerCreative");
+				mixins.add("offhand.client.MixinGuiInventory");
+				mixins.add("offhand.client.MixinItemRenderer");
+				mixins.add("offhand.client.MixinMinecraft");
+				mixins.add("offhand.client.MixinModelBiped");
+				mixins.add("offhand.client.MixinNetHandlerPlayClient");
+				mixins.add("offhand.client.MixinNetworkManager");
+				mixins.add("offhand.client.MixinRenderBlocks");
+				mixins.add("offhand.client.MixinRenderFish");
+				mixins.add("offhand.client.MixinRenderPlayer");
+			}
+		} else {
+			mixins.add("offhand.MixinInventoryPlayer_Disabled");
 		}
 
 		if (ConfigMechanics.enableVillagerJobs) {

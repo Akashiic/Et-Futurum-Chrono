@@ -6,6 +6,7 @@ import cpw.mods.fml.relauncher.ReflectionHelper;
 import ganymedes01.etfuturum.configuration.configs.ConfigBlocksItems;
 import ganymedes01.etfuturum.configuration.configs.ConfigEntities;
 import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
+import ganymedes01.etfuturum.configuration.configs.ConfigMechanics;
 import ganymedes01.etfuturum.core.utils.Logger;
 import ganymedes01.etfuturum.lib.Reference;
 import makamys.mclib.ext.assetdirector.ADConfig;
@@ -374,7 +375,9 @@ public class ModernBlockTexturesResourcePack implements IResourcePack {
 				}
 				if (ConfigFunctions.enableModernGuis) {
 					readOverrides(GUI_OVERRIDES_FILE, GUI_FOLDER, GUI_FOLDER, overrides);
-					readOverrides(GUI_WITHOUT_OFFHAND_FILE, GUI_FOLDER, GUI_FOLDER, overrides);
+					if (!ConfigMechanics.enableOffhand) {
+						readOverrides(GUI_WITHOUT_OFFHAND_FILE, GUI_FOLDER, GUI_FOLDER, overrides);
+					}
 				}
 				if (ConfigBlocksItems.needsModernTextures) {
 					readOverrides(NEW_BLOCKS_FILE, VANILLA_FOLDER, MODERN_FOLDER, overrides);

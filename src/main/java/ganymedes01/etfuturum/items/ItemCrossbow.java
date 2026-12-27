@@ -4,11 +4,10 @@ import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import ganymedes01.etfuturum.ModEnchantments;
 import ganymedes01.etfuturum.ModItems;
-import ganymedes01.etfuturum.compat.CompatBackhand;
-import ganymedes01.etfuturum.compat.ModsList;
 import ganymedes01.etfuturum.entities.EntityCrossbowArrow;
 import ganymedes01.etfuturum.entities.EntityCrossbowFirework;
 import ganymedes01.etfuturum.lib.Reference;
+import ganymedes01.etfuturum.offhand.OtherHand;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.enchantment.Enchantment;
 import net.minecraft.enchantment.EnchantmentHelper;
@@ -132,11 +131,9 @@ public class ItemCrossbow extends BaseItem {
 	 * What is in the offhand, fireworks right beside the crossbow in the hotbar, or the first arrows of the inventory.
 	 */
 	private static int findAmmo(EntityPlayer player) {
-		if (ModsList.BACKHAND.isLoaded()) {
-			ItemStack stack = CompatBackhand.getOffhandItem(player);
-			if (isArrow(stack) || isFirework(stack)) {
-				return OFFHAND;
-			}
+		ItemStack other = OtherHand.get(player);
+		if (isArrow(other) || isFirework(other)) {
+			return OFFHAND;
 		}
 		InventoryPlayer inventory = player.inventory;
 		for (int slot = inventory.currentItem - 1; slot <= inventory.currentItem + 1; slot += 2) {
@@ -156,7 +153,7 @@ public class ItemCrossbow extends BaseItem {
 		if (slot == NO_AMMO) {
 			return player.capabilities.isCreativeMode ? new ItemStack(Items.arrow) : null;
 		}
-		return slot == OFFHAND ? CompatBackhand.getOffhandItem(player) : player.inventory.mainInventory[slot];
+		return slot == OFFHAND ? OtherHand.get(player) : player.inventory.mainInventory[slot];
 	}
 
 	@Override
@@ -225,7 +222,7 @@ public class ItemCrossbow extends BaseItem {
 		ammo.stackSize--;
 		if (ammo.stackSize <= 0) {
 			if (slot == OFFHAND) {
-				CompatBackhand.setOffhandItem(player, null);
+				OtherHand.set(player, null);
 			} else {
 				player.inventory.mainInventory[slot] = null;
 			}

@@ -90,6 +90,16 @@ import ganymedes01.etfuturum.network.GhostRecipeHandler;
 import ganymedes01.etfuturum.network.GhostRecipeMessage;
 import ganymedes01.etfuturum.network.PlaceRecipeHandler;
 import ganymedes01.etfuturum.network.PlaceRecipeMessage;
+import ganymedes01.etfuturum.network.OffhandActionHandler;
+import ganymedes01.etfuturum.network.OffhandActionMessage;
+import ganymedes01.etfuturum.network.OffhandPacketHandler;
+import ganymedes01.etfuturum.network.OffhandPacketMessage;
+import ganymedes01.etfuturum.network.OffhandRulesHandler;
+import ganymedes01.etfuturum.network.OffhandRulesMessage;
+import ganymedes01.etfuturum.network.OffhandStackHandler;
+import ganymedes01.etfuturum.network.OffhandStackMessage;
+import ganymedes01.etfuturum.network.OffhandSwapHandler;
+import ganymedes01.etfuturum.network.OffhandSwapMessage;
 import ganymedes01.etfuturum.network.PlayerPoseHandler;
 import ganymedes01.etfuturum.network.PlayerPoseMessage;
 import ganymedes01.etfuturum.network.RecipeBookSettingsHandler;
@@ -450,6 +460,11 @@ public class EtFuturum {
 		networkWrapper.registerMessage(RecipeBookSettingsHandler.class, RecipeBookSettingsMessage.class, 49, Side.SERVER);
 		networkWrapper.registerMessage(PlaceRecipeHandler.class, PlaceRecipeMessage.class, 50, Side.SERVER);
 		networkWrapper.registerMessage(GhostRecipeHandler.class, GhostRecipeMessage.class, 51, Side.CLIENT);
+		networkWrapper.registerMessage(OffhandPacketHandler.class, OffhandPacketMessage.class, 52, Side.SERVER);
+		networkWrapper.registerMessage(OffhandSwapHandler.class, OffhandSwapMessage.class, 53, Side.SERVER);
+		networkWrapper.registerMessage(OffhandStackHandler.class, OffhandStackMessage.class, 54, Side.CLIENT);
+		networkWrapper.registerMessage(OffhandActionHandler.class, OffhandActionMessage.class, 55, Side.CLIENT);
+		networkWrapper.registerMessage(OffhandRulesHandler.class, OffhandRulesMessage.class, 56, Side.CLIENT);
 		networkWrapper.registerMessage(SpearHitHandler.class, SpearHitMessage.class, 42, Side.CLIENT);
 
 		if (!Reference.SNAPSHOT_BUILD && !Reference.DEV_ENVIRONMENT) {

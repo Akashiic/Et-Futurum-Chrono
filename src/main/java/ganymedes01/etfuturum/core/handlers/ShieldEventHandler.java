@@ -8,6 +8,7 @@ import ganymedes01.etfuturum.entities.EntityWarden;
 import ganymedes01.etfuturum.entities.IBlockedByShield;
 import ganymedes01.etfuturum.items.ItemShield;
 import ganymedes01.etfuturum.lib.Reference;
+import ganymedes01.etfuturum.offhand.Offhand;
 import ganymedes01.etfuturum.storage.EtFuturumPlayer;
 import ganymedes01.etfuturum.storage.ItemCooldowns;
 import net.minecraft.entity.Entity;
@@ -147,6 +148,9 @@ public final class ShieldEventHandler {
 			if (inventory.getStackInSlot(i) == shield) {
 				inventory.setInventorySlotContents(i, null);
 			}
+		}
+		if (Offhand.get(player) == shield) {
+			Offhand.set(player, null);
 		}
 		playBreakSound(player);
 		MinecraftForge.EVENT_BUS.post(new PlayerDestroyItemEvent(player, shield));

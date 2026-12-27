@@ -6,10 +6,9 @@ import cpw.mods.fml.common.gameevent.TickEvent;
 import cpw.mods.fml.common.network.NetworkRegistry.TargetPoint;
 import ganymedes01.etfuturum.EtFuturum;
 import ganymedes01.etfuturum.ModItems;
-import ganymedes01.etfuturum.compat.CompatBackhand;
-import ganymedes01.etfuturum.compat.ModsList;
 import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
 import ganymedes01.etfuturum.network.TotemMessage;
+import ganymedes01.etfuturum.offhand.OtherHand;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
@@ -103,8 +102,8 @@ public final class TotemEventHandler {
 		}
 		if (isTotem(player.getHeldItem())) {
 			player.inventory.setInventorySlotContents(player.inventory.currentItem, takeOne(player.getHeldItem()));
-		} else if (ModsList.BACKHAND.isLoaded() && isTotem(CompatBackhand.getOffhandItem(player))) {
-			CompatBackhand.setOffhandItem(player, takeOne(CompatBackhand.getOffhandItem(player)));
+		} else if (isTotem(OtherHand.get(player))) {
+			OtherHand.set(player, takeOne(OtherHand.get(player)));
 		} else {
 			return false;
 		}
