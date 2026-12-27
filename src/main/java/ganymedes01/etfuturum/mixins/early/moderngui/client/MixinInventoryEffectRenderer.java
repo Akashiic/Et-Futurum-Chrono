@@ -28,13 +28,21 @@ public abstract class MixinInventoryEffectRenderer extends GuiContainer {
 		return hasNoEffects || ModernGuis.areActive();
 	}
 
-	@Inject(method = "drawScreen", at = @At("TAIL"))
-	private void drawEffects(int mouseX, int mouseY, float partialTicks, CallbackInfo ci) {
+	/**
+	 * Hodgepodge also calls it, at other times, so it is stopped here and not where it is called. MCP name: {@code drawActivePotionEffects}
+	 */
+	@Inject(method = "func_147044_g", at = @At("HEAD"), cancellable = true)
+	private void hideOldEffects(CallbackInfo ci) {
 		if (ModernGuis.areActive()) {
-			List<String> tooltip = EffectsPanel.draw(mc, guiLeft + xSize, guiTop, width, mouseX, mouseY);
-			if (tooltip != null) {
-				func_146283_a(tooltip, mouseX, mouseY);
-			}
+			ci.cancel();
+		}
+	}
+
+	@Inject(method = "drawScreen", at = @At("TAIL"))
+	private void drawTooltipOfEffects(int mouseX, int mouseY, float partialTicks, CallbackInfo ci) {
+		List<String> tooltip = ModernGuis.areActive() ? EffectsPanel.getTooltip(this) : null;
+		if (tooltip != null) {
+			func_146283_a(tooltip, mouseX, mouseY);
 		}
 	}
 }

@@ -715,8 +715,10 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 				mixins.add("moderngui.client.MixinGuiMainMenu");
 				mixins.add("moderngui.client.MixinGuiIngameForge");
 				mixins.add("moderngui.client.MixinGuiContainer_Highlight");
+				mixins.add("moderngui.client.MixinGuiContainer_Effects");
 				mixins.add("moderngui.client.MixinInventoryEffectRenderer");
 				mixins.add("moderngui.client.MixinGuiInventory");
+				mixins.add("moderngui.client.MixinGuiScreenHorseInventory");
 				mixins.add("moderngui.client.MixinGuiContainerCreative");
 				mixins.add("moderngui.client.MixinGuiAchievement");
 				mixins.add("moderngui.client.MixinGuiRepair");

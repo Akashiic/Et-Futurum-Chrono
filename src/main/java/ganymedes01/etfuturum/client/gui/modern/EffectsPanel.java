@@ -11,7 +11,9 @@ import org.lwjgl.opengl.GL11;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Comparator;
 import java.util.List;
+import java.util.Locale;
 
 /**
  * The effects of the player, at the right side of the inventory. Where they don't fit, only their icons are shown.
@@ -28,11 +30,18 @@ public final class EffectsPanel {
 	private static final int MAX_LOOSE_ROWS = 5;
 	private static final int SPACE_FOR_ROWS = 132;
 
+	/** Longer effects are not in the order of their durations, which would change all the time */
+	private static final int MAX_SORTED_DURATION = 32147;
+	private static final Comparator<PotionEffect> BY_COLOR = Comparator.comparing(PotionEffect::getIsAmbient).thenComparingInt(EffectsPanel::getColor);
+	private static final Comparator<PotionEffect> BY_DURATION = Comparator.comparing(PotionEffect::getIsAmbient).thenComparingInt(PotionEffect::getDuration)
+			.thenComparingInt(EffectsPanel::getColor);
+
 	private static GuiScreen drawnOn;
 	private static int drawnX;
 	private static int drawnY;
 	private static int drawnWidth;
 	private static int drawnHeight;
+	private static List<String> tooltip;
 
 	private EffectsPanel() {
 	}
@@ -46,7 +55,29 @@ public final class EffectsPanel {
 				effects.add(effect);
 			}
 		}
+		effects.sort(EffectsPanel::compare);
 		return effects;
+	}
+
+	private static int compare(PotionEffect first, PotionEffect second) {
+		boolean areLong = first.getDuration() > MAX_SORTED_DURATION && second.getDuration() > MAX_SORTED_DURATION;
+		boolean areAmbient = first.getIsAmbient() && second.getIsAmbient();
+		return (areLong || areAmbient ? BY_COLOR : BY_DURATION).compare(first, second);
+	}
+
+	private static int getColor(PotionEffect effect) {
+		return Potion.potionTypes[effect.getPotionID()].getLiquidColor();
+	}
+
+	private static String getDuration(PotionEffect effect) {
+		if (effect.getIsPotionDurationMax()) {
+			return Potion.getDurationString(effect);
+		}
+		int seconds = effect.getDuration() / 20;
+		int minutes = seconds / 60;
+		int hours = minutes / 60;
+		String duration = String.format(Locale.ROOT, "%02d:%02d", minutes % 60, seconds % 60);
+		return hours > 0 ? String.format(Locale.ROOT, "%02d:", hours) + duration : duration;
 	}
 
 	private static int getRowDistance(int amount) {
@@ -77,14 +108,18 @@ public final class EffectsPanel {
 	}
 
 	/**
-	 * @return The text of the effect that the mouse is over, if it is not all visible.
+	 * @return The text of the effect that the mouse was over when they were last drawn, if it was not all visible.
 	 */
-	public static List<String> draw(Minecraft mc, int inventoryRight, int top, int screenWidth, int mouseX, int mouseY) {
+	public static List<String> getTooltip(GuiScreen screen) {
+		return screen == drawnOn ? tooltip : null;
+	}
+
+	public static void draw(Minecraft mc, int inventoryRight, int top, int screenWidth, int mouseX, int mouseY) {
 		int x = inventoryRight + DISTANCE;
 		int available = screenWidth - x;
 		List<PotionEffect> effects = available < SIZE ? new ArrayList<>() : getEffects(mc);
 		int rowDistance = getRowDistance(effects.size());
-		List<String> tooltip = null;
+		tooltip = null;
 		drawnOn = mc.currentScreen;
 		drawnX = x;
 		drawnY = top;
@@ -96,7 +131,7 @@ public final class EffectsPanel {
 			Potion potion = Potion.potionTypes[effect.getPotionID()];
 			int y = top + i * rowDistance;
 			String name = getName(effect);
-			String duration = Potion.getDurationString(effect);
+			String duration = getDuration(effect);
 			int width = getWidth(mc.fontRenderer, name, duration, getMaxWidth(available));
 			drawnWidth = Math.max(drawnWidth, width);
 			GL11.glColor4f(1F, 1F, 1F, 1F);
@@ -112,14 +147,14 @@ public final class EffectsPanel {
 			boolean isCut = mc.fontRenderer.getStringWidth(name) > textWidth;
 			if (textWidth > 0 && potion.shouldRenderInvText(effect)) {
 				mc.fontRenderer.drawStringWithShadow(isCut ? cut(mc.fontRenderer, name, textWidth) : name, x + SIZE, y + PADDING, 0xFFFFFF);
-				mc.fontRenderer.drawStringWithShadow(duration, x + SIZE, y + PADDING + 9, 0x7F7F7F);
+				mc.fontRenderer.drawStringWithShadow(duration, x + SIZE, y + PADDING + 9, 0x808080);
 			}
 			if (isCut && mouseX >= x && mouseX <= x + width && mouseY >= y && mouseY < y + rowDistance) {
 				tooltip = Arrays.asList(name, duration);
 			}
 		}
+		GL11.glDisable(GL11.GL_LIGHTING);
 		GL11.glColor4f(1F, 1F, 1F, 1F);
-		return tooltip;
 	}
 
 	private static String cut(FontRenderer font, String text, int width) {
