@@ -1,5 +1,7 @@
 package ganymedes01.etfuturum.client.sound;
 
+import ganymedes01.etfuturum.client.DragonFightStatus;
+import ganymedes01.etfuturum.client.EndAmbience;
 import ganymedes01.etfuturum.client.NetherAmbience;
 import ganymedes01.etfuturum.lib.Reference;
 import ganymedes01.etfuturum.world.overworld.biome.OverworldBiome;
@@ -23,8 +25,8 @@ import java.util.Map;
  */
 public class BiomeMusic {
 
-	public static final int MIN_DELAY = 12000;
-	public static final int MAX_DELAY = 24000;
+	private static final int MIN_DELAY = 12000;
+	private static final int MAX_DELAY = 24000;
 
 	private static final ResourceLocation UNDERWATER = overworld("music.under_water");
 	/**
@@ -68,12 +70,42 @@ public class BiomeMusic {
 	}
 
 	/**
+	 * Vanilla plays the music of the fight whenever there is the bar of any boss in the End.
+	 */
+	public static MusicType getType(MusicType type) {
+		EntityPlayer player = Minecraft.getMinecraft().thePlayer;
+		if (type != MusicType.END && type != MusicType.END_BOSS || player == null || !EndAmbience.isEnd(player.worldObj)) {
+			return type;
+		}
+		return DragonFightStatus.INSTANCE.isActive() ? MusicType.END_BOSS : MusicType.END;
+	}
+
+	/**
+	 * @return the event if it is always the same one, otherwise that of vanilla. It is what has to be playing, or else the current track stops.
+	 */
+	public static ResourceLocation getFixedMusic(MusicType type) {
+		String event = switch (type) {
+			case END -> "music.end";
+			case END_BOSS -> "music.dragon";
+			case CREDITS -> "music.credits";
+			default -> null;
+		};
+		if (event != null) {
+			ResourceLocation music = new ResourceLocation(Reference.MCAssetVer, event);
+			if (Minecraft.getMinecraft().getSoundHandler().getSound(music) != null) { //Null if it could not be downloaded
+				return music;
+			}
+		}
+		return type.getMusicTickerLocation();
+	}
+
+	/**
 	 * @return the event to play when the time for new music comes
 	 */
 	public static ResourceLocation getMusic(MusicType type) {
 		EntityPlayer player = Minecraft.getMinecraft().thePlayer;
 		if (player == null || !isWorldMusic(type)) {
-			return type.getMusicTickerLocation();
+			return getFixedMusic(type);
 		}
 		BiomeGenBase biome = player.worldObj.getBiomeGenForCoords(MathHelper.floor_double(player.posX), MathHelper.floor_double(player.posZ));
 		if (type == MusicType.NETHER) {
@@ -129,6 +161,17 @@ public class BiomeMusic {
 		ResourceLocation playing = current.getPositionedSoundLocation();
 		return playing.equals(MusicType.GAME.getMusicTickerLocation()) || playing.equals(MusicType.CREATIVE.getMusicTickerLocation())
 				|| playing.equals(UNDERWATER) || playing.getResourcePath().startsWith("music.overworld.") || playing.getResourcePath().startsWith("music.nether.");
+	}
+
+	/**
+	 * Vanilla never plays the credits if there was other music before.
+	 */
+	public static int getMinDelay(MusicType type, int original) {
+		return type == MusicType.CREDITS ? 0 : isWorldMusic(type) ? MIN_DELAY : original;
+	}
+
+	public static int getMaxDelay(MusicType type, int original) {
+		return type == MusicType.CREDITS ? 0 : isWorldMusic(type) ? MAX_DELAY : original;
 	}
 
 	/**

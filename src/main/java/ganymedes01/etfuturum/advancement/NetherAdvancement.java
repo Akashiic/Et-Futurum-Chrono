@@ -7,20 +7,14 @@ import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
-import net.minecraft.network.play.server.S37PacketStatistics;
 import net.minecraft.stats.Achievement;
-import net.minecraft.stats.StatisticsFile;
 import net.minecraftforge.common.AchievementPage;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.common.util.FakePlayer;
-import net.minecraftforge.event.entity.player.AchievementEvent;
 
-import java.util.Collections;
 import java.util.Locale;
 import java.util.function.Supplier;
 
 /**
- * The Nether page of the advancements in newer versions, as achievements. Unlike other achievements these don't need the one before them.
+ * The Nether page of the advancements in newer versions, as achievements.
  */
 public enum NetherAdvancement {
 
@@ -58,7 +52,7 @@ public enum NetherAdvancement {
 	private final boolean challenge;
 	private final Supplier<ItemStack> icon;
 	/** Null if they are turned off */
-	private Achievement achievement;
+	private AdvancementAchievement achievement;
 
 	NetherAdvancement(NetherAdvancement parent, int column, int row, Supplier<ItemStack> icon) {
 		this(parent, column, row, 0, false, icon);
@@ -91,21 +85,11 @@ public enum NetherAdvancement {
 	public static void register() {
 		Achievement[] achievements = new Achievement[VALUES.length];
 		for (NetherAdvancement advancement : VALUES) {
-			achievements[advancement.ordinal()] = advancement.createAchievement();
+			advancement.achievement = new AdvancementAchievement("nether." + advancement.getName(), advancement.column, advancement.row - CENTER_ROW, advancement.icon.get(),
+					advancement.parent == null ? null : advancement.parent.achievement, advancement.challenge, advancement.experience);
+			achievements[advancement.ordinal()] = advancement.achievement.achievement;
 		}
 		AchievementPage.registerAchievementPage(new AchievementPage("Nether", achievements));
-	}
-
-	private Achievement createAchievement() {
-		String name = "etfuturum.nether." + getName();
-		achievement = new Achievement("achievement." + name, name, column, row - CENTER_ROW, icon.get(), parent == null ? null : parent.achievement);
-		if (parent == null) {
-			achievement.initIndependentStat();
-		}
-		if (challenge) {
-			achievement.setSpecial();
-		}
-		return achievement.registerStat();
 	}
 
 	/**
@@ -131,31 +115,15 @@ public enum NetherAdvancement {
 	 * @return If the player could still get it
 	 */
 	public boolean isMissing(EntityPlayerMP player) {
-		return achievement != null && !player.func_147099_x/*getStatFile*/().hasAchievementUnlocked(achievement);
+		return achievement != null && achievement.isMissing(player);
 	}
 
 	/**
 	 * Does nothing on the client, for fake players and if the player already has it.
 	 */
 	public void award(EntityPlayer player) {
-		if (!(player instanceof EntityPlayerMP) || player instanceof FakePlayer || ((EntityPlayerMP) player).playerNetServerHandler == null) {
-			return;
-		}
-		EntityPlayerMP playerMP = (EntityPlayerMP) player;
-		if (!isMissing(playerMP) || MinecraftForge.EVENT_BUS.post(new AchievementEvent(player, achievement))) {
-			return;
-		}
-		StatisticsFile stats = playerMP.func_147099_x/*getStatFile*/();
-		if (this == ROOT) {
-			//Nobody gets told about this one. There is only a message if the value was 0 before, on the client as well.
-			stats.func_150873_a/*unlockAchievement*/(player, achievement, -1);
-			playerMP.playerNetServerHandler.sendPacket(new S37PacketStatistics(Collections.singletonMap(achievement, -1)));
-		}
-		//EntityPlayerMP.addStat would refuse it without the one before
-		stats.func_150873_a/*unlockAchievement*/(player, achievement, 1);
-		stats.func_150876_a/*sendStats*/(playerMP);
-		if (experience > 0) {
-			player.addExperience(experience);
+		if (achievement != null) {
+			achievement.award(player);
 		}
 	}
 }

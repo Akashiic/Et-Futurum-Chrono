@@ -611,6 +611,7 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 
 			if (ConfigSounds.biomeMusic) {
 				mixins.add("sounds.client.MixinMusicTicker");
+				mixins.add("sounds.client.MixinGuiWinGame");
 			}
 
 			mixins.add("particlelimit.client.MixinEffectRenderer");

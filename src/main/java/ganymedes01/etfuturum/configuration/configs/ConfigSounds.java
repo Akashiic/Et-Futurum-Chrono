@@ -85,6 +85,7 @@ public class ConfigSounds extends ConfigBase {
 	public static boolean leashSounds;
 	public static boolean fixSilentPlacing;
 	public static boolean netherAmbience;
+	public static boolean endAmbience;
 	public static boolean noteBlockNotes;
 	public static boolean endPortalFillSounds;
 	public static boolean rainSounds;
@@ -158,6 +159,7 @@ public class ConfigSounds extends ConfigBase {
 		furnaceCrackling = getBoolean("furnaceCrackling", catBlocksItems, true, "Adds furnace crackling to lit furnace blocks.");
 
 		netherAmbience = getBoolean("netherAmbience", catAmbient, true, "Play new ambience in the Nether.");
+		endAmbience = getBoolean("endAmbience", catAmbient, true, "Cave sounds in the End only play after a while in dark places, and not under its open sky.");
 		rainSounds = getBoolean("rainSounds", catAmbient, true, "Replace rain sounds with new, calm ones introduced in 1.11+");
 		caveAmbience = getBoolean("caveAmbience", catAmbient, true, "Add new cave ambience, adding more eerie cave sounds that occasionally play underground or in dark areas.");
 
@@ -165,7 +167,7 @@ public class ConfigSounds extends ConfigBase {
 		blockAmbience = getBoolean("blockAmbience", catAmbient, true, "Ambient sounds of sand and dead bushes in the desert, of ice over water and of poplar leaves.");
 
 		modernMusic = getBoolean("modernMusic", catMusic, true, "Add the new tracks to the music of the main menu, of survival and of creative.");
-		biomeMusic = getBoolean("biomeMusic", catMusic, true, "Some biomes of the overworld, the Nether and being underwater have their own music, and the wait between tracks is the one of new versions. Biomes of other mods are recognized by their name.");
+		biomeMusic = getBoolean("biomeMusic", catMusic, true, "Some biomes of the overworld, the Nether and being underwater have their own music, the End, the fight against the dragon and the credits have the tracks of new versions, and the wait between tracks is the one of new versions. Biomes of other mods are recognized by their name.");
 
 		thornsSounds = getBoolean("thornsSounds", catEntity, true, "New sounds for being hurt by the Thorns enchantment.");
 		horseEatCowMilk = getBoolean("horseEatCowMilk", catEntity, true, "Sounds for horses eating food and cows being milked.");
