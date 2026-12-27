@@ -731,6 +731,7 @@ public class EtFuturum {
 		DimensionProviderEFRNether.loadComplete();
 		NetherSpawnLists.loadComplete();
 		ModRecipes.loadComplete();
+		proxy.loadComplete();
 
 		if (ConfigExperiments.endDimensionProvider) {
 			DimensionProviderEFREnd.init(); // Come back to

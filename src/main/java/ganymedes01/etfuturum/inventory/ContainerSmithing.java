@@ -60,7 +60,7 @@ public class ContainerSmithing extends ContainerTable {
 		}
 		for (SmithingTableRecipe recipe : SmithingTableRecipes.getInstance().getRecipes()) {
 			if (recipe.matches(base, addition)) {
-				usesTemplate = recipe.isNetheriteUpgrade() && ConfigBlocksItems.netheriteNeedsTemplate;
+				usesTemplate = recipe.isNetheriteUpgrade() && ConfigBlocksItems.netheriteUpgradeNeedsTemplate;
 				return usesTemplate && template == null ? null : recipe.getResult(base);
 			}
 		}

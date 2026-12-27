@@ -2,6 +2,7 @@ package ganymedes01.etfuturum.client.renderer.entity;
 
 import com.mojang.authlib.GameProfile;
 import ganymedes01.etfuturum.ModBlocks;
+import ganymedes01.etfuturum.client.renderer.item.HeldItemPose;
 import ganymedes01.etfuturum.tileentities.TileEntityBanner;
 import net.minecraft.block.Block;
 import net.minecraft.client.model.ModelRenderer;
@@ -169,7 +170,7 @@ public final class MobEquipmentRenderer {
 			GL11.glRotatef(-90, 1, 0, 0);
 			GL11.glRotatef(20, 0, 0, 1);
 		}
-		renderItem(entity, stack);
+		HeldItemPose.draw(stack, () -> renderItem(entity, stack));
 		GL11.glPopMatrix();
 	}
 
