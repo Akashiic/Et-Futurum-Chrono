@@ -2,13 +2,16 @@ package ganymedes01.etfuturum.mixins.early.moderngui.client;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.llamalad7.mixinextras.sugar.Local;
 import cpw.mods.fml.common.Loader;
+import ganymedes01.etfuturum.client.gui.modern.EntityPortrait;
 import ganymedes01.etfuturum.client.gui.modern.ModernGuis;
 import ganymedes01.etfuturum.compat.nei.ModernGuiHandler;
 import net.minecraft.client.gui.FontRenderer;
 import net.minecraft.client.gui.inventory.GuiInventory;
 import net.minecraft.client.renderer.InventoryEffectRenderer;
 import net.minecraft.client.renderer.texture.TextureManager;
+import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.inventory.Container;
 import net.minecraft.inventory.Slot;
 import net.minecraft.util.ResourceLocation;
@@ -88,5 +91,27 @@ public abstract class MixinGuiInventory extends InventoryEffectRenderer {
 	@WrapOperation(method = "drawGuiContainerForegroundLayer", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/FontRenderer;drawString(Ljava/lang/String;III)I", ordinal = 0), require = 0)
 	private int moveTitle(FontRenderer font, String text, int x, int y, int color, Operation<Integer> original) {
 		return ModernGuis.areActive() ? original.call(font, text, 97, 6, color) : original.call(font, text, x, y, color);
+	}
+
+	/**
+	 * MCP name: {@code drawEntityOnScreen}
+	 */
+	@WrapOperation(method = "drawGuiContainerBackgroundLayer", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/inventory/GuiInventory;func_147046_a(IIIFFLnet/minecraft/entity/EntityLivingBase;)V"), require = 0)
+	private void drawPortrait(int x, int y, int size, float lookX, float lookY, EntityLivingBase entity, Operation<Void> original, @Local(argsOnly = true, ordinal = 0) int mouseX, @Local(argsOnly = true, ordinal = 1) int mouseY) {
+		if (ModernGuis.areActive()) {
+			EntityPortrait.draw(guiLeft + 26, guiTop + 8, guiLeft + 75, guiTop + 78, 30, 0.0625F, mouseX, mouseY, height, entity);
+		} else {
+			original.call(x, y, size, lookX, lookY, entity);
+		}
+	}
+
+	/**
+	 * MCP name: {@code drawEntityOnScreen}
+	 */
+	@Inject(method = "func_147046_a", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/RenderHelper;enableStandardItemLighting()V", shift = At.Shift.AFTER), require = 0)
+	private static void lightFromTheFront(CallbackInfo ci) {
+		if (ModernGuis.areActive()) {
+			EntityPortrait.moveLights();
+		}
 	}
 }
