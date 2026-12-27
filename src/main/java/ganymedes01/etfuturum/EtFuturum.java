@@ -86,6 +86,8 @@ import ganymedes01.etfuturum.lib.Reference;
 
 import ganymedes01.etfuturum.entities.villager.VillagerJob;
 import ganymedes01.etfuturum.entities.villager.VillagerTrades;
+import ganymedes01.etfuturum.network.DragonFightHandler;
+import ganymedes01.etfuturum.network.DragonFightMessage;
 import ganymedes01.etfuturum.network.GhostRecipeHandler;
 import ganymedes01.etfuturum.network.GhostRecipeMessage;
 import ganymedes01.etfuturum.network.PlaceRecipeHandler;
@@ -450,6 +452,7 @@ public class EtFuturum {
 		networkWrapper.registerMessage(MerchantOffersHandler.class, MerchantOffersMessage.class, 60, Side.CLIENT);
 		networkWrapper.registerMessage(VillagerLookHandler.class, VillagerLookMessage.class, 61, Side.CLIENT);
 		networkWrapper.registerMessage(RaidBarHandler.class, RaidBarMessage.class, 62, Side.CLIENT);
+		networkWrapper.registerMessage(DragonFightHandler.class, DragonFightMessage.class, 64, Side.CLIENT);
 		networkWrapper.registerMessage(CombatRulesHandler.class, CombatRulesMessage.class, 63, Side.CLIENT);
 		networkWrapper.registerMessage(SmashHandler.class, SmashMessage.class, 31, Side.CLIENT);
 		networkWrapper.registerMessage(SpearJabHandler.class, SpearJabMessage.class, 41, Side.SERVER);
@@ -1079,6 +1082,9 @@ public class EtFuturum {
 		}
 		if (ConfigSounds.biomeMusic) {
 			config.addFilesOf(ModernSoundEvents.BIOME_MUSIC);
+			config.addSoundEvent(ver, "music.end", "music");
+			config.addSoundEvent(ver, "music.dragon", "music");
+			config.addSoundEvent(ver, "music.credits", "music");
 		}
 		if (NetherliciousMigration.isActive()) {
 			config.addFilesOf(ModernSoundEvents.NETHERLICIOUS_RECORDS);

@@ -17,11 +17,11 @@ import org.lwjgl.opengl.GLContext;
 import org.lwjgl.opengl.NVFogDistance;
 
 /**
- * The fog of the biomes of the Nether, and the one inside of lava. The color of the biomes around is only looked up once per tick.
+ * The fog of the biomes of the Nether, of the End, and the one inside of lava. The color of the biomes around is only looked up once per tick.
  */
-public class NetherFog {
+public class DimensionFog {
 
-	public static final NetherFog INSTANCE = new NetherFog();
+	public static final DimensionFog INSTANCE = new DimensionFog();
 
 	private static final float START = 10;
 	private static final float END = 96;
@@ -29,17 +29,26 @@ public class NetherFog {
 	private final float[] color = new float[3];
 	private final float[] prevColor = new float[3];
 	private World lastWorld;
+	private boolean isEnd;
 
-	private NetherFog() {
+	private DimensionFog() {
 	}
 
 	public void tick(World world, EntityLivingBase viewer) {
-		if (viewer == null || !ConfigWorld.netherFog || !NetherAmbience.isNether(world)) {
+		boolean isNether = ConfigWorld.netherFog && NetherAmbience.isNether(world);
+		isEnd = ConfigWorld.endFog && EndAmbience.isEnd(world);
+		if (viewer == null || !isNether && !isEnd) {
 			lastWorld = null;
 			return;
 		}
 		System.arraycopy(color, 0, prevColor, 0, 3);
-		BiomeColorSampler.sample(world, viewer.posX, viewer.posZ, NetherAmbience::getFogColor, color);
+		if (isEnd) {
+			color[0] = (EndAmbience.FOG_COLOR >> 16 & 255) / 255F;
+			color[1] = (EndAmbience.FOG_COLOR >> 8 & 255) / 255F;
+			color[2] = (EndAmbience.FOG_COLOR & 255) / 255F;
+		} else {
+			BiomeColorSampler.sample(world, viewer.posX, viewer.posZ, NetherAmbience::getFogColor, color);
+		}
 		if (world != lastWorld) {
 			System.arraycopy(color, 0, prevColor, 0, 3);
 			lastWorld = world;
@@ -132,7 +141,12 @@ public class NetherFog {
 				setFog(0.25F, 1);
 			}
 		} else if (lastWorld != null && event.entity.worldObj == lastWorld && material != Material.water) {
-			setFog(START, Math.min(END, far));
+			if (isEnd && !DragonFightStatus.INSTANCE.isActive()) {
+				//Only hides where the world ends. In 1.7.10 the End always looked as if there was a fight.
+				setFog(far - MathHelper.clamp_float(far / 10, 4, 64), far);
+			} else {
+				setFog(START, Math.min(END, far));
+			}
 		} else {
 			return;
 		}

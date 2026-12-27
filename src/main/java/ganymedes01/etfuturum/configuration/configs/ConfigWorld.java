@@ -37,6 +37,7 @@ public class ConfigWorld extends ConfigBase {
 	public static boolean modernBlockLightTint;
 	public static boolean modernNightVision;
 	public static boolean netherFog;
+	public static boolean endFog;
 	public static boolean lavaFog;
 	public static boolean netherParticles;
 	public static boolean enableAirDebris;
@@ -140,6 +141,7 @@ public class ConfigWorld extends ConfigBase {
 		modernBlockLightTint = getBoolean("modernBlockLightTint", catClient, true, "Adjust block light color and gradient to match modern Minecraft.");
 		modernNightVision = getBoolean("modernNightVision", catClient, true, "Adjust night vision to match modern Minecraft.");
 		netherFog = getBoolean("netherFog", catClient, true, "Each biome of the Nether has the color of fog of newer versions, and the fog always ends at 96 blocks no matter the render distance.");
+		endFog = getBoolean("endFog", catClient, true, "Fog of the End like in newer versions: only as far as the render distance, and up to 96 blocks during the fight against the dragon. Before, it always ended at half of the render distance.");
 		lavaFog = getBoolean("lavaFog", catClient, true, "See as far inside of lava as in newer versions: almost nothing, or up to 5 blocks with fire resistance.");
 		netherParticles = getBoolean("netherParticles", catClient, true, "Spores and ashes in the air of the biomes of the Nether.");
 		enableAirDebris = getBoolean("enableAirDebris", catGeneration, false, "Can ancient debris generate next to air?");

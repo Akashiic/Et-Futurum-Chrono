@@ -68,7 +68,12 @@ public class GuiAdvancements extends GuiScreen implements IProgressMeter {
 		//The set doesn't keep the order in which the pages were registered
 		for (int i = 0; i < AchievementPage.getAchievementPages().size(); i++) {
 			AchievementPage achievementPage = AchievementPage.getAchievementPage(i);
-			addTab(achievementPage.getName(), achievementPage.getName().equals("Nether") ? "nether" : "adventure", achievementPage.getAchievements());
+			String background = switch (achievementPage.getName()) {
+				case "Nether" -> "nether";
+				case "The End" -> "end";
+				default -> "adventure";
+			};
+			addTab(achievementPage.getName(), background, achievementPage.getAchievements());
 		}
 		if (!tabs.isEmpty()) {
 			selectedTab = tabs.get(0);
