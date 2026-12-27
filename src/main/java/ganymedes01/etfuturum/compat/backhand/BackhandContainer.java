@@ -1,12 +1,14 @@
 package ganymedes01.etfuturum.compat.backhand;
 
+import com.google.common.collect.ListMultimap;
 import com.google.common.eventbus.EventBus;
 import cpw.mods.fml.common.DummyModContainer;
 import cpw.mods.fml.common.LoadController;
+import cpw.mods.fml.common.ModContainer;
 import cpw.mods.fml.common.ModMetadata;
+import cpw.mods.fml.relauncher.ReflectionHelper;
+import ganymedes01.etfuturum.core.utils.Logger;
 import ganymedes01.etfuturum.lib.Reference;
-
-import java.util.List;
 
 /**
  * Makes Loader.isModLoaded("backhand") true, so that other mods turn on what they have for an off hand.
@@ -32,11 +34,15 @@ public class BackhandContainer extends DummyModContainer {
 
 	@Override
 	public boolean registerBus(EventBus bus, LoadController controller) {
+		try {
+			//FML leaves out containers like this one, but Angelica looks for the version of Backhand through its classes
+			ListMultimap<String, ModContainer> packageOwners = ReflectionHelper.getPrivateValue(LoadController.class, controller, "packageOwners");
+			for (String name : BackhandShim.PACKAGES) {
+				packageOwners.put(name, this);
+			}
+		} catch (RuntimeException e) {
+			Logger.warn("Some mods may not find out which version of Backhand they should support: " + e);
+		}
 		return true;
-	}
-
-	@Override
-	public List<String> getOwnedPackages() {
-		return BackhandShim.PACKAGES;
 	}
 }

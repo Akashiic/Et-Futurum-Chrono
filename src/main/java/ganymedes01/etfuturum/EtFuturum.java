@@ -443,11 +443,11 @@ public class EtFuturum {
 		networkWrapper.registerMessage(DeathPositionHandler.class, DeathPositionMessage.class, 45, Side.CLIENT);
 		networkWrapper.registerMessage(StopSoundHandler.class, StopSoundMessage.class, 46, Side.CLIENT);
 		networkWrapper.registerMessage(PlayerPoseHandler.class, PlayerPoseMessage.class, 47, Side.CLIENT);
-		networkWrapper.registerMessage(OffhandPacketHandler.class, OffhandPacketMessage.class, 48, Side.SERVER);
-		networkWrapper.registerMessage(OffhandSwapHandler.class, OffhandSwapMessage.class, 49, Side.SERVER);
-		networkWrapper.registerMessage(OffhandStackHandler.class, OffhandStackMessage.class, 50, Side.CLIENT);
-		networkWrapper.registerMessage(OffhandActionHandler.class, OffhandActionMessage.class, 51, Side.CLIENT);
-		networkWrapper.registerMessage(OffhandRulesHandler.class, OffhandRulesMessage.class, 52, Side.CLIENT);
+		networkWrapper.registerMessage(OffhandPacketHandler.class, OffhandPacketMessage.class, 52, Side.SERVER);
+		networkWrapper.registerMessage(OffhandSwapHandler.class, OffhandSwapMessage.class, 53, Side.SERVER);
+		networkWrapper.registerMessage(OffhandStackHandler.class, OffhandStackMessage.class, 54, Side.CLIENT);
+		networkWrapper.registerMessage(OffhandActionHandler.class, OffhandActionMessage.class, 55, Side.CLIENT);
+		networkWrapper.registerMessage(OffhandRulesHandler.class, OffhandRulesMessage.class, 56, Side.CLIENT);
 		networkWrapper.registerMessage(SpearHitHandler.class, SpearHitMessage.class, 42, Side.CLIENT);
 
 		if (!Reference.SNAPSHOT_BUILD && !Reference.DEV_ENVIRONMENT) {
