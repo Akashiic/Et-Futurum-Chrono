@@ -12,6 +12,7 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 
 import java.lang.reflect.Field;
+import java.lang.reflect.Method;
 
 /**
  * Inventory Tweaks fills the selected slot again when it gets empty. That would take a new stack out of the inventory whenever the item in it
@@ -25,7 +26,7 @@ public final class OffhandRefill {
 	/** Enough for the answer of a server that is far away. */
 	private static final int PAUSE_TICKS = 40;
 
-	private Object tweaks;
+	private Method getTweaks;
 	private Field storedId;
 	private Field storedDamage;
 	private int pausedTicks;
@@ -39,10 +40,10 @@ public final class OffhandRefill {
 	public boolean find() {
 		try {
 			Class<?> tweaksClass = Class.forName("invtweaks.InvTweaks");
-			tweaks = tweaksClass.getMethod("getInstance").invoke(null);
+			getTweaks = tweaksClass.getMethod("getInstance");
 			storedId = ReflectionHelper.findField(tweaksClass, "storedStackId");
 			storedDamage = ReflectionHelper.findField(tweaksClass, "storedStackDamage");
-			return tweaks != null && storedId.getType() == String.class && storedDamage.getType() == int.class;
+			return true;
 		} catch (ReflectiveOperationException | RuntimeException e) {
 			Logger.warn("Inventory Tweaks may fill the selected slot again after the hands were swapped: " + e);
 			return false;
@@ -62,9 +63,14 @@ public final class OffhandRefill {
 		pausedTicks--;
 		ItemStack held = mc.thePlayer.inventory.getCurrentItem();
 		try {
+			//It doesn't exist yet when the mods are loaded
+			Object tweaks = getTweaks.invoke(null);
+			if (tweaks == null) {
+				return;
+			}
 			storedId.set(tweaks, held == null ? null : Item.itemRegistry.getNameForObject(held.getItem()));
 			storedDamage.setInt(tweaks, held == null ? 0 : held.getItemDamage());
-		} catch (IllegalAccessException e) {
+		} catch (ReflectiveOperationException | RuntimeException e) {
 			pausedTicks = 0;
 		}
 	}
