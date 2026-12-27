@@ -236,9 +236,8 @@ public final class PiglinItems {
 		return ModBlocks.NETHER_WART.isEnabled() && world.getBlock(x, y, z) == ModBlocks.NETHER_WART.get() && world.getBlockMetadata(x, y, z) == 0;
 	}
 
-	public static boolean isRepellent(World world, int x, int y, int z) {
-		Block block = world.getBlock(x, y, z);
-		if (block == Blocks.air || block == Blocks.netherrack) {
+	public static boolean isRepellent(Block block, World world, int x, int y, int z) {
+		if (block == Blocks.netherrack) {
 			return false;
 		}
 		return block == ModBlocks.SOUL_TORCH.get() || block == ModBlocks.SOUL_LANTERN.get()

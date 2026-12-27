@@ -1,7 +1,6 @@
 package ganymedes01.etfuturum.world.nether.spawn;
 
 import ganymedes01.etfuturum.configuration.configs.ConfigEntities;
-import ganymedes01.etfuturum.configuration.configs.ConfigExperiments;
 import ganymedes01.etfuturum.core.utils.Logger;
 import ganymedes01.etfuturum.entities.EntityHoglin;
 import ganymedes01.etfuturum.entities.EntityPiglin;
@@ -88,10 +87,10 @@ public final class NetherSpawnLists {
 	}
 
 	/**
-	 * @return If the biomes are in the world. The generator of this mod has them as well.
+	 * @return If the biomes are in the world
 	 */
 	private static boolean isGenerated() {
-		return DimensionProviderEFRNether.isEnabled() && (DimensionProviderEFRNether.hasGenerator() || ConfigExperiments.netherDimensionProvider);
+		return DimensionProviderEFRNether.isEnabled() && DimensionProviderEFRNether.hasGenerator();
 	}
 
 	private static Stream<BiomeGenBase> getBiomes() {

@@ -1,13 +1,12 @@
 package ganymedes01.etfuturum.world.nether.biome;
 
 import ganymedes01.etfuturum.ModBlocks;
-import ganymedes01.etfuturum.world.nether.biome.decorator.NetherForestDecorator;
 import net.minecraft.init.Blocks;
 
 public class BiomeWarpedForest extends NetherBiomeBase {
 
 	public BiomeWarpedForest(int id) {
-		super(id, NetherForestDecorator.newWarpedForestDecorator());
+		super(id);
 		this.setColor(0x49907B);
 		fogSkyColor = 0x1A051A;
 		this.topBlock = ModBlocks.NYLIUM.get();

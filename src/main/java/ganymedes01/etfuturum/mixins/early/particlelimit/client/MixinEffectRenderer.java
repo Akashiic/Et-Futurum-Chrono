@@ -5,7 +5,10 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.Constant;
 import org.spongepowered.asm.mixin.injection.ModifyConstant;
 
-@Mixin(EffectRenderer.class)
+/**
+ * Has a low priority because only one mixin can change a constant, and the game doesn't start if the one of Hodgepodge doesn't get it.
+ */
+@Mixin(value = EffectRenderer.class, priority = 900)
 public class MixinEffectRenderer {
 
 	private static final int VANILLA_LIMIT = 4000;

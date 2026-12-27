@@ -1,6 +1,5 @@
 package ganymedes01.etfuturum.world.nether.biome;
 
-import ganymedes01.etfuturum.world.nether.biome.decorator.NetherBiomeDecorator;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraftforge.common.BiomeDictionary;
@@ -10,11 +9,9 @@ import java.util.Random;
 public class NetherBiomeBase extends BiomeGenBase {
 
 	public int fogSkyColor;
-	private final NetherBiomeDecorator decorator;
 
-	public NetherBiomeBase(int id, NetherBiomeDecorator decorator) {
+	public NetherBiomeBase(int id) {
 		super(id);
-		this.decorator = decorator;
 		this.setDisableRain();
 		this.setTemperatureRainfall(2.0F, 0.0F);
 
@@ -29,13 +26,11 @@ public class NetherBiomeBase extends BiomeGenBase {
 		this.spawnableCaveCreatureList.clear();
 	}
 
-	public void populate(World world, Random rand, int x, int z) {
-		decorator.populate(world, rand, x, z);
-	}
-
+	/**
+	 * What decorates it is up to the mod that generates the Nether. Vanilla would add plants of the Overworld.
+	 */
 	@Override
 	public void decorate(World world, Random rand, int x, int z) {
-		decorator.decorate(world, rand, x, z);
 	}
 
 	@Override

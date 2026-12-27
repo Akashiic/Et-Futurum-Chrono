@@ -24,7 +24,6 @@ public class ConfigExperiments extends ConfigBase {
 	public static boolean enableDripstone;
 	public static boolean enableLightningRod;
 
-	public static boolean netherDimensionProvider;
 	public static boolean endDimensionProvider;
 
 	public ConfigExperiments(File file) {
@@ -52,7 +51,6 @@ public class ConfigExperiments extends ConfigBase {
 		enableMossAzalea = getBoolean("enableMossAzalea", catExperiments, true, "Enables moss and azalea. Bonemeal spreads moss and grows azaleas into trees. They do not generate naturally.");
 		enableLightningRod = getBoolean("enableLightningRod", catExperiments, true, "Enables the lightning rod. It attracts lightning in a radius of 128 blocks and emits a redstone signal when it is struck.");
 
-		netherDimensionProvider = getBoolean("netherDimensionProvider", catExperiments, false, "Generates the Nether with the old generator of this mod, which has the shape of the vanilla Nether with new biomes in it. It is not used if another mod like VitaGenesis generates the Nether, or if Netherlicious is installed. Needs enableNewNether in world.cfg, where the IDs and weights of the biomes are as well.");
 		endDimensionProvider = getBoolean("endDimensionProvider", catExperiments, false, "Enables outer end island generation from 1.9. A gateway to the outer islands appears each time a dragon is killed, up to 20. The new dragon fight is currently not implemented.");
 	}
 
