@@ -1,12 +1,15 @@
 package ganymedes01.etfuturum.world.generate.structure;
 
+import ganymedes01.etfuturum.configuration.configs.ConfigBlocksItems;
 import ganymedes01.etfuturum.core.utils.helpers.BlockPos;
 import ganymedes01.etfuturum.core.utils.structurenbt.BlockStateContainer;
 import ganymedes01.etfuturum.core.utils.structurenbt.EFRBlockStateConverter;
 import ganymedes01.etfuturum.core.utils.structurenbt.NBTStructure;
+import ganymedes01.etfuturum.world.map.ExplorationMaps;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockDoor;
 import net.minecraft.block.BlockTrapDoor;
+import net.minecraft.inventory.IInventory;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.world.World;
 import net.minecraft.world.gen.feature.WorldGenerator;
@@ -79,6 +82,19 @@ public class WorldGenShipwreck extends WorldGenerator {
                 return;
             }
             super.setBlockState(world, rand, x, y, z, state, integrity);
+        }
+
+        @Override
+        protected void onInventoryFilled(Random rand, IInventory inventory, ChestGenHooks loot) {
+            if (loot != ChestGenHooks.getInfo(SHIPWRECK_MAP) || !ConfigBlocksItems.enableExplorationMaps || !ExplorationMaps.hasLocator()) {
+                return;
+            }
+            // The first free slot after a random one
+            int slot = rand.nextInt(inventory.getSizeInventory());
+            for (int i = 0; i < inventory.getSizeInventory() && inventory.getStackInSlot(slot) != null; i++) {
+                slot = (slot + 1) % inventory.getSizeInventory();
+            }
+            inventory.setInventorySlotContents(slot, ExplorationMaps.create("buried_treasure_map", "#minecraft:on_treasure_maps", "red_x", 1, 50, false, null));
         }
 
         // Structure blocks are placed directly above chests and contain the loot table identifier

@@ -2,12 +2,15 @@ package ganymedes01.etfuturum.entities.villager;
 
 import ganymedes01.etfuturum.ModEnchantments;
 import ganymedes01.etfuturum.ModItems;
+import ganymedes01.etfuturum.configuration.configs.ConfigBlocksItems;
 import ganymedes01.etfuturum.items.ItemSuspiciousStew;
 import ganymedes01.etfuturum.lib.Reference;
+import ganymedes01.etfuturum.world.map.ExplorationMaps;
 import net.minecraft.enchantment.Enchantment;
 import net.minecraft.enchantment.EnchantmentData;
 import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.entity.passive.EntitySheep;
+import net.minecraft.entity.passive.EntityVillager;
 import net.minecraft.init.Items;
 import net.minecraft.item.ItemArmor;
 import net.minecraft.item.ItemStack;
@@ -39,6 +42,10 @@ public final class VillagerTrades {
 	private static final int TRADES_PER_LEVEL = 2;
 	/** How often trades of this version can be used at first. */
 	private static final int VANILLA_USES = 7;
+	private static final String MAP_OPTION = "shows=";
+	private static final int MAP_ZOOM = 2;
+	/** How far maps for sale search. */
+	private static final int MAP_RADIUS = 100;
 	private static final int MIN_ENCHANTING_LEVEL = 5;
 	private static final int MAX_ENCHANTING_LEVEL = 19;
 	/** The potions of this version, also the long and the strong ones. */
@@ -77,7 +84,8 @@ public final class VillagerTrades {
 	/**
 	 * @return What a villager offers in addition when it reaches a level
 	 */
-	public static List<MerchantRecipe> create(VillagerJob job, int level, String biome, Random random) {
+	public static List<MerchantRecipe> create(VillagerJob job, int level, String biome, EntityVillager villager) {
+		Random random = villager.getRNG();
 		List<Entry> choice = new ArrayList<>();
 		for (Entry entry : TRADES.getOrDefault(job, new ArrayList<>())) {
 			if (entry.level == level && (entry.biomes == null || entry.biomes.contains(biome))) {
@@ -86,7 +94,7 @@ public final class VillagerTrades {
 		}
 		List<MerchantRecipe> offers = new ArrayList<>();
 		while (offers.size() < TRADES_PER_LEVEL && !choice.isEmpty()) {
-			MerchantRecipe offer = choice.remove(random.nextInt(choice.size())).create(random);
+			MerchantRecipe offer = choice.remove(random.nextInt(choice.size())).create(villager);
 			if (offer != null) {
 				offers.add(offer);
 			}
@@ -122,7 +130,7 @@ public final class VillagerTrades {
 				entry.level = Integer.parseInt(parts[0]);
 				entry.wanted = readItem(wanted[0], color);
 				entry.alsoWanted = wanted.length > 1 ? readItem(wanted[1], color) : null;
-				entry.sold = readItem(parts[2], color);
+				entry.sold = options[options.length - 1].startsWith(MAP_OPTION) ? createMap(parts[2], options[options.length - 1]) : readItem(parts[2], color);
 				entry.uses = Integer.parseInt(options[0]);
 				entry.experience = Integer.parseInt(options[1]);
 				for (int i = 2; i < options.length; i++) {
@@ -140,9 +148,14 @@ public final class VillagerTrades {
 				biomes = new HashSet<>(Arrays.asList(value.split(",")));
 			} else if (option.startsWith("discount=")) {
 				discount = Float.parseFloat(value);
-			} else if (!option.startsWith("colors=")) {
+			} else if (!option.startsWith("colors=") && !option.startsWith(MAP_OPTION)) {
 				modifier = option;
 			}
+		}
+
+		private static ItemStack createMap(String name, String option) {
+			return ConfigBlocksItems.enableExplorationMaps
+					? ExplorationMaps.create(name, "#minecraft:on_" + name + "s", option.substring(MAP_OPTION.length()), MAP_ZOOM, MAP_RADIUS, true, null) : null;
 		}
 
 		private static ItemStack readItem(String text, String color) {
@@ -158,9 +171,13 @@ public final class VillagerTrades {
 		/**
 		 * @return null if this one can't be made
 		 */
-		private MerchantRecipe create(Random random) {
+		private MerchantRecipe create(EntityVillager villager) {
+			Random random = villager.getRNG();
 			ItemStack price = wanted.copy();
-			ItemStack result = sold.copy();
+			ItemStack result = ExplorationMaps.isUnlocated(sold) ? ExplorationMaps.locate(sold, villager.worldObj, villager) : sold.copy();
+			if (result == null) {
+				return null;
+			}
 			switch (modifier) {
 				case "enchanted" -> {
 					int enchantingLevel = MIN_ENCHANTING_LEVEL + random.nextInt(MAX_ENCHANTING_LEVEL - MIN_ENCHANTING_LEVEL + 1);

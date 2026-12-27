@@ -1,7 +1,10 @@
 package ganymedes01.etfuturum.inventory;
 
 import ganymedes01.etfuturum.ModBlocks;
+import ganymedes01.etfuturum.configuration.configs.ConfigBlocksItems;
+import ganymedes01.etfuturum.ducks.IExplorationMap;
 import ganymedes01.etfuturum.ducks.ILockableMap;
+import ganymedes01.etfuturum.world.map.ExplorationMaps;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.entity.player.InventoryPlayer;
@@ -82,7 +85,7 @@ public class ContainerCartographyTable extends ContainerTable {
 			stack.stackSize = 2;
 			return stack;
 		}
-		if (((ILockableMap) data).etfuturum$isLocked() || action == Action.SCALE && data.scale >= MAX_SCALE) {
+		if (((ILockableMap) data).etfuturum$isLocked() || action == Action.SCALE && (data.scale >= MAX_SCALE || ExplorationMaps.getMap(map) != null)) {
 			return null;
 		}
 		NBTTagCompound nbt = stack.hasTagCompound() ? stack.getTagCompound() : new NBTTagCompound();
@@ -121,6 +124,9 @@ public class ContainerCartographyTable extends ContainerTable {
 		data.scale = old.scale;
 		data.colors = old.colors.clone();
 		((ILockableMap) data).etfuturum$setLocked(true);
+		if (ConfigBlocksItems.enableExplorationMaps) {
+			((IExplorationMap) data).etfuturum$copyTargets(old);
+		}
 		data.markDirty();
 		world.setItemData(name, data);
 	}

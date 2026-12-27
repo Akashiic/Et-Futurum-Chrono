@@ -139,6 +139,7 @@ public class ConfigBlocksItems extends ConfigBase {
 	public static boolean enableStonecutter;
 	public static boolean enableFletchingTable;
 	public static boolean enableCartographyTable;
+	public static boolean enableExplorationMaps;
 	public static boolean enableLoom;
 	public static boolean enableAmethyst;
 	public static boolean enableDyedBeds;
@@ -452,6 +453,7 @@ public class ConfigBlocksItems extends ConfigBase {
 				"\nBy default bone meal is the only item in this loot table, with a weight of 10. You can learn more about CraftTweaker loot table modification here: https://www.mcdrama.net/archiveformal/MineTweaker3/wiki/tutorials/1710/loot_and_seeds.html"
 		);
 		enableCartographyTable = getBoolean("enableCartographyTable", catBlockFunc, true, "Zooms maps out with one paper, copies them with an empty map and locks them with a glass pane, so that they no longer change.");
+		enableExplorationMaps = getBoolean("enableExplorationMaps", catItemMisc, true, "Maps that lead to structures, in the chests of structures and sold by cartographers (that needs enableVillagerJobs). This mod only finds ocean monuments, VitaGenesis finds the other structures.");
 		enableLoom = getBoolean("enableLoom", catBlockFunc, true, "Puts patterns on banners with one dye each. It is only decorative if enableBanners is off. The recipes on the crafting table still work.");
 		enableDyedBeds = getBoolean("enableDyedBeds", catBlockFunc, true, "Ability to craft differently colored beds out of wool. Mixed wool colors = red bed");
 
@@ -583,7 +585,7 @@ public class ConfigBlocksItems extends ConfigBase {
 				|| enableCandles || enableHangingSigns || enableShelves || enableBell || enableCampfires || enableChiseledBookshelf || enableCrafter || enableDecoratedPot
 				|| enableMobHeads || enableGrindstone || enableHeavyCore || enableLectern || enablePowderSnow || enableRespawnAnchor || enableScaffolding || enableStrawBed
 				|| enableCorals || enableKelp || enableSeagrass || enableSeaPickle || enableConduit
-				|| enableFrogspawn || enableDriedGhast || enableSnifferEgg || enableTurtleEgg || enableSuspiciousBlocks || enableCrossbow || enableTrident || enableMace || enableSpears || enableLodestoneCompass || enableShield || enableBundles || enableSpyglass || enableRecoveryCompass || enableStonecutter || enableCartographyTable || enableLoom || enableSmithingTemplates || enableCopperEquipment || enableHorseArmors || enableCreakingHeart || enableTrialChamberBlocks
+				|| enableFrogspawn || enableDriedGhast || enableSnifferEgg || enableTurtleEgg || enableSuspiciousBlocks || enableCrossbow || enableTrident || enableMace || enableSpears || enableLodestoneCompass || enableShield || enableBundles || enableSpyglass || enableRecoveryCompass || enableStonecutter || enableCartographyTable || enableExplorationMaps || enableLoom || enableSmithingTemplates || enableCopperEquipment || enableHorseArmors || enableCreakingHeart || enableTrialChamberBlocks
 				|| enableNewCommandBlocks || enableStructureBlocks || enableTestBlocks
 				|| enableSpectralArrows || enableGlowItemFrames || enableCushions || enableBounce || enableFlurry;
 	}
