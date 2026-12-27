@@ -172,6 +172,30 @@ final class ModernTextureImage {
 		}
 	}
 
+	/**
+	 * The opposite of {@link #tint}, for textures that 1.7.10 multiplies by a color which is part of the new ones.
+	 */
+	static void untint(BufferedImage image, int color) {
+		for (int y = 0; y < image.getHeight(); y++) {
+			for (int x = 0; x < image.getWidth(); x++) {
+				int argb = image.getRGB(x, y);
+				int r = Math.min(255, (argb >> 16 & 0xFF) * 255 / (color >> 16 & 0xFF));
+				int g = Math.min(255, (argb >> 8 & 0xFF) * 255 / (color >> 8 & 0xFF));
+				int b = Math.min(255, (argb & 0xFF) * 255 / (color & 0xFF));
+				image.setRGB(x, y, argb & 0xFF000000 | r << 16 | g << 8 | b);
+			}
+		}
+	}
+
+	static void multiplyOpacity(BufferedImage image, int percent) {
+		for (int y = 0; y < image.getHeight(); y++) {
+			for (int x = 0; x < image.getWidth(); x++) {
+				int argb = image.getRGB(x, y);
+				image.setRGB(x, y, (argb >>> 24) * percent / 100 << 24 | argb & 0xFFFFFF);
+			}
+		}
+	}
+
 	static void fillGaps(BufferedImage image) {
 		for (int y = 0; y < image.getHeight(); y++) {
 			for (int x = 0; x < image.getWidth(); x++) {
