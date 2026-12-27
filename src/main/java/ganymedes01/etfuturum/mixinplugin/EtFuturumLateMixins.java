@@ -40,7 +40,15 @@ public class EtFuturumLateMixins implements ILateMixinLoader {
 			}
 		}
 
+		boolean removeChromatiCraftEnd = ConfigModCompat.removeChromatiCraftEnd && loadedMods.contains("ChromatiCraft");
+		if (removeChromatiCraftEnd) {
+			mixins.add("end.MixinEndOverhaulManager");
+		}
+
 		if (MixinEnvironment.getCurrentEnvironment().getSide() == MixinEnvironment.Side.CLIENT) {
+			if (removeChromatiCraftEnd) {
+				mixins.add("end.client.MixinEndOverhaulManager_Sky");
+			}
 			if (loadedMods.contains("aether_legacy")) {
 				//The Aether works together with the second hand of Battlegear, for that it needs its own renderer
 				if (ConfigModCompat.replaceAetherHand && !loadedMods.contains("battlegear2")) {
