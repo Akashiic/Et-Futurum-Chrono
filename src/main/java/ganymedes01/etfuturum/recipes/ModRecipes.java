@@ -141,7 +141,7 @@ public class ModRecipes {
 	 * For what depends on the mods that register something at this one until postInit.
 	 */
 	public static void loadComplete() {
-		if (!NetherAPI.hasGenerator() && !ConfigExperiments.netherDimensionProvider) { //A way to get soul soil without new Nether
+		if (!NetherAPI.hasGenerator()) { //A way to get soul soil without new Nether
 			addShapelessRecipe(ModBlocks.SOUL_SOIL.newItemStack(5), Blocks.dirt, Blocks.soul_sand, Blocks.soul_sand, Blocks.soul_sand, Blocks.soul_sand);
 		}
 	}

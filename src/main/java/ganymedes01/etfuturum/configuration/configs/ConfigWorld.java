@@ -92,11 +92,6 @@ public class ConfigWorld extends ConfigBase {
 	public static int soulSandValleyID;
 	public static int basaltDeltasID;
 
-	public static int netherWastesWeight;
-	public static int crimsonForestWeight;
-	public static int warpedForestWeight;
-	public static int soulSandValleyWeight;
-	public static int basaltDeltasWeight;
 
 	public static boolean oldHuskSpawning;
 	public static boolean oldStraySpawning;
@@ -111,7 +106,7 @@ public class ConfigWorld extends ConfigBase {
 		super(file);
 		setCategoryComment(catClient, "Client-side only effects.");
 		setCategoryComment(catGeneration, "Generation settings.");
-		setCategoryComment(catBiomes, "Biome ID and weight settings. These do not disable the respective blocks, go to blocksitems.cfg to disable their blocks. The weights are only used by netherDimensionProvider in experiments.cfg");
+		setCategoryComment(catBiomes, "Biome ID settings. These do not disable the respective blocks, go to blocksitems.cfg to disable their blocks.");
 		setCategoryComment(catMisc, "For things that affect the world but don't belong in any other category.");
 		setCategoryComment(catSurvivalSources, "Ways to get blocks in survival that come from mobs or structures which are not in the mod yet. They will be replaced when the real sources are added.");
 
@@ -231,11 +226,6 @@ public class ConfigWorld extends ConfigBase {
 		basaltDeltasID = getInt("basaltDeltasID", catBiomes, 3175, -1, 65535, "Set to -1 to disable Basalt Deltas, which also keeps other mods from generating the new Nether. IDs above 255 need EndlessIDs, without it 203 is used instead of them. Has to be the same for all players and the server, and must not change once the biome is in a world.");
 
 
-		netherWastesWeight = getInt("netherWastesWeight", catBiomes, 30, 1, Byte.MAX_VALUE, "How likely the Nether Wastes biome should generate compared to other Nether biomes.");
-		crimsonForestWeight = getInt("crimsonForestWeight", catBiomes, 10, 1, Byte.MAX_VALUE, "How likely the Crimson Forest biome should generate compared to other Nether biomes.");
-		warpedForestWeight = getInt("warpedForestWeight", catBiomes, 10, 1, Byte.MAX_VALUE, "How likely the Warped Forest biome should generate compared to other Nether biomes.");
-		soulSandValleyWeight = getInt("soulSandValleyWeight", catBiomes, 10, 1, Byte.MAX_VALUE, "How likely the Soul Sand Valley biome should generate compared to other Nether biomes.");
-		basaltDeltasWeight = getInt("basaltDeltasWeight", catBiomes, 10, 1, Byte.MAX_VALUE, "How likely the Basalt Deltas biome should generate compared to other Nether biomes.");
 
 		paleOakResin = getBoolean("paleOakResin", catSurvivalSources, true, "Pale oaks that grow from saplings have resin clumps on their trunk.");
 		magmaCubeFroglightChance = getInt("magmaCubeFroglightChance", catSurvivalSources, 10, 0, 100, "The chance in percent that the smallest magma cubes drop a random froglight when a player kills them. 0 = never. Only used if frogs are disabled, they get froglights by eating magma cubes.");

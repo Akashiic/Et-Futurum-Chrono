@@ -14,7 +14,7 @@ import java.util.function.Function;
 
 /**
  * Decides who makes the Nether. The provider of this mod is always there, so that clients and servers have the same one, but what it generates is
- * from another mod, see {@link ganymedes01.etfuturum.api.NetherAPI}, from the unfinished generator of this mod, or vanilla.
+ * from another mod, see {@link ganymedes01.etfuturum.api.NetherAPI}, or vanilla.
  */
 public class DimensionProviderEFRNether {
 

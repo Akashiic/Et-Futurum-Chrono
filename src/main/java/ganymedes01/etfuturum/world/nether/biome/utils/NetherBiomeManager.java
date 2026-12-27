@@ -18,8 +18,6 @@ import java.util.function.IntFunction;
 
 public class NetherBiomeManager {
 
-	public static boolean netherliciousCompat;
-
 	public static BiomeGenBase crimsonForest;
 	public static BiomeGenBase warpedForest;
 	public static BiomeGenBase soulSandValley;
@@ -29,7 +27,7 @@ public class NetherBiomeManager {
 	 * The biomes are registered even if nothing generates them, because the generator can be from another mod that is only on the server.
 	 */
 	public static void init() {
-		if (!ConfigWorld.enableNewNether || (ModsList.NETHERLICIOUS.isLoaded() && !ConfigExperiments.netherDimensionProvider)) {
+		if (!ConfigWorld.enableNewNether || ModsList.NETHERLICIOUS.isLoaded()) {
 			return; //Netherlicious has these biomes too, with the same IDs
 		}
 		if (ConfigExperiments.enableCrimsonBlocks) {
@@ -119,21 +117,5 @@ public class NetherBiomeManager {
 
 	public static int provideBasaltDeltasID() {
 		return basaltDeltas != null ? basaltDeltas.biomeID : -1;
-	}
-
-	public static int provideCrimsonForestWeight() {
-		return crimsonForest != null ? ConfigWorld.crimsonForestWeight : -1;
-	}
-
-	public static int provideWarpedForestWeight() {
-		return warpedForest != null ? ConfigWorld.warpedForestWeight : -1;
-	}
-
-	public static int provideSoulSandValleyWeight() {
-		return soulSandValley != null ? ConfigWorld.soulSandValleyWeight : -1;
-	}
-
-	public static int provideBasaltDeltasWeight() {
-		return basaltDeltas != null ? ConfigWorld.basaltDeltasWeight : -1;
 	}
 }
