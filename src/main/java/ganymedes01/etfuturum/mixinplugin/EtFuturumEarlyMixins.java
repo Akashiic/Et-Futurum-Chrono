@@ -588,6 +588,13 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 				mixins.add("dragon.client.MixinModelDragon");
 			}
 		}
+		if (ConfigMechanics.enableDragonFight) {
+			mixins.add("dragon.MixinEntityDragon_Blocks");
+			mixins.add("dragon.MixinEntityEnderCrystal");
+		}
+		if (ConfigMechanics.showCreditsOnce) {
+			mixins.add("endportal.MixinEntityPlayerMP");
+		}
 
 		if (side == MixinEnvironment.Side.CLIENT) {
 			if (ConfigMixins.dustUnderFallingBlocks) {

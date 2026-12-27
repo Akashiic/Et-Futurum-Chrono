@@ -1,6 +1,7 @@
 package ganymedes01.etfuturum.entities;
 
 import ganymedes01.etfuturum.entities.dragon.DragonBrain;
+import ganymedes01.etfuturum.world.end.fight.EndDragonFight;
 import net.minecraft.entity.boss.EntityDragon;
 import net.minecraft.entity.item.EntityXPOrb;
 import net.minecraft.world.World;
@@ -13,6 +14,9 @@ public class EntityRespawnedDragon extends EntityDragon {
 
 	@Override
 	protected void onDeathUpdate() {
+		if (EndDragonFight.tickDeath(this)) {
+			return;
+		}
 		deathTicks++;
 
 		if (deathTicks >= 180 && deathTicks <= 200) {
