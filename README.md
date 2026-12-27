@@ -2,30 +2,187 @@
   <img src=".github/assets/logo.png" alt="Et Futurum Chrono" width="720">
 </p>
 
-# Et Futurum Chrono
+<h3 align="center">✨ The Minecraft of today, inside the Minecraft of 2014 ✨</h3>
 
-Et Futurum Chrono is a Minecraft 1.7.10 mod, forked from
-[Et Futurum Requiem](https://github.com/Roadhog360/Et-Futurum-Requiem) through the
-[GT New Horizons fork](https://github.com/GTNewHorizons/Et-Futurum-Requiem).
+<p align="center">
+  <img src="https://img.shields.io/badge/Minecraft-1.7.10-62b47a?style=for-the-badge" alt="Minecraft 1.7.10">
+  <img src="https://img.shields.io/badge/Forge-10.13.4.1614-e07b39?style=for-the-badge" alt="Forge 10.13.4.1614">
+  <img src="https://img.shields.io/badge/backporting-26.4.1-8a63d2?style=for-the-badge" alt="Backporting 26.4.1">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-LGPL--3.0-4c8bf5?style=for-the-badge" alt="License: LGPL-3.0"></a>
+</p>
 
-## Goal
+<p align="center">
+  <a href="#-progress">Progress</a> •
+  <a href="#-blocks-and-textures">Blocks</a> •
+  <a href="#-mobs">Mobs</a> •
+  <a href="#-items-combat-and-movement">Items</a> •
+  <a href="#-the-new-overworld">Overworld</a> •
+  <a href="#-the-new-nether">Nether</a> •
+  <a href="#-coming-next">Coming next</a> •
+  <a href="#-getting-started">Getting started</a>
+</p>
 
-The aim of this fork is to backport **everything** from newer Minecraft versions to 1.7.10, using
+<table>
+  <tr>
+    <td align="center" width="33%"><img src=".github/assets/screenshots/world-mountain.jpg" alt="Snowy peaks"><br><sub>🏔️ Snowy peaks</sub></td>
+    <td align="center" width="33%"><img src=".github/assets/screenshots/world-pale.jpg" alt="Pale garden"><br><sub>🌫️ Pale garden</sub></td>
+    <td align="center" width="33%"><img src=".github/assets/screenshots/ancient-city.jpg" alt="Ancient city"><br><sub>🏚️ Ancient city</sub></td>
+  </tr>
+</table>
+
+<p align="center"><i>Every screenshot on this page was taken in Minecraft 1.7.10.</i></p>
+
+**Et Futurum Chrono** has one goal: bring **everything** from the newer Minecraft versions to 1.7.10. It is a fork of
+[Et Futurum Requiem](https://github.com/Roadhog360/Et-Futurum-Requiem), through the
+[GT New Horizons fork](https://github.com/GTNewHorizons/Et-Futurum-Requiem), and builds on
 [UniMixins](https://modrinth.com/mod/unimixins) and any other technology that helps.
 
-This is a goal, not a list of finished features. The first step is a study of what changed in newer versions, starting
-with blocks and textures.
+## 🚀 Progress
 
-## Status
+The first pull request was merged on December 23, 2026. Five days and 48 merged pull requests later:
 
-The fork has just started. So far it replaces the 1.7.10 block and item textures with the newer ones, and adds blocks of up to
-Minecraft 26.4.1 that Et Futurum Requiem doesn't have: pale oak and poplar, sulfur, cinnabar, calcite, packed ice, snow and
-resin variants, concrete and wool stairs and slabs, copper bars, chains, lanterns and torches, froglights, plants such as
-dripleaves, eyeblossoms and torchflowers, candles, hanging signs, shelves, furniture such as
-campfires, lecterns, grindstones and crafters, copper chests, corals, kelp, seagrass, sea pickles, the conduit, trial spawners,
-vaults, suspicious sand and gravel, mob eggs, chain and repeating command blocks, structure blocks, and some others. The rest of the code is still that of Et Futurum Requiem, and the mod still identifies itself in game as *Et Futurum Requiem* (mod ID `etfuturum`). There are no Et Futurum Chrono releases yet.
+| | | |
+|:-:|:--|:--|
+| 🧱 | **352 blocks** | every block of 26.4.1 that Et Futurum Requiem didn't have |
+| 🐸 | **163 entity types** | none of the types of 26.4.1 is missing |
+| 🎨 | **670 textures** | of old blocks, items, mobs and effect icons replaced with today's |
+| 🌳 | **17 biomes** | the surface biomes that 1.7.10 lacks |
 
-## Dependencies
+| Area | Status | What is in |
+|:--|:-:|:--|
+| 🎨 Textures | ✅ | Blocks, items, mobs and effect icons |
+| 🧱 Blocks | ✅ | From pale oak and copper to sulfur caves and trial spawners |
+| 🐸 Mobs | ✅ | All types, plus new looks for villagers, horses, rabbits and babies |
+| 🎵 Sounds | ✅ | Modern sounds, music for each biome and subtitles |
+| 🗡️ Items and combat | ✅ | Spears, maces, tridents, shields, attack cooldown, enchantments, potions |
+| 🏊 Movement | ✅ | Swimming, crawling, lower sneaking |
+| 🏘️ Villagers, raids and the dragon | ✅ | Jobs and trades, raids, the phases of the dragon fight |
+| 🔥 Nether | ✅ | Terrain, biomes, structures, piglins, fog, portals ([with VitaGenesis](#-the-family)) |
+| 🌍 Overworld | ✅ | Relief, caves, biomes, oceans, structures ([with VitaGenesis](#-the-family)) |
+| 🖥️ Screens and recipe book | 🚧 | In review in [#49](https://github.com/Akashiic/Et-Futurum-Chrono/pull/49) |
+| ✋ Off hand | 🚧 | Being written |
+| 🌌 The End | 🔜 | Not started |
+
+✅ playable, with small gaps listed in [Coming next](#-coming-next) · 🚧 in progress · 🔜 planned
+
+## 🧱 Blocks and textures
+
+The old blocks get their modern look...
+
+<p align="center"><img src=".github/assets/screenshots/textures.jpg" alt="The same blocks with the 1.7.10 textures and with the 26.4.1 textures" width="860"></p>
+
+...and hundreds of new ones join them: pale oak and poplar, copper in every stage of oxidation, sculk that hears you,
+candles, hanging signs, shelves, corals, froglights, trial spawners, vaults and much more.
+
+<table>
+  <tr>
+    <td align="center" width="33%"><img src=".github/assets/screenshots/blocks.jpg" alt="A wall of new blocks"><br><sub>🧱 A wall of new blocks</sub></td>
+    <td align="center" width="33%"><img src=".github/assets/screenshots/furniture.jpg" alt="Campfires, crafters, heads"><br><sub>🔥 Campfires, crafters, heads</sub></td>
+    <td align="center" width="33%"><img src=".github/assets/screenshots/copper.jpg" alt="Copper chests and golem statues"><br><sub>🟠 Copper chests and golem statues</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><img src=".github/assets/screenshots/candles.jpg" alt="Candles and candle cakes"><br><sub>🕯️ Candles and candle cakes</sub></td>
+    <td align="center" width="33%"><img src=".github/assets/screenshots/sculk.jpg" alt="Sculk"><br><sub>👂 Sculk</sub></td>
+    <td align="center" width="33%"><img src=".github/assets/screenshots/cave-sulfur.jpg" alt="Sulfur caves"><br><sub>🌋 Sulfur caves</sub></td>
+  </tr>
+</table>
+
+## 🐸 Mobs
+
+From the axolotl to the Warden, with their own behavior, sounds and animations.
+
+<table>
+  <tr>
+    <td align="center" width="33%"><img src=".github/assets/screenshots/warden.jpg" alt="Warden"><br><sub>👹 Warden</sub></td>
+    <td align="center" width="33%"><img src=".github/assets/screenshots/breeze.jpg" alt="Breeze"><br><sub>🌪️ Breeze</sub></td>
+    <td align="center" width="33%"><img src=".github/assets/screenshots/ghast.jpg" alt="Sniffer, creaking and happy ghast"><br><sub>👻 Sniffer, creaking and happy ghast</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><img src=".github/assets/screenshots/golem.jpg" alt="Copper golems"><br><sub>🤖 Copper golems</sub></td>
+    <td align="center" width="33%"><img src=".github/assets/screenshots/axolotl.jpg" alt="Axolotls"><br><sub>💧 Axolotls</sub></td>
+    <td align="center" width="33%"><img src=".github/assets/screenshots/panda.jpg" alt="Pandas"><br><sub>🐼 Pandas</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><img src=".github/assets/screenshots/trader.jpg" alt="Wandering traders"><br><sub>🦙 Wandering traders</sub></td>
+    <td align="center" width="33%"><img src=".github/assets/screenshots/pillager.jpg" alt="Pillagers"><br><sub>🏹 Pillagers</sub></td>
+    <td align="center" width="33%"><img src=".github/assets/screenshots/cats.jpg" alt="Cats"><br><sub>🐱 Cats</sub></td>
+  </tr>
+</table>
+
+## 🎒 Items, combat and movement
+
+<table>
+  <tr>
+    <td align="center" width="50%"><img src=".github/assets/screenshots/trims.jpg" alt="Armor trims"><br><sub>🛡️ Armor trims</sub></td>
+    <td align="center" width="50%"><img src=".github/assets/screenshots/swim.jpg" alt="Crawling"><br><sub>🏊 Swimming and crawling</sub></td>
+  </tr>
+</table>
+
+- ⚔️ **Combat:** attack cooldown and its indicator, sweep attack, shields, spears, maces, tridents and crossbows.
+- 🔮 **Magic:** Soul Speed, Depth Strider, the curses, the trial potions, Luck and the Turtle Master.
+- 🔨 **Workstations:** smithing table with templates, loom, stonecutter and cartography table.
+- 🧭 **Tools:** bundles, spyglass, recovery compass, copper gear and horse armor.
+- 📜 **Commands and rules:** modern selectors, game rules and commands, two-sided signs with glowing text, leads that tie boats and mobs together.
+- 🏘️ **World life:** villagers that work and trade by profession, raids and the full dragon fight.
+
+## 🌍 The new Overworld
+
+Terrain, caves and structures come from [VitaGenesis](https://github.com/Akashiic/VitaGenesis), built with the blocks,
+biomes and mobs of this mod.
+
+<table>
+  <tr>
+    <td align="center" width="33%"><img src=".github/assets/screenshots/world-badlands.jpg" alt="Badlands"><br><sub>🏜️ Badlands</sub></td>
+    <td align="center" width="33%"><img src=".github/assets/screenshots/world-jungle.jpg" alt="Bamboo jungle"><br><sub>🎋 Bamboo jungle</sub></td>
+    <td align="center" width="33%"><img src=".github/assets/screenshots/world-poplar.jpg" alt="Dappled forest"><br><sub>🍂 Dappled forest</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><img src=".github/assets/screenshots/world-cave.jpg" alt="Caves with aquifers"><br><sub>💦 Caves with aquifers</sub></td>
+    <td align="center" width="33%"><img src=".github/assets/screenshots/cave-ice.jpg" alt="Ice caves"><br><sub>❄️ Ice caves</sub></td>
+    <td align="center" width="33%"><img src=".github/assets/screenshots/reef.jpg" alt="Coral reefs"><br><sub>🪸 Coral reefs</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><img src=".github/assets/screenshots/trial-chamber.jpg" alt="Trial chambers"><br><sub>🗝️ Trial chambers</sub></td>
+    <td align="center" width="33%"><img src=".github/assets/screenshots/mansion.jpg" alt="Woodland mansions"><br><sub>🏰 Woodland mansions</sub></td>
+    <td align="center" width="33%"><img src=".github/assets/screenshots/village.jpg" alt="New villages"><br><sub>🏘️ New villages</sub></td>
+  </tr>
+</table>
+
+## 🔥 The new Nether
+
+Five biomes with their own fog, sounds and mobs, bastions and fortresses, and piglins that barter, hunt and hold grudges.
+
+<table>
+  <tr>
+    <td align="center" width="33%"><img src=".github/assets/screenshots/nether-piglin.jpg" alt="A piglin at home, in a bastion"><br><sub>🐷 A piglin at home, in a bastion</sub></td>
+    <td align="center" width="33%"><img src=".github/assets/screenshots/nether-crimson.jpg" alt="Crimson forest by a lava sea"><br><sub>🍄 Crimson forest by a lava sea</sub></td>
+    <td align="center" width="33%"><img src=".github/assets/screenshots/strider.jpg" alt="Striders"><br><sub>🌋 Striders</sub></td>
+  </tr>
+</table>
+
+## 🔭 Coming next
+
+- 🖥️ **Screens of 26.4.1 and the recipe book**, in review in [#49](https://github.com/Akashiic/Et-Futurum-Chrono/pull/49):
+
+  <img src=".github/assets/screenshots/title.jpg" alt="The new title screen, running on 1.7.10" width="480">
+
+- ✋ **An off hand** of our own.
+- 🌌 **The End**, icebergs and the new desert temples and wells.
+- 🧩 **Small gaps:** structure maps, commands such as `/worldborder` and `/bossbar`, and villagers that farm, sleep and hide.
+
+## 👪 The family
+
+| Mod | What it does |
+|:--|:--|
+| 🕰️ **Et Futurum Chrono** | Blocks, items, mobs, mechanics, sounds and biomes. You are here! |
+| 🌱 [**VitaGenesis**](https://github.com/Akashiic/VitaGenesis) | World generation: Overworld, Nether, caves and structures. Runs on the server, and needs [Below Core](https://github.com/Akashiic/BelowCore) |
+| 💧 [**Neo States**](https://github.com/Akashiic/Neo-States) | Modern water: colors for each biome, physics and blocks that hold water |
+
+## 🧰 Getting started
+
+> [!NOTE]
+> There are no releases yet. To try it, build it from the source with `./gradlew build`.
+> In game the mod is listed as **Minecraft**, and its mod ID is still `etfuturum`.
 
 The mod requires [UniMixins](https://modrinth.com/mod/unimixins), more specifically the GTNH module, and
 [GTNHLib](https://github.com/GTNewHorizons/GTNHLib).
@@ -38,7 +195,8 @@ It uses MCLib's AssetDirector module to download assets from Mojang's servers.
 Check [its wiki page](https://github.com/makamys/MCLib/wiki/AssetDirector) for more information.
 
 The vanilla textures of blocks, items, mobs and effect icons are replaced with the ones of Minecraft 26.4.1. They are not in the
-mod: the first time the game is opened, AssetDirector downloads that version from Mojang (about 42 MB). Which texture replaces
+mod: the first time the game is opened, AssetDirector downloads that version from Mojang (about 42 MB). The
+modern sounds are another 250 MB or so, most of it music, with options in `config/etfuturum/sounds.cfg`. Which texture replaces
 which is listed in [modern_block_textures.txt](src/main/resources/assets/etfuturum/modern_block_textures.txt),
 [modern_item_textures.txt](src/main/resources/assets/etfuturum/modern_item_textures.txt),
 [modern_mob_textures.txt](src/main/resources/assets/etfuturum/modern_mob_textures.txt) and
@@ -48,11 +206,14 @@ which is listed in [modern_block_textures.txt](src/main/resources/assets/etfutur
 The textures of the blocks added by this fork come from the same download, and are listed in
 [new_block_textures.txt](src/main/resources/assets/etfuturum/new_block_textures.txt).
 
-## Contributing
+Almost everything can be turned off, one option at a time, in `config/etfuturum/`. The server and the players need the same
+configuration.
+
+## 🤝 Contributing
 
 To enable incomplete test features, add `-Detfuturum.testing=true` to your JVM arguments. This also enables a debug item.
 
-## Credits
+## 💜 Credits
 
 Et Futurum Chrono is built on the work of others:
 
@@ -71,7 +232,7 @@ Everyone who contributed to Et Futurum Requiem:
   <img src="https://contrib.rocks/image?repo=Roadhog360/Et-Futurum-Requiem" alt="Et Futurum Requiem contributors" />
 </a>
 
-## License
+## ⚖ License
 
 Licensed under the [LGPL-3.0](LICENSE), like the original project.
 
