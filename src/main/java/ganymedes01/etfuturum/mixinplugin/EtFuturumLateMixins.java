@@ -3,7 +3,9 @@ package ganymedes01.etfuturum.mixinplugin;
 import com.gtnewhorizon.gtnhmixins.ILateMixinLoader;
 import com.gtnewhorizon.gtnhmixins.LateMixin;
 import ganymedes01.etfuturum.Tags;
+import ganymedes01.etfuturum.configuration.configs.ConfigMechanics;
 import ganymedes01.etfuturum.configuration.configs.ConfigMixins;
+import org.spongepowered.asm.mixin.MixinEnvironment;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -34,6 +36,15 @@ public class EtFuturumLateMixins implements ILateMixinLoader {
 			}
 			if (loadedMods.contains("Thaumcraft")) {
 				mixins.add("spectator.MixinItemHoverHarnessThaumcraft");
+			}
+		}
+
+		if (ConfigMechanics.enableOffhand && MixinEnvironment.getCurrentEnvironment().getSide() == MixinEnvironment.Side.CLIENT) {
+			if (loadedMods.contains("aether_legacy")) {
+				mixins.add("offhand.client.MixinAetherItemRenderer");
+			}
+			if (loadedMods.contains("inventorytweaks")) {
+				mixins.add("offhand.client.MixinInvTweaksContainerManager");
 			}
 		}
 

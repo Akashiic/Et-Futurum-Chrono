@@ -17,6 +17,7 @@ import ganymedes01.etfuturum.enchantment.SoulSpeed;
 import ganymedes01.etfuturum.enchantment.SweepingEdge;
 import ganymedes01.etfuturum.enchantment.SwiftSneak;
 import ganymedes01.etfuturum.enchantment.TridentEnchantment;
+import ganymedes01.etfuturum.offhand.OtherHand;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.enchantment.Enchantment;
@@ -160,6 +161,7 @@ public class ModEnchantments {
 
 		ArrayList<ItemStack> stacks = new ArrayList<>();
 		stacks.add(player.getCurrentEquippedItem()); // held
+		stacks.add(OtherHand.get(player));
 		stacks.add(player.getEquipmentInSlot(1)); // boots
 		stacks.add(player.getEquipmentInSlot(2)); // leggings
 		stacks.add(player.getEquipmentInSlot(3)); // chestplate

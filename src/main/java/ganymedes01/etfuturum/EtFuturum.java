@@ -85,6 +85,16 @@ import ganymedes01.etfuturum.lib.Reference;
 
 import ganymedes01.etfuturum.entities.villager.VillagerJob;
 import ganymedes01.etfuturum.entities.villager.VillagerTrades;
+import ganymedes01.etfuturum.network.OffhandActionHandler;
+import ganymedes01.etfuturum.network.OffhandActionMessage;
+import ganymedes01.etfuturum.network.OffhandPacketHandler;
+import ganymedes01.etfuturum.network.OffhandPacketMessage;
+import ganymedes01.etfuturum.network.OffhandRulesHandler;
+import ganymedes01.etfuturum.network.OffhandRulesMessage;
+import ganymedes01.etfuturum.network.OffhandStackHandler;
+import ganymedes01.etfuturum.network.OffhandStackMessage;
+import ganymedes01.etfuturum.network.OffhandSwapHandler;
+import ganymedes01.etfuturum.network.OffhandSwapMessage;
 import ganymedes01.etfuturum.network.PlayerPoseHandler;
 import ganymedes01.etfuturum.network.PlayerPoseMessage;
 import ganymedes01.etfuturum.network.StopSoundHandler;
@@ -433,6 +443,11 @@ public class EtFuturum {
 		networkWrapper.registerMessage(DeathPositionHandler.class, DeathPositionMessage.class, 45, Side.CLIENT);
 		networkWrapper.registerMessage(StopSoundHandler.class, StopSoundMessage.class, 46, Side.CLIENT);
 		networkWrapper.registerMessage(PlayerPoseHandler.class, PlayerPoseMessage.class, 47, Side.CLIENT);
+		networkWrapper.registerMessage(OffhandPacketHandler.class, OffhandPacketMessage.class, 52, Side.SERVER);
+		networkWrapper.registerMessage(OffhandSwapHandler.class, OffhandSwapMessage.class, 53, Side.SERVER);
+		networkWrapper.registerMessage(OffhandStackHandler.class, OffhandStackMessage.class, 54, Side.CLIENT);
+		networkWrapper.registerMessage(OffhandActionHandler.class, OffhandActionMessage.class, 55, Side.CLIENT);
+		networkWrapper.registerMessage(OffhandRulesHandler.class, OffhandRulesMessage.class, 56, Side.CLIENT);
 		networkWrapper.registerMessage(SpearHitHandler.class, SpearHitMessage.class, 42, Side.CLIENT);
 
 		if (!Reference.SNAPSHOT_BUILD && !Reference.DEV_ENVIRONMENT) {

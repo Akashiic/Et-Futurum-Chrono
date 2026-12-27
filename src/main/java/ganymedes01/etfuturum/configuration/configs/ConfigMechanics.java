@@ -2,9 +2,14 @@ package ganymedes01.etfuturum.configuration.configs;
 
 import ganymedes01.etfuturum.combat.AttackIndicatorPosition;
 import ganymedes01.etfuturum.configuration.ConfigBase;
+import ganymedes01.etfuturum.core.utils.Logger;
 import net.minecraftforge.common.config.Property;
 
 import java.io.File;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.Set;
 
 public class ConfigMechanics extends ConfigBase {
 
@@ -20,12 +25,18 @@ public class ConfigMechanics extends ConfigBase {
 	public static boolean keepOldPortalPairs;
 	public static boolean portalsTakeRiders;
 
+	public static boolean enableOffhand;
+	public static boolean backhandCompat;
+	/** Names of items. */
+	public static Set<String> offhandDisabledWith = Collections.emptySet();
+
 	private static final String catCombat = "combat";
 	private static final String catClient = "client";
 	private static final String catVillagers = "villagers";
 	private static final String catDragon = "dragon";
 	private static final String catRaids = "raids";
 	private static final String catPortals = "portals";
+	private static final String catOffhand = "offhand";
 
 	public ConfigMechanics(File file) {
 		super(file);
@@ -36,12 +47,15 @@ public class ConfigMechanics extends ConfigBase {
 		setCategoryComment(catRaids, "Attacks of illagers on villages.");
 		setCategoryComment(catPortals, "How Nether portals work in newer versions.");
 
+		setCategoryComment(catOffhand, "The second hand of newer versions.");
+
 		configCats.add(getCategory(catCombat));
 		configCats.add(getCategory(catClient));
 		configCats.add(getCategory(catVillagers));
 		configCats.add(getCategory(catDragon));
 		configCats.add(getCategory(catRaids));
 		configCats.add(getCategory(catPortals));
+		configCats.add(getCategory(catOffhand));
 	}
 
 	private Property getAttackIndicator() {
@@ -70,5 +84,16 @@ public class ConfigMechanics extends ConfigBase {
 		enableModernPortals = getBoolean("enableModernPortals", catPortals, true, "Portals to the Nether lead to the closest one within 16 blocks and those back within 128 blocks, instead of 128 for both. The world remembers where they are, so the server doesn't load or generate hundreds of chunks to look for them. New ones face the same way as the one on the other side, and who goes through comes out at the same place in the portal. Only between the Overworld and the Nether.");
 		keepOldPortalPairs = getBoolean("keepOldPortalPairs", catPortals, true, "A portal from before enableModernPortals that finds none within 16 blocks in the Nether still leads to one from that time within 128 blocks, so the pairs of old worlds stay together. New portals are never paired like this.");
 		portalsTakeRiders = getBoolean("portalsTakeRiders", catPortals, true, "Mobs, boats and minecarts go through Nether portals together with their riders. Needs enableModernPortals.") && enableModernPortals;
+		enableOffhand = getBoolean("enableOffhand", catOffhand, true, "Players have an off hand with its own slot in the inventory. The key F swaps what is in the hands. A right click uses the main hand, and the off hand if that has done nothing. It needs to be on for the server and the client, if only one of them has it, there is no off hand. If it is turned off, what was in it goes into the inventory. It is always off if the mod Backhand is installed.");
+		if (enableOffhand && hasBackhand()) {
+			enableOffhand = false;
+			Logger.warn("Backhand is installed, so the off hand of this mod is turned off. Remove Backhand to use it, what players have in their off hands is kept.");
+		}
+		backhandCompat = getBoolean("backhandCompat", catOffhand, true, "Mods that support the mod Backhand use the off hand of this mod instead. For that they are told that Backhand 1.9.2 is installed.") && enableOffhand;
+		offhandDisabledWith = new HashSet<>(Arrays.asList(getStringList("offhandDisabledWith", catOffhand, new String[0], "While one of these items is in the main hand, a right click never uses the off hand (namespaced:id). For items that need both hands, or that do something with a right click that the game doesn't notice.")));
+	}
+
+	private static boolean hasBackhand() {
+		return ConfigMechanics.class.getClassLoader().getResource("xonin/backhand/coremod/BackhandLoadingPlugin.class") != null;
 	}
 }

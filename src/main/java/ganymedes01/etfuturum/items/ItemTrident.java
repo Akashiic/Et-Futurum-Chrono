@@ -4,11 +4,10 @@ import com.google.common.collect.Multimap;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import ganymedes01.etfuturum.ModEnchantments;
-import ganymedes01.etfuturum.compat.CompatBackhand;
-import ganymedes01.etfuturum.compat.ModsList;
 import ganymedes01.etfuturum.core.handlers.TridentEventHandler;
 import ganymedes01.etfuturum.entities.EntityThrownTrident;
 import ganymedes01.etfuturum.lib.Reference;
+import ganymedes01.etfuturum.offhand.OtherHand;
 import net.minecraft.block.Block;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.enchantment.Enchantment;
@@ -112,8 +111,8 @@ public class ItemTrident extends BaseItem {
 				return true;
 			}
 		}
-		if (ModsList.BACKHAND.isLoaded() && CompatBackhand.getOffhandItem(player) == stack) {
-			CompatBackhand.setOffhandItem(player, null);
+		if (OtherHand.get(player) == stack) {
+			OtherHand.set(player, null);
 			return true;
 		}
 		return false;

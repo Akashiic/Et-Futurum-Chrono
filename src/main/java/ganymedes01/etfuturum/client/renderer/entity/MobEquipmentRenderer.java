@@ -10,7 +10,9 @@ import net.minecraft.client.renderer.entity.RenderManager;
 import net.minecraft.client.renderer.tileentity.TileEntityRendererDispatcher;
 import net.minecraft.client.renderer.tileentity.TileEntitySkullRenderer;
 import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Items;
+import net.minecraft.item.EnumAction;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemBlock;
 import net.minecraft.item.ItemStack;
@@ -151,6 +153,12 @@ public final class MobEquipmentRenderer {
 			if (item.shouldRotateAroundWhenRendering()) {
 				GL11.glRotatef(180, 0, 0, 1);
 				GL11.glTranslatef(0, -0.125F, 0);
+			}
+			if (stack.getItemUseAction() == EnumAction.block && entity instanceof EntityPlayer player && player.isBlocking()) {
+				GL11.glTranslatef(0.05F, 0, -0.1F);
+				GL11.glRotatef(-50, 0, 1, 0);
+				GL11.glRotatef(-10, 1, 0, 0);
+				GL11.glRotatef(-60, 0, 0, 1);
 			}
 			GL11.glTranslatef(0, 0.1875F, 0);
 			renderLikeTool();

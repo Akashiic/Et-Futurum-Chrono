@@ -4,11 +4,11 @@ import com.github.bsideup.jabel.Desugar;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import ganymedes01.etfuturum.blocks.BlockBarrel;
-import ganymedes01.etfuturum.compat.CompatBackhand;
 import ganymedes01.etfuturum.compat.CompatIronChest;
 import ganymedes01.etfuturum.compat.ModsList;
 import ganymedes01.etfuturum.configuration.configs.ConfigModCompat;
 import ganymedes01.etfuturum.lib.Reference;
+import ganymedes01.etfuturum.offhand.OtherHand;
 import ganymedes01.etfuturum.tileentities.TileEntityBarrel;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockPistonBase;
@@ -50,7 +50,7 @@ public class ItemCoopersMallet extends BaseItem {
 	@Override
 	public void addInformation(ItemStack itemStack, EntityPlayer player, List<String> toolTip, boolean advancedToolTips) {
 		if (shouldAddTooltip()) {
-			if (ModsList.BACKHAND.isLoaded()) {
+			if (OtherHand.exists()) {
 				toolTip.add(StatCollector.translateToLocal(getUnlocalizedName() + ".desc.backhand"));
 			} else {
 				toolTip.add(StatCollector.translateToLocal(getUnlocalizedName() + ".desc"));
@@ -236,7 +236,7 @@ public class ItemCoopersMallet extends BaseItem {
 	 */
 	private static List<Integer> swapSlots(EntityPlayer player) {
 		List<Integer> slots = new ArrayList<>(3);
-		if (ModsList.BACKHAND.isLoaded()) {
+		if (OtherHand.exists()) {
 			slots.add(OFFHAND);
 		}
 
@@ -251,12 +251,12 @@ public class ItemCoopersMallet extends BaseItem {
 	}
 
 	private static ItemStack getSlot(EntityPlayer player, int slot) {
-		return slot == OFFHAND ? CompatBackhand.getOffhandItem(player) : player.inventory.getStackInSlot(slot);
+		return slot == OFFHAND ? OtherHand.get(player) : player.inventory.getStackInSlot(slot);
 	}
 
 	private static void setSlot(EntityPlayer player, int slot, ItemStack stack) {
 		if (slot == OFFHAND) {
-			CompatBackhand.setOffhandItem(player, stack);
+			OtherHand.set(player, stack);
 		} else {
 			player.inventory.setInventorySlotContents(slot, stack);
 		}

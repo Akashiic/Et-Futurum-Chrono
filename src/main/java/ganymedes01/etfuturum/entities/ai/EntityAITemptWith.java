@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.entities.ai;
 
+import ganymedes01.etfuturum.offhand.OtherHand;
 import net.minecraft.entity.EntityCreature;
 import net.minecraft.entity.ai.EntityAIBase;
 import net.minecraft.entity.player.EntityPlayer;
@@ -52,7 +53,11 @@ public class EntityAITemptWith extends EntityAIBase {
 	}
 
 	private boolean isTempting() {
-		return player != null && player.getHeldItem() != null && food.test(player.getHeldItem());
+		return player != null && (isFood(player.getHeldItem()) || isFood(OtherHand.get(player)));
+	}
+
+	private boolean isFood(ItemStack stack) {
+		return stack != null && food.test(stack);
 	}
 
 	@Override
