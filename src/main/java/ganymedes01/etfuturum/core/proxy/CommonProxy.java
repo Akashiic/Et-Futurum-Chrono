@@ -1005,4 +1005,10 @@ public class CommonProxy implements IGuiHandler {
 
 	public void registerRenderers() {
 	}
+
+	/**
+	 * When other mods are ready too.
+	 */
+	public void loadComplete() {
+	}
 }

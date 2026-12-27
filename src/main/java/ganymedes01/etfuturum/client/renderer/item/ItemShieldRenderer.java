@@ -56,19 +56,15 @@ public class ItemShieldRenderer implements IItemRenderer {
 				}
 			}
 			case INVENTORY -> {
-				GL11.glTranslatef(8, 8, 8);
-				GL11.glScalef(16, -16, 16);
+				HandTransforms.moveToSlot();
 				HandTransforms.display(15, -25, -5, 2, 3, 0, 0.65F);
 			}
 			default -> {
-				GL11.glScalef(2, 2, 2);
 				if (RenderItem.renderInFrame) {
-					GL11.glTranslatef(0, 0.09F, 0);
-					GL11.glScalef(0.5F, 0.5F, 0.5F);
-					//Frames look the other way in modern versions
-					GL11.glRotatef(180, 0, 1, 0);
+					HandTransforms.moveToFrame();
 					HandTransforms.display(0, 180, 0, -4.5F, 4.5F, -5, 0.55F);
 				} else {
+					GL11.glScalef(2, 2, 2);
 					HandTransforms.display(0, 0, 0, 2, 4, 2, 0.25F);
 				}
 			}

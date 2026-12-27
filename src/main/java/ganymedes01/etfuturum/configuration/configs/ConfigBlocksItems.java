@@ -68,7 +68,7 @@ public class ConfigBlocksItems extends ConfigBase {
 	public static boolean enableSpyglass;
 	public static boolean enableRecoveryCompass;
 	public static boolean enableDebugStick;
-	public static boolean netheriteNeedsTemplate;
+	public static boolean netheriteUpgradeNeedsTemplate;
 	public static boolean trimModdedArmor;
 	public static boolean enableCopperEquipment;
 	public static boolean enableHorseArmors;
@@ -513,7 +513,7 @@ public class ConfigBlocksItems extends ConfigBase {
 		enableSpyglass = getBoolean("enableSpyglass", catItemMisc, true, "Shows what is far away while it is used.");
 		enableRecoveryCompass = getBoolean("enableRecoveryCompass", catItemMisc, true, "Points to where the player last died, in the same dimension. It is made of echo shards, see echoShardChestWeight.");
 		enableDebugStick = getBoolean("enableDebugStick", catItemMisc, true, "Changes the metadata of blocks. It only works for operators in creative mode. Some blocks of other mods may not expect every value.");
-		netheriteNeedsTemplate = getBoolean("netheriteNeedsTemplate", catItemMisc, false, "Upgrading diamond gear to netherite uses up a netherite upgrade template, as in new versions. It is off because the bastions where it is found are not in the mod yet. Requires enableSmithingTemplates.");
+		netheriteUpgradeNeedsTemplate = getBoolean("netheriteUpgradeNeedsTemplate", catItemMisc, true, "Upgrading diamond gear to netherite uses up a netherite upgrade template, as in new versions. It is in the chests of bastions, which VitaGenesis generates, and of nether fortresses, see netheriteTemplateChestWeight. Seven diamonds and netherrack make a copy of it. Requires enableSmithingTemplates.");
 		trimModdedArmor = getBoolean("trimModdedArmor", catItemMisc, false, "Armor of other mods can be decorated with smithing templates too. If it has a model of its own the decoration can look wrong.");
 		enableCopperEquipment = getBoolean("enableCopperEquipment", catItemMisc, true, "Copper tools, weapons and armor, between stone or leather and iron. They are made and repaired with any copper ingot.");
 		enableHorseArmors = getBoolean("enableHorseArmors", catItemMisc, true, "Leather, copper and netherite armor for horses. Leather can be dyed. Copper has no recipe.");
