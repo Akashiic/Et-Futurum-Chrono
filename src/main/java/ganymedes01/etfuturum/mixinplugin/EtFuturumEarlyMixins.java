@@ -681,6 +681,18 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 				mixins.add("moderngui.client.MixinGuiContainerCreative");
 				mixins.add("moderngui.client.MixinGuiAchievement");
 				mixins.add("moderngui.client.MixinGuiRepair");
+				mixins.add("moderngui.client.MixinGuiIngameMenu");
+				if (ConfigFunctions.enableModernCreativeTabs) {
+					mixins.add("moderngui.client.MixinGuiContainerCreative_Tabs");
+				}
+				mixins.add("moderngui.client.MixinGuiOptions");
+				mixins.add("moderngui.client.MixinGuiScreenOptionsSounds");
+				mixins.add("moderngui.client.MixinGuiControls");
+				mixins.add("moderngui.client.MixinGuiKeyBindingList");
+				mixins.add("moderngui.client.MixinGuiKeyBindingList_KeyEntry");
+				mixins.add("moderngui.client.MixinGuiKeyBindingList_CategoryEntry");
+				mixins.add("moderngui.client.GuiLanguageListAccessor");
+				mixins.add("moderngui.client.MixinGuiLanguage");
 				if (ConfigFunctions.enableRecipeBook) {
 					mixins.add("recipebook.client.GuiContainerAccessor");
 					mixins.add("recipebook.client.GuiScreenAccessor");

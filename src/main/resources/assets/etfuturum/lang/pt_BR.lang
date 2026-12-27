@@ -2285,3 +2285,38 @@ recipe_book_category.minecraft.furnace_food=Comida
 recipe_book_category.minecraft.furnace_misc=Diversos
 recipe.toast.description=Veja o livro de receitas
 recipe.toast.title=Novas receitas!
+
+#Advancements and options
+advancements.empty=Parece que não há nada aqui...
+advancements.sad_label=:(
+advancements.toast.challenge=Desafio concluído!
+advancements.toast.task=Progresso feito!
+controls.keybinds=Teclas...
+controls.keybinds.title=Teclas
+gui.advancements=Progressos
+gui.language.search=Buscar...
+options.accessibility=Acessibilidade...
+options.accessibility.title=Opções de acessibilidade
+options.chat=Bate-papo...
+options.language.title=Idioma
+options.mouse_settings=Mouse...
+options.mouse_settings.title=Opções do mouse
+options.skinCustomisation=Personalizar skin...
+options.skinCustomisation.title=Personalização da skin
+options.video.display.header=Tela
+options.video.preferences.header=Preferências
+options.video.quality.header=Qualidade e desempenho
+
+#Creative tabs
+itemGroup.modern.buildingBlocks=Blocos de construção
+itemGroup.modern.coloredBlocks=Blocos coloridos
+itemGroup.modern.combat=Combate
+itemGroup.modern.foodAndDrink=Comidas e bebidas
+itemGroup.modern.functional=Blocos funcionais
+itemGroup.modern.ingredients=Ingredientes
+itemGroup.modern.inventory=Inventário do modo Sobrevivência
+itemGroup.modern.natural=Blocos naturais
+itemGroup.modern.redstone=Blocos de redstone
+itemGroup.modern.search=Buscar itens
+itemGroup.modern.spawnEggs=Ovos geradores
+itemGroup.modern.tools=Ferramentas e utilidades

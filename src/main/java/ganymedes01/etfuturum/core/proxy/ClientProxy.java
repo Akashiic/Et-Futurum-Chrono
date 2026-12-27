@@ -19,6 +19,7 @@ import net.minecraft.entity.passive.EntityVillager;
 import net.minecraft.entity.monster.EntityZombie;
 import ganymedes01.etfuturum.client.gui.EffectIcons;
 import ganymedes01.etfuturum.client.gui.modern.ModernGuis;
+import ganymedes01.etfuturum.client.gui.modern.ScreenReplacer;
 import ganymedes01.etfuturum.client.gui.recipebook.RecipeBookGui;
 import ganymedes01.etfuturum.client.gui.recipebook.RecipeToast;
 import ganymedes01.etfuturum.client.particle.PowderSnowParticles;
@@ -401,6 +402,7 @@ public class ClientProxy extends CommonProxy {
 		if (ConfigFunctions.enableModernGuis) {
 			resourceManager.registerReloadListener(ModernGuis.INSTANCE);
 			FMLCommonHandler.instance().bus().register(ModernGuis.INSTANCE);
+			MinecraftForge.EVENT_BUS.register(new ScreenReplacer());
 			if (ConfigFunctions.enableRecipeBook) {
 				MinecraftForge.EVENT_BUS.register(RecipeBookGui.EVENTS);
 				FMLCommonHandler.instance().bus().register(RecipeToast.INSTANCE);

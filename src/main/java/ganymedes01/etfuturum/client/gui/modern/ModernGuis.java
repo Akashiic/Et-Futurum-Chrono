@@ -3,6 +3,7 @@ package ganymedes01.etfuturum.client.gui.modern;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 import ganymedes01.etfuturum.client.ModernBlockTexturesResourcePack;
+import ganymedes01.etfuturum.client.gui.options.GuiOptionsList;
 import makamys.mclib.ext.assetdirector.ADConfig;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiChat;
@@ -65,7 +66,7 @@ public final class ModernGuis implements IResourceManagerReloadListener {
 			return false;
 		}
 		String name = screen.getClass().getName();
-		return name.startsWith("net.minecraft.") || name.startsWith("cpw.mods.fml.") || name.startsWith("net.minecraftforge.");
+		return screen instanceof GuiOptionsList || name.startsWith("net.minecraft.") || name.startsWith("cpw.mods.fml.") || name.startsWith("net.minecraftforge.");
 	}
 
 	@Override
