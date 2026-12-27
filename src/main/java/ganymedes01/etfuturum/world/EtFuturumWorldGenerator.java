@@ -3,6 +3,7 @@ package ganymedes01.etfuturum.world;
 import cpw.mods.fml.common.IWorldGenerator;
 import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.api.NetherAPI;
+import ganymedes01.etfuturum.api.OverworldAPI;
 import ganymedes01.etfuturum.blocks.BlockChorusFlower;
 import ganymedes01.etfuturum.command.CommandLocate;
 import ganymedes01.etfuturum.command.LocateTarget;
@@ -386,8 +387,10 @@ public class EtFuturumWorldGenerator implements IWorldGenerator {
 		if (canGenerateDecorations(world, chunkGenerator)) {
 			int x;
 			int z;
+			boolean undergroundIsGenerated = OverworldAPI.isGenerated(world);
+			boolean oresAreGenerated = OverworldAPI.hasOres(world);
 
-			if (amethystGen != null && ArrayUtils.contains(ConfigWorld.amethystDimensionBlacklist, world.provider.dimensionId) == ConfigWorld.amethystDimensionBlacklistAsWhitelist) {
+			if (amethystGen != null && !undergroundIsGenerated && ArrayUtils.contains(ConfigWorld.amethystDimensionBlacklist, world.provider.dimensionId) == ConfigWorld.amethystDimensionBlacklistAsWhitelist) {
 				x = (chunkX << 4) + rand.nextInt(16) + 8;
 				z = (chunkZ << 4) + rand.nextInt(16) + 8;
 				if (ConfigWorld.amethystRarity == 1 || rand.nextInt(ConfigWorld.amethystRarity) == 0) {
@@ -395,11 +398,11 @@ public class EtFuturumWorldGenerator implements IWorldGenerator {
 				}
 			}
 
-			if (ModBlocks.COPPER_ORE.isEnabled()) {
+			if (ModBlocks.COPPER_ORE.isEnabled() && !oresAreGenerated) {
 				generateOre(copperGen, world, rand, chunkX, chunkZ, 8, 4, 80);
 			}
 
-			if (ConfigWorld.enableExtraMesaGold) {
+			if (ConfigWorld.enableExtraMesaGold && !oresAreGenerated) {
 				if (ArrayUtils.contains(BiomeDictionary.getTypesForBiome(world.getBiomeGenForCoords(chunkX << 4, chunkZ << 4)), Type.MESA)) {
 					generateOre(mesaGoldGen, world, rand, chunkX, chunkZ, 20, 32, 80);
 				}
@@ -445,7 +448,7 @@ public class EtFuturumWorldGenerator implements IWorldGenerator {
 				}
 			}
 
-			if (glowLichenGen != null && world.provider.dimensionId == 0)
+			if (glowLichenGen != null && !undergroundIsGenerated && world.provider.dimensionId == 0)
 			{
 				x = (chunkX << 4) + rand.nextInt(16) + 8;
 				z = (chunkZ << 4) + rand.nextInt(16) + 8;
@@ -457,7 +460,7 @@ public class EtFuturumWorldGenerator implements IWorldGenerator {
                 }
 			}
 
-			if (caveVineGen != null && world.provider.dimensionId == 0)
+			if (caveVineGen != null && !undergroundIsGenerated && world.provider.dimensionId == 0)
 			{
 				x = (chunkX << 4) + rand.nextInt(16) + 8;
 				z = (chunkZ << 4) + rand.nextInt(16) + 8;
@@ -510,7 +513,7 @@ public class EtFuturumWorldGenerator implements IWorldGenerator {
 				}
 			}
 
-			if (dripstoneGen != null && world.provider.dimensionId == 0 && rand.nextInt(ConfigWorld.dripstoneClusterRarity) == 0) {
+			if (dripstoneGen != null && !undergroundIsGenerated && world.provider.dimensionId == 0 && rand.nextInt(ConfigWorld.dripstoneClusterRarity) == 0) {
 				for (int tries = 0; tries < 48; tries++) {
 					x = (chunkX << 4) + rand.nextInt(16) + 8;
 					z = (chunkZ << 4) + rand.nextInt(16) + 8;
@@ -518,7 +521,7 @@ public class EtFuturumWorldGenerator implements IWorldGenerator {
 				}
 			}
 
-			if (fossilGen != null && rand.nextInt(64) == 0 && ArrayUtils.contains(ConfigWorld.fossilDimensionBlacklist, world.provider.dimensionId) == ConfigWorld.fossilDimensionBlacklistAsWhitelist) {
+			if (fossilGen != null && !undergroundIsGenerated && rand.nextInt(64) == 0 && ArrayUtils.contains(ConfigWorld.fossilDimensionBlacklist, world.provider.dimensionId) == ConfigWorld.fossilDimensionBlacklistAsWhitelist) {
 				x = (chunkX << 4) + rand.nextInt(16) + 8;
 				z = (chunkZ << 4) + rand.nextInt(16) + 8;
 				if (fossilBiomes.contains(world.getBiomeGenForCoords(x, z))) {
