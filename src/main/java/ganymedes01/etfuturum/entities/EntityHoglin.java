@@ -498,9 +498,8 @@ public class EntityHoglin extends EntityAnimal implements IBlockedByShield, IMob
 		}
 	}
 
-	private static boolean isRepellent(World world, int x, int y, int z) {
-		Block block = world.getBlock(x, y, z);
-		if (block == Blocks.air || block == Blocks.netherrack) {
+	private static boolean isRepellent(Block block, World world, int x, int y, int z) {
+		if (block == Blocks.netherrack) {
 			return false;
 		}
 		if (block == Blocks.portal || block == ModBlocks.RESPAWN_ANCHOR.get()) {
