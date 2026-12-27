@@ -411,7 +411,7 @@ public class EtFuturumWorldGenerator implements IWorldGenerator {
 			if (lilyValleyGen != null) {
 				x = (chunkX << 4) + rand.nextInt(16) + 8;
 				z = (chunkZ << 4) + rand.nextInt(16) + 8;
-				if (world.getHeightValue(x, z) > 0 && lilyValleyBiomes.contains(world.getBiomeGenForCoords(x, z))) {
+				if (world.getHeightValue(x, z) > 0 && hasPlantsOf(lilyValleyBiomes, world, x, z)) {
 					lilyValleyGen.generate(world, rand, x, nextHeightInt(rand, world.getHeightValue(x, z) * 2), z);
 				}
 			}
@@ -419,7 +419,7 @@ public class EtFuturumWorldGenerator implements IWorldGenerator {
 			if (cornflowerGen != null) {
 				x = (chunkX << 4) + rand.nextInt(16) + 8;
 				z = (chunkZ << 4) + rand.nextInt(16) + 8;
-				if (world.getHeightValue(x, z) > 0 && cornflowerBiomes.contains(world.getBiomeGenForCoords(x, z))) {
+				if (world.getHeightValue(x, z) > 0 && hasPlantsOf(cornflowerBiomes, world, x, z)) {
 					cornflowerGen.generate(world, rand, x, nextHeightInt(rand, world.getHeightValue(x, z) * 2), z);
 				}
 			}
@@ -427,7 +427,7 @@ public class EtFuturumWorldGenerator implements IWorldGenerator {
 			if (berryBushGen != null) {
 				x = (chunkX << 4) + rand.nextInt(16) + 8;
 				z = (chunkZ << 4) + rand.nextInt(16) + 8;
-				if (world.getHeightValue(x, z) > 0 && berryBushBiomes.contains(world.getBiomeGenForCoords(x, z))) {
+				if (world.getHeightValue(x, z) > 0 && hasPlantsOf(berryBushBiomes, world, x, z)) {
 					berryBushGen.generate(world, rand, x, nextHeightInt(rand, world.getHeightValue(x, z) * 2), z);
 				}
 			}
@@ -436,7 +436,7 @@ public class EtFuturumWorldGenerator implements IWorldGenerator {
 				x = (chunkX << 4) + rand.nextInt(16) + 8;
 				z = (chunkZ << 4) + rand.nextInt(16) + 8;
 				int y = world.getHeightValue(x, z);
-				if (y > 0 && bambooBiomes.contains(world.getBiomeGenForCoords(x, z))) {
+				if (y > 0 && hasPlantsOf(bambooBiomes, world, x, z)) {
 					int count = rand.nextInt(256);
 					count = count < 240 ? 16 : count;
 					for (int i = 0; i < count; i++) {
@@ -478,8 +478,7 @@ public class EtFuturumWorldGenerator implements IWorldGenerator {
 				int y = world.getHeightValue(x, z);
 				Block block = world.getBlock(x, y - 1, z);
 				if (y > 0 && block.canSustainPlant(world, x, y - 1, z, ForgeDirection.UP, (IPlantable) ModBlocks.SAPLING.get())) {
-					BiomeGenBase biome = world.getBiomeGenForCoords(x, z);
-					int rng = cherryBiomes.contains(biome) ? ConfigWorld.cherryTreeRarity : 0;
+					int rng = hasPlantsOf(cherryBiomes, world, x, z) ? ConfigWorld.cherryTreeRarity : 0;
 					if (rng > 0 && rand.nextInt(rng) == 0) {
 						if (cherryTreeGen.generate(world, rand, x, y, z)) {
 							cherryTreeGen.func_150524_b(world, rand, x, y, z);
@@ -498,7 +497,7 @@ public class EtFuturumWorldGenerator implements IWorldGenerator {
 				x = (chunkX << 4) + rand.nextInt(16) + 8;
 				z = (chunkZ << 4) + rand.nextInt(16) + 8;
 				int y = world.getHeightValue(x, z);
-				if (y > 0 && mudBiomes.contains(world.getBiomeGenForCoords(x, z))) {
+				if (y > 0 && hasPlantsOf(mudBiomes, world, x, z)) {
 					mudGen.generate(world, rand, x, world.getTopSolidOrLiquidBlock(x, z), z);
 				}
 			}
@@ -507,7 +506,7 @@ public class EtFuturumWorldGenerator implements IWorldGenerator {
 				x = (chunkX << 4) + rand.nextInt(16) + 8;
 				z = (chunkZ << 4) + rand.nextInt(16) + 8;
 				int y = world.getTopSolidOrLiquidBlock(x, z); //Ignores water, they can stand in shallow water
-				if (y > 0 && mangroveBiomes.contains(world.getBiomeGenForCoords(x, z)) && world.getHeightValue(x, z) - y <= 5
+				if (y > 0 && hasPlantsOf(mangroveBiomes, world, x, z) && world.getHeightValue(x, z) - y <= 5
 						&& world.getBlock(x, y - 1, z).canSustainPlant(world, x, y - 1, z, ForgeDirection.UP, (IPlantable) ModBlocks.SAPLING.get())) {
 					mangroveTreeGen.generate(world, rand, x, y, z);
 				}
@@ -659,6 +658,14 @@ public class EtFuturumWorldGenerator implements IWorldGenerator {
 		return new Random((long) chunkX * 341873128712L + (long) chunkZ * 132897987541L + worldSeed + 34222645L);
 	}
 
+	/**
+	 * A generator of 26.4.1 adds the plants and trees to the biomes of that version itself. Those of other mods still get ours.
+	 */
+	private static boolean hasPlantsOf(List<BiomeGenBase> biomes, World world, int x, int z) {
+		BiomeGenBase biome = world.getBiomeGenForCoords(x, z);
+		return biomes.contains(biome) && (!OverworldAPI.isGenerated(world) || OverworldAPI.getName(biome) == null);
+	}
+
 	private static void generateTree(World world, Random rand, int chunkX, int chunkZ, WorldGenAbstractTree tree, List<BiomeGenBase> biomes, int rarity) {
 		if (tree == null || rarity <= 0 || rand.nextInt(rarity) != 0) {
 			return;
@@ -667,7 +674,7 @@ public class EtFuturumWorldGenerator implements IWorldGenerator {
 		for (int tries = 0; tries < 10; tries++) {
 			int x = (chunkX << 4) + rand.nextInt(16) + 8;
 			int z = (chunkZ << 4) + rand.nextInt(16) + 8;
-			if (biomes.contains(world.getBiomeGenForCoords(x, z)) && tree.generate(world, rand, x, world.getHeightValue(x, z), z)) {
+			if (hasPlantsOf(biomes, world, x, z) && tree.generate(world, rand, x, world.getHeightValue(x, z), z)) {
 				return;
 			}
 		}
