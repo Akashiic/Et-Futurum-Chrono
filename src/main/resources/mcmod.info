@@ -1,8 +1,8 @@
 [
 {
   "modid": "${modId}",
-  "name": "${modName}",
-  "description": "Brings the future to now, for real this time.",
+  "name": "Minecraft",
+  "description": "Et Futurum Chrono: content from newer Minecraft versions, backported to 1.7.10. Brings the future to now, for real this time.",
   "version": "${modVersion}",
   "mcversion": "${minecraftVersion}",
   "url": "https://www.curseforge.com/minecraft/mc-mods/et-futurum-requiem",
