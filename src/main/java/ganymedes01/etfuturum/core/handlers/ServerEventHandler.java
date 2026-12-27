@@ -93,6 +93,7 @@ import ganymedes01.etfuturum.items.equipment.ItemCopperArmour;
 import ganymedes01.etfuturum.lib.Reference;
 import ganymedes01.etfuturum.network.AttackYawMessage;
 import ganymedes01.etfuturum.network.BlackHeartParticlesMessage;
+import ganymedes01.etfuturum.offhand.OtherHand;
 import ganymedes01.etfuturum.potion.ModPotions;
 import ganymedes01.etfuturum.recipes.ModRecipes;
 import ganymedes01.etfuturum.spectator.SpectatorMode;
@@ -255,6 +256,9 @@ import java.util.concurrent.atomic.AtomicBoolean;
 public class ServerEventHandler {
 
 	public static final ServerEventHandler INSTANCE = new ServerEventHandler();
+
+	/** Comes before all slots of the inventory. */
+	private static final int OTHER_HAND = -1;
 	public final Set<EntityPlayerMP> playersClosedContainers = new HashSet<>();
 	private final Map<EntityPlayer, List<ItemStack>> armorTracker = new HashMap<>();
 	private final Set<EntityFallingBlock> fallingConcreteBlocks = new HashSet<>();
@@ -636,8 +640,8 @@ public class ServerEventHandler {
 		if (event.result == null)
 			return;
 		IInventory invt = event.entityPlayer.inventory;
-		for (int i = 0; i < invt.getSizeInventory(); i++) {
-			ItemStack stack = invt.getStackInSlot(i);
+		for (int i = OTHER_HAND; i < invt.getSizeInventory(); i++) {
+			ItemStack stack = i == OTHER_HAND ? OtherHand.get(event.entityPlayer) : invt.getStackInSlot(i);
 			if (stack == null || stack.stackSize <= 0)
 				continue;
 			if (stack.getItem() == Items.arrow)
@@ -657,8 +661,8 @@ public class ServerEventHandler {
 
 		IInventory invt = event.entityPlayer.inventory;
 		boolean hasPlainArrow = false;
-		for (int i = 0; i < invt.getSizeInventory(); i++) {
-			ItemStack arrow = invt.getStackInSlot(i);
+		for (int i = OTHER_HAND; i < invt.getSizeInventory(); i++) {
+			ItemStack arrow = i == OTHER_HAND ? OtherHand.get(event.entityPlayer) : invt.getStackInSlot(i);
 			hasPlainArrow |= arrow != null && arrow.getItem() == Items.arrow;
 			boolean spectral = arrow != null && !hasPlainArrow && arrow.getItem() == ModItems.SPECTRAL_ARROW.get();
 			if (arrow != null && arrow.stackSize > 0 && (spectral || arrow.getItem() == ModItems.TIPPED_ARROW.get())) {
@@ -697,8 +701,13 @@ public class ServerEventHandler {
 				event.bow.damageItem(1, event.entityPlayer);
 				event.entityPlayer.worldObj.playSoundAtEntity(event.entityPlayer, "random.bow", 1.0F, 1.0F / (event.entityPlayer.worldObj.rand.nextFloat() * 0.4F + 1.2F) + charge * 0.5F);
 
-				if (!event.entityPlayer.capabilities.isCreativeMode && --arrow.stackSize <= 0)
-					event.entityPlayer.inventory.setInventorySlotContents(i, null);
+				if (!event.entityPlayer.capabilities.isCreativeMode && --arrow.stackSize <= 0) {
+					if (i == OTHER_HAND) {
+						OtherHand.set(event.entityPlayer, null);
+					} else {
+						event.entityPlayer.inventory.setInventorySlotContents(i, null);
+					}
+				}
 
 				if (!event.entityPlayer.worldObj.isRemote)
 					event.entityPlayer.worldObj.spawnEntityInWorld(arrowEntity);

@@ -1,6 +1,7 @@
 package ganymedes01.etfuturum.mixins.early.attackcooldown;
 
 import ganymedes01.etfuturum.combat.AttackCharge;
+import ganymedes01.etfuturum.offhand.Offhand;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.network.NetHandlerPlayServer;
 import net.minecraft.network.play.client.C0APacketAnimation;
@@ -19,7 +20,7 @@ public class MixinNetHandlerPlayServer {
 	@Inject(method = "processAnimation", at = @At("HEAD"))
 	private void restartOnSwing(C0APacketAnimation packet, CallbackInfo ci) {
 		AttackCharge charge = AttackCharge.get(playerEntity);
-		if (charge != null && packet.func_149421_d/*getAnimation*/() == 1) {
+		if (charge != null && packet.func_149421_d/*getAnimation*/() == 1 && !Offhand.isSwapped(playerEntity)) {
 			charge.swing();
 		}
 	}

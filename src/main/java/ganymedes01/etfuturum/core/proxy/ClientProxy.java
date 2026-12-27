@@ -1,6 +1,10 @@
 package ganymedes01.etfuturum.core.proxy;
 
 import ganymedes01.etfuturum.client.PlayerPushing;
+import ganymedes01.etfuturum.client.offhand.OffhandGui;
+import ganymedes01.etfuturum.client.offhand.OffhandHud;
+import ganymedes01.etfuturum.client.offhand.OffhandKey;
+import ganymedes01.etfuturum.client.offhand.OffhandRefill;
 import ganymedes01.etfuturum.client.renderer.entity.ModernHorseRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.ModernSheepRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.ModernOcelotRenderer;
@@ -26,6 +30,7 @@ import cpw.mods.fml.client.FMLClientHandler;
 import cpw.mods.fml.client.registry.ClientRegistry;
 import cpw.mods.fml.client.registry.RenderingRegistry;
 import cpw.mods.fml.common.FMLCommonHandler;
+import cpw.mods.fml.common.Loader;
 import ganymedes01.etfuturum.ModItems;
 import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.ModItems;
@@ -636,6 +641,15 @@ public class ClientProxy extends CommonProxy {
 			MinecraftForge.EVENT_BUS.register(AttackIndicator.INSTANCE);
 			MinecraftForge.EVENT_BUS.register(AttackIndicatorOption.INSTANCE);
 			MinecraftForge.EVENT_BUS.register(WeaponTooltip.INSTANCE);
+		}
+		if (ConfigMechanics.enableOffhand) {
+			OffhandKey.INSTANCE.register();
+			FMLCommonHandler.instance().bus().register(OffhandKey.INSTANCE);
+			MinecraftForge.EVENT_BUS.register(OffhandHud.INSTANCE);
+			MinecraftForge.EVENT_BUS.register(OffhandGui.INSTANCE);
+			if (Loader.isModLoaded("inventorytweaks") && OffhandRefill.INSTANCE.find()) {
+				FMLCommonHandler.instance().bus().register(OffhandRefill.INSTANCE);
+			}
 		}
 		if (ConfigMechanics.enableRaids) {
 			MinecraftForge.EVENT_BUS.register(RaidBars.INSTANCE);
