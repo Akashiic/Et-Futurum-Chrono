@@ -1,6 +1,5 @@
 package ganymedes01.etfuturum.world;
 
-import com.google.common.collect.Lists;
 import cpw.mods.fml.common.IWorldGenerator;
 import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.api.NetherAPI;
@@ -28,6 +27,7 @@ import ganymedes01.etfuturum.world.generate.feature.WorldGenFossil;
 import ganymedes01.etfuturum.world.generate.structure.WorldGenRuinedPortal;
 import ganymedes01.etfuturum.world.generate.structure.WorldGenShipwreck;
 import ganymedes01.etfuturum.world.generate.feature.WorldGenGeode;
+import ganymedes01.etfuturum.world.overworld.biome.OverworldBiome;
 import ganymedes01.etfuturum.world.structure.MapGenMesaMineshaft;
 import ganymedes01.etfuturum.world.structure.OceanMonument;
 import ganymedes01.etfuturum.world.structure.OceanMonumentData;
@@ -137,7 +137,7 @@ public class EtFuturumWorldGenerator implements IWorldGenerator {
 		}
 
 		if (ModBlocks.SWEET_BERRY_BUSH.isEnabled()) {
-			berryBushBiomes = Arrays.asList(Utils.excludeBiomesFromTypesWithDefaults(BiomeDictionary.getBiomesForType(Type.CONIFEROUS)));
+			berryBushBiomes = withoutNewBiomes(Utils.excludeBiomesFromTypesWithDefaults(BiomeDictionary.getBiomesForType(Type.CONIFEROUS)));
 			berryBushGen = new WorldGenFlowers(ModBlocks.SWEET_BERRY_BUSH.get());
 			((WorldGenFlowers) berryBushGen).func_150550_a(ModBlocks.SWEET_BERRY_BUSH.get(), 3);
 		}
@@ -145,7 +145,7 @@ public class EtFuturumWorldGenerator implements IWorldGenerator {
 		if (ModBlocks.LILY_OF_THE_VALLEY.isEnabled()) {
 			BiomeGenBase[] lilyValleyBiomeArray = BiomeDictionary.getBiomesForType(Type.FOREST);
 			lilyValleyBiomeArray = Utils.excludeBiomesFromTypes(lilyValleyBiomeArray, Type.JUNGLE, Type.DRY, Type.HOT, Type.SNOWY, Type.COLD);
-			lilyValleyBiomes = Arrays.asList(lilyValleyBiomeArray);
+			lilyValleyBiomes = withoutNewBiomes(lilyValleyBiomeArray);
 			lilyValleyGen = new WorldGenFlowers(ModBlocks.LILY_OF_THE_VALLEY.get());
 		}
 
@@ -153,7 +153,7 @@ public class EtFuturumWorldGenerator implements IWorldGenerator {
 			BiomeGenBase[] cornflowerBiomeArray = BiomeDictionary.getBiomesForType(Type.PLAINS);
 			cornflowerBiomeArray = Utils.excludeBiomesFromTypes(cornflowerBiomeArray, Type.SAVANNA, Type.SNOWY, Type.SAVANNA);
 			cornflowerBiomeArray = ArrayUtils.add(cornflowerBiomeArray, BiomeGenBase.getBiome(BiomeGenBase.forest.biomeID + 128));
-			cornflowerBiomes = Arrays.asList(cornflowerBiomeArray);
+			cornflowerBiomes = withoutNewBiomes(cornflowerBiomeArray);
 			cornflowerGen = new WorldGenFlowers(ModBlocks.CORNFLOWER.get());
 			for (BiomeGenBase biome : cornflowerBiomes) {
 				biome.addFlower(ModBlocks.CORNFLOWER.get(), 0, 5);
@@ -169,7 +169,7 @@ public class EtFuturumWorldGenerator implements IWorldGenerator {
 				BiomeDictionary.registerBiomeType(BiomeGenBase.getBiome(151), Type.JUNGLE);
 			}
 			bambooGen = new WorldGenBamboo(ModBlocks.BAMBOO.get());
-			bambooBiomes = Arrays.asList(Utils.excludeBiomesFromTypesWithDefaults(BiomeDictionary.getBiomesForType(Type.JUNGLE)));
+			bambooBiomes = withoutNewBiomes(Utils.excludeBiomesFromTypesWithDefaults(BiomeDictionary.getBiomesForType(Type.JUNGLE)));
 		}
 
 		if (ModBlocks.GLOW_LICHEN.isEnabled())
@@ -185,21 +185,21 @@ public class EtFuturumWorldGenerator implements IWorldGenerator {
 		if (ModBlocks.CHERRY_LOG.isEnabled() && ModBlocks.LEAVES.isEnabled()) {
 			BiomeGenBase[] cherryBiomeArray = BiomeDictionary.getBiomesForType(Type.MOUNTAIN);
 			cherryBiomeArray = Utils.excludeBiomesFromTypesWithDefaults(cherryBiomeArray, Type.SNOWY, Type.HOT, Type.SANDY, Type.MESA, Type.SPARSE, Type.JUNGLE);
-			cherryBiomes = Arrays.asList(cherryBiomeArray);
+			cherryBiomes = withoutNewBiomes(cherryBiomeArray);
 			cherryTreeGen = new WorldGenCherryTrees(false);
 		}
 
 		if (ModBlocks.PALE_OAK_LOG.isEnabled() && ModBlocks.LEAVES.isEnabled()) {
 			//Only the roofed forests are both
-			List<BiomeGenBase> biomes = new ArrayList<>(Arrays.asList(BiomeDictionary.getBiomesForType(Type.SPOOKY)));
+			List<BiomeGenBase> biomes = withoutNewBiomes(BiomeDictionary.getBiomesForType(Type.SPOOKY));
 			biomes.retainAll(Arrays.asList(BiomeDictionary.getBiomesForType(Type.FOREST)));
 			paleOakBiomes = biomes;
 			paleOakTreeGen = new WorldGenPaleOakTrees(false);
 		}
 
 		if (ModBlocks.POPLAR_LOG.isEnabled() && ModBlocks.POPLAR_LEAVES.isEnabled()) {
-			poplarBiomes = new ArrayList<>(Arrays.asList(Utils.excludeBiomesFromTypesWithDefaults(BiomeDictionary.getBiomesForType(Type.FOREST),
-					Type.SNOWY, Type.HOT, Type.WET, Type.JUNGLE, Type.CONIFEROUS, Type.MOUNTAIN)));
+			poplarBiomes = withoutNewBiomes(Utils.excludeBiomesFromTypesWithDefaults(BiomeDictionary.getBiomesForType(Type.FOREST),
+					Type.SNOWY, Type.HOT, Type.WET, Type.JUNGLE, Type.CONIFEROUS, Type.MOUNTAIN));
 			poplarBiomes.removeIf(biome -> biome.temperature < 0.5F); //Some of the taigas are not tagged as such
 			poplarTreeGen = new WorldGenPoplarTrees(false);
 		}
@@ -358,12 +358,12 @@ public class EtFuturumWorldGenerator implements IWorldGenerator {
 				BiomeDictionary.registerBiomeType(BiomeGenBase.getBiome(134), Type.SWAMP);
 			}
 
-			mudBiomes = Lists.newArrayList(BiomeDictionary.getBiomesForType(Type.SWAMP));
+			mudBiomes = withoutNewBiomes(BiomeDictionary.getBiomesForType(Type.SWAMP));
 		}
 
 		if (ModBlocks.MANGROVE_LOG.isEnabled() && ConfigWorld.mangroveTreeRarity > 0) {
 			mangroveTreeGen = new WorldGenMangroveTree(false);
-			mangroveBiomes = Arrays.asList(Utils.excludeBiomesFromTypes(BiomeDictionary.getBiomesForType(Type.SWAMP), Type.NETHER, Type.END, Type.SNOWY, Type.COLD));
+			mangroveBiomes = withoutNewBiomes(Utils.excludeBiomesFromTypes(BiomeDictionary.getBiomesForType(Type.SWAMP), Type.NETHER, Type.END, Type.SNOWY, Type.COLD));
 		}
 
 		if (ModBlocks.POINTED_DRIPSTONE.isEnabled() && ConfigWorld.dripstoneClusterRarity > 0) {
@@ -371,6 +371,15 @@ public class EtFuturumWorldGenerator implements IWorldGenerator {
 		}
 	}
 
+
+	/**
+	 * The biomes of newer versions are only complete with a mod that generates them, which also has to add their plants and trees.
+	 */
+	private static List<BiomeGenBase> withoutNewBiomes(BiomeGenBase[] biomes) {
+		List<BiomeGenBase> remaining = new ArrayList<>(Arrays.asList(biomes));
+		remaining.removeIf(biome -> biome instanceof OverworldBiome);
+		return remaining;
+	}
 
 	@Override
 	public void generate(Random rand, int chunkX, int chunkZ, World world, IChunkProvider chunkGenerator, IChunkProvider chunkProvider) {

@@ -100,6 +100,7 @@ import ganymedes01.etfuturum.storage.EtFuturumPlayer;
 import ganymedes01.etfuturum.tileentities.TileEntityGateway;
 import ganymedes01.etfuturum.world.EtFuturumWorldListener;
 import ganymedes01.etfuturum.world.MonumentGuardianSpawner;
+import ganymedes01.etfuturum.world.overworld.biome.OverworldBiome;
 
 import it.unimi.dsi.fastutil.ints.Int2ObjectLinkedOpenHashMap;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
@@ -190,6 +191,7 @@ import net.minecraft.world.ChunkCoordIntPair;
 import net.minecraft.world.EnumDifficulty;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
+import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraft.world.chunk.Chunk;
 import net.minecraft.world.chunk.IChunkProvider;
 import net.minecraftforge.common.BiomeDictionary;
@@ -1641,6 +1643,20 @@ public class ServerEventHandler {
 		}
 	}
 
+	/**
+	 * In the old biomes only skeletons under the sky become strays, but the new ones have them in their lists.
+	 */
+	@SubscribeEvent
+	public void onCheckSpawn(LivingSpawnEvent.CheckSpawn event) {
+		if (event.entity instanceof EntityStray) {
+			int x = MathHelper.floor_double(event.x);
+			int z = MathHelper.floor_double(event.z);
+			if (event.world.getBiomeGenForCoords(x, z) instanceof OverworldBiome && !event.world.canBlockSeeTheSky(x, MathHelper.floor_double(event.y), z)) {
+				event.setResult(Result.DENY);
+			}
+		}
+	}
+
 	@SubscribeEvent
 	public void naturalSpawnEvent(SpecialSpawn event) {
 		if (!(event.entity instanceof EntityLiving)) {
@@ -1681,8 +1697,9 @@ public class ServerEventHandler {
 			husk.setSpawnsNaturally();
 		} else if (ConfigEntities.enableStray && !ConfigWorld.oldStraySpawning && EntityList.getEntityID(entity) == 51 /*Skeleton ID*/ && world.rand.nextFloat() < .80F && world.canBlockSeeTheSky(x, y + 1, z)) {
 			Chunk chunk = world.getChunkFromBlockCoords(x, z);
-			BiomeDictionary.Type[] biomeTags = BiomeDictionary.getTypesForBiome(chunk.getBiomeGenForWorldCoords(x & 15, z & 15, world.getWorldChunkManager()));
-			if (ArrayUtils.contains(biomeTags, BiomeDictionary.Type.SNOWY)) {
+			BiomeGenBase biome = chunk.getBiomeGenForWorldCoords(x & 15, z & 15, world.getWorldChunkManager());
+			//The new biomes have both in their lists
+			if (!(biome instanceof OverworldBiome) && BiomeDictionary.isBiomeOfType(biome, BiomeDictionary.Type.SNOWY)) {
 				EntityStray stray = new EntityStray(world);
 				replaceEntity(entity, stray, world, event);
 				stray.onSpawnWithEgg(null);

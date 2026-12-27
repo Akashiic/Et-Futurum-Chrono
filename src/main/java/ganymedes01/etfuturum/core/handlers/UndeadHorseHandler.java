@@ -12,6 +12,7 @@ import ganymedes01.etfuturum.entities.EntityVisualLightning;
 import ganymedes01.etfuturum.entities.ai.EntityAIRiddenByMob;
 import ganymedes01.etfuturum.storage.UndeadHorseData;
 import ganymedes01.etfuturum.world.RegionalDifficulty;
+import ganymedes01.etfuturum.world.overworld.biome.OverworldBiome;
 import net.minecraft.block.Block;
 import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.entity.Entity;
@@ -317,7 +318,8 @@ public final class UndeadHorseHandler {
 	}
 
 	private static boolean hasZombieHorses(BiomeGenBase biome) {
-		return BiomeDictionary.isBiomeOfType(biome, BiomeDictionary.Type.PLAINS) || BiomeDictionary.isBiomeOfType(biome, BiomeDictionary.Type.SAVANNA) || biome == BiomeGenBase.icePlains;
+		return !(biome instanceof OverworldBiome)
+				&& (BiomeDictionary.isBiomeOfType(biome, BiomeDictionary.Type.PLAINS) || BiomeDictionary.isBiomeOfType(biome, BiomeDictionary.Type.SAVANNA) || biome == BiomeGenBase.icePlains);
 	}
 
 	/**

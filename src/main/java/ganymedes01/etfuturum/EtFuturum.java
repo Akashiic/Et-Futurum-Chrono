@@ -163,6 +163,8 @@ import ganymedes01.etfuturum.world.end.dimension.DimensionProviderEFREnd;
 import ganymedes01.etfuturum.world.nether.biome.utils.NetherBiomeManager;
 import ganymedes01.etfuturum.world.nether.dimension.DimensionProviderEFRNether;
 import ganymedes01.etfuturum.world.nether.spawn.NetherSpawnLists;
+import ganymedes01.etfuturum.world.overworld.biome.OverworldBiomeManager;
+import ganymedes01.etfuturum.world.overworld.biome.OverworldSpawnLists;
 import ganymedes01.etfuturum.world.structure.OceanMonument;
 import makamys.mclib.core.MCLib;
 import makamys.mclib.core.MCLibModules;
@@ -390,6 +392,7 @@ public class EtFuturum {
 		}
 
 		NetherBiomeManager.init();
+		OverworldBiomeManager.init();
 
 		GameRegistry.registerWorldGenerator(EtFuturumWorldGenerator.INSTANCE, 0);
 		GameRegistry.registerWorldGenerator(EtFuturumLateWorldGenerator.INSTANCE, Integer.MAX_VALUE);
@@ -627,6 +630,7 @@ public class EtFuturum {
 
 		ConfigBase.postInit();
 
+		OverworldBiomeManager.loadComplete();
 		EtFuturumWorldGenerator.INSTANCE.postInit();
 		WorldEventHandler.INSTANCE.postInit();
 
@@ -867,6 +871,7 @@ public class EtFuturum {
 	public void serverAboutToStart(FMLServerAboutToStartEvent event) {
 		NetherliciousMigration.checkBeforeWorldLoads();
 		DimensionProviderEFRNether.serverAboutToStart();
+		OverworldSpawnLists.serverAboutToStart();
 	}
 
 	@EventHandler

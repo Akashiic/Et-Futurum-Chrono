@@ -26,12 +26,6 @@ public class NetherFog {
 	private static final float START = 10;
 	private static final float END = 96;
 
-	/**
-	 * Biomes are sampled every four blocks, with these weights.
-	 */
-	private static final double[] KERNEL = {0, 1, 4, 6, 4, 1, 0};
-	private static final int SAMPLES = 6;
-
 	private final float[] color = new float[3];
 	private final float[] prevColor = new float[3];
 	private World lastWorld;
@@ -45,39 +39,11 @@ public class NetherFog {
 			return;
 		}
 		System.arraycopy(color, 0, prevColor, 0, 3);
-		sampleColor(world, viewer.posX, viewer.posZ);
+		BiomeColorSampler.sample(world, viewer.posX, viewer.posZ, NetherAmbience::getFogColor, color);
 		if (world != lastWorld) {
 			System.arraycopy(color, 0, prevColor, 0, 3);
 			lastWorld = world;
 		}
-	}
-
-	private void sampleColor(World world, double posX, double posZ) {
-		double x = posX / 4 - 0.5D;
-		double z = posZ / 4 - 0.5D;
-		int firstX = MathHelper.floor_double(x);
-		int firstZ = MathHelper.floor_double(z);
-		double offsetX = x - firstX;
-		double offsetZ = z - firstZ;
-		double red = 0, green = 0, blue = 0, total = 0;
-		for (int i = 0; i < SAMPLES; i++) {
-			double weightX = getWeight(i, offsetX);
-			for (int j = 0; j < SAMPLES; j++) {
-				double weight = weightX * getWeight(j, offsetZ);
-				int fog = NetherAmbience.getFogColor(world.getBiomeGenForCoords((firstX - 2 + i) * 4 + 2, (firstZ - 2 + j) * 4 + 2));
-				red += (fog >> 16 & 255) * weight;
-				green += (fog >> 8 & 255) * weight;
-				blue += (fog & 255) * weight;
-				total += weight;
-			}
-		}
-		color[0] = (float) (red / total / 255);
-		color[1] = (float) (green / total / 255);
-		color[2] = (float) (blue / total / 255);
-	}
-
-	private static double getWeight(int sample, double offset) {
-		return KERNEL[sample + 1] + (KERNEL[sample] - KERNEL[sample + 1]) * offset;
 	}
 
 	/**

@@ -2,6 +2,7 @@ package ganymedes01.etfuturum.client.sound;
 
 import ganymedes01.etfuturum.client.NetherAmbience;
 import ganymedes01.etfuturum.lib.Reference;
+import ganymedes01.etfuturum.world.overworld.biome.OverworldBiome;
 import net.minecraft.block.material.Material;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.audio.ISound;
@@ -87,6 +88,15 @@ public class BiomeMusic {
 		return CACHE.computeIfAbsent(biome, BiomeMusic::getOverworldMusic);
 	}
 
+	/**
+	 * @return if the player is in a biome that has no music at all
+	 */
+	public static boolean isPlayerInSilence() {
+		EntityPlayer player = Minecraft.getMinecraft().thePlayer;
+		return player != null && player.worldObj.getBiomeGenForCoords(MathHelper.floor_double(player.posX), MathHelper.floor_double(player.posZ)) instanceof OverworldBiome biome
+				&& biome.name.equals("pale_garden");
+	}
+
 	private static ResourceLocation getOverworldMusic(BiomeGenBase biome) {
 		String name = String.valueOf(biome.biomeName).toLowerCase(Locale.ROOT).replaceAll("[^a-z]", "");
 		for (Map.Entry<String, String> entry : EVENTS_BY_NAME.entrySet()) {
@@ -109,9 +119,13 @@ public class BiomeMusic {
 	 * Going to another biome lets the current track finish.
 	 */
 	public static boolean canKeepPlaying(MusicType type, ISound current) {
-		if (!isWorldMusic(type)) {
-			return false;
-		}
+		return isWorldMusic(type) && isWorldTrack(current);
+	}
+
+	/**
+	 * @return if it is one of the tracks that depend on where the player is
+	 */
+	public static boolean isWorldTrack(ISound current) {
 		ResourceLocation playing = current.getPositionedSoundLocation();
 		return playing.equals(MusicType.GAME.getMusicTickerLocation()) || playing.equals(MusicType.CREATIVE.getMusicTickerLocation())
 				|| playing.equals(UNDERWATER) || playing.getResourcePath().startsWith("music.overworld.") || playing.getResourcePath().startsWith("music.nether.");

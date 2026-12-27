@@ -3,19 +3,37 @@ package ganymedes01.etfuturum.mixins.early.sounds.client;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import ganymedes01.etfuturum.client.sound.BiomeMusic;
+import ganymedes01.etfuturum.client.sound.FadingMusic;
 import net.minecraft.client.audio.ISound;
 import net.minecraft.client.audio.MusicTicker;
 import net.minecraft.client.audio.MusicTicker.MusicType;
 import net.minecraft.util.ResourceLocation;
+import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(MusicTicker.class)
 public class MixinMusicTicker {
 
 	@Shadow
 	private ISound field_147678_c; // currentMusic
+	@Shadow
+	private int field_147676_d; // timeUntilNextMusic
+
+	@Inject(method = "update", at = @At("HEAD"))
+	private void waitInSilence(CallbackInfo ci) {
+		if (BiomeMusic.isPlayerInSilence()) {
+			field_147676_d = Math.max(field_147676_d, 100);
+		}
+	}
+
+	@WrapOperation(method = "update", at = @At(value = "FIELD", target = "Lnet/minecraft/client/audio/MusicTicker;field_147678_c:Lnet/minecraft/client/audio/ISound;", opcode = Opcodes.PUTFIELD))
+	private void makeMusicFade(MusicTicker ticker, ISound music, Operation<Void> original) {
+		original.call(ticker, music != null && BiomeMusic.isWorldTrack(music) ? new FadingMusic(music.getPositionedSoundLocation()) : music);
+	}
 
 	/**
 	 * The track that is playing stops when it is not this one.
