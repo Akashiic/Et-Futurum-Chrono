@@ -19,7 +19,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
@@ -34,11 +33,16 @@ public abstract class MixinMapData implements IExplorationMap {
 	private static final String TARGETS = "etfuturum:targets";
 	@Unique
 	private static final int UPDATE_INTERVAL = 5;
+	/** From here on, this version doesn't show players. */
+	@Unique
+	private static final int DISTANT = 320;
 
 	@Shadow
 	public int xCenter;
 	@Shadow
 	public int zCenter;
+	@Shadow
+	public int dimension;
 	@Shadow
 	public byte scale;
 	@Shadow
@@ -51,9 +55,6 @@ public abstract class MixinMapData implements IExplorationMap {
 	/** The x and the z of each target. */
 	@Unique
 	private final List<int[]> etfuturum$places = new ArrayList<>();
-	/** Players that are too far away to be shown by this version, by name. */
-	@Unique
-	private final Map<String, MapMark> etfuturum$distantPlayers = new HashMap<>();
 	/** What each of the MapInfo already got. */
 	@Unique
 	private final Map<Object, byte[]> etfuturum$sentMarks = new WeakHashMap<>();
@@ -119,19 +120,6 @@ public abstract class MixinMapData implements IExplorationMap {
 		return new MapMark(target, MapMark.getCoordinate(etfuturum$getOffset(x, xCenter)), MapMark.getCoordinate(etfuturum$getOffset(z, zCenter)), rotation);
 	}
 
-	@Inject(method = "func_82567_a", at = @At("HEAD"))
-	private void forgetDistantPlayer(int type, World world, String name, double x, double z, double rotation, CallbackInfo ci) {
-		etfuturum$distantPlayers.remove(name);
-	}
-
-	@Inject(method = "func_82567_a", at = @At(value = "INVOKE", target = "Ljava/util/Map;remove(Ljava/lang/Object;)Ljava/lang/Object;", remap = false))
-	private void keepDistantPlayer(int type, World world, String name, double x, double z, double rotation, CallbackInfo ci) {
-		if (type == 0 && !etfuturum$targets.isEmpty()) {
-			byte steps = (byte) ((rotation + (rotation < 0 ? -8 : 8)) * 16 / 360);
-			etfuturum$distantPlayers.put(name, etfuturum$createMark(MapTarget.PLAYER_OFF_LIMITS, x, z, steps));
-		}
-	}
-
 	@Inject(method = "getUpdatePacketData", at = @At("HEAD"), cancellable = true)
 	private void sendMarks(ItemStack stack, World world, EntityPlayer player, CallbackInfoReturnable<byte[]> cir) {
 		Object info = playersHashMap.get(player);
@@ -140,7 +128,7 @@ public abstract class MixinMapData implements IExplorationMap {
 		}
 		byte[] sent = etfuturum$sentMarks.get(info);
 		if (sent == null || player.ticksExisted % UPDATE_INTERVAL == 0) {
-			byte[] marks = etfuturum$writeMarks();
+			byte[] marks = etfuturum$writeMarks(stack);
 			if (!Arrays.equals(marks, sent)) {
 				etfuturum$sentMarks.put(info, marks);
 				cir.setReturnValue(marks);
@@ -148,11 +136,25 @@ public abstract class MixinMapData implements IExplorationMap {
 		}
 	}
 
+	/**
+	 * The mark of a player that is too far away to be shown by this version. This doesn't use the method that adds the other players,
+	 * because CraftBukkit changes it.
+	 */
 	@Unique
-	private byte[] etfuturum$writeMarks() {
+	private MapMark etfuturum$getDistantMark(EntityPlayer player, ItemStack stack) {
+		if (Math.abs(etfuturum$getOffset(player.posX, xCenter)) < DISTANT && Math.abs(etfuturum$getOffset(player.posZ, zCenter)) < DISTANT
+				|| player.dimension != dimension || player.isDead || !player.inventory.hasItemStack(stack)) {
+			return null;
+		}
+		byte rotation = (byte) ((player.rotationYaw + (player.rotationYaw < 0 ? -8 : 8)) * 16 / 360);
+		return etfuturum$createMark(MapTarget.PLAYER_OFF_LIMITS, player.posX, player.posZ, rotation);
+	}
+
+	@Unique
+	private byte[] etfuturum$writeMarks(ItemStack stack) {
 		List<MapMark> marks = new ArrayList<>();
 		for (Object info : playersArrayList) {
-			MapMark mark = etfuturum$distantPlayers.get(((MapData.MapInfo) info).entityplayerObj.getCommandSenderName());
+			MapMark mark = etfuturum$getDistantMark(((MapData.MapInfo) info).entityplayerObj, stack);
 			if (mark != null) {
 				marks.add(mark);
 			}

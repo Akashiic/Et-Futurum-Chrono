@@ -123,6 +123,7 @@ From the axolotl to the Warden, with their own behavior, sounds and animations.
 - 🔮 **Magic:** Soul Speed, Depth Strider, the curses, the trial potions, Luck and the Turtle Master.
 - 🔨 **Workstations:** smithing table with templates, loom, stonecutter and cartography table.
 - 🧭 **Tools:** bundles, spyglass, recovery compass, copper gear and horse armor.
+- 🗺️ **Exploration maps:** in chests and from cartographers, to villages, temples, treasure and more ([with VitaGenesis](#-the-family)).
 - 📜 **Commands and rules:** modern selectors, game rules and commands, two-sided signs with glowing text, leads that tie boats and mobs together.
 - 🏘️ **World life:** villagers that work and trade by profession, raids and the full dragon fight.
 
@@ -178,8 +179,8 @@ Five biomes with their own fog, sounds and mobs, bastions and fortresses, and pi
 
 ## 🔭 Coming next
 
-- 🌌 **The End**, icebergs and the new desert temples and wells.
-- 🧩 **Small gaps:** structure maps, commands such as `/worldborder` and `/bossbar`, villagers that farm, sleep and hide,
+- 🌌 **The End.**
+- 🧩 **Small gaps:** commands such as `/worldborder` and `/bossbar`, villagers that farm, sleep and hide,
   and recipes with a type of their own from other mods in the recipe book.
 
 ## 👪 The family
