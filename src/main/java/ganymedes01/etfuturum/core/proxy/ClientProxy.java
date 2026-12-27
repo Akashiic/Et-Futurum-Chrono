@@ -209,6 +209,7 @@ import ganymedes01.etfuturum.client.skins.NewRenderPlayer;
 import ganymedes01.etfuturum.client.skins.NewSkinManager;
 import ganymedes01.etfuturum.client.subtitle.GuiSubtitles;
 import ganymedes01.etfuturum.compat.CompatDashboard;
+import ganymedes01.etfuturum.compat.CompatKunftig;
 import ganymedes01.etfuturum.compat.ModsList;
 import ganymedes01.etfuturum.configuration.configs.ConfigBlocksItems;
 import ganymedes01.etfuturum.configuration.configs.ConfigEntities;
@@ -406,6 +407,9 @@ public class ClientProxy extends CommonProxy {
 		registerItemRenderers();
 		registerBlockRenderers();
 		registerEntityRenderers();
+		if (ConfigFunctions.enableModernFirstPersonHand) {
+			CompatKunftig.disableHand();
+		}
 		IReloadableResourceManager resourceManager = (IReloadableResourceManager) Minecraft.getMinecraft().getResourceManager();
 		resourceManager.registerReloadListener(new DryFoliageColors());
 		if (ConfigFunctions.enableModernGuis) {

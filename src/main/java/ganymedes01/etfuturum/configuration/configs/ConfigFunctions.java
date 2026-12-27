@@ -11,7 +11,11 @@ import org.spongepowered.asm.mixin.MixinEnvironment;
 
 import java.io.File;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 public class ConfigFunctions extends ConfigBase {
 
@@ -183,6 +187,9 @@ public class ConfigFunctions extends ConfigBase {
 	public static boolean enableItemCooldowns;
 	public static boolean enableArmorSwap;
 	public static boolean enableUpdateChecker;
+	public static boolean enableModernFirstPersonHand;
+	/** Names of classes. */
+	public static Set<String> flatItemRenderers = Collections.emptySet();
 	public static boolean enableAttackedAtYawFix = true; //Servers should always send the packet, it's up to the client to disable handling of this feature
 	public static boolean enableSubtitles;
 	public static byte elytraDataWatcherFlag;
@@ -276,6 +283,8 @@ public class ConfigFunctions extends ConfigBase {
 
 		//client
 		enableTransparentAmour = getBoolean("enableTransparentAmour", catClient, true, "Allow non-opaque armour");
+		enableModernFirstPersonHand = getBoolean("enableModernFirstPersonHand", catClient, true, "Items, blocks, maps and the arms are held and moved like in newer versions in the first person view. The arm also swings after an item has been used. If Kunftig is installed, its option for the hand is not used then.");
+		flatItemRenderers = new HashSet<>(Arrays.asList(getStringList("flatItemRenderers", catClient, new String[]{"tconstruct.client.FlexibleToolRenderer"}, "Classes with which mods draw their items as a flat icon, like the game would. These are held like in newer versions too, while other items with a renderer of their own stay where their mod puts them.")));
 		enableBowRendering = getBoolean("enableBowRendering", catClient, true, "Bows render pulling animation in inventory");
 		enableFancySkulls = getBoolean("enableFancySkulls", catClient, true, "Skulls render 3D in inventory");
 		enableGlowingOutline = getBoolean("enableGlowingOutline", catClient, true, "Shows the outline of mobs and players with the glowing effect. It needs framebuffers (FBOs) to be enabled in the video settings, and is not shown while a shader pack is in use.");

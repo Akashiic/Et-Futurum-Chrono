@@ -627,6 +627,13 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 
 			mixins.add("itemoverlay.client.MixinRenderItem");
 
+			mixins.add("hand.client.MixinItemRenderer_Arm");
+			if (ConfigFunctions.enableModernFirstPersonHand) {
+				mixins.add("hand.client.MixinItemRenderer");
+				mixins.add("hand.client.MixinPlayerControllerMP");
+				mixins.add("hand.client.MixinRenderFish");
+			}
+
 			if (ConfigBlocksItems.enableShield || ConfigBlocksItems.enableBundles) {
 				mixins.add("itemuse.client.MixinItemRenderer");
 			}
