@@ -40,8 +40,8 @@ import java.util.Set;
 
 /**
  * Takes textures from a newer Minecraft version, for two uses: to replace the old textures of blocks, items, mobs and effect icons, as
- * listed in assets/etfuturum/modern_block_textures.txt, modern_item_textures.txt, modern_mob_textures.txt, modern_effect_icons.txt and modern_gui_textures.txt, and
- * for the blocks and mobs that were added by that version, as listed in assets/etfuturum/new_block_textures.txt and mob_textures.txt.
+ * listed in assets/etfuturum/modern_block_textures.txt, modern_item_textures.txt, modern_mob_textures.txt, modern_effect_icons.txt, modern_other_textures.txt and
+ * modern_gui_textures.txt, and for the blocks and mobs that were added by that version, as listed in assets/etfuturum/new_block_textures.txt and mob_textures.txt.
  * The particles that are shared by blocks, mobs and effects, and the frames of the effect icons, are in effect_textures.txt.
  *
  * <p>The new textures are not in the mod: AssetDirector downloads the game jar from Mojang, and they are read from it. To get them from
@@ -55,6 +55,7 @@ public class ModernBlockTexturesResourcePack implements IResourcePack {
 	private static final String VANILLA_OVERRIDES_FILE = "/assets/etfuturum/modern_block_textures.txt";
 	private static final String ITEM_OVERRIDES_FILE = "/assets/etfuturum/modern_item_textures.txt";
 	private static final String MOB_OVERRIDES_FILE = "/assets/etfuturum/modern_mob_textures.txt";
+	private static final String OTHER_OVERRIDES_FILE = "/assets/etfuturum/modern_other_textures.txt";
 	private static final String EFFECT_ICONS_FILE = "/assets/etfuturum/modern_effect_icons.txt";
 	private static final String GUI_OVERRIDES_FILE = "/assets/etfuturum/modern_gui_textures.txt";
 	private static final String NEW_BLOCKS_FILE = "/assets/etfuturum/new_block_textures.txt";
@@ -215,6 +216,10 @@ public class ModernBlockTexturesResourcePack implements IResourcePack {
 				default:
 					if (adaptation.startsWith(Layer.TINT_PREFIX)) {
 						ModernTextureImage.tint(image, layer.tint);
+					} else if (adaptation.startsWith(Layer.UNTINT_PREFIX)) {
+						ModernTextureImage.untint(image, Integer.parseInt(adaptation.substring(Layer.UNTINT_PREFIX.length()), 16));
+					} else if (adaptation.startsWith(Layer.OPACITY_PREFIX)) {
+						ModernTextureImage.multiplyOpacity(image, Integer.parseInt(adaptation.substring(Layer.OPACITY_PREFIX.length())));
 					} else if (adaptation.startsWith(Layer.CROP_PREFIX)) {
 						int[] size = Layer.readNumbers(adaptation, Layer.CROP_PREFIX);
 						image = size.length > 2 ? image.getSubimage(size[2], size[3], size[0], size[1]) : image.getSubimage(0, 0, size[0], size[1]);
@@ -371,6 +376,7 @@ public class ModernBlockTexturesResourcePack implements IResourcePack {
 					readOverrides(VANILLA_OVERRIDES_FILE, VANILLA_FOLDER, MODERN_FOLDER, overrides);
 					readOverrides(ITEM_OVERRIDES_FILE, VANILLA_ITEM_FOLDER, MODERN_ITEM_FOLDER, overrides);
 					readOverrides(MOB_OVERRIDES_FILE, ENTITY_FOLDER, ENTITY_FOLDER, overrides);
+					readOverrides(OTHER_OVERRIDES_FILE, "", "", overrides);
 					readOverrides(EFFECT_ICONS_FILE, EFFECT_FOLDER, EFFECT_FOLDER, overrides);
 				}
 				if (ConfigFunctions.enableModernGuis) {
@@ -401,6 +407,8 @@ public class ModernBlockTexturesResourcePack implements IResourcePack {
 	private static class Layer {
 
 		private static final String TINT_PREFIX = "tint=";
+		private static final String UNTINT_PREFIX = "untint=";
+		private static final String OPACITY_PREFIX = "opacity=";
 		private static final String FRAMES_PREFIX = "frames=";
 		private static final String POSITION_PREFIX = "at=";
 		private static final String COVER_PREFIX = "over=";
@@ -437,7 +445,8 @@ public class ModernBlockTexturesResourcePack implements IResourcePack {
 				} else if (adaptation.startsWith(COVER_PREFIX)) {
 					position = readNumbers(adaptation, COVER_PREFIX);
 					covers = true;
-				} else if (!adaptation.startsWith(CROP_PREFIX) && !adaptation.startsWith(NINE_SLICE_PREFIX) && !KNOWN_ADAPTATIONS.contains(adaptation)) {
+				} else if (!adaptation.startsWith(CROP_PREFIX) && !adaptation.startsWith(NINE_SLICE_PREFIX) && !adaptation.startsWith(UNTINT_PREFIX)
+						&& !adaptation.startsWith(OPACITY_PREFIX) && !KNOWN_ADAPTATIONS.contains(adaptation)) {
 					throw new IllegalArgumentException("Unknown texture adaptation: " + adaptation);
 				}
 			}
