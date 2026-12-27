@@ -3663,6 +3663,11 @@ options.attackIndicator=Attack Indicator
 options.attack.crosshair=Crosshair
 options.attack.hotbar=Hotbar
 key.etfuturum.swapOffhand=Swap Item With Off Hand
+key.etfuturum.saveHotbar=Save Hotbar Activator
+key.etfuturum.loadHotbar=Load Hotbar Activator
+key.categories.etfuturum.creative=Creative Mode
+inventory.etfuturum.hotbarInfo=Save hotbar with %1$s + %2$s
+inventory.etfuturum.hotbarSaved=Item hotbar saved (restore with %1$s + %2$s)
 item.modifiers.mainhand=When in Main Hand:
 attribute.modifier.equals.0=%s %s
 attribute.name.generic.attackSpeed=Attack Speed
@@ -3797,6 +3802,7 @@ options.video.preferences.header=Preferences
 options.video.quality.header=Quality & Performance
 
 #Creative tabs
+itemGroup.etfuturum.hotbar=Saved Hotbars
 itemGroup.modern.buildingBlocks=Building Blocks
 itemGroup.modern.coloredBlocks=Colored Blocks
 itemGroup.modern.combat=Combat

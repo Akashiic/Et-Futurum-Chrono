@@ -5,8 +5,11 @@ import ganymedes01.etfuturum.configuration.configs.ConfigEntities;
 import ganymedes01.etfuturum.configuration.configs.ConfigMechanics;
 import ganymedes01.etfuturum.entities.EntityDragonBreath;
 import ganymedes01.etfuturum.entities.EntityDragonFireball;
+import ganymedes01.etfuturum.entities.EntityPlacedEndCrystal;
 import ganymedes01.etfuturum.entities.EntityRespawnedDragon;
 import ganymedes01.etfuturum.lib.Reference;
+import ganymedes01.etfuturum.world.end.dimension.WorldProviderEFREnd;
+import ganymedes01.etfuturum.world.end.fight.EndDragonFight;
 import net.minecraft.block.Block;
 import net.minecraft.entity.DataWatcher;
 import net.minecraft.entity.Entity;
@@ -187,7 +190,7 @@ public final class DragonBrain implements IExtendedEntityProperties {
 			return;
 		}
 		hasPodium = true;
-		if (dragon instanceof EntityRespawnedDragon || world.provider.getClass() != WorldProviderEnd.class || world.provider.dimensionId != 1
+		if (EndDragonFight.isActive(world) || dragon instanceof EntityRespawnedDragon || world.provider.getClass() != WorldProviderEnd.class && world.provider.getClass() != WorldProviderEFREnd.class || world.provider.dimensionId != 1
 				|| world.getBlock(originX, PORTAL_HEIGHT, originZ) == Blocks.bedrock) {
 			return;
 		}
@@ -273,6 +276,10 @@ public final class DragonBrain implements IExtendedEntityProperties {
 		} else {
 			tickPhaseOnServer();
 			fly();
+			EndDragonFight fight = EndDragonFight.get(world);
+			if (fight != null) {
+				fight.update(dragon);
+			}
 		}
 		dragon.renderYawOffset = dragon.rotationYaw;
 		moveParts();
@@ -753,12 +760,7 @@ public final class DragonBrain implements IExtendedEntityProperties {
 		if (hasCountedCrystals && dragon.ticksExisted % CRYSTAL_INTERVAL != 0) {
 			return;
 		}
-		int count = 0;
-		for (Object entity : dragon.worldObj.loadedEntityList) {
-			if (entity instanceof EntityEnderCrystal crystal && !crystal.isDead && Math.abs(crystal.posX - originX) < CRYSTAL_RANGE && Math.abs(crystal.posZ - originZ) < CRYSTAL_RANGE) {
-				count++;
-			}
-		}
+		int count = findCrystals();
 		boolean isLess = hasCountedCrystals && count < crystals;
 		crystals = count;
 		hasCountedCrystals = true;
@@ -767,6 +769,31 @@ public final class DragonBrain implements IExtendedEntityProperties {
 			if (player != null) {
 				startStrafing(player);
 			}
+		}
+	}
+
+	/**
+	 * @return How many protect it, which those that players have placed don't
+	 */
+	private int findCrystals() {
+		int count = 0;
+		for (Object entity : dragon.worldObj.loadedEntityList) {
+			if (entity instanceof EntityEnderCrystal crystal && !crystal.isDead && !(crystal instanceof EntityPlacedEndCrystal placed && !placed.showsBottom())
+					&& Math.abs(crystal.posX - originX) < CRYSTAL_RANGE && Math.abs(crystal.posZ - originZ) < CRYSTAL_RANGE) {
+				count++;
+			}
+		}
+		return count;
+	}
+
+	/**
+	 * Has to be called at once, so that it knows who did it.
+	 */
+	public void onCrystalDestroyed(EntityPlayer player) {
+		crystals = findCrystals();
+		hasCountedCrystals = true;
+		if (player != null && isPrey(player) && phase == DragonPhase.HOLDING_PATTERN && nodes != null) {
+			startStrafing(player);
 		}
 	}
 
@@ -844,6 +871,7 @@ public final class DragonBrain implements IExtendedEntityProperties {
 		nbt.setFloat("SittingDamage", sittingDamage);
 		nbt.setInteger("OriginX", originX);
 		nbt.setInteger("OriginZ", originZ);
+		nbt.setInteger("DeathTicks", dragon.deathTicks);
 		compound.setTag(TAG, nbt);
 	}
 
@@ -854,6 +882,7 @@ public final class DragonBrain implements IExtendedEntityProperties {
 			setPhase(DragonPhase.byId(nbt.getInteger("Phase")));
 			sittingDamage = nbt.getFloat("SittingDamage");
 			setOrigin(nbt.getInteger("OriginX"), nbt.getInteger("OriginZ"));
+			dragon.deathTicks = nbt.getInteger("DeathTicks");
 		}
 	}
 }

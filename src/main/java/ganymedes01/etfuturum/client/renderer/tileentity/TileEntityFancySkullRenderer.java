@@ -26,8 +26,9 @@ public class TileEntityFancySkullRenderer extends TileEntitySpecialRenderer {
 
 	public static TileEntityFancySkullRenderer instance;
 
-	private final ModelHead model1 = new ModelHead(32);
-	private final ModelHead model2 = new ModelHead(64);
+	private final ModelHead mobModel = new ModelHead(32, false);
+	private final ModelHead playerModel = new ModelHead(32, true);
+	private final ModelHead zombieModel = new ModelHead(64, true);
 
 	@Override
 	public void func_147497_a(TileEntityRendererDispatcher dispatcher) {
@@ -36,7 +37,7 @@ public class TileEntityFancySkullRenderer extends TileEntitySpecialRenderer {
 	}
 
 	public void renderSkull(float x, float y, float z, int meta, float rotation, int type, GameProfile profile) {
-		ModelHead model = model1;
+		ModelHead model = mobModel;
 
 		switch (type) {
 			case 0:
@@ -48,7 +49,7 @@ public class TileEntityFancySkullRenderer extends TileEntitySpecialRenderer {
 				break;
 			case 2:
 				bindTexture(zombie_texture);
-				model = model2;
+				model = zombieModel;
 				break;
 			case 3:
 				ResourceLocation texture = AbstractClientPlayer.locationStevePng;
@@ -59,6 +60,7 @@ public class TileEntityFancySkullRenderer extends TileEntitySpecialRenderer {
 						texture = minecraft.func_152342_ad/*getSkinManager*/().func_152792_a/*loadSkin*/(map.get(Type.SKIN), Type.SKIN);
 				}
 				bindTexture(texture);
+				model = playerModel;
 				break;
 			case 4:
 				bindTexture(creeper_texture);

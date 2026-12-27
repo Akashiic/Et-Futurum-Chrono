@@ -11,6 +11,8 @@ import ganymedes01.etfuturum.client.renderer.entity.ModernOcelotRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.MooshroomRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.ModernVillagerRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.ModernZombieRenderer;
+import ganymedes01.etfuturum.client.gui.creative.SavedHotbarKeys;
+import ganymedes01.etfuturum.client.gui.creative.SavedHotbarTab;
 import ganymedes01.etfuturum.client.renderer.item.ItemBundleRenderer;
 import ganymedes01.etfuturum.client.renderer.item.ItemShieldRenderer;
 import ganymedes01.etfuturum.client.renderer.item.ItemSpyglassRenderer;
@@ -179,6 +181,7 @@ import ganymedes01.etfuturum.client.renderer.item.ItemBannerRenderer;
 import ganymedes01.etfuturum.client.renderer.item.ItemBowRenderer;
 import ganymedes01.etfuturum.client.renderer.item.ItemCrossbowRenderer;
 import ganymedes01.etfuturum.client.renderer.item.ItemMaceRenderer;
+import ganymedes01.etfuturum.client.renderer.item.ItemMobHeadRenderer;
 import ganymedes01.etfuturum.client.renderer.item.ItemShulkerBoxRenderer;
 import ganymedes01.etfuturum.client.renderer.item.ItemSkullRenderer;
 import ganymedes01.etfuturum.client.renderer.item.ItemSpearRenderer;
@@ -206,6 +209,7 @@ import ganymedes01.etfuturum.client.skins.NewRenderPlayer;
 import ganymedes01.etfuturum.client.skins.NewSkinManager;
 import ganymedes01.etfuturum.client.subtitle.GuiSubtitles;
 import ganymedes01.etfuturum.compat.CompatDashboard;
+import ganymedes01.etfuturum.compat.CompatKunftig;
 import ganymedes01.etfuturum.compat.ModsList;
 import ganymedes01.etfuturum.configuration.configs.ConfigBlocksItems;
 import ganymedes01.etfuturum.configuration.configs.ConfigEntities;
@@ -324,6 +328,7 @@ import ganymedes01.etfuturum.tileentities.TileEntityVault;
 import ganymedes01.etfuturum.tileentities.TileEntityWoodSign;
 import net.minecraft.block.BlockBed;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.settings.KeyBinding;
 import net.minecraft.client.renderer.entity.RenderManager;
 import net.minecraft.client.renderer.entity.RenderSnowball;
 import net.minecraft.client.renderer.texture.TextureManager;
@@ -402,6 +407,9 @@ public class ClientProxy extends CommonProxy {
 		registerItemRenderers();
 		registerBlockRenderers();
 		registerEntityRenderers();
+		if (ConfigFunctions.enableModernFirstPersonHand) {
+			CompatKunftig.disableHand();
+		}
 		IReloadableResourceManager resourceManager = (IReloadableResourceManager) Minecraft.getMinecraft().getResourceManager();
 		resourceManager.registerReloadListener(new DryFoliageColors());
 		if (ConfigFunctions.enableModernGuis) {
@@ -479,7 +487,7 @@ public class ClientProxy extends CommonProxy {
 		ClientRegistry.bindTileEntitySpecialRenderer(TileEntityTestInstance.class, structureRenderer);
 		registerTileEntityItemRenderer(TileEntityDecoratedPot.class, new TileEntityDecoratedPotRenderer(), ModBlocks.DECORATED_POT);
 		registerTileEntityItemRenderer(TileEntityConduit.class, new TileEntityConduitRenderer(), ModBlocks.CONDUIT);
-		registerTileEntityItemRenderer(TileEntityMobHead.class, new TileEntityMobHeadRenderer(), ModBlocks.DRAGON_HEAD, ModBlocks.PIGLIN_HEAD);
+		registerMobHeadRenderer();
 		registerTileEntityItemRenderer(TileEntityCopperChest.class, new TileEntityCopperChestRenderer(), ModBlocks.COPPER_CHEST_STAGES);
 
 		RenderingRegistry.registerBlockHandler(new BlockExtendedCrossedSquaresRenderer());
@@ -518,6 +526,27 @@ public class ClientProxy extends CommonProxy {
 		RenderingRegistry.registerBlockHandler(new BlockQuadModelRenderer(RenderIDs.QUAD_MODEL));
 		RenderingRegistry.registerBlockHandler(new BlockQuadModelRenderer(RenderIDs.QUAD_MODEL_2D_ITEM).set2DInventory());
 		RenderingRegistry.registerBlockHandler(new BlockWaterPlantRenderer(RenderIDs.WATER_PLANT));
+	}
+
+	@Override
+	public void loadComplete() {
+		if (ConfigFunctions.enableSavedHotbars) {
+			KeyBinding.resetKeyBindingArrayAndHash();
+			if (ConfigFunctions.enableModernGuis && ConfigFunctions.enableModernCreativeTabs) {
+				SavedHotbarTab.register();
+			}
+		}
+	}
+
+	private static void registerMobHeadRenderer() {
+		TileEntityMobHeadRenderer renderer = new TileEntityMobHeadRenderer();
+		ClientRegistry.bindTileEntitySpecialRenderer(TileEntityMobHead.class, renderer);
+		if (ModBlocks.DRAGON_HEAD.isEnabled()) {
+			MinecraftForgeClient.registerItemRenderer(ModBlocks.DRAGON_HEAD.getItem(), new ItemMobHeadRenderer(renderer, true));
+		}
+		if (ModBlocks.PIGLIN_HEAD.isEnabled()) {
+			MinecraftForgeClient.registerItemRenderer(ModBlocks.PIGLIN_HEAD.getItem(), new ItemMobHeadRenderer(renderer, false));
+		}
 	}
 
 	/**
@@ -654,6 +683,10 @@ public class ClientProxy extends CommonProxy {
 			MinecraftForge.EVENT_BUS.register(AttackIndicator.INSTANCE);
 			MinecraftForge.EVENT_BUS.register(AttackIndicatorOption.INSTANCE);
 			MinecraftForge.EVENT_BUS.register(WeaponTooltip.INSTANCE);
+		}
+		if (ConfigFunctions.enableSavedHotbars) {
+			SavedHotbarKeys.INSTANCE.register();
+			FMLCommonHandler.instance().bus().register(SavedHotbarKeys.INSTANCE);
 		}
 		if (ConfigMechanics.enableOffhand) {
 			OffhandKey.INSTANCE.register();

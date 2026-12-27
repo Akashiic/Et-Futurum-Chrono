@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.mixins.early.offhand.client;
 
+import ganymedes01.etfuturum.client.gui.creative.SavedHotbars;
 import ganymedes01.etfuturum.client.offhand.OffhandGui;
 import ganymedes01.etfuturum.offhand.Offhand;
 import net.minecraft.client.gui.inventory.GuiContainerCreative;
@@ -49,7 +50,7 @@ public abstract class MixinGuiContainerCreative extends InventoryEffectRenderer 
 		if (mode != 2 || button != Offhand.SWAP_BUTTON || slot == null || slot.inventory != field_147060_v) {
 			return;
 		}
-		if (selectedTabIndex != CreativeTabs.tabInventory.getTabIndex() && slot.getHasStack()) {
+		if (selectedTabIndex != CreativeTabs.tabInventory.getTabIndex() && slot.getHasStack() && !SavedHotbars.isLocked(slot.getStack())) {
 			ItemStack stack = slot.getStack().copy();
 			stack.stackSize = stack.getMaxStackSize();
 			Offhand.set(mc.thePlayer, stack);

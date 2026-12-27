@@ -93,6 +93,9 @@ public final class SurvivalSources {
 	}
 
 	private static void initTemplateLoot() {
+		if (ModItems.SMITHING_TEMPLATE.isEnabled()) {
+			addLoot(ModItems.SMITHING_TEMPLATE.newItemStack(), 1, ConfigWorld.netheriteTemplateChestWeight, EtFuturum.NETHER_FORTRESS);
+		}
 		if (ConfigWorld.smithingTemplateChestWeight <= 0) {
 			return;
 		}
@@ -103,7 +106,6 @@ public final class SurvivalSources {
 					TrimPattern.WAYFINDER, TrimPattern.RAISER, TrimPattern.SHAPER, TrimPattern.HOST, TrimPattern.BOLT, TrimPattern.FLOW}) {
 				overworld.add(ItemSmithingTemplate.newStack(pattern, 1));
 			}
-			nether.add(ModItems.SMITHING_TEMPLATE.newItemStack());
 			nether.add(ItemSmithingTemplate.newStack(TrimPattern.SNOUT, 1));
 		}
 		if (ModItems.BANNER_PATTERN.isEnabled()) {

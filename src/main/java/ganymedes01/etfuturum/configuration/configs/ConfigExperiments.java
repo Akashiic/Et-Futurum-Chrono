@@ -51,7 +51,7 @@ public class ConfigExperiments extends ConfigBase {
 		enableMossAzalea = getBoolean("enableMossAzalea", catExperiments, true, "Enables moss and azalea. Bonemeal spreads moss and grows azaleas into trees. They do not generate naturally.");
 		enableLightningRod = getBoolean("enableLightningRod", catExperiments, true, "Enables the lightning rod. It attracts lightning in a radius of 128 blocks and emits a redstone signal when it is struck.");
 
-		endDimensionProvider = getBoolean("endDimensionProvider", catExperiments, false, "Enables outer end island generation from 1.9. A gateway to the outer islands appears each time a dragon is killed, up to 20. The new dragon fight is currently not implemented.");
+		endDimensionProvider = getBoolean("endDimensionProvider", catExperiments, false, "Enables outer end island generation from 1.9. A gateway to the outer islands appears each time a dragon is killed, up to 20.");
 	}
 
 	/**

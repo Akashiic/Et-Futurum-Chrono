@@ -2199,6 +2199,11 @@ options.attackIndicator=Indicador de ataque
 options.attack.crosshair=Mira
 options.attack.hotbar=Barra
 key.etfuturum.swapOffhand=Trocar item com a mão secundária
+key.etfuturum.saveHotbar=Salvar barra rápida
+key.etfuturum.loadHotbar=Carregar barra rápida
+key.categories.etfuturum.creative=Modo Criativo
+inventory.etfuturum.hotbarInfo=Salve a barra rápida com %1$s + %2$s
+inventory.etfuturum.hotbarSaved=Barra rápida salva (restaure-a com %1$s + %2$s)
 item.modifiers.mainhand=Na mão principal:
 attribute.modifier.equals.0=%2$s: %1$s
 attribute.name.generic.attackSpeed=Velocidade de Ataque
@@ -2333,6 +2338,7 @@ options.video.preferences.header=Preferências
 options.video.quality.header=Qualidade e desempenho
 
 #Creative tabs
+itemGroup.etfuturum.hotbar=Barras rápidas salvas
 itemGroup.modern.buildingBlocks=Blocos de construção
 itemGroup.modern.coloredBlocks=Blocos coloridos
 itemGroup.modern.combat=Combate

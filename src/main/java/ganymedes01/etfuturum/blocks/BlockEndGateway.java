@@ -19,6 +19,8 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.EnumFacing;
+import net.minecraft.util.MovingObjectPosition;
+import net.minecraft.util.Vec3;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 
@@ -47,6 +49,14 @@ public class BlockEndGateway extends BlockContainer {
 	@Override
 	public AxisAlignedBB getCollisionBoundingBoxFromPool(World worldIn, int x, int y, int z) {
 		return null;
+	}
+
+	/**
+	 * Ender pearls go in, see {@link TileEntityGateway}. Players only look at blocks on the client.
+	 */
+	@Override
+	public MovingObjectPosition collisionRayTrace(World world, int x, int y, int z, Vec3 start, Vec3 end) {
+		return world.isRemote ? super.collisionRayTrace(world, x, y, z, start, end) : null;
 	}
 
 	public boolean canUpdate() {
