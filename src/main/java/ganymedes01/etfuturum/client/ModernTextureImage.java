@@ -236,6 +236,32 @@ final class ModernTextureImage {
 		base.setRGB(x, y, width, height, image.getRGB(0, 0, width, height, null, 0, width), 0, width);
 	}
 
+	/**
+	 * Resizes an image like the game does with buttons: the corners stay the same, and what is between them is cut or repeated.
+	 */
+	static BufferedImage resizeNineSlice(BufferedImage image, int width, int height, int border) {
+		BufferedImage result = new BufferedImage(width, height, BufferedImage.TYPE_INT_ARGB);
+		for (int y = 0; y < height; y++) {
+			for (int x = 0; x < width; x++) {
+				result.setRGB(x, y, image.getRGB(getSliceSource(x, width, image.getWidth(), border), getSliceSource(y, height, image.getHeight(), border)));
+			}
+		}
+		return result;
+	}
+
+	private static int getSliceSource(int position, int size, int sourceSize, int border) {
+		if (position < border) {
+			return position;
+		}
+		return position >= size - border ? sourceSize - size + position : border + (position - border) % (sourceSize - border * 2);
+	}
+
+	static void drawOver(BufferedImage base, BufferedImage image, int x, int y) {
+		Graphics2D graphics = base.createGraphics();
+		graphics.drawImage(image, x, y, null);
+		graphics.dispose();
+	}
+
 	static void drawOver(BufferedImage base, BufferedImage image) {
 		Graphics2D graphics = base.createGraphics();
 		graphics.drawImage(image, 0, 0, base.getWidth(), base.getHeight(), null);

@@ -3,6 +3,7 @@ package ganymedes01.etfuturum.client.offhand;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
+import ganymedes01.etfuturum.client.gui.modern.ModernGuis;
 import ganymedes01.etfuturum.offhand.Offhand;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Gui;
@@ -54,7 +55,7 @@ public final class OffhandGui {
 	 * @return If the textures of the screens already have this slot
 	 */
 	private static boolean hasModernTextures() {
-		return false;
+		return ModernGuis.areActive();
 	}
 
 	/**

@@ -705,6 +705,41 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 				mixins.add("fallingleaves.client.MixinBlockLeaves");
 			}
 
+			if (ConfigFunctions.enableModernGuis) {
+				mixins.add("moderngui.client.MixinGuiButton");
+				mixins.add("moderngui.client.MixinGuiSliders");
+				mixins.add("moderngui.client.MixinGuiTextField");
+				mixins.add("moderngui.client.MixinGuiScreen");
+				mixins.add("moderngui.client.MixinGuiSlot");
+				mixins.add("moderngui.client.MixinGuiScrollingList");
+				mixins.add("moderngui.client.MixinGuiMainMenu");
+				mixins.add("moderngui.client.MixinGuiIngameForge");
+				mixins.add("moderngui.client.MixinGuiContainer_Highlight");
+				mixins.add("moderngui.client.MixinInventoryEffectRenderer");
+				mixins.add("moderngui.client.MixinGuiInventory");
+				mixins.add("moderngui.client.MixinGuiContainerCreative");
+				mixins.add("moderngui.client.MixinGuiAchievement");
+				mixins.add("moderngui.client.MixinGuiRepair");
+				mixins.add("moderngui.client.MixinGuiIngameMenu");
+				if (ConfigFunctions.enableModernCreativeTabs) {
+					mixins.add("moderngui.client.MixinGuiContainerCreative_Tabs");
+				}
+				mixins.add("moderngui.client.MixinGuiOptions");
+				mixins.add("moderngui.client.MixinGuiScreenOptionsSounds");
+				mixins.add("moderngui.client.MixinGuiControls");
+				mixins.add("moderngui.client.MixinGuiKeyBindingList");
+				mixins.add("moderngui.client.MixinGuiKeyBindingList_KeyEntry");
+				mixins.add("moderngui.client.MixinGuiKeyBindingList_CategoryEntry");
+				mixins.add("moderngui.client.GuiLanguageListAccessor");
+				mixins.add("moderngui.client.MixinGuiLanguage");
+				if (ConfigFunctions.enableRecipeBook) {
+					mixins.add("recipebook.client.GuiContainerAccessor");
+					mixins.add("recipebook.client.GuiScreenAccessor");
+					mixins.add("recipebook.client.MixinGuiContainer");
+					mixins.add("recipebook.client.MixinGuiScreen");
+				}
+			}
+
 			if (ConfigFunctions.enableNewTextures) {
 				mixins.add("spawneggs.client.MixinItemMonsterPlacer");
 			}
@@ -726,6 +761,8 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 				mixins.add("worldthumbnail.MixinChunkProviderServer");
 			}
 		}
+
+		mixins.add("moderngui.MixinNetHandlerPlayServer");
 
 		if (ConfigMixins.thinPanes) {
 			mixins.add("thinpanes.MixinBlockPane");

@@ -81,6 +81,10 @@ public final class AttackIndicatorOption {
 		}
 	}
 
+	public static GuiButton createButton() {
+		return new OptionButton(0, 0);
+	}
+
 	private static String getText() {
 		return I18n.format("options.attackIndicator") + ": " + I18n.format(ConfigMechanics.attackIndicator.translationKey);
 	}

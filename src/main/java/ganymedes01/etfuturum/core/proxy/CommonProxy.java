@@ -189,6 +189,7 @@ import ganymedes01.etfuturum.pose.PlayerPoses;
 import ganymedes01.etfuturum.spear.SpearCombat;
 import ganymedes01.etfuturum.spectator.SpectatorMode;
 
+import ganymedes01.etfuturum.recipebook.RecipeBookHandler;
 import ganymedes01.etfuturum.tileentities.TileEntityBanner;
 import ganymedes01.etfuturum.tileentities.TileEntityBarrel;
 import ganymedes01.etfuturum.tileentities.TileEntityBeeHive;
@@ -337,6 +338,9 @@ public class CommonProxy implements IGuiHandler {
 		}
 		if (ModItems.BUNDLE.isEnabled()) {
 			FMLCommonHandler.instance().bus().register(BundleSelectHandler.EVENTS);
+		}
+		if (ConfigFunctions.enableRecipeBook) {
+			FMLCommonHandler.instance().bus().register(RecipeBookHandler.INSTANCE);
 		}
 		if (ModItems.RECOVERY_COMPASS.isEnabled()) {
 			FMLCommonHandler.instance().bus().register(RecoveryCompassHandler.INSTANCE);

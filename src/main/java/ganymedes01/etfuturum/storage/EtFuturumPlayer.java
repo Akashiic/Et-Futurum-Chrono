@@ -2,6 +2,7 @@ package ganymedes01.etfuturum.storage;
 
 import ganymedes01.etfuturum.configuration.configs.ConfigBlocksItems;
 import ganymedes01.etfuturum.lib.Reference;
+import ganymedes01.etfuturum.recipebook.PlayerRecipeBook;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.nbt.NBTTagCompound;
@@ -21,6 +22,7 @@ public final class EtFuturumPlayer implements IExtendedEntityProperties {
 	private static final String TAG_IMPULSE_GRACE_END = "ImpulseGraceEnd";
 	private static final String TAG_DEATH_POSITION = "LastDeathPos";
 	private static final String TAG_DEATH_DIMENSION = "LastDeathDimension";
+	private static final String TAG_RECIPE_BOOK = "RecipeBook";
 	private static final String[] TAG_SHOULDER_PARROTS = {"ShoulderParrotLeft", "ShoulderParrotRight"};
 
 	public static final int LEFT_SHOULDER = 0;
@@ -53,6 +55,8 @@ public final class EtFuturumPlayer implements IExtendedEntityProperties {
 	private long impulseGraceEnd;
 
 	private final ItemCooldowns cooldowns = new ItemCooldowns();
+	/** Only on the server. */
+	private final PlayerRecipeBook recipeBook = new PlayerRecipeBook();
 	/** The world time, it is not saved. */
 	private long lastBlockTime;
 	private float lastBlockedDamage;
@@ -90,6 +94,10 @@ public final class EtFuturumPlayer implements IExtendedEntityProperties {
 			}
 		}
 
+		if (!recipeBook.isEmpty()) {
+			tag.setTag(TAG_RECIPE_BOOK, recipeBook.write());
+		}
+
 		if (deathPosition != null) {
 			tag.setIntArray(TAG_DEATH_POSITION, new int[]{deathPosition.posX, deathPosition.posY, deathPosition.posZ});
 			tag.setInteger(TAG_DEATH_DIMENSION, deathDimension);
@@ -110,6 +118,7 @@ public final class EtFuturumPlayer implements IExtendedEntityProperties {
 		}
 		timeSinceRest = tag.getInteger(TAG_TIME_SINCE_REST);
 		wardenWarnings.read(tag.getCompoundTag(TAG_WARDEN_WARNINGS));
+		recipeBook.read(tag.getCompoundTag(TAG_RECIPE_BOOK));
 		impulseHeight = tag.hasKey(TAG_IMPULSE_HEIGHT) ? tag.getDouble(TAG_IMPULSE_HEIGHT) : Double.NaN;
 		impulseGraceEnd = tag.getLong(TAG_IMPULSE_GRACE_END);
 		int[] death = tag.getIntArray(TAG_DEATH_POSITION);
@@ -156,6 +165,10 @@ public final class EtFuturumPlayer implements IExtendedEntityProperties {
 		lastBlockTime = time;
 		lastBlockedDamage = damage;
 		return false;
+	}
+
+	public PlayerRecipeBook getRecipeBook() {
+		return recipeBook;
 	}
 
 	public ItemCooldowns getCooldowns() {

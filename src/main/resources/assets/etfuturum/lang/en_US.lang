@@ -3725,3 +3725,63 @@ achievement.etfuturum.nether.summon_wither=Withering Heights
 achievement.etfuturum.nether.summon_wither.desc=Summon the Wither
 achievement.etfuturum.nether.uneasy_alliance=Uneasy Alliance
 achievement.etfuturum.nether.uneasy_alliance.desc=Rescue a Ghast from the Nether, bring it safely home to the Overworld... and then kill it
+
+#Recipe book
+gui.recipebook.moreRecipes=Right-Click for More
+gui.recipebook.next_page=Next Page
+gui.recipebook.page=%s/%s
+gui.recipebook.previous_page=Previous Page
+gui.recipebook.search_hint=Search...
+gui.recipebook.tab.all=All Recipes
+gui.recipebook.toggleRecipes.all=Showing All
+gui.recipebook.toggleRecipes.blastable=Showing Blastable
+gui.recipebook.toggleRecipes.craftable=Showing Craftable
+gui.recipebook.toggleRecipes.smeltable=Showing Smeltable
+gui.recipebook.toggleRecipes.smokable=Showing Smokable
+gui.recipebook.tooltip=Recipe Book
+recipe_book_category.minecraft.blast_furnace_blocks=Blocks
+recipe_book_category.minecraft.blast_furnace_misc=Miscellaneous
+recipe_book_category.minecraft.crafting_building_blocks=Building Blocks
+recipe_book_category.minecraft.crafting_equipment=Equipment
+recipe_book_category.minecraft.crafting_misc=Miscellaneous
+recipe_book_category.minecraft.crafting_redstone=Redstone
+recipe_book_category.minecraft.furnace_blocks=Blocks
+recipe_book_category.minecraft.furnace_food=Food
+recipe_book_category.minecraft.furnace_misc=Miscellaneous
+recipe.toast.description=Check your recipe book
+recipe.toast.title=New Recipe(s) Unlocked!
+
+#Advancements and options
+advancements.empty=There doesn't seem to be anything here...
+advancements.sad_label=:(
+advancements.toast.challenge=Challenge Complete!
+advancements.toast.task=Advancement Made!
+controls.keybinds=Key Binds...
+controls.keybinds.title=Key Binds
+gui.advancements=Advancements
+gui.language.search=Search...
+options.accessibility=Accessibility Settings...
+options.accessibility.title=Accessibility Settings
+options.chat=Chat Settings...
+options.language.title=Language
+options.mouse_settings=Mouse Settings...
+options.mouse_settings.title=Mouse Settings
+options.skinCustomisation=Skin Customization...
+options.skinCustomisation.title=Skin Customization
+options.video.display.header=Display
+options.video.preferences.header=Preferences
+options.video.quality.header=Quality & Performance
+
+#Creative tabs
+itemGroup.modern.buildingBlocks=Building Blocks
+itemGroup.modern.coloredBlocks=Colored Blocks
+itemGroup.modern.combat=Combat
+itemGroup.modern.foodAndDrink=Food & Drinks
+itemGroup.modern.functional=Functional Blocks
+itemGroup.modern.ingredients=Ingredients
+itemGroup.modern.inventory=Survival Inventory
+itemGroup.modern.natural=Natural Blocks
+itemGroup.modern.redstone=Redstone Blocks
+itemGroup.modern.search=Search Items
+itemGroup.modern.spawnEggs=Spawn Eggs
+itemGroup.modern.tools=Tools & Utilities

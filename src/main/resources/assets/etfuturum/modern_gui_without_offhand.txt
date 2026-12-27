@@ -1,0 +1,4 @@
+# Read after modern_gui_textures.txt while there is no second hand, whose slot is in the new textures. It covers that slot with what is around it.
+
+gui/modern/inventory += gui/container/inventory crop=18,18,76,3 at=76,61
+gui/modern/creative_inventory += gui/container/creative_inventory/tab_inventory crop=18,18,4,3 at=34,19
