@@ -178,6 +178,7 @@ import ganymedes01.etfuturum.world.EtFuturumLateWorldGenerator;
 import ganymedes01.etfuturum.world.EtFuturumWorldGenerator;
 import ganymedes01.etfuturum.world.GroupSpawner;
 import ganymedes01.etfuturum.world.SurvivalSources;
+import ganymedes01.etfuturum.world.end.biome.EndBiomeManager;
 import ganymedes01.etfuturum.world.end.dimension.DimensionProviderEFREnd;
 import ganymedes01.etfuturum.world.nether.biome.utils.NetherBiomeManager;
 import ganymedes01.etfuturum.world.nether.dimension.DimensionProviderEFRNether;
@@ -416,6 +417,7 @@ public class EtFuturum {
 
 		NetherBiomeManager.init();
 		OverworldBiomeManager.init();
+		EndBiomeManager.init();
 
 		GameRegistry.registerWorldGenerator(EtFuturumWorldGenerator.INSTANCE, 0);
 		GameRegistry.registerWorldGenerator(EtFuturumLateWorldGenerator.INSTANCE, Integer.MAX_VALUE);
@@ -732,9 +734,7 @@ public class EtFuturum {
 		NetherSpawnLists.loadComplete();
 		ModRecipes.loadComplete();
 
-		if (ConfigExperiments.endDimensionProvider) {
-			DimensionProviderEFREnd.init(); // Come back to
-		}
+		DimensionProviderEFREnd.loadComplete();
 	}
 
 	private void setupMultiBlockSoundRegistry() {
@@ -904,6 +904,7 @@ public class EtFuturum {
 		NetherliciousMigration.checkBeforeWorldLoads();
 		DimensionProviderEFRNether.serverAboutToStart();
 		OverworldSpawnLists.serverAboutToStart();
+		DimensionProviderEFREnd.serverAboutToStart();
 	}
 
 	@EventHandler

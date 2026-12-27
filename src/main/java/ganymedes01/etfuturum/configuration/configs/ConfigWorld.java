@@ -7,6 +7,7 @@ import ganymedes01.etfuturum.compat.ExternalContent;
 import ganymedes01.etfuturum.compat.ModsList;
 import ganymedes01.etfuturum.configuration.ConfigBase;
 import ganymedes01.etfuturum.core.utils.Logger;
+import ganymedes01.etfuturum.world.end.biome.NewEndBiomes;
 import ganymedes01.etfuturum.world.overworld.biome.NewOverworldBiomes;
 import net.minecraft.block.Block;
 import net.minecraftforge.common.config.Property;
@@ -101,6 +102,7 @@ public class ConfigWorld extends ConfigBase {
 	 * By their names in newer versions
 	 */
 	public static final Map<String, Integer> newOverworldBiomeIDs = new HashMap<>();
+	public static final Map<String, Integer> newEndBiomeIDs = new HashMap<>();
 
 
 	public static boolean oldHuskSpawning;
@@ -241,6 +243,13 @@ public class ConfigWorld extends ConfigBase {
 			String displayName = WordUtils.capitalize(name.replace('_', ' '));
 			newOverworldBiomeIDs.put(name, getInt(StringUtils.uncapitalize(displayName.replace(" ", "")) + "ID", catBiomes, NewOverworldBiomes.FIRST_ID + i, -1, 65535, "Set to -1 to disable the biome " + displayName
 					+ ". IDs above 255 need EndlessIDs, without it " + (NewOverworldBiomes.FIRST_SMALL_ID + i) + " is used instead of them. Has to be the same for all players and the server, and must not change once the biome is in a world."));
+		}
+		for (int i = 0; i < NewEndBiomes.NAMES.size(); i++) {
+			String name = NewEndBiomes.NAMES.get(i);
+			String displayName = WordUtils.capitalize(name.replace('_', ' '));
+			newEndBiomeIDs.put(name, getInt(StringUtils.uncapitalize(displayName.replace(" ", "")) + "ID", catBiomes, NewEndBiomes.FIRST_ID + i, -1, 65535, "Set to -1 to disable the biome " + displayName
+					+ ", which also keeps other mods from generating the new End. Only used if endDimensionProvider in experiments.cfg is on. IDs above 255 need EndlessIDs, without it " + (NewEndBiomes.FIRST_SMALL_ID + i)
+					+ " is used instead of them. Has to be the same for all players and the server, and must not change once the biome is in a world."));
 		}
 
 
