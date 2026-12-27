@@ -16,6 +16,7 @@
   <a href="#-blocks-and-textures">Blocks</a> •
   <a href="#-mobs">Mobs</a> •
   <a href="#-items-combat-and-movement">Items</a> •
+  <a href="#-screens-and-off-hand">Screens</a> •
   <a href="#-the-new-overworld">Overworld</a> •
   <a href="#-the-new-nether">Nether</a> •
   <a href="#-coming-next">Coming next</a> •
@@ -39,7 +40,7 @@
 
 ## 🚀 Progress
 
-The first pull request was merged on December 23, 2026. Five days and 48 merged pull requests later:
+The first pull request was merged on December 23, 2026. Five days and 51 merged pull requests later:
 
 | | Delivered | |
 |:-:|:--|:--|
@@ -59,11 +60,11 @@ The first pull request was merged on December 23, 2026. Five days and 48 merged 
 | 🏘️ Villagers, raids and the dragon | ✅ | Jobs and trades, raids, the phases of the dragon fight |
 | 🔥 Nether | ✅ | Terrain, biomes, structures, piglins, fog, portals ([with VitaGenesis](#-the-family)) |
 | 🌍 Overworld | ✅ | Relief, caves, biomes, oceans, structures ([with VitaGenesis](#-the-family)) |
-| 🖥️ Screens and recipe book | 🚧 | In review in [#49](https://github.com/Akashiic/Et-Futurum-Chrono/pull/49) |
-| ✋ Off hand | 🚧 | Being written |
+| 🖥️ Screens and recipe book | ✅ | Menus, inventory, creative tabs, advancements, options and the recipe book |
+| ✋ Off hand | ✅ | Its own slot, swapped with F, for shields, torches, food, maps, totems and more |
 | 🌌 The End | 🔜 | Not started |
 
-✅ playable, with small gaps listed in [Coming next](#-coming-next) · 🚧 in progress · 🔜 planned
+✅ playable, with small gaps listed in [Coming next](#-coming-next) · 🔜 planned
 
 ## 🧱 Blocks and textures
 
@@ -125,6 +126,21 @@ From the axolotl to the Warden, with their own behavior, sounds and animations.
 - 📜 **Commands and rules:** modern selectors, game rules and commands, two-sided signs with glowing text, leads that tie boats and mobs together.
 - 🏘️ **World life:** villagers that work and trade by profession, raids and the full dragon fight.
 
+## 🎮 Screens and off hand
+
+The menus and inventories of 26.4.1, with a recipe book that fills the grid for you, and a second hand to hold your shield.
+
+<table>
+  <tr>
+    <td align="center" width="50%"><img src=".github/assets/screenshots/title.jpg" alt="The new title screen"><br><sub>🖼️ The new title screen</sub></td>
+    <td align="center" width="50%"><img src=".github/assets/screenshots/recipe-book.jpg" alt="The recipe book"><br><sub>📗 The recipe book</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src=".github/assets/screenshots/creative-tabs.jpg" alt="The new creative tabs"><br><sub>🗂️ The new creative tabs</sub></td>
+    <td align="center" width="50%"><img src=".github/assets/screenshots/off-hand.jpg" alt="A shield in the off hand, inside a modpack"><br><sub>✋ A shield in the off hand, inside a modpack</sub></td>
+  </tr>
+</table>
+
 ## 🌍 The new Overworld
 
 Terrain, caves and structures come from [VitaGenesis](https://github.com/Akashiic/VitaGenesis), built with the blocks,
@@ -162,13 +178,9 @@ Five biomes with their own fog, sounds and mobs, bastions and fortresses, and pi
 
 ## 🔭 Coming next
 
-- 🖥️ **Screens of 26.4.1 and the recipe book**, in review in [#49](https://github.com/Akashiic/Et-Futurum-Chrono/pull/49):
-
-  <img src=".github/assets/screenshots/title.jpg" alt="The new title screen, running on 1.7.10" width="480">
-
-- ✋ **An off hand** of our own.
 - 🌌 **The End**, icebergs and the new desert temples and wells.
-- 🧩 **Small gaps:** structure maps, commands such as `/worldborder` and `/bossbar`, and villagers that farm, sleep and hide.
+- 🧩 **Small gaps:** structure maps, commands such as `/worldborder` and `/bossbar`, villagers that farm, sleep and hide,
+  and recipes with a type of their own from other mods in the recipe book.
 
 ## 👪 The family
 
@@ -207,7 +219,7 @@ The textures of the blocks added by this fork come from the same download, and a
 [new_block_textures.txt](src/main/resources/assets/etfuturum/new_block_textures.txt).
 
 Almost everything can be turned off, one option at a time, in `config/etfuturum/`. The server and the players need the same
-configuration.
+configuration. If the mod Backhand is installed, the off hand of this mod turns itself off.
 
 ## 🤝 Contributing
 
