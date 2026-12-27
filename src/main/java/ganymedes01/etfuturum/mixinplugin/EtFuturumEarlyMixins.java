@@ -555,6 +555,7 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("offhand.S2FPacketSetSlotAccessor");
 			mixins.add("offhand.S30PacketWindowItemsAccessor");
 			if (side == MixinEnvironment.Side.CLIENT) {
+				mixins.add("offhand.client.EntityPlayerAccessor");
 				mixins.add("offhand.client.ItemRendererAccessor");
 				mixins.add("offhand.client.MixinEntityOtherPlayerMP");
 				mixins.add("offhand.client.MixinEntityPlayer");

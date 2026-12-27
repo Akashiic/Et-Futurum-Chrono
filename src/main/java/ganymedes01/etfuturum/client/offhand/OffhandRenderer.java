@@ -4,6 +4,7 @@ import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import ganymedes01.etfuturum.client.renderer.entity.MobEquipmentRenderer;
 import ganymedes01.etfuturum.items.ItemCrossbow;
+import ganymedes01.etfuturum.mixins.early.offhand.client.EntityPlayerAccessor;
 import ganymedes01.etfuturum.mixins.early.offhand.client.ItemRendererAccessor;
 import ganymedes01.etfuturum.offhand.Offhand;
 import net.minecraft.client.Minecraft;
@@ -94,7 +95,7 @@ public final class OffhandRenderer {
 				if (offhand != null && isMap(main)) {
 					OffhandMapRenderer.render(itemRenderer, partialTicks, false);
 				} else {
-					draw.run();
+					drawHand(player, false, draw);
 				}
 				GL11.glPopMatrix();
 			}
@@ -103,13 +104,36 @@ public final class OffhandRenderer {
 				if (isMap(offhand)) {
 					OffhandMapRenderer.render(getRenderer(), partialTicks, true);
 				} else {
-					Offhand.run(player, () -> getRenderer().renderItemInFirstPerson(partialTicks));
+					Offhand.run(player, () -> drawHand(player, true, () -> getRenderer().renderItemInFirstPerson(partialTicks)));
 				}
 				GL11.glPopMatrix();
 			}
 		} finally {
 			stopMirroring();
 			isInFirstPerson = false;
+		}
+	}
+
+	/**
+	 * The player must not look like using or swinging the item if it's the other hand that does so. Mods that move the hand ask for that too.
+	 */
+	private static void drawHand(EntityPlayer player, boolean offhand, Runnable draw) {
+		EntityPlayerAccessor accessor = (EntityPlayerAccessor) player;
+		int useCount = accessor.etfuturum$getItemInUseCount();
+		float swing = player.swingProgress;
+		float prevSwing = player.prevSwingProgress;
+		if (Offhand.isUsing(player) != offhand) {
+			accessor.etfuturum$setItemInUseCount(0);
+		}
+		if (Offhand.getState(player).isSwinging() != offhand) {
+			player.swingProgress = player.prevSwingProgress = 0;
+		}
+		try {
+			draw.run();
+		} finally {
+			accessor.etfuturum$setItemInUseCount(useCount);
+			player.swingProgress = swing;
+			player.prevSwingProgress = prevSwing;
 		}
 	}
 
