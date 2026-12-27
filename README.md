@@ -41,7 +41,7 @@
 
 The first pull request was merged on December 23, 2026. Five days and 48 merged pull requests later:
 
-| | | |
+| | Delivered | |
 |:-:|:--|:--|
 | 🧱 | **352 blocks** | every block of 26.4.1 that Et Futurum Requiem didn't have |
 | 🐸 | **163 entity types** | none of the types of 26.4.1 is missing |
@@ -76,7 +76,7 @@ candles, hanging signs, shelves, corals, froglights, trial spawners, vaults and 
 
 <table>
   <tr>
-    <td align="center" width="33%"><img src=".github/assets/screenshots/blocks.jpg" alt="A wall of new blocks"><br><sub>🧱 A wall of new blocks</sub></td>
+    <td align="center" width="33%"><img src=".github/assets/screenshots/blocks.jpg" alt="Some of the new blocks"><br><sub>🧱 Some of the new blocks</sub></td>
     <td align="center" width="33%"><img src=".github/assets/screenshots/furniture.jpg" alt="Campfires, crafters, heads"><br><sub>🔥 Campfires, crafters, heads</sub></td>
     <td align="center" width="33%"><img src=".github/assets/screenshots/copper.jpg" alt="Copper chests and golem statues"><br><sub>🟠 Copper chests and golem statues</sub></td>
   </tr>
@@ -114,7 +114,7 @@ From the axolotl to the Warden, with their own behavior, sounds and animations.
 <table>
   <tr>
     <td align="center" width="50%"><img src=".github/assets/screenshots/trims.jpg" alt="Armor trims"><br><sub>🛡️ Armor trims</sub></td>
-    <td align="center" width="50%"><img src=".github/assets/screenshots/swim.jpg" alt="Crawling"><br><sub>🏊 Swimming and crawling</sub></td>
+    <td align="center" width="50%"><img src=".github/assets/screenshots/swim.jpg" alt="Crawling"><br><sub>🏊 Crawling, with the swimming pose</sub></td>
   </tr>
 </table>
 
