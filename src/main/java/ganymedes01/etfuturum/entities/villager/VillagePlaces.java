@@ -34,18 +34,21 @@ public class VillagePlaces extends WorldSavedData {
 
 	public enum Kind {
 
-		WORK(1),
+		WORK(1, 1),
 		/** The head of a bed. */
-		HOME(1),
-		/** A bell. */
-		MEETING(32);
+		HOME(1, 1),
+		/** A bell, which often hangs where nobody can get to. */
+		MEETING(32, 6);
 
 		private static final Kind[] VALUES = values();
 
 		private final int capacity;
+		/** How close villagers have to get to it, in blocks along the axes. */
+		public final int reach;
 
-		Kind(int capacity) {
+		Kind(int capacity, int reach) {
 			this.capacity = capacity;
+			this.reach = reach;
 		}
 	}
 

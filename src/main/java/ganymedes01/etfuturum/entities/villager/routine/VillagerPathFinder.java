@@ -10,6 +10,7 @@ import net.minecraft.block.BlockTrapDoor;
 import net.minecraft.block.BlockWall;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.EntityLiving;
+import net.minecraft.init.Blocks;
 import net.minecraft.pathfinding.PathEntity;
 import net.minecraft.pathfinding.PathPoint;
 import net.minecraft.util.ChunkCoordinates;
@@ -400,7 +401,7 @@ public final class VillagerPathFinder {
 			return CACTUS;
 		} else if (block instanceof BlockDoor) {
 			//Only those of iron stay closed
-			return material != Material.iron || isDoorOpen(x, y, z) ? DOOR : BARRIER;
+			return block != Blocks.iron_door || isDoorOpen(x, y, z) ? DOOR : BARRIER;
 		} else if (block instanceof BlockFenceGate) {
 			return BlockFenceGate.isFenceGateOpen(world.getBlockMetadata(x, y, z)) ? OPEN : BARRIER;
 		} else if (block instanceof BlockFence || block instanceof BlockWall || block.getRenderType() == 11 || block.getRenderType() == 32) {

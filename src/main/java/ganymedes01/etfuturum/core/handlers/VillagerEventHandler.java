@@ -17,17 +17,13 @@ import net.minecraft.block.BlockBed;
 import net.minecraft.block.BlockDirectional;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.monster.EntityIronGolem;
-import net.minecraft.entity.monster.EntityWitch;
 import net.minecraft.entity.passive.EntityVillager;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.util.Direction;
-import net.minecraft.world.EnumDifficulty;
-import net.minecraft.world.World;
 import net.minecraftforge.common.util.FakePlayer;
 import net.minecraftforge.event.entity.EntityEvent;
 import net.minecraftforge.event.entity.EntityJoinWorldEvent;
-import net.minecraftforge.event.entity.EntityStruckByLightningEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
@@ -95,33 +91,6 @@ public class VillagerEventHandler {
 		VillagerMind sleeper = VillagerMind.findSleeper(event.world, x, event.y, z);
 		if (sleeper != null) {
 			sleeper.wakeUp();
-			event.setCanceled(true);
-		}
-	}
-
-	@SubscribeEvent
-	public void onStruckByLightning(EntityStruckByLightningEvent event) {
-		World world = event.entity.worldObj;
-		VillagerMind mind = world.isRemote || world.difficultySetting == EnumDifficulty.PEACEFUL ? null : VillagerMind.get(event.entity);
-		if (mind == null || event.entity.isDead) {
-			return;
-		}
-		EntityVillager villager = (EntityVillager) event.entity;
-		EntityWitch witch = new EntityWitch(world);
-		witch.setLocationAndAngles(villager.posX, villager.posY, villager.posZ, villager.rotationYaw, villager.rotationPitch);
-		witch.onSpawnWithEgg(null);
-		witch.func_110163_bv/*enablePersistence*/();
-		if (villager.hasCustomNameTag()) {
-			witch.setCustomNameTag(villager.getCustomNameTag());
-			witch.setAlwaysRenderNameTag(villager.getAlwaysRenderNameTag());
-		}
-		if (world.spawnEntityInWorld(witch)) {
-			VillagerData data = VillagerData.get(villager);
-			if (data != null) {
-				data.leaveWorkSite();
-			}
-			mind.onDeath();
-			villager.setDead();
 			event.setCanceled(true);
 		}
 	}

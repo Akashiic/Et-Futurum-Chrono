@@ -2,8 +2,15 @@ package ganymedes01.etfuturum.entities.villager.routine;
 
 import ganymedes01.etfuturum.entities.villager.VillagePlaces;
 import net.minecraft.block.Block;
+import net.minecraft.block.BlockDoor;
+import net.minecraft.block.BlockFence;
+import net.minecraft.block.BlockFenceGate;
+import net.minecraft.block.BlockWall;
+import net.minecraft.block.material.Material;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.passive.EntityVillager;
+import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.ChunkCoordinates;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
@@ -95,11 +102,30 @@ final class MovementBehaviors {
 			if (mind.walkTarget.target().getBlock().getDistanceSquaredToChunkCoordinates(lastTarget) > MOVED_SQ && findWay(mind, time)) {
 				start(mind, time);
 			}
+			if (isInHollowBlock(mind.villager)) {
+				mind.villager.getJumpHelper().setJumping();
+			}
+		}
+
+		/**
+		 * Mobs of this version only jump on higher ground, and would never leave a composter or cauldron.
+		 */
+		private static boolean isInHollowBlock(EntityVillager villager) {
+			ChunkCoordinates pos = Target.blockOf(villager);
+			World world = villager.worldObj;
+			Block block = world.getBlock(pos.posX, pos.posY, pos.posZ);
+			if (!villager.onGround || block.getMaterial() == Material.air || block instanceof BlockDoor || block instanceof BlockFence || block instanceof BlockFenceGate || block instanceof BlockWall) {
+				return false;
+			}
+			List<AxisAlignedBB> boxes = new ArrayList<>();
+			block.addCollisionBoxesToList(world, pos.posX, pos.posY, pos.posZ, AxisAlignedBB.getBoundingBox(pos.posX, pos.posY, pos.posZ, pos.posX + 1, pos.posY + 1, pos.posZ + 1), boxes, villager);
+			return boxes.stream().anyMatch(box -> box.maxY > villager.boundingBox.minY + villager.stepHeight);
 		}
 
 		@Override
 		void stop(VillagerMind mind, long time) {
-			if (mind.walkTarget != null && !mind.walkTarget.isReached(mind) && !mind.villager.getNavigator().noPath()) {
+			//The navigator drops its path when it is stuck. Those that block each other at a door don't all try again at once.
+			if (mind.walkTarget != null && !mind.walkTarget.isReached(mind) && mind.villager.getNavigator().getPath() == null) {
 				cooldown = mind.random.nextInt(REST);
 			}
 			mind.villager.getNavigator().clearPathEntity();

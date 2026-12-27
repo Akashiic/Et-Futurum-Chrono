@@ -583,6 +583,9 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			if (ConfigMechanics.enableVillagerRoutine) {
 				mixins.add("villagers.MixinVillage");
 				mixins.add("villagers.MixinVillageSiege");
+				if (side == MixinEnvironment.Side.CLIENT) {
+					mixins.add("villagers.client.MixinEntityVillager");
+				}
 			}
 		}
 

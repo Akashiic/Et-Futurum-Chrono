@@ -23,9 +23,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(EntityVillager.class)
 public abstract class MixinEntityVillager extends EntityAgeable implements VillagerAccess {
 
-	/** The entity tells clients about it, and this version uses only the first six. */
+	/** The entity tells clients about it. The one before is for glowing, and only players fly with elytra. */
 	@Unique
-	private static final int SLEEPING_FLAG = 6;
+	private static final int SLEEPING_FLAG = 7;
 
 	@Unique
 	private boolean etfuturum$isLying;
@@ -100,22 +100,15 @@ public abstract class MixinEntityVillager extends EntityAgeable implements Villa
 		}
 	}
 
-	@Shadow
-	private void generateRandomParticles(String name) {
-	}
-
-	@Inject(method = "handleHealthUpdate", at = @At("HEAD"), cancellable = true)
-	private void showSweat(byte state, CallbackInfo ci) {
-		if (state == 42) {
-			generateRandomParticles("splash");
-			ci.cancel();
-		}
-	}
-
 	@Inject(method = "interact", at = @At("HEAD"), cancellable = true)
-	private void letSleep(EntityPlayer player, CallbackInfoReturnable<Boolean> cir) {
+	private void refuse(EntityPlayer player, CallbackInfoReturnable<Boolean> cir) {
 		if (etfuturum$isSleeping()) {
 			cir.setReturnValue(false);
+			return;
+		}
+		VillagerData data = isChild() && !worldObj.isRemote && player.getCurrentEquippedItem() == null ? VillagerData.get(this) : null;
+		if (data != null) {
+			data.refuse();
 		}
 	}
 
@@ -171,14 +164,6 @@ public abstract class MixinEntityVillager extends EntityAgeable implements Villa
 	public void playLivingSound() {
 		if (!etfuturum$isSleeping()) {
 			super.playLivingSound();
-		}
-	}
-
-	@Inject(method = "interact", at = @At("HEAD"))
-	private void refuseAsBaby(EntityPlayer player, CallbackInfoReturnable<Boolean> cir) {
-		VillagerData data = isChild() && !worldObj.isRemote && player.getCurrentEquippedItem() == null ? VillagerData.get(this) : null;
-		if (data != null) {
-			data.refuse();
 		}
 	}
 }

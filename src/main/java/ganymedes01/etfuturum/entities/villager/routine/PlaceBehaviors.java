@@ -76,7 +76,7 @@ final class PlaceBehaviors {
 				Attempt attempt = attempts.get(pos);
 				return attempt == null || time >= attempt.nextTime;
 			}), MAX_TRIED);
-			VillagerPathFinder.Result way = VillagerPathFinder.find(mind.villager, places, 1);
+			VillagerPathFinder.Result way = VillagerPathFinder.find(mind.villager, places, kind.reach);
 			if (way != null && way.isReached()) {
 				if (mind.getPlaces().claim(kind, way.target(), mind.villager)) {
 					attempts.clear();
