@@ -2,12 +2,20 @@ package ganymedes01.etfuturum.tileentities;
 
 import ganymedes01.etfuturum.core.utils.Utils;
 import ganymedes01.etfuturum.core.utils.helpers.BlockPos;
+import ganymedes01.etfuturum.entities.EntityMobSeat;
+import ganymedes01.etfuturum.entities.EntityNewBoatSeat;
 import ganymedes01.etfuturum.world.end.gen.WorldGenEndGateway;
 import ganymedes01.etfuturum.world.end.gen.WorldGenEndIsland;
+import ganymedes01.etfuturum.world.portal.GatewayTravel;
 import net.minecraft.block.Block;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.EntityHanging;
+import net.minecraft.entity.boss.EntityDragon;
+import net.minecraft.entity.boss.EntityDragonPart;
+import net.minecraft.entity.boss.EntityWither;
 import net.minecraft.entity.item.EntityEnderPearl;
+import net.minecraft.entity.projectile.EntityFishHook;
 import net.minecraft.init.Blocks;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.network.NetworkManager;
@@ -15,6 +23,7 @@ import net.minecraft.network.Packet;
 import net.minecraft.network.play.server.S35PacketUpdateTileEntity;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.AxisAlignedBB;
+import net.minecraft.util.ChunkCoordinates;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.MathHelper;
 import net.minecraft.util.Vec3;
@@ -30,6 +39,11 @@ import java.util.Random;
 
 public class TileEntityGateway extends TileEntity {
 	private static final Logger LOG = LogManager.getLogger();
+	private static final int COOLDOWN = 40;
+	/** The beam shows up from time to time. */
+	private static final int BEAM_INTERVAL = 2400;
+	private static final double PEARL_RANGE = 3;
+
 	private long age = 0L;
 	private int teleportCooldown = 0;
 	private BlockPos exitPortal;
@@ -76,34 +90,60 @@ public class TileEntityGateway extends TileEntity {
 		return 65536.0D;
 	}
 
+	/**
+	 * @param isExact If it leads exactly there, and not to the highest block around it
+	 */
+	public void setExit(BlockPos exit, boolean isExact) {
+		exitPortal = exit;
+		exactTeleport = isExact;
+		markDirty();
+	}
+
 	@Override
 	public void updateEntity() {
-		boolean flag = this.isSpawning();
-		boolean flag1 = this.isCoolingDown();
-		++this.age;
+		boolean wasSpawning = isSpawning();
+		boolean wasCoolingDown = isCoolingDown();
+		age++;
 
-		if (flag1) {
-			--this.teleportCooldown;
-		} else if (!this.worldObj.isRemote) {
-			List<Entity> list = this.worldObj.getEntitiesWithinAABB(Entity.class, AxisAlignedBB.getBoundingBox(xCoord, yCoord, zCoord, xCoord + 1, yCoord + 1, zCoord + 1));
-
-			if (!list.isEmpty()) {
-				Entity entity = list.get(0);
-				if (entity instanceof EntityEnderPearl) {
-					EntityEnderPearl pearl = (EntityEnderPearl) entity;
-					entity = pearl.getThrower();
-					pearl.setPosition(xCoord + .5D, yCoord + .5D, zCoord + .5D);
-					pearl.setDead();
-				}
-				if (entity != null) {
-					this.teleportEntity(entity);
-				}
+		if (wasCoolingDown) {
+			teleportCooldown--;
+		} else if (!worldObj.isRemote) {
+			Entity entity = findEntity();
+			if (entity != null) {
+				teleportEntity(entity);
+			} else if (age % BEAM_INTERVAL == 0) {
+				triggerCooldown();
 			}
 		}
 
-		if (flag != this.isSpawning() || flag1 != this.isCoolingDown()) {
-			this.markDirty();
+		if (wasSpawning != isSpawning() || wasCoolingDown != isCoolingDown()) {
+			markDirty();
 		}
+	}
+
+	/**
+	 * @return The one that goes through now, together with everyone who rides it
+	 */
+	private Entity findEntity() {
+		AxisAlignedBB box = AxisAlignedBB.getBoundingBox(xCoord, yCoord, zCoord, xCoord + 1, yCoord + 1, zCoord + 1);
+		for (Entity entity : (List<Entity>) worldObj.getEntitiesWithinAABB(Entity.class, box)) {
+			if (canTeleport(entity)) {
+				return entity;
+			}
+		}
+		// These are faster than a block per tick
+		for (EntityEnderPearl pearl : (List<EntityEnderPearl>) worldObj.getEntitiesWithinAABB(EntityEnderPearl.class, box.expand(PEARL_RANGE, PEARL_RANGE, PEARL_RANGE))) {
+			if (!pearl.isDead && box.calculateIntercept(Vec3.createVectorHelper(pearl.prevPosX, pearl.prevPosY, pearl.prevPosZ), Vec3.createVectorHelper(pearl.posX, pearl.posY, pearl.posZ)) != null) {
+				return pearl;
+			}
+		}
+		return null;
+	}
+
+	private static boolean canTeleport(Entity entity) {
+		return !entity.isDead && entity.ridingEntity == null && entity.timeUntilPortal <= 0 && !(entity instanceof EntityLivingBase living && living.getHealth() <= 0)
+				&& !(entity instanceof EntityDragon) && !(entity instanceof EntityDragonPart) && !(entity instanceof EntityWither) && !(entity instanceof EntityFishHook)
+				&& !(entity instanceof EntityHanging) && !(entity instanceof EntityMobSeat) && !(entity instanceof EntityNewBoatSeat);
 	}
 
 	public boolean isSpawning() {
@@ -114,12 +154,12 @@ public class TileEntityGateway extends TileEntity {
 		return this.teleportCooldown > 0;
 	}
 
-	public float getSpawnPercent() {
-		return MathHelper.clamp_float((float) this.age / 200.0F, 0.0F, 1.0F);
+	public float getSpawnPercent(float partialTicks) {
+		return MathHelper.clamp_float((this.age + partialTicks) / 200.0F, 0.0F, 1.0F);
 	}
 
-	public float getCooldownPercent() {
-		return 1.0F - MathHelper.clamp_float((float) this.teleportCooldown / 20.0F, 0.0F, 1.0F);
+	public float getCooldownPercent(float partialTicks) {
+		return 1.0F - MathHelper.clamp_float((this.teleportCooldown - partialTicks) / COOLDOWN, 0.0F, 1.0F);
 	}
 
 	@Override
@@ -138,7 +178,7 @@ public class TileEntityGateway extends TileEntity {
 
 	public void triggerCooldown() {
 		if (!this.worldObj.isRemote) {
-			this.teleportCooldown = 20;
+			this.teleportCooldown = COOLDOWN;
 			this.worldObj.addBlockEvent(xCoord, yCoord, zCoord, this.getBlockType(), 1, 0);
 			this.markDirty();
 		}
@@ -147,37 +187,34 @@ public class TileEntityGateway extends TileEntity {
 	@Override
 	public boolean receiveClientEvent(int id, int type) {
 		if (id == 1) {
-			this.teleportCooldown = 20;
+			this.teleportCooldown = COOLDOWN;
 			return true;
 		}
 		return super.receiveClientEvent(id, type);
 	}
 
-	public void teleportEntity(Entity entityIn) {
-		if (!this.worldObj.isRemote && !this.isCoolingDown()) {
-			this.teleportCooldown = 100;
-
-			if (this.exitPortal == null && this.worldObj.provider instanceof WorldProviderEnd) {
-				this.findExitPortal();
-			}
-
-			if (this.exitPortal != null) {
-				BlockPos blockpos = this.exactTeleport ? this.exitPortal : this.findExitPosition();
-
-				if (entityIn instanceof EntityLivingBase) {
-					((EntityLivingBase) entityIn).setPositionAndUpdate((double) blockpos.getX() + 0.5D, (double) blockpos.getY() + 0.5D, (double) blockpos.getZ() + 0.5D);
-				} else {
-					entityIn.setPosition((double) blockpos.getX() + 0.5D, (double) blockpos.getY() + 0.5D, (double) blockpos.getZ() + 0.5D);
-				}
-				entityIn.worldObj.updateEntityWithOptionalForce(entityIn, false);
-			}
-
-			this.triggerCooldown();
+	public void teleportEntity(Entity entity) {
+		if (worldObj.isRemote || isCoolingDown()) {
+			return;
+		}
+		triggerCooldown();
+		if (exitPortal == null && worldObj.provider instanceof WorldProviderEnd) {
+			findExitPortal();
+		}
+		if (exitPortal == null) {
+			return;
+		}
+		BlockPos exit = exactTeleport ? exitPortal : findExitPosition();
+		worldObj.getChunkFromBlockCoords(exit.getX(), exit.getZ());
+		if (entity instanceof EntityEnderPearl pearl) {
+			GatewayTravel.travel(pearl, exit.getX() + 0.5D, exit.getY(), exit.getZ() + 0.5D);
+		} else {
+			GatewayTravel.travel(entity, exit.getX() + 0.5D, exit.getY(), exit.getZ() + 0.5D);
 		}
 	}
 
 	private BlockPos findExitPosition() {
-		BlockPos blockpos = findHighestBlock(this.worldObj, this.exitPortal, 5, false);
+		BlockPos blockpos = findHighestBlock(this.worldObj, this.exitPortal.up(2), 5, false);
 		LOG.debug("Best exit position for portal at " + this.exitPortal + " is " + blockpos);
 		return blockpos.up();
 	}
@@ -222,7 +259,7 @@ public class TileEntityGateway extends TileEntity {
 					for (int k = 255; k > (blockpos == null ? 0 : blockpos.getY()); --k) {
 						Block iblockstate = p_184308_0_.getBlock(p_184308_1_.getX() + i, k, p_184308_1_.getZ() + j);
 
-						if (iblockstate.isBlockNormalCube() && (p_184308_3_ || iblockstate != Blocks.bedrock)) {
+						if (iblockstate.isNormalCube() && (p_184308_3_ || iblockstate != Blocks.bedrock)) {
 							blockpos = new BlockPos(p_184308_1_.getX() + i, k, p_184308_1_.getZ() + j);
 							break;
 						}
@@ -273,16 +310,7 @@ public class TileEntityGateway extends TileEntity {
 	}
 
 	private void createExitPortal(BlockPos posIn) {
-		new WorldGenEndGateway().generate(this.worldObj, new Random(), posIn.getX(), posIn.getY(), posIn.getZ());
-		TileEntity tileentity = this.worldObj.getTileEntity(posIn.getX(), posIn.getY(), posIn.getZ());
-
-		if (tileentity instanceof TileEntityGateway) {
-			TileEntityGateway tileentityendgateway = (TileEntityGateway) tileentity;
-			tileentityendgateway.exitPortal = new BlockPos(xCoord, yCoord, zCoord);
-			tileentityendgateway.markDirty();
-		} else {
-			LOG.warn("Couldn't save exit portal at " + posIn);
-		}
+		new WorldGenEndGateway(new ChunkCoordinates(xCoord, yCoord, zCoord), false).generate(this.worldObj, new Random(), posIn.getX(), posIn.getY(), posIn.getZ());
 	}
 
 	public boolean shouldRenderFace(EnumFacing p_184313_1_) {

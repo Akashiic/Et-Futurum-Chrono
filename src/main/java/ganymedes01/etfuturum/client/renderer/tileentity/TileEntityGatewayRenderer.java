@@ -31,8 +31,8 @@ public class TileEntityGatewayRenderer extends TileEntitySpecialRenderer {
 		if (te.isSpawning() || te.isCoolingDown()) {
 			GL11.glAlphaFunc(GL11.GL_GREATER, 0.1F);
 			this.bindTexture(END_GATEWAY_BEAM_TEXTURE);
-			float f = te.isSpawning() ? te.getSpawnPercent() : te.getCooldownPercent();
-			double d0 = te.isSpawning() ? 256.0D - y : 25.0D;
+			float f = te.isSpawning() ? te.getSpawnPercent(destroyStage) : te.getCooldownPercent(destroyStage);
+			double d0 = te.isSpawning() ? 255.0D : 50.0D;
 			f = MathHelper.sin(f * (float) Math.PI);
 			int j = MathHelper.floor_double((double) f * d0);
 			float[] afloat = EntitySheep.fleeceColorTable[te.isSpawning() ? ConfigBlocksItems.endGatewaySpawnColor : ConfigBlocksItems.endGatewayEntryColor];

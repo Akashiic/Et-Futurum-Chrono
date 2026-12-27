@@ -2,6 +2,7 @@ package ganymedes01.etfuturum.mixins.early.dragon;
 
 import ganymedes01.etfuturum.entities.dragon.DragonAccess;
 import ganymedes01.etfuturum.entities.dragon.DragonBrain;
+import ganymedes01.etfuturum.world.end.fight.EndDragonFight;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.boss.EntityDragon;
@@ -123,6 +124,13 @@ public abstract class MixinEntityDragon extends EntityLiving implements DragonAc
 		DragonBrain brain = DragonBrain.get((EntityDragon) (Object) this);
 		if (brain != null && (x != brain.getOriginX() || z != brain.getOriginZ())) {
 			createEnderPortal(brain.getOriginX(), brain.getOriginZ());
+			ci.cancel();
+		}
+	}
+
+	@Inject(method = "onDeathUpdate", at = @At("HEAD"), cancellable = true)
+	private void dieInFight(CallbackInfo ci) {
+		if (EndDragonFight.tickDeath((EntityDragon) (Object) this)) {
 			ci.cancel();
 		}
 	}

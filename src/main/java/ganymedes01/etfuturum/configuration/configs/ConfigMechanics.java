@@ -20,6 +20,8 @@ public class ConfigMechanics extends ConfigBase {
 	public static AttackIndicatorPosition attackIndicator = AttackIndicatorPosition.CROSSHAIR;
 	public static boolean enableVillagerJobs;
 	public static boolean enableDragonPhases;
+	public static boolean enableDragonFight;
+	public static boolean showCreditsOnce;
 	public static boolean enableRaids;
 	public static boolean enableModernPortals;
 	public static boolean keepOldPortalPairs;
@@ -80,6 +82,8 @@ public class ConfigMechanics extends ConfigBase {
 		attackIndicator = AttackIndicatorPosition.byName(getAttackIndicator().getString());
 		enableVillagerJobs = getBoolean("enableVillagerJobs", catVillagers, true, "Villagers have the 13 jobs, 5 levels, trades and prices of newer versions, take a job from a block like a lectern, work there to restock, and remember what players did. Trades that villagers already have are kept, and so are the villagers with professions from other mods.");
 		enableDragonPhases = getBoolean("enableDragonPhases", catDragon, true, "The Ender dragon circles around the middle of the End, shoots fireballs at players (if enableDragonFireball in entities.cfg is on), lands there to breathe, takes off and flies back there to die, like in newer versions. The exit portal is there from the start, but inactive. Only in the End, and only for dragons that aren't from other mods.");
+		enableDragonFight = getBoolean("enableDragonFight", catDragon, true, "The End remembers the fight against the Ender dragon, like in newer versions. Its podium is in the middle, where it also becomes the way home, only the first dragon leaves an egg and 12000 experience (others 500), and each one opens the next of 20 gateways if there are any. Four End crystals on the podium summon it again in 30 seconds, while the 10 pillars are built again with new crystals. Destroying one of the four stops that. Worlds where the fight has already started or ended go on from there. Needs enableDragonPhases, and for the summoning enableDragonRespawn in entities.cfg.") && enableDragonPhases;
+		showCreditsOnce = getBoolean("showCreditsOnce", catDragon, true, "Players only see the credits the first time they leave the End. Afterwards they go home at once.");
 		enableRaids = getBoolean("enableRaids", catRaids, true, "A player with Bad Omen who comes to a village starts a raid after 30 seconds. Illagers, ravagers and witches attack in waves until all of them or all villagers are dead. Who has fought gets Hero of the Village, which makes trades cheaper and lets villagers give presents. Which of them come depends on what is enabled in entities.cfg, it needs pillagers or vindicators. Every world has a game rule \"raids\" too.");
 		enableModernPortals = getBoolean("enableModernPortals", catPortals, true, "Portals to the Nether lead to the closest one within 16 blocks and those back within 128 blocks, instead of 128 for both. The world remembers where they are, so the server doesn't load or generate hundreds of chunks to look for them. New ones face the same way as the one on the other side, and who goes through comes out at the same place in the portal. Only between the Overworld and the Nether.");
 		keepOldPortalPairs = getBoolean("keepOldPortalPairs", catPortals, true, "A portal from before enableModernPortals that finds none within 16 blocks in the Nether still leads to one from that time within 128 blocks, so the pairs of old worlds stay together. New portals are never paired like this.");

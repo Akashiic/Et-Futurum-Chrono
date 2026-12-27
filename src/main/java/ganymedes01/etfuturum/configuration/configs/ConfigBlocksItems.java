@@ -174,7 +174,7 @@ public class ConfigBlocksItems extends ConfigBase {
 	public static boolean newBoatEntityBlacklistAsWhitelist;
 
 	public static int endGatewaySpawnColor = 2;
-	public static int endGatewayEntryColor = 2;
+	public static int endGatewayEntryColor = 10;
 
 	public static boolean woodVariants;
 
