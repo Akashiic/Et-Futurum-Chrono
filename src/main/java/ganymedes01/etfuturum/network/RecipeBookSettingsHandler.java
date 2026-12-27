@@ -1,0 +1,15 @@
+package ganymedes01.etfuturum.network;
+
+import cpw.mods.fml.common.network.simpleimpl.IMessage;
+import cpw.mods.fml.common.network.simpleimpl.IMessageHandler;
+import cpw.mods.fml.common.network.simpleimpl.MessageContext;
+import ganymedes01.etfuturum.recipebook.RecipeBookHandler;
+
+public class RecipeBookSettingsHandler implements IMessageHandler<RecipeBookSettingsMessage, IMessage> {
+
+	@Override
+	public IMessage onMessage(RecipeBookSettingsMessage message, MessageContext ctx) {
+		RecipeBookHandler.INSTANCE.setSettings(ctx.getServerHandler().playerEntity, message.settings);
+		return null;
+	}
+}

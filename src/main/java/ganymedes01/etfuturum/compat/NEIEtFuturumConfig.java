@@ -9,8 +9,10 @@ import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.compat.nei.BannerPatternHandler;
 import ganymedes01.etfuturum.compat.nei.BlastFurnaceRecipeHandler;
 import ganymedes01.etfuturum.compat.nei.ComposterHandler;
+import ganymedes01.etfuturum.compat.nei.ModernGuiHandler;
 import ganymedes01.etfuturum.compat.nei.SmokerRecipeHandler;
 import ganymedes01.etfuturum.compat.netherlicious.NetherliciousMigration;
+import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
 import ganymedes01.etfuturum.configuration.configs.ConfigWorld;
 import ganymedes01.etfuturum.lib.Reference;
 import net.minecraft.block.BlockSlab;
@@ -66,6 +68,10 @@ public class NEIEtFuturumConfig implements IConfigureNEI {
 
 		for (Item item : NetherliciousMigration.getHiddenItems()) {
 			API.hideItem(new ItemStack(item, 1, OreDictionary.WILDCARD_VALUE));
+		}
+
+		if (ConfigFunctions.enableModernGuis) {
+			API.registerNEIGuiHandler(new ModernGuiHandler());
 		}
 
 		if (ModBlocks.BANNER.isEnabled()) {

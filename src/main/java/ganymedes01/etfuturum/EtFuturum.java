@@ -44,6 +44,7 @@ import ganymedes01.etfuturum.client.DynamicSoundsResourcePack;
 import ganymedes01.etfuturum.client.GrayscaleWaterResourcePack;
 import ganymedes01.etfuturum.client.ModernBlockTexturesResourcePack;
 import ganymedes01.etfuturum.client.sound.ModSounds;
+import ganymedes01.etfuturum.client.gui.modern.ModernGuis;
 import ganymedes01.etfuturum.client.sound.ModernSoundEvents;
 import ganymedes01.etfuturum.client.subtitle.ModernSubtitles;
 import ganymedes01.etfuturum.command.CommandFill;
@@ -85,8 +86,16 @@ import ganymedes01.etfuturum.lib.Reference;
 
 import ganymedes01.etfuturum.entities.villager.VillagerJob;
 import ganymedes01.etfuturum.entities.villager.VillagerTrades;
+import ganymedes01.etfuturum.network.GhostRecipeHandler;
+import ganymedes01.etfuturum.network.GhostRecipeMessage;
+import ganymedes01.etfuturum.network.PlaceRecipeHandler;
+import ganymedes01.etfuturum.network.PlaceRecipeMessage;
 import ganymedes01.etfuturum.network.PlayerPoseHandler;
 import ganymedes01.etfuturum.network.PlayerPoseMessage;
+import ganymedes01.etfuturum.network.RecipeBookSettingsHandler;
+import ganymedes01.etfuturum.network.RecipeBookSettingsMessage;
+import ganymedes01.etfuturum.network.RecipeBookSyncHandler;
+import ganymedes01.etfuturum.network.RecipeBookSyncMessage;
 import ganymedes01.etfuturum.network.StopSoundHandler;
 import ganymedes01.etfuturum.network.StopSoundMessage;
 import ganymedes01.etfuturum.network.AnimalVariantHandler;
@@ -316,6 +325,10 @@ public class EtFuturum {
 			ModernSubtitles.addFiles(config);
 		}
 
+		if (ConfigFunctions.enableModernGuis && event.getSide().isClient()) {
+			ModernGuis.addFiles(config);
+		}
+
 		AssetDirectorAPI.register(config);
 	}
 
@@ -433,6 +446,10 @@ public class EtFuturum {
 		networkWrapper.registerMessage(DeathPositionHandler.class, DeathPositionMessage.class, 45, Side.CLIENT);
 		networkWrapper.registerMessage(StopSoundHandler.class, StopSoundMessage.class, 46, Side.CLIENT);
 		networkWrapper.registerMessage(PlayerPoseHandler.class, PlayerPoseMessage.class, 47, Side.CLIENT);
+		networkWrapper.registerMessage(RecipeBookSyncHandler.class, RecipeBookSyncMessage.class, 48, Side.CLIENT);
+		networkWrapper.registerMessage(RecipeBookSettingsHandler.class, RecipeBookSettingsMessage.class, 49, Side.SERVER);
+		networkWrapper.registerMessage(PlaceRecipeHandler.class, PlaceRecipeMessage.class, 50, Side.SERVER);
+		networkWrapper.registerMessage(GhostRecipeHandler.class, GhostRecipeMessage.class, 51, Side.CLIENT);
 		networkWrapper.registerMessage(SpearHitHandler.class, SpearHitMessage.class, 42, Side.CLIENT);
 
 		if (!Reference.SNAPSHOT_BUILD && !Reference.DEV_ENVIRONMENT) {

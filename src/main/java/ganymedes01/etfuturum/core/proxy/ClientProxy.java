@@ -18,6 +18,9 @@ import net.minecraft.entity.passive.EntityMooshroom;
 import net.minecraft.entity.passive.EntityVillager;
 import net.minecraft.entity.monster.EntityZombie;
 import ganymedes01.etfuturum.client.gui.EffectIcons;
+import ganymedes01.etfuturum.client.gui.modern.ModernGuis;
+import ganymedes01.etfuturum.client.gui.recipebook.RecipeBookGui;
+import ganymedes01.etfuturum.client.gui.recipebook.RecipeToast;
 import ganymedes01.etfuturum.client.particle.PowderSnowParticles;
 import ganymedes01.etfuturum.client.renderer.entity.ModernBatRenderer;
 import net.minecraft.entity.passive.EntityBat;
@@ -395,6 +398,14 @@ public class ClientProxy extends CommonProxy {
 		registerEntityRenderers();
 		IReloadableResourceManager resourceManager = (IReloadableResourceManager) Minecraft.getMinecraft().getResourceManager();
 		resourceManager.registerReloadListener(new DryFoliageColors());
+		if (ConfigFunctions.enableModernGuis) {
+			resourceManager.registerReloadListener(ModernGuis.INSTANCE);
+			FMLCommonHandler.instance().bus().register(ModernGuis.INSTANCE);
+			if (ConfigFunctions.enableRecipeBook) {
+				MinecraftForge.EVENT_BUS.register(RecipeBookGui.EVENTS);
+				FMLCommonHandler.instance().bus().register(RecipeToast.INSTANCE);
+			}
+		}
 		if (ModItems.SMITHING_TEMPLATE.isEnabled()) {
 			resourceManager.registerReloadListener(new ArmorTrimRenderer());
 		}

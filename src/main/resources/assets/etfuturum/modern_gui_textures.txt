@@ -1,0 +1,47 @@
+# Textures of screens that are replaced with the ones of a newer Minecraft version (Reference.MODERN_TEXTURES_VERSION).
+# Read by ModernBlockTexturesResourcePack, in the format explained in modern_block_textures.txt.
+#
+# The newer versions have the parts that move or change, such as arrows and hearts, in textures of their own. The old code looks for them in
+# the big texture, so only what changed is put over it. The textures that are not here (such as the ones of the crafting table, the chest and
+# the furnace) are the same in both versions. More adaptations for them:
+#   crop=W,H               takes only the part of that size, from the top left corner. crop=W,H,X,Y takes it from another place
+#   nine_slice=W,H,BORDER  resizes the texture without changing the size of its border
+#   over=X,Y               draws the texture over the layers below, starting at that pixel. Unlike at=X,Y, they show through it
+#
+# All of textures/gui/sprites is taken from the newer version too, without being in this list.
+
+gui/container/anvil += gui/container/anvil crop=176,166 at=0,0
+gui/container/beacon += gui/container/beacon crop=230,219 at=0,0
+gui/container/brewing_stand += gui/container/brewing_stand crop=176,166 at=0,0
+gui/container/enchanting_table += gui/container/enchanting_table crop=176,166 at=0,0
+gui/container/horse += gui/container/horse crop=176,166 at=0,0
+gui/container/inventory += gui/container/inventory crop=176,166 at=0,0
+gui/container/creative_inventory/tab_inventory = gui/container/creative_inventory/tab_inventory
+gui/book += gui/book crop=192,192 at=0,0
+
+gui/icons += gui/sprites/hud/armor_empty at=16,9 + gui/sprites/hud/armor_half at=25,9 + gui/sprites/hud/armor_full at=34,9
+
+gui/widgets += gui/sprites/hud/hotbar at=0,0 + gui/sprites/hud/hotbar_selection at=0,22
+gui/widgets += gui/sprites/widget/button_disabled at=0,46 + gui/sprites/widget/button at=0,66 + gui/sprites/widget/button_highlighted at=0,86
+gui/widgets += gui/sprites/widget/button nine_slice=20,20,3 at=0,106 + gui/sprites/icon/language over=2,108
+gui/widgets += gui/sprites/widget/button_highlighted nine_slice=20,20,3 at=0,126 + gui/sprites/icon/language over=2,128
+
+# These keep their old textures, because other mods can use them with the layout of 1.7.10. The files of the panorama are not in the jar
+gui/modern/title = gui/title/minecraft
+gui/modern/edition = gui/title/edition
+gui/modern/panorama_0 = gui/title/background/panorama_0
+gui/modern/panorama_1 = gui/title/background/panorama_1
+gui/modern/panorama_2 = gui/title/background/panorama_2
+gui/modern/panorama_3 = gui/title/background/panorama_3
+gui/modern/panorama_4 = gui/title/background/panorama_4
+gui/modern/panorama_5 = gui/title/background/panorama_5
+gui/modern/panorama_overlay = gui/title/background/panorama_overlay
+gui/modern/menu_background = gui/menu_background
+gui/modern/menu_list_background = gui/menu_list_background
+gui/modern/inworld_menu_background = gui/inworld_menu_background
+gui/modern/inworld_menu_list_background = gui/inworld_menu_list_background
+gui/modern/header_separator = gui/header_separator
+gui/modern/footer_separator = gui/footer_separator
+gui/modern/inworld_header_separator = gui/inworld_header_separator
+gui/modern/inworld_footer_separator = gui/inworld_footer_separator
+gui/modern/recipe_book = gui/recipe_book

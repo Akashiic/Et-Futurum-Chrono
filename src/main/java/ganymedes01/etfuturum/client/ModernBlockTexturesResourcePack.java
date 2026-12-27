@@ -8,6 +8,7 @@ import ganymedes01.etfuturum.configuration.configs.ConfigEntities;
 import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
 import ganymedes01.etfuturum.core.utils.Logger;
 import ganymedes01.etfuturum.lib.Reference;
+import makamys.mclib.ext.assetdirector.ADConfig;
 import makamys.mclib.ext.assetdirector.AssetDirector;
 import makamys.mclib.ext.assetdirector.AssetFetcher;
 import net.minecraft.client.Minecraft;
@@ -38,7 +39,7 @@ import java.util.Set;
 
 /**
  * Takes textures from a newer Minecraft version, for two uses: to replace the old textures of blocks, items, mobs and effect icons, as
- * listed in assets/etfuturum/modern_block_textures.txt, modern_item_textures.txt, modern_mob_textures.txt and modern_effect_icons.txt, and
+ * listed in assets/etfuturum/modern_block_textures.txt, modern_item_textures.txt, modern_mob_textures.txt, modern_effect_icons.txt and modern_gui_textures.txt, and
  * for the blocks and mobs that were added by that version, as listed in assets/etfuturum/new_block_textures.txt and mob_textures.txt.
  * The particles that are shared by blocks, mobs and effects, and the frames of the effect icons, are in effect_textures.txt.
  *
@@ -54,6 +55,7 @@ public class ModernBlockTexturesResourcePack implements IResourcePack {
 	private static final String ITEM_OVERRIDES_FILE = "/assets/etfuturum/modern_item_textures.txt";
 	private static final String MOB_OVERRIDES_FILE = "/assets/etfuturum/modern_mob_textures.txt";
 	private static final String EFFECT_ICONS_FILE = "/assets/etfuturum/modern_effect_icons.txt";
+	private static final String GUI_OVERRIDES_FILE = "/assets/etfuturum/modern_gui_textures.txt";
 	private static final String NEW_BLOCKS_FILE = "/assets/etfuturum/new_block_textures.txt";
 	private static final String MOBS_FILE = "/assets/etfuturum/mob_textures.txt";
 	private static final String EFFECTS_FILE = "/assets/etfuturum/effect_textures.txt";
@@ -64,6 +66,11 @@ public class ModernBlockTexturesResourcePack implements IResourcePack {
 	private static final String MODERN_ITEM_FOLDER = "item/";
 	private static final String ENTITY_FOLDER = "entity/";
 	private static final String EFFECT_FOLDER = "mob_effect/";
+	private static final String GUI_WITHOUT_OFFHAND_FILE = "/assets/etfuturum/modern_gui_without_offhand.txt";
+	private static final String GUI_FOLDER = "gui/";
+	private static final String SPRITES_FOLDER = "gui/sprites/";
+	/** Textures that are not in the jar, but among the other files that the game downloads. The ones in the jar are only one pixel. */
+	private static final String PANORAMA_PREFIX = "gui/title/background/panorama_";
 	private static final String TEXTURE_SUFFIX = ".png";
 	private static final String ANIMATION_SUFFIX = ".png.mcmeta";
 
@@ -122,7 +129,15 @@ public class ModernBlockTexturesResourcePack implements IResourcePack {
 			return null;
 		}
 		String suffix = path.endsWith(ANIMATION_SUFFIX) ? ANIMATION_SUFFIX : TEXTURE_SUFFIX;
-		return path.endsWith(suffix) ? overrides.get(path.substring(TEXTURES_FOLDER.length(), path.length() - suffix.length())) : null;
+		return path.endsWith(suffix) ? getLayers(path.substring(TEXTURES_FOLDER.length(), path.length() - suffix.length())) : null;
+	}
+
+	private List<Layer> getLayers(String texture) {
+		List<Layer> layers = overrides.get(texture);
+		if (layers == null && ConfigFunctions.enableModernGuis && texture.startsWith(SPRITES_FOLDER)) {
+			layers = ImmutableList.of(new Layer(new String[]{texture}, ""));
+		}
+		return layers;
 	}
 
 	private byte[] createTexture(ResourceLocation resLoc, List<Layer> layers) throws IOException {
@@ -144,7 +159,11 @@ public class ModernBlockTexturesResourcePack implements IResourcePack {
 			if (result == null) {
 				result = image;
 			} else if (layer.position != null) {
-				ModernTextureImage.replaceAt(result, image, layer.position[0], layer.position[1]);
+				if (layer.covers) {
+					ModernTextureImage.drawOver(result, image, layer.position[0], layer.position[1]);
+				} else {
+					ModernTextureImage.replaceAt(result, image, layer.position[0], layer.position[1]);
+				}
 			} else {
 				ModernTextureImage.drawOver(result, image);
 			}
@@ -195,6 +214,12 @@ public class ModernBlockTexturesResourcePack implements IResourcePack {
 				default:
 					if (adaptation.startsWith(Layer.TINT_PREFIX)) {
 						ModernTextureImage.tint(image, layer.tint);
+					} else if (adaptation.startsWith(Layer.CROP_PREFIX)) {
+						int[] size = Layer.readNumbers(adaptation, Layer.CROP_PREFIX);
+						image = size.length > 2 ? image.getSubimage(size[2], size[3], size[0], size[1]) : image.getSubimage(0, 0, size[0], size[1]);
+					} else if (adaptation.startsWith(Layer.NINE_SLICE_PREFIX)) {
+						int[] size = Layer.readNumbers(adaptation, Layer.NINE_SLICE_PREFIX);
+						image = ModernTextureImage.resizeNineSlice(image, size[0], size[1], size[2]);
 					}
 			}
 		}
@@ -229,7 +254,7 @@ public class ModernBlockTexturesResourcePack implements IResourcePack {
 	 * change the new textures, but if there is an old texture with the same path it gives the old one, or never ends if it is of this pack.
 	 */
 	private boolean isHiddenByOldTexture(String name) {
-		return name.endsWith(TEXTURE_SUFFIX) && overrides.containsKey(name.substring(0, name.length() - TEXTURE_SUFFIX.length()))
+		return name.endsWith(TEXTURE_SUFFIX) && getLayers(name.substring(0, name.length() - TEXTURE_SUFFIX.length())) != null
 				|| ModernBlockTexturesResourcePack.class.getResource("/assets/minecraft/" + TEXTURES_FOLDER + name) != null;
 	}
 
@@ -241,6 +266,9 @@ public class ModernBlockTexturesResourcePack implements IResourcePack {
 		if (!modernJarFailed) {
 			try {
 				AssetDirector assetDirector = ReflectionHelper.getPrivateValue(AssetDirector.class, null, "instance");
+				if (name.startsWith(PANORAMA_PREFIX)) {
+					return openModernObject(assetDirector.getFetcher(), "minecraft/" + TEXTURES_FOLDER + name);
+				}
 				AssetFetcher.VersionIndex version = assetDirector.getFetcher().versionIndexes.get(Reference.MODERN_TEXTURES_VERSION);
 				if (version != null && version.jarContainsFile(file)) {
 					return version.getJarFileStream(file);
@@ -251,6 +279,14 @@ public class ModernBlockTexturesResourcePack implements IResourcePack {
 			}
 		}
 		throw new FileNotFoundException(file);
+	}
+
+	private static InputStream openModernObject(AssetFetcher fetcher, String name) throws IOException {
+		String hash = fetcher.getAssetHash(Reference.MODERN_TEXTURES_VERSION, name);
+		if (hash == null || !fetcher.hashExists(hash)) {
+			throw new FileNotFoundException(name);
+		}
+		return fetcher.getAssetInputStream(hash);
 	}
 
 	private static BufferedImage readVanilla(ResourceLocation resLoc) throws IOException {
@@ -269,6 +305,16 @@ public class ModernBlockTexturesResourcePack implements IResourcePack {
 			}
 		}
 		throw new FileNotFoundException(resLoc.toString());
+	}
+
+	/**
+	 * The parts of the panorama have to be downloaded one by one, as they are not in the jar.
+	 */
+	public static void addPanorama(ADConfig config) {
+		for (int i = 0; i < 6; i++) {
+			config.addObject(Reference.MODERN_TEXTURES_VERSION, "minecraft/" + TEXTURES_FOLDER + PANORAMA_PREFIX + i + TEXTURE_SUFFIX);
+		}
+		config.addObject(Reference.MODERN_TEXTURES_VERSION, "minecraft/" + TEXTURES_FOLDER + PANORAMA_PREFIX + "overlay" + TEXTURE_SUFFIX);
 	}
 
 	private static String withFolder(String name, String defaultFolder) {
@@ -326,6 +372,10 @@ public class ModernBlockTexturesResourcePack implements IResourcePack {
 					readOverrides(MOB_OVERRIDES_FILE, ENTITY_FOLDER, ENTITY_FOLDER, overrides);
 					readOverrides(EFFECT_ICONS_FILE, EFFECT_FOLDER, EFFECT_FOLDER, overrides);
 				}
+				if (ConfigFunctions.enableModernGuis) {
+					readOverrides(GUI_OVERRIDES_FILE, GUI_FOLDER, GUI_FOLDER, overrides);
+					readOverrides(GUI_WITHOUT_OFFHAND_FILE, GUI_FOLDER, GUI_FOLDER, overrides);
+				}
 				if (ConfigBlocksItems.needsModernTextures) {
 					readOverrides(NEW_BLOCKS_FILE, VANILLA_FOLDER, MODERN_FOLDER, overrides);
 				}
@@ -350,6 +400,9 @@ public class ModernBlockTexturesResourcePack implements IResourcePack {
 		private static final String TINT_PREFIX = "tint=";
 		private static final String FRAMES_PREFIX = "frames=";
 		private static final String POSITION_PREFIX = "at=";
+		private static final String COVER_PREFIX = "over=";
+		private static final String CROP_PREFIX = "crop=";
+		private static final String NINE_SLICE_PREFIX = "nine_slice=";
 
 		/** The 1.7.10 texture itself, for new textures to go over it. */
 		static final Layer VANILLA = new Layer(new String[]{"/"}, "");
@@ -361,6 +414,8 @@ public class ModernBlockTexturesResourcePack implements IResourcePack {
 		final int frames;
 		/** Where the texture replaces a part of the layers below, as x and y, or null if it covers them all. */
 		final int[] position;
+		/** Whether the layers below show through the texture at its position. */
+		final boolean covers;
 
 		Layer(String[] words, String defaultFolder) {
 			texture = withFolder(words[0], defaultFolder);
@@ -368,21 +423,29 @@ public class ModernBlockTexturesResourcePack implements IResourcePack {
 			int tint = 0xFFFFFF;
 			int frames = 0;
 			int[] position = null;
+			boolean covers = false;
 			for (String adaptation : adaptations) {
 				if (adaptation.startsWith(TINT_PREFIX)) {
 					tint = Integer.parseInt(adaptation.substring(TINT_PREFIX.length()), 16);
 				} else if (adaptation.startsWith(FRAMES_PREFIX)) {
 					frames = Integer.parseInt(adaptation.substring(FRAMES_PREFIX.length()));
 				} else if (adaptation.startsWith(POSITION_PREFIX)) {
-					String[] xAndY = adaptation.substring(POSITION_PREFIX.length()).split(",");
-					position = new int[]{Integer.parseInt(xAndY[0]), Integer.parseInt(xAndY[1])};
-				} else if (!KNOWN_ADAPTATIONS.contains(adaptation)) {
+					position = readNumbers(adaptation, POSITION_PREFIX);
+				} else if (adaptation.startsWith(COVER_PREFIX)) {
+					position = readNumbers(adaptation, COVER_PREFIX);
+					covers = true;
+				} else if (!adaptation.startsWith(CROP_PREFIX) && !adaptation.startsWith(NINE_SLICE_PREFIX) && !KNOWN_ADAPTATIONS.contains(adaptation)) {
 					throw new IllegalArgumentException("Unknown texture adaptation: " + adaptation);
 				}
 			}
 			this.tint = tint;
 			this.frames = frames;
 			this.position = position;
+			this.covers = covers;
+		}
+
+		static int[] readNumbers(String adaptation, String prefix) {
+			return Arrays.stream(adaptation.substring(prefix.length()).split(",")).mapToInt(Integer::parseInt).toArray();
 		}
 
 		String getFrame(int index) {
