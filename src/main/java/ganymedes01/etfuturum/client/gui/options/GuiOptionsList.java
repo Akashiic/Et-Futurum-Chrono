@@ -65,11 +65,14 @@ public class GuiOptionsList extends GuiScreen {
 		}
 	}
 
-	void addLinks(LinkButton... links) {
-		for (int i = 0; i < links.length; i++) {
-			links[i].xPosition = getX(i);
+	/**
+	 * Adds buttons that do their work when they are pressed, without the screen.
+	 */
+	void addButtons(GuiButton... buttons) {
+		for (int i = 0; i < buttons.length; i++) {
+			buttons[i].xPosition = getX(i);
 		}
-		list.addRow(links);
+		list.addRow(buttons);
 	}
 
 	private int getX(int column) {

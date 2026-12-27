@@ -1,5 +1,7 @@
 package ganymedes01.etfuturum.client.gui.options;
 
+import com.google.common.primitives.Ints;
+import ganymedes01.etfuturum.client.combat.AttackIndicatorOption;
 import net.minecraft.client.gui.GuiButton;
 import net.minecraft.client.gui.GuiControls;
 import net.minecraft.client.gui.GuiScreen;
@@ -8,7 +10,6 @@ import net.minecraft.client.resources.I18n;
 import net.minecraft.client.settings.GameSettings;
 import net.minecraft.client.settings.GameSettings.Options;
 
-import java.util.Iterator;
 import java.util.List;
 
 /**
@@ -26,32 +27,46 @@ public final class OptionsScreens {
 
 	private static final int MENU_HEADER_HEIGHT = 61;
 	private static final int MENU_MARGIN = 30;
+	/** How many places in the rows the buttons that are always there take */
+	private static final int MENU_PLACES = MENU.length + 3;
 	private static final int ROW_HEIGHT = 24;
+	private static final int FIRST_ROW = 29;
+	private static final int BUTTON_WIDTH = 150;
 
 	private OptionsScreens() {
 	}
 
 	/**
-	 * Moves the buttons of the first screen. The streams and the super secret settings don't exist anymore.
+	 * Moves the buttons of the first screen. The streams and the super secret settings don't exist anymore. The buttons of other mods go to the
+	 * free places if they are like the other ones, and small ones stay next to what they were.
 	 */
 	public static void arrangeMenu(GuiScreen screen, List<GuiButton> buttons, GameSettings settings) {
 		int left = screen.width / 2 - 154;
 		int right = screen.width / 2 + 4;
-		int column = 0;
-		for (Iterator<GuiButton> iterator = buttons.iterator(); iterator.hasNext(); ) {
-			GuiButton button = iterator.next();
-			if (button.id == SUPER_SECRET_SETTINGS || button.id == STREAM) {
-				iterator.remove();
-			} else if (button.id < 100 && button.id >= 0) {
-				place(button, column++ % 2 == 0 ? left : right, 29);
-			} else if (button.id == DONE) {
-				place(button, screen.width / 2 - 100, screen.height - 27);
-			} else if (button.id == CHAT) {
-				button.displayString = I18n.format("options.chat");
+		int oldFirstRow = screen.height / 6 - 12;
+		buttons.removeIf(button -> button.id == SUPER_SECRET_SETTINGS || button.id == STREAM);
+		int places = MENU_PLACES;
+		for (GuiButton button : buttons) {
+			if (!isKnown(button) && button.width == BUTTON_WIDTH) {
+				places++;
 			}
 		}
-		int rows = 5;
-		int top = Math.min(MENU_HEADER_HEIGHT + MENU_MARGIN, screen.height - GuiOptionsList.HEADER_HEIGHT - rows * ROW_HEIGHT);
+		int top = Math.min(MENU_HEADER_HEIGHT + MENU_MARGIN, screen.height - GuiOptionsList.HEADER_HEIGHT - (places + 1) / 2 * ROW_HEIGHT);
+		place(find(buttons, Options.FOV.returnEnumOrdinal()), left, FIRST_ROW);
+		place(find(buttons, Options.DIFFICULTY.returnEnumOrdinal()), right, FIRST_ROW);
+		place(find(buttons, DONE), screen.width / 2 - 100, screen.height - 27);
+		int place = MENU_PLACES;
+		for (GuiButton button : buttons) {
+			if (isKnown(button)) {
+				continue;
+			}
+			if (button.width == BUTTON_WIDTH) {
+				place(button, place % 2 == 0 ? left : right, top + place / 2 * ROW_HEIGHT);
+				place++;
+			} else if (button.yPosition == oldFirstRow) {
+				button.yPosition = FIRST_ROW;
+			}
+		}
 		int index = 0;
 		buttons.add(new LinkButton(left, top, "options.skinCustomisation", () -> createSkin(screen)));
 		for (int id : MENU) {
@@ -60,6 +75,15 @@ public final class OptionsScreens {
 		}
 		buttons.add(new LinkButton(right, top + 3 * ROW_HEIGHT, "options.accessibility", () -> createAccessibility(screen, settings)));
 		place(find(buttons, SNOOPER), left, top + 4 * ROW_HEIGHT);
+		GuiButton chat = find(buttons, CHAT);
+		if (chat != null) {
+			chat.displayString = I18n.format("options.chat");
+		}
+	}
+
+	private static boolean isKnown(GuiButton button) {
+		return button.id == Options.FOV.returnEnumOrdinal() || button.id == Options.DIFFICULTY.returnEnumOrdinal() || button.id == DONE
+				|| button.id == SNOOPER || Ints.contains(MENU, button.id);
 	}
 
 	private static GuiButton find(List<GuiButton> buttons, int id) {
@@ -84,13 +108,13 @@ public final class OptionsScreens {
 
 	private static GuiScreen createAccessibility(GuiScreen parent, GameSettings settings) {
 		return new GuiOptionsList(parent, "options.accessibility.title", screen -> {
-			screen.addLinks(new LinkButton(0, 0, "options.controls", () -> createControls(screen, settings)));
+			screen.addButtons(new LinkButton(0, 0, "options.controls", () -> createControls(screen, settings)));
 			screen.addSmall(Options.CHAT_OPACITY, Options.VIEW_BOBBING);
 		});
 	}
 
 	public static GuiScreen createControls(GuiScreen parent, GameSettings settings) {
-		return new GuiOptionsList(parent, "controls.title", screen -> screen.addLinks(
+		return new GuiOptionsList(parent, "controls.title", screen -> screen.addButtons(
 				new LinkButton(0, 0, "options.mouse_settings", () -> createMouse(screen)),
 				new LinkButton(0, 0, "controls.keybinds", () -> new GuiControls(screen, settings))));
 	}
@@ -118,6 +142,7 @@ public final class OptionsScreens {
 			}
 			screen.addHeader("options.video.preferences.header");
 			screen.addSmall(Options.VIEW_BOBBING, Options.ANAGLYPH);
+			screen.addButtons(AttackIndicatorOption.createButton());
 		});
 	}
 }

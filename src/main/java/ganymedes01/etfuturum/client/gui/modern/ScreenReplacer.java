@@ -13,11 +13,23 @@ import net.minecraft.client.gui.GuiVideoSettings;
 import net.minecraft.client.gui.ScreenChatOptions;
 import net.minecraft.client.gui.achievement.GuiAchievements;
 import net.minecraftforge.client.event.GuiOpenEvent;
+import net.minecraftforge.client.event.GuiScreenEvent;
 
 /**
  * Opens other screens instead of the ones of 1.7.10 that work in another way. The screens that other mods changed for their own stay.
  */
 public class ScreenReplacer {
+
+	/**
+	 * After the other mods have added their buttons, so that they are moved too.
+	 */
+	@SubscribeEvent(priority = EventPriority.LOWEST)
+	@SuppressWarnings("unchecked")
+	public void onInitScreen(GuiScreenEvent.InitGuiEvent.Post event) {
+		if (event.gui instanceof GuiOptions && ModernGuis.areActive()) {
+			OptionsScreens.arrangeMenu(event.gui, event.buttonList, Minecraft.getMinecraft().gameSettings);
+		}
+	}
 
 	@SubscribeEvent(priority = EventPriority.LOWEST)
 	public void onOpenScreen(GuiOpenEvent event) {
