@@ -12,6 +12,7 @@ import net.minecraft.block.material.Material;
 import net.minecraft.init.Blocks;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldProviderSurface;
+import net.minecraft.world.WorldServer;
 import net.minecraft.world.WorldType;
 import net.minecraft.world.chunk.Chunk;
 import net.minecraft.world.chunk.IChunkProvider;
@@ -71,8 +72,17 @@ public class EtFuturumLateWorldGenerator extends EtFuturumWorldGenerator {
 
 							if (array == null) continue;
 
-							replaceBlockInChunk(cachedChunk.worldObj, array.getBlockByExtId(posX, posY & 15, posZ),
-									posX, posZ, (redoX << 4) + posX, posY, (redoZ << 4) + posZ, array);
+							int worldX = (redoX << 4) + posX;
+							int worldZ = (redoZ << 4) + posZ;
+							if (replaceBlockInChunk(cachedChunk.worldObj, array.getBlockByExtId(posX, posY & 15, posZ),
+									posX, posZ, worldX, posY, worldZ, array)) {
+								//Written straight to the storage, so the chunk has to be saved and players who already have it have to be told
+								cachedChunk.setChunkModified();
+								//No player manager yet while a mod generates chunks in the constructor of the world
+								if (world instanceof WorldServer worldServer && worldServer.getPlayerManager() != null) {
+									worldServer.getPlayerManager().markBlockForUpdate(worldX, posY, worldZ);
+								}
+							}
 						}
 					}
 				}
@@ -153,19 +163,22 @@ public class EtFuturumLateWorldGenerator extends EtFuturumWorldGenerator {
 		}
 	}
 
-	private void replaceBlockInChunk(World world, Block block, int x, int z, int worldX, int worldY, int worldZ, ExtendedBlockStorage array) {
+	/** Returns whether the block was replaced. */
+	private boolean replaceBlockInChunk(World world, Block block, int x, int z, int worldX, int worldY, int worldZ, ExtendedBlockStorage array) {
 		if ((ConfigWorld.deepslateReplacesStones || block != ModBlocks.STONE.get()) && block.getMaterial() != Material.air && block != ModBlocks.TUFF.get()) {
 			if (block.isReplaceableOreGen(world, worldX, worldY, worldZ, Blocks.stone)) {
 				array.func_150818_a/*setExtBlockID*/(x, worldY & 15, z, ModBlocks.DEEPSLATE.get());
 				array.setExtBlockMetadata(x, worldY & 15, z, 0);
-				return;
+				return true;
 			}
 			RegistryMapping<Block> mapping = DeepslateOreRegistry.getOre(block, array.getExtBlockMetadata(x, worldY & 15, z));
 			if (mapping != null) {
 				array.func_150818_a/*setExtBlockID*/(x, worldY & 15, z, mapping.getObject());
 				array.setExtBlockMetadata(x, worldY & 15, z, mapping.getMeta());
+				return true;
 			}
 		}
+		return false;
 	}
 
 	public static boolean stopRecording;
