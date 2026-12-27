@@ -182,4 +182,11 @@ public final class OffhandRenderer {
 			GL11.glPopMatrix();
 		}
 	}
+
+	/**
+	 * @see HandMirror#drawUnmirrored
+	 */
+	public static void drawUnmirrored(Runnable drawing) {
+		HandMirror.drawUnmirrored(drawing);
+	}
 }
