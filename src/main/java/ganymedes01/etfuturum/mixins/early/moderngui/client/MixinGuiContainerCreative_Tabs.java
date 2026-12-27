@@ -6,6 +6,8 @@ import com.llamalad7.mixinextras.sugar.Local;
 import ganymedes01.etfuturum.client.gui.creative.CreativeTabItems;
 import ganymedes01.etfuturum.client.gui.creative.CreativeTabLayout;
 import ganymedes01.etfuturum.client.gui.creative.ModernCreativeTab;
+import ganymedes01.etfuturum.client.gui.creative.SavedHotbarTab;
+import ganymedes01.etfuturum.client.gui.creative.SavedHotbars;
 import ganymedes01.etfuturum.client.gui.modern.GuiSprites;
 import ganymedes01.etfuturum.client.gui.modern.ModernGuis;
 import net.minecraft.client.gui.inventory.GuiContainerCreative;
@@ -13,6 +15,8 @@ import net.minecraft.client.renderer.InventoryEffectRenderer;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.inventory.Container;
+import net.minecraft.inventory.InventoryBasic;
+import net.minecraft.inventory.Slot;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.EnumChatFormatting;
 import org.lwjgl.opengl.GL11;
@@ -37,11 +41,17 @@ public abstract class MixinGuiContainerCreative_Tabs extends InventoryEffectRend
 
 	private static final int SCROLLER_U = 232;
 	private static final int MAX_SEARCH_LENGTH = 50;
+	private static final int PREVIOUS_PAGE = 101;
+	private static final int NEXT_PAGE = 102;
 
 	@Shadow
 	private static int selectedTabIndex;
 	@Shadow(remap = false)
 	private static int tabPage;
+	@Shadow(remap = false)
+	private int maxPages;
+	@Shadow
+	private static InventoryBasic field_147060_v; //The items of the selected tab
 
 	@Unique
 	private CreativeTabItems etfuturum$items;
@@ -58,11 +68,18 @@ public abstract class MixinGuiContainerCreative_Tabs extends InventoryEffectRend
 		return etfuturum$items;
 	}
 
+	@Unique
+	private static boolean etfuturum$isHotbarTab(CreativeTabs tab) {
+		return tab != null && tab == SavedHotbarTab.get();
+	}
+
 	@WrapOperation(method = "setCurrentCreativeTab", at = @At(value = "INVOKE", target = "Lnet/minecraft/creativetab/CreativeTabs;displayAllReleventItems(Ljava/util/List;)V"))
 	private void addModernItems(CreativeTabs tab, List<ItemStack> list, Operation<Void> original) {
 		ModernCreativeTab modernTab = ModernGuis.areActive() ? ModernCreativeTab.get(tab) : null;
 		if (modernTab != null && modernTab.hasItems()) {
 			list.addAll(etfuturum$getItems().get(modernTab));
+		} else if (etfuturum$isHotbarTab(tab)) {
+			SavedHotbars.INSTANCE.addItems(list);
 		} else {
 			original.call(tab, list);
 		}
@@ -77,6 +94,9 @@ public abstract class MixinGuiContainerCreative_Tabs extends InventoryEffectRend
 			return;
 		}
 		ci.cancel();
+		if (etfuturum$isHotbarTab(tab) && tabPage != 0) {
+			return;
+		}
 		GL11.glDisable(GL11.GL_LIGHTING);
 		GL11.glColor4f(1, 1, 1, 1);
 		CreativeTabLayout.draw(tab, tab.getTabIndex() == selectedTabIndex, guiLeft, guiTop, xSize, ySize);
@@ -108,11 +128,61 @@ public abstract class MixinGuiContainerCreative_Tabs extends InventoryEffectRend
 	@Inject(method = "renderCreativeInventoryHoveringText", at = @At("HEAD"), cancellable = true)
 	private void drawModernLabel(CreativeTabs tab, int mouseX, int mouseY, CallbackInfoReturnable<Boolean> cir) {
 		if (ModernGuis.areActive()) {
-			boolean isHovered = CreativeTabLayout.isHovered(tab, xSize, ySize, mouseX - guiLeft, mouseY - guiTop);
+			boolean isHovered = !(etfuturum$isHotbarTab(tab) && tabPage != 0) && CreativeTabLayout.isHovered(tab, xSize, ySize, mouseX - guiLeft, mouseY - guiTop);
 			if (isHovered) {
 				drawCreativeTabHoveringText(I18n.format(CreativeTabLayout.getLabel(tab)), mouseX, mouseY);
 			}
 			cir.setReturnValue(isHovered);
+		}
+	}
+
+	/**
+	 * The game only draws the tabs that belong to the page by their number.
+	 */
+	@Inject(method = "drawGuiContainerBackgroundLayer", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/RenderHelper;enableGUIStandardItemLighting()V", shift = At.Shift.AFTER))
+	private void drawHotbarTab(float partialTicks, int mouseX, int mouseY, CallbackInfo ci) {
+		SavedHotbarTab tab = SavedHotbarTab.get();
+		if (tab != null && ModernGuis.areActive() && tabPage == 0 && tab.getTabIndex() != selectedTabIndex) {
+			func_147051_a(tab);
+		}
+	}
+
+	@Shadow
+	protected abstract void func_147051_a(CreativeTabs tab); //drawTab
+
+	@Shadow
+	protected abstract boolean renderCreativeInventoryHoveringText(CreativeTabs tab, int mouseX, int mouseY);
+
+	@Inject(method = "drawScreen", at = @At("RETURN"))
+	private void drawHotbarLabel(int mouseX, int mouseY, float partialTicks, CallbackInfo ci) {
+		if (SavedHotbarTab.get() != null && ModernGuis.areActive() && renderCreativeInventoryHoveringText(SavedHotbarTab.get(), mouseX, mouseY)) {
+			GL11.glColor4f(1, 1, 1, 1);
+			GL11.glDisable(GL11.GL_LIGHTING);
+		}
+	}
+
+	/**
+	 * The new tab doesn't need a page of its own.
+	 */
+	@Inject(method = "initGui", at = @At("RETURN"))
+	private void countPages(CallbackInfo ci) {
+		if (maxPages == 0) {
+			return;
+		}
+		maxPages = SavedHotbarTab.getMaxPages(maxPages);
+		tabPage = Math.min(tabPage, maxPages);
+		if (maxPages == 0) {
+			buttonList.removeIf(button -> button.id == PREVIOUS_PAGE || button.id == NEXT_PAGE);
+		}
+	}
+
+	/**
+	 * The paper that tells the keys is not an item to be taken.
+	 */
+	@Inject(method = "handleMouseClick", at = @At("HEAD"), cancellable = true)
+	private void keepLockedSlot(Slot slot, int slotId, int button, int mode, CallbackInfo ci) {
+		if (slot != null && slot.inventory == field_147060_v && SavedHotbars.isLocked(slot.getStack())) {
+			ci.cancel();
 		}
 	}
 

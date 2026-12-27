@@ -23,6 +23,7 @@ public class ConfigModCompat extends ConfigBase {
 	public static boolean disableCopperOreAndIngotOnly;
 
 	public static boolean dynamicSurroundingsNether;
+	public static boolean replaceAetherHand;
 
 	public static short soulFireColor;
 
@@ -72,6 +73,7 @@ public class ConfigModCompat extends ConfigBase {
 				Each entry is separated by a new line. This only disables deepslate ores added from Et Futurum's end and will not affect deepslate ores from other mods."""));
 
 		dynamicSurroundingsNether = getBoolean("dynamicSurroundingsNether", catMisc, true, "If Dynamic Surroundings is installed, remove its sounds and dust storms from the Nether, so there are no birds in crimson and warped forests or coyotes in soul sand valleys. Needs netherAmbience in sounds.cfg.");
+		replaceAetherHand = getBoolean("replaceAetherHand", catMisc, true, "If the Aether is installed, don't let it replace what draws the hand in the first person view. It does that to show gloves, and changes that this and other mods make to the hand would not be seen. The gloves are still shown. This option does nothing if Mine & Blade: Battlegear 2 is installed.");
 
 		disableBaseBountifulStonesOnly = getBoolean("disableBaseBountifulStonesOnly", catMisc, false, "Disables just the andesite, granite, and diorite full blocks, but leaves their stairs and slabs, etc enabled." +
 				"\nUseful if you have mods like Chisel or Botania which feature these same stones but not the stairs and other variants.");

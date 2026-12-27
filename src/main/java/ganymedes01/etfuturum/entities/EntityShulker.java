@@ -36,6 +36,7 @@ import net.minecraft.util.MathHelper;
 import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.world.EnumDifficulty;
 import net.minecraft.world.World;
+import net.minecraftforge.common.util.ForgeDirection;
 import net.minecraftforge.oredict.OreDictionary;
 import org.apache.commons.lang3.ArrayUtils;
 
@@ -97,7 +98,7 @@ public class EntityShulker extends EntityGolem implements IMob {
 			int zPos = MathHelper.floor_double(posZ);
 			this.setAttachmentPos(new BlockPos(xPos, yPos, zPos));
 			for (EnumFacing enumfacing1 : Utils.ENUM_FACING_VALUES) {
-				if (this.worldObj.isBlockNormalCubeDefault(xPos + enumfacing1.getFrontOffsetX(), yPos + enumfacing1.getFrontOffsetY(), zPos + enumfacing1.getFrontOffsetZ(), false)) {
+				if (canAttachTo(xPos, yPos, zPos, enumfacing1)) {
 					this.getDataWatcher().updateObject(ATTACHED_FACE, (byte) enumfacing1.ordinal());
 					break;
 				}
@@ -257,15 +258,12 @@ public class EntityShulker extends EntityGolem implements IMob {
 				}
 			}
 
-			BlockPos blockpos1 = blockpos.offset(this.getAttachmentFacing());
-
-			if (!this.worldObj.isBlockNormalCubeDefault(blockpos1.getX(), blockpos1.getY(), blockpos1.getZ(), false)) {
+			if (!canAttachTo(blockpos.getX(), blockpos.getY(), blockpos.getZ(), getAttachmentFacing())) {
 				boolean flag = false;
 
 
 				for (EnumFacing enumfacing1 : Utils.ENUM_FACING_VALUES) {
-					if (this.worldObj.isBlockNormalCubeDefault(blockpos.getX() + enumfacing1.getFrontOffsetX(), blockpos.getY() + enumfacing1.getFrontOffsetY(),
-							blockpos.getZ() + enumfacing1.getFrontOffsetZ(), false)) {
+					if (canAttachTo(blockpos.getX(), blockpos.getY(), blockpos.getZ(), enumfacing1)) {
 						this.getDataWatcher().updateObject(ATTACHED_FACE, (byte) enumfacing1.ordinal());
 						flag = true;
 						break;
@@ -275,14 +273,6 @@ public class EntityShulker extends EntityGolem implements IMob {
 				if (!flag) {
 					this.tryTeleportToNewPosition();
 				}
-			}
-
-			int ordinal = getAttachmentFacing().ordinal();
-			int opposite = ordinal = ordinal % 2 == 0 ? ordinal + 1 : ordinal - 1;
-			BlockPos blockpos2 = blockpos.offset(EnumFacing.getFront(opposite));
-
-			if (this.worldObj.isBlockNormalCubeDefault(blockpos2.getX(), blockpos2.getY(), blockpos2.getZ(), false)) {
-				this.tryTeleportToNewPosition();
 			}
 		}
 
@@ -390,8 +380,7 @@ public class EntityShulker extends EntityGolem implements IMob {
 					boolean flag = false;
 
 					for (EnumFacing enumfacing : Utils.ENUM_FACING_VALUES) {
-						if (this.worldObj.isBlockNormalCubeDefault(newx + enumfacing.getFrontOffsetX(), newy + enumfacing.getFrontOffsetY(),
-								newz + enumfacing.getFrontOffsetZ(), false)) {
+						if (canAttachTo(newx, newy, newz, enumfacing)) {
 							this.getDataWatcher().updateObject(ATTACHED_FACE, (byte) enumfacing.ordinal());
 							flag = true;
 							break;
@@ -496,6 +485,18 @@ public class EntityShulker extends EntityGolem implements IMob {
 	@Override
 	public AxisAlignedBB getBoundingBox() {
 		return isEntityAlive() ? boundingBox : null;
+	}
+
+	/**
+	 * Whether a shulker at a position can sit on the block at that side of it, with room to open away from it. The side has to be
+	 * solid, not the whole block: the shulkers of end cities also sit on the upper slabs of the towers.
+	 */
+	private boolean canAttachTo(int x, int y, int z, EnumFacing facing) {
+		int dx = facing.getFrontOffsetX();
+		int dy = facing.getFrontOffsetY();
+		int dz = facing.getFrontOffsetZ();
+		return this.worldObj.isSideSolid(x + dx, y + dy, z + dz, ForgeDirection.getOrientation(facing.ordinal()).getOpposite(), false)
+				&& !this.worldObj.isBlockNormalCubeDefault(x - dx, y - dy, z - dz, false);
 	}
 
 	public EnumFacing getAttachmentFacing() {

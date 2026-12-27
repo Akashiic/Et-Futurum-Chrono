@@ -11,7 +11,11 @@ import org.spongepowered.asm.mixin.MixinEnvironment;
 
 import java.io.File;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 public class ConfigFunctions extends ConfigBase {
 
@@ -161,6 +165,7 @@ public class ConfigFunctions extends ConfigBase {
 	public static boolean enableNewTextures;
 	public static boolean enableModernGuis;
 	public static boolean enableModernCreativeTabs;
+	public static boolean enableSavedHotbars;
 	public static boolean enableRecipeBook;
 	public static boolean recipeBookShowsEverything;
 	public static boolean enableLangReplacements;
@@ -182,6 +187,9 @@ public class ConfigFunctions extends ConfigBase {
 	public static boolean enableItemCooldowns;
 	public static boolean enableArmorSwap;
 	public static boolean enableUpdateChecker;
+	public static boolean enableModernFirstPersonHand;
+	/** Names of classes. */
+	public static Set<String> flatItemRenderers = Collections.emptySet();
 	public static boolean enableAttackedAtYawFix = true; //Servers should always send the packet, it's up to the client to disable handling of this feature
 	public static boolean enableSubtitles;
 	public static byte elytraDataWatcherFlag;
@@ -189,6 +197,7 @@ public class ConfigFunctions extends ConfigBase {
 	public static boolean useStoneHardnessForDeepslate;
 	public static boolean enableDoorRecipeBuffs;
 	public static boolean inventoryBedModels;
+	public static boolean enableModernHeldItemPose;
 	public static boolean mobSpawnerEgging;
 	public static boolean fireworkRecipeFixes;
     public static boolean petDeathMessages;
@@ -274,6 +283,8 @@ public class ConfigFunctions extends ConfigBase {
 
 		//client
 		enableTransparentAmour = getBoolean("enableTransparentAmour", catClient, true, "Allow non-opaque armour");
+		enableModernFirstPersonHand = getBoolean("enableModernFirstPersonHand", catClient, true, "Items, blocks, maps and the arms are held and moved like in newer versions in the first person view. The arm also swings after an item has been used. If Kunftig is installed, its option for the hand is not used then.");
+		flatItemRenderers = new HashSet<>(Arrays.asList(getStringList("flatItemRenderers", catClient, new String[]{"tconstruct.client.FlexibleToolRenderer"}, "Classes with which mods draw their items as a flat icon, like the game would. These are held like in newer versions too, while other items with a renderer of their own stay where their mod puts them.")));
 		enableBowRendering = getBoolean("enableBowRendering", catClient, true, "Bows render pulling animation in inventory");
 		enableFancySkulls = getBoolean("enableFancySkulls", catClient, true, "Skulls render 3D in inventory");
 		enableGlowingOutline = getBoolean("enableGlowingOutline", catClient, true, "Shows the outline of mobs and players with the glowing effect. It needs framebuffers (FBOs) to be enabled in the video settings, and is not shown while a shader pack is in use.");
@@ -289,10 +300,12 @@ public class ConfigFunctions extends ConfigBase {
 		enableNewTextures = getBoolean("enableNewTextures", catClient, true, "Replace the old textures of blocks, items, mobs and effect icons with the ones of a modern version. They are downloaded from Mojang the first time the game is opened (about 42 MB).");
 		enableModernGuis = getBoolean("enableModernGuis", catClient, true, "The screens look and work like in newer versions: the inventory, the menus, the buttons and the title screen. Their textures are downloaded from Mojang the first time the game is opened, with the ones of enableNewTextures (and 3 MB more for the title screen).");
 		enableModernCreativeTabs = getBoolean("enableModernCreativeTabs", catClient, true, "The creative inventory has the tabs of newer versions, with the items in their places and in their order. The tabs of other mods stay, and what they have in the old tabs goes to the new tab that is most like it. Needs enableModernGuis.");
+		enableSavedHotbars = getBoolean("enableSavedHotbars", catClient, true, "In creative mode, holding C with the key of a hotbar slot saves the hotbar, and X brings it back. The creative inventory has a tab with the saved hotbars, which needs enableModernCreativeTabs. They are kept in hotbar.nbt, in the folder of the game.");
 		enableRecipeBook = getBoolean("enableRecipeBook", catSettings, true, "The inventory, the crafting table and the furnaces have the recipe book of newer versions, which shows the known recipes and puts their ingredients in place. A recipe is known after having one of its ingredients. Both the server and the client need it, and the client needs enableModernGuis too. Recipes that other mods make in their own way are not in the book.");
 		recipeBookShowsEverything = getBoolean("recipeBookShowsEverything", catSettings, false, "Every recipe is in the recipe book from the start. The server decides it.");
 		enableLangReplacements = getBoolean("enableLangReplacements", catClient, true, "Replaces some lang keys with a more modern version, such as calling some old wood items \"oak\", calling beds \"Red Bed\", and so on. Full list of replaced keys can be seen in the mod jar at resources/resourcepacks/vanilla_overrides/assets/minecraft/lang");
 		inventoryBedModels = getBoolean("inventoryBedModels", catClient, true, "Render beds with a 3D inventory model instead of a 2D sprite.");
+		enableModernHeldItemPose = getBoolean("enableModernHeldItemPose", catClient, true, "Players and mobs hold swords, tools and flat items at the place and the angle of newer versions, seen from the outside. Items that other mods draw in their own way stay as they are.");
 
 		//commands
 		enableFillCommand = getBoolean("enableFillCommand", catCommands, true, "Enable the /fill command.");

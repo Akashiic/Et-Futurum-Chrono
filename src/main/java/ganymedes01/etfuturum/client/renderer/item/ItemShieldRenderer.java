@@ -1,7 +1,7 @@
 package ganymedes01.etfuturum.client.renderer.item;
 
 import ganymedes01.etfuturum.client.model.ModelShield;
-import ganymedes01.etfuturum.client.offhand.OffhandRenderer;
+import ganymedes01.etfuturum.client.hand.HandMirror;
 import ganymedes01.etfuturum.client.renderer.ModelGlint;
 import ganymedes01.etfuturum.client.renderer.tileentity.TileEntityBannerRenderer;
 import ganymedes01.etfuturum.items.ItemShield;
@@ -56,19 +56,15 @@ public class ItemShieldRenderer implements IItemRenderer {
 				}
 			}
 			case INVENTORY -> {
-				GL11.glTranslatef(8, 8, 8);
-				GL11.glScalef(16, -16, 16);
+				HandTransforms.moveToSlot();
 				HandTransforms.display(15, -25, -5, 2, 3, 0, 0.65F);
 			}
 			default -> {
-				GL11.glScalef(2, 2, 2);
 				if (RenderItem.renderInFrame) {
-					GL11.glTranslatef(0, 0.09F, 0);
-					GL11.glScalef(0.5F, 0.5F, 0.5F);
-					//Frames look the other way in modern versions
-					GL11.glRotatef(180, 0, 1, 0);
+					HandTransforms.moveToFrame();
 					HandTransforms.display(0, 180, 0, -4.5F, 4.5F, -5, 0.55F);
 				} else {
+					GL11.glScalef(2, 2, 2);
 					HandTransforms.display(0, 0, 0, 2, 4, 2, 0.25F);
 				}
 			}
@@ -78,7 +74,7 @@ public class ItemShieldRenderer implements IItemRenderer {
 			GL11.glEnable(GL11.GL_LIGHTING);
 			GL11.glEnable(GL11.GL_DEPTH_TEST);
 		}
-		OffhandRenderer.drawUnmirrored(() -> renderModel(stack));
+		HandMirror.drawUnmirrored(() -> renderModel(stack));
 		if (type == ItemRenderType.INVENTORY) {
 			GL11.glDisable(GL11.GL_LIGHTING);
 		}

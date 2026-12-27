@@ -230,7 +230,7 @@ public class ConfigEntities extends ConfigBase {
 		enableShearableSnowGolems = getBoolean("enableShearableSnowGolems", catMisc, true, "");
 		enableBabyGrowthBoost = getBoolean("enableBabyGrowthBoost", catMisc, true, "");
 		enableVillagerTurnsIntoWitch = getBoolean("enableVillagerTurnsIntoWitch", catMisc, true, "Villagers turn into Witches when struck by lightning");
-		enableDragonRespawn = getBoolean("enableDragonRespawn", catMisc, true, "Crude implementation of respawning the dragon using four End crystals.");
+		enableDragonRespawn = getBoolean("enableDragonRespawn", catMisc, true, "End crystals, four of which on the podium in the End summon the dragon again. See also enableDragonFight in mechanics.cfg.");
 		enableDragonFireball = getBoolean("enableDragonFireball", catMisc, true, "The fireballs of the Ender dragon, as /summon etfuturum.dragon_fireball. They leave a cloud that hurts, and that fills glass bottles with dragon breath if enableLingeringPotions in blocksitems.cfg is on.");
 		enableDragonFireballAttack = enableDragonFireball && getBoolean("enableDragonFireballAttack", catMisc, false, "Ender dragons shoot their fireballs at players, like in newer versions. Makes the fight harder. Requires enableDragonFireball.");
 		enableNetherEndermen = getBoolean("enableNetherEndermen", catMisc, true, "Allow endermen to rarely spawn in the Nether");

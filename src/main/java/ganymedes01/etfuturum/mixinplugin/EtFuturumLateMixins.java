@@ -5,6 +5,7 @@ import com.gtnewhorizon.gtnhmixins.LateMixin;
 import ganymedes01.etfuturum.Tags;
 import ganymedes01.etfuturum.configuration.configs.ConfigMechanics;
 import ganymedes01.etfuturum.configuration.configs.ConfigMixins;
+import ganymedes01.etfuturum.configuration.configs.ConfigModCompat;
 import org.spongepowered.asm.mixin.MixinEnvironment;
 
 import java.util.ArrayList;
@@ -39,11 +40,17 @@ public class EtFuturumLateMixins implements ILateMixinLoader {
 			}
 		}
 
-		if (ConfigMechanics.enableOffhand && MixinEnvironment.getCurrentEnvironment().getSide() == MixinEnvironment.Side.CLIENT) {
+		if (MixinEnvironment.getCurrentEnvironment().getSide() == MixinEnvironment.Side.CLIENT) {
 			if (loadedMods.contains("aether_legacy")) {
-				mixins.add("offhand.client.MixinAetherItemRenderer");
+				//The Aether works together with the second hand of Battlegear, for that it needs its own renderer
+				if (ConfigModCompat.replaceAetherHand && !loadedMods.contains("battlegear2")) {
+					mixins.add("hand.client.MixinAetherEntityRenderer");
+					mixins.add("hand.client.MixinAetherItemRenderer");
+				} else if (ConfigMechanics.enableOffhand) {
+					mixins.add("offhand.client.MixinAetherItemRenderer");
+				}
 			}
-			if (loadedMods.contains("inventorytweaks")) {
+			if (ConfigMechanics.enableOffhand && loadedMods.contains("inventorytweaks")) {
 				mixins.add("offhand.client.MixinInvTweaksContainerManager");
 			}
 		}

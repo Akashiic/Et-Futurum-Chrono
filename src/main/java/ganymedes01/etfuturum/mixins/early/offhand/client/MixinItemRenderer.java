@@ -2,6 +2,7 @@ package ganymedes01.etfuturum.mixins.early.offhand.client;
 
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import ganymedes01.etfuturum.client.hand.HandMirror;
 import ganymedes01.etfuturum.client.offhand.OffhandRenderer;
 import net.minecraft.client.renderer.ItemRenderer;
 import org.spongepowered.asm.mixin.Mixin;
@@ -27,7 +28,7 @@ public class MixinItemRenderer {
 	@Inject(method = "renderItemInFirstPerson", at = @At(value = "INVOKE", target = "Lorg/lwjgl/opengl/GL11;glRotatef(FFFF)V", ordinal = 3, shift = At.Shift.AFTER, remap = false))
 	private void mirrorOffhand(float partialTicks, CallbackInfo ci) {
 		if (OffhandRenderer.isOffhand(etfuturum$self())) {
-			OffhandRenderer.mirror();
+			HandMirror.mirror();
 		}
 	}
 
