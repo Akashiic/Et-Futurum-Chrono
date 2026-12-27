@@ -30,6 +30,12 @@ public class NEIEtFuturumConfig implements IConfigureNEI {
 
 	@Override
 	public void loadConfig() {
+		//NEI names its item subsets after the mod, so ours replaced the one with the vanilla items. Put both in it.
+		API.addSubset("Mod." + Reference.DISPLAY_NAME, stack -> {
+			String name = Item.itemRegistry.getNameForObject(stack.getItem());
+			return name != null && (name.startsWith("minecraft:") || name.startsWith(Reference.MOD_ID + ":"));
+		});
+
 		if (ConfigWorld.tileReplacementMode != -1) {
 			if (ModBlocks.BREWING_STAND.isEnabled()) {
 				API.hideItem(ModBlocks.BREWING_STAND.newItemStack());

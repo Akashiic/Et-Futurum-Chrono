@@ -217,13 +217,13 @@ import java.util.List;
 import java.util.Set;
 
 
+import static ganymedes01.etfuturum.lib.Reference.DISPLAY_NAME;
 import static ganymedes01.etfuturum.lib.Reference.MOD_GROUP;
 import static ganymedes01.etfuturum.lib.Reference.MOD_ID;
-import static ganymedes01.etfuturum.lib.Reference.MOD_NAME;
 
 @Mod(
 		modid = MOD_ID,
-		name = MOD_NAME,
+		name = DISPLAY_NAME,
 		version = Tags.VERSION,
 		dependencies = Reference.DEPENDENCIES
 

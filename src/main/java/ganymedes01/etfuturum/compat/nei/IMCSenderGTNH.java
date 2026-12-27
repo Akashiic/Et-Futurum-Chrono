@@ -45,7 +45,7 @@ public class IMCSenderGTNH {
 	private static void sendHandler(String name, String block, int maxRecipesPerPage, boolean showButtons) {
 		NBTTagCompound nbt = new NBTTagCompound();
 		nbt.setString("handler", name);
-		nbt.setString("modName", Reference.MOD_NAME);
+		nbt.setString("modName", Reference.DISPLAY_NAME);
 		nbt.setString("modId", Reference.MOD_ID);
 		nbt.setBoolean("modRequired", true);
 		nbt.setString("itemName", block);
