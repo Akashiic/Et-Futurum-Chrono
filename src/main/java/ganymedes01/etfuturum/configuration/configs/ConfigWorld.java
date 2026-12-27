@@ -7,14 +7,20 @@ import ganymedes01.etfuturum.compat.ExternalContent;
 import ganymedes01.etfuturum.compat.ModsList;
 import ganymedes01.etfuturum.configuration.ConfigBase;
 import ganymedes01.etfuturum.core.utils.Logger;
+import ganymedes01.etfuturum.world.overworld.biome.NewOverworldBiomes;
 import net.minecraft.block.Block;
 import net.minecraftforge.common.config.Property;
+import org.apache.commons.lang3.StringUtils;
+import org.apache.commons.lang3.text.WordUtils;
 
 import java.io.File;
+import java.util.HashMap;
+import java.util.Map;
 
 public class ConfigWorld extends ConfigBase {
 
 	public static boolean enableNewNether;
+	public static boolean enableNewOverworldBiomes;
 
 	public static String fossilBlockID;
 	public static String amethystOuterBlockID;
@@ -91,6 +97,10 @@ public class ConfigWorld extends ConfigBase {
 	public static int warpedForestID;
 	public static int soulSandValleyID;
 	public static int basaltDeltasID;
+	/**
+	 * By their names in newer versions
+	 */
+	public static final Map<String, Integer> newOverworldBiomeIDs = new HashMap<>();
 
 
 	public static boolean oldHuskSpawning;
@@ -224,6 +234,14 @@ public class ConfigWorld extends ConfigBase {
 		warpedForestID = getInt("warpedForestID", catBiomes, 3178, -1, 65535, "Set to -1 to disable Warped Forests, which also keeps other mods from generating the new Nether. IDs above 255 need EndlessIDs, without it 201 is used instead of them. Has to be the same for all players and the server, and must not change once the biome is in a world.");
 		soulSandValleyID = getInt("soulSandValleyID", catBiomes, 3177, -1, 65535, "Set to -1 to disable Soul Sand Valleys, which also keeps other mods from generating the new Nether. IDs above 255 need EndlessIDs, without it 202 is used instead of them. Has to be the same for all players and the server, and must not change once the biome is in a world.");
 		basaltDeltasID = getInt("basaltDeltasID", catBiomes, 3175, -1, 65535, "Set to -1 to disable Basalt Deltas, which also keeps other mods from generating the new Nether. IDs above 255 need EndlessIDs, without it 203 is used instead of them. Has to be the same for all players and the server, and must not change once the biome is in a world.");
+
+		enableNewOverworldBiomes = getBoolean("enableNewOverworldBiomes", catBiomes, true, "Registers the biomes of the surface of newer versions that this one doesn't have, like cherry groves and warm oceans. They only generate with another mod like VitaGenesis. Has to be the same for all players and the server, and must not be turned off once the biomes are in a world.");
+		for (int i = 0; i < NewOverworldBiomes.NAMES.size(); i++) {
+			String name = NewOverworldBiomes.NAMES.get(i);
+			String displayName = WordUtils.capitalize(name.replace('_', ' '));
+			newOverworldBiomeIDs.put(name, getInt(StringUtils.uncapitalize(displayName.replace(" ", "")) + "ID", catBiomes, NewOverworldBiomes.FIRST_ID + i, -1, 65535, "Set to -1 to disable the biome " + displayName
+					+ ". IDs above 255 need EndlessIDs, without it " + (NewOverworldBiomes.FIRST_SMALL_ID + i) + " is used instead of them. Has to be the same for all players and the server, and must not change once the biome is in a world."));
+		}
 
 
 

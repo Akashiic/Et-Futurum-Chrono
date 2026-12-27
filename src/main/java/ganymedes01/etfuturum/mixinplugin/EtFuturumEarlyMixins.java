@@ -703,6 +703,15 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("lightningrod.MixinWorldServer");
 		}
 
+		if (ConfigWorld.enableNewOverworldBiomes) {
+			mixins.add("overworldbiomes.MixinBiomeGenBase");
+			mixins.add("overworldbiomes.MixinEntitySlime");
+			mixins.add("overworldbiomes.MixinEntityHorse");
+			if (side == MixinEnvironment.Side.CLIENT) {
+				mixins.add("overworldbiomes.client.MixinWorld");
+			}
+		}
+
 		if (ConfigEntities.enableCopperGolems) {
 			mixins.add("coppergolems.MixinBlockPumpkin");
 		}

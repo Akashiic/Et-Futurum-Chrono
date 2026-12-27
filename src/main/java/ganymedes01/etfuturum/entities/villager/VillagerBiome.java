@@ -5,6 +5,7 @@ import net.minecraft.util.MathHelper;
 import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraftforge.common.BiomeDictionary;
 import net.minecraftforge.common.BiomeDictionary.Type;
+import ganymedes01.etfuturum.world.overworld.biome.OverworldBiome;
 
 /**
  * Where a villager comes from, which decides its clothes and some of its trades.
@@ -36,7 +37,7 @@ public final class VillagerBiome {
 			return "swamp";
 		} else if (is(biome, Type.MESA) || is(biome, Type.SANDY) && !is(biome, Type.BEACH)) {
 			return "desert";
-		} else if (is(biome, Type.CONIFEROUS) || is(biome, Type.MOUNTAIN)) {
+		} else if (is(biome, Type.CONIFEROUS) || is(biome, Type.MOUNTAIN) && !(biome instanceof OverworldBiome)) {
 			return "taiga";
 		}
 		return DEFAULT;

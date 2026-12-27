@@ -7,6 +7,8 @@ import ganymedes01.etfuturum.entities.EntityFish;
 import ganymedes01.etfuturum.entities.EntityPufferfish;
 import ganymedes01.etfuturum.entities.EntitySalmon;
 import ganymedes01.etfuturum.entities.EntityTropicalFish;
+import ganymedes01.etfuturum.world.overworld.biome.OverworldBiome;
+import ganymedes01.etfuturum.world.overworld.biome.OverworldSpawnLists;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.EnumCreatureType;
 import net.minecraft.world.biome.BiomeGenBase;
@@ -66,6 +68,9 @@ public class FishSpawnHandler {
 	 * There is only one ocean that is neither frozen nor hot in 1.7.10, so it gets a mix of what the cold, the normal and the lukewarm ocean have.
 	 */
 	private static List<SpawnListEntry> createSpawns(BiomeGenBase biome) {
+		if (biome instanceof OverworldBiome own) {
+			return OverworldSpawnLists.getFish(own);
+		}
 		List<SpawnListEntry> entries = new ArrayList<>();
 		if (BiomeDictionary.isBiomeOfType(biome, Type.OCEAN)) {
 			if (biome.getEnableSnow() || biome.temperature < FROZEN || BiomeDictionary.isBiomeOfType(biome, Type.SNOWY)) {

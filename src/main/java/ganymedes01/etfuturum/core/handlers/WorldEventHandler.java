@@ -17,6 +17,7 @@ import ganymedes01.etfuturum.core.utils.Utils;
 import ganymedes01.etfuturum.core.utils.WeightedRandomList;
 import ganymedes01.etfuturum.entities.EntityBee;
 import ganymedes01.etfuturum.tileentities.TileEntityBeeHive;
+import ganymedes01.etfuturum.world.overworld.biome.OverworldBiome;
 import ganymedes01.etfuturum.world.structure.MapGenMesaMineshaft;
 import ganymedes01.etfuturum.world.structure.StructureMesaMineshaftPieces;
 import net.minecraft.block.Block;
@@ -80,8 +81,6 @@ public class WorldEventHandler {
 
 
 	public void postInit() {
-		//If the mangrove swamp or cherry grove is added, it should be a 5% (.05F chance)
-		//If the meadow is added, it should be a 100% (1F chance)
 		for (BiomeGenBase biome : Utils.excludeBiomesFromTypesWithDefaults(
 				BiomeDictionary.getBiomesForType(BiomeDictionary.Type.FOREST), BiomeDictionary.Type.CONIFEROUS,
 				BiomeDictionary.Type.PLAINS, BiomeDictionary.Type.SPARSE, BiomeDictionary.Type.SNOWY, BiomeDictionary.Type.SANDY)) {
@@ -93,6 +92,8 @@ public class WorldEventHandler {
 			BEE_NEST_BIOMES.put(biome, .05F);//5% chance to try to place a hive
 		}
 		BEE_NEST_BIOMES.put(BiomeGenBase.getBiome(BiomeGenBase.forest.biomeID + 128), .02F);//2% chance to try to place a hive (Flower Forest)
+		//The mod that generates their trees also has to add the hives, 5% for mangrove swamps and cherry groves, and 100% for meadows
+		BEE_NEST_BIOMES.keySet().removeIf(biome -> biome instanceof OverworldBiome);
 	}
 
 	private static boolean hasRegistered;

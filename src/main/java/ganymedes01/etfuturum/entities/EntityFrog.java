@@ -12,6 +12,8 @@ import ganymedes01.etfuturum.entities.ai.SwimmingMoveHelper;
 import ganymedes01.etfuturum.lib.Reference;
 import ganymedes01.etfuturum.vibration.VibrationEvent;
 import ganymedes01.etfuturum.vibration.VibrationManager;
+import ganymedes01.etfuturum.world.overworld.biome.OverworldBiome;
+import ganymedes01.etfuturum.world.overworld.biome.OverworldBiome.Climate;
 import net.minecraft.block.Block;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityAgeable;
@@ -368,6 +370,9 @@ public class EntityFrog extends EntityAnimal implements EntityAILongJump.Jumper 
 
 		private static Variant getForBiome(World world, int x, int z) {
 			BiomeGenBase biome = world.getBiomeGenForCoords(x, z);
+			if (biome instanceof OverworldBiome own) {
+				return own.getFrogClimate() == Climate.COLD ? COLD : own.getFrogClimate() == Climate.WARM ? WARM : TEMPERATE;
+			}
 			if (world.provider instanceof WorldProviderEnd || biome.getEnableSnow() || biome.temperature < COLD_TEMPERATURE) {
 				return COLD;
 			}

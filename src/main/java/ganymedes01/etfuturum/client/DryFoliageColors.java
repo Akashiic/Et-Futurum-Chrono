@@ -12,6 +12,7 @@ import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraftforge.common.BiomeDictionary;
 
 import java.io.IOException;
+import ganymedes01.etfuturum.world.overworld.biome.OverworldBiome;
 
 /**
  * The colors of dead leaves in different biomes.
@@ -58,6 +59,9 @@ public class DryFoliageColors implements IResourceManagerReloadListener {
 	}
 
 	private static int getBiomeColor(BiomeGenBase biome) {
+		if (biome instanceof OverworldBiome own && own.hasDryFoliageColor()) {
+			return own.getDryFoliageColor();
+		}
 		if (biome == BiomeGenBase.roofedForest || BiomeDictionary.isBiomeOfType(biome, BiomeDictionary.Type.SWAMP)) {
 			return DARK_FOREST;
 		}

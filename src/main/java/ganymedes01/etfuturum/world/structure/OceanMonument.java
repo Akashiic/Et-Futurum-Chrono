@@ -6,6 +6,8 @@ import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.configuration.configs.ConfigBlocksItems;
 import ganymedes01.etfuturum.core.utils.helpers.BlockPos;
 import ganymedes01.etfuturum.entities.EntityElderGuardian;
+import ganymedes01.etfuturum.world.overworld.biome.OverworldBiome;
+import ganymedes01.etfuturum.world.overworld.biome.OverworldBiomeManager;
 import it.unimi.dsi.fastutil.longs.Long2IntMap;
 import it.unimi.dsi.fastutil.longs.Long2IntOpenHashMap;
 import it.unimi.dsi.fastutil.longs.LongArrayList;
@@ -24,6 +26,7 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
@@ -255,10 +258,27 @@ public class OceanMonument {
 		return new ChunkCoordIntPair(x, z);
 	}
 
+	private static boolean isDeepOcean(BiomeGenBase biome) {
+		return biome == BiomeGenBase.deepOcean || biome instanceof OverworldBiome own && own.name.startsWith("deep_") && own.name.endsWith("_ocean");
+	}
+
+	private static List<BiomeGenBase> getValidBiomes() {
+		if (OverworldBiomeManager.getNewBiomes().isEmpty()) {
+			return validBiomes;
+		}
+		List<BiomeGenBase> biomes = new ArrayList<>(validBiomes);
+		for (OverworldBiome biome : OverworldBiomeManager.getNewBiomes()) {
+			if (biome.name.endsWith("_ocean")) {
+				biomes.add(biome);
+			}
+		}
+		return biomes;
+	}
+
 	private static boolean hasValidBiomes(World world, ChunkCoordIntPair chunk) {
 		int x = chunk.chunkXPos * 16 + 8;
 		int z = chunk.chunkZPos * 16 + 8;
-		return world.getWorldChunkManager().getBiomeGenAt(x, z) == BiomeGenBase.deepOcean && world.getWorldChunkManager().areBiomesViable(x, z, 29, validBiomes);
+		return isDeepOcean(world.getWorldChunkManager().getBiomeGenAt(x, z)) && world.getWorldChunkManager().areBiomesViable(x, z, 29, getValidBiomes());
 	}
 
 	/**

@@ -7,6 +7,8 @@ import ganymedes01.etfuturum.ModItems;
 import ganymedes01.etfuturum.configuration.configs.ConfigEntities;
 import ganymedes01.etfuturum.network.AnimalVariantMessage;
 import ganymedes01.etfuturum.storage.AnimalVariant;
+import ganymedes01.etfuturum.world.overworld.biome.OverworldBiome;
+import ganymedes01.etfuturum.world.overworld.biome.OverworldBiome.Climate;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityAgeable;
 import net.minecraft.entity.passive.EntityChicken;
@@ -127,6 +129,9 @@ public class AnimalVariantEvents {
 		if (animal instanceof EntityWolf) {
 			return getWolfForBiome(biome);
 		}
+		if (biome instanceof OverworldBiome own) {
+			return own.getAnimalClimate() == Climate.COLD ? AnimalVariant.COLD : own.getAnimalClimate() == Climate.WARM ? AnimalVariant.WARM : AnimalVariant.DEFAULT;
+		}
 		if (world.provider instanceof WorldProviderEnd || biome.getEnableSnow() || biome.temperature <= COLD_TEMPERATURE) {
 			return AnimalVariant.COLD;
 		}
@@ -134,6 +139,9 @@ public class AnimalVariantEvents {
 	}
 
 	private static String getWolfForBiome(BiomeGenBase biome) {
+		if (biome instanceof OverworldBiome own) {
+			return own.name.equals("grove") ? AnimalVariant.SNOWY : own.name.equals("bamboo_jungle") ? AnimalVariant.RUSTY : AnimalVariant.DEFAULT;
+		}
 		if (biome == BiomeGenBase.megaTaiga || biome == BiomeGenBase.megaTaigaHills) {
 			return AnimalVariant.BLACK;
 		}

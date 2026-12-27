@@ -6,6 +6,7 @@ import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.configuration.configs.ConfigEntities;
 import ganymedes01.etfuturum.entities.EntityPanda;
 import ganymedes01.etfuturum.entities.EntityPolarBear;
+import ganymedes01.etfuturum.world.overworld.biome.OverworldBiome;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.IEntityLivingData;
 import net.minecraft.init.Blocks;
@@ -53,7 +54,7 @@ public class GroupSpawner implements IWorldGenerator {
 					spawnGroup(world, random, x, z, bearX, bearZ, EntityPolarBear::new);
 				}
 			}
-		} else if (ConfigEntities.enablePandas && ModBlocks.BAMBOO.isEnabled() && BiomeDictionary.isBiomeOfType(biome, Type.JUNGLE) && random.nextFloat() < PANDA_CHANCE) {
+		} else if (ConfigEntities.enablePandas && ModBlocks.BAMBOO.isEnabled() && !(biome instanceof OverworldBiome) && BiomeDictionary.isBiomeOfType(biome, Type.JUNGLE) && random.nextFloat() < PANDA_CHANCE) {
 			//The more bamboo there is, the more likely one of these positions has some
 			for (int i = 0; i < BAMBOO_SAMPLES; i++) {
 				int bambooX = x + random.nextInt(16);

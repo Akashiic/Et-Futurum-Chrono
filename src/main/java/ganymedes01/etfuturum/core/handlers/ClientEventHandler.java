@@ -19,6 +19,7 @@ import ganymedes01.etfuturum.client.EndFlashState;
 import ganymedes01.etfuturum.client.NetherAmbience;
 import ganymedes01.etfuturum.client.NetherFog;
 import ganymedes01.etfuturum.client.OpenGLHelper;
+import ganymedes01.etfuturum.client.OverworldFog;
 import ganymedes01.etfuturum.client.SpawnChunkProgress;
 import ganymedes01.etfuturum.client.loading.LoadingScreenHooks;
 import ganymedes01.etfuturum.client.loading.LoadingScreenStateTracker;
@@ -217,6 +218,9 @@ public class ClientEventHandler {
 		underwaterAmbience.tick(mc, player);
 
 		NetherFog.INSTANCE.tick(world, mc.renderViewEntity);
+		if (ConfigWorld.enableNewOverworldBiomes) {
+			OverworldFog.INSTANCE.tick(world, mc.renderViewEntity);
+		}
 		boolean inNether = NetherAmbience.isNether(world);
 		if (inNether && ConfigWorld.netherParticles) {
 			netherParticles.tick(mc, world, mc.renderViewEntity);
