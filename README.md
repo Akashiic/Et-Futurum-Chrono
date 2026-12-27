@@ -129,6 +129,7 @@ From the axolotl to the Warden, with their own behavior, sounds and animations.
 ## 🎮 Screens and off hand
 
 The menus and inventories of 26.4.1, with a recipe book that fills the grid for you, and a second hand to hold your shield.
+Hands and held items sit and move in first person as in 26.4.1.
 
 <table>
   <tr>
@@ -220,6 +221,8 @@ The textures of the blocks added by this fork come from the same download, and a
 
 Almost everything can be turned off, one option at a time, in `config/etfuturum/`. The server and the players need the same
 configuration. If the mod Backhand is installed, the off hand of this mod turns itself off.
+`enableModernFirstPersonHand` in `functions.cfg` turns off the first-person hand of 26.4.1, and `replaceAetherHand` in
+`modcompat.cfg` gives the drawing of the hand back to the Aether.
 
 ## 🤝 Contributing
 

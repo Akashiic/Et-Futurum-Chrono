@@ -45,6 +45,15 @@ final class PortalRide {
 		source = riders.get(0).worldObj;
 	}
 
+	/**
+	 * For riders that are already where their mount is.
+	 */
+	static void addArrived(Entity mount, List<Entity> riders) {
+		PortalRide ride = new PortalRide(mount, mount, mount.dimension, riders);
+		ride.hasFollowed = true;
+		add(ride);
+	}
+
 	static void add(PortalRide ride) {
 		RIDES.add(ride);
 	}
@@ -57,10 +66,11 @@ final class PortalRide {
 	 * @return The riders, the one in front is the first
 	 */
 	static List<Entity> dismountAll(Entity mount) {
+		return ConfigMechanics.portalsTakeRiders ? dismount(mount) : new ArrayList<>();
+	}
+
+	static List<Entity> dismount(Entity mount) {
 		List<Entity> riders = new ArrayList<>();
-		if (!ConfigMechanics.portalsTakeRiders) {
-			return riders;
-		}
 		if (mount.riddenByEntity != null) {
 			riders.add(mount.riddenByEntity);
 		}

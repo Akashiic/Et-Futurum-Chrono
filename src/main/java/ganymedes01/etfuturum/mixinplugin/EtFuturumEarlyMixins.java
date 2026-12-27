@@ -595,6 +595,13 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 				mixins.add("dragon.client.MixinModelDragon");
 			}
 		}
+		if (ConfigMechanics.enableDragonFight) {
+			mixins.add("dragon.MixinEntityDragon_Blocks");
+			mixins.add("dragon.MixinEntityEnderCrystal");
+		}
+		if (ConfigMechanics.showCreditsOnce) {
+			mixins.add("endportal.MixinEntityPlayerMP");
+		}
 
 		if (side == MixinEnvironment.Side.CLIENT) {
 			if (ConfigMixins.dustUnderFallingBlocks) {
@@ -634,6 +641,13 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 
 			mixins.add("itemoverlay.client.MixinRenderItem");
 
+			mixins.add("hand.client.MixinItemRenderer_Arm");
+			if (ConfigFunctions.enableModernFirstPersonHand) {
+				mixins.add("hand.client.MixinItemRenderer");
+				mixins.add("hand.client.MixinPlayerControllerMP");
+				mixins.add("hand.client.MixinRenderFish");
+			}
+
 			if (ConfigBlocksItems.enableShield || ConfigBlocksItems.enableBundles) {
 				mixins.add("itemuse.client.MixinItemRenderer");
 			}
@@ -648,6 +662,11 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			if (ConfigFunctions.enableModernSneakingLook) {
 				mixins.add("sneakpose.client.MixinModelBiped");
 				mixins.add("sneakpose.client.MixinRenderPlayer");
+			}
+
+			if (ConfigFunctions.enableModernHeldItemPose) {
+				mixins.add("itempose.client.MixinRenderBiped");
+				mixins.add("itempose.client.MixinRenderPlayer");
 			}
 
 			if (ConfigFunctions.enableModernPlayerTurning) {
@@ -710,6 +729,10 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 
 			if (ConfigFunctions.enableFallingLeaves) {
 				mixins.add("fallingleaves.client.MixinBlockLeaves");
+			}
+
+			if (ConfigFunctions.enableSavedHotbars) {
+				mixins.add("savedhotbars.client.MixinKeyBinding");
 			}
 
 			if (ConfigFunctions.enableModernGuis) {

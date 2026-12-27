@@ -731,6 +731,7 @@ public class EtFuturum {
 		DimensionProviderEFRNether.loadComplete();
 		NetherSpawnLists.loadComplete();
 		ModRecipes.loadComplete();
+		proxy.loadComplete();
 
 		if (ConfigExperiments.endDimensionProvider) {
 			DimensionProviderEFREnd.init(); // Come back to
@@ -1397,6 +1398,9 @@ public class EtFuturum {
 		}
 		if (ConfigEnchantsPotions.enableSoulSpeed) {
 			config.addModernSoundEvents("particle.soul_escape");
+		}
+		if (ModBlocks.END_GATEWAY.isEnabled()) {
+			config.addModernSoundEvents("block.end_gateway.spawn");
 		}
 		if (ConfigEnchantsPotions.enableTrialEffects) {
 			config.addModernSoundEvents("entity.breeze.wind_burst");

@@ -8,6 +8,7 @@ import ganymedes01.etfuturum.configuration.configs.ConfigBlocksItems;
 import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
 import ganymedes01.etfuturum.entities.dragon.DragonBrain;
 import ganymedes01.etfuturum.storage.EtFuturumPlayer;
+import ganymedes01.etfuturum.world.end.fight.EndDragonFight;
 import ganymedes01.etfuturum.world.end.gen.WorldGenEndGateway;
 import net.minecraft.entity.IEntityOwnable;
 import net.minecraft.entity.boss.EntityDragon;
@@ -95,7 +96,8 @@ public final class EntityEventHandler {
 
 	@SubscribeEvent
 	public void onDragonDeath(LivingDeathEvent event) {
-		if (ModBlocks.END_GATEWAY.isEnabled() && event.entity instanceof EntityDragon && !event.entity.worldObj.isRemote && event.entity.worldObj.provider instanceof WorldProviderEnd) {
+		if (ModBlocks.END_GATEWAY.isEnabled() && event.entity instanceof EntityDragon && !event.entity.worldObj.isRemote && event.entity.worldObj.provider instanceof WorldProviderEnd
+				&& !EndDragonFight.isActive(event.entity.worldObj)) {
 			WorldGenEndGateway.generateNextInRing(event.entity.worldObj);
 		}
 	}

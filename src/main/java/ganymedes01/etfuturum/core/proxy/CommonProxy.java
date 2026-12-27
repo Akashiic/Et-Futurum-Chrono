@@ -241,6 +241,7 @@ import ganymedes01.etfuturum.world.SurvivalSources;
 import ganymedes01.etfuturum.world.WardenSummoner;
 import ganymedes01.etfuturum.world.nether.spawn.NetherSpawnHandler;
 import ganymedes01.etfuturum.world.nether.spawn.NetherSpawnLists;
+import ganymedes01.etfuturum.world.end.fight.EndFightHandler;
 import ganymedes01.etfuturum.world.portal.PortalEventHandler;
 import net.minecraft.entity.EnumCreatureType;
 import net.minecraft.entity.monster.EntitySkeleton;
@@ -372,6 +373,7 @@ public class CommonProxy implements IGuiHandler {
 		MinecraftForge.EVENT_BUS.register(VillagerEventHandler.INSTANCE);
 		MinecraftForge.EVENT_BUS.register(PortalEventHandler.INSTANCE);
 		FMLCommonHandler.instance().bus().register(PortalEventHandler.INSTANCE);
+		FMLCommonHandler.instance().bus().register(EndFightHandler.INSTANCE);
 		MinecraftForge.EVENT_BUS.register(RaidEventHandler.INSTANCE);
 		FMLCommonHandler.instance().bus().register(RaidEventHandler.INSTANCE);
 		if (ConfigEntities.enableDragonFireball) {
@@ -1004,5 +1006,11 @@ public class CommonProxy implements IGuiHandler {
 	}
 
 	public void registerRenderers() {
+	}
+
+	/**
+	 * When other mods are ready too.
+	 */
+	public void loadComplete() {
 	}
 }

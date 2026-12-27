@@ -2,6 +2,9 @@ package ganymedes01.etfuturum.client.offhand;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
+import ganymedes01.etfuturum.client.hand.Gloves;
+import ganymedes01.etfuturum.client.hand.HandMirror;
+import ganymedes01.etfuturum.client.hand.MapBackground;
 import ganymedes01.etfuturum.mixins.early.offhand.client.ItemRendererAccessor;
 import ganymedes01.etfuturum.offhand.Offhand;
 import net.minecraft.client.Minecraft;
@@ -49,12 +52,12 @@ final class OffhandMapRenderer {
 		if (!player.isInvisible()) {
 			GL11.glPushMatrix();
 			if (offhand) {
-				OffhandRenderer.mirror();
+				HandMirror.mirror();
 			}
 			GL11.glRotatef(10, 0, 0, 1);
 			renderArm(mc, player, height, swing);
 			GL11.glPopMatrix();
-			OffhandRenderer.stopMirroring();
+			HandMirror.setMirrored(false);
 		}
 		renderMap(mc, player, accessor.etfuturum$getItemToRender(), side, height, swing);
 		GL11.glDisable(GL12.GL_RESCALE_NORMAL);
@@ -98,7 +101,9 @@ final class OffhandMapRenderer {
 		GL11.glRotatef(200, 1, 0, 0);
 		GL11.glRotatef(-135, 0, 1, 0);
 		GL11.glTranslatef(5.6F, 0, 0);
-		((RenderPlayer) RenderManager.instance.getEntityRenderObject(player)).renderFirstPersonArm(player);
+		RenderPlayer renderPlayer = (RenderPlayer) RenderManager.instance.getEntityRenderObject(player);
+		renderPlayer.renderFirstPersonArm(player);
+		Gloves.draw(renderPlayer, player);
 	}
 
 	private static void renderMap(Minecraft mc, EntityClientPlayerMP player, ItemStack stack, float side, float height, float swing) {
@@ -115,7 +120,7 @@ final class OffhandMapRenderer {
 		GL11.glTranslatef(-0.5F, -0.5F, 0);
 		GL11.glScalef(1F / MAP_SIZE, 1F / MAP_SIZE, 1F / MAP_SIZE);
 		GL11.glColor4f(1, 1, 1, 1);
-		mc.getTextureManager().bindTexture(BACKGROUND);
+		mc.getTextureManager().bindTexture(MapBackground.get(stack, BACKGROUND));
 		Tessellator tessellator = Tessellator.instance;
 		GL11.glNormal3f(0, 0, -1);
 		tessellator.startDrawingQuads();

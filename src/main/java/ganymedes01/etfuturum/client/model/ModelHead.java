@@ -8,19 +8,19 @@ public class ModelHead extends ModelBase {
 	private final ModelRenderer head;
 	private final ModelRenderer overlay;
 
-	public ModelHead() {
-		this(32);
-	}
-
-	public ModelHead(int height) {
+	/**
+	 * @param hasOverlay if there is a second layer, as on players and zombies
+	 */
+	public ModelHead(int height, boolean hasOverlay) {
 		textureWidth = 64;
 		textureHeight = height;
 		head = new ModelRenderer(this, 0, 0);
 		overlay = new ModelRenderer(this, 32, 0);
 		head.addBox(-4.0F, -8.0F, -4.0F, 8, 8, 8, 0.0F);
 		head.setRotationPoint(0.0F, 0.0F, 0.0F);
-		overlay.addBox(-4.0F, -8.0F, -4.0F, 8, 8, 8, 0.5F);
+		overlay.addBox(-4.0F, -8.0F, -4.0F, 8, 8, 8, 0.25F);
 		overlay.setRotationPoint(0.0F, 0.0F, 0.0F);
+		overlay.showModel = hasOverlay;
 	}
 
 	public void render(float rotationY) {
