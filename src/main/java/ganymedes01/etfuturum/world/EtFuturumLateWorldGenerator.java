@@ -3,6 +3,7 @@ package ganymedes01.etfuturum.world;
 import com.google.common.collect.Maps;
 import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.api.DeepslateOreRegistry;
+import ganymedes01.etfuturum.api.OverworldAPI;
 import ganymedes01.etfuturum.api.mappings.RegistryMapping;
 import ganymedes01.etfuturum.configuration.configs.ConfigTweaks;
 import ganymedes01.etfuturum.configuration.configs.ConfigWorld;
@@ -44,6 +45,7 @@ public class EtFuturumLateWorldGenerator extends EtFuturumWorldGenerator {
 	@Override
 	public void generate(Random rand, int chunkX, int chunkZ, World world, IChunkProvider chunkGenerator, IChunkProvider chunkProvider) {
 		Chunk chunk = null;
+		boolean undergroundIsGenerated = OverworldAPI.isGenerated(world);
 		//Used to check if we're generating in a flat world
 		if (doesChunkSupportLayerDeepslate(chunkGenerator, world.provider.dimensionId)) {
 			//Turn off recording here so the world gen isn't an infinite recursion loop of constantly checking the same blocks
@@ -76,8 +78,11 @@ public class EtFuturumLateWorldGenerator extends EtFuturumWorldGenerator {
 				}
 			}
 
-			chunk = world.getChunkFromChunkCoords(chunkX, chunkZ);
-			doDeepslateGen(chunk);
+			//Another generator puts it where it belongs, only the ores in it still have to be replaced (above)
+			if (!undergroundIsGenerated) {
+				chunk = world.getChunkFromChunkCoords(chunkX, chunkZ);
+				doDeepslateGen(chunk);
+			}
 
 			stopRecording = false;
 		}
@@ -90,13 +95,13 @@ public class EtFuturumLateWorldGenerator extends EtFuturumWorldGenerator {
 		}
 
 		if (world.getWorldInfo().getTerrainType() != WorldType.FLAT || world.getWorldInfo().getGeneratorOptions().contains("decoration") && world.provider instanceof WorldProviderSurface) {
-			if (ModBlocks.DEEPSLATE.isEnabled() && ConfigWorld.deepslateGenerationMode == 1) {
+			if (ModBlocks.DEEPSLATE.isEnabled() && ConfigWorld.deepslateGenerationMode == 1 && !undergroundIsGenerated) {
 				generateOre(deepslateBlobGen, world, rand, chunkX, chunkZ, 1, 6, ConfigWorld.deepslateMaxY);
 			}
-			if (ModBlocks.TUFF.isEnabled()) {
+			if (ModBlocks.TUFF.isEnabled() && !undergroundIsGenerated) {
 				generateOre(tuffGen, world, rand, chunkX, chunkZ, 1, 6, ConfigWorld.deepslateMaxY);
 			}
-			if (ModBlocks.STONE.isEnabled() && ConfigWorld.maxStonesPerCluster > 0) {
+			if (ModBlocks.STONE.isEnabled() && ConfigWorld.maxStonesPerCluster > 0 && !OverworldAPI.hasOres(world)) {
 				for (WorldGenMinable stoneGenerator : stoneGen) {
 					for (int i = 0; i < 10; i++) {
 						generateOre(stoneGenerator, world, rand, chunkX, chunkZ, 1, 0, 80);
