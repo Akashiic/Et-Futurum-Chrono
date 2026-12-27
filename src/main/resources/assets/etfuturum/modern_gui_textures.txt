@@ -15,8 +15,6 @@ gui/container/beacon += gui/container/beacon crop=230,219 at=0,0
 gui/container/brewing_stand += gui/container/brewing_stand crop=176,166 at=0,0
 gui/container/enchanting_table += gui/container/enchanting_table crop=176,166 at=0,0
 gui/container/horse += gui/container/horse crop=176,166 at=0,0
-gui/container/inventory += gui/container/inventory crop=176,166 at=0,0
-gui/container/creative_inventory/tab_inventory = gui/container/creative_inventory/tab_inventory
 gui/book += gui/book crop=192,192 at=0,0
 
 gui/icons += gui/sprites/hud/armor_empty at=16,9 + gui/sprites/hud/armor_half at=25,9 + gui/sprites/hud/armor_full at=34,9
@@ -26,7 +24,10 @@ gui/widgets += gui/sprites/widget/button_disabled at=0,46 + gui/sprites/widget/b
 gui/widgets += gui/sprites/widget/button nine_slice=20,20,3 at=0,106 + gui/sprites/icon/language over=2,108
 gui/widgets += gui/sprites/widget/button_highlighted nine_slice=20,20,3 at=0,126 + gui/sprites/icon/language over=2,128
 
-# These keep their old textures, because other mods can use them with the layout of 1.7.10. The files of the panorama are not in the jar
+# These keep their old textures, because other mods and resource packs can use them with the layout of 1.7.10. The files of the panorama are not
+# in the jar
+gui/modern/inventory = gui/container/inventory
+gui/modern/creative_inventory = gui/container/creative_inventory/tab_inventory
 gui/modern/title = gui/title/minecraft
 gui/modern/edition = gui/title/edition
 gui/modern/panorama_0 = gui/title/background/panorama_0

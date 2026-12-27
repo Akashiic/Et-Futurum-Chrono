@@ -93,6 +93,7 @@ public final class RecipeBookGui {
 
 	private int left;
 	private int top;
+	private int windowLeft;
 	private boolean isNarrow;
 	private GuiTextField search;
 	private RecipeCategory tab = RecipeCategory.ALL;
@@ -161,10 +162,14 @@ public final class RecipeBookGui {
 	}
 
 	/**
-	 * Whether this part of the screen is taken by the book.
+	 * Whether this part of the screen is taken by the book or by the window that it moved to the right.
 	 */
 	public boolean intersects(int x, int y, int width, int height) {
-		return isOpen() && x < left + WIDTH && x + width > left + TAB_X && y < top + HEIGHT && y + height > top;
+		if (!isOpen()) {
+			return false;
+		}
+		int right = isNarrow ? left + WIDTH : windowLeft + window.etfuturum$getXSize();
+		return x < right && x + width > left + TAB_X && y < top + HEIGHT && y + height > top;
 	}
 
 	private void init(List<GuiButton> buttons) {
@@ -183,11 +188,24 @@ public final class RecipeBookGui {
 			int xSize = window.etfuturum$getXSize();
 			int newLeft = 177 + (gui.width - xSize - 200) / 2;
 			window.etfuturum$setGuiLeft(newLeft);
+			windowLeft = newLeft;
 			for (GuiButton button : buttons) {
-				if (button.xPosition + button.width > oldLeft - BUTTON_DISTANCE && button.xPosition < oldLeft + xSize + BUTTON_DISTANCE) {
+				int beforeBook = button.xPosition - oldLeft + left + TAB_X;
+				if (button.xPosition + button.width <= oldLeft && beforeBook >= 0) {
+					button.xPosition = button.xPosition < oldLeft - BUTTON_DISTANCE ? button.xPosition : beforeBook;
+				} else if (button.xPosition + button.width > oldLeft - BUTTON_DISTANCE && button.xPosition < oldLeft + xSize + BUTTON_DISTANCE) {
 					button.xPosition += newLeft - oldLeft;
 				}
 			}
+		}
+	}
+
+	/**
+	 * NEI puts the inventory in the middle of the screen before it is drawn.
+	 */
+	public void keepWindowInPlace() {
+		if (isOpen() && !isNarrow) {
+			window.etfuturum$setGuiLeft(windowLeft);
 		}
 	}
 

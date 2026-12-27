@@ -24,6 +24,9 @@ public final class ModernGuis implements IResourceManagerReloadListener {
 
 	public static final ModernGuis INSTANCE = new ModernGuis();
 
+	public static final ResourceLocation INVENTORY = new ResourceLocation("textures/gui/modern/inventory.png");
+	public static final ResourceLocation CREATIVE_INVENTORY = new ResourceLocation("textures/gui/modern/creative_inventory.png");
+
 	/** When the window of a new achievement was last on the screen. */
 	public static long achievementTime;
 

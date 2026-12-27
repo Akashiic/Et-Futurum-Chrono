@@ -2,6 +2,7 @@ package ganymedes01.etfuturum.compat;
 
 import codechicken.nei.api.API;
 import codechicken.nei.api.IConfigureNEI;
+import codechicken.nei.guihook.GuiContainerManager;
 import codechicken.nei.recipe.FurnaceRecipeHandler;
 import codechicken.nei.recipe.GuiCraftingRecipe;
 import codechicken.nei.recipe.GuiUsageRecipe;
@@ -71,7 +72,9 @@ public class NEIEtFuturumConfig implements IConfigureNEI {
 		}
 
 		if (ConfigFunctions.enableModernGuis) {
-			API.registerNEIGuiHandler(new ModernGuiHandler());
+			ModernGuiHandler handler = new ModernGuiHandler();
+			API.registerNEIGuiHandler(handler);
+			GuiContainerManager.addDrawHandler(handler);
 		}
 
 		if (ModBlocks.BANNER.isEnabled()) {
