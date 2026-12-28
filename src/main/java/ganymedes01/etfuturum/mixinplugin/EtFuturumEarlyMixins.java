@@ -193,6 +193,8 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("vibrations.MixinVehicle");
 		}
 
+		mixins.add("effectmotion.MixinEntityLivingBase");
+
 		if (ConfigMixins.enableElytra) {
 			mixins.add("backlytra.MixinEntityPlayer");
 			mixins.add("backlytra.MixinEntityLivingBase");
@@ -307,6 +309,8 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("entityphysics.MixinEntityXPOrb");
 			mixins.add("entityphysics.MixinEntityItem");
 			mixins.add("entityphysics.MixinEntityTNTPrimed");
+			mixins.add("entityphysics.MixinEntityMinecart");
+			mixins.add("entityphysics.MixinEntityMinecartFurnace");
 			mixins.add("entityphysics.MixinBlockSoulSand");
 		}
 

@@ -105,6 +105,7 @@ import ganymedes01.etfuturum.lib.Reference;
 import ganymedes01.etfuturum.network.AttackYawMessage;
 import ganymedes01.etfuturum.network.BlackHeartParticlesMessage;
 import ganymedes01.etfuturum.offhand.OtherHand;
+import ganymedes01.etfuturum.potion.EffectMotion;
 import ganymedes01.etfuturum.potion.ModPotions;
 import ganymedes01.etfuturum.recipes.ModRecipes;
 import ganymedes01.etfuturum.spectator.SpectatorMode;
@@ -2232,6 +2233,10 @@ public class ServerEventHandler {
 					EtFuturum.networkWrapper.sendTo(new AttackYawMessage(e.player.attackedAtYaw), (EntityPlayerMP) e.player);
 					lastAttackedAtYaw.get(e.player).setValue(e.player.attackedAtYaw);
 				}
+			}
+			if (e.player instanceof EntityPlayerMP floating && EffectMotion.isLevitating(floating)) {
+				//Otherwise servers that don't allow flying kick them
+				floating.playerNetServerHandler.floatingTickCount = 0;
 			}
 			if (ConfigMixins.enableElytra) {
 				boolean isElytraFlying = ((IElytraPlayer) e.player).etfu$isElytraFlying();
