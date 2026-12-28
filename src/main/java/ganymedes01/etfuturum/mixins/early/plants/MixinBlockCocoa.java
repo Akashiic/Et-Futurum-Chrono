@@ -8,7 +8,7 @@ import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
-@Mixin(BlockCocoa.class)
+@Mixin(value = BlockCocoa.class, priority = 1100) //After AppleCore, which replaces updateTick
 public class MixinBlockCocoa {
 
 	/**
