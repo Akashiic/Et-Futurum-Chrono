@@ -134,6 +134,22 @@ public final class WalkingPathFinder {
 	}
 
 	/**
+	 * @return If every mob can stand there, without anything nearby that it wouldn't like
+	 */
+	public static boolean isSafeGround(World world, int x, int y, int z) {
+		WalkingPathFinder finder = INSTANCE;
+		finder.world = world;
+		finder.minY = CompatBelowCore.getMinY(world);
+		finder.blockTypes.clear();
+		try {
+			return finder.getPlaceType(x, y, z) == GroundType.WALKABLE;
+		} finally {
+			finder.world = null;
+			finder.chunk = null;
+		}
+	}
+
+	/**
 	 * @return If something that wasn't there when the path was made is in the way soon
 	 */
 	public static boolean isBlocked(PathEntity path, EntityLiving mob, boolean canOpenDoors) {
