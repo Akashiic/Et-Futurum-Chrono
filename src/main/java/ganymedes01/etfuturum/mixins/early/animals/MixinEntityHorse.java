@@ -58,6 +58,14 @@ public abstract class MixinEntityHorse extends EntityAnimal {
 	}
 
 	/**
+	 * They only walked up whole blocks with a rider.
+	 */
+	@ModifyConstant(method = "moveEntityWithHeading", constant = @Constant(floatValue = 0.5F, ordinal = 2))
+	private float stepHigher(float height) {
+		return etfuturum$isModern() ? 1 : height;
+	}
+
+	/**
 	 * Bread isn't food for horses anymore.
 	 */
 	@ModifyExpressionValue(method = "interact", at = @At(value = "FIELD", target = "Lnet/minecraft/init/Items;bread:Lnet/minecraft/item/Item;"))
