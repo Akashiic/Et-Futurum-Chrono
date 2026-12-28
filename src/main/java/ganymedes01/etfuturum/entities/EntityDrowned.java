@@ -106,11 +106,11 @@ public class EntityDrowned extends EntityZombie implements IRangedAttackMob, ITr
 				return !(getAITarget() instanceof EntityDrowned) && super.shouldExecute();
 			}
 		});
-		addTarget(2, EntityPlayer.class, 10, true, this::isRightTarget);
-		addTarget(3, EntityVillager.class, 10, false, target -> true);
-		addTarget(3, EntityIronGolem.class, 10, true, target -> true);
-		addTarget(3, EntityAxolotl.class, 10, true, target -> true);
-		addTarget(5, EntityTurtle.class, 10, true, target -> ((EntityTurtle) target).isChild() && !target.isInWater());
+		addTarget(2, EntityPlayer.class, 3, true, this::isRightTarget);
+		addTarget(3, EntityVillager.class, 3, false, target -> true);
+		addTarget(3, EntityIronGolem.class, 3, true, target -> true);
+		addTarget(3, EntityAxolotl.class, 3, true, target -> true);
+		addTarget(5, EntityTurtle.class, 3, true, target -> ((EntityTurtle) target).isChild() && !target.isInWater());
 	}
 
 	/**

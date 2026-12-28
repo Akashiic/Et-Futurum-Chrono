@@ -96,7 +96,7 @@ public final class SilverfishTasks {
 	 */
 	private static class HideInStone extends EntityAIWander {
 
-		private static final int CHANCE = 10;
+		private static final int CHANCE = 3;
 
 		private final EntitySilverfish silverfish;
 		private boolean isHiding;

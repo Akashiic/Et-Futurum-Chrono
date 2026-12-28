@@ -55,6 +55,7 @@ public class ConfigEntities extends ConfigBase {
 	public static boolean enableModernBatSpawns;
 	public static boolean enableWaterAvoidingMobs;
 	public static boolean enableModernIdling;
+	public static boolean enableModernLooting;
 	public static boolean enableModernMeleeAttacks;
 	public static boolean enableModernSight;
 	public static boolean enableModernLocalDifficulty;
@@ -270,7 +271,8 @@ public class ConfigEntities extends ConfigBase {
 		enableModernSnowGolems = getBoolean("enableModernSnowGolems", catMisc, true, "Snow golems leave snow in all biomes where they don't melt, but not if the game rule mobGriefing is off. Those of other mods don't change.\nModified Classes: net.minecraft.entity.monster.EntitySnowman");
 		enableModernBatSpawns = getBoolean("enableModernBatSpawns", catMisc, true, "Bats spawn in dark caves at any height, also above sea level, but only on stone, granite, diorite, andesite, tuff and deepslate.\nModified Classes: net.minecraft.entity.passive.EntityBat");
 		enableWaterAvoidingMobs = getBoolean("enableWaterAvoidingMobs", catMisc, true, "Mobs that walk around without a goal stay on land. Those of other mods don't change.\nModified Classes: net.minecraft.entity.ai.EntityAIWander");
-		enableModernIdling = getBoolean("enableModernIdling", catMisc, true, "Mobs without a goal walk around three times as often as in 1.7.10, and look around more. Those of other mods don't change.\nModified Classes: net.minecraft.entity.ai.EntityAIWander net.minecraft.entity.ai.EntityAIWatchClosest net.minecraft.entity.ai.EntityAILookIdle");
+		enableModernIdling = getBoolean("enableModernIdling", catMisc, true, "Mobs without a goal walk around three times as often as in 1.7.10, and look around more. Sheep eat grass three times as often. Those of other mods don't change.\nModified Classes: net.minecraft.entity.ai.EntityAIWander net.minecraft.entity.ai.EntityAIWatchClosest net.minecraft.entity.ai.EntityAILookIdle net.minecraft.entity.ai.EntityAIEatGrass net.minecraft.entity.ai.EntityAILookAtVillager");
+		enableModernLooting = getBoolean("enableModernLooting", catMisc, true, "Looting gives more chicken and spider eyes and makes rare drops, like wither skeleton skulls, more likely. Zombie horses always drop rotten flesh. Mobs of other mods don't change.\nModified Classes: net.minecraft.entity.EntityLivingBase net.minecraft.entity.monster.EntityBlaze net.minecraft.entity.monster.EntitySkeleton net.minecraft.entity.monster.EntitySpider net.minecraft.entity.passive.EntityChicken net.minecraft.entity.passive.EntityHorse");
 		enableModernVillagers = getBoolean("enableModernVillagers", catMisc, true, "Villagers and zombie villagers look like in newer versions, with clothes for their biome and profession. Those with a profession of another mod keep their look. Only for their looks.");
 		enableSquidInk = getBoolean("enableSquidInk", catMisc, true, "Squids squirt a cloud of black ink when they are attacked.\nModified Classes: net.minecraft.entity.passive.EntitySquid");
 

@@ -65,8 +65,8 @@ public class EntityPolarBear extends EntityAnimal {
 		tasks.addTask(7, new EntityAILookIdle(this));
 		targetTasks.addTask(1, new HurtByTargetTask());
 		targetTasks.addTask(2, new ProtectCubsTask());
-		targetTasks.addTask(3, new EntityAICustomNearestAttackableTarget(this, EntityPlayer.class, 10, true, false, this::isAngryAt));
-		targetTasks.addTask(4, new EntityAICustomNearestAttackableTarget(this, EntityFox.class, 10, true, true, fox -> !isChild()));
+		targetTasks.addTask(3, new EntityAICustomNearestAttackableTarget(this, EntityPlayer.class, 3, true, false, this::isAngryAt));
+		targetTasks.addTask(4, new EntityAICustomNearestAttackableTarget(this, EntityFox.class, 3, true, true, fox -> !isChild()));
 	}
 
 	@Override
@@ -373,7 +373,7 @@ public class EntityPolarBear extends EntityAnimal {
 	private class ProtectCubsTask extends EntityAINearestAttackableTarget {
 
 		private ProtectCubsTask() {
-			super(EntityPolarBear.this, EntityPlayer.class, 20, true, true);
+			super(EntityPolarBear.this, EntityPlayer.class, 7, true, true);
 		}
 
 		@Override

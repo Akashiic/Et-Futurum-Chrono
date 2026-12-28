@@ -52,7 +52,7 @@ public final class ZombieTasks {
 		zombie.targetTasks.addTask(2, new EntityAINearestAttackableTarget(zombie, EntityPlayer.class, 0, true));
 		zombie.targetTasks.addTask(3, new EntityAINearestAttackableTarget(zombie, EntityVillager.class, 0, false));
 		zombie.targetTasks.addTask(3, new EntityAINearestAttackableTarget(zombie, EntityIronGolem.class, 0, true));
-		zombie.targetTasks.addTask(5, new EntityAITargetAround(zombie, EntityTurtle.class, 10, true, target -> ((EntityTurtle) target).isChild() && !target.isInWater()));
+		zombie.targetTasks.addTask(5, new EntityAITargetAround(zombie, EntityTurtle.class, 3, true, target -> ((EntityTurtle) target).isChild() && !target.isInWater()));
 	}
 
 	/**

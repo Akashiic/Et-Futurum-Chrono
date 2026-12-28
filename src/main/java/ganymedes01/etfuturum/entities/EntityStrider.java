@@ -592,7 +592,7 @@ public class EntityStrider extends EntityAnimal {
 	 */
 	private class StrollTask extends EntityAIBase {
 
-		private static final int CHANCE = 60;
+		private static final int CHANCE = 20;
 		private static final int TRIES = 10;
 		private static final int RANGE = 10;
 		private static final int HEIGHT = 7;

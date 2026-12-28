@@ -18,7 +18,7 @@ import net.minecraft.world.World;
 public class EntityTraderLlama extends EntityLlama {
 
 	private static final int DESPAWN_DELAY = 47999;
-	private static final int TARGET_CHANCE = 10;
+	private static final int TARGET_CHANCE = 3;
 
 	private int despawnDelay = DESPAWN_DELAY;
 

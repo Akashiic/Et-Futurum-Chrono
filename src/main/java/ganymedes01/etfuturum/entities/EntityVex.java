@@ -35,7 +35,7 @@ public class EntityVex extends EntityMob {
 
 	/** Tasks are only started every third tick. */
 	private static final int MOVE_CHANCE = 3;
-	private static final int TARGET_CHANCE = 4;
+	private static final int TARGET_CHANCE = 3;
 	private static final int STARVE_INTERVAL = 20;
 	private static final double ACCELERATION = 0.05D;
 	private static final double IDLE_SPEED = 0.25D;

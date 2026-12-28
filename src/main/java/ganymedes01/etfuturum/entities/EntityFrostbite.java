@@ -64,10 +64,10 @@ public class EntityFrostbite extends EntityZombie implements IRangedAttackMob {
 
 		targetTasks.taskEntries.clear();
 		targetTasks.addTask(1, new EntityAIHurtByTarget(this, true));
-		addTarget(2, EntityPlayer.class, 10, true, null);
-		addTarget(3, EntityVillager.class, 10, false, null);
-		addTarget(3, EntityIronGolem.class, 10, true, null);
-		addTarget(5, EntityTurtle.class, 10, true, target -> ((EntityTurtle) target).isChild() && !target.isInWater());
+		addTarget(2, EntityPlayer.class, 3, true, null);
+		addTarget(3, EntityVillager.class, 3, false, null);
+		addTarget(3, EntityIronGolem.class, 3, true, null);
+		addTarget(5, EntityTurtle.class, 3, true, target -> ((EntityTurtle) target).isChild() && !target.isInWater());
 	}
 
 	private void addTarget(int priority, Class<? extends EntityLivingBase> type, int chance, boolean needsSight, IEntitySelector selector) {
