@@ -25,6 +25,8 @@ public class MixinBlock implements IShapedBlock {
 	private IBlockShape etfuturum$outlineShape;
 	@Unique
 	private IBlockShape etfuturum$collisionShape;
+	@Unique
+	private float[][] etfuturum$interactionBoxes;
 
 	@Override
 	public IBlockShape etfuturum$getOutlineShape() {
@@ -46,12 +48,23 @@ public class MixinBlock implements IShapedBlock {
 		etfuturum$collisionShape = shape;
 	}
 
+	@Override
+	public float[][] etfuturum$getInteractionBoxes() {
+		return etfuturum$interactionBoxes;
+	}
+
+	@Override
+	public void etfuturum$setInteractionBoxes(float[][] boxes) {
+		etfuturum$interactionBoxes = boxes;
+	}
+
 	@Inject(method = "collisionRayTrace", at = @At("HEAD"), cancellable = true)
 	private void etfuturum$rayTraceShape(World world, int x, int y, int z, Vec3 start, Vec3 end, CallbackInfoReturnable<MovingObjectPosition> cir) {
 		if (etfuturum$outlineShape != null) {
 			float[][] boxes = etfuturum$outlineShape.getBoxes(world, x, y, z);
 			if (boxes != null) {
-				cir.setReturnValue(BlockShapes.rayTrace(boxes, x, y, z, start, end));
+				MovingObjectPosition hit = BlockShapes.rayTrace(boxes, x, y, z, start, end);
+				cir.setReturnValue(etfuturum$interactionBoxes == null ? hit : BlockShapes.changeSide(hit, etfuturum$interactionBoxes, start, end));
 			}
 		}
 	}

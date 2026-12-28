@@ -18,4 +18,11 @@ public interface IShapedBlock {
 	IBlockShape etfuturum$getCollisionShape();
 
 	void etfuturum$setCollisionShape(IBlockShape shape);
+
+	/**
+	 * @return Boxes that only decide which side of the block is hit if they are hit before its outline, or null. The inside of a cauldron is its top with them.
+	 */
+	float[][] etfuturum$getInteractionBoxes();
+
+	void etfuturum$setInteractionBoxes(float[][] boxes);
 }

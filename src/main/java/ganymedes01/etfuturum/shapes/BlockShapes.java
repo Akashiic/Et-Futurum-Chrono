@@ -16,6 +16,7 @@ import ganymedes01.etfuturum.blocks.BlockMultiface;
 import ganymedes01.etfuturum.blocks.BlockPaleMossCarpet;
 import ganymedes01.etfuturum.blocks.BlockPinkPetals;
 import ganymedes01.etfuturum.blocks.BlockQuadModel;
+import ganymedes01.etfuturum.blocks.BlockScaffolding;
 import ganymedes01.etfuturum.blocks.BlockShelfMushroom;
 import ganymedes01.etfuturum.blocks.BlockStrawBed;
 import ganymedes01.etfuturum.configuration.configs.ConfigMixins;
@@ -239,6 +240,7 @@ public final class BlockShapes {
 	}
 
 	private static void register(Block block, IShapedBlock shaped) {
+		shaped.etfuturum$setInteractionBoxes(getInteractionBoxes(block));
 		IBlockShape both = getSolidShape(block);
 		if (both != null) {
 			shaped.etfuturum$setOutlineShape(both);
@@ -362,7 +364,7 @@ public final class BlockShapes {
 		} else if (block instanceof BlockMultiface) {
 			return BlockShapes::getMultifaceBoxes;
 		} else if (block instanceof BlockComposter) {
-			return fixed(COMPOSTER_COLLISION);
+			return byMeta(BlockShapes::getComposterBoxes);
 		} else if (block instanceof BlockBigDripleaf) {
 			return byMeta(BlockShapes::getBigDripleafBoxes);
 		} else if (block instanceof BlockStem stem) {
@@ -375,6 +377,23 @@ public final class BlockShapes {
 			return byMeta(meta -> new float[][]{box(0, 0, 0, 16, 5 + Math.min(meta, 3) * 3, 16)});
 		}
 		return getPlantOutline(block);
+	}
+
+	/**
+	 * What is inside can be selected too.
+	 */
+	private static float[][] getComposterBoxes(int level) {
+		float bottom = Math.max(2, 1 + Math.min(level, 7) * 2);
+		return new float[][]{box(0, 0, 0, 16, bottom, 16), box(0, bottom, 0, 16, 16, 2), box(0, bottom, 14, 16, 16, 16), box(0, bottom, 2, 2, 16, 14), box(14, bottom, 2, 16, 16, 14)};
+	}
+
+	private static float[][] getInteractionBoxes(Block block) {
+		if (block instanceof BlockCauldron || block instanceof BlockCauldronTileEntity) {
+			return new float[][]{box(2, 4, 2, 14, 16, 14)};
+		} else if (block instanceof BlockHopper) {
+			return new float[][]{box(2, 11, 2, 14, 16, 14)};
+		}
+		return block instanceof BlockComposter || block instanceof BlockScaffolding ? new float[][]{box(0, 0, 0, 16, 16, 16)} : null;
 	}
 
 	private static IBlockShape getPlantOutline(Block block) {
@@ -566,6 +585,19 @@ public final class BlockShapes {
 			}
 		}
 		return true;
+	}
+
+	/**
+	 * Changes the side that is hit to the one of the interaction boxes if they are in front.
+	 */
+	public static MovingObjectPosition changeSide(MovingObjectPosition hit, float[][] interactionBoxes, Vec3 start, Vec3 end) {
+		if (hit != null) {
+			MovingObjectPosition interaction = rayTrace(interactionBoxes, hit.blockX, hit.blockY, hit.blockZ, start, end);
+			if (interaction != null && interaction.hitVec.squareDistanceTo(start) < hit.hitVec.squareDistanceTo(start)) {
+				hit.sideHit = interaction.sideHit;
+			}
+		}
+		return hit;
 	}
 
 	/**

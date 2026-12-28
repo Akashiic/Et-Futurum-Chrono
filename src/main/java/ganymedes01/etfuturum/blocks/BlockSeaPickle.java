@@ -34,7 +34,7 @@ public class BlockSeaPickle extends BlockQuadModel implements IGrowable {
 	private static final float[][][] BOXES = {{{6, 0, 6, 10, 6, 10}}, {{3, 0, 3, 13, 6, 13}}, {{2, 0, 2, 14, 6, 14}}, {{2, 0, 2, 14, 7, 14}}};
 
 	public BlockSeaPickle() {
-		super(Material.coral, "sea_pickle", "sea_pickle");
+		super(MaterialNotSolid.CORAL, "sea_pickle", "sea_pickle");
 		setHardness(0);
 		setTickRandomly(true);
 		setBlockSound(ModSounds.soundSlime);

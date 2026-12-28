@@ -4,6 +4,7 @@ import cpw.mods.fml.common.registry.IEntityAdditionalSpawnData;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import ganymedes01.etfuturum.ModItems;
+import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityHanging;
@@ -37,8 +38,8 @@ public class EntityGlowItemFrame extends EntityItemFrame implements IEntityAddit
 	@Override
 	@SuppressWarnings("unchecked")
 	public boolean onValidSurface() {
-		return super.onValidSurface() && ((List<Entity>) worldObj.getEntitiesWithinAABBExcludingEntity(this, boundingBox.expand(BORDER, BORDER, BORDER)))
-				.stream().noneMatch(other -> other instanceof EntityHanging && !other.isDead);
+		return super.onValidSurface() && (ConfigFunctions.enableModernItemFrames || ((List<Entity>) worldObj.getEntitiesWithinAABBExcludingEntity(this, boundingBox.expand(BORDER, BORDER, BORDER)))
+				.stream().noneMatch(other -> other instanceof EntityHanging && !other.isDead));
 	}
 
 	/**
@@ -47,7 +48,7 @@ public class EntityGlowItemFrame extends EntityItemFrame implements IEntityAddit
 	@Override
 	public void func_146065_b(Entity breaker, boolean broken) {
 		if (broken && !(breaker instanceof EntityPlayer player && player.capabilities.isCreativeMode)) {
-			entityDropItem(ModItems.GLOW_ITEM_FRAME.newItemStack(), 0);
+			ItemFrames.drop(this, ModItems.GLOW_ITEM_FRAME.newItemStack());
 		}
 		super.func_146065_b(breaker, false);
 	}

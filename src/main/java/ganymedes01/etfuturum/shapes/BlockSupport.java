@@ -2,6 +2,7 @@ package ganymedes01.etfuturum.shapes;
 
 import cpw.mods.fml.common.registry.GameData;
 import ganymedes01.etfuturum.EtFuturum;
+import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.blocks.BlockStrawBed;
 import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
 import ganymedes01.etfuturum.core.utils.Logger;
@@ -155,6 +156,14 @@ public final class BlockSupport {
 
 	public static boolean canSpawnOn(int flags) {
 		return (flags & SPAWNS) != 0;
+	}
+
+	/**
+	 * @return If lily pads can be placed on the block. Packed and blue ice don't hold them.
+	 */
+	public static boolean isThinIce(Block block) {
+		return block == Blocks.ice || ModBlocks.FROSTED_ICE.isEnabled() && block == ModBlocks.FROSTED_ICE.get()
+				|| ModBlocks.BRITTLE_ICE.isEnabled() && block == ModBlocks.BRITTLE_ICE.get();
 	}
 
 	/**

@@ -44,7 +44,7 @@ public abstract class BlockWaterPlant extends BlockQuadModel {
 
 	@Override
 	public boolean canPlaceBlockAt(World world, int x, int y, int z) {
-		return CompatWater.isFullWater(world, x, y, z) && canBlockStay(world, x, y, z);
+		return (CompatWater.isFullWater(world, x, y, z) || world.getBlock(x, y, z) instanceof BlockSeagrass) && canBlockStay(world, x, y, z);
 	}
 
 	@Override
