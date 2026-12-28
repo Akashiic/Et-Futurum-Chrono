@@ -390,6 +390,10 @@ public class EntityFox extends EntityAnimal {
         return list;
     }
 
+    void trust(EntityPlayer player) {
+        this.addTrustedUuid(player.getUniqueID());
+    }
+
     private void addTrustedUuid(UUID uuid) {
         if (!this.dataWatcher.getWatchableObjectString(OWNER).isEmpty()) {
             this.dataWatcher.updateObject(OTHER_TRUSTED, uuid.toString());

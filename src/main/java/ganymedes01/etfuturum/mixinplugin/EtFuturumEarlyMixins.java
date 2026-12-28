@@ -492,6 +492,10 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("mobequipment.MixinEntityLiving");
 		}
 
+		if (ConfigEntities.enableModernTagsAndEggs) {
+			mixins.add("tagsandeggs.MixinEntityLiving");
+		}
+
 		if (ConfigEntities.enableModernPushing) {
 			mixins.add("pushing.MixinEntity");
 			mixins.add("pushing.MixinEntityLivingBase");
@@ -1424,7 +1428,7 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 		}
 
 		if (ConfigFunctions.enableModernLightning) {
-			mixins.add("lightning.MixinEntity");
+			mixins.add(isCraftBukkit() ? "lightning.MixinEntity_CraftBukkit" : "lightning.MixinEntity");
 		}
 
 		if (ConfigFunctions.enableModernDeathMessages) {

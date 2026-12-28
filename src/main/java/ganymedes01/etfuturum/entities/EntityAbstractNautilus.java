@@ -24,6 +24,7 @@ import net.minecraft.block.material.Material;
 import net.minecraft.client.Minecraft;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.IEntityOwnable;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.EntityAIBase;
 import net.minecraft.entity.ai.EntityAILookIdle;
@@ -55,7 +56,7 @@ import java.util.UUID;
  * What nautiluses have in common. They are tamed with pufferfish, wear a saddle and armor, and let their rider breathe. With a saddle the rider steers
  * them, and holds the jump key to dash.
  */
-public abstract class EntityAbstractNautilus extends EntityAnimal {
+public abstract class EntityAbstractNautilus extends EntityAnimal implements IEntityOwnable {
 
 	private static final int FLAGS = 16;
 	private static final int FLAG_TAME = 1;
@@ -202,8 +203,18 @@ public abstract class EntityAbstractNautilus extends EntityAnimal {
 		return inventory;
 	}
 
-	protected OwnerReference getOwner() {
+	protected OwnerReference getOwnerReference() {
 		return owner;
+	}
+
+	@Override
+	public String func_152113_b/*getOwnerId*/() {
+		return owner.isEmpty() ? "" : owner.getId().toString();
+	}
+
+	@Override
+	public Entity getOwner() {
+		return owner.get(worldObj);
 	}
 
 	@Override
