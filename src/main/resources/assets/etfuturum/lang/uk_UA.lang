@@ -3665,3 +3665,5 @@ options.modelPart.right_sleeve=Правий рукав
 options.mainHand=Основна рука
 options.mainHand.left=Ліва
 options.mainHand.right=Права
+death.attack.dryout=%1$s сконав від зневоднення
+death.attack.dryout.player=%1$s сконав від зневоднення під час спроби втекти від %2$s

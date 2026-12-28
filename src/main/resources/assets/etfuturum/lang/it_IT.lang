@@ -3627,3 +3627,5 @@ options.modelPart.right_sleeve=Manica destra
 options.mainHand=Mano principale
 options.mainHand.left=Sinistra
 options.mainHand.right=Destra
+death.attack.dryout=La disidratazione ha stroncato %1$s
+death.attack.dryout.player=La disidratazione ha stroncato %1$s mentre fuggiva da %2$s

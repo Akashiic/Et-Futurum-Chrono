@@ -3541,3 +3541,5 @@ options.modelPart.right_sleeve=Jobb ingujj
 options.mainHand=Domináns kéz
 options.mainHand.left=Bal
 options.mainHand.right=Jobb
+death.attack.dryout=%1$s belehalt a kiszáradásba
+death.attack.dryout.player=%1$s belehalt a kiszáradásba, miközben %2$s elől menekült

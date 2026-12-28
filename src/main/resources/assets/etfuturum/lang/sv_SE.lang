@@ -3614,3 +3614,5 @@ options.modelPart.right_sleeve=Höger ärm
 options.mainHand=Primär hand
 options.mainHand.left=Vänster
 options.mainHand.right=Höger
+death.attack.dryout=%1$s dog av uttorkning
+death.attack.dryout.player=%1$s dog av uttorkning i ett försök att fly från %2$s

@@ -3619,3 +3619,5 @@ options.modelPart.right_sleeve=Pravý rukáv
 options.mainHand=Dominantní ruka
 options.mainHand.left=Levá
 options.mainHand.right=Pravá
+death.attack.dryout=%1$s zemřel na odvodnění
+death.attack.dryout.player=Hráč %1$s zemřel na dehydrataci při útěku před entitou %2$s

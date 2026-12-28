@@ -3521,3 +3521,5 @@ options.modelPart.right_sleeve=Højre ærme
 options.mainHand=Primære hånd
 options.mainHand.left=Venstre
 options.mainHand.right=Højre
+death.attack.dryout=%1$s døde af dehydrering
+death.attack.dryout.player=%1$s døde af dehydrering, i et forsøg på at undslippe %2$s

@@ -3552,3 +3552,5 @@ options.modelPart.right_sleeve=Manga derecha
 options.mainHand=Mano principal
 options.mainHand.left=Izquierda
 options.mainHand.right=Derecha
+death.attack.dryout=%1$s ha muerto por deshidratación
+death.attack.dryout.player=%1$s ha muerto por deshidratación mientras intentaba huir de %2$s

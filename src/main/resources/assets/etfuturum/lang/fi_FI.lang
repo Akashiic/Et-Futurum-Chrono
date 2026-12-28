@@ -3607,3 +3607,5 @@ options.modelPart.right_sleeve=Oikea hiha
 options.mainHand=Kätisyys
 options.mainHand.left=Vasen
 options.mainHand.right=Oikea
+death.attack.dryout=%1$s kuivui hengiltä
+death.attack.dryout.player=%1$s kuivui hengiltä yrittäessään paeta kohdetta %2$s

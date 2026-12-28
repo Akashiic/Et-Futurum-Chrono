@@ -3509,3 +3509,5 @@ options.modelPart.right_sleeve=Sağ Kol
 options.mainHand=Ana El
 options.mainHand.left=Sol
 options.mainHand.right=Sağ
+death.attack.dryout=%1$s susuzluktan öldü
+death.attack.dryout.player=%1$s, %2$s tarafından kovalanırken susuzluktan öldü

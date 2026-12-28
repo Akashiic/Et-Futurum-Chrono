@@ -4057,3 +4057,5 @@ options.modelPart.right_sleeve=右袖
 options.mainHand=主手
 options.mainHand.left=左手
 options.mainHand.right=右手
+death.attack.dryout=%1$s因脱水而死
+death.attack.dryout.player=%1$s在试图逃离%2$s时因脱水而死

@@ -3498,3 +3498,5 @@ options.modelPart.right_sleeve=오른쪽 소매
 options.mainHand=주로 사용하는 손
 options.mainHand.left=왼손
 options.mainHand.right=오른손
+death.attack.dryout=%1$s이(가) 탈수로 죽었습니다
+death.attack.dryout.player=%1$s이(가) %2$s에게서 도망치려다 탈수로 죽었습니다

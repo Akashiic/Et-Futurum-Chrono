@@ -4148,3 +4148,5 @@ options.modelPart.right_sleeve=Rechter Ärmel
 options.mainHand=Haupthand
 options.mainHand.left=Links
 options.mainHand.right=Rechts
+death.attack.dryout=%1$s starb an Wassermangel
+death.attack.dryout.player=%1$s starb beim Versuch, %2$s zu entkommen, an Wassermangel

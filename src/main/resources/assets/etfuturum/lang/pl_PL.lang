@@ -3614,3 +3614,5 @@ options.modelPart.right_sleeve=Prawy rękaw
 options.mainHand=Główna ręka
 options.mainHand.left=Lewa
 options.mainHand.right=Prawa
+death.attack.dryout=%1$s wysechł na śmierć
+death.attack.dryout.player=Gracz %1$s umarł z odwodnienia, próbując uciec przed graczem %2$s

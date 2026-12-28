@@ -3545,3 +3545,5 @@ options.modelPart.right_sleeve=Rechtermouw
 options.mainHand=Hoofdhand
 options.mainHand.left=links
 options.mainHand.right=rechts
+death.attack.dryout=%1$s droogde uit
+death.attack.dryout.player=%1$s droogde uit tijdens het vluchten voor %2$s
