@@ -1676,7 +1676,7 @@ efr.critical.badbetterfpsalgorithm2= "rivens-half" или "taylors" не дол�
 efr.critical.badbetterfpsalgorithm3= Это показано вам, потому что вышеупомянутые математические алгоритмы содержат ошибки и генерируют неверные числа, что приводит к возможному блокированию сохранения.
 efr.elytra.flight.disabled=Полет элитр отключен в целях вашей безопасности.
 efr.elytra.betterfps.warn1=§cBetterFPS настроен плохо.
-efr.elytra.betterfps.warn2=§cПроверьте предупреждение чата для получения дополнительной информации.
+efr.elytra.betterfps.warn2=§cПодробности смотрите в журнале игры.
 efr.elytra.betterfps.warn3=§cПолет элитр отключен.
 
 ###############################

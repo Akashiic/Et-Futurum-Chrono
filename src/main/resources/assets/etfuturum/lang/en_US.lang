@@ -2010,8 +2010,6 @@ efr.nei.weight=Weight
 
 efr.decoration.only=Decoration only
 
-efr.warn.experimental=§e§l[WARN]: §rThe following §bEt §bFuturum §bRequiem§r experimental features are enabled: §6[%s§6]
-efr.warn.experimental.bugs=These features may not be stable, click here to report any issues!
 efr.log.experimental=WARNING: The following experimental features are enabled: [%s]
 efr.log.experimental.bugs=Be sure to report bugs at https://github.com/Roadhog360/Et-Futurum-Requiem/issues
 efr.critical.badbetterfpsalgorithm1=§4§l[CRITICAL]: §bBetterFPS §ris configured with a bad math algorithm.
@@ -2019,7 +2017,7 @@ efr.critical.badbetterfpsalgorithm2="rivens-half" or "taylors" should not be use
 efr.critical.badbetterfpsalgorithm3=This is being shown to you because the aforementioned math algorithms are buggy and generate incorrect numbers, leading to possible save bricking.
 efr.elytra.flight.disabled=Elytra flight has been disabled for your own safety.
 efr.elytra.betterfps.warn1=§cBetterFPS is configured poorly.
-efr.elytra.betterfps.warn2=§cCheck the chat warning for more info.
+efr.elytra.betterfps.warn2=§cCheck the game log for more info.
 efr.elytra.betterfps.warn3=§cElytra flight has been disabled.
 
 ###############################

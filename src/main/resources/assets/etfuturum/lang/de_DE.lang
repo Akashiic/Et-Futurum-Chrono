@@ -1606,7 +1606,7 @@ efr.critical.badbetterfpsalgorithm2= "rivens-half" oder "taylors" sollten nicht 
 efr.critical.badbetterfpsalgorithm3= Diese Meldung wird dir gezeigt, weil die erwähnten Mathematik-Algorithmen Fehler enthalten und inkorrekte Werte generieren, welche den Speicherstand zerstören können.
 efr.elytra.flight.disabled=Elytren-Flug wurde für deine eigene Sicherheit deaktiviert.
 efr.elytra.betterfps.warn1=§cBetterFPS ist schlecht eingestellt.
-efr.elytra.betterfps.warn2=§cSiehe Chat-Fehlermeldung für mehr Informationen.
+efr.elytra.betterfps.warn2=§cWeitere Informationen stehen im Spielprotokoll.
 efr.elytra.betterfps.warn3=§cElytren-Flug wurde deaktiviert.
 
 

@@ -86,15 +86,11 @@ import net.minecraft.client.renderer.Tessellator;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.event.ClickEvent;
-import net.minecraft.event.ClickEvent.Action;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.launchwrapper.Launch;
-import net.minecraft.util.ChatComponentText;
-import net.minecraft.util.ChatStyle;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.MathHelper;
 import net.minecraft.util.ResourceLocation;
@@ -141,7 +137,7 @@ public class ClientEventHandler {
 	private final NetherSounds netherSounds = new NetherSounds();
 	private PositionedSound musicOverride;
 	private boolean wasInEnd;
-	private boolean showedDebugWarning;
+	private boolean loggedStartupWarnings;
 	private int currPage;
 	/**
 	 * Represents the two values that govern the last chime age in 1.17 and up.
@@ -154,9 +150,6 @@ public class ClientEventHandler {
 	 * So I use this "storage" stack to store the block I want the meta-name for, so I don't create new ItemStack instances constantly.
 	 */
 	private static final ItemStack STORAGE_STACK = new ItemStack((Item) null, 1, 0);
-
-	private static final boolean forceHideSnapshotWarning = Boolean.parseBoolean(System.getProperty("etfuturum.hideSnapshotWarning"));
-
 
 	private ClientEventHandler() {
 	}
@@ -184,6 +177,26 @@ public class ClientEventHandler {
 		}
 	}
 
+	/**
+	 * These only go to the log, the mod does not write to the player's chat on its own.
+	 */
+	private void logStartupWarnings() {
+		if (loggedStartupWarnings) {
+			return;
+		}
+		loggedStartupWarnings = true;
+		if (!Reference.DEV_ENVIRONMENT && !ConfigExperiments.getEnabledElements().isEmpty()) {
+			Logger.warn(I18n.format("efr.log.experimental", ConfigExperiments.buildLoadedExperimentsList()));
+			Logger.warn(I18n.format("efr.log.experimental.bugs"));
+		}
+		if (ModItems.ELYTRA.isEnabled() && Utils.badBetterFPSAlgorithm()) {
+			Logger.warn(EnumChatFormatting.getTextWithoutFormattingCodes(I18n.format("efr.critical.badbetterfpsalgorithm1")
+					+ " " + I18n.format("efr.critical.badbetterfpsalgorithm2")
+					+ " " + I18n.format("efr.critical.badbetterfpsalgorithm3")));
+			Logger.warn(I18n.format("efr.elytra.flight.disabled"));
+		}
+	}
+
 	@SubscribeEvent
 	public void onClientTick(ClientTickEvent event) {
 		World world = FMLClientHandler.instance().getWorldClient();
@@ -194,29 +207,7 @@ public class ClientEventHandler {
 		}
 
 		if (player.ticksExisted == 40) {
-			if (!Reference.DEV_ENVIRONMENT && !ConfigExperiments.getEnabledElements().isEmpty() && !showedDebugWarning) {
-				if (!forceHideSnapshotWarning && !Reference.TESTING) {
-					ChatComponentText text = new ChatComponentText(I18n.format("efr.warn.experimental", ConfigExperiments.buildLoadedExperimentsList(true)));
-					player.addChatComponentMessage(text);
-					text = new ChatComponentText(I18n.format("efr.warn.experimental.bugs"));
-					text.getChatStyle().setColor(EnumChatFormatting.AQUA);
-					text.getChatStyle().setChatClickEvent(new ClickEvent(Action.OPEN_URL, "https://github.com/Roadhog360/Et-Futurum-Requiem/issues"));
-					player.addChatComponentMessage(text);
-				} else {
-					Logger.warn(I18n.format("efr.log.experimental", ConfigExperiments.buildLoadedExperimentsList(false)));
-					Logger.warn(I18n.format("efr.log.experimental.bugs"));
-				}
-				showedDebugWarning = true;
-			}
-			if (ModItems.ELYTRA.isEnabled() && Utils.badBetterFPSAlgorithm()) {
-				ChatComponentText text = new ChatComponentText(I18n.format("efr.critical.badbetterfpsalgorithm1") +
-						I18n.format("efr.critical.badbetterfpsalgorithm2") +
-						I18n.format("efr.critical.badbetterfpsalgorithm3"));
-				player.addChatComponentMessage(text);
-				text = new ChatComponentText(I18n.format("efr.elytra.flight.disabled"));
-				text.setChatStyle(new ChatStyle().setColor(EnumChatFormatting.RED).setBold(true));
-				player.addChatComponentMessage(text);
-			}
+			logStartupWarnings();
 		}
 
 		applyNextEntitySound();
@@ -800,7 +791,7 @@ public class ClientEventHandler {
 	@SubscribeEvent
 	public void openMainMenu(GuiOpenEvent event) {
 		if (event.gui instanceof GuiMainMenu) {
-			this.showedDebugWarning = false;
+			this.loggedStartupWarnings = false;
 			if (Reference.launchConfigWarning && main_menu_display_count++ < 20) {
 				Reference.launchConfigWarning = false;
 				Configuration oldConfig = new Configuration(new File(Launch.minecraftHome, ConfigBase.configDir + "etfuturum.cfg"));

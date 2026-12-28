@@ -84,16 +84,10 @@ public class ConfigExperiments extends ConfigBase {
 		return enabledFeatures;
 	}
 
-	public static String buildLoadedExperimentsList(boolean color) {
+	public static String buildLoadedExperimentsList() {
 		StringBuilder elements = new StringBuilder();
 		for (int i = 0; i < getEnabledElements().size(); i++) {
-			if (color) {
-				elements.append("\u00a7e");
-			}
 			elements.append(getEnabledElements().get(i));
-			if (color) {
-				elements.append("\u00a7r");
-			}
 			if (i != getEnabledElements().size() - 1) {
 				elements.append(", ");
 			}
