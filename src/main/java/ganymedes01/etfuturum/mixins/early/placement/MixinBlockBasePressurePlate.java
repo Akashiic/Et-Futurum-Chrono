@@ -9,7 +9,10 @@ import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
-@Mixin(BlockBasePressurePlate.class)
+/**
+ * After BugTorch, which replaces these methods: a mixin can't change what one of the same priority has put in.
+ */
+@Mixin(value = BlockBasePressurePlate.class, priority = 1100)
 public class MixinBlockBasePressurePlate {
 
 	@WrapOperation(method = {"canPlaceBlockAt", "onNeighborBlockChange"}, at = @At(value = "INVOKE", target = "Lnet/minecraft/world/World;doesBlockHaveSolidTopSurface(Lnet/minecraft/world/IBlockAccess;III)Z"))

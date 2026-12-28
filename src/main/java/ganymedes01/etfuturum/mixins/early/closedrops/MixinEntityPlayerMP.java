@@ -13,4 +13,12 @@ public class MixinEntityPlayerMP {
 	private void detectClosingContainer(CallbackInfo ci) {
 		ServerEventHandler.INSTANCE.playersClosedContainers.add((EntityPlayerMP) (Object) this);
 	}
+
+	/**
+	 * Only what the screen itself lets go of is put back: an item thrown later in the same tick is not.
+	 */
+	@Inject(method = "closeContainer", at = @At("RETURN"))
+	private void forgetClosingContainer(CallbackInfo ci) {
+		ServerEventHandler.INSTANCE.playersClosedContainers.remove((EntityPlayerMP) (Object) this);
+	}
 }
