@@ -22,13 +22,13 @@ import java.util.Set;
 import java.util.function.Consumer;
 
 /**
- * Angelica comes with glass that has the old look and joins with the glass next to it, and draws it over the new one. It is left out, unless
- * a resource pack of the player has it too.
+ * Angelica comes with glass, bookshelves and sandstone that have the old look and join with the ones next to them, and draws them over the new
+ * ones. They are left out, unless a resource pack of the player has them too.
  */
 @SideOnly(Side.CLIENT)
 public final class CompatConnectedTextures {
 
-	private static final String[] GLASS_FOLDERS = {"mcpatcher/ctm/glass/", "mcpatcher/ctm/stained_glass/"};
+	private static final String[] FOLDERS = {"mcpatcher/ctm/glass/", "mcpatcher/ctm/stained_glass/", "mcpatcher/ctm/bookshelf/", "mcpatcher/ctm/sandstone/"};
 
 	/** If not, all panes are left to the mod */
 	private static volatile boolean known;
@@ -51,7 +51,7 @@ public final class CompatConnectedTextures {
 			utils.getMethod("addCtmRegistrationCallback", Consumer.class).invoke(null, listener);
 			known = true;
 		} catch (ReflectiveOperationException | LinkageError e) {
-			Logger.warn("The connected textures of MCPatcher Forge have changed, its own glass is drawn over the new one: " + e);
+			Logger.warn("The connected textures of MCPatcher Forge have changed, its own glass and bookshelves are drawn over the new ones: " + e);
 		}
 	}
 
@@ -82,7 +82,7 @@ public final class CompatConnectedTextures {
 			Map<?, ?> byTexture = (Map<?, ?>) call(overrides, "getTile");
 			Set<Object> builtIn = Collections.newSetFromMap(new IdentityHashMap<>());
 			for (Object override : all) {
-				if (isBuiltInGlass(getLocation(override))) {
+				if (isBuiltIn(getLocation(override))) {
 					builtIn.add(override);
 				}
 			}
@@ -107,15 +107,15 @@ public final class CompatConnectedTextures {
 			known = true;
 		} catch (ReflectiveOperationException | RuntimeException e) {
 			known = false;
-			Logger.warn("The connected textures of MCPatcher Forge have changed, its own glass is drawn over the new one: " + e);
+			Logger.warn("The connected textures of MCPatcher Forge have changed, its own glass and bookshelves are drawn over the new ones: " + e);
 		}
 	}
 
-	private static boolean isBuiltInGlass(ResourceLocation location) {
+	private static boolean isBuiltIn(ResourceLocation location) {
 		if (!location.getResourceDomain().equals("minecraft")) {
 			return false;
 		}
-		for (String folder : GLASS_FOLDERS) {
+		for (String folder : FOLDERS) {
 			if (location.getResourcePath().startsWith(folder)) {
 				return !isInResourcePack(new ResourceLocation(location.getResourceDomain(), location.getResourcePath()));
 			}
@@ -136,13 +136,13 @@ public final class CompatConnectedTextures {
 	private static ResourceLocation getLocation(Object override) throws ReflectiveOperationException {
 		for (Class<?> type = override.getClass(); type != null; type = type.getSuperclass()) {
 			for (Field field : type.getDeclaredFields()) {
-				if (field.getName().equals("properties")) {
+				if (field.getType().getSimpleName().equals("PropertiesFile")) {
 					field.setAccessible(true);
 					return (ResourceLocation) call(field.get(override), "getResource");
 				}
 			}
 		}
-		throw new NoSuchFieldException("properties");
+		throw new NoSuchFieldException("PropertiesFile");
 	}
 
 	private static Object call(Object owner, String name) throws ReflectiveOperationException {
