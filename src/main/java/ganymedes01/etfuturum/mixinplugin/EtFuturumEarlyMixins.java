@@ -260,6 +260,13 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("blockuse.MixinFireItems");
 		}
 
+		if (ConfigFunctions.enableModernPickBlock) {
+			mixins.add("pickblock.MixinBlock");
+			if (side == MixinEnvironment.Side.CLIENT) {
+				mixins.add("pickblock.client.MixinForgeHooks");
+			}
+		}
+
 		if (ConfigFunctions.enableModernItemFrames) {
 			mixins.add("itemframes.MixinBlockRedstoneComparator");
 			mixins.add("itemframes.MixinEntityItemFrame");

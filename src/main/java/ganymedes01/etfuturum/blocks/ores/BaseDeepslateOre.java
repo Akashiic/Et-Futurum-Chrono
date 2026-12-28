@@ -70,6 +70,14 @@ public abstract class BaseDeepslateOre extends BaseBlock implements IInitAction 
 		return getBase().damageDropped(meta);
 	}
 
+	/**
+	 * Only what it drops has the damage of lapis lazuli.
+	 */
+	@Override
+	public int getDamageValue(World world, int x, int y, int z) {
+		return 0;
+	}
+
 	@Override
 	public int getExpDrop(IBlockAccess world, int metadata, int fortune) {
 		return getBase().getExpDrop(world, metadata, fortune);

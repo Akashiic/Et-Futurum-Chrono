@@ -43,6 +43,11 @@ public class BlockPoplarLeaves extends BaseLeaves {
 	}
 
 	@Override
+	public int getDamageValue(World world, int x, int y, int z) {
+		return world.getBlockMetadata(x, y, z) % 4;
+	}
+
+	@Override
 	public int colorMultiplier(IBlockAccess worldIn, int x, int y, int z) {
 		return 0xFFFFFF;
 	}
