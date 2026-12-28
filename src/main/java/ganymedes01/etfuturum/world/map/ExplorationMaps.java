@@ -1,6 +1,7 @@
 package ganymedes01.etfuturum.world.map;
 
 import com.google.common.collect.ImmutableList;
+import ganymedes01.etfuturum.api.OverworldAPI;
 import ganymedes01.etfuturum.ducks.IExplorationMap;
 import ganymedes01.etfuturum.world.EtFuturumWorldGenerator;
 import ganymedes01.etfuturum.world.overworld.biome.OverworldBiomeManager;
@@ -218,7 +219,7 @@ public final class ExplorationMaps {
 		if (found != null) {
 			return found;
 		}
-		return MapTarget.MONUMENT.name.equals(search.getString(DECORATION)) && world.provider.dimensionId == 0 && EtFuturumWorldGenerator.isMonumentGenerationEnabled()
+		return MapTarget.MONUMENT.name.equals(search.getString(DECORATION)) && world.provider.dimensionId == 0 && !OverworldAPI.hasStructure(world, "monument") && EtFuturumWorldGenerator.isMonumentGenerationEnabled()
 				? findMonument(world, x >> 4, z >> 4, search.getInteger(RADIUS)) : null;
 	}
 
