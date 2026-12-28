@@ -649,6 +649,10 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("bundles.MixinContainer");
 		}
 
+		if (ConfigMixins.lostTargetFix) {
+			mixins.add("losttarget.MixinEntityAIAttackOnCollide");
+		}
+
 		if (ConfigMixins.newConnectionFix) {
 			mixins.add("earlyconnection.MixinNetworkSystem");
 		}
