@@ -9,6 +9,7 @@ import ganymedes01.etfuturum.items.BaseSubtypesItem;
 import ganymedes01.etfuturum.lib.GUIIDs;
 import ganymedes01.etfuturum.lib.RenderIDs;
 import ganymedes01.etfuturum.tileentities.TileEntityBarrel;
+import ganymedes01.etfuturum.world.map.ExplorationMaps;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockContainer;
 import net.minecraft.block.BlockPistonBase;
@@ -113,6 +114,7 @@ public class BlockBarrel extends BlockContainer {
 		}
 
 		if (player.isSneaking() || barrel.numPlayersUsing != 0 || player.getHeldItem() == null || player.getHeldItem().getItem() != ModItems.BARREL_UPGRADE.get()) {
+			ExplorationMaps.locateAll(barrel, player);
 			player.openGui(EtFuturum.instance, GUIIDs.BARREL, world, x, y, z);
 			return true;
 		}

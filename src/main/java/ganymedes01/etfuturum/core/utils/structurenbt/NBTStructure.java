@@ -25,6 +25,7 @@ import net.minecraft.util.MathHelper;
 import net.minecraft.util.WeightedRandomChestContent;
 import net.minecraft.world.World;
 import net.minecraft.world.gen.structure.StructureBoundingBox;
+import net.minecraftforge.common.ChestGenHooks;
 import net.minecraftforge.common.util.ForgeDirection;
 import org.apache.commons.lang3.tuple.ImmutablePair;
 import org.apache.commons.lang3.tuple.Pair;
@@ -320,11 +321,16 @@ public class NBTStructure {
 						te.markDirty();
 						if (te instanceof IInventory && state.getLootTable() != null) {
 							WeightedRandomChestContent.generateChestContents(world.rand, state.getLootTable().getItems(world.rand), (IInventory) te, state.getLootTable().getCount(world.rand));
+							onInventoryFilled(world.rand, (IInventory) te, state.getLootTable());
 						}
 					}
 				}
 			}
 		}
+	}
+
+	/** For what is always in an inventory, in addition to the random items. */
+	protected void onInventoryFilled(Random rand, IInventory inventory, ChestGenHooks loot) {
 	}
 
 	/** True if LiquidLogged is loaded and the cell holds a water source; call before replacing the block. */

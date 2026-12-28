@@ -3,7 +3,7 @@
 # Items have the names of newer versions, with * for the color. Trades with items that don't exist or are disabled are left out.
 # enchanted: like in an enchanting table, costs more for higher levels. random_book: costs depend on the enchantment.
 # in=: only villagers from there have it. discount=: how much reputation and demand change the price, 0.05 if missing.
-# Maps to structures are left out, because this version has nothing to find them with.
+# shows=: a map to a structure and what is drawn there, has to be the last option. It is left out if there is no such structure around.
 [farmer]
 1: 20 wheat > emerald | 16 2
 1: 26 potato > emerald | 16 2
@@ -85,7 +85,16 @@
 1: 24 paper > emerald | 12 2
 1: 7 emerald > map | 12 1
 2: 11 glass_pane > emerald | 12 10
+2: 8 emerald + compass > jungle_pyramid_map | 12 5 in=swamp,savanna,desert discount=0.2 shows=jungle_temple
+2: 8 emerald + compass > swamp_hut_map | 12 5 in=taiga,snow,jungle discount=0.2 shows=swamp_hut
+2: 8 emerald + compass > desert_village_map | 12 5 in=savanna,jungle discount=0.2 shows=village_desert
+2: 8 emerald + compass > plains_village_map | 12 5 in=taiga,snow,savanna,desert discount=0.2 shows=village_plains
+2: 8 emerald + compass > savanna_village_map | 12 5 in=plains,jungle,desert discount=0.2 shows=village_savanna
+2: 8 emerald + compass > snowy_village_map | 12 5 in=taiga,swamp discount=0.2 shows=village_snowy
+2: 8 emerald + compass > taiga_village_map | 12 5 in=swamp,snow,plains discount=0.2 shows=village_taiga
 3: compass > emerald | 12 20
+3: 12 emerald + compass > buried_trial_chambers_map | 12 10 discount=0.2 shows=trial_chambers
+3: 13 emerald + compass > ocean_monument_map | 12 10 discount=0.2 shows=monument
 4: 7 emerald > item_frame | 12 15
 4: 2 emerald > *_banner | 12 15 in=snow,plains colors=white
 4: 2 emerald > *_banner | 12 15 in=savanna,desert colors=orange
@@ -102,6 +111,7 @@
 4: 2 emerald > *_banner | 12 15 in=snow,savanna colors=red
 4: 2 emerald > *_banner | 12 15 in=swamp colors=black
 5: 8 emerald > globe_banner_pattern | 12 30
+5: 14 emerald + compass > woodland_mansion_map | 12 30 discount=0.2 shows=mansion
 
 [cleric]
 1: 32 rotten_flesh > emerald | 16 2

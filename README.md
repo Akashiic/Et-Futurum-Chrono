@@ -123,6 +123,7 @@ From the axolotl to the Warden, with their own behavior, sounds and animations.
 - 🔮 **Magic:** Soul Speed, Depth Strider, the curses, the trial potions, Luck and the Turtle Master.
 - 🔨 **Workstations:** smithing table with templates, loom, stonecutter and cartography table.
 - 🧭 **Tools:** bundles, spyglass, recovery compass, copper gear and horse armor.
+- 🗺️ **Exploration maps:** in chests and from cartographers, to villages, temples, treasure and more ([with VitaGenesis](#-the-family)).
 - 📜 **Commands and rules:** modern selectors, game rules and commands, two-sided signs with glowing text, leads that tie boats and mobs together.
 - 🏘️ **World life:** villagers that work, farm, meet at the bell, sleep in beds and hide from danger, raids and the full dragon fight.
 

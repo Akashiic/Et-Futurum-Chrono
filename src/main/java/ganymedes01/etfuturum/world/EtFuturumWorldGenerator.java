@@ -645,7 +645,7 @@ public class EtFuturumWorldGenerator implements IWorldGenerator {
 		return chunkProvider instanceof ChunkProviderFlat && !chunkProvider.getClass().getName().equals("com.rwtema.extrautils.worldgen.Underdark.ChunkProviderUnderdark");
 	}
 
-	private static boolean isMonumentGenerationEnabled() {
+	public static boolean isMonumentGenerationEnabled() {
 		return ConfigWorld.enableOceanMonuments && ModBlocks.PRISMARINE_BLOCK.isEnabled() && ModBlocks.SEA_LANTERN.isEnabled();
 	}
 

@@ -228,7 +228,7 @@ public final class VillagerData implements IExtendedEntityProperties {
 		if (!current.isEmployed()) {
 			return;
 		}
-		offers.addAll(VillagerTrades.create(current, level, getBiome(), villager.getRNG()));
+		offers.addAll(VillagerTrades.create(current, level, getBiome(), villager));
 
 		//One of those that other mods have for the profession
 		MerchantRecipeList others = new MerchantRecipeList();
