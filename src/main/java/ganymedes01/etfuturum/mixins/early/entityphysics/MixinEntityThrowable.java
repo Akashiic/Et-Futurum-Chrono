@@ -20,6 +20,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyConstant;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+import java.util.List;
 import java.util.Random;
 
 /**
@@ -38,6 +39,9 @@ public abstract class MixinEntityThrowable extends Entity {
 
 	@Shadow
 	protected boolean inGround;
+
+	@Unique
+	private boolean etfuturum$leftShooter;
 
 	private MixinEntityThrowable(World world) {
 		super(world);
@@ -78,6 +82,17 @@ public abstract class MixinEntityThrowable extends Entity {
 	@WrapOperation(method = "setThrowableHeading", at = @At(value = "INVOKE", target = "Ljava/util/Random;nextGaussian()D"))
 	private double etfuturum$spreadEvenly(Random random, Operation<Double> original) {
 		return ProjectileMotion.isModern(this) ? (random.nextDouble() - random.nextDouble()) * ProjectileMotion.SPREAD : original.call(random);
+	}
+
+	/** They don't hit who shot them, or what that one rides, before they got away from them. */
+	@ModifyExpressionValue(method = "onUpdate", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/World;getEntitiesWithinAABBExcludingEntity(Lnet/minecraft/entity/Entity;Lnet/minecraft/util/AxisAlignedBB;)Ljava/util/List;"))
+	private List<Entity> etfuturum$spareShooter(List<Entity> targets) {
+		if (etfuturum$leftShooter || !ProjectileMotion.isModern(this)) {
+			return targets;
+		}
+		Entity shooter = ((EntityThrowable) (Object) this).getThrower();
+		etfuturum$leftShooter = ProjectileMotion.hasLeft(this, shooter);
+		return etfuturum$leftShooter ? targets : ProjectileMotion.withoutShooter(targets, shooter);
 	}
 
 	@ModifyConstant(method = "onUpdate", constant = @Constant(floatValue = 0.3F))

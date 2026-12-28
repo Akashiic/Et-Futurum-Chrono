@@ -10,10 +10,14 @@ import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.item.EntityEnderPearl;
 import net.minecraft.entity.projectile.EntityEgg;
+import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.MathHelper;
 import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Things that are thrown or shot start in the middle of the one who does it, and move with players.
@@ -61,6 +65,50 @@ public final class ProjectileMotion {
 		projectile.motionX += player.etfuturum$getMovementX();
 		projectile.motionY += shooter.onGround ? 0 : player.etfuturum$getMovementY();
 		projectile.motionZ += player.etfuturum$getMovementZ();
+	}
+
+	/**
+	 * @return If it is so far away from who shot it, and from what they ride, that it can hit them too. It may not have been before.
+	 */
+	public static boolean hasLeft(Entity projectile, Entity shooter) {
+		if (shooter == null) {
+			return true;
+		}
+		AxisAlignedBB path = projectile.boundingBox.addCoord(projectile.motionX, projectile.motionY, projectile.motionZ).expand(1, 1, 1);
+		for (Entity entity = getVehicle(shooter); entity != null; entity = entity.riddenByEntity) {
+			if (entity.boundingBox.intersectsWith(path)) {
+				return false;
+			}
+		}
+		return true;
+	}
+
+	/**
+	 * @return If one of them rides the other, or both ride the same
+	 */
+	public static boolean isConnected(Entity entity, Entity other) {
+		return other != null && getVehicle(entity) == getVehicle(other);
+	}
+
+	private static Entity getVehicle(Entity entity) {
+		Entity vehicle = entity;
+		while (vehicle.ridingEntity != null) {
+			vehicle = vehicle.ridingEntity;
+		}
+		return vehicle;
+	}
+
+	/**
+	 * @return What it could hit while it is still close to who shot it
+	 */
+	public static List<Entity> withoutShooter(List<Entity> targets, Entity shooter) {
+		List<Entity> others = new ArrayList<>(targets.size());
+		for (Entity target : targets) {
+			if (!isConnected(target, shooter)) {
+				others.add(target);
+			}
+		}
+		return others;
 	}
 
 	/**

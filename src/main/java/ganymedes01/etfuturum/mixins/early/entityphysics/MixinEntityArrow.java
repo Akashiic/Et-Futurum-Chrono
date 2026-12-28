@@ -28,6 +28,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyConstant;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+import java.util.List;
 import java.util.Random;
 
 @Mixin(EntityArrow.class)
@@ -52,6 +53,9 @@ public abstract class MixinEntityArrow extends Entity {
 	private int inData;
 	@Shadow
 	public boolean inGround;
+
+	@Unique
+	private boolean etfuturum$leftShooter;
 
 	private MixinEntityArrow(World world) {
 		super(world);
@@ -104,6 +108,17 @@ public abstract class MixinEntityArrow extends Entity {
 	@WrapOperation(method = "onUpdate", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/World;func_147447_a(Lnet/minecraft/util/Vec3;Lnet/minecraft/util/Vec3;ZZZ)Lnet/minecraft/util/MovingObjectPosition;"))
 	private MovingObjectPosition etfuturum$findBlock(World world, Vec3 start, Vec3 end, boolean hitLiquids, boolean onlyCollidable, boolean returnMiss, Operation<MovingObjectPosition> original) {
 		return ProjectileMotion.isModern(this) ? ProjectileHits.findBlock(this, world, start, end) : original.call(world, start, end, hitLiquids, onlyCollidable, returnMiss);
+	}
+
+	/** They don't hit who shot them, or what that one rides, before they got away from them. */
+	@ModifyExpressionValue(method = "onUpdate", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/World;getEntitiesWithinAABBExcludingEntity(Lnet/minecraft/entity/Entity;Lnet/minecraft/util/AxisAlignedBB;)Ljava/util/List;"))
+	private List<Entity> etfuturum$spareShooter(List<Entity> targets) {
+		if (etfuturum$leftShooter || !ProjectileMotion.isModern(this)) {
+			return targets;
+		}
+		Entity shooter = ((EntityArrow) (Object) this).shootingEntity;
+		etfuturum$leftShooter = ProjectileMotion.hasLeft(this, shooter);
+		return etfuturum$leftShooter ? targets : ProjectileMotion.withoutShooter(targets, shooter);
 	}
 
 	@ModifyConstant(method = "onUpdate", constant = @Constant(floatValue = 0.3F))

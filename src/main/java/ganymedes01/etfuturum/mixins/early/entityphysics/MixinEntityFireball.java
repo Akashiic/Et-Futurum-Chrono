@@ -20,6 +20,8 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyConstant;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+import java.util.List;
+
 /**
  * Fireballs get faster before they move, and always to where they already fly. The ones of other mods stay as they are.
  */
@@ -42,6 +44,9 @@ public abstract class MixinEntityFireball extends Entity {
 	public double accelerationY;
 	@Shadow
 	public double accelerationZ;
+
+	@Unique
+	private boolean etfuturum$leftShooter;
 
 	private MixinEntityFireball(World world) {
 		super(world);
@@ -94,6 +99,17 @@ public abstract class MixinEntityFireball extends Entity {
 			accelerationY = motionY / speed * ETFUTURUM$ACCELERATION;
 			accelerationZ = motionZ / speed * ETFUTURUM$ACCELERATION;
 		}
+	}
+
+	/** They don't hit who shot them, or what that one rides, before they got away from them. */
+	@ModifyExpressionValue(method = "onUpdate", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/World;getEntitiesWithinAABBExcludingEntity(Lnet/minecraft/entity/Entity;Lnet/minecraft/util/AxisAlignedBB;)Ljava/util/List;"))
+	private List<Entity> etfuturum$spareShooter(List<Entity> targets) {
+		if (etfuturum$leftShooter || !ProjectileMotion.isModern(this)) {
+			return targets;
+		}
+		Entity shooter = ((EntityFireball) (Object) this).shootingEntity;
+		etfuturum$leftShooter = ProjectileMotion.hasLeft(this, shooter);
+		return etfuturum$leftShooter ? targets : ProjectileMotion.withoutShooter(targets, shooter);
 	}
 
 	@ModifyConstant(method = "onUpdate", constant = @Constant(floatValue = 0.3F))

@@ -374,6 +374,8 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("entityphysics.MixinNetHandlerPlayServer");
 			mixins.add("entityphysics.MixinEntityArrow");
 			mixins.add("entityphysics.MixinEntityFireball");
+			mixins.add("entityphysics.MixinEntityFireworkRocket");
+			mixins.add("entityphysics.MixinItemFirework");
 			mixins.add("entityphysics.MixinEntityXPOrb");
 			mixins.add("entityphysics.MixinEntityItem");
 			mixins.add("entityphysics.MixinEntityTNTPrimed");

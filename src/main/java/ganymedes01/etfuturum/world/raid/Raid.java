@@ -3,6 +3,7 @@ package ganymedes01.etfuturum.world.raid;
 import cpw.mods.fml.common.eventhandler.Event;
 import ganymedes01.etfuturum.EtFuturum;
 import ganymedes01.etfuturum.advancement.OverworldAdvancement;
+import ganymedes01.etfuturum.ducks.IShotRocket;
 import ganymedes01.etfuturum.entities.EntityRaider;
 import ganymedes01.etfuturum.lib.Reference;
 import ganymedes01.etfuturum.network.RaidBarMessage;
@@ -518,7 +519,11 @@ public class Raid {
 				villager.playSound(Reference.MCAssetVer + ":entity.villager.celebrate", 1, villager.isChild() ? 1.5F : 1);
 			}
 			if (random.nextInt(200 / VILLAGER_INTERVAL) == 0) {
-				world.spawnEntityInWorld(new EntityFireworkRocket(world, villager.posX, villager.posY + villager.getEyeHeight(), villager.posZ, createFirework()));
+				EntityFireworkRocket rocket = new EntityFireworkRocket(world, villager.posX, villager.posY + villager.getEyeHeight(), villager.posZ, createFirework());
+				if (rocket instanceof IShotRocket shot) {
+					shot.etfuturum$setShooter(villager);
+				}
+				world.spawnEntityInWorld(rocket);
 			}
 		}
 	}
