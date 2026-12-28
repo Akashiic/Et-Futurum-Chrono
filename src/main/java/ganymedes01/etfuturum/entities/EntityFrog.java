@@ -7,8 +7,10 @@ import ganymedes01.etfuturum.entities.ai.AquaticPathNavigator;
 import ganymedes01.etfuturum.entities.ai.EntityAIBreed;
 import ganymedes01.etfuturum.entities.ai.EntityAILongJump;
 import ganymedes01.etfuturum.entities.ai.EntityAITemptWith;
+import ganymedes01.etfuturum.entities.ai.walking.RandomPlaces;
 import ganymedes01.etfuturum.entities.ai.SlowMotion;
 import ganymedes01.etfuturum.entities.ai.SwimmingMoveHelper;
+import ganymedes01.etfuturum.entities.ai.WalkLimit;
 import ganymedes01.etfuturum.lib.Reference;
 import ganymedes01.etfuturum.vibration.VibrationEvent;
 import ganymedes01.etfuturum.vibration.VibrationManager;
@@ -181,12 +183,7 @@ public class EntityFrog extends EntityAnimal implements EntityAILongJump.Jumper,
 
 	@Override
 	public boolean handleWaterMovement() {
-		inWater = AquaticMovement.isTouchingWater(this);
-		if (inWater) {
-			fallDistance = 0;
-			extinguish();
-		}
-		return inWater;
+		return inWater = AquaticMovement.touchWater(this, inWater, getSplashSound());
 	}
 
 	@Override
@@ -608,11 +605,17 @@ public class EntityFrog extends EntityAnimal implements EntityAILongJump.Jumper,
 		}
 	}
 
+	private EntityPlayer findNearbyPlayer() {
+		EntityPlayer player = worldObj.getClosestPlayerToEntity(this, 6);
+		return player != null && getEntitySenses().canSee(player) ? player : null;
+	}
+
 	private class CroakTask extends EntityAIBase {
 
 		private static final int TICKS = 60;
-		/** The others are walks. */
-		private static final float CHANCE = 0.6F;
+		/** The others are walks. With somebody to look at, half of them go there. */
+		private static final float CHANCE = 0.75F;
+		private static final float CHANCE_WITH_PLAYER = 0.6F;
 
 		private int ticks;
 
@@ -622,7 +625,7 @@ public class EntityFrog extends EntityAnimal implements EntityAILongJump.Jumper,
 
 		@Override
 		public boolean shouldExecute() {
-			return onGround && !isInWater() && getPose() == Pose.STANDING && getNavigator().noPath() && rand.nextFloat() < CHANCE;
+			return onGround && !isInWater() && getPose() == Pose.STANDING && getNavigator().noPath() && rand.nextFloat() < (findNearbyPlayer() == null ? CHANCE : CHANCE_WITH_PLAYER);
 		}
 
 		@Override
@@ -651,7 +654,11 @@ public class EntityFrog extends EntityAnimal implements EntityAILongJump.Jumper,
 
 	private class StrollTask extends EntityAIBase {
 
+		private static final double VISIT_DISTANCE = 3;
+
+		private final WalkLimit limit = new WalkLimit();
 		private Vec3 target;
+		private EntityPlayer visited;
 
 		private StrollTask() {
 			setMutexBits(1);
@@ -659,6 +666,17 @@ public class EntityFrog extends EntityAnimal implements EntityAILongJump.Jumper,
 
 		@Override
 		public boolean shouldExecute() {
+			visited = null;
+			if (!isInWater()) {
+				visited = findNearbyPlayer();
+				if (visited != null && rand.nextBoolean()) {
+					target = Vec3.createVectorHelper(visited.posX, visited.boundingBox.minY, visited.posZ);
+					return getDistanceSqToEntity(visited) > VISIT_DISTANCE * VISIT_DISTANCE;
+				}
+				visited = null;
+				target = RandomPlaces.onLand(EntityFrog.this, 10, 7);
+				return target != null;
+			}
 			target = AquaticMovement.findTarget(EntityFrog.this, 10, 7, null, 0,
 					position -> isInWater() ? AquaticMovement.isWater(worldObj, position) : AquaticMovement.isReachable(worldObj, position));
 			return target != null;
@@ -666,12 +684,18 @@ public class EntityFrog extends EntityAnimal implements EntityAILongJump.Jumper,
 
 		@Override
 		public void startExecuting() {
+			limit.start(EntityFrog.this);
 			getNavigator().tryMoveToXYZ(target.xCoord, target.yCoord, target.zCoord, isInWater() ? 0.75D : 1);
 		}
 
 		@Override
 		public boolean continueExecuting() {
-			return !getNavigator().noPath();
+			return limit.isWalking(EntityFrog.this) && (visited == null || getDistanceSqToEntity(visited) > VISIT_DISTANCE * VISIT_DISTANCE);
+		}
+
+		@Override
+		public void resetTask() {
+			limit.stop(EntityFrog.this);
 		}
 	}
 }

@@ -154,22 +154,25 @@ public class Utils {
 	 * @return every entity that the given one flies through in this tick, up to the first block in its way, nearest first
 	 */
 	@SuppressWarnings("unchecked")
-	public static List<Entity> getEntitiesInPath(Entity mover, double grow, Predicate<Entity> filter) {
+	public static List<Entity> getEntitiesInPath(Entity mover, Predicate<Entity> filter) {
 		Vec3 start = Vec3.createVectorHelper(mover.posX, mover.posY, mover.posZ);
 		Vec3 end = start.addVector(mover.motionX, mover.motionY, mover.motionZ);
 		MovingObjectPosition block = mover.worldObj.func_147447_a/*rayTraceBlocks*/(Vec3.createVectorHelper(start.xCoord, start.yCoord, start.zCoord), Vec3.createVectorHelper(end.xCoord, end.yCoord, end.zCoord), false, true, false);
 		if (block != null) {
 			end = block.hitVec;
 		}
+		//It has to be more exact just after it was shot
+		double margin = MathHelper.clamp_double((mover.ticksExisted - 2) / 20D, 0, 0.3D);
 		TreeMap<Double, Entity> found = new TreeMap<>();
 		for (Entity entity : (List<Entity>) mover.worldObj.getEntitiesWithinAABBExcludingEntity(mover, mover.boundingBox.addCoord(mover.motionX, mover.motionY, mover.motionZ).expand(1, 1, 1))) {
 			if (!entity.canBeCollidedWith() || !filter.test(entity)) {
 				continue;
 			}
-			AxisAlignedBB box = entity.boundingBox.expand(grow, grow, grow);
-			MovingObjectPosition hit = box.calculateIntercept(start, end);
-			if (hit != null || box.isVecInside(start)) {
-				double distance = hit == null ? 0 : start.squareDistanceTo(hit.hitVec);
+			AxisAlignedBB box = entity.boundingBox.expand(margin, margin, margin);
+			//Something that was shot from inside of an entity doesn't hit it
+			MovingObjectPosition hit = box.isVecInside(start) ? null : box.calculateIntercept(start, end);
+			if (hit != null) {
+				double distance = start.squareDistanceTo(hit.hitVec);
 				while (found.containsKey(distance)) {
 					distance = Math.nextUp(distance);
 				}

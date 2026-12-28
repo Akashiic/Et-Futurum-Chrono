@@ -143,6 +143,11 @@ public class EntityPiglin extends EntityAbstractPiglin implements ICrossbowUser 
 		}
 		tasks.addTask(3, new EntityAIMeleeAttack(this, 1) {
 			@Override
+			protected int getCheckInterval() {
+				return 5;
+			}
+
+			@Override
 			public boolean shouldExecute() {
 				return activity == Activity.FIGHT && !hasCrossbow() && super.shouldExecute();
 			}

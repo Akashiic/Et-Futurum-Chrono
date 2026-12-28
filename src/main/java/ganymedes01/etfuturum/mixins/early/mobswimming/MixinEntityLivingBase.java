@@ -24,6 +24,8 @@ public abstract class MixinEntityLivingBase extends Entity {
 	@Unique
 	private static final double etfuturum$SKELETON_HORSE_DRAG = 0.96D;
 	@Unique
+	private static final double etfuturum$JUMP = 0.3D;
+	@Unique
 	private static final double etfuturum$GRAVITY = 0.005D;
 
 	private MixinEntityLivingBase(World world) {
@@ -33,6 +35,14 @@ public abstract class MixinEntityLivingBase extends Entity {
 	@Unique
 	private boolean etfuturum$isModernMob() {
 		return (Object) this instanceof EntityLiving && ModernMobs.isKnown(this);
+	}
+
+	/**
+	 * What walks on the ground of the water has to get onto the next block.
+	 */
+	@ModifyExpressionValue(method = "onLivingUpdate", at = @At(value = "CONSTANT", args = "doubleValue=0.03999999910593033D"))
+	private double jumpHigher(double jump) {
+		return etfuturum$isModernMob() && !((PathNavigateAccessor) ((EntityLiving) (Object) this).getNavigator()).etfuturum$canSwim() ? etfuturum$JUMP : jump;
 	}
 
 	//The first call and the first constants are those of water

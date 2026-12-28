@@ -192,7 +192,9 @@ public final class CubeTasks {
 
 		@Override
 		public void updateTask() {
-			cube.getCubeMoveHelper().setMoving(1);
+			if (cube.ticksExisted % 2 == 0) {
+				cube.getCubeMoveHelper().setMoving(1);
+			}
 		}
 	}
 }

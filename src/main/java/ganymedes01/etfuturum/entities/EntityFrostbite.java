@@ -6,6 +6,7 @@ import ganymedes01.etfuturum.blocks.BlockPowderSnow;
 import ganymedes01.etfuturum.configuration.configs.ConfigEntities;
 import ganymedes01.etfuturum.entities.ai.EntityAIBreakTurtleEgg;
 import ganymedes01.etfuturum.entities.ai.EntityAIMeleeAttack;
+import ganymedes01.etfuturum.entities.ai.EntityAIStroll;
 import ganymedes01.etfuturum.entities.ai.EntityAITargetAround;
 import ganymedes01.etfuturum.lib.Reference;
 import ganymedes01.etfuturum.potion.ModPotions;
@@ -19,7 +20,6 @@ import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.EntityAIBase;
 import net.minecraft.entity.ai.EntityAIHurtByTarget;
 import net.minecraft.entity.ai.EntityAILookIdle;
-import net.minecraft.entity.ai.EntityAIWander;
 import net.minecraft.entity.ai.EntityAIWatchClosest;
 import net.minecraft.entity.monster.EntityIronGolem;
 import net.minecraft.entity.monster.EntityZombie;
@@ -56,8 +56,8 @@ public class EntityFrostbite extends EntityZombie implements IRangedAttackMob {
 
 		tasks.taskEntries.clear();
 		tasks.addTask(1, new ThrowTask());
-		tasks.addTask(2, new EntityAIMeleeAttack(this, 1, MELEE_INTERVAL));
-		tasks.addTask(3, new EntityAIWander(this, 1));
+		tasks.addTask(2, new EntityAIMeleeAttack(this, 1, false, MELEE_INTERVAL));
+		tasks.addTask(3, new EntityAIStroll(this, 1));
 		if (ModBlocks.TURTLE_EGG.isEnabled()) {
 			tasks.addTask(4, new EntityAIBreakTurtleEgg(this, 1));
 		}

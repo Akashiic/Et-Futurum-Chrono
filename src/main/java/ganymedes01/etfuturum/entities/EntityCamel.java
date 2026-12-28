@@ -169,7 +169,7 @@ public class EntityCamel extends EntityHorse implements SeatedMount, IHeadTurnLi
 		setGrowingAge(age);
 		setBaseAttributes();
 		setHealth(getMaxHealth());
-		setStanding();
+		resetPoseTime();
 		return data;
 	}
 
@@ -291,7 +291,7 @@ public class EntityCamel extends EntityHorse implements SeatedMount, IHeadTurnLi
 	@Override
 	public boolean interact(EntityPlayer player) {
 		ItemStack stack = player.inventory.getCurrentItem();
-		if (stack != null && stack.getItem() == Items.spawn_egg) {
+		if (SpawnEggOffspring.isLeftToMob(stack)) {
 			return super.interact(player);
 		}
 		if (player.isSneaking() && !isChild()) {
@@ -565,12 +565,16 @@ public class EntityCamel extends EntityHorse implements SeatedMount, IHeadTurnLi
 		}
 	}
 
+	private void resetPoseTime() {
+		setPoseTick(Math.max(0, (int) worldObj.getTotalWorldTime() - STAND_UP_TIME));
+	}
+
 	/**
 	 * Makes it stand without the time that this usually takes.
 	 */
 	public void setStanding() {
 		if (refusesToMove()) {
-			setPoseTick(Math.max(0, (int) worldObj.getTotalWorldTime() - STAND_UP_TIME));
+			resetPoseTime();
 			VibrationManager.emit(VibrationEvent.ENTITY_ACTION, this);
 		}
 	}

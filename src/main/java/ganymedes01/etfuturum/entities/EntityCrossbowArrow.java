@@ -63,7 +63,7 @@ public class EntityCrossbowArrow extends EntityTippedArrow {
 	}
 
 	private void pierceEntities() {
-		List<Entity> targets = Utils.getEntitiesInPath(this, 0.3D, entity -> entity != shootingEntity && !pierced.contains(entity.getEntityId()) && canHit(entity));
+		List<Entity> targets = Utils.getEntitiesInPath(this, entity -> entity != shootingEntity && !pierced.contains(entity.getEntityId()) && canHit(entity));
 		for (Entity target : targets) {
 			if (!pierce(target)) {
 				return;

@@ -32,6 +32,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.DamageSource;
+import net.minecraft.util.ChunkCoordinates;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.EnumDifficulty;
 import net.minecraft.world.World;
@@ -590,7 +591,6 @@ public class EntityStrider extends EntityAnimal {
 	 */
 	private class StrollTask extends EntityAIBase {
 
-		private static final int NO_GROUND = Integer.MIN_VALUE;
 		private static final int CHANCE = 20;
 		private static final int TRIES = 10;
 		private static final int RANGE = 10;
@@ -606,28 +606,29 @@ public class EntityStrider extends EntityAnimal {
 				return false;
 			}
 			boolean inLava = isInLava();
+			ChunkCoordinates target = null;
 			for (int i = 0; i < TRIES; i++) {
 				int x = MathHelper.floor_double(posX) + rand.nextInt(2 * RANGE + 1) - RANGE;
+				int y = MathHelper.floor_double(boundingBox.minY) + rand.nextInt(2 * HEIGHT + 1) - HEIGHT;
 				int z = MathHelper.floor_double(posZ) + rand.nextInt(2 * RANGE + 1) - RANGE;
-				int y = findGround(x, MathHelper.floor_double(boundingBox.minY + 0.5D), z);
-				if (y > NO_GROUND && isWithinHomeDistance(x, y, z) && (!inLava || isLava(x, y - 1, z))) {
-					return getNavigator().tryMoveToXYZ(x + 0.5D, y, z + 0.5D, 1);
+				if (!worldObj.blockExists(x, y, z) || !isWithinHomeDistance(x, y, z)) {
+					continue;
+				}
+				if (isLava(x, y, z)) {
+					while (isLava(x, y, z)) {
+						y++;
+					}
+					target = new ChunkCoordinates(x, y, z);
+					break;
+				} else if (target == null && !inLava && isFree(worldObj.getBlock(x, y, z).getMaterial()) && worldObj.getBlock(x, y - 1, z).isOpaqueCube()) {
+					target = new ChunkCoordinates(x, y, z);
 				}
 			}
-			return false;
+			return target != null && getNavigator().tryMoveToXYZ(target.posX + 0.5D, target.posY, target.posZ + 0.5D, 1);
 		}
 
-		private int findGround(int x, int y, int z) {
-			if (!worldObj.blockExists(x, y, z)) {
-				return NO_GROUND;
-			}
-			for (int i = 0; i <= 2 * HEIGHT; i++) {
-				int height = (i & 1) == 0 ? y - i / 2 : y + (i + 1) / 2;
-				if (worldObj.isAirBlock(x, height, z) && (isLava(x, height - 1, z) || worldObj.getBlock(x, height - 1, z).getMaterial().blocksMovement())) {
-					return height;
-				}
-			}
-			return NO_GROUND;
+		private boolean isFree(Material material) {
+			return !material.isSolid() && !material.isLiquid() && material != Material.fire;
 		}
 
 		@Override

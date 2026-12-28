@@ -191,8 +191,8 @@ public class EntityIllusioner extends EntitySpellcasterIllager implements IRange
 		}
 
 		@Override
-		public boolean shouldExecute() {
-			return super.shouldExecute() && !isPotionActive(Potion.invisibility);
+		protected boolean canCast() {
+			return super.canCast() && !isPotionActive(Potion.invisibility);
 		}
 
 		@Override
@@ -216,8 +216,8 @@ public class EntityIllusioner extends EntitySpellcasterIllager implements IRange
 		}
 
 		@Override
-		public boolean shouldExecute() {
-			return super.shouldExecute() && getAttackTarget().getEntityId() != lastTarget
+		protected boolean canCast() {
+			return super.canCast() && getAttackTarget().getEntityId() != lastTarget
 					&& RegionalDifficulty.get(worldObj, MathHelper.floor_double(posX), MathHelper.floor_double(posZ)) > MIN_DIFFICULTY;
 		}
 

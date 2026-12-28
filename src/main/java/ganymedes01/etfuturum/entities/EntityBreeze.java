@@ -6,6 +6,7 @@ import ganymedes01.etfuturum.ModItems;
 import ganymedes01.etfuturum.blocks.BlockHoney;
 import ganymedes01.etfuturum.core.utils.helpers.BlockPos;
 import ganymedes01.etfuturum.entities.ai.EntityAILongJump;
+import ganymedes01.etfuturum.entities.ai.walking.RandomPlaces;
 import ganymedes01.etfuturum.lib.Reference;
 import ganymedes01.etfuturum.potion.ModPotions;
 import ganymedes01.etfuturum.spectator.SpectatorMode;
@@ -97,7 +98,8 @@ public class EntityBreeze extends EntityMob implements IHeadTurnLimit {
 
 	private int poseTime;
 	private int targetMemory;
-	private int idleTime;
+	private int slideTime;
+	private int restTime;
 	private int slideDelay;
 	private int jumpCooldown;
 	private BlockPos jumpTarget;
@@ -260,17 +262,15 @@ public class EntityBreeze extends EntityMob implements IHeadTurnLimit {
 	}
 
 	private void updateIdle() {
-		if (--idleTime > 0 || !onGround || slideDelay > 0) {
+		if (--restTime > 0 || !onGround || slideDelay > 0) {
 			return;
 		}
-		if (rand.nextInt(3) == 0) {
-			idleTime = MathHelper.getRandomIntegerInRange(rand, 20, 100);
-			return;
-		}
-		Vec3 pos = RandomPositionGenerator.findRandomTarget(this, 10, 7);
+		Vec3 pos = rand.nextInt(3) == 0 ? null : RandomPlaces.onLand(this, 10, 7);
 		if (pos != null) {
 			slideTo(pos.xCoord, pos.yCoord, pos.zCoord);
 		}
+		//It rests from the start of the slide
+		restTime = MathHelper.getRandomIntegerInRange(rand, 20, 100);
 	}
 
 	private void lookAt(double x, double y, double z) {
@@ -325,14 +325,14 @@ public class EntityBreeze extends EntityMob implements IHeadTurnLimit {
 			return;
 		}
 		setPose(Pose.SLIDING);
-		idleTime = MathHelper.getRandomIntegerInRange(rand, MIN_SLIDE_TIME, MAX_SLIDE_TIME);
+		slideTime = MathHelper.getRandomIntegerInRange(rand, MIN_SLIDE_TIME, MAX_SLIDE_TIME);
 		playSound(getSound("slide"), 1, 1);
 	}
 
 	private void updateSliding() {
-		if (--idleTime <= 0 || getNavigator().noPath()) {
+		if (--slideTime <= 0 || getNavigator().noPath()) {
 			setPose(Pose.STANDING);
-			idleTime = 0;
+			slideTime = 0;
 			if (getAttackTarget() != null) {
 				shootTime = SHOOT_TIME_AFTER_SLIDE;
 			}

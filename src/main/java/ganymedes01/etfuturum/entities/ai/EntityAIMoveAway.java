@@ -1,8 +1,8 @@
 package ganymedes01.etfuturum.entities.ai;
 
+import ganymedes01.etfuturum.entities.ai.walking.RandomPlaces;
 import net.minecraft.entity.EntityCreature;
 import net.minecraft.entity.ai.EntityAIBase;
-import net.minecraft.entity.ai.RandomPositionGenerator;
 import net.minecraft.util.Vec3;
 
 /**
@@ -45,7 +45,7 @@ public abstract class EntityAIMoveAway extends EntityAIBase {
 			return false;
 		}
 		delay = RETRY_DELAY;
-		Vec3 target = RandomPositionGenerator.findRandomTargetBlockAwayFrom(mob, RANGE, HEIGHT, threat);
+		Vec3 target = RandomPlaces.onLandAwayFrom(mob, 0, RANGE, HEIGHT, threat);
 		return target != null && threat.squareDistanceTo(target) > threat.squareDistanceTo(mob.posX, mob.posY, mob.posZ)
 				&& mob.getNavigator().tryMoveToXYZ(target.xCoord, target.yCoord, target.zCoord, speed);
 	}

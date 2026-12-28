@@ -6,14 +6,14 @@ import ganymedes01.etfuturum.entities.ai.EntityAIIdleChoice;
 import ganymedes01.etfuturum.entities.ai.EntityAIMeleeAttack;
 import ganymedes01.etfuturum.entities.ai.EntityAIOpenCustomDoor;
 import ganymedes01.etfuturum.entities.ai.HazardPathNavigator;
+import ganymedes01.etfuturum.entities.ai.WalkLimit;
+import ganymedes01.etfuturum.entities.ai.walking.RandomPlaces;
 import ganymedes01.etfuturum.gamerule.ModernGameRule;
 import net.minecraft.block.Block;
-import net.minecraft.block.material.Material;
 import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.ai.EntityAIOpenDoor;
-import net.minecraft.entity.ai.EntityAISwimming;
 import net.minecraft.entity.boss.EntityWither;
 import net.minecraft.entity.monster.EntityMob;
 import net.minecraft.entity.monster.EntityPigZombie;
@@ -58,7 +58,6 @@ public abstract class EntityAbstractPiglin extends EntityMob implements IHoglinH
 	/** Nobody sees what it does if all players are further away. */
 	private static final int AWAKE_RANGE = 64;
 	private static final int IDLE_RANGE = 8;
-	private static final int LAND_ATTEMPTS = 10;
 	private static final int UNREACHABLE_TIME = 200;
 	private static final int REACH_CHECK_INTERVAL = 10;
 	private static final double DOOR_DISTANCE = 2;
@@ -83,6 +82,7 @@ public abstract class EntityAbstractPiglin extends EntityMob implements IHoglinH
 	private EntityLivingBase lookTarget;
 	private int lookTime;
 	private EntityLivingBase walkTarget;
+	private final WalkLimit walkLimit = new WalkLimit();
 	private Vec3 walkGoal;
 	private int walkDistance;
 
@@ -90,7 +90,6 @@ public abstract class EntityAbstractPiglin extends EntityMob implements IHoglinH
 		super(world);
 		navigator = new HazardPathNavigator(this, world, HazardPathNavigator.Hazard.FIRE);
 		getNavigator().setBreakDoors(true);
-		tasks.addTask(0, new EntityAISwimming(this));
 		tasks.addTask(6, new EntityAIOpenDoor(this, true) {
 			@Override
 			public void resetTask() {
@@ -518,14 +517,23 @@ public abstract class EntityAbstractPiglin extends EntityMob implements IHoglinH
 		walkGoal = Vec3.createVectorHelper(x, y, z);
 		walkDistance = distance;
 		if (!isAtGoal()) {
-			getNavigator().tryMoveToXYZ(x, y, z, IDLE_SPEED);
+			moveTo(x, y, z);
 		}
 		return true;
 	}
 
 	protected boolean stroll(int range, int height) {
 		Vec3 target = findLand(range, height);
-		return target != null && getNavigator().tryMoveToXYZ(target.xCoord, target.yCoord, target.zCoord, IDLE_SPEED);
+		if (target == null) {
+			return false;
+		}
+		moveTo(target.xCoord, target.yCoord, target.zCoord);
+		return !getNavigator().noPath();
+	}
+
+	private void moveTo(double x, double y, double z) {
+		getNavigator().tryMoveToXYZ(x, y, z, IDLE_SPEED);
+		walkLimit.start(this);
 	}
 
 	private boolean isAtGoal() {
@@ -534,9 +542,8 @@ public abstract class EntityAbstractPiglin extends EntityMob implements IHoglinH
 	}
 
 	private void updateWalk() {
-		if (getNavigator().noPath()) {
-			walkGoal = null;
-			walkTarget = null;
+		if (!walkLimit.isWalking(this)) {
+			stopWalking();
 		} else if (walkGoal != null) {
 			if (isAtGoal()) {
 				stopWalking();
@@ -549,30 +556,14 @@ public abstract class EntityAbstractPiglin extends EntityMob implements IHoglinH
 	private void stopWalking() {
 		walkGoal = null;
 		walkTarget = null;
-		getNavigator().clearPathEntity();
+		walkLimit.stop(this);
 	}
 
 	/**
 	 * @return A random place on the ground without liquids, or null if it has not found one
 	 */
 	protected Vec3 findLand(int range, int height) {
-		for (int i = 0; i < LAND_ATTEMPTS; i++) {
-			int x = MathHelper.floor_double(posX) + rand.nextInt(2 * range + 1) - range;
-			int y = MathHelper.floor_double(boundingBox.minY) + rand.nextInt(2 * height + 1) - height;
-			int z = MathHelper.floor_double(posZ) + rand.nextInt(2 * range + 1) - range;
-			if (!worldObj.blockExists(x, y, z)) {
-				continue;
-			}
-			while (y < worldObj.getActualHeight() && worldObj.getBlock(x, y, z).getMaterial().isSolid()) {
-				y++;
-			}
-			Material material = worldObj.getBlock(x, y, z).getMaterial();
-			Block ground = worldObj.getBlock(x, y - 1, z);
-			if (ground.isOpaqueCube() && ground.getMaterial() != Material.leaves && !material.isLiquid() && material != Material.fire) {
-				return Vec3.createVectorHelper(x + 0.5D, y, z + 0.5D);
-			}
-		}
-		return null;
+		return RandomPlaces.onLand(this, range, height);
 	}
 
 	/**

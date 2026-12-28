@@ -7,6 +7,8 @@ import ganymedes01.etfuturum.entities.EntityWarden;
 import ganymedes01.etfuturum.entities.ModernMobs;
 import ganymedes01.etfuturum.entities.ai.FlyMoveHelper;
 import net.minecraft.block.Block;
+import net.minecraft.block.BlockFence;
+import net.minecraft.block.BlockDoor;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLiving;
@@ -178,6 +180,44 @@ public final class WalkingPathFinder {
 			}
 		}
 		return false;
+	}
+
+	/**
+	 * @return If the mob wouldn't mind to be there, whatever is around it
+	 */
+	public static boolean isPleasant(EntityLiving mob, int x, int y, int z) {
+		List<BlockPos> places = new ArrayList<>();
+		places.add(new BlockPos(x, y, z));
+		removeUnpleasant(mob, places);
+		return !places.isEmpty();
+	}
+
+	/**
+	 * @return If there is ground with nothing bad around it, like where mobs may step to the side while they aim
+	 */
+	public static boolean isWalkable(EntityLiving mob, int x, int y, int z) {
+		WalkingPathFinder finder = INSTANCE;
+		finder.mob = mob;
+		finder.world = mob.worldObj;
+		finder.minY = CompatBelowCore.getMinY(mob.worldObj);
+		finder.blockTypes.clear();
+		boolean isWalkable = finder.getPlaceType(x, y, z) == GroundType.WALKABLE;
+		finder.mob = null;
+		finder.world = null;
+		finder.chunk = null;
+		return isWalkable;
+	}
+
+	/**
+	 * @return If its feet are in the shape of a block, which it has to jump out of
+	 */
+	public static boolean isInBlock(EntityLiving mob) {
+		int x = MathHelper.floor_double(mob.posX);
+		int y = MathHelper.floor_double(mob.boundingBox.minY);
+		int z = MathHelper.floor_double(mob.posZ);
+		Block block = mob.worldObj.getBlock(x, y, z);
+		double top = getTop(mob.worldObj, block, x, y, z);
+		return top > 0 && mob.boundingBox.minY < y + top && !(block instanceof BlockDoor) && !(block instanceof BlockFence);
 	}
 
 	/**

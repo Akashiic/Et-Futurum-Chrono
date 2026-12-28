@@ -111,6 +111,7 @@ public final class VillagerMind implements IExtendedEntityProperties {
 	private final Map<EntityLivingBase, Boolean> visible = new IdentityHashMap<>();
 	private List<EntityVillager> visibleBabies = new ArrayList<>();
 	private EntityLivingBase hostile;
+	private int hostileSenseOffset;
 	private EntityLivingBase attacker;
 	private long hurtUntil;
 	EntityItem wantedItem;
@@ -231,23 +232,26 @@ public final class VillagerMind implements IExtendedEntityProperties {
 		nearby.sort(Comparator.comparingDouble(villager::getDistanceSqToEntity));
 		visible.clear();
 		visibleBabies = new ArrayList<>();
-		hostile = null;
 		for (EntityLivingBase entity : nearby) {
-			if (entity instanceof EntityVillager other) {
-				if (other.isChild() && villager.isChild() && canSee(other)) {
-					visibleBabies.add(other);
-				}
-			} else if (hostile == null) {
-				float fear = getFearRange(entity);
-				if (fear > 0 && villager.getDistanceSqToEntity(entity) <= fear * fear && canSee(entity)) {
-					hostile = entity;
-				}
+			if (entity instanceof EntityVillager other && other.isChild() && villager.isChild() && canSee(other)) {
+				visibleBabies.add(other);
 			}
 		}
 		if (attacker != null && (!attacker.isEntityAlive() || attacker.worldObj != villager.worldObj)) {
 			attacker = null;
 		}
 		wantedItem = findWantedItem();
+	}
+
+	private void findHostile() {
+		hostile = null;
+		for (EntityLivingBase entity : nearby) {
+			float fear = getFearRange(entity);
+			if (fear > 0 && villager.getDistanceSqToEntity(entity) <= fear * fear && canSee(entity)) {
+				hostile = entity;
+				return;
+			}
+		}
 	}
 
 	@SuppressWarnings("unchecked")
@@ -662,6 +666,10 @@ public final class VillagerMind implements IExtendedEntityProperties {
 		if (offsetTime % SENSE_INTERVAL == 0) {
 			sense(time);
 		}
+		//Not at the same time as it looks around, so it takes up to two seconds to be scared
+		if ((time + hostileSenseOffset) % SENSE_INTERVAL == 0) {
+			findHostile();
+		}
 		if (offsetTime % CLAIM_INTERVAL == 0) {
 			renewClaims();
 		}
@@ -705,7 +713,7 @@ public final class VillagerMind implements IExtendedEntityProperties {
 			setBedOccupied(bed, false);
 			bed = null;
 		}
-		sense(time);
+		hostileSenseOffset = random.nextInt(SENSE_INTERVAL);
 	}
 
 	/* Saving */

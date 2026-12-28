@@ -147,7 +147,7 @@ public class EntityThrownTrident extends EntityArrow {
 		super.onEntityUpdate();
 		if (!inGround) {
 			if (!worldObj.isRemote && !dealtDamage) {
-				List<Entity> targets = Utils.getEntitiesInPath(this, 0.3D, this::canHit);
+				List<Entity> targets = Utils.getEntitiesInPath(this, this::canHit);
 				if (!targets.isEmpty()) {
 					hit(targets.get(0));
 				}

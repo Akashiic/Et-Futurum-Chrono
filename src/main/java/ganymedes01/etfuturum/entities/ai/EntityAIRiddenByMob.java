@@ -1,12 +1,12 @@
 package ganymedes01.etfuturum.entities.ai;
 
+import ganymedes01.etfuturum.entities.ai.walking.RandomPlaces;
 import net.minecraft.entity.EntityCreature;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.IRangedAttackMob;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.EntityAIBase;
-import net.minecraft.entity.ai.RandomPositionGenerator;
 import net.minecraft.entity.ai.attributes.IAttributeInstance;
 import net.minecraft.init.Items;
 import net.minecraft.util.Vec3;
@@ -117,7 +117,7 @@ public class EntityAIRiddenByMob extends EntityAIBase {
 		if (!mount.getNavigator().noPath() || mount.getRNG().nextInt(WANDER_CHANCE) != 0) {
 			return;
 		}
-		Vec3 target = RandomPositionGenerator.findRandomTarget(mount, 10, 7);
+		Vec3 target = RandomPlaces.onLand(mount, 10, 7);
 		if (target != null) {
 			mount.getNavigator().tryMoveToXYZ(target.xCoord, target.yCoord, target.zCoord, wanderSpeed);
 		}

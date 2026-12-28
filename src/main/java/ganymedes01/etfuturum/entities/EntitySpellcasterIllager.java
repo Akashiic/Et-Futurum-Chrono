@@ -173,9 +173,21 @@ public abstract class EntitySpellcasterIllager extends EntityIllager {
 			return getAttackTarget() != null && getAttackTarget().isEntityAlive();
 		}
 
-		@Override
-		public boolean shouldExecute() {
+		protected boolean canCast() {
 			return isReady() && hasTarget();
+		}
+
+		/**
+		 * All tasks are asked before the first one starts, so the spell has to be known here for the others to wait.
+		 */
+		@Override
+		public final boolean shouldExecute() {
+			if (!canCast()) {
+				return false;
+			}
+			spellTicks = castingTime;
+			setSpell(spell);
+			return true;
 		}
 
 		@Override
@@ -186,10 +198,8 @@ public abstract class EntitySpellcasterIllager extends EntityIllager {
 		@Override
 		public void startExecuting() {
 			warmup = warmupTime;
-			spellTicks = castingTime;
 			nextUse = ticksExisted + interval;
 			playSound(prepareSound, 1, 1);
-			setSpell(spell);
 		}
 
 		@Override

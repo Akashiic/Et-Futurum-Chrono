@@ -5,6 +5,7 @@ import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import ganymedes01.etfuturum.entities.DyeMixing;
 import ganymedes01.etfuturum.entities.EntityArmourStand;
 import ganymedes01.etfuturum.entities.INeutralMob;
+import ganymedes01.etfuturum.entities.MobDyes;
 import ganymedes01.etfuturum.entities.ModernMobs;
 import ganymedes01.etfuturum.entities.ai.NeutralAnger;
 import ganymedes01.etfuturum.entities.ai.WolfTasks;
@@ -18,6 +19,7 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Items;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemFood;
+import net.minecraft.item.ItemSoup;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.world.World;
@@ -60,6 +62,9 @@ public abstract class MixinEntityWolf extends EntityTameable implements INeutral
 
 	@Shadow
 	public abstract int getCollarColor();
+
+	@Shadow
+	public abstract void setCollarColor(int color);
 
 	@Override
 	public NeutralAnger etfuturum$getAnger() {
@@ -134,11 +139,20 @@ public abstract class MixinEntityWolf extends EntityTameable implements INeutral
 	@Inject(method = "interact", at = @At("HEAD"), cancellable = true)
 	private void feed(EntityPlayer player, CallbackInfoReturnable<Boolean> cir) {
 		ItemStack held = player.getHeldItem();
-		if (held == null || !isTamed() || !ModernMobs.isKnown(this)) {
+		if (held == null || !ModernMobs.isKnown(this)) {
 			return;
 		}
-		if (held.getItem() == Items.dye && !func_152114_e/*isOwner*/(player)) {
-			cir.setReturnValue(super.interact(player));
+		if (held.getItem() instanceof ItemSoup && isBreedingItem(held) && getGrowingAge() == 0 && !isInLove() && (!isTamed() || getHealth() >= getMaxHealth())) {
+			etfuturum$consume(player, held);
+			func_146082_f/*setInLove*/(player);
+			cir.setReturnValue(true);
+			return;
+		}
+		if (!isTamed()) {
+			return;
+		}
+		if (held.getItem() == Items.dye || MobDyes.getColor(held) >= 0) {
+			etfuturum$dyeCollar(player, held, cir);
 			return;
 		}
 		if (!isBreedingItem(held) || !(held.getItem() instanceof ItemFood food) || getHealth() >= getMaxHealth()) {
@@ -146,10 +160,58 @@ public abstract class MixinEntityWolf extends EntityTameable implements INeutral
 		}
 		heal(food.func_150905_g/*getHealAmount*/(held) * etfuturum$HEALING);
 		playSound("random.eat", 1.0F, 1.0F + (rand.nextFloat() - rand.nextFloat()) * 0.2F);
-		if (!player.capabilities.isCreativeMode && --held.stackSize <= 0) {
-			player.inventory.setInventorySlotContents(player.inventory.currentItem, food.getContainerItem(held));
-		}
+		etfuturum$consume(player, held);
 		cir.setReturnValue(true);
+	}
+
+	@Unique
+	private void etfuturum$dyeCollar(EntityPlayer player, ItemStack dye, CallbackInfoReturnable<Boolean> cir) {
+		int color = func_152114_e/*isOwner*/(player) ? MobDyes.getColor(dye) : -1;
+		if (color >= 0 && color != getCollarColor()) {
+			if (!worldObj.isRemote) {
+				setCollarColor(color);
+				MobDyes.playSound(this);
+				etfuturum$consume(player, dye);
+			}
+			cir.setReturnValue(true);
+		} else {
+			etfuturum$sit(player);
+			cir.setReturnValue(func_152114_e/*isOwner*/(player) || super.interact(player));
+		}
+	}
+
+	@Unique
+	private void etfuturum$sit(EntityPlayer player) {
+		if (func_152114_e/*isOwner*/(player) && !worldObj.isRemote) {
+			aiSit.setSitting(!isSitting());
+			isJumping = false;
+			setPathToEntity(null);
+			setTarget(null);
+			setAttackTarget(null);
+		}
+	}
+
+	@Unique
+	private static void etfuturum$consume(EntityPlayer player, ItemStack stack) {
+		if (!player.capabilities.isCreativeMode && --stack.stackSize <= 0) {
+			player.inventory.setInventorySlotContents(player.inventory.currentItem, stack.getItem() instanceof ItemSoup ? new ItemStack(Items.bowl) : null);
+		}
+	}
+
+	/**
+	 * Nothing else happens with the item in the hand when it sits down or stands up.
+	 */
+	@ModifyReturnValue(method = "interact", at = @At("RETURN"))
+	private boolean answerOwner(boolean used, EntityPlayer player) {
+		if (used || !isTamed() || !func_152114_e/*isOwner*/(player) || !ModernMobs.isKnown(this)) {
+			return used;
+		}
+		ItemStack held = player.getHeldItem();
+		if (held != null) {
+			//Other mods have items for mobs
+			held.interactWithEntity(player, this);
+		}
+		return true;
 	}
 
 	@ModifyReturnValue(method = "isBreedingItem", at = @At("RETURN"))

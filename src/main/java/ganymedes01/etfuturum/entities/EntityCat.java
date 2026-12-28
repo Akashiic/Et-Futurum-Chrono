@@ -10,7 +10,6 @@ import ganymedes01.etfuturum.entities.ai.EntityAICustomAvoidEntity;
 import ganymedes01.etfuturum.entities.ai.EntityAICustomNearestAttackableTarget;
 import ganymedes01.etfuturum.entities.ai.EntityAIMoveToBlock;
 import ganymedes01.etfuturum.entities.ai.EntityAITemptWith;
-import ganymedes01.etfuturum.lib.Reference;
 import ganymedes01.etfuturum.recipes.ModRecipes;
 import ganymedes01.etfuturum.world.CatSpawner;
 import net.minecraft.block.Block;
@@ -327,10 +326,10 @@ public class EntityCat extends EntityOcelot {
 		ItemStack held = player.getHeldItem();
 		boolean isOwner = isTamed() && func_152114_e/*isOwner*/(player);
 		if (isOwner) {
-			int color = ModRecipes.getDyeColor(held);
+			int color = MobDyes.getColor(held);
 			if (color >= 0 && color != getCollarColor()) {
 				if (!worldObj.isRemote) {
-					playSound(Reference.MCAssetVer + ":item.dye.use", 1, 1);
+					MobDyes.playSound(this);
 					setCollarColor(color);
 					consume(player, held);
 					func_110163_bv/*enablePersistence*/();
@@ -361,6 +360,10 @@ public class EntityCat extends EntityOcelot {
 		setOrderedToSit(isOwner && !used && !worldObj.isRemote ? !wasOrderedToSit : wasOrderedToSit);
 		if (used && !worldObj.isRemote) {
 			func_110163_bv/*enablePersistence*/();
+		}
+		if (isOwner && !used && held != null) {
+			//Other mods have items for mobs
+			held.interactWithEntity(player, this);
 		}
 		return used || isOwner;
 	}

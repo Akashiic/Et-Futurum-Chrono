@@ -43,10 +43,6 @@ public class MobSoundHandler {
 
 	private static final int BEGGING_INTERVAL = 100;
 	/**
-	 * Ocelots make a sound every 900 ticks in newer versions, but every 80 here.
-	 */
-	private static final int OCELOT_SOUND_CHANCE = 11;
-	/**
 	 * An iron golem looks more cracked below each of these parts of its health.
 	 */
 	private static final float[] CRACK_LEVELS = {0.75F, 0.5F, 0.25F};
@@ -128,6 +124,9 @@ public class MobSoundHandler {
 		if (entity instanceof EntityHorse horse && !(horse instanceof EntityCamel)) {
 			return getHorseSound(horse, name);
 		}
+		if (entity instanceof EntityCamel camel) {
+			return name.equals("mob.horse.land") && isBabyWithSounds(camel) ? "baby_horse.land" : null;
+		}
 		if (entity instanceof EntityIronGolem golem && ConfigSounds.mobInteractionSounds && name.equals("mob.irongolem.hit") && hasCracked(golem)) {
 			golem.playSound(Reference.MCAssetVer + ":entity.iron_golem.damage", 1.0F, 1.0F);
 		}
@@ -140,7 +139,7 @@ public class MobSoundHandler {
 				return null;
 			}
 			//Wild ocelots play an empty sound
-			if (name.isEmpty() && cat.getRNG().nextInt(OCELOT_SOUND_CHANCE) == 0) {
+			if (name.isEmpty()) {
 				return "ocelot.ambient";
 			}
 			return name.equals("mob.cat.hitt") ? isDying(cat) ? "ocelot.death" : "ocelot.hurt" : null;
@@ -218,6 +217,17 @@ public class MobSoundHandler {
 				default -> type == HORSE && isBabyWithSounds(horse) ? "baby_horse.eat" : "horse.eat";
 			};
 		}
+		if (type != HORSE && isBabyWithSounds(horse)) {
+			switch (name) {
+				case "mob.horse.land":
+					return "baby_horse.land";
+				case "mob.horse.soft":
+					if (type != SKELETON_HORSE || !horse.isInWater()) {
+						return "baby_horse.step";
+					}
+				default:
+			}
+		}
 		if (type == SKELETON_HORSE && ConfigSounds.mobInteractionSounds && horse.isInWater()) {
 			return switch (name) {
 				case "mob.horse.skeleton.idle" -> horse.isInsideOfMaterial(Material.water) ? "skeleton_horse.ambient_water" : null;
@@ -246,7 +256,7 @@ public class MobSoundHandler {
 			case "mob.horse.hit" -> "baby_horse.hurt";
 			case "mob.horse.death" -> "baby_horse.death";
 			case "mob.horse.land" -> "baby_horse.land";
-			case "mob.horse.soft", "mob.horse.wood" -> "baby_horse.step";
+			case "mob.horse.soft" -> "baby_horse.step";
 			default -> null;
 		};
 	}
@@ -280,7 +290,7 @@ public class MobSoundHandler {
 	}
 
 	private static boolean hasCracked(EntityIronGolem golem) {
-		return golem.getHealth() > 0 && getCracks(golem, golem.getHealth()) > getCracks(golem, golem.prevHealth);
+		return getCracks(golem, golem.getHealth()) > getCracks(golem, golem.prevHealth);
 	}
 
 	private static int getCracks(EntityIronGolem golem, float health) {

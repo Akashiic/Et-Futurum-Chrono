@@ -1,11 +1,10 @@
 package ganymedes01.etfuturum.entities.ai;
 
+import ganymedes01.etfuturum.entities.ai.walking.WalkingPathFinder;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.EntityMoveHelper;
-import net.minecraft.pathfinding.PathNavigate;
 import net.minecraft.util.MathHelper;
-import net.minecraft.util.Vec3;
 
 public class ExtendedEntityMoveHelper extends EntityMoveHelper {
 	protected float moveForward;
@@ -62,19 +61,13 @@ public class ExtendedEntityMoveHelper extends EntityMoveHelper {
 			f4 = f1 / f4;
 			f2 = f2 * f4;
 			f3 = f3 * f4;
-			PathNavigate pathnavigate = this.entity.getNavigator();
-
-			if (pathnavigate != null) {
-				float sin = MathHelper.sin(this.entity.rotationYaw * (float) Math.PI / 180.0F);
-				float cos = MathHelper.cos(this.entity.rotationYaw * (float) Math.PI / 180.0F);
-				int width = MathHelper.ceiling_float_int(this.entity.width);
-				Vec3 entityOrigin = pathnavigate.getEntityPosition();
-				if (this.entity.onGround && !pathnavigate.isSafeToStandAt(MathHelper.floor_double(this.entity.posX + f3 * cos - f2 * sin), MathHelper.floor_double(this.entity.posY),
-						MathHelper.floor_double(this.entity.posZ + f2 * cos + f3 * sin), width, MathHelper.ceiling_float_int(this.entity.height), width, entityOrigin, 0, 0)) {
-					this.moveForward = 1.0F;
-					this.moveStrafe = 0.0F;
-					f1 = f;
-				}
+			float sin = MathHelper.sin(this.entity.rotationYaw * (float) Math.PI / 180.0F);
+			float cos = MathHelper.cos(this.entity.rotationYaw * (float) Math.PI / 180.0F);
+			//The official game mixes up the two axes here, and also moves forward while it is in the air, where there is no ground
+			if (!WalkingPathFinder.isWalkable(this.entity, MathHelper.floor_double(this.entity.posX + f2 * cos - f3 * sin), MathHelper.floor_double(this.entity.boundingBox.minY),
+					MathHelper.floor_double(this.entity.posZ + f3 * cos + f2 * sin))) {
+				this.moveForward = 1.0F;
+				this.moveStrafe = 0.0F;
 			}
 
 			this.entity.setAIMoveSpeed(f1);
@@ -97,14 +90,14 @@ public class ExtendedEntityMoveHelper extends EntityMoveHelper {
 			this.entity.rotationYaw = this.limitAngle(this.entity.rotationYaw, f9, 90.0F);
 			this.entity.setAIMoveSpeed((float) (this.speed * this.entity.getEntityAttribute(SharedMonsterAttributes.movementSpeed).getAttributeValue()));
 
-			if (d2 > (double) this.entity.stepHeight && d0 * d0 + d1 * d1 < (double) Math.max(1.0F, this.entity.width)) {
+			if (d2 > (double) this.entity.stepHeight && d0 * d0 + d1 * d1 < (double) Math.max(1.0F, this.entity.width) || WalkingPathFinder.isInBlock(this.entity)) {
 				this.entity.getJumpHelper().setJumping();
 				this.action = ExtendedEntityMoveHelper.Action.JUMPING;
 			}
 		} else if (this.action == ExtendedEntityMoveHelper.Action.JUMPING) {
 			this.entity.setAIMoveSpeed((float) (this.speed * this.entity.getEntityAttribute(SharedMonsterAttributes.movementSpeed).getAttributeValue()));
 
-			if (this.entity.onGround) {
+			if (this.entity.onGround || this.entity.isInWater() || this.entity.handleLavaMovement()) {
 				this.action = ExtendedEntityMoveHelper.Action.WAIT;
 			}
 		} else {

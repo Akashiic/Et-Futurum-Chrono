@@ -9,6 +9,7 @@ import ganymedes01.etfuturum.entities.ai.AquaticPathNavigator;
 import ganymedes01.etfuturum.entities.ai.EntityAIBreakTurtleEgg;
 import ganymedes01.etfuturum.entities.ai.EntityAIMeleeAttack;
 import ganymedes01.etfuturum.entities.ai.EntityAIMoveToBlock;
+import ganymedes01.etfuturum.entities.ai.EntityAIStroll;
 import ganymedes01.etfuturum.entities.ai.EntityAITargetAround;
 import ganymedes01.etfuturum.entities.ai.SlowMotion;
 import ganymedes01.etfuturum.items.ItemTrident;
@@ -25,7 +26,6 @@ import net.minecraft.entity.ai.EntityAIArrowAttack;
 import net.minecraft.entity.ai.EntityAIBase;
 import net.minecraft.entity.ai.EntityAIHurtByTarget;
 import net.minecraft.entity.ai.EntityAILookIdle;
-import net.minecraft.entity.ai.EntityAIWander;
 import net.minecraft.entity.ai.EntityAIWatchClosest;
 import net.minecraft.entity.ai.EntityMoveHelper;
 import net.minecraft.entity.monster.EntityIronGolem;
@@ -96,7 +96,7 @@ public class EntityDrowned extends EntityZombie implements IRangedAttackMob, ITr
 		}
 		tasks.addTask(5, new GoToBeachTask());
 		tasks.addTask(6, new SwimUpTask());
-		tasks.addTask(7, new EntityAIWander(this, 1));
+		tasks.addTask(7, new EntityAIStroll(this, 1));
 		tasks.addTask(8, new EntityAIWatchClosest(this, EntityPlayer.class, 8));
 		tasks.addTask(8, new EntityAILookIdle(this));
 
@@ -498,7 +498,7 @@ public class EntityDrowned extends EntityZombie implements IRangedAttackMob, ITr
 	private class AttackTask extends EntityAIMeleeAttack {
 
 		private AttackTask() {
-			super(EntityDrowned.this, 1);
+			super(EntityDrowned.this, 1, false);
 		}
 
 		@Override

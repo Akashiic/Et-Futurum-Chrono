@@ -185,29 +185,12 @@ public class EntityDolphin extends EntityAgeable implements IAnimals {
 
 	@Override
 	public boolean handleWaterMovement() {
-		boolean wasInWater = inWater;
-		inWater = AquaticMovement.isTouchingWater(this);
-		if (inWater) {
-			if (!wasInWater && ticksExisted > 1) {
-				AquaticMovement.splash(this, getSplashSound());
-			}
-			fallDistance = 0;
-			extinguish();
-		}
-		return inWater;
+		return inWater = AquaticMovement.touchWater(this, inWater, getSplashSound());
 	}
 
 	@Override
 	public boolean isPushedByWater() {
 		return false;
-	}
-
-	/**
-	 * Needed for the sound of swimming.
-	 */
-	@Override
-	protected boolean canTriggerWalking() {
-		return isInWater();
 	}
 
 	/* Air and moistness */
@@ -464,10 +447,6 @@ public class EntityDolphin extends EntityAgeable implements IAnimals {
 	@Override
 	protected String getSplashSound() {
 		return getSound("splash");
-	}
-
-	@Override
-	protected void func_145780_a/*playStepSound*/(int x, int y, int z, Block block) {
 	}
 
 	/**

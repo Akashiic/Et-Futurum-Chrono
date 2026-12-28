@@ -10,6 +10,7 @@ import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityAgeable;
 import net.minecraft.entity.EntityLiving;
+import net.minecraft.entity.passive.EntityHorse;
 import net.minecraft.entity.passive.EntityVillager;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
@@ -49,7 +50,7 @@ public class GoldenDandelionHandler {
 	@SubscribeEvent(priority = EventPriority.HIGH)
 	public void onEntityInteract(EntityInteractEvent event) {
 		ItemStack stack = event.entityPlayer.getCurrentEquippedItem();
-		if (stack == null || stack.getItem() != ModBlocks.GOLDEN_DANDELION.getItem() || event.target instanceof EntityVillager
+		if (stack == null || stack.getItem() != ModBlocks.GOLDEN_DANDELION.getItem() || event.target instanceof EntityVillager || event.target instanceof EntityHorse horse && horse.func_110256_cu/*isUndead*/()
 				|| !(event.target instanceof EntityAgeable) && !(event.target instanceof EntityTadpole)) {
 			return;
 		}

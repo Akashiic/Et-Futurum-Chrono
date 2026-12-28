@@ -119,7 +119,7 @@ public abstract class MixinEntityWither extends EntityMob implements INoGravityE
 	/** It flies to where it wants to be, and only falls while it does nothing. */
 	@Override
 	public void moveEntityWithHeading(float strafe, float forward) {
-		if (!etfuturum$isModern() || worldObj.isRemote || !etfuturum$noGravity || isInWater() || handleLavaMovement()) {
+		if (!etfuturum$isModern() || worldObj.isRemote || !etfuturum$noGravity) {
 			super.moveEntityWithHeading(strafe, forward);
 		} else {
 			AirMovement.fly(this, strafe, etfuturum$moveVertical, forward);

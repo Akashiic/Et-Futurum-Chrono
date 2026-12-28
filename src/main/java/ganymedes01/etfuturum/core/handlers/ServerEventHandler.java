@@ -60,9 +60,11 @@ import ganymedes01.etfuturum.elytra.IElytraPlayer;
 
 import ganymedes01.etfuturum.entities.EntityAbstractNautilus;
 import ganymedes01.etfuturum.entities.EntityAxolotl;
+import ganymedes01.etfuturum.entities.EntityBee;
 import ganymedes01.etfuturum.entities.EntityBoostingFireworkRocket;
 import ganymedes01.etfuturum.entities.EntityBrownMooshroom;
 import ganymedes01.etfuturum.entities.EntityCamelHusk;
+import ganymedes01.etfuturum.entities.EntityCat;
 import ganymedes01.etfuturum.entities.EntityDrowned;
 import ganymedes01.etfuturum.entities.EntityEndermite;
 import ganymedes01.etfuturum.entities.EntityFox;
@@ -90,6 +92,7 @@ import ganymedes01.etfuturum.entities.ZombieDrowning;
 import ganymedes01.etfuturum.entities.MobConversion;
 import ganymedes01.etfuturum.entities.Mooshrooms;
 import ganymedes01.etfuturum.entities.SeatedMount;
+import ganymedes01.etfuturum.entities.MobDyes;
 import ganymedes01.etfuturum.entities.ModernMobs;
 import ganymedes01.etfuturum.entities.ai.EntityAIAvoidLlama;
 import ganymedes01.etfuturum.entities.villager.EntityAIFearRaiders;
@@ -183,6 +186,7 @@ import net.minecraft.item.ItemBucket;
 import net.minecraft.item.ItemHoe;
 import net.minecraft.item.ItemPotion;
 import net.minecraft.item.ItemShears;
+import net.minecraft.item.ItemSoup;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.ItemTool;
 import net.minecraft.nbt.NBTTagCompound;
@@ -1844,7 +1848,7 @@ public class ServerEventHandler {
 			if (!animal.isChild()) {
 				if (isNewFood(animal, stack) && animal.getGrowingAge() == 0)
 					setAnimalInLove(animal, event.entityPlayer, stack);
-			} else if (ConfigEntities.enableBabyGrowthBoost && isFoodItem(animal, stack) && !feedsOwnBabies(animal) && !(animal instanceof EntityWolf wolf && wolf.isTamed() && wolf.getHealth() < wolf.getMaxHealth())) {
+			} else if (ConfigEntities.enableBabyGrowthBoost && isFoodItem(animal, stack) && !feedsOwnBabies(animal) && !(animal instanceof EntityBee bee && bee.isPoisonedBy(stack)) && !(animal instanceof EntityWolf wolf && wolf.isTamed() && wolf.getHealth() < wolf.getMaxHealth())) {
 				feedBaby(animal, event.entityPlayer, stack);
 			}
 
@@ -1855,6 +1859,7 @@ public class ServerEventHandler {
 					if (ArrayUtils.contains(ModRecipes.ore_dyes, OreDictionary.getOreName(oreID)) && sheep.getFleeceColor() != fleeceColour
 							&& !sheep.getSheared()) {
 						sheep.setFleeceColor(fleeceColour);
+						MobDyes.playSound(sheep);
 						if (!event.entityPlayer.capabilities.isCreativeMode)
 							--stack.stackSize;
 						break;
@@ -1922,14 +1927,14 @@ public class ServerEventHandler {
 
 		if (!player.capabilities.isCreativeMode)
 			if (--stack.stackSize <= 0)
-				player.inventory.setInventorySlotContents(player.inventory.currentItem, null);
+				player.inventory.setInventorySlotContents(player.inventory.currentItem, stack.getItem() instanceof ItemSoup ? new ItemStack(Items.bowl) : null);
 	}
 
 	/**
 	 * These already grow when they are clicked with food.
 	 */
 	private static boolean feedsOwnBabies(EntityAnimal animal) {
-		return animal instanceof EntityHorse || animal instanceof EntityAxolotl || animal instanceof EntityAbstractNautilus;
+		return animal instanceof EntityHorse || animal instanceof EntityAxolotl || animal instanceof EntityAbstractNautilus || animal instanceof EntityCat cat && !cat.isTamed();
 	}
 
 	private boolean isFoodItem(EntityAnimal animal, ItemStack food) {

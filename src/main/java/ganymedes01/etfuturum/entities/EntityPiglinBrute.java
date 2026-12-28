@@ -31,6 +31,8 @@ public class EntityPiglinBrute extends EntityAbstractPiglin {
 	private static final float ANGRY_SOUND_CHANCE = 0.0125F;
 
 	private EntityLivingBase nemesis;
+	/** Where it came from. It may leave that place, so this isn't its home area, which leashes use too */
+	private ChunkCoordinates post;
 	private int nextWayHome;
 	private int nextHomeStroll;
 	private boolean ignoresLoot;
@@ -40,7 +42,12 @@ public class EntityPiglinBrute extends EntityAbstractPiglin {
 		setSize(0.6F, 1.95F);
 		experienceValue = 20;
 		setCanPickUpLoot(true);
-		tasks.addTask(3, new EntityAIMeleeAttack(this, 1));
+		tasks.addTask(3, new EntityAIMeleeAttack(this, 1) {
+			@Override
+			protected int getCheckInterval() {
+				return 5;
+			}
+		});
 		addIdleTasks(7, 9).add(2, this::walkToOtherBrute).add(2, this::walkHome).add(2, this::strollAroundHome);
 	}
 
@@ -49,8 +56,7 @@ public class EntityPiglinBrute extends EntityAbstractPiglin {
 	}
 
 	private boolean isNearHome(int distance) {
-		ChunkCoordinates home = getHomePosition();
-		return hasHome() && getDistanceSq(home.posX + 0.5D, home.posY + 0.5D, home.posZ + 0.5D) < distance * distance;
+		return post != null && getDistanceSq(post.posX + 0.5D, post.posY + 0.5D, post.posZ + 0.5D) < distance * distance;
 	}
 
 	private boolean walkHome() {
@@ -59,8 +65,7 @@ public class EntityPiglinBrute extends EntityAbstractPiglin {
 		}
 		if (ticksExisted > nextWayHome) {
 			nextWayHome = ticksExisted + GO_HOME_INTERVAL;
-			ChunkCoordinates home = getHomePosition();
-			walkTo(home.posX + 0.5D, home.posY, home.posZ + 0.5D, 2);
+			walkTo(post.posX + 0.5D, post.posY, post.posZ + 0.5D, 2);
 		}
 		return true;
 	}
@@ -113,9 +118,8 @@ public class EntityPiglinBrute extends EntityAbstractPiglin {
 	@Override
 	public void writeEntityToNBT(NBTTagCompound nbt) {
 		super.writeEntityToNBT(nbt);
-		if (hasHome()) {
-			ChunkCoordinates home = getHomePosition();
-			nbt.setIntArray("Home", new int[]{home.posX, home.posY, home.posZ});
+		if (post != null) {
+			nbt.setIntArray("Home", new int[]{post.posX, post.posY, post.posZ});
 		}
 	}
 
@@ -128,14 +132,14 @@ public class EntityPiglinBrute extends EntityAbstractPiglin {
 		getEntityAttribute(SharedMonsterAttributes.followRange).setBaseValue(SENSE_RANGE);
 		int[] home = nbt.getIntArray("Home");
 		if (home.length == 3) {
-			setHomeArea(home[0], home[1], home[2], HOME_DISTANCE);
+			post = new ChunkCoordinates(home[0], home[1], home[2]);
 		}
 	}
 
 	@Override
 	public IEntityLivingData onSpawnWithEgg(IEntityLivingData data) {
 		data = super.onSpawnWithEgg(data);
-		setHomeArea(MathHelper.floor_double(posX), MathHelper.floor_double(boundingBox.minY), MathHelper.floor_double(posZ), HOME_DISTANCE);
+		post = new ChunkCoordinates(MathHelper.floor_double(posX), MathHelper.floor_double(boundingBox.minY), MathHelper.floor_double(posZ));
 		addRandomArmor();
 		return data;
 	}

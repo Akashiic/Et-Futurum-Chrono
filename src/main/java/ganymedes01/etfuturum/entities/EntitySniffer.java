@@ -7,6 +7,8 @@ import ganymedes01.etfuturum.core.utils.helpers.BlockPos;
 import ganymedes01.etfuturum.entities.ai.EntityAIBreed;
 import ganymedes01.etfuturum.entities.ai.EntityAIIdleWalk;
 import ganymedes01.etfuturum.entities.ai.EntityAITemptWith;
+import ganymedes01.etfuturum.entities.ai.WalkLimit;
+import ganymedes01.etfuturum.entities.ai.walking.RandomPlaces;
 import ganymedes01.etfuturum.lib.Reference;
 import ganymedes01.etfuturum.vibration.VibrationEvent;
 import ganymedes01.etfuturum.vibration.VibrationManager;
@@ -19,7 +21,6 @@ import net.minecraft.entity.ai.EntityAILookIdle;
 import net.minecraft.entity.ai.EntityAIPanic;
 import net.minecraft.entity.ai.EntityAISwimming;
 import net.minecraft.entity.ai.EntityAIWatchClosest;
-import net.minecraft.entity.ai.RandomPositionGenerator;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.passive.EntityAnimal;
 import net.minecraft.entity.player.EntityPlayer;
@@ -79,7 +80,7 @@ public class EntitySniffer extends EntityAnimal implements IHeadTurnLimit {
 		});
 		tasks.addTask(4, new DigTask());
 		tasks.addTask(5, new ScentTask());
-		tasks.addTask(6, new EntityAIIdleWalk(this, 1, 1, 2, 2, EntityPlayer.class, 6));
+		tasks.addTask(6, new EntityAIIdleWalk(this, 1, 1, 2, 2, EntityPlayer.class, 6, new WalkLimit(500, 700)));
 		tasks.addTask(7, new EntityAIWatchClosest(this, EntityPlayer.class, 6));
 		tasks.addTask(8, new EntityAILookIdle(this));
 	}
@@ -420,7 +421,7 @@ public class EntitySniffer extends EntityAnimal implements IHeadTurnLimit {
 
 		private boolean startSearching() {
 			for (int i = 0; i < TARGET_TRIES; i++) {
-				Vec3 target = RandomPositionGenerator.findRandomTarget(EntitySniffer.this, 10 + 2 * i, 3);
+				Vec3 target = RandomPlaces.onLand(EntitySniffer.this, 10 + 2 * i, 3);
 				if (target == null) {
 					continue;
 				}

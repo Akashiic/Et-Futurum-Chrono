@@ -113,8 +113,12 @@ public class BlockPowderSnow extends BlockQuadModel {
 		return (int) Math.max(data.getInteger(FROZEN_TICKS_TAG) - THAW_SPEED * elapsed, 0);
 	}
 
+	public static boolean isImmune(EntityLivingBase entity) {
+		return entity instanceof EntitySnowman || entity instanceof EntityPolarBear || entity.getCreatureAttribute() == EnumCreatureAttribute.UNDEAD;
+	}
+
 	public static boolean canFreeze(EntityLivingBase entity) {
-		if (entity instanceof EntitySnowman || entity instanceof EntityPolarBear || entity.getCreatureAttribute() == EnumCreatureAttribute.UNDEAD || entity instanceof EntityPlayer player && player.capabilities.isCreativeMode) {
+		if (isImmune(entity) || entity instanceof EntityPlayer player && player.capabilities.isCreativeMode) {
 			return false;
 		}
 		if (entity instanceof EntitySulfurCube cube && cube.hasBlock()) {

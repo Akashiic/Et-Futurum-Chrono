@@ -49,7 +49,7 @@ public class EntityVindicator extends EntityIllager {
 			}
 		});
 		tasks.addTask(4, new EntityAIHoldGround(this, 10));
-		tasks.addTask(5, new EntityAIMeleeAttack(this, 1) {
+		tasks.addTask(5, new EntityAIMeleeAttack(this, 1, false) {
 			@Override
 			public void startExecuting() {
 				super.startExecuting();

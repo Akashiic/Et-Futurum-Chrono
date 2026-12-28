@@ -13,6 +13,7 @@ import ganymedes01.etfuturum.entities.ai.AquaticMovement;
 import ganymedes01.etfuturum.entities.ai.AquaticPathNavigator;
 import ganymedes01.etfuturum.entities.ai.FlyMoveHelper;
 import ganymedes01.etfuturum.entities.ai.SlowMotion;
+import ganymedes01.etfuturum.entities.ai.WalkLimit;
 import ganymedes01.etfuturum.entities.attributes.EtFuturumEntityAttributes;
 import ganymedes01.etfuturum.lib.Reference;
 import ganymedes01.etfuturum.spectator.SpectatorMode;
@@ -821,6 +822,7 @@ public class EntityAllay extends EntityCreature implements INoGravityEntity, Vib
 
 	private class FlyAroundTask extends EntityAIBase {
 
+		private final WalkLimit limit = new WalkLimit();
 		private static final int RANGE = 10;
 		private static final int HEIGHT = 7;
 		private static final int OFFSET = -2;
@@ -843,18 +845,24 @@ public class EntityAllay extends EntityCreature implements INoGravityEntity, Vib
 				return false;
 			}
 			Vec3 look = getLookVec();
-			target = AirPositions.findAnywhere(EntityAllay.this, RANGE, HEIGHT, OFFSET, look.xCoord, look.zCoord, Math.PI / 2, true);
+			target = AirPositions.findAnywhere(EntityAllay.this, RANGE, HEIGHT, OFFSET, look.xCoord, look.zCoord, Math.PI / 2);
 			return target != null;
 		}
 
 		@Override
 		public void startExecuting() {
+			limit.start(EntityAllay.this);
 			getNavigator().tryMoveToXYZ(target.xCoord, target.yCoord, target.zCoord, 1);
 		}
 
 		@Override
 		public boolean continueExecuting() {
-			return !getNavigator().noPath();
+			return limit.isWalking(EntityAllay.this);
+		}
+
+		@Override
+		public void resetTask() {
+			limit.stop(EntityAllay.this);
 		}
 	}
 }

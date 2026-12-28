@@ -107,6 +107,7 @@ public class EntityBee extends EntityAnimal implements INoGravityEntity, INeutra
 	private static final double WATER_DRAG = 0.8D;
 	private static final double LAVA_DRAG = 0.5D;
 	private static final double AIR_DRAG = 0.91D;
+	private static final double GRAVITY = 0.08D;
 
 	private final NeutralAnger anger = new NeutralAnger(this);
 	private final SlowMotion slowMotion = new SlowMotion();
@@ -122,6 +123,8 @@ public class EntityBee extends EntityAnimal implements INoGravityEntity, INeutra
 	private int hiveCooldown;
 	private int flowerCooldown;
 	private int underWaterTicks;
+	/** It falls until it flies for the first time. */
+	private boolean hasNoGravity;
 	private BlockPos flowerPos;
 	private BlockPos hivePos;
 
@@ -181,6 +184,7 @@ public class EntityBee extends EntityAnimal implements INoGravityEntity, INeutra
 		if (flowerPos != null) {
 			nbt.setTag("FlowerPos", BlockPos.writeToNBT(flowerPos));
 		}
+		nbt.setBoolean("NoGravity", hasNoGravity);
 		nbt.setBoolean("HasNectar", hasNectar());
 		nbt.setBoolean("HasStung", hasStung());
 		nbt.setInteger("TicksSincePollination", ticksWithoutNectar);
@@ -194,6 +198,8 @@ public class EntityBee extends EntityAnimal implements INoGravityEntity, INeutra
 		super.readEntityFromNBT(nbt);
 		hivePos = nbt.hasKey("HivePos") ? BlockPos.readFromNBT(nbt.getCompoundTag("HivePos")) : null;
 		flowerPos = nbt.hasKey("FlowerPos") ? BlockPos.readFromNBT(nbt.getCompoundTag("FlowerPos")) : null;
+		//Bees from before this was saved have flown already
+		hasNoGravity = !nbt.hasKey("NoGravity") || nbt.getBoolean("NoGravity");
 		setHasNectar(nbt.getBoolean("HasNectar"));
 		setBeeFlag(STUNG, nbt.getBoolean("HasStung"));
 		ticksWithoutNectar = nbt.getInteger("TicksSincePollination");
@@ -378,10 +384,10 @@ public class EntityBee extends EntityAnimal implements INoGravityEntity, INeutra
 	@Override
 	public boolean interact(EntityPlayer player) {
 		ItemStack held = player.getHeldItem();
-		PotionEffect effect = isBreedingItem(held) ? getFlowerEffect(Block.getBlockFromItem(held.getItem())) : null;
-		if (effect == null) {
+		if (!isPoisonedBy(held)) {
 			return super.interact(player);
 		}
+		PotionEffect effect = getFlowerEffect(Block.getBlockFromItem(held.getItem()));
 		if (!player.capabilities.isCreativeMode && --held.stackSize <= 0) {
 			player.inventory.setInventorySlotContents(player.inventory.currentItem, null);
 		}
@@ -389,6 +395,13 @@ public class EntityBee extends EntityAnimal implements INoGravityEntity, INeutra
 			addPotionEffect(effect);
 		}
 		return true;
+	}
+
+	/**
+	 * @return If it is food that hurts it, instead of what it breeds or grows with
+	 */
+	public boolean isPoisonedBy(ItemStack stack) {
+		return isBreedingItem(stack) && getFlowerEffect(Block.getBlockFromItem(stack.getItem())) != null;
 	}
 
 	@Override
@@ -546,11 +559,12 @@ public class EntityBee extends EntityAnimal implements INoGravityEntity, INeutra
 
 	@Override
 	public void setNoGravity(boolean value) {
+		hasNoGravity = value;
 	}
 
 	@Override
 	public boolean hasNoGravity() {
-		return true;
+		return hasNoGravity;
 	}
 
 	@Override
@@ -575,7 +589,13 @@ public class EntityBee extends EntityAnimal implements INoGravityEntity, INeutra
 			motionY += moveVertical * acceleration;
 			moveEntity(motionX, motionY, motionZ);
 			motionX *= groundDrag;
-			motionY *= drag;
+			if (hasNoGravity) {
+				motionY *= drag;
+			} else if (inWater || inLava) {
+				motionY = motionY * drag - GRAVITY / (inWater ? 16 : 4);
+			} else {
+				motionY = (motionY - GRAVITY) * drag;
+			}
 			motionZ *= groundDrag;
 			slowMotion.remember(this);
 		}
@@ -603,7 +623,7 @@ public class EntityBee extends EntityAnimal implements INoGravityEntity, INeutra
 		if (steps < 15) {
 			range = verticalRange = steps / 2;
 		}
-		Vec3 target = AirPositions.findAnywhere(this, range, verticalRange, height > 2 ? 4 : height < -2 ? -4 : 0, pos.getX() + 0.5D - posX, pos.getZ() + 0.5D - posZ, Math.PI / 10, false);
+		Vec3 target = AirPositions.findAnywhere(this, range, verticalRange, height > 2 ? 4 : height < -2 ? -4 : 0, pos.getX() + 0.5D - posX, pos.getZ() + 0.5D - posZ, Math.PI / 10);
 		if (target != null) {
 			getNavigator().tryMoveToXYZ(target.xCoord, target.yCoord, target.zCoord, 1);
 		}
@@ -1128,7 +1148,7 @@ public class EntityBee extends EntityAnimal implements INoGravityEntity, INeutra
 			}
 			Vec3 target = AirPositions.findAboveGround(EntityBee.this, RANGE, 7, 1, 3, x, z, Math.PI / 2, true);
 			if (target == null) {
-				target = AirPositions.findAnywhere(EntityBee.this, RANGE, 4, -2, x, z, Math.PI / 2, true);
+				target = AirPositions.findAnywhere(EntityBee.this, RANGE, 4, -2, x, z, Math.PI / 2);
 			}
 			if (target != null) {
 				getNavigator().tryMoveToXYZ(target.xCoord, target.yCoord, target.zCoord, 1);

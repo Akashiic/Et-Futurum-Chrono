@@ -1,6 +1,8 @@
 package ganymedes01.etfuturum.mixins.early.villagers;
 
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import cpw.mods.fml.common.registry.VillagerRegistry;
+import ganymedes01.etfuturum.entities.ModernMobs;
 import ganymedes01.etfuturum.entities.villager.VillagerAccess;
 import ganymedes01.etfuturum.entities.villager.VillagerData;
 import ganymedes01.etfuturum.entities.villager.VillagerJob;
@@ -106,10 +108,18 @@ public abstract class MixinEntityVillager extends EntityAgeable implements Villa
 			cir.setReturnValue(false);
 			return;
 		}
-		VillagerData data = isChild() && !worldObj.isRemote && player.getCurrentEquippedItem() == null ? VillagerData.get(this) : null;
+		VillagerData data = isChild() && !worldObj.isRemote && (player.getHeldItem() == null || player.getHeldItem().getItem() != Items.lead) ? VillagerData.get(this) : null;
 		if (data != null) {
 			data.refuse();
 		}
+	}
+
+	/**
+	 * Those that sneak trade, too.
+	 */
+	@ModifyExpressionValue(method = "interact", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/player/EntityPlayer;isSneaking()Z"))
+	private boolean tradeAnyway(boolean isSneaking) {
+		return isSneaking && !ModernMobs.isKnown(this);
 	}
 
 	@Override

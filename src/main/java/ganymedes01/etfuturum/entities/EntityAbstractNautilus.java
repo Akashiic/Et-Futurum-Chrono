@@ -38,6 +38,7 @@ import net.minecraft.inventory.IInventory;
 import net.minecraft.inventory.InventoryBasic;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemFishFood;
+import net.minecraft.item.ItemFood;
 import net.minecraft.item.ItemShears;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
@@ -58,6 +59,7 @@ import java.util.UUID;
  */
 public abstract class EntityAbstractNautilus extends EntityAnimal implements IEntityOwnable {
 
+	private static final int HEALING = 2;
 	private static final int FLAGS = 16;
 	private static final int FLAG_TAME = 1;
 	private static final int FLAG_SADDLE = 2;
@@ -133,7 +135,7 @@ public abstract class EntityAbstractNautilus extends EntityAnimal implements IEn
 			}
 		});
 		tasks.addTask(3, new ChargeTask());
-		tasks.addTask(6, new EntityAISwim(this, 1));
+		tasks.addTask(6, new EntityAISwim(this, 1).limit());
 		tasks.addTask(7, new EntityAIWatchClosest(this, EntityPlayer.class, 6));
 		tasks.addTask(7, new EntityAILookIdle(this));
 	}
@@ -318,7 +320,7 @@ public abstract class EntityAbstractNautilus extends EntityAnimal implements IEn
 	@Override
 	public boolean interact(EntityPlayer player) {
 		ItemStack held = player.getHeldItem();
-		if (held != null && held.getItem() == Items.spawn_egg) {
+		if (SpawnEggOffspring.isLeftToMob(held)) {
 			return super.interact(player);
 		}
 		if (!worldObj.isRemote) {
@@ -369,7 +371,7 @@ public abstract class EntityAbstractNautilus extends EntityAnimal implements IEn
 			}
 			worldObj.setEntityState(this, (byte) (isTamed() ? 7 : 6));
 		} else if (isHurt) {
-			heal(2);
+			heal(HEALING * getNutrition(stack));
 		} else if (isChild()) {
 			addGrowth(-getGrowingAge() / 20 / 10);
 		} else {
@@ -380,6 +382,13 @@ public abstract class EntityAbstractNautilus extends EntityAnimal implements IEn
 
 	protected boolean canBreed() {
 		return true;
+	}
+
+	private static int getNutrition(ItemStack fish) {
+		if (fish.getItem() instanceof ItemFood food) {
+			return food.func_150905_g/*getHealAmount*/(fish);
+		}
+		return isEnabledItem(fish, ModItems.COD_BUCKET) || isEnabledItem(fish, ModItems.SALMON_BUCKET) ? 2 : 1;
 	}
 
 	private static void consume(EntityPlayer player, ItemStack stack) {
@@ -685,29 +694,12 @@ public abstract class EntityAbstractNautilus extends EntityAnimal implements IEn
 
 	@Override
 	public boolean handleWaterMovement() {
-		boolean wasInWater = inWater;
-		inWater = AquaticMovement.isTouchingWater(this);
-		if (inWater) {
-			if (!wasInWater && ticksExisted > 1) {
-				AquaticMovement.splash(this, getSplashSound());
-			}
-			fallDistance = 0;
-			extinguish();
-		}
-		return inWater;
+		return inWater = AquaticMovement.touchWater(this, inWater, getSplashSound());
 	}
 
 	@Override
 	public boolean isPushedByWater() {
 		return false;
-	}
-
-	/**
-	 * Needed for the sound of swimming.
-	 */
-	@Override
-	protected boolean canTriggerWalking() {
-		return isInWater();
 	}
 
 	@Override

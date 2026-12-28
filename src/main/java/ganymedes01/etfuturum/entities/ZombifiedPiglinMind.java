@@ -247,7 +247,7 @@ public class ZombifiedPiglinMind {
 		private int ticks;
 
 		private AttackTask() {
-			super(ZombifiedPiglinMind.this.mob, 1, INTERVAL);
+			super(ZombifiedPiglinMind.this.mob, 1, false, INTERVAL);
 		}
 
 		@Override
