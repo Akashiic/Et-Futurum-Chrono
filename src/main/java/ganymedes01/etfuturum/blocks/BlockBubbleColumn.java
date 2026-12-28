@@ -52,24 +52,12 @@ public class BlockBubbleColumn extends BaseBlock implements IInitAction {
 	@Override
 	public void randomDisplayTick(World worldIn, int x, int y, int z, Random random) {
 		super.randomDisplayTick(worldIn, x, y, z, random);
-		int particleSetting = Minecraft.getMinecraft().gameSettings.particleSetting;
 		boolean up = isUp(worldIn.getBlockMetadata(x, y, z));
 		if (up) {
-			// Centered bubble: always spawned regardless of setting
 			CustomParticles.spawnBubbleColumnUp(worldIn, x + 0.5, y, z + 0.5, 0, 0.04, 0);
-			// Random bubble: always (All), 60% chance (Decreased), skip (Minimal)
-			if (particleSetting == 0 || (particleSetting == 1 && random.nextFloat() < 0.6f)) {
-				CustomParticles.spawnBubbleColumnUp(worldIn,
-					x + random.nextFloat(), y + random.nextFloat(), z + random.nextFloat(), 0, 0.04, 0);
-			}
+			CustomParticles.spawnBubbleColumnUp(worldIn, x + random.nextFloat(), y + random.nextFloat(), z + random.nextFloat(), 0, 0.04, 0);
 		} else {
-			// All: 50%, Decreased: 40%, Minimal: 25%
-			boolean spawn = particleSetting == 0 ? random.nextInt(2) == 0
-						  : particleSetting == 1 ? random.nextFloat() < 0.4f
-						  : random.nextInt(4) == 0;
-			if (spawn) {
-				CustomParticles.spawnWaterCurrentDown(worldIn, x + 0.5, y + 0.8, z + 0.5);
-			}
+			CustomParticles.spawnWaterCurrentDown(worldIn, x + 0.5, y + 0.8, z);
 		}
 		if (random.nextInt(200) == 0) {
 			worldIn.playSound(x + random.nextFloat(), y + random.nextFloat(), z + random.nextFloat(),

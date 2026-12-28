@@ -1,6 +1,7 @@
 package ganymedes01.etfuturum.items;
 
 import ganymedes01.etfuturum.ModBlocks;
+import ganymedes01.etfuturum.compat.CompatBelowCore;
 import ganymedes01.etfuturum.configuration.configs.ConfigBlocksItems;
 import ganymedes01.etfuturum.dispenser.DispenserBehaviourPowderSnow;
 import ganymedes01.etfuturum.lib.Reference;
@@ -28,7 +29,7 @@ public class ItemPowderSnowBucket extends BaseItem {
 	 * @return If there was space for the snow
 	 */
 	public static boolean place(World world, int x, int y, int z, EntityPlayer player) {
-		if (y < 0 || y >= world.getHeight() || !world.getBlock(x, y, z).isReplaceable(world, x, y, z)) {
+		if (y < CompatBelowCore.getMinY(world) || y >= world.getHeight() || !world.getBlock(x, y, z).isReplaceable(world, x, y, z)) {
 			return false;
 		}
 		if (!world.isRemote) {

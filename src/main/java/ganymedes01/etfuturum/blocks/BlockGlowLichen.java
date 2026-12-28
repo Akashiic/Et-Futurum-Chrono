@@ -7,10 +7,7 @@ import ganymedes01.etfuturum.core.utils.helpers.BlockPos;
 import ganymedes01.etfuturum.tileentities.TileEntityGlowLichen;
 import net.minecraft.block.IGrowable;
 import net.minecraft.block.material.Material;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.init.Items;
 import net.minecraft.item.Item;
-import net.minecraft.item.ItemShears;
 import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.world.IBlockAccess;
@@ -30,25 +27,6 @@ public class BlockGlowLichen extends BlockMultiface implements IShearable, IGrow
         this.lightValue = 7;
         Utils.setBlockSound(this, ModSounds.soundGlowLichen);
         this.setHardness(0.2F);
-    }
-
-    @Override
-    public float getPlayerRelativeBlockHardness(EntityPlayer player, World world, int x, int y, int z) {
-        if (player != null && isHoldingShears(player.getHeldItem())) {
-            return 0.1F / this.getBlockHardness(world, x, y, z); // Must divide by base hardness
-        }
-        return super.getPlayerRelativeBlockHardness(player, world, x, y, z);
-    }
-
-    private boolean isHoldingShears(ItemStack itemStack) {
-        if (itemStack == null) {
-            return false;
-        }
-        Item item = itemStack.getItem();
-        if (item == Items.shears) {
-            return true;
-        }
-        return item instanceof ItemShears;
     }
 
     @Override

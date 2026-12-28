@@ -41,7 +41,7 @@ public abstract class ModelMobHead extends ModelBase {
 			jaw.setTextureOffset(176, 65).addBox(-6, 0, -16, 12, 4, 16);
 			jaw.setRotationPoint(0, 4, -8);
 			head.addChild(jaw);
-			head.setRotationPoint(0, -7.986666F / SCALE, 0);
+			head.setRotationPoint(0, -7.986666F, 0);
 		}
 
 		@Override

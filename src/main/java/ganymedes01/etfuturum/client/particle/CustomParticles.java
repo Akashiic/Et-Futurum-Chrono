@@ -9,7 +9,6 @@ import net.minecraft.block.material.Material;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.particle.EntityCloudFX;
 import net.minecraft.client.particle.EntityFX;
-import net.minecraft.client.particle.EntityFlameFX;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.util.MathHelper;
 import net.minecraft.util.Vec3;
@@ -22,6 +21,7 @@ public class CustomParticles {
 
 	private static final double SMASH_RADIUS = 3.5D;
 	private static final int SQUID_INK_PARTICLES = 30;
+	private static final double MAX_DISTANCE_SQ = 32 * 32;
 
 	protected static Random rand = new RandomXoshiro256StarStar();
 
@@ -30,35 +30,63 @@ public class CustomParticles {
 		return spawnParticle(world, particle);
 	}
 
+	/**
+	 * Around the whole block, for the wax and the axe on copper.
+	 */
+	public static void spawnOnBlockFaces(World world, int x, int y, int z, BlockParticle type) {
+		for (ForgeDirection face : ForgeDirection.VALID_DIRECTIONS) {
+			int count = 3 + rand.nextInt(3);
+			for (int i = 0; i < count; i++) {
+				double posX = x + 0.5D + (face.offsetX == 0 ? rand.nextDouble() - 0.5D : face.offsetX * 0.55D);
+				double posY = y + 0.5D + (face.offsetY == 0 ? rand.nextDouble() - 0.5D : face.offsetY * 0.55D);
+				double posZ = z + 0.5D + (face.offsetZ == 0 ? rand.nextDouble() - 0.5D : face.offsetZ * 0.55D);
+				double mX = face.offsetX == 0 ? rand.nextDouble() - 0.5D : 0;
+				double mY = face.offsetY == 0 ? rand.nextDouble() - 0.5D : 0;
+				double mZ = face.offsetZ == 0 ? rand.nextDouble() - 0.5D : 0;
+				spawnParticle(world, switch (type) {
+					case WAX_ON -> ModernFX.createWaxOn(world, posX, posY, posZ, mX, mY, mZ);
+					case WAX_OFF -> ModernFX.createWaxOff(world, posX, posY, posZ, mX, mY, mZ);
+					case SCRAPE -> ModernFX.createScrape(world, posX, posY, posZ, mX, mY, mZ);
+				});
+			}
+		}
+	}
+
+	public enum BlockParticle {
+		WAX_ON, WAX_OFF, SCRAPE
+	}
+
 	public static EntityFX spawnCopperWaxOnParticle(World world, double x, double y, double z) {
-		EntityFX particle = new CopperGlowFX(world, x, y, z, 0xFFFFA32C);
-		return spawnParticle(world, particle);
+		return spawnParticle(world, ModernFX.createWaxOn(world, x, y, z, 0, 0, 0));
 	}
 
 	public static EntityFX spawnCopperWaxOffParticle(World world, double x, double y, double z) {
-		EntityFX particle = new CopperGlowFX(world, x, y, z, 0xFFFFFFFF);
-		return spawnParticle(world, particle);
-
+		return spawnParticle(world, ModernFX.createWaxOff(world, x, y, z, 0, 0, 0));
 	}
 
 	public static EntityFX spawnCopperScrapeParticle(World world, double x, double y, double z) {
-		EntityFX particle = new CopperGlowFX(world, x, y, z, 0xFF78DAC1);
-		return spawnParticle(world, particle);
+		return spawnParticle(world, ModernFX.createScrape(world, x, y, z, 0, 0, 0));
 	}
 
+	/**
+	 * One heart above the middle of a mob that was hit.
+	 */
 	public static EntityFX spawnBlackHeartParticle(World world, double x, double y, double z) {
-		EntityFX particle = new BlackHeartFX(world, x, y, z);
-		return spawnParticle(world, particle);
+		return spawnParticle(world, ModernFX.createDamage(world, x + rand.nextGaussian() * 0.1D, y, z + rand.nextGaussian() * 0.1D, rand.nextGaussian() * 0.2D, rand.nextGaussian() * 0.2D,
+				rand.nextGaussian() * 0.2D));
 	}
 
 	public static EntityFX spawnEndRodParticle(World world, double x, double y, double z) {
-		EntityFX particle = new EndRodFX(world, x, y, z);
-		return spawnParticle(world, particle);
+		return spawnEndRodParticle(world, x, y, z, 0, 0, 0);
+	}
+
+	public static EntityFX spawnEndRodParticle(World world, double x, double y, double z, double mX, double mY, double mZ) {
+		return spawnLimited(world, ModernFX.createEndRod(world, x, y, z, mX, mY, mZ));
 	}
 
 	public static EntityFX spawnFallingDustParticle(World world, double x, double y, double z, int color) {
 		EntityFX particle = new FallingDustFX(world, x, y, z, color);
-		return spawnParticle(world, particle);
+		return spawnLimited(world, particle);
 	}
 
 	public static EntityFX spawnDrippingParticle(World world, double x, double y, double z, int color) {
@@ -75,70 +103,69 @@ public class CustomParticles {
 
 	public static EntityFX spawnDrippingParticleWithSound(World world, double x, double y, double z, String sound, int color, boolean splashes) {
 		EntityFX particle = new CustomDripFX(world, x, y, z, sound, color, splashes);
-		return spawnParticle(world, particle);
+		return spawnLimited(world, particle);
 	}
 
 	public static EntityFX spawnSulfurCubeGoo(World world, double x, double y, double z) {
-		return spawnParticle(world, new SulfurCubeGooFX(world, x, y, z));
+		return spawnLimited(world, new SulfurCubeGooFX(world, x, y, z));
 	}
 
 	public static EntityFX spawnSneeze(World world, double x, double y, double z, double mX, double mY, double mZ) {
 		EntityFX particle = new EntityCloudFX(world, x, y, z, mX, mY, mZ);
-		particle.setRBGColorF(200 / 255F, 50 / 255F, 120 / 255F);
+		particle.setRBGColorF(0.22F, 1.0F, 0.53F);
 		particle.setAlphaF(0.4F);
-		return spawnParticle(world, particle);
+		return spawnLimited(world, particle);
 	}
 
 	public static EntityFX spawnBeeNectarParticle(World world, double x, double y, double z) {
-		EntityFX particle = new BeeNectarFX(world, x, y, z);
-		return spawnParticle(world, particle);
+		return spawnLimited(world, SporeFX.createNectar(world, x, y, z));
 	}
 
 	public static EntityFX spawnCrimsonSpore(World world, double x, double y, double z) {
 		EntityFX particle = new BiomeFX(world, x, y, z, rand.nextGaussian() * 1.0E-6D, rand.nextGaussian() * 1.0E-4D, rand.nextGaussian() * 1.0E-6D);
 		particle.setRBGColorF(0.9F, 0.4F, 0.5F);
-		return spawnParticle(world, particle);
+		return spawnLimited(world, particle);
 	}
 
 	public static EntityFX spawnWarpedSpore(World world, double x, double y, double z) {
 		EntityFX particle = new BiomeFX(world, x, y, z, 0, rand.nextFloat() * rand.nextFloat() * -0.19D, 0);
 		particle.setRBGColorF(0.1F, 0.1F, 0.3F);
-		return spawnParticle(world, particle);
+		return spawnLimited(world, particle);
 	}
 
 	/**
 	 * @param white The one of basalt deltas, not the one of soul sand valleys
 	 */
 	public static EntityFX spawnAshParticle(World world, double x, double y, double z, boolean white) {
-		return spawnParticle(world, PuffFX.createAsh(world, x, y, z, white));
+		return spawnLimited(world, PuffFX.createAsh(world, x, y, z, white));
 	}
 
 	public static EntityFX spawnDragonBreath(World world, double x, double y, double z, double mX, double mY, double mZ) {
-		return spawnParticle(world, PuffFX.createDragonBreath(world, x, y, z, mX, mY, mZ));
+		return spawnLimited(world, PuffFX.createDragonBreath(world, x, y, z, mX, mY, mZ));
 	}
 
 	public static EntityFX spawnDustPlume(World world, double x, double y, double z) {
-		return spawnParticle(world, PuffFX.createDustPlume(world, x, y, z));
+		return spawnLimited(world, PuffFX.createDustPlume(world, x, y, z));
 	}
 
 	public static EntityFX spawnSnowflake(World world, double x, double y, double z, double mX, double mY, double mZ) {
-		return spawnParticle(world, PuffFX.createSnowflake(world, x, y, z, mX, mY, mZ));
+		return spawnLimited(world, PuffFX.createSnowflake(world, x, y, z, mX, mY, mZ));
 	}
 
 	public static EntityFX spawnReversePortal(World world, double x, double y, double z, double mX, double mY, double mZ) {
-		return spawnParticle(world, new ReversePortalFX(world, x, y, z, mX, mY, mZ));
+		return spawnLimited(world, new ReversePortalFX(world, x, y, z, mX, mY, mZ));
 	}
 
 	public static EntityFX spawnObsidianTear(World world, double x, double y, double z) {
-		return spawnParticle(world, new ObsidianTearFX(world, x, y, z));
+		return spawnLimited(world, new ObsidianTearFX(world, x, y, z));
 	}
 
 	public static EntityFX spawnTrialOmen(World world, double x, double y, double z) {
-		return spawnParticle(world, SpriteFX.createEffect(world, x, y, z, "trial_omen"));
+		return spawnLimited(world, ModernFX.createEffect(world, x, y, z, "trial_omen"));
 	}
 
 	public static EntityFX spawnTrialSpawnerDetection(World world, double x, double y, double z, boolean ominous) {
-		return spawnParticle(world, SpriteFX.createDetection(world, x, y, z, ominous));
+		return spawnParticle(world, ModernFX.createDetection(world, x, y, z, ominous));
 	}
 
 	/**
@@ -151,23 +178,26 @@ public class CustomParticles {
 	/**
 	 * Spawns a particle by its name, which can be used for {@link World#spawnParticle} and the one of the server too.
 	 */
-	public static void spawnNamed(World world, String name, double x, double y, double z) {
+	public static void spawnNamed(World world, String name, double x, double y, double z, double mX, double mY, double mZ) {
 		switch (name) {
-			case NamedParticles.PAUSE_GROWTH -> spawnParticle(world, SpriteFX.createGrowth(world, x, y, z, false));
-			case NamedParticles.RESET_GROWTH -> spawnParticle(world, SpriteFX.createGrowth(world, x, y, z, true));
+			case NamedParticles.PAUSE_GROWTH -> spawnLimited(world, ModernFX.createGrowth(world, x, y, z, false));
+			case NamedParticles.RESET_GROWTH -> spawnLimited(world, ModernFX.createGrowth(world, x, y, z, true));
 			case NamedParticles.TRIAL_OMEN -> spawnTrialOmen(world, x, y, z);
-			case NamedParticles.FREEZING -> spawnParticle(world, new FreezingFX(world, x, y, z));
-			case NamedParticles.INFESTED -> spawnParticle(world, SpriteFX.createEffect(world, x, y, z, "infested"));
-			case NamedParticles.SMALL_GUST -> spawnParticle(world, new AnimatedFX(world, x, y, z, 0, 0, 0, 12 + rand.nextInt(4), 1.5F, "textures/particles/small_gust.png", 7));
-			case NamedParticles.SOUL -> spawnParticle(world, SpriteFX.createSoul(world, x, y, z));
-			case NamedParticles.SWEEP_ATTACK -> spawnParticle(world, new SweepAttackFX(world, x, y, z));
+			case NamedParticles.RAID_OMEN -> spawnLimited(world, ModernFX.createEffect(world, x, y, z, "raid_omen"));
+			case NamedParticles.FREEZING -> spawnLimited(world, new FreezingFX(world, x, y, z));
+			case NamedParticles.INFESTED -> spawnLimited(world, ModernFX.createEffect(world, x, y, z, "infested"));
+			case NamedParticles.SMALL_GUST -> spawnParticle(world, ModernFX.createBlast(world, x, y, z, "textures/particles/small_gust.png", 7, 1.5F, 12 + rand.nextInt(4), false));
+			case NamedParticles.SOUL -> spawnLimited(world, ModernFX.createSoul(world, x, y, z, 0, 0.1D, 0, false));
+			case NamedParticles.SWEEP_ATTACK -> spawnParticle(world, ModernFX.createBlast(world, x, y, z, "textures/particles/sweep.png", 8, 10, 4, true));
+			case NamedParticles.WHITE_SMOKE -> spawnLimited(world, ModernFX.createWhiteSmoke(world, x, y, z, mX, mY, mZ));
+			case NamedParticles.SPIT -> spawnParticle(world, ModernFX.createPoof(world, x, y, z, mX, mY, mZ, true));
 			default -> {
 			}
 		}
 	}
 
 	public static EntityFX spawnCherryLeaf(World world, double x, double y, double z) {
-		return spawnParticle(world, LeafFX.createCherry(world, x, y, z));
+		return spawnLimited(world, LeafFX.createCherry(world, x, y, z));
 	}
 
 	/**
@@ -182,28 +212,26 @@ public class CustomParticles {
 		}
 		Block below = world.getBlock(x, y - 1, z);
 		if (!below.isLeaves(world, x, y - 1, z) && !World.doesBlockHaveSolidTopSurface(world, x, y - 1, z)) {
-			spawnParticle(world, LeafFX.create(world, x + random.nextDouble(), y - 0.05D, z + random.nextDouble(), texture + "_" + (first + random.nextInt(textures)), color));
+			spawnLimited(world, LeafFX.create(world, x + random.nextDouble(), y - 0.05D, z + random.nextDouble(), texture + "_" + (first + random.nextInt(textures)), color));
 		}
 	}
 
 	public static EntityFX spawnSoulFlame(World world, double x, double y, double z, double mX, double mY, double mZ) {
 		EntityFX particle = new SoulFlameFX(world, x, y, z, mX, mY, mZ);
-		return spawnParticle(world, particle);
+		return spawnLimited(world, particle);
 	}
 
 	public static EntityFX spawnSoulFlame(World world, double x, double y, double z) {
 		EntityFX particle = new SoulFlameFX(world, x, y, z);
-		return spawnParticle(world, particle);
+		return spawnLimited(world, particle);
 	}
 
 	public static EntityFX spawnSculkSoul(World world, double x, double y, double z) {
-		EntityFX particle = new AnimatedFX(world, x, y, z, 0, 0.05D, 0, 32, 1.5F, "textures/particle/sculk_soul.png", 11);
-		return spawnParticle(world, particle);
+		return spawnLimited(world, ModernFX.createSoul(world, x, y, z, 0, 0, 0, true));
 	}
 
 	public static EntityFX spawnSculkChargePop(World world, double x, double y, double z, double mX, double mY, double mZ) {
-		EntityFX particle = new AnimatedFX(world, x, y, z, mX, mY, mZ, 6 + rand.nextInt(4), 1.0F, "textures/particle/sculk_charge_pop.png", 4);
-		return spawnParticle(world, particle);
+		return spawnParticle(world, ModernFX.createSculkCharge(world, x, y, z, mX, mY, mZ, 0, true));
 	}
 
 	/**
@@ -227,10 +255,8 @@ public class CustomParticles {
 				double posX = x + 0.5D + (dir.offsetX == 0 ? rand.nextDouble() - 0.5D : dir.offsetX * distance);
 				double posY = y + 0.5D + (dir.offsetY == 0 ? rand.nextDouble() - 0.5D : dir.offsetY * distance);
 				double posZ = z + 0.5D + (dir.offsetZ == 0 ? rand.nextDouble() - 0.5D : dir.offsetZ * distance);
-				AnimatedFX particle = new AnimatedFX(world, posX, posY, posZ, dir.offsetX == 0 ? rand.nextDouble() * 0.01D - 0.005D : 0, dir.offsetY == 0 ? rand.nextDouble() * 0.01D - 0.005D : 0,
-						dir.offsetZ == 0 ? rand.nextDouble() * 0.01D - 0.005D : 0, 8 + rand.nextInt(12), 1.5F + rand.nextFloat() * 1.5F, "textures/particles/sculk_charge.png", 7);
-				particle.particleAngle = particle.prevParticleAngle = angle;
-				spawnParticle(world, particle);
+				spawnParticle(world, ModernFX.createSculkCharge(world, posX, posY, posZ, dir.offsetX == 0 ? rand.nextDouble() * 0.01D - 0.005D : 0,
+						dir.offsetY == 0 ? rand.nextDouble() * 0.01D - 0.005D : 0, dir.offsetZ == 0 ? rand.nextDouble() * 0.01D - 0.005D : 0, angle, false));
 			}
 		}
 	}
@@ -257,17 +283,16 @@ public class CustomParticles {
 
 	public static EntityFX spawnShriek(World world, double x, double y, double z, int delay) {
 		EntityFX particle = new ShriekFX(world, x, y, z, delay);
-		return spawnParticle(world, particle);
+		return spawnLimited(world, particle);
 	}
 
 	public static EntityFX spawnSonicBoom(World world, double x, double y, double z) {
-		EntityFX particle = new AnimatedFX(world, x, y, z, 0, 0, 0, 16, 15, "textures/particles/sonic_boom.png", 16);
-		return spawnParticle(world, particle);
+		return spawnParticle(world, ModernFX.createBlast(world, x, y, z, "textures/particles/sonic_boom.png", 16, 15, 16, true));
 	}
 
 	public static EntityFX spawnSculkToRedstoneDust(World world, double x, double y, double z, double speedY) {
 		EntityFX particle = new DustTransitionFX(world, x, y, z, speedY, 0x39D6E0, 0xFF0000);
-		return spawnParticle(world, particle);
+		return spawnLimited(world, particle);
 	}
 
 	/**
@@ -275,7 +300,7 @@ public class CustomParticles {
 	 */
 	public static EntityFX spawnNautilus(World world, double x, double y, double z, double offsetX, double offsetY, double offsetZ) {
 		EntityFX particle = new NautilusFX(world, x, y, z, offsetX, offsetY, offsetZ);
-		return spawnParticle(world, particle);
+		return spawnLimited(world, particle);
 	}
 
 	public static EntityFX spawnOminousTrail(World world, double x, double y, double z, double offsetX, double offsetY, double offsetZ) {
@@ -283,14 +308,12 @@ public class CustomParticles {
 	}
 
 	public static EntityFX spawnElectricSpark(World world, double x, double y, double z, double mX, double mY, double mZ) {
-		EntityFX particle = new AnimatedFX(world, x, y, z, mX, mY, mZ, 2 + rand.nextInt(6), 0.75F, "textures/particle/spark.png", 8);
-		particle.setRBGColorF(1.0F, 0.9F, 1.0F);
-		return spawnParticle(world, particle);
+		return spawnParticle(world, ModernFX.createSpark(world, x, y, z, mX, mY, mZ));
 	}
 
 	public static EntityFX spawnCopperFlame(World world, double x, double y, double z) {
 		EntityFX particle = new SoulFlameFX(world, x, y, z, 0, 0, 0, "textures/particles/copper_fire_flame.png");
-		return spawnParticle(world, particle);
+		return spawnLimited(world, particle);
 	}
 
 	/**
@@ -301,9 +324,7 @@ public class CustomParticles {
 	}
 
 	public static EntityFX spawnSmallFlame(World world, double x, double y, double z, double mX, double mY, double mZ) {
-		EntityFX particle = new EntityFlameFX(world, x, y, z, mX, mY, mZ);
-		particle.multipleParticleScaleBy(0.5F);
-		return spawnParticle(world, particle);
+		return spawnLimited(world, SoulFlameFX.createSmall(world, x, y, z, mX, mY, mZ));
 	}
 
 	/**
@@ -316,17 +337,22 @@ public class CustomParticles {
 	}
 
 	public static EntityFX spawnBubbleColumnUp(World world, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
-		EntityFX particle = new BubbleColumnFX(world, x, y, z, xSpeed, ySpeed, zSpeed);
-		return spawnParticle(world, particle);
+		return spawnLimited(world, new BubbleColumnFX(world, x, y, z, xSpeed, ySpeed, zSpeed), true);
 	}
 
 	public static EntityFX spawnWaterCurrentDown(World world, double x, double y, double z) {
-		EntityFX particle = new WaterCurrentDownFX(world, x, y, z);
-		return spawnParticle(world, particle);
+		return spawnLimited(world, new WaterCurrentDownFX(world, x, y, z), true);
+	}
+
+	/**
+	 * A bubble that gets bigger on its way up from potent sulfur.
+	 */
+	public static EntityFX spawnSulfurBubble(World world, double x, double y, double z) {
+		return spawnLimited(world, new SulfurBubbleFX(world, x, y, z), true);
 	}
 
 	public static EntityFX spawnGlow(World world, double x, double y, double z) {
-		return spawnParticle(world, new GlowSquidFX(world, x, y, z));
+		return spawnParticle(world, ModernFX.createSquidGlow(world, x, y, z));
 	}
 
 	/**
@@ -351,11 +377,11 @@ public class CustomParticles {
 	}
 
 	public static EntityFX spawnDolphinTrail(World world, double x, double y, double z) {
-		return spawnParticle(world, new DolphinFX(world, x, y, z));
+		return spawnLimited(world, new DolphinFX(world, x, y, z));
 	}
 
 	public static EntityFX spawnFirefly(World world, double x, double y, double z) {
-		return spawnParticle(world, new FireflyFX(world, x, y, z));
+		return spawnLimited(world, new FireflyFX(world, x, y, z));
 	}
 
 	/**
@@ -366,19 +392,20 @@ public class CustomParticles {
 		double targetX = x + (rand.nextDouble() - 0.5D) * duration;
 		double targetY = y + (rand.nextDouble() + 1.0D) * duration;
 		double targetZ = z + (rand.nextDouble() - 0.5D) * duration;
-		return spawnParticle(world, new TrailFX(world, x, y, z, targetX, targetY, targetZ, color, (int) (20 * duration)));
+		return spawnLimited(world, new TrailFX(world, x, y, z, targetX, targetY, targetZ, color, (int) (20 * duration)));
 	}
 
 	public static EntityFX spawnTrail(World world, double x, double y, double z, double targetX, double targetY, double targetZ, int color, int time) {
-		return spawnParticle(world, new TrailFX(world, x, y, z, targetX, targetY, targetZ, color, time));
+		return spawnLimited(world, new TrailFX(world, x, y, z, targetX, targetY, targetZ, color, time));
 	}
 
 	public static EntityFX spawnFallingSpore(World world, double x, double y, double z) {
-		return spawnParticle(world, new SporeFX(world, x, y, z, 0, 0.005F, (int) (64 / (rand.nextFloat() * 0.8D + 0.1D))));
+		return spawnLimited(world, SporeFX.createFalling(world, x, y, z));
 	}
 
 	public static EntityFX spawnFloatingSpore(World world, double x, double y, double z) {
-		return spawnParticle(world, new SporeFX(world, x, y, z, -0.01D, 0.001F, MathHelper.getRandomIntegerInRange(rand, 500, 1000)));
+		SporeFX particle = SporeFX.createFloating(world, x, y, z);
+		return particle == null ? null : spawnLimited(world, particle);
 	}
 
 	public static EntityFX spawnGeyser(World world, double x, double y, double z, int waterHeight) {
@@ -386,11 +413,11 @@ public class CustomParticles {
 	}
 
 	public static EntityFX spawnNoxiousGas(World world, double x, double y, double z) {
-		return spawnParticle(world, new NoxiousGasFX(world, x, y, z));
+		return spawnLimited(world, new NoxiousGasFX(world, x, y, z), true);
 	}
 
 	public static EntityFX spawnTotemParticle(World world, double x, double y, double z, double mX, double mY, double mZ) {
-		return spawnParticle(world, new TotemFX(world, x, y, z, mX, mY, mZ));
+		return spawnLimited(world, new TotemFX(world, x, y, z, mX, mY, mZ));
 	}
 
 	/**
@@ -415,12 +442,42 @@ public class CustomParticles {
 			boolean ring = i >= count;
 			double particleX = x + 0.5D + rand.nextGaussian() / 2 + (ring ? SMASH_RADIUS * Math.cos(i) : 0);
 			double particleZ = z + 0.5D + rand.nextGaussian() / 2 + (ring ? SMASH_RADIUS * Math.sin(i) : 0);
-			spawnParticle(world, new DustPillarFX(world, particleX, y + 1, particleZ, rand.nextGaussian() * (ring ? 0.05D : 0.2D), block, meta));
+			spawnLimited(world, new DustPillarFX(world, particleX, y + 1, particleZ, rand.nextGaussian() * (ring ? 0.05D : 0.2D), block, meta));
 		}
 	}
 
 	public static EntityFX spawnGust(World world, double x, double y, double z) {
-		return spawnParticle(world, new AnimatedFX(world, x, y, z, 0, 0, 0, 12 + rand.nextInt(4), 10, "textures/particles/gust.png", 12));
+		return spawnParticle(world, ModernFX.createBlast(world, x, y, z, "textures/particles/gust.png", 12, 10, 12 + rand.nextInt(4), false));
+	}
+
+	/**
+	 * What a bubble leaves behind at the surface.
+	 */
+	public static EntityFX spawnBubblePop(World world, double x, double y, double z) {
+		return spawnLimited(world, ModernFX.createBubblePop(world, x, y, z), true);
+	}
+
+	/**
+	 * Only if the player wants to see that many particles, and is close enough. The others are always there, because they tell something.
+	 */
+	private static EntityFX spawnLimited(World world, EntityFX particle) {
+		return spawnLimited(world, particle, false);
+	}
+
+	/**
+	 * @param important If some of them are still there with the lowest setting
+	 */
+	private static EntityFX spawnLimited(World world, EntityFX particle, boolean important) {
+		Minecraft mc = Minecraft.getMinecraft();
+		int setting = mc.gameSettings.particleSetting;
+		if (important && setting == 2 && rand.nextInt(10) == 0) {
+			setting = 1;
+		}
+		if (setting == 2 || setting == 1 && rand.nextInt(3) == 0 || mc.renderViewEntity == null || mc.renderViewEntity.getDistanceSq(particle.posX, particle.posY, particle.posZ) > MAX_DISTANCE_SQ) {
+			particle.setDead();
+			return null;
+		}
+		return spawnParticle(world, particle);
 	}
 
 	protected static EntityFX spawnParticle(World world, EntityFX entityFX) {

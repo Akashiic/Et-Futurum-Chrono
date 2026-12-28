@@ -2,6 +2,7 @@ package ganymedes01.etfuturum.entities;
 
 import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.ModItems;
+import ganymedes01.etfuturum.compat.CompatBelowCore;
 import ganymedes01.etfuturum.core.utils.helpers.BlockPos;
 import ganymedes01.etfuturum.entities.ai.EntityAIBreed;
 import ganymedes01.etfuturum.entities.ai.EntityAIIdleWalk;
@@ -426,7 +427,8 @@ public class EntitySniffer extends EntityAnimal implements IHeadTurnLimit {
 				int x = MathHelper.floor_double(target.xCoord);
 				int y = MathHelper.floor_double(target.yCoord);
 				int z = MathHelper.floor_double(target.zCoord);
-				while (y > 1 && worldObj.isAirBlock(x, y - 1, z)) {
+				int minY = CompatBelowCore.getMinY(worldObj) + 1;
+				while (y > minY && worldObj.isAirBlock(x, y - 1, z)) {
 					y--;
 				}
 				if (canDig(x, y - 1, z)) {

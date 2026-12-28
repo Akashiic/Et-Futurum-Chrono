@@ -3,9 +3,12 @@ package ganymedes01.etfuturum.blocks;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import ganymedes01.etfuturum.EtFuturum;
+import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
+import ganymedes01.etfuturum.core.utils.HorizontalFacing;
 import ganymedes01.etfuturum.core.utils.Utils;
 import ganymedes01.etfuturum.ducks.IObserverWorldExtension;
 import ganymedes01.etfuturum.lib.RenderIDs;
+import ganymedes01.etfuturum.shapes.WallAttachment;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockPistonBase;
 import net.minecraft.block.material.Material;
@@ -72,7 +75,7 @@ public class BlockObserver extends Block implements IBlockObserver {
 
 	@Override
 	public void onBlockPlacedBy(World worldIn, int x, int y, int z, EntityLivingBase placer, ItemStack itemIn) {
-		int l = BlockPistonBase.determineOrientation(worldIn, x, y, z, placer);
+		int l = WallAttachment.getFacing(worldIn, x, y, z, placer);
 		worldIn.setBlockMetadataWithNotify(x, y, z, Facing.oppositeSide[l], 2);
 	}
 
@@ -133,6 +136,13 @@ public class BlockObserver extends Block implements IBlockObserver {
 	@Override
 	public boolean canProvidePower() {
 		return true;
+	}
+
+	@Override
+	public boolean canConnectRedstone(IBlockAccess world, int x, int y, int z, int side) {
+		//Wires only connect to the back, where the power comes out
+		return ConfigFunctions.enableModernRedstone ? side >= 0 && BlockPistonBase.getPistonOrientation(world.getBlockMetadata(x, y, z)) == HorizontalFacing.getDirection(side + 2).ordinal()
+				: super.canConnectRedstone(world, x, y, z, side);
 	}
 
 	@Override

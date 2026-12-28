@@ -1,6 +1,7 @@
 package ganymedes01.etfuturum.entities.ai;
 
 import ganymedes01.etfuturum.ModBlocks;
+import ganymedes01.etfuturum.compat.CompatBelowCore;
 import ganymedes01.etfuturum.compat.CompatBukkit;
 import ganymedes01.etfuturum.vibration.VibrationEvent;
 import ganymedes01.etfuturum.vibration.VibrationManager;
@@ -134,7 +135,8 @@ public final class EndermanBlocks {
 		if (!world.blockExists(blockX, blockY, blockZ)) {
 			return true;
 		}
-		while (blockY > 0 && !world.getBlock(blockX, blockY - 1, blockZ).getMaterial().blocksMovement()) {
+		int minY = CompatBelowCore.getMinY(world);
+		while (blockY > minY && !world.getBlock(blockX, blockY - 1, blockZ).getMaterial().blocksMovement()) {
 			blockY--;
 		}
 		Block ground = world.getBlock(blockX, blockY - 1, blockZ);

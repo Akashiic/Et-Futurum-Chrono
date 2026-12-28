@@ -44,7 +44,10 @@ public abstract class BlockQuadModel extends BaseBlock implements IQuadModelBloc
 		return getBoxes(world, x, y, z);
 	}
 
-	public final float[][] getOutlineBoxes(IBlockAccess world, int x, int y, int z) {
+	/**
+	 * @return What can be selected, if it is not the same as what entities collide with
+	 */
+	public float[][] getOutlineBoxes(IBlockAccess world, int x, int y, int z) {
 		return getBoxes(world, x, y, z);
 	}
 
@@ -79,7 +82,7 @@ public abstract class BlockQuadModel extends BaseBlock implements IQuadModelBloc
 	public MovingObjectPosition collisionRayTrace(World world, int x, int y, int z, Vec3 start, Vec3 end) {
 		MovingObjectPosition closest = null;
 		double closestDistance = 0;
-		for (float[] box : getBoxes(world, x, y, z)) {
+		for (float[] box : getOutlineBoxes(world, x, y, z)) {
 			MovingObjectPosition hit = getBox(box, x, y, z).calculateIntercept(start, end);
 			if (hit != null) {
 				double distance = hit.hitVec.squareDistanceTo(start);

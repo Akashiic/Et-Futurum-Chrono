@@ -15,6 +15,6 @@ public class NoxiousGasFX extends EtFuturumFXParticle {
 	@Override
 	public void onUpdate() {
 		super.onUpdate();
-		currentTexture = Math.min(particleAge * textures / particleMaxAge, textures - 1);
+		currentTexture = getFrame();
 	}
 }

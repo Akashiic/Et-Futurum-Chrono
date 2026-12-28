@@ -56,6 +56,7 @@ import ganymedes01.etfuturum.core.handlers.RaidEventHandler;
 import ganymedes01.etfuturum.core.handlers.RecoveryCompassHandler;
 import ganymedes01.etfuturum.core.handlers.RespawnEventHandler;
 import ganymedes01.etfuturum.core.handlers.SculkEventHandler;
+import ganymedes01.etfuturum.core.handlers.ModernToolUse;
 import ganymedes01.etfuturum.core.handlers.ServerEventHandler;
 import ganymedes01.etfuturum.core.handlers.ShieldEventHandler;
 import ganymedes01.etfuturum.core.handlers.SweepAttackHandler;
@@ -251,6 +252,7 @@ import net.minecraft.entity.EnumCreatureType;
 import net.minecraft.entity.monster.EntitySkeleton;
 import net.minecraft.entity.monster.EntityZombie;
 import net.minecraft.entity.passive.EntityWolf;
+import net.minecraft.block.Block;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.ItemStack;
@@ -279,6 +281,9 @@ public class CommonProxy implements IGuiHandler {
 
 		FMLCommonHandler.instance().bus().register(ServerEventHandler.INSTANCE);
 		MinecraftForge.EVENT_BUS.register(ServerEventHandler.INSTANCE);
+		if (ConfigFunctions.enableModernToolUse) {
+			MinecraftForge.EVENT_BUS.register(new ModernToolUse());
+		}
 
 		MinecraftForge.EVENT_BUS.register(MobSoundHandler.INSTANCE);
 
@@ -1060,6 +1065,13 @@ public class CommonProxy implements IGuiHandler {
 	 * When other mods are ready too.
 	 */
 	public void loadComplete() {
+	}
+
+	/**
+	 * @return If this is the client and its player has the block in one of the hands
+	 */
+	public boolean isClientHolding(Block block) {
+		return false;
 	}
 
 	/**

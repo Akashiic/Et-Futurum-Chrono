@@ -1,5 +1,9 @@
 package ganymedes01.etfuturum.client.hand;
 
+import ganymedes01.etfuturum.client.model.quad.ModernModels.DisplayTransform;
+
+import java.util.Map;
+
 /**
  * What the display section of an item model says about the first person view. Each hand has its own angles, and the position is in pixels.
  */
@@ -29,6 +33,8 @@ public final class ItemDisplay {
 	/** item/tooting_goat_horn */
 	public static final ItemDisplay TOOTING_HORN = symmetric(0, -55, -5, -1, -2.5D, -7.5D, 1).withLeft(0, 115, 5, 0, -2.5D, -7.5D);
 
+	private static final ItemDisplay NONE = symmetric(0, 0, 0, 0, 0, 0, 1);
+
 	private final double[] right;
 	private final double[] left;
 	private final double scale;
@@ -49,6 +55,19 @@ public final class ItemDisplay {
 
 	private ItemDisplay withLeft(double rotationX, double rotationY, double rotationZ, double x, double y, double z) {
 		return new ItemDisplay(right, new double[]{rotationX, rotationY, rotationZ, x, y, z}, scale);
+	}
+
+	/**
+	 * Takes the numbers from a model.
+	 */
+	public static ItemDisplay of(Map<String, DisplayTransform> displays) {
+		DisplayTransform right = displays.get("firstperson_righthand");
+		DisplayTransform left = displays.getOrDefault("firstperson_lefthand", right);
+		return right == null ? NONE : new ItemDisplay(getNumbers(right), getNumbers(left), right.scale[0]);
+	}
+
+	private static double[] getNumbers(DisplayTransform display) {
+		return new double[]{display.rotation[0], display.rotation[1], display.rotation[2], display.translation[0], display.translation[1], display.translation[2]};
 	}
 
 	/**

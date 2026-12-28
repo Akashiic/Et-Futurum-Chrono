@@ -1,6 +1,7 @@
 package ganymedes01.etfuturum.blocks;
 
 import ganymedes01.etfuturum.ModBlocks;
+import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
 import ganymedes01.etfuturum.client.sound.ModSounds;
 import ganymedes01.etfuturum.core.utils.Utils;
 import net.minecraft.block.Block;
@@ -23,7 +24,7 @@ public class BlockCopperTrapdoor extends BaseTrapdoor implements IDegradable {
 
 	@Override
 	public boolean onBlockActivated(World worldIn, int x, int y, int z, EntityPlayer player, int side, float subX, float subY, float subZ) {
-		if (!tryWaxOnWaxOff(worldIn, x, y, z, player)) {
+		if (ConfigFunctions.enableModernToolUse || !tryWaxOnWaxOff(worldIn, x, y, z, player)) {
 			int i1 = worldIn.getBlockMetadata(x, y, z);
 			worldIn.setBlockMetadataWithNotify(x, y, z, i1 ^ 4, 2);
 			worldIn.playAuxSFXAtEntity(player, 1003, x, y, z, 0);

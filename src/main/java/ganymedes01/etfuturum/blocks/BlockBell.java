@@ -2,6 +2,7 @@ package ganymedes01.etfuturum.blocks;
 
 import ganymedes01.etfuturum.client.model.quad.FurnitureModels;
 import ganymedes01.etfuturum.client.model.quad.QuadModel;
+import ganymedes01.etfuturum.client.sound.ModSounds;
 import ganymedes01.etfuturum.core.utils.HorizontalFacing;
 import ganymedes01.etfuturum.entities.villager.routine.VillagerMind;
 import ganymedes01.etfuturum.lib.Reference;
@@ -45,7 +46,7 @@ public class BlockBell extends BlockQuadModel {
 		super(Material.iron, "bell", "planks_big_oak", "stone", "bell_body");
 		setHardness(5.0F);
 		setHarvestLevel("pickaxe", 0);
-		setBlockSound(Block.soundTypeAnvil);
+		setBlockSound(ModSounds.soundAnvil);
 		setBlockTextureName("bell");
 	}
 

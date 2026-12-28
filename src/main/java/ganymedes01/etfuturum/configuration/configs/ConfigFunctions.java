@@ -155,6 +155,8 @@ public class ConfigFunctions extends ConfigBase {
 	public static boolean registerRawItemAsOre;
 	public static boolean enableFloatingTrapDoors;
 	public static boolean enableHoeMining;
+	public static boolean enableModernHunger;
+	public static boolean enableModernFoodEffects;
 	public static boolean enableHayBaleFalls;
 	public static int hayBaleReducePercent;
 	public static int totemHealPercent;
@@ -163,6 +165,11 @@ public class ConfigFunctions extends ConfigBase {
 	public static boolean enableModernBlockProperties;
 	public static boolean enableModernItemProperties;
 	public static boolean enableModernBlockShapes;
+	public static boolean enableModernBlockPlacement;
+	public static boolean enableModernToolUse;
+	public static boolean enableModernRedstone;
+	public static boolean enableModernJukebox;
+	public static boolean enableModernCauldrons;
 	public static boolean enableUpdatedHarvestLevels;
 	public static boolean dropVehiclesTogether;
 	public static boolean enableNewF3Behavior;
@@ -239,8 +246,13 @@ public class ConfigFunctions extends ConfigBase {
 
 		//changes
 		enableExtraBurnableBlocks = getBoolean("enableExtraBurnableBlocks", catChanges, true, "Fences, gates and dead bushes burn");
-		enableModernBlockProperties = getBoolean("enableModernBlockProperties", catChanges, true, "Vanilla blocks whose hardness, blast resistance or preferred tool has changed since 1.7.10, such as pistons, buttons and pressure plates, get the new values. Values that another mod has changed are kept.");
+		enableModernBlockProperties = getBoolean("enableModernBlockProperties", catChanges, true, "Vanilla blocks whose hardness, blast resistance or preferred tool has changed since 1.7.10, such as pistons, buttons and pressure plates, get the new values. Values that another mod has changed are kept. Entities also suffocate in ice, glowstone, slime blocks, pistons, TNT and similar blocks.");
 		enableModernBlockShapes = getBoolean("enableModernBlockShapes", catChanges, true, "Anvils, hoppers, beds, cauldrons, plants, redstone, torches and other blocks have the outline, the clickable area and the collision box of the newest version, and plants are moved away from the center of their block the same way. Has to be the same on the server and the clients.");
+		enableModernBlockPlacement = getBoolean("enableModernBlockPlacement", catChanges, true, "Blocks can be placed and stay where they can in the newest version: torches, buttons and levers on glass, rails and repeaters on cauldrons, lanterns below fences, snow on glass, flower pots, beds, fence gates, heads and carved pumpkins anywhere. Fences, walls and panes connect to every full side. Blocks for walls look for another side if the clicked one cannot hold them. Buttons on the floor turn to the player, and signs replace grass. Pistons, dispensers, droppers, observers and barrels face the player by where they look, not by where they stand. Tripwires and candles stay without a block below. Water and lava do not wash away rails, candles, scaffolding and other blocks that can hold water there. Mobs also spawn on the same blocks as there. Has to be the same on the server and the clients.");
+		enableModernToolUse = getBoolean("enableModernToolUse", catChanges, true, "Tools change blocks like in the newest version: shovels make paths of coarse and rooted dirt too and only below air, hoes till paths but not podzol, and axes and honeycombs change all copper blocks when sneaking, and doors, trapdoors and chests only then. A click with an item that isn't a block does nothing more on lecterns and redstone ore, and dragon eggs only teleport above a block.");
+		enableModernRedstone = getBoolean("enableModernRedstone", catChanges, true, "Redstone works with the blocks of the game like in the newest version: wires give power to all sides they are connected to and connect to jukeboxes and to wires on glass, slabs and similar blocks, power goes through shulker boxes, slime blocks, targets and mangrove roots but not through copper bulbs, copper grates and observers, and comparators measure cakes. Should be the same on the server and the clients.");
+		enableModernJukebox = getBoolean("enableModernJukebox", catChanges, true, "Jukeboxes work like in the newest version: hoppers put records in and take them out, they give power while the music plays (if enableModernRedstone is on), comparators get the right signal from every record, notes come out of them, and a small chest on top is a playlist whose records are played one after the other.");
+		enableModernCauldrons = getBoolean("enableModernCauldrons", catChanges, true, "Cauldrons work like in the newest version: buckets take the water, the lava and the powder snow back out and replace what is inside, bottles of water fill them, powder snow gathers in them when it snows, and washing a banner only takes its last pattern off.");
 		enableModernItemProperties = getBoolean("enableModernItemProperties", catChanges, true, "Items burn as long as in the newest version, such as boats, wool, bows and buttons, and have the name color of their new rarity. Burn times that another mod has added are kept.");
 		enableUpdatedHarvestLevels = getBoolean("enableUpdatedHarvestLevels", catChanges, true, "Packed Ice, ladders and melons have preferred tools");
 		enableSilkTouchingMushrooms = getBoolean("enableSilkMushroom", catChanges, true, "Mushroom blocks can be silk-touched");
@@ -252,6 +264,8 @@ public class ConfigFunctions extends ConfigBase {
 		enableStoneBrickRecipes = getBoolean("enableStoneBrickRecipes", catChanges, true, "Makes mossy, cracked and chiseled stone brick craftable");
 		enableFloatingTrapDoors = getBoolean("enableFloatingTrapDoors", catChanges, true, "");
 		enableHayBaleFalls = getBoolean("enableHayBaleFalls", catChanges, true, "If true, fall damage on a hay bale will be reduced");
+		enableModernHunger = getBoolean("enableModernHunger", catChanges, true, "Hunger works like in newer versions: whoever isn't hungry heals fast as long as there is saturation, healing costs more, and jumping, fighting, mining and being hurt make less hungry. Fast healing is left out if AppleCore is installed.");
+		enableModernFoodEffects = getBoolean("enableModernFoodEffects", catChanges, true, "Enchanted golden apples give less regeneration but four times the absorption, and pufferfish are less poisonous, like in newer versions.");
 		enableHoeMining = getBoolean("enableHoeMining", catChanges, true, "Allows blocks like hay bales, leaves etc to mine faster with hoes");
 		hayBaleReducePercent = getInt("hayBaleReducePercent", catChanges, 20, 0, 99, "If enableHayBaleFalls is true, what percent should we keep for the fall damage?");
 		enableModernRecipes = getBoolean("enableModernRecipes", catChanges, true, "Recipes of newer versions for what 1.7.10 already has: saddles, name tags, packed ice, stained glass panes from panes, any two mushrooms for stew, and wool and carpets of any colour can be dyed. Enchanted golden apples can't be crafted.");

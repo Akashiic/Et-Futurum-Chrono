@@ -189,7 +189,10 @@ public class BlockQuadModelRenderer extends BlockModelBase {
 		}
 	}
 
-	private static void addVertices(Tessellator tessellator, QuadModel.Quad quad, IIcon icon, double x, double y, double z) {
+	/**
+	 * Adds a side of a model without any color or light.
+	 */
+	public static void addVertices(Tessellator tessellator, QuadModel.Quad quad, IIcon icon, double x, double y, double z) {
 		for (int i = 0; i < 4; i++) {
 			addVertex(tessellator, quad, i, icon, x, y, z);
 		}

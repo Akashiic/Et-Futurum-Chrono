@@ -7,6 +7,7 @@ import ganymedes01.etfuturum.core.utils.HorizontalFacing;
 import ganymedes01.etfuturum.lib.GUIIDs;
 import ganymedes01.etfuturum.lib.Reference;
 import ganymedes01.etfuturum.tileentities.TileEntityCrafter;
+import ganymedes01.etfuturum.world.EtFuturumWorldListener;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.dispenser.BehaviorDefaultDispenseItem;
@@ -40,7 +41,6 @@ public class BlockCrafter extends BlockQuadModel {
 	private static final int DISPENSE_SPEED = 6;
 	private static final double DISPENSE_DISTANCE = 0.7D;
 	private static final double VERTICAL_LOOK = Math.sqrt(0.5D);
-	private static final int EVENT_DISPENSE_SMOKE = 2000;
 
 	public BlockCrafter() {
 		super(Material.rock, "crafter", "crafter_bottom", "crafter_top", "crafter_north", "crafter_south", "crafter_west", "crafter_east",
@@ -149,7 +149,7 @@ public class BlockCrafter extends BlockQuadModel {
 			double centerZ = z + 0.5D + front.offsetZ * DISPENSE_DISTANCE;
 			BehaviorDefaultDispenseItem.doDispense(world, stack, DISPENSE_SPEED, EnumFacing.getFront(front.ordinal()), new PositionImpl(centerX, centerY, centerZ));
 			playSound(world, x, y, z, "craft");
-			world.playAuxSFX(EVENT_DISPENSE_SMOKE, x, y, z, front.offsetX + 1 + (front.offsetZ + 1) * 3);
+			world.playAuxSFX(EtFuturumWorldListener.WHITE_SMOKE_EVENT, x, y, z, front.ordinal());
 		}
 	}
 

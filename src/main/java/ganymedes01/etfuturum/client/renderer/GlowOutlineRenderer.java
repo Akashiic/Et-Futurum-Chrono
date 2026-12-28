@@ -23,7 +23,6 @@ import org.lwjgl.BufferUtils;
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL30;
 
-import java.lang.reflect.Method;
 import java.nio.IntBuffer;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -49,25 +48,7 @@ public class GlowOutlineRenderer {
 	private Framebuffer outline;
 	private boolean drawing;
 
-	private Object shaderApi;
-	private Method shaderPackInUse;
-
 	private GlowOutlineRenderer() {
-		try {
-			Class<?> api = Class.forName("net.irisshaders.iris.api.v0.IrisApi");
-			shaderPackInUse = api.getMethod("isShaderPackInUse");
-			shaderApi = api.getMethod("getInstance").invoke(null);
-		} catch (ReflectiveOperationException | LinkageError e) {
-			shaderPackInUse = null;
-		}
-	}
-
-	private boolean isShaderPackInUse() {
-		try {
-			return shaderPackInUse != null && (Boolean) shaderPackInUse.invoke(shaderApi);
-		} catch (ReflectiveOperationException e) {
-			return false;
-		}
 	}
 
 	@SubscribeEvent
@@ -104,7 +85,7 @@ public class GlowOutlineRenderer {
 
 	@SubscribeEvent
 	public void onRenderWorldLast(RenderWorldLastEvent event) {
-		if (glowing.isEmpty() || !OpenGlHelper.isFramebufferEnabled() || isShaderPackInUse()) {
+		if (glowing.isEmpty() || !OpenGlHelper.isFramebufferEnabled() || ShaderPacks.isInUse()) {
 			return;
 		}
 		Map<Integer, List<Entity>> visible = getVisible(event.partialTicks);

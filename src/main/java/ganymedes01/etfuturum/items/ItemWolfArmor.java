@@ -89,6 +89,11 @@ public class ItemWolfArmor extends BaseItem {
 	}
 
 	@Override
+	public boolean isBookEnchantable(ItemStack stack, ItemStack book) {
+		return false;
+	}
+
+	@Override
 	public int getItemEnchantability() {
 		return 0;
 	}

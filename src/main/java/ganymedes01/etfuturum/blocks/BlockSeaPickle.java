@@ -12,10 +12,13 @@ import net.minecraft.block.IGrowable;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
+import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Random;
 
 /**
@@ -44,7 +47,14 @@ public class BlockSeaPickle extends BlockQuadModel implements IGrowable {
 
 	@Override
 	public boolean canBlockStay(World world, int x, int y, int z) {
-		return world.isSideSolid(x, y - 1, z, ForgeDirection.UP) || world.getBlock(x, y - 1, z).canPlaceTorchOnTop(world, x, y - 1, z);
+		Block ground = world.getBlock(x, y - 1, z);
+		if (ground.isSideSolid(world, x, y - 1, z, ForgeDirection.UP) || ground.canPlaceTorchOnTop(world, x, y - 1, z)) {
+			return true;
+		}
+		//Any part of the block that reaches the top is enough
+		List<AxisAlignedBB> boxes = new ArrayList<>();
+		ground.addCollisionBoxesToList(world, x, y - 1, z, AxisAlignedBB.getBoundingBox(x, y - 0.001D, z, x + 1, y, z + 1), boxes, null);
+		return !boxes.isEmpty();
 	}
 
 	private void updateGlow(World world, int x, int y, int z) {

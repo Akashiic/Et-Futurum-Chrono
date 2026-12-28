@@ -11,9 +11,9 @@ entity.etfuturum.wooden_armorstand.name=Armour Stand
 
 # Items
 item.etfuturum.armor_stand.name=Armour Stand
-item.etfuturum.rabbit_stew.name=Rabbit Soup
-item.etfuturum.netherite_spade.name=Netherite Spade
-item.etfuturum.suspicious_stew.name=Suspicious Soup
+item.etfuturum.rabbit_stew.name=Rabbit Stew
+item.etfuturum.netherite_spade.name=Netherite Shovel
+item.etfuturum.suspicious_stew.name=Suspicious Stew
 
 # Blocks
 tile.etfuturum.gray_glazed_terracotta.name=Grey Glazed Terracotta
@@ -51,11 +51,11 @@ item.banner.square_top_left.gray=Grey Chief Dexter Canton
 item.banner.square_top_right.light_gray=Light Grey Chief Sinister Canton
 item.banner.square_top_right.gray=Grey Chief Sinister Canton
 
-item.banner.stripe_bottom.light_gray=Light Grey Base Fess
-item.banner.stripe_bottom.gray=Grey Base Fess
+item.banner.stripe_bottom.light_gray=Light Grey Base
+item.banner.stripe_bottom.gray=Grey Base
 
-item.banner.stripe_top.light_gray=Light Grey Chief Fess
-item.banner.stripe_top.gray=Grey Chief Fess
+item.banner.stripe_top.light_gray=Light Grey Chief
+item.banner.stripe_top.gray=Grey Chief
 
 item.banner.stripe_left.light_gray=Light Grey Pale Dexter
 item.banner.stripe_left.gray=Grey Pale Dexter
@@ -392,3 +392,10 @@ options.skinCustomisation.title=Skin Customisation
 itemGroup.modern.coloredBlocks=Coloured Blocks
 itemGroup.modern.inventory=Inventory
 itemGroup.modern.search=Search
+record.playingNext=Playing Next
+painting.minecraft.void.title=The Void
+death.attack.sweetBerryBush.player=%1$s was poked to death by a sweet berry bush whilst trying to escape %2$s
+death.attack.stalagmite.player=%1$s was impaled on a stalagmite whilst fighting %2$s
+death.attack.flyIntoWall.player=%1$s experienced kinetic energy whilst trying to escape %2$s
+death.attack.fireworks.player=%1$s went off with a bang whilst fighting %2$s
+death.attack.stalactite.player=%1$s was skewered by a falling stalactite whilst fighting %2$s

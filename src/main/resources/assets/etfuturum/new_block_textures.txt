@@ -4,14 +4,17 @@
 #
 # More adaptations are used here:
 #   sign_layout     rearrange the texture of a sign to the layout of 1.7.10
-#   banner_mask     make the pattern of a banner white on black, like the ones in the mod
 
 # Parts of older blocks that have their own texture now
 bamboo_fence = bamboo_fence
+mangrove_propagule_item = item/mangrove_propagule
 bamboo_fence_particle = bamboo_fence_particle
 bamboo_fence_gate = bamboo_fence_gate
 bamboo_fence_gate_particle = bamboo_fence_gate_particle
 jukebox_bottom = jukebox_bottom
+bell_bottom = bell_bottom
+straw_bed_particle = straw_bed_particle
+redstone_dust_dot = redstone_dust_dot
 potted_azalea_bush_plant = potted_azalea_bush_plant
 potted_azalea_bush_side = potted_azalea_bush_side
 potted_azalea_bush_top = potted_azalea_bush_top
@@ -847,10 +850,10 @@ items/vex_armor_trim_smithing_template = item/vex_armor_trim_smithing_template
 items/ward_armor_trim_smithing_template = item/ward_armor_trim_smithing_template
 items/wayfinder_armor_trim_smithing_template = item/wayfinder_armor_trim_smithing_template
 items/wild_armor_trim_smithing_template = item/wild_armor_trim_smithing_template
-entity/banner/globe = entity/banner/globe banner_mask
-entity/banner/piglin = entity/banner/piglin banner_mask
-entity/banner/flow = entity/banner/flow banner_mask
-entity/banner/guster = entity/banner/guster banner_mask
+entity/banner/globe = entity/banner/globe
+entity/banner/piglin = entity/banner/piglin
+entity/banner/flow = entity/banner/flow
+entity/banner/guster = entity/banner/guster
 
 # Stonecutter, cartography table, loom and smithing table
 gui/stonecutter = gui/container/stonecutter

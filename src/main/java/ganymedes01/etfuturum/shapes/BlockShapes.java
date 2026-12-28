@@ -12,11 +12,15 @@ import ganymedes01.etfuturum.blocks.BlockLantern;
 import ganymedes01.etfuturum.blocks.BlockLeafLitter;
 import ganymedes01.etfuturum.blocks.BlockModernSapling;
 import ganymedes01.etfuturum.blocks.BlockMossCarpet;
+import ganymedes01.etfuturum.blocks.BlockMultiface;
+import ganymedes01.etfuturum.blocks.BlockPaleMossCarpet;
 import ganymedes01.etfuturum.blocks.BlockPinkPetals;
 import ganymedes01.etfuturum.blocks.BlockQuadModel;
 import ganymedes01.etfuturum.blocks.BlockShelfMushroom;
 import ganymedes01.etfuturum.blocks.BlockStrawBed;
+import ganymedes01.etfuturum.configuration.configs.ConfigMixins;
 import ganymedes01.etfuturum.core.utils.HorizontalFacing;
+import ganymedes01.etfuturum.tileentities.TileEntityGlowLichen;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockAnvil;
 import net.minecraft.block.BlockBed;
@@ -29,6 +33,7 @@ import net.minecraft.block.BlockDeadBush;
 import net.minecraft.block.BlockEndPortalFrame;
 import net.minecraft.block.BlockFarmland;
 import net.minecraft.block.BlockFence;
+import net.minecraft.block.BlockFenceGate;
 import net.minecraft.block.BlockFire;
 import net.minecraft.block.BlockFlower;
 import net.minecraft.block.BlockHopper;
@@ -153,10 +158,25 @@ public final class BlockShapes {
 
 	private static final float[][][] WIRE_SIDE = HorizontalFacing.turnBoxes(box(3, 0, 0, 13, 1, 3));
 	private static final float[][][] WIRE_UP = HorizontalFacing.turnBoxes(box(3, 1, 0, 13, 16, 1));
-	private static final float[][][] WALL_SIDE = HorizontalFacing.turnBoxes(box(5, 0, 0, 11, 13, 4));
 	private static final float[] WALL_POST = {4, 0, 4, 12, 16, 12};
-	private static final float[][] WALL_ALONG_X = {box(0, 0, 5, 16, 13, 11)};
-	private static final float[][] WALL_ALONG_Z = {box(5, 0, 0, 11, 13, 16)};
+	private static final float[][][] WALL_ARM = HorizontalFacing.turnBoxes(box(5, 0, 0, 11, 14, 11));
+	private static final float[][][] TALL_WALL_ARM = HorizontalFacing.turnBoxes(box(5, 0, 0, 11, 16, 11));
+	private static final float[] WALL_POST_COLLISION = {4, 0, 4, 12, 24, 12};
+	private static final float[][][] WALL_ARM_COLLISION = HorizontalFacing.turnBoxes(box(5, 0, 0, 11, 24, 11));
+
+	private static final float[][] PANE_POST = {box(7, 0, 7, 9, 16, 9)};
+	private static final float[][][] PANE_ARM = HorizontalFacing.turnBoxes(box(7, 0, 0, 9, 16, 9));
+
+	private static final float[][] GATE_ALONG_X = {box(0, 0, 6, 16, 16, 10)};
+	private static final float[][] GATE_ALONG_Z = {box(6, 0, 0, 10, 16, 16)};
+	private static final float[][] LOW_GATE_ALONG_X = {box(0, 0, 6, 16, 13, 10)};
+	private static final float[][] LOW_GATE_ALONG_Z = {box(6, 0, 0, 10, 13, 16)};
+
+	/** In the order of the bits of the side map */
+	private static final float[][] SIDES = {box(0, 0, 0, 16, 1, 16), box(0, 15, 0, 16, 16, 16), box(0, 0, 0, 16, 16, 1), box(0, 0, 15, 16, 16, 16), box(0, 0, 0, 1, 16, 16), box(15, 0, 0, 16, 16, 16)};
+
+	/** The one of all walls that are drawn like those of the game */
+	private static final int WALL_RENDER_TYPE = 32;
 
 	private BlockShapes() {
 	}
@@ -202,6 +222,10 @@ public final class BlockShapes {
 			}
 			if (name != null && (name.startsWith("minecraft:") || name.startsWith("etfuturum:"))) {
 				register(block, shaped);
+			}
+			if (block instanceof BlockWall wall && block.getRenderType() == WALL_RENDER_TYPE) { //Of all mods, because they are drawn like that
+				shaped.etfuturum$setOutlineShape((world, x, y, z) -> getWallBoxes(wall, world, x, y, z, WALL_POST, WALL_ARM, TALL_WALL_ARM));
+				shaped.etfuturum$setCollisionShape((world, x, y, z) -> getWallBoxes(wall, world, x, y, z, WALL_POST_COLLISION, WALL_ARM_COLLISION, WALL_ARM_COLLISION));
 			}
 			if (shaped.etfuturum$getOutlineShape() == null && isMadeOfCollisionBoxes(block)) {
 				shaped.etfuturum$setOutlineShape(new CollisionOutline(block));
@@ -283,6 +307,8 @@ public final class BlockShapes {
 			return byMeta(meta -> BED[BED_FACING[meta & 3] + (BlockBed.isBlockHeadOfBed(meta) ? 0 : 2) & 3]);
 		} else if (block instanceof BlockAzalea) {
 			return fixed(AZALEA);
+		} else if (block instanceof BlockPane pane) {
+			return (world, x, y, z) -> getPaneBoxes(pane, world, x, y, z);
 		} else if (block instanceof BlockLantern) {
 			return byMeta(meta -> meta == 0 ? LANTERN : HANGING_LANTERN);
 		}
@@ -292,6 +318,8 @@ public final class BlockShapes {
 	private static IBlockShape getOutline(Block block) {
 		if (block instanceof BlockQuadModel modelBlock) {
 			return modelBlock::getOutlineBoxes;
+		} else if (block instanceof BlockPaleMossCarpet carpet) {
+			return carpet::getOutlineBoxes;
 		} else if (block instanceof BlockShelfMushroom) {
 			return byMeta(BlockShelfMushroom::getBoxes);
 		} else if (block instanceof BlockCactus) {
@@ -322,8 +350,16 @@ public final class BlockShapes {
 			return BlockShapes::getFireBoxes;
 		} else if (block instanceof BlockVine) {
 			return BlockShapes::getVineBoxes;
-		} else if (block instanceof BlockWall wall) {
-			return (world, x, y, z) -> getWallBoxes(wall, world, x, y, z);
+		} else if (block instanceof BlockFenceGate) {
+			return (world, x, y, z) -> {
+				boolean alongX = (world.getBlockMetadata(x, y, z) & 1) == 0;
+				if (BlockConnections.isGateInWall(world, x, y, z)) {
+					return alongX ? LOW_GATE_ALONG_X : LOW_GATE_ALONG_Z;
+				}
+				return alongX ? GATE_ALONG_X : GATE_ALONG_Z;
+			};
+		} else if (block instanceof BlockMultiface) {
+			return BlockShapes::getMultifaceBoxes;
 		} else if (block instanceof BlockComposter) {
 			return fixed(COMPOSTER_COLLISION);
 		} else if (block instanceof BlockBigDripleaf) {
@@ -447,23 +483,8 @@ public final class BlockShapes {
 	}
 
 	private static float[][] getWireBoxes(IBlockAccess world, int x, int y, int z) {
-		boolean canClimb = !world.getBlock(x, y + 1, z).isNormalCube();
-		boolean[] connected = new boolean[4];
-		boolean[] climbs = new boolean[4];
-		int connections = 0;
-		for (int facing = 0; facing < 4; facing++) {
-			ForgeDirection direction = HorizontalFacing.getDirection(facing);
-			int sideX = x + direction.offsetX;
-			int sideZ = z + direction.offsetZ;
-			boolean solid = world.getBlock(sideX, y, sideZ).isNormalCube();
-			climbs[facing] = solid && canClimb && BlockRedstoneWire.isPowerProviderOrWire(world, sideX, y + 1, sideZ, -1);
-			//The last number is the direction in the way repeaters have it, clockwise from south, seen from the neighbour
-			connected[facing] = climbs[facing] || BlockRedstoneWire.isPowerProviderOrWire(world, sideX, y, sideZ, facing + 2 & 3)
-					|| !solid && BlockRedstoneWire.isPowerProviderOrWire(world, sideX, y - 1, sideZ, -1);
-			if (connected[facing]) {
-				connections++;
-			}
-		}
+		int sides = WireConnections.get(world, x, y, z);
+		int connections = Integer.bitCount(sides & 15);
 		if (connections == 0) {
 			return CROSS_WIRE;
 		}
@@ -471,39 +492,59 @@ public final class BlockShapes {
 		boxes.add(box(3, 0, 3, 13, 1, 13));
 		for (int facing = 0; facing < 4; facing++) {
 			//A line that ends here goes on to the other side of the block
-			if (connected[facing] || connections == 1 && connected[facing + 2 & 3]) {
+			if ((sides & 1 << facing) != 0 || connections == 1 && (sides & 1 << (facing + 2 & 3)) != 0) {
 				boxes.add(WIRE_SIDE[facing][0]);
 			}
-			if (climbs[facing]) {
+			if ((sides & 1 << facing + 4) != 0) {
 				boxes.add(WIRE_UP[facing][0]);
 			}
 		}
 		return boxes.toArray(new float[0][]);
 	}
 
-	private static float[][] getWallBoxes(BlockWall wall, IBlockAccess world, int x, int y, int z) {
-		boolean[] connected = new boolean[4];
-		int connections = 0;
+	private static float[][] getWallBoxes(BlockWall wall, IBlockAccess world, int x, int y, int z, float[] post, float[][][] arms, float[][][] tallArms) {
+		int state = BlockConnections.getWall(wall, world, x, y, z);
+		List<float[]> boxes = new ArrayList<>(5);
+		if (BlockConnections.hasPost(state)) {
+			boxes.add(post);
+		}
 		for (int facing = 0; facing < 4; facing++) {
-			ForgeDirection direction = HorizontalFacing.getDirection(facing);
-			connected[facing] = wall.canConnectWallTo(world, x + direction.offsetX, y, z + direction.offsetZ);
-			if (connected[facing]) {
-				connections++;
+			if (BlockConnections.hasArm(state, facing)) {
+				boxes.add((BlockConnections.hasTallArm(state, facing) ? tallArms : arms)[facing][0]);
 			}
 		}
-		if (connections == 2 && world.isAirBlock(x, y + 1, z) && (connected[0] && connected[2] || connected[1] && connected[3])) {
-			return connected[0] ? WALL_ALONG_Z : WALL_ALONG_X;
-		}
-		float[][] boxes = new float[connections + 1][];
-		boxes[0] = WALL_POST;
-		int i = 1;
+		return boxes.toArray(new float[0][]);
+	}
+
+	private static float[][] getPaneBoxes(BlockPane pane, IBlockAccess world, int x, int y, int z) {
+		List<float[]> boxes = new ArrayList<>(4);
 		for (int facing = 0; facing < 4; facing++) {
-			if (connected[facing]) {
-				boxes[i++] = WALL_SIDE[facing][0];
+			ForgeDirection direction = HorizontalFacing.getDirection(facing);
+			if (pane.canPaneConnectTo(world, x + direction.offsetX, y, z + direction.offsetZ, direction)) {
+				boxes.add(PANE_ARM[facing][0]);
+			}
+		}
+		if (boxes.isEmpty()) {
+			return ConfigMixins.thinPanes ? PANE_POST : null;
+		}
+		return boxes.toArray(new float[0][]);
+	}
+
+	private static float[][] getMultifaceBoxes(IBlockAccess world, int x, int y, int z) {
+		int sides = world.getTileEntity(x, y, z) instanceof TileEntityGlowLichen lichen ? lichen.getSideMap() : 0;
+		if (sides == 0) {
+			return null;
+		}
+		float[][] boxes = new float[Integer.bitCount(sides)][];
+		int i = 0;
+		for (int side = 0; side < SIDES.length; side++) {
+			if ((sides & 1 << side) != 0) {
+				boxes[i++] = SIDES[side];
 			}
 		}
 		return boxes;
 	}
+
 
 	private static AxisAlignedBB getBox(float[] box, int x, int y, int z) {
 		return AxisAlignedBB.getBoundingBox(x + box[0] / 16.0D, y + box[1] / 16.0D, z + box[2] / 16.0D, x + box[3] / 16.0D, y + box[4] / 16.0D, z + box[5] / 16.0D);

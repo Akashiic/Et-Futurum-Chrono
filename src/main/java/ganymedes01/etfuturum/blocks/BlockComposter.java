@@ -205,6 +205,16 @@ public class BlockComposter extends Block implements FakeTileEntityProvider {
 		return side != ForgeDirection.UP;
 	}
 
+	@Override
+	public boolean hasComparatorInputOverride() {
+		return true;
+	}
+
+	@Override
+	public int getComparatorInputOverride(World world, int x, int y, int z, int side) {
+		return world.getBlockMetadata(x, y, z);
+	}
+
 	private static final int[] SLOTS_NONE = new int[0];
 	private static final int[] SLOTS_SINGLE = new int[]{0};
 

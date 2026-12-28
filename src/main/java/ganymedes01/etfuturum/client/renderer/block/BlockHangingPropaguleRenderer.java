@@ -2,6 +2,7 @@ package ganymedes01.etfuturum.client.renderer.block;
 
 import com.gtnewhorizons.angelica.api.ThreadSafeISBRH;
 import ganymedes01.etfuturum.blocks.BlockHangingPropagule;
+import ganymedes01.etfuturum.shapes.PlantOffset;
 import net.minecraft.block.Block;
 import net.minecraft.client.renderer.RenderBlocks;
 import net.minecraft.client.renderer.Tessellator;
@@ -32,6 +33,9 @@ public class BlockHangingPropaguleRenderer extends BlockModelBase {
 		IIcon icon = renderer.getBlockIconFromSideAndMetadata(block, 0, age);
 		Tessellator.instance.setBrightness(block.getMixedBrightnessForBlock(world, x, y, z));
 
+		float offsetX = (float) PlantOffset.HORIZONTAL.getX(x, z);
+		float offsetZ = (float) PlantOffset.HORIZONTAL.getZ(x, z);
+		Tessellator.instance.addTranslation(offsetX, 0, offsetZ);
 		Tessellator.instance.setColorOpaque_F(1, 1, 1);
 		renderCross(icon, x, y, z, 14, 16, 0, 0);
 		renderCap(icon, x, y, z);
@@ -42,6 +46,7 @@ public class BlockHangingPropaguleRenderer extends BlockModelBase {
 		if (age >= 1) {
 			renderBox(icon, x, y, z, 10, 13, 7, 5, 10);
 		}
+		Tessellator.instance.addTranslation(-offsetX, 0, -offsetZ);
 		return true;
 	}
 

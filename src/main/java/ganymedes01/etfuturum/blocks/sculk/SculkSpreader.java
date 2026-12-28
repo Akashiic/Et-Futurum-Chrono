@@ -4,6 +4,7 @@ import com.google.common.collect.Sets;
 import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.blocks.BlockSculkVein;
 import ganymedes01.etfuturum.client.particle.CustomParticles;
+import ganymedes01.etfuturum.compat.CompatBelowCore;
 import ganymedes01.etfuturum.compat.CompatMisc;
 import ganymedes01.etfuturum.lib.Reference;
 import net.minecraft.block.Block;
@@ -401,7 +402,7 @@ public class SculkSpreader {
 				int blockX = x + offset[0];
 				int blockY = y + offset[1];
 				int blockZ = z + offset[2];
-				if (blockY < 0 || blockY >= world.getHeight() || !world.blockExists(blockX, blockY, blockZ)
+				if (blockY < CompatBelowCore.getMinY(world) || blockY >= world.getHeight() || !world.blockExists(blockX, blockY, blockZ)
 						|| !(world.getBlock(blockX, blockY, blockZ) instanceof ISculkSpreadable) || !canMove(world, x, y, z, offset)) {
 					continue;
 				}

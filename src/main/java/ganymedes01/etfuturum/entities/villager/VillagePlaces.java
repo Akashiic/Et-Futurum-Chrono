@@ -1,6 +1,7 @@
 package ganymedes01.etfuturum.entities.villager;
 
 import ganymedes01.etfuturum.ModBlocks;
+import ganymedes01.etfuturum.compat.CompatBelowCore;
 import ganymedes01.etfuturum.lib.Reference;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockBed;
@@ -115,15 +116,22 @@ public class VillagePlaces extends WorldSavedData {
 	}
 
 	/**
+	 * @return The lowest section, which is below 0 if there are blocks below y = 0
+	 */
+	private static int getMinSection(World world) {
+		return CompatBelowCore.getMinY(world) >> 4;
+	}
+
+	/**
 	 * Whenever a block of the world changes.
 	 */
 	public static void onBlockChanged(World world, int x, int y, int z) {
 		VillagePlaces places = LOADED.get(world);
-		if (places == null || y < 0 || y >= SECTION_SIZE * SECTION_SIZE) {
+		if (places == null || y < CompatBelowCore.getMinY(world) || y >= SECTION_SIZE * SECTION_SIZE) {
 			return;
 		}
 		Section[] column = places.columns.get(getColumnKey(x >> 4, z >> 4));
-		Section section = column == null ? null : column[y >> 4];
+		Section section = column == null ? null : column[(y >> 4) - getMinSection(world)];
 		if (section != null && world.blockExists(x, y, z)) {
 			ChunkCoordinates pos = new ChunkCoordinates(x, y, z);
 			section.remove(pos);
@@ -141,7 +149,7 @@ public class VillagePlaces extends WorldSavedData {
 	 */
 	public List<ChunkCoordinates> find(World world, Kind kind, int x, int y, int z, int radius) {
 		List<ChunkCoordinates> found = new ArrayList<>();
-		int minY = Math.max(y - radius >> 4, 0);
+		int minY = Math.max(y - radius >> 4, getMinSection(world));
 		int maxY = Math.min(y + radius >> 4, SECTION_SIZE - 1);
 		//From the inside out, so that what is close is known first
 		int columnRadius = (radius + SECTION_SIZE - 1) / SECTION_SIZE;
@@ -164,7 +172,7 @@ public class VillagePlaces extends WorldSavedData {
 			if (columns.size() >= MAX_KNOWN_COLUMNS) {
 				columns.clear();
 			}
-			column = new Section[SECTION_SIZE];
+			column = new Section[SECTION_SIZE - getMinSection(world)];
 			columns.put(getColumnKey(columnX, columnZ), column);
 		}
 		for (int j = minY; j <= maxY; j++) {
@@ -181,7 +189,8 @@ public class VillagePlaces extends WorldSavedData {
 	}
 
 	private Section getSection(World world, Section[] column, int x, int y, int z) {
-		Section section = column[y];
+		int index = y - getMinSection(world);
+		Section section = column[index];
 		long time = world.getTotalWorldTime();
 		if (section != null && Math.abs(time - section.time) < SECTION_AGE) {
 			return section;
@@ -194,7 +203,7 @@ public class VillagePlaces extends WorldSavedData {
 			return section;
 		}
 		Chunk chunk = world.getChunkFromChunkCoords(x, z);
-		ExtendedBlockStorage storage = chunk.getBlockStorageArray()[y];
+		ExtendedBlockStorage storage = y < 0 ? CompatBelowCore.getDeepSection(chunk, y) : chunk.getBlockStorageArray()[y];
 		section = new Section(time);
 		if (storage != null && !storage.isEmpty()) {
 			searches++;
@@ -205,7 +214,7 @@ public class VillagePlaces extends WorldSavedData {
 				}
 			}
 		}
-		column[y] = section;
+		column[index] = section;
 		return section;
 	}
 

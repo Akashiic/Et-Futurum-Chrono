@@ -167,6 +167,7 @@ import ganymedes01.etfuturum.blocks.BlockPoplarLeaves;
 import ganymedes01.etfuturum.blocks.BlockPotentSulfur;
 import ganymedes01.etfuturum.blocks.BlockPotionCauldron;
 import ganymedes01.etfuturum.blocks.BlockPowderSnow;
+import ganymedes01.etfuturum.blocks.BlockPowderSnowCauldron;
 import ganymedes01.etfuturum.blocks.BlockPurpur;
 import ganymedes01.etfuturum.blocks.BlockPurpurPillar;
 import ganymedes01.etfuturum.blocks.BlockPurpurSlab;
@@ -250,6 +251,7 @@ import ganymedes01.etfuturum.blocks.itemblocks.ItemBlockCandle;
 import ganymedes01.etfuturum.blocks.itemblocks.ItemBlockDecoratedPot;
 import ganymedes01.etfuturum.blocks.itemblocks.ItemBlockDecorationWorkbench;
 import ganymedes01.etfuturum.blocks.itemblocks.ItemBlockDyedBed;
+import ganymedes01.etfuturum.blocks.itemblocks.ItemBlockEyeblossom;
 import ganymedes01.etfuturum.blocks.itemblocks.ItemBlockFrogspawn;
 import ganymedes01.etfuturum.blocks.itemblocks.ItemBlockHangingSign;
 import ganymedes01.etfuturum.blocks.itemblocks.ItemBlockLantern;
@@ -755,6 +757,7 @@ public enum ModBlocks {
 	DAYLIGHT_DETECTOR(ConfigBlocksItems.enableInvertedDaylightSensor && ConfigBlocksItems.enableOldBaseDaylightSensor, new BlockNewDaylightSensor()),
 	FROSTED_ICE(ConfigEnchantsPotions.enableFrostWalker, new BlockFrostedIce(), null),
 	LAVA_CAULDRON(ConfigBlocksItems.enableLavaCauldrons, new BlockLavaCauldron(), null),
+	POWDER_SNOW_CAULDRON(ConfigBlocksItems.enablePowderSnow && ConfigFunctions.enableModernCauldrons, new BlockPowderSnowCauldron(), null),
 	POTION_CAULDRON(ConfigBlocksItems.enablePotionCauldron, new BlockPotionCauldron(), null),
 	BUBBLE_COLUMN(ConfigBlocksItems.enableBubbleColumns, new BlockBubbleColumn(new Block[]{Blocks.soul_sand}, new Block[]{MAGMA.get()}), null),
 
@@ -1175,7 +1178,7 @@ public enum ModBlocks {
 	WILDFLOWERS(ConfigBlocksItems.enableWildflowers, new BlockPinkPetals("wildflowers"), ItemBlock.class), //Should not be potable
 	GOLDEN_DANDELION(ConfigBlocksItems.enableGoldenDandelion, new BaseFlower().setNames("golden_dandelion")),
 	CLOSED_EYEBLOSSOM(ConfigBlocksItems.enableEyeblossoms, new BlockEyeblossom(false)),
-	OPEN_EYEBLOSSOM(ConfigBlocksItems.enableEyeblossoms, new BlockEyeblossom(true)),
+	OPEN_EYEBLOSSOM(ConfigBlocksItems.enableEyeblossoms, new BlockEyeblossom(true), ItemBlockEyeblossom.class),
 	TORCHFLOWER(ConfigBlocksItems.enableTorchflower, new BaseFlower().setNames("torchflower")),
 	TORCHFLOWER_CROP(ConfigBlocksItems.enableTorchflower, new BlockTorchflowerCrop(), null),
 	PITCHER_PLANT(ConfigBlocksItems.enablePitcherPlant, new BlockPitcherPlant()),
