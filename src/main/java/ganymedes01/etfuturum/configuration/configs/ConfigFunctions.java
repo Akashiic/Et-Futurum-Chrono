@@ -195,6 +195,7 @@ public class ConfigFunctions extends ConfigBase {
 	public static boolean enableModernAirSupply;
 	public static boolean enableModernCreativeTabs;
 	public static boolean enableSavedHotbars;
+	public static boolean operatorItemsTab;
 	public static boolean enableRecipeBook;
 	public static boolean recipeBookShowsEverything;
 	public static boolean enableLangReplacements;
@@ -363,6 +364,7 @@ public class ConfigFunctions extends ConfigBase {
 		enableModernHud = getBoolean("enableModernHud", catClient, true, "The bars above the hotbar look like in newer versions: bubbles that are gone leave an empty one, hearts freeze in powder snow and blink when they come back, the hunger bar and the level stay while riding, messages are above the bars instead of over them, and there is no crosshair in third person. Needs enableModernGuis.");
 		enableModernCreativeTabs = getBoolean("enableModernCreativeTabs", catClient, true, "The creative inventory has the tabs of newer versions, with the items in their places and in their order. The tabs of other mods stay, and what they have in the old tabs goes to the new tab that is most like it. Needs enableModernGuis.");
 		enableSavedHotbars = getBoolean("enableSavedHotbars", catClient, true, "In creative mode, holding C with the key of a hotbar slot saves the hotbar, and X brings it back. The creative inventory has a tab with the saved hotbars, which needs enableModernCreativeTabs. They are kept in hotbar.nbt, in the folder of the game.");
+		operatorItemsTab = getBoolean("operatorItemsTab", catClient, false, "The creative inventory has a tab with the blocks and items for operators, like command blocks, barriers, light and structure blocks. It is off by default, like in newer versions. Needs enableModernCreativeTabs.");
 		enableModernDyeColors = getBoolean("enableModernDyeColors", catSettings, true, "Sheep, collars, banners, shields, beacon beams and leather armor have the dye colors of newer versions. Use the same setting on the server and the client.");
 		enableModernUndeadArms = getBoolean("enableModernUndeadArms", catSettings, true, "Skeletons let their arms hang until they see a target, and zombies lift theirs before they hit. The server tells the clients when, so both need it.");
 		enableRecipeBook = getBoolean("enableRecipeBook", catSettings, true, "The inventory, the crafting table and the furnaces have the recipe book of newer versions, which shows the known recipes and puts their ingredients in place. A recipe is known after having one of its ingredients. Both the server and the client need it, and the client needs enableModernGuis too. Recipes that other mods make in their own way are not in the book.");

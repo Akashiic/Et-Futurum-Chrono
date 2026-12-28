@@ -132,6 +132,7 @@ public class ClientEventHandler {
 
 	public static final ClientEventHandler INSTANCE = new ClientEventHandler();
 	private final Minecraft mc = FMLClientHandler.instance().getClient();
+	private static final int CHESTPLATE = 2;
 	private static final ResourceLocation CAVE_SOUND = new ResourceLocation("ambient.cave.cave");
 	private final MoodSounds endMood = new MoodSounds(true);
 	private final EndFlashState endFlashState = new EndFlashState();
@@ -343,8 +344,9 @@ public class ClientEventHandler {
 
 	@SubscribeEvent
 	public void renderPlayerSetArmour(SetArmorModel event) {
-		if (event.entityPlayer instanceof IElytraPlayer) {
-			LayerBetterElytra.doRenderLayer(event.entityLiving, event.entityPlayer.limbSwing, event.entityPlayer.limbSwingAmount, Minecraft.getMinecraft().timer.renderPartialTicks, event.entityPlayer.getAge(), 0.0625F);
+		//This is called for each piece of armor
+		if (event.slot == CHESTPLATE && event.entityPlayer instanceof IElytraPlayer) {
+			LayerBetterElytra.render(event.entityPlayer, event.partialRenderTick);
 		}
 
 		if (isSpectator(event.entityPlayer)) {
