@@ -21,7 +21,12 @@ public class EntityLingeringEffect extends Entity implements IEntityAdditionalSp
 
 	private EntityLivingBase thrower;
 	private ItemStack stack;
-	private final int MAX_TICKS = 30 * 20;
+	private static final int NORMAL_DURATION = 30 * 20;
+	private static final float NORMAL_RADIUS = 3;
+	/** It gets that much smaller for each one that it affects. */
+	private static final float RADIUS_ON_USE = 0.5F;
+	private int duration = NORMAL_DURATION;
+	private float startRadius = NORMAL_RADIUS;
 	private int colorOverride;
 
 	public EntityLingeringEffect(World world) {
@@ -40,6 +45,12 @@ public class EntityLingeringEffect extends Entity implements IEntityAdditionalSp
 		this(world);
 		this.stack = stack;
 		this.thrower = thrower;
+	}
+
+	public void setSize(float radius, int ticks) {
+		startRadius = radius;
+		duration = ticks;
+		setTickCount(0);
 	}
 
 	public void setColorOverride(int color) {
@@ -71,9 +82,7 @@ public class EntityLingeringEffect extends Entity implements IEntityAdditionalSp
 
 		if (addedEffect) {
 			int ticks = dataWatcher.getWatchableObjectInt(TICKS_DATA_WATCHER);
-			if (setTickCount(ticks + 5 * 20)) // Add 5 seconds to the expiration time (decreasing radius by 0.5 blocks)
-			{
-			}
+			setTickCount(ticks + Math.round(duration * RADIUS_ON_USE / startRadius));
 		}
 	}
 
@@ -97,7 +106,7 @@ public class EntityLingeringEffect extends Entity implements IEntityAdditionalSp
 				height = h;
 
 			if (ticksExisted % 5 == 0) {
-				double radius = 3 * ((double) (MAX_TICKS - ticks) / MAX_TICKS);
+				double radius = startRadius * ((double) (duration - ticks) / duration);
 				int colour = colorOverride > 0 ? colorOverride : stack.getItem().getColorFromItemStack(stack, 0);
 				float red = (colour >> 16 & 255) / 255.0F;
 				float green = (colour >> 8 & 255) / 255.0F;
@@ -115,11 +124,11 @@ public class EntityLingeringEffect extends Entity implements IEntityAdditionalSp
 
 	private boolean setTickCount(int ticks) {
 		dataWatcher.updateObject(TICKS_DATA_WATCHER, ticks);
-		if (ticks >= MAX_TICKS) {
+		if (ticks >= duration) {
 			setDead();
 			return true;
 		}
-		double radius = 3 * ((double) (MAX_TICKS - ticks) / MAX_TICKS);
+		double radius = startRadius * ((double) (duration - ticks) / duration);
 		setSize((float) radius * 2, 0.5F);
 		return false;
 	}
@@ -143,12 +152,16 @@ public class EntityLingeringEffect extends Entity implements IEntityAdditionalSp
 	public void writeSpawnData(ByteBuf buffer) {
 		ByteBufUtils.writeItemStack(buffer, stack);
 		buffer.writeInt(colorOverride);
+		buffer.writeFloat(startRadius);
+		buffer.writeInt(duration);
 	}
 
 	@Override
 	public void readSpawnData(ByteBuf buffer) {
 		stack = ByteBufUtils.readItemStack(buffer);
 		colorOverride = buffer.readInt();
+		startRadius = buffer.readFloat();
+		duration = buffer.readInt();
 	}
 
 	@Override
@@ -157,6 +170,10 @@ public class EntityLingeringEffect extends Entity implements IEntityAdditionalSp
 		if (stack == null) {
 			setDead();
 		} else {
+			if (nbt.hasKey("Duration")) {
+				duration = Math.max(1, nbt.getInteger("Duration"));
+				startRadius = nbt.getFloat("Radius");
+			}
 			setTickCount(nbt.getInteger("Ticks"));
 			if (nbt.hasKey("colorOverride")) {
 				colorOverride = nbt.getInteger("colorOverride");
@@ -168,6 +185,8 @@ public class EntityLingeringEffect extends Entity implements IEntityAdditionalSp
 	public void writeEntityToNBT(NBTTagCompound nbt) {
 		if (stack != null) {
 			nbt.setTag("Potion", stack.writeToNBT(new NBTTagCompound()));
+			nbt.setInteger("Duration", duration);
+			nbt.setFloat("Radius", startRadius);
 			nbt.setInteger("Ticks", dataWatcher.getWatchableObjectInt(TICKS_DATA_WATCHER));
 			if (colorOverride > 0) {
 				nbt.setInteger("colorOverride", colorOverride);

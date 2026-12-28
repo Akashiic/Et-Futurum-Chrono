@@ -86,7 +86,7 @@ public final class EndermanTasks {
 			if (!super.shouldExecute()) {
 				return false;
 			}
-			if (enderman.getAITarget() instanceof EntityPlayer && EndermanAnger.isUniversal(enderman.worldObj)) {
+			if (enderman.getAITarget() instanceof EntityPlayer && NeutralAnger.isUniversal(enderman.worldObj)) {
 				ignoreLastHit();
 				modern.etfuturum$getAnger().makeUniversal();
 				return false;

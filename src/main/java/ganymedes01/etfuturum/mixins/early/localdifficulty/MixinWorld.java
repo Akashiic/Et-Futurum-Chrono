@@ -1,6 +1,6 @@
 package ganymedes01.etfuturum.mixins.early.localdifficulty;
 
-import ganymedes01.etfuturum.world.LocalDifficulty;
+import ganymedes01.etfuturum.world.RegionalDifficulty;
 import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -15,6 +15,6 @@ public class MixinWorld {
 	 */
 	@Inject(method = "func_147473_B", at = @At("HEAD"), cancellable = true)
 	private void useModernDifficulty(int x, int y, int z, CallbackInfoReturnable<Float> cir) {
-		cir.setReturnValue(LocalDifficulty.getSpecialMultiplier((World) (Object) this, x, y, z));
+		cir.setReturnValue(RegionalDifficulty.getSpecialMultiplier((World) (Object) this, x, z));
 	}
 }
