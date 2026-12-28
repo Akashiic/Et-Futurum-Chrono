@@ -6,6 +6,7 @@ import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.client.particle.CustomParticles;
 import ganymedes01.etfuturum.client.sound.ModSounds;
 import ganymedes01.etfuturum.lib.Reference;
+import ganymedes01.etfuturum.shapes.PlantOffset;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.Entity;
@@ -130,7 +131,7 @@ public class BlockPointedDripstone extends BaseSpeleothem {
 		Material fluid = getFluid(world, x, root + 1, z);
 		if (fluid != null || chance < 0.02F) {
 			boolean lava = fluid == null ? world.provider.isHellWorld : fluid == Material.lava;
-			CustomParticles.spawnDrippingParticleWithSound(world, x + 0.5D, y + 0.25D, z + 0.5D,
+			CustomParticles.spawnDrippingParticleWithSound(world, x + 0.5D + PlantOffset.SPELEOTHEM.getX(x, z), y + 0.25D, z + 0.5D + PlantOffset.SPELEOTHEM.getZ(x, z),
 					Reference.MCAssetVer + (lava ? ":block.pointed_dripstone.drip_lava" : ":block.pointed_dripstone.drip_water"), lava ? LAVA_COLOR : WATER_COLOR, !lava);
 		}
 	}

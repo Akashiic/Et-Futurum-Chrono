@@ -65,6 +65,7 @@ public class EntityCat extends EntityOcelot {
 	private static final int DEFAULT_COLLAR_COLOR = 14;
 	private static final float BABY_CHANCE = 0.05F;
 	private static final int TAME_CHANCE = 3;
+	private static final int HUNT_CHANCE = 3;
 	private static final int SOUND_INTERVAL = 120;
 	private static final int PURR_INTERVAL = 5;
 	private static final int BEGGING_INTERVAL = 100;
@@ -455,7 +456,7 @@ public class EntityCat extends EntityOcelot {
 	private class HuntTask extends EntityAICustomNearestAttackableTarget {
 
 		private HuntTask(Class<? extends Entity> prey, IEntitySelector selector) {
-			super(EntityCat.this, prey, 10, false, false, selector);
+			super(EntityCat.this, prey, HUNT_CHANCE, false, false, selector);
 		}
 
 		@Override
@@ -584,8 +585,8 @@ public class EntityCat extends EntityOcelot {
 
 		private static final double CENTER_DISTANCE = 0.2D;
 
-		private RestOnBlockTask(double speed) {
-			super(EntityCat.this, speed, 8);
+		private RestOnBlockTask(double speed, int height) {
+			super(EntityCat.this, speed, 8, height);
 		}
 
 		@Override
@@ -610,10 +611,11 @@ public class EntityCat extends EntityOcelot {
 	 */
 	private class LieOnBedTask extends RestOnBlockTask {
 
-		private static final int INTERVAL = 40;
+		private static final int INTERVAL = 80;
+		private static final int SEARCH_HEIGHT = 6;
 
 		private LieOnBedTask() {
-			super(1.1D);
+			super(1.1D, SEARCH_HEIGHT);
 		}
 
 		@Override
@@ -621,9 +623,20 @@ public class EntityCat extends EntityOcelot {
 			if (!isTamed() || orderedToSit || isLying()) {
 				return false;
 			}
-			boolean found = super.shouldExecute();
-			runDelay = Math.min(runDelay, INTERVAL);
-			return found;
+			return super.shouldExecute();
+		}
+
+		@Override
+		protected int getSearchDelay() {
+			return INTERVAL;
+		}
+
+		/**
+		 * Beds next to it are for the task to sit.
+		 */
+		@Override
+		protected int getSearchStart() {
+			return -2;
 		}
 
 		@Override
@@ -662,7 +675,7 @@ public class EntityCat extends EntityOcelot {
 	private class SitOnBlockTask extends RestOnBlockTask {
 
 		private SitOnBlockTask() {
-			super(WALK_SPEED);
+			super(WALK_SPEED, 1);
 		}
 
 		@Override

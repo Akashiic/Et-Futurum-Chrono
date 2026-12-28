@@ -4,6 +4,7 @@ import com.google.common.collect.ImmutableSet;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import ganymedes01.etfuturum.ModBlocks;
+import ganymedes01.etfuturum.blocks.BlockFrostedIce;
 import ganymedes01.etfuturum.ModItems;
 import ganymedes01.etfuturum.client.particle.CustomParticles;
 import ganymedes01.etfuturum.core.handlers.EffectHandler;
@@ -25,11 +26,9 @@ import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.projectile.EntityArrow;
-import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.EntityDamageSource;
 import net.minecraft.util.MathHelper;
@@ -436,21 +435,7 @@ public class EntitySulfurCube extends EntityAgeable implements IBucketable {
 		frozenX = x;
 		frozenY = y;
 		frozenZ = z;
-		for (int offX = -FREEZE_RADIUS; offX <= FREEZE_RADIUS; offX++) {
-			for (int offZ = -FREEZE_RADIUS; offZ <= FREEZE_RADIUS; offZ++) {
-				if (offX * offX + offZ * offZ <= FREEZE_RADIUS * FREEZE_RADIUS) {
-					freeze(x + offX, y - 1, z + offZ);
-				}
-			}
-		}
-	}
-
-	private void freeze(int x, int y, int z) {
-		Block block = worldObj.getBlock(x, y, z);
-		if ((block == Blocks.water || block == Blocks.flowing_water) && worldObj.getBlockMetadata(x, y, z) == 0 && worldObj.isAirBlock(x, y + 1, z)
-				&& worldObj.checkNoEntityCollision(AxisAlignedBB.getBoundingBox(x, y, z, x + 1, y + 1, z + 1))) {
-			worldObj.setBlock(x, y, z, ModBlocks.FROSTED_ICE.get());
-		}
+		BlockFrostedIce.freezeWater(this, FREEZE_RADIUS);
 	}
 
 	@Override

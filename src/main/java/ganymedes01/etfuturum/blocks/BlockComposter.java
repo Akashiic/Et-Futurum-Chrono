@@ -112,12 +112,15 @@ public class BlockComposter extends Block implements FakeTileEntityProvider {
 		 * Then I wrap it by 100 and check that against the chance to see if we should add one more to the fill level.
 		 */
 		int fillAmount = (int) (chance * .01F) + (world.rand.nextInt(100) < chance % 100 ? 1 : 0);
+		if (meta == 0) { //The first layer always works
+			fillAmount = Math.max(fillAmount, 1);
+		}
 		if (fillAmount <= 0) {
 			return false;
 		}
 		world.setBlockMetadataWithNotify(x, y, z, Math.min(meta + fillAmount, FULL_META), 3);
 		if (fillAmount + meta >= FULL_META) {
-			world.scheduleBlockUpdate(x, y, z, ModBlocks.COMPOSTER.get(), world.rand.nextInt(10) + 10);
+			world.scheduleBlockUpdate(x, y, z, ModBlocks.COMPOSTER.get(), 20);
 		}
 		return true;
 	}

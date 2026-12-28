@@ -203,4 +203,9 @@ public class BlockAzalea extends BlockBush implements ISubBlocksBlock, IGrowable
 	public MapColor getMapColor(int meta) {
 		return MapColor.grassColor;
 	}
+
+	@Override
+	public int getMobilityFlag() {
+		return 1; //Pistons break it
+	}
 }

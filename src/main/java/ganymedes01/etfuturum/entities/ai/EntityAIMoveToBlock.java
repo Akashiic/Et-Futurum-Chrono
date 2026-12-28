@@ -7,8 +7,12 @@ import net.minecraft.world.World;
 
 public abstract class EntityAIMoveToBlock extends EntityAIBase {
 
+	/** Tasks that don't run are asked in every third tick. */
+	private static final int TICKS_PER_CHECK = 3;
+
 	private final EntityCreature theEntity;
 	private final double movementSpeed;
+	/** In ticks, although it is only counted when this is asked. */
 	protected int runDelay;
 	private int timeoutCounter;
 	private int maxStayTicks;
@@ -33,11 +37,22 @@ public abstract class EntityAIMoveToBlock extends EntityAIBase {
 	@Override
 	public boolean shouldExecute() {
 		if (runDelay > 0) {
-			runDelay--;
+			runDelay -= TICKS_PER_CHECK;
 			return false;
 		}
-		runDelay = 200 + theEntity.getRNG().nextInt(200);
+		runDelay = getSearchDelay();
 		return searchForDestination();
+	}
+
+	protected int getSearchDelay() {
+		return 200 + theEntity.getRNG().nextInt(200);
+	}
+
+	/**
+	 * @return The first height that is searched, one block above it. It goes up and down by turns from there.
+	 */
+	protected int getSearchStart() {
+		return 0;
 	}
 
 	@Override
@@ -82,7 +97,7 @@ public abstract class EntityAIMoveToBlock extends EntityAIBase {
 		int i = searchLength;
 		BlockPos blockpos = new BlockPos(theEntity);
 
-		for (int j = 0; j <= searchHeight; j = j > 0 ? -j : 1 - j)
+		for (int j = getSearchStart(); j <= searchHeight; j = j > 0 ? -j : 1 - j)
 			for (int k = 0; k < i; ++k)
 				for (int l = 0; l <= k; l = l > 0 ? -l : 1 - l)
 					for (int i1 = l < k && l > -k ? k : 0; i1 <= k; i1 = i1 > 0 ? -i1 : 1 - i1) {

@@ -667,7 +667,7 @@ public class EntityParrot extends EntityTameable implements INoGravityEntity {
 	 */
 	private class WanderTask extends EntityAIBase {
 
-		private static final int CHANCE = 120;
+		private static final int CHANCE = 40;
 		private static final int TREE_TRIES = 60;
 		private static final int TREE_RANGE = 3;
 		private static final int TREE_HEIGHT = 6;
@@ -739,7 +739,6 @@ public class EntityParrot extends EntityTameable implements INoGravityEntity {
 
 	private class FollowMobTask extends EntityAIBase {
 
-		private static final int CHANCE = 10;
 		private static final double RANGE = 7;
 		private static final double STOP_DISTANCE = 3;
 		private static final int PATH_INTERVAL = 10;
@@ -753,7 +752,7 @@ public class EntityParrot extends EntityTameable implements INoGravityEntity {
 
 		@Override
 		public boolean shouldExecute() {
-			if (isSitting() || isRiding() || getLeashed() || rand.nextInt(CHANCE) != 0) {
+			if (isSitting() || isRiding() || getLeashed()) {
 				return false;
 			}
 			List<EntityLiving> mobs = worldObj.getEntitiesWithinAABB(EntityLiving.class, boundingBox.expand(RANGE, RANGE, RANGE));

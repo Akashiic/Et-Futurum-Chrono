@@ -151,6 +151,7 @@ public class ConfigFunctions extends ConfigBase {
 	public static boolean enableSticksFromDeadBushes;
 	public static boolean enableStoneBrickRecipes;
 	public static boolean enableShearableCobwebs;
+	public static boolean enableModernPlantDrops;
 	public static boolean registerRawItemAsOre;
 	public static boolean enableFloatingTrapDoors;
 	public static boolean enableHoeMining;
@@ -159,6 +160,9 @@ public class ConfigFunctions extends ConfigBase {
 	public static int totemHealPercent;
 	public static boolean enableNetheriteFlammable;
 	public static boolean enableExtraBurnableBlocks;
+	public static boolean enableModernBlockProperties;
+	public static boolean enableModernItemProperties;
+	public static boolean enableModernBlockShapes;
 	public static boolean enableUpdatedHarvestLevels;
 	public static boolean dropVehiclesTogether;
 	public static boolean enableNewF3Behavior;
@@ -200,6 +204,7 @@ public class ConfigFunctions extends ConfigBase {
 	public static boolean enableGlowingOutline;
 	public static boolean useStoneHardnessForDeepslate;
 	public static boolean enableDoorRecipeBuffs;
+	public static boolean enableModernRecipes;
 	public static boolean inventoryBedModels;
 	public static boolean enableModernHeldItemPose;
 	public static boolean mobSpawnerEgging;
@@ -234,17 +239,22 @@ public class ConfigFunctions extends ConfigBase {
 
 		//changes
 		enableExtraBurnableBlocks = getBoolean("enableExtraBurnableBlocks", catChanges, true, "Fences, gates and dead bushes burn");
+		enableModernBlockProperties = getBoolean("enableModernBlockProperties", catChanges, true, "Vanilla blocks whose hardness, blast resistance or preferred tool has changed since 1.7.10, such as pistons, buttons and pressure plates, get the new values. Values that another mod has changed are kept.");
+		enableModernBlockShapes = getBoolean("enableModernBlockShapes", catChanges, true, "Anvils, hoppers, beds, cauldrons, plants, redstone, torches and other blocks have the outline, the clickable area and the collision box of the newest version, and plants are moved away from the center of their block the same way. Has to be the same on the server and the clients.");
+		enableModernItemProperties = getBoolean("enableModernItemProperties", catChanges, true, "Items burn as long as in the newest version, such as boats, wool, bows and buttons, and have the name color of their new rarity. Burn times that another mod has added are kept.");
 		enableUpdatedHarvestLevels = getBoolean("enableUpdatedHarvestLevels", catChanges, true, "Packed Ice, ladders and melons have preferred tools");
 		enableSilkTouchingMushrooms = getBoolean("enableSilkMushroom", catChanges, true, "Mushroom blocks can be silk-touched");
 		enableSticksFromDeadBushes = getBoolean("enableBushSticks", catChanges, true, "Dead Bushes drop sticks");
 		enableSkullDrop = getBoolean("enableSkullDrop", catChanges, true, "Skulls drop from charged creeper kills");
 		enableUpdatedFoodValues = getBoolean("enableUpdatedFood", catChanges, true, "Use updated food values");
+		enableModernPlantDrops = getBoolean("enableModernPlantDrops", catChanges, true, "Leaves sometimes drop sticks and tall grass drops seeds, silk touch gets snow layers, and leaves and grass that are cut with shears only drop themselves.");
 		enableShearableCobwebs = getBoolean("enableShearableCobwebs", catChanges, true, "");
 		enableStoneBrickRecipes = getBoolean("enableStoneBrickRecipes", catChanges, true, "Makes mossy, cracked and chiseled stone brick craftable");
 		enableFloatingTrapDoors = getBoolean("enableFloatingTrapDoors", catChanges, true, "");
 		enableHayBaleFalls = getBoolean("enableHayBaleFalls", catChanges, true, "If true, fall damage on a hay bale will be reduced");
 		enableHoeMining = getBoolean("enableHoeMining", catChanges, true, "Allows blocks like hay bales, leaves etc to mine faster with hoes");
 		hayBaleReducePercent = getInt("hayBaleReducePercent", catChanges, 20, 0, 99, "If enableHayBaleFalls is true, what percent should we keep for the fall damage?");
+		enableModernRecipes = getBoolean("enableModernRecipes", catChanges, true, "Recipes of newer versions for what 1.7.10 already has: saddles, name tags, packed ice, stained glass panes from panes, any two mushrooms for stew, and wool and carpets of any colour can be dyed. Enchanted golden apples can't be crafted.");
 		enableDoorRecipeBuffs = getBoolean("enableDoorRecipeBuffs", catChanges, true, "Backports recipe buffs to doors (from 1 to 3)");
 		mobSpawnerEgging = getBoolean("mobSpawnerEgging", catChanges, true, "Click a mob spawner with a vanilla or EFR egg, and it'll change the mob inside. Doesn't support modded eggs.");
 		fireworkRecipeFixes = getBoolean("fireworkRecipeFixes", catChanges, true, "Fixes fireworks not being able to have an extra duration without a star, and they'll output 3 instead of 1. Note: This currently does NOT update NEI, it'll still show the old recipe outputs.");
@@ -253,7 +263,7 @@ public class ConfigFunctions extends ConfigBase {
 		enableModernSigns = getBoolean("enableModernSigns", catChanges, true, "Signs have text on both sides, which can be dyed, made to glow with a glow ink sac, and protected from changes with wax.");
 		enableSignEditing = getBoolean("enableSignEditing", catChanges, true, "Signs can be edited again by clicking on them. Needs enableModernSigns. Turn it off if clicks on signs do something else on your server and open the text as well.");
 		enableModernLeads = getBoolean("enableModernLeads", catChanges, true, "Leads can be used on boats (the ones of this mod), tie mobs to each other when sneaking, are cut by shears, are taken off a fence together, and break after 12 blocks instead of 10. Two leads are made of 5 string.");
-		enableModernDispensers = getBoolean("enableModernDispensers", catChanges, true, "Dispensers use shears, glass bottles, honeycomb, glowstone and water bottles on what is in front of them, put saddles, armor and chests on horses, and place carved pumpkins that complete a golem.");
+		enableModernDispensers = getBoolean("enableModernDispensers", catChanges, true, "Dispensers use shears, glass bottles, honeycomb, glowstone and water bottles on what is in front of them, put saddles, armor and chests on horses, place carved pumpkins that complete a golem, put up armor stands, dress who stands in front of them and shoot firework rockets forward.");
 		enableModernGameRules = getBoolean("enableModernGameRules", catChanges, true, "Adds game rules of newer versions, for example doImmediateRespawn, fallDamage, pvp, tntExplodes and maxEntityCramming. Like in the newer versions more than 24 mobs in one place hurt each other (maxEntityCramming, 0 turns it off), and TNT destroys no drops (tntExplosionDropDecay, true is how it was).");
 		enableNetherAdvancements = getBoolean("enableNetherAdvancements", catChanges, true, "Adds the advancements of the Nether page of newer versions as achievements, on their own page. Set it the same on the server and the clients.");
 		enableEndAdvancements = getBoolean("enableEndAdvancements", catChanges, true, "Adds the advancements of the End page of newer versions as achievements, on their own page. Set it the same on the server and the clients.");

@@ -98,4 +98,9 @@ public class BlockSnifferEgg extends BlockQuadModel {
 	public QuadModel getModel(IBlockAccess world, int x, int y, int z) {
 		return MobBlockModels.SNIFFER_EGG[Math.min(world.getBlockMetadata(x, y, z), MAX_CRACKS)];
 	}
+
+	@Override
+	public int getMobilityFlag() {
+		return 0; //Pistons move it
+	}
 }

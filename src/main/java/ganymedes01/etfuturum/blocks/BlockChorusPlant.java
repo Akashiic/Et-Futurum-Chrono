@@ -138,6 +138,11 @@ public class BlockChorusPlant extends Block {
 	}
 
 	@Override
+	public int quantityDropped(Random rand) {
+		return rand.nextInt(2);
+	}
+
+	@Override
 	public Item getItemDropped(int meta, Random rand, int fortune) {
 		return ModItems.CHORUS_FRUIT.get();
 	}

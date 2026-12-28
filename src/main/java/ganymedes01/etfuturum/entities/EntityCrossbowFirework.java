@@ -32,6 +32,13 @@ public class EntityCrossbowFirework extends EntityFireworkRocket {
 		this.shooter = shooter;
 	}
 
+	/**
+	 * One that nobody shot.
+	 */
+	public EntityCrossbowFirework(World world, ItemStack stack, double x, double y, double z) {
+		super(world, x, y, z, stack);
+	}
+
 	public void setHeading(Vec3 direction, float speed, float inaccuracy) {
 		// Has the only code for this that is not tied to one class of projectile.
 		EntityArrow helper = new EntityArrow(worldObj);

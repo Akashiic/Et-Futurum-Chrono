@@ -3,6 +3,7 @@ package ganymedes01.etfuturum.blocks;
 import ganymedes01.etfuturum.EtFuturum;
 import ganymedes01.etfuturum.client.sound.ModSounds;
 import net.minecraft.block.material.Material;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.world.World;
 
 public class BlockPackedMud extends BaseSubtypesBlock {
@@ -22,5 +23,10 @@ public class BlockPackedMud extends BaseSubtypesBlock {
 			return 1.5F;
 		}
 		return blockHardness;
+	}
+
+	@Override
+	public boolean canHarvestBlock(EntityPlayer player, int meta) {
+		return meta == 0 || super.canHarvestBlock(player, meta);
 	}
 }

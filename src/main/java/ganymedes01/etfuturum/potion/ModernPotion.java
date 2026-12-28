@@ -26,7 +26,9 @@ public enum ModernPotion {
 	TURTLE_MASTER(5),
 	LONG_TURTLE_MASTER(6),
 	STRONG_TURTLE_MASTER(7),
-	LUCK(8);
+	LUCK(8),
+	/** Only as a splash potion, the bottle of water has no metadata. */
+	WATER(9);
 
 	public static final String INGREDIENT_PREFIX = "etfuturum:";
 
@@ -76,6 +78,7 @@ public enum ModernPotion {
 			case WIND_CHARGED, WEAVING, OOZING, INFESTED -> ConfigEnchantsPotions.enableTrialEffects;
 			case TURTLE_MASTER, LONG_TURTLE_MASTER, STRONG_TURTLE_MASTER -> ConfigEnchantsPotions.enableTurtleMaster;
 			case LUCK -> ConfigEnchantsPotions.enableLuck;
+			case WATER -> ConfigEnchantsPotions.modernBrewing;
 		};
 	}
 
@@ -89,7 +92,7 @@ public enum ModernPotion {
 		int number = (metadata & NUMBER_MASK) >> NUMBER_SHIFT;
 		for (ModernPotion potion : VALUES) {
 			if (potion.number == number) {
-				return potion.isEnabled() ? potion : null;
+				return potion.isEnabled() && (potion != WATER || (metadata & SPLASH) != 0) ? potion : null;
 			}
 		}
 		return null;
@@ -113,6 +116,8 @@ public enum ModernPotion {
 			case TURTLE_MASTER -> addTurtleEffects(effects, TURTLE_TIME, 3, 2);
 			case LONG_TURTLE_MASTER -> addTurtleEffects(effects, TURTLE_TIME * 2, 3, 2);
 			case STRONG_TURTLE_MASTER -> addTurtleEffects(effects, TURTLE_TIME, 5, 3);
+			case WATER -> {
+			}
 		}
 		return effects;
 	}
@@ -149,12 +154,15 @@ public enum ModernPotion {
 			return null;
 		}
 		ModernPotion potion = get(stack.getItemDamage());
+		if (potion == WATER) {
+			return "potion.water";
+		}
 		return potion == TURTLE_MASTER || potion == LONG_TURTLE_MASTER || potion == STRONG_TURTLE_MASTER ? "potion.turtle_master" : null;
 	}
 
 	public static void addItems(List<ItemStack> list, Item item, boolean withSplash) {
 		for (ModernPotion potion : VALUES) {
-			if (potion.isEnabled()) {
+			if (potion.isEnabled() && potion != WATER) {
 				list.add(new ItemStack(item, 1, potion.getMetadata(false)));
 				if (withSplash) {
 					list.add(new ItemStack(item, 1, potion.getMetadata(true)));

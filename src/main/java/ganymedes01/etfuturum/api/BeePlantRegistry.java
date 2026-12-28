@@ -3,6 +3,7 @@ package ganymedes01.etfuturum.api;
 import com.google.common.collect.Lists;
 import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.api.mappings.RegistryMapping;
+import ganymedes01.etfuturum.blocks.BaseCaveVines;
 import ganymedes01.etfuturum.blocks.BlockBerryBush;
 import ganymedes01.etfuturum.blocks.BlockChorusFlower;
 import ganymedes01.etfuturum.configuration.configs.ConfigEntities;
@@ -69,9 +70,8 @@ public class BeePlantRegistry {
 				if (block instanceof BlockFlower || block instanceof BlockChorusFlower) {
 					addFlower(block, OreDictionary.WILDCARD_VALUE);
 				}
-				if (block instanceof BlockCrops || block instanceof BlockStem || block instanceof BlockBerryBush) {
+				if (block instanceof BlockCrops || block instanceof BlockStem || block instanceof BlockBerryBush || block instanceof BaseCaveVines) {
 					addCrop(block);
-					//TODO: Add cave vines as a pollinatable crop, when they get added
 				}
 			}
 			addFlower(Blocks.double_plant, 0);
@@ -97,7 +97,8 @@ public class BeePlantRegistry {
 			for (ModBlocks flower : new ModBlocks[] {ModBlocks.PINK_PETALS, ModBlocks.WILDFLOWERS, ModBlocks.SPORE_BLOSSOM, ModBlocks.CACTUS_FLOWER}) {
 				addFlower(flower.get(), OreDictionary.WILDCARD_VALUE);
 			}
-			addFlower(ModBlocks.PITCHER_PLANT.get(), 0); //The lower half
+			addFlower(ModBlocks.PITCHER_PLANT.get(), 0);
+			addFlower(ModBlocks.PITCHER_PLANT.get(), 8);
 			addCrop(ModBlocks.PITCHER_CROP.get());
 			removeFlower(ModBlocks.CLOSED_EYEBLOSSOM.get(), OreDictionary.WILDCARD_VALUE);
 		}

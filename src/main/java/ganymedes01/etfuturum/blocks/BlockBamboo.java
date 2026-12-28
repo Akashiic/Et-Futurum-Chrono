@@ -5,6 +5,7 @@ import ganymedes01.etfuturum.ModItems;
 import ganymedes01.etfuturum.client.sound.ModSounds;
 import ganymedes01.etfuturum.core.utils.Utils;
 import ganymedes01.etfuturum.lib.RenderIDs;
+import ganymedes01.etfuturum.shapes.PlantOffset;
 import net.minecraft.block.Block;
 import net.minecraft.block.IGrowable;
 import net.minecraft.block.material.Material;
@@ -170,7 +171,7 @@ public class BlockBamboo extends BaseBlock implements IPlantable, IGrowable {
 	}
 
 	public static int setStage(int meta, boolean complete) {
-		meta &= ~(1 << 0x8);
+		meta &= ~0x8;
 		return meta | (complete ? 0x8 : 0);
 	}
 
@@ -179,17 +180,15 @@ public class BlockBamboo extends BaseBlock implements IPlantable, IGrowable {
 	}
 
 	public static int setStalkSize(int meta, boolean large) {
-		meta &= ~(1 << 0x1);
+		meta &= ~0x1;
 		return meta | (large ? 0x1 : 0);
 	}
 
-	private static final Vec3 OFFSET_VEC = Vec3.createVectorHelper(0.5D, 0D, 0.5D);
-
+	/**
+	 * @return The center of the stalk
+	 */
 	public static Vec3 getOffset(int x, int z) {
-		OFFSET_VEC.xCoord = 0.1875D + ((double) (Math.abs(Utils.cantor(x * 2654435761L, z * -2654435761L)) % 41) * 0.015625D);
-		OFFSET_VEC.zCoord = 0.1875D + ((double) (Math.abs(Utils.cantor(z * 2654435761L, x * -2654435761L)) % 41) * 0.015625D);
-		//0.8125
-		return OFFSET_VEC;
+		return Vec3.createVectorHelper(0.5D + PlantOffset.HORIZONTAL.getX(x, z), 0, 0.5D + PlantOffset.HORIZONTAL.getZ(x, z));
 	}
 
 	@Override
@@ -219,7 +218,7 @@ public class BlockBamboo extends BaseBlock implements IPlantable, IGrowable {
 	@Override
 	public AxisAlignedBB getCollisionBoundingBoxFromPool(World world, int x, int y, int z) {
 		Vec3 offsetBox = getOffset(x, z);
-		double size = getStalkSize(world.getBlockMetadata(x, y, z)) == 1 ? 0.09375D : 0.0625D;
+		double size = 0.09375D;
 		return AxisAlignedBB.getBoundingBox(x + offsetBox.xCoord - size, y, z + offsetBox.zCoord - size,
 				x + offsetBox.xCoord + size, y + 1, z + offsetBox.zCoord + size);
 	}
@@ -246,7 +245,7 @@ public class BlockBamboo extends BaseBlock implements IPlantable, IGrowable {
 
 	@Override
 	public int getFireSpreadSpeed(IBlockAccess world, int x, int y, int z, ForgeDirection face) {
-		return 30;
+		return 60;
 	}
 
 	@Override

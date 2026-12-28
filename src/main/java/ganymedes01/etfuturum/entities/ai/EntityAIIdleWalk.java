@@ -9,29 +9,45 @@ import net.minecraft.util.Vec3;
 import java.util.List;
 
 /**
- * Hoglins and zoglins hardly ever rest: they walk somewhere, go to another mob nearby, or stand still for a moment, and then choose again.
+ * Newer mobs hardly ever rest: they walk somewhere, go to somebody nearby, or stand still for a moment, and then choose again.
  */
 public class EntityAIIdleWalk extends EntityAIBase {
 
 	private static final int MAX_IDLE_AGE = 100;
-	private static final int WALK_WEIGHT = 2;
-	private static final int VISIT_WEIGHT = 2;
-	private static final int REST_WEIGHT = 1;
 	private static final int MIN_REST = 30;
 	private static final int MAX_REST = 60;
 	private static final int RANGE = 10;
 	private static final int HEIGHT = 7;
-	private static final double VISIT_RANGE = 8;
 	private static final double VISIT_DISTANCE = 3;
 
 	private final EntityCreature entity;
 	private final double speed;
+	private final int walkWeight;
+	private final int visitWeight;
+	private final int restWeight;
+	private final Class<? extends EntityLivingBase> visitedType;
+	private final double visitRange;
 	private int restTime;
 	private EntityLivingBase visited;
 
+	/**
+	 * Visits everybody nearby.
+	 */
 	public EntityAIIdleWalk(EntityCreature entity, double speed) {
+		this(entity, speed, 2, 2, 1, EntityLivingBase.class, 8);
+	}
+
+	/**
+	 * @param visitedType Whom it goes to, those that it also looks at
+	 */
+	public EntityAIIdleWalk(EntityCreature entity, double speed, int walkWeight, int visitWeight, int restWeight, Class<? extends EntityLivingBase> visitedType, double visitRange) {
 		this.entity = entity;
 		this.speed = speed;
+		this.walkWeight = walkWeight;
+		this.visitWeight = visitWeight;
+		this.restWeight = restWeight;
+		this.visitedType = visitedType;
+		this.visitRange = visitRange;
 		setMutexBits(1);
 	}
 
@@ -42,12 +58,12 @@ public class EntityAIIdleWalk extends EntityAIBase {
 		}
 		restTime = 0;
 		visited = null;
-		int choice = entity.getRNG().nextInt(WALK_WEIGHT + VISIT_WEIGHT + REST_WEIGHT);
-		if (choice < WALK_WEIGHT) {
+		int choice = entity.getRNG().nextInt(walkWeight + visitWeight + restWeight);
+		if (choice < walkWeight) {
 			Vec3 target = RandomPositionGenerator.findRandomTarget(entity, RANGE, HEIGHT);
 			return target != null && entity.getNavigator().tryMoveToXYZ(target.xCoord, target.yCoord, target.zCoord, speed);
 		}
-		if (choice < WALK_WEIGHT + VISIT_WEIGHT) {
+		if (choice < walkWeight + visitWeight) {
 			visited = findVisited();
 			return visited != null && entity.getNavigator().tryMoveToEntityLiving(visited, speed);
 		}
@@ -57,7 +73,7 @@ public class EntityAIIdleWalk extends EntityAIBase {
 
 	@SuppressWarnings("unchecked")
 	private EntityLivingBase findVisited() {
-		List<EntityLivingBase> others = entity.worldObj.selectEntitiesWithinAABB(EntityLivingBase.class, entity.boundingBox.expand(VISIT_RANGE, VISIT_RANGE, VISIT_RANGE), other -> other != entity
+		List<? extends EntityLivingBase> others = entity.worldObj.selectEntitiesWithinAABB(visitedType, entity.boundingBox.expand(visitRange, visitRange, visitRange), other -> other != entity
 				&& entity.getDistanceSqToEntity(other) > VISIT_DISTANCE * VISIT_DISTANCE);
 		if (others.isEmpty()) {
 			return null;

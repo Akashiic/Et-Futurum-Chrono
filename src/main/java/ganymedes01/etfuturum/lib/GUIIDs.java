@@ -18,4 +18,21 @@ public class GUIIDs {
 	public static final int STONECUTTER = 13;
 	public static final int CARTOGRAPHY_TABLE = 14;
 	public static final int LOOM = 15;
+
+	private static final int TYPE_SHIFT = 8;
+
+	/**
+	 * For blocks with inventories of several sizes: the client has to know it even if it doesn't have the block yet.
+	 */
+	public static int withType(int id, Enum<?> type) {
+		return id | type.ordinal() << TYPE_SHIFT;
+	}
+
+	public static int getId(int idWithType) {
+		return idWithType & (1 << TYPE_SHIFT) - 1;
+	}
+
+	public static int getType(int idWithType) {
+		return idWithType >> TYPE_SHIFT;
+	}
 }

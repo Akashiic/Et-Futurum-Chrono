@@ -5,8 +5,10 @@ import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import ganymedes01.etfuturum.EtFuturum;
 import ganymedes01.etfuturum.configuration.configs.ConfigBlocksItems;
+import ganymedes01.etfuturum.configuration.configs.ConfigEnchantsPotions;
 import ganymedes01.etfuturum.core.utils.Utils;
 import ganymedes01.etfuturum.dispenser.DispenserBehaviourTippedArrow;
+import ganymedes01.etfuturum.potion.ModernBrewing;
 import ganymedes01.etfuturum.potion.ModernPotion;
 import net.minecraft.block.BlockDispenser;
 import net.minecraft.client.renderer.texture.IIconRegister;
@@ -54,11 +56,14 @@ public class ItemArrowTipped extends Item {
 	}
 
 	private List<PotionEffect> getPotionEffects(int meta, boolean flag) {
-		List<PotionEffect> list = PotionHelper.getPotionEffects(meta, flag);
+		return shorten(PotionHelper.getPotionEffects(meta, flag));
+	}
+
+	private static List<PotionEffect> shorten(List<PotionEffect> list) {
 		if (list != null) {
 			for (int i = 0; i < list.size(); i++) {
 				PotionEffect effect = list.get(i);
-				list.set(i, new PotionEffect(effect.getPotionID(), effect.getDuration() / 8, effect.getAmplifier()));
+				list.set(i, new PotionEffect(effect.getPotionID(), Math.max(effect.getDuration() / 8, 1), effect.getAmplifier()));
 			}
 		}
 		return list;
@@ -94,7 +99,7 @@ public class ItemArrowTipped extends Item {
 					}
 				}
 
-				return arraylist;
+				return shorten(arraylist);
 			}
 		}
 		List<PotionEffect> list = this.effectCache.get(stack.getItemDamage());
@@ -141,6 +146,10 @@ public class ItemArrowTipped extends Item {
 			list.add(new ItemStack(item, 1, j));
 		}
 		ModernPotion.addItems(list, item, false);
+		ModernBrewing.addItems(list, item, true, false);
+		if (ConfigEnchantsPotions.modernBrewing) {
+			list.add(new ItemStack(item, 1, ModernPotion.WATER.getMetadata(true)));
+		}
 	}
 
 	@Override

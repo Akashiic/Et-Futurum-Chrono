@@ -106,11 +106,11 @@ public class EntityDrowned extends EntityZombie implements IRangedAttackMob, ITr
 				return !(getAITarget() instanceof EntityDrowned) && super.shouldExecute();
 			}
 		});
-		addTarget(2, EntityPlayer.class, 10, true, this::isRightTarget);
-		addTarget(3, EntityVillager.class, 10, false, target -> true);
-		addTarget(3, EntityIronGolem.class, 10, true, target -> true);
-		addTarget(3, EntityAxolotl.class, 10, true, target -> true);
-		addTarget(5, EntityTurtle.class, 10, true, target -> ((EntityTurtle) target).isChild() && !target.isInWater());
+		addTarget(2, EntityPlayer.class, 3, true, this::isRightTarget);
+		addTarget(3, EntityVillager.class, 3, false, target -> true);
+		addTarget(3, EntityIronGolem.class, 3, true, target -> true);
+		addTarget(3, EntityAxolotl.class, 3, true, target -> true);
+		addTarget(5, EntityTurtle.class, 3, true, target -> ((EntityTurtle) target).isChild() && !target.isInWater());
 	}
 
 	/**
@@ -564,9 +564,8 @@ public class EntityDrowned extends EntityZombie implements IRangedAttackMob, ITr
 
 		@Override
 		public boolean shouldExecute() {
-			// The shore is out of its reach from further down. Counts three at a time because this is only asked in every third tick.
-			runDelay = Math.max(runDelay - 3, 0);
-			return runDelay == 0 && !worldObj.isDaytime() && isInWater() && boundingBox.minY >= getSeaLevel(worldObj) - 2 && super.shouldExecute();
+			// The shore is out of its reach from further down
+			return !worldObj.isDaytime() && isInWater() && boundingBox.minY >= getSeaLevel(worldObj) - 2 && super.shouldExecute();
 		}
 
 		@Override

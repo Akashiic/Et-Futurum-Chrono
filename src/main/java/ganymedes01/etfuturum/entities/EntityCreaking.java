@@ -2,6 +2,7 @@ package ganymedes01.etfuturum.entities;
 
 import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.core.utils.helpers.BlockPos;
+import ganymedes01.etfuturum.entities.ai.EntityAIIdleWalk;
 import ganymedes01.etfuturum.lib.Reference;
 import ganymedes01.etfuturum.tileentities.TileEntityCreakingHeart;
 import net.minecraft.block.Block;
@@ -12,7 +13,6 @@ import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.EntityAIBase;
 import net.minecraft.entity.ai.EntityAILookIdle;
 import net.minecraft.entity.ai.EntityAISwimming;
-import net.minecraft.entity.ai.EntityAIWander;
 import net.minecraft.entity.ai.EntityAIWatchClosest;
 import net.minecraft.entity.monster.EntityMob;
 import net.minecraft.entity.player.EntityPlayer;
@@ -73,8 +73,8 @@ public class EntityCreaking extends EntityMob {
 		getNavigator().setEnterDoors(true);
 		tasks.addTask(0, new EntityAISwimming(this));
 		tasks.addTask(1, new AttackTask());
-		tasks.addTask(2, new EntityAIWander(this, IDLE_SPEED));
-		tasks.addTask(3, new EntityAIWatchClosest(this, EntityPlayer.class, 8));
+		tasks.addTask(2, new EntityAIIdleWalk(this, IDLE_SPEED));
+		tasks.addTask(3, new EntityAIWatchClosest(this, EntityPlayer.class, 8, 0.045F));
 		tasks.addTask(3, new EntityAILookIdle(this));
 	}
 

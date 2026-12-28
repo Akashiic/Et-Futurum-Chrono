@@ -39,6 +39,7 @@ import ganymedes01.etfuturum.blocks.BlockSculkSensor;
 import ganymedes01.etfuturum.blocks.BlockSculkShrieker;
 import ganymedes01.etfuturum.blocks.BlockSculkVein;
 import ganymedes01.etfuturum.blocks.BlockSponge;
+import ganymedes01.etfuturum.blocks.ModernBlockProperties;
 import ganymedes01.etfuturum.client.BuiltInResourcePack;
 import ganymedes01.etfuturum.client.DynamicSoundsResourcePack;
 import ganymedes01.etfuturum.client.GrayscaleWaterResourcePack;
@@ -81,6 +82,7 @@ import ganymedes01.etfuturum.dispenser.ModernDispenserUses;
 import ganymedes01.etfuturum.entities.EntityParrot;
 import ganymedes01.etfuturum.entities.ModEntityList;
 import ganymedes01.etfuturum.entities.PiglinItems;
+import ganymedes01.etfuturum.items.ModernItemProperties;
 import ganymedes01.etfuturum.items.ItemWoodSign;
 import ganymedes01.etfuturum.items.ModernPaintings;
 import ganymedes01.etfuturum.lib.Reference;
@@ -179,6 +181,7 @@ import ganymedes01.etfuturum.potion.ModernPotion;
 import ganymedes01.etfuturum.recipes.ModRecipes;
 import ganymedes01.etfuturum.recipes.SmithingTableRecipes;
 import ganymedes01.etfuturum.recipes.StonecutterRecipes;
+import ganymedes01.etfuturum.shapes.BlockShapes;
 import ganymedes01.etfuturum.spectator.SpectatorMode;
 import ganymedes01.etfuturum.world.EtFuturumLateWorldGenerator;
 import ganymedes01.etfuturum.world.EtFuturumWorldGenerator;
@@ -222,6 +225,7 @@ import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.WeightedRandomChestContent;
 import net.minecraft.world.World;
+import net.minecraftforge.common.ForgeHooks;
 import net.minecraftforge.common.ChestGenHooks;
 import net.minecraftforge.oredict.OreDictionary;
 import org.apache.commons.lang3.ArrayUtils;
@@ -402,6 +406,10 @@ public class EtFuturum {
 
 		ModBlocks.init();
 		ModItems.init();
+		ModernBlockProperties.init();
+		if (ConfigFunctions.enableModernItemProperties) {
+			ModernItemProperties.init();
+		}
 		NetherliciousMigration.preInit();
 		if (ConfigBlocksItems.enableNewPaintings) {
 			ModernPaintings.register();
@@ -540,6 +548,7 @@ public class EtFuturum {
 	@EventHandler
 	@SuppressWarnings("unchecked")
 	public void postInit(FMLPostInitializationEvent event) {
+		BlockShapes.init();
 		if (ConfigFunctions.enableUpdatedFoodValues) {
 			((ItemFood) Items.carrot).healAmount = 3;
 			((ItemFood) Items.baked_potato).healAmount = 5;
@@ -656,6 +665,7 @@ public class EtFuturum {
 	@SuppressWarnings("unchecked")
 	public void onLoadComplete(FMLLoadCompleteEvent e) {
 		ModPotions.checkConflicts();
+		ForgeHooks.canToolHarvestBlock(Blocks.stone, 0, null); // Loads the harvest levels of the vanilla ores, which the deepslate ores copy below
 		NetherliciousMigration.resolve();
 
 		for (ModBlocks block : ModBlocks.VALUES) {
@@ -711,8 +721,16 @@ public class EtFuturum {
 			}
 		}
 		if (ConfigBlocksItems.enableDyedBeds) {
-			Blocks.bed.blockMaterial = Material.wood;
 			Blocks.bed.setStepSound(Block.soundTypeWood);
+		}
+
+		if (ConfigFunctions.enableHoeMining) {
+			for (ModBlocks block : new ModBlocks[]{ModBlocks.SHROOMLIGHT, ModBlocks.SPONGE, ModBlocks.DRIED_KELP_BLOCK, ModBlocks.MOSS_BLOCK, ModBlocks.MOSS_CARPET,
+					ModBlocks.PALE_MOSS_BLOCK, ModBlocks.PALE_MOSS_CARPET, ModBlocks.STRAW_BED}) {
+				if (block.isEnabled()) {
+					HoeRegistry.addToHoeArray(block.get());
+				}
+			}
 		}
 
 		//Block registry iterator
@@ -723,8 +741,6 @@ public class EtFuturum {
 						|| block instanceof BlockSculkSensor || block instanceof BlockSculkShrieker) {
 					HoeRegistry.addToHoeArray(block);
 				}
-				HoeRegistry.addToHoeArray(ModBlocks.SHROOMLIGHT.get());
-				HoeRegistry.addToHoeArray(ModBlocks.SPONGE.get());
 			}
 
 			if (ConfigSounds.newBlockSounds) {
@@ -1032,16 +1048,16 @@ public class EtFuturum {
 				case 1:
 					return new PotionEffect(Potion.field_76443_y.id, 7, 0); // saturation
 				case 2:
-					return new PotionEffect(Potion.fireResistance.id, 80, 0);
+					return new PotionEffect(Potion.fireResistance.id, 60, 0);
 				case 3:
-					return new PotionEffect(Potion.blindness.id, 160, 0);
+					return new PotionEffect(Potion.blindness.id, 220, 0);
 				case 4:
 				case 5:
 				case 6:
 				case 7:
-					return new PotionEffect(Potion.weakness.id, 180, 0);
+					return new PotionEffect(Potion.weakness.id, 140, 0);
 				case 8:
-					return new PotionEffect(Potion.regeneration.id, 160, 0);
+					return new PotionEffect(Potion.regeneration.id, 140, 0);
 			}
 		}
 
@@ -1050,15 +1066,15 @@ public class EtFuturum {
 		}
 
 		if (item == Item.getItemFromBlock(ModBlocks.CORNFLOWER.get())) {
-			return new PotionEffect(Potion.jump.id, 120, 0);
+			return new PotionEffect(Potion.jump.id, 100, 0);
 		}
 
 		if (item == Item.getItemFromBlock(ModBlocks.LILY_OF_THE_VALLEY.get())) {
-			return new PotionEffect(Potion.poison.id, 240, 0);
+			return new PotionEffect(Potion.poison.id, 220, 0);
 		}
 
 		if (item == Item.getItemFromBlock(ModBlocks.WITHER_ROSE.get())) {
-			return new PotionEffect(Potion.wither.id, 160, 0);
+			return new PotionEffect(Potion.wither.id, 140, 0);
 		}
 
 		if (item == Item.getItemFromBlock(ModBlocks.GOLDEN_DANDELION.get())) {
@@ -1418,7 +1434,9 @@ public class EtFuturum {
 		if (ConfigEnchantsPotions.enableSoulSpeed) {
 			config.addModernSoundEvents("particle.soul_escape");
 		}
-		if (ModBlocks.END_GATEWAY.isEnabled()) {
+		// Not ModBlocks.END_GATEWAY.isEnabled(): this runs in construction, and ModBlocks looks up the blocks of
+		// other mods (Witchery, Biomes O' Plenty) when it loads, before those mods have registered any.
+		if (ConfigExperiments.endDimensionProvider) {
 			config.addModernSoundEvents("block.end_gateway.spawn");
 		}
 		if (ConfigEnchantsPotions.enableTrialEffects) {
@@ -1538,9 +1556,9 @@ public class EtFuturum {
 				"block.note_block.imitate.skeleton", "block.note_block.imitate.wither_skeleton",
 				"block.note_block.imitate.zombie", "block.note_block.trumpet", "block.note_block.trumpet_exposed", "block.note_block.trumpet_oxidized",
 				"block.note_block.trumpet_weathered", "block.pumpkin.carve", "entity.armor_stand.break", "entity.armor_stand.fall", "entity.armor_stand.hit",
-				"entity.armor_stand.place", "entity.donkey.eat", "entity.mooshroom.eat", "entity.mooshroom.suspicious_milk", "entity.mule.eat", "entity.player.hurt_freeze",
-				"entity.player.teleport", "entity.witch.throw", "entity.zombie_horse.eat", "event.mob_effect.bad_omen", "event.mob_effect.trial_omen", "item.armor.equip_copper",
-				"item.lead.break", "item.lead.tied", "item.lead.untied", "item.shears.snip", "music_disc.bounce", "music_disc.flurry", "music_disc.relic");
+				"entity.armor_stand.place", "entity.donkey.eat", "entity.iron_golem.repair", "entity.mooshroom.eat", "entity.mooshroom.shear", "entity.mooshroom.suspicious_milk", "entity.mule.eat", "entity.player.hurt_freeze",
+				"entity.player.teleport", "entity.snow_golem.shear", "entity.witch.throw", "entity.zombie_horse.eat", "event.mob_effect.bad_omen", "event.mob_effect.trial_omen", "item.armor.equip_copper",
+				"item.firecharge.use", "item.lead.break", "item.lead.tied", "item.lead.untied", "item.shears.snip", "music_disc.bounce", "music_disc.flurry", "music_disc.relic");
 
 		if (ConfigEntities.enablePolarBears) {
 			config.addModernSoundEvents("entity.polar_bear.ambient", "entity.polar_bear.ambient_baby", "entity.polar_bear.death", "entity.polar_bear.hurt",

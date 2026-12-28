@@ -177,7 +177,7 @@ public class EntityDolphin extends EntityAgeable implements IAnimals {
 
 	@Override
 	public float getEyeHeight() {
-		return height * 0.5F;
+		return isChild() ? 0.09375F : height * 0.5F;
 	}
 
 	@Override

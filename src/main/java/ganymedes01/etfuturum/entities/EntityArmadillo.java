@@ -3,6 +3,8 @@ package ganymedes01.etfuturum.entities;
 import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.ModItems;
 import ganymedes01.etfuturum.blocks.BlockPowderSnow;
+import ganymedes01.etfuturum.entities.ai.EntityAIFollowAdult;
+import ganymedes01.etfuturum.entities.ai.EntityAIIdleWalk;
 import ganymedes01.etfuturum.entities.ai.EntityAITemptWith;
 import ganymedes01.etfuturum.lib.Reference;
 import ganymedes01.etfuturum.spectator.SpectatorMode;
@@ -15,11 +17,9 @@ import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.EnumCreatureAttribute;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.EntityAIBase;
-import net.minecraft.entity.ai.EntityAIFollowParent;
 import net.minecraft.entity.ai.EntityAILookIdle;
 import net.minecraft.entity.ai.EntityAIMate;
 import net.minecraft.entity.ai.EntityAISwimming;
-import net.minecraft.entity.ai.EntityAIWander;
 import net.minecraft.entity.ai.EntityAIWatchClosest;
 import net.minecraft.entity.ai.RandomPositionGenerator;
 import net.minecraft.entity.passive.EntityAnimal;
@@ -73,10 +73,15 @@ public class EntityArmadillo extends EntityAnimal {
 		tasks.addTask(1, new PanicTask());
 		tasks.addTask(2, new RollUpTask());
 		tasks.addTask(3, new EntityAIMate(this, 1));
-		tasks.addTask(4, new EntityAITemptWith(this, 1.25D, this::isBreedingItem));
-		tasks.addTask(5, new EntityAIFollowParent(this, 1.25D));
-		tasks.addTask(6, new EntityAIWander(this, 1));
-		tasks.addTask(7, new EntityAIWatchClosest(this, EntityPlayer.class, 6));
+		tasks.addTask(4, new EntityAITemptWith(this, 1.25D, this::isBreedingItem) {
+			@Override
+			protected double getStopDistance() {
+				return isChild() ? 1 : 2;
+			}
+		});
+		tasks.addTask(5, new EntityAIFollowAdult(this, 1.25D));
+		tasks.addTask(6, new EntityAIIdleWalk(this, 1, 1, 1, 1, EntityPlayer.class, 6));
+		tasks.addTask(7, new EntityAIWatchClosest(this, EntityPlayer.class, 6, 0.045F));
 		tasks.addTask(8, new EntityAILookIdle(this));
 	}
 

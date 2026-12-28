@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.spectator;
 
+import com.google.common.collect.MapMaker;
 import com.google.common.collect.Sets;
 import cpw.mods.fml.client.FMLClientHandler;
 import cpw.mods.fml.common.eventhandler.EventPriority;
@@ -45,7 +46,8 @@ public class SpectatorMode {
 	public static final SpectatorMode INSTANCE = new SpectatorMode();
 	public static final IEntitySelector EXCEPT_SPECTATING;
 	public static final Set<Block> SPECTATOR_INTERACT_BLACKLIST = Sets.newHashSet();
-	protected static final Map<EntityPlayer, Entity> SPECTATING_ENTITIES = new WeakHashMap<>();
+	/** Used by both the client and the server thread, and the same player equals the one of the other side, so it has to compare by identity. */
+	protected static final Map<EntityPlayer, Entity> SPECTATING_ENTITIES = new MapMaker().weakKeys().makeMap();
 
 	//TODO: DO NOT MAKE THIS A LAMBDA! INTELLIJ SUGGESTS IT BUT FOR SOME REASON IT CAUSES AN INITIALIZER EXCEPTION SPECIFICALLY IN THE LIVE GAME AND NOT IN DEV!
 	//Made that a TODO so the text would be extra bright and hard to miss.

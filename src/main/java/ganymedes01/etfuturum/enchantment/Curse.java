@@ -89,11 +89,9 @@ public class Curse extends Enchantment {
 		return false;
 	}
 
-	/**
-	 * Servers call this too, where the methods of Minecraft that take the colors out of a text don't exist.
-	 */
 	@Override
 	public String getTranslatedName(int level) {
-		return EnumChatFormatting.RED + StatCollector.translateToLocal(getName()).replaceAll("\u00A7.", "");
+		//Both classes that could remove the codes only do it on clients
+		return EnumChatFormatting.RED + StatCollector.translateToLocal(getName()).replaceAll("(?i)\u00a7[0-9A-FK-OR]", "");
 	}
 }
