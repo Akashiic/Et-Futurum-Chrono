@@ -2,8 +2,10 @@ package ganymedes01.etfuturum.tileentities;
 
 import com.google.common.collect.Lists;
 import com.google.common.collect.Sets;
+import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.api.mappings.RegistryMapping;
 import ganymedes01.etfuturum.blocks.BlockBeeHive;
+import ganymedes01.etfuturum.blocks.BlockCampfire;
 import ganymedes01.etfuturum.compat.ExternalContent;
 import ganymedes01.etfuturum.core.utils.helpers.BlockPos;
 import ganymedes01.etfuturum.entities.EntityBee;
@@ -136,11 +138,15 @@ public class TileEntityBeeHive extends TileEntity {
 	}
 
 	public static boolean isLitCampfireBelow(World world, int x, int y, int z, int spacing) {
+		if (BlockCampfire.isSmokeyPos(world, x, y, z)) {
+			return true;
+		}
+		boolean isAnyFireEnough = TEMPORARY_FIRES_LIST.isEmpty() && !ModBlocks.CAMPFIRE.isEnabled();
 		for (int i = 1; i <= spacing; i++) {
 			Block block = world.getBlock(x, y - i, z);
 			if (block.isOpaqueCube()) break;
 			int meta = world.getBlockMetadata(x, y - i, z);
-			if ((TEMPORARY_FIRES_LIST.isEmpty() && block.getMaterial() == Material.fire) || TEMPORARY_FIRES_LIST.contains(RegistryMapping.getKeyFor(block, meta))) {
+			if (isAnyFireEnough && block.getMaterial() == Material.fire || TEMPORARY_FIRES_LIST.contains(RegistryMapping.getKeyFor(block, meta))) {
 				return true;
 			}
 		}

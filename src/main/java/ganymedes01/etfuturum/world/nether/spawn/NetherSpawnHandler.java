@@ -6,6 +6,7 @@ import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.relauncher.ReflectionHelper;
 import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.core.utils.Logger;
+import ganymedes01.etfuturum.world.SpawnGroups;
 import ganymedes01.etfuturum.world.nether.biome.utils.NetherBiomeManager;
 import ganymedes01.etfuturum.world.nether.dimension.DimensionProviderEFRNether;
 import net.minecraft.entity.EntityLiving;
@@ -15,7 +16,6 @@ import net.minecraft.entity.monster.EntityBlaze;
 import net.minecraft.entity.monster.EntityEnderman;
 import net.minecraft.entity.monster.EntityPigZombie;
 import net.minecraft.entity.monster.EntitySkeleton;
-import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.EnumDifficulty;
 import net.minecraft.world.World;
@@ -32,80 +32,32 @@ import java.lang.reflect.Method;
 import java.util.List;
 
 /**
- * The rules of 26.4.1 for what spawns naturally in the Nether. Only uses events, because other mods like Hodgepodge replace the spawner of vanilla.
+ * The rules of 26.4.1 for what spawns naturally in the Nether.
  */
-public final class NetherSpawnHandler {
+public final class NetherSpawnHandler extends SpawnGroups {
 
 	public static final NetherSpawnHandler INSTANCE = new NetherSpawnHandler();
 
-	/** The spawner tries this many groups at a place. They have the same height, and are hardly ever further away from each other than this. */
-	private static final int GROUPS = 3;
-	private static final int MAX_GROUP_DISTANCE = 24;
 	private static final int MAX_LIGHT = 7;
 
 	private final Method addRandomArmor = ReflectionHelper.findMethod(EntityLiving.class, null, new String[]{"func_82164_bB", "addRandomArmor"});
 	private final Method enchantEquipment = ReflectionHelper.findMethod(EntityLiving.class, null, new String[]{"func_82162_bC", "enchantEquipment"});
 
-	/* What the spawner is doing, it handles one place after the other. */
-	private World world;
-	private int tick;
-	private int startX, startY, startZ;
-	private int groups;
-	/** How many mobs the groups of this place have. */
-	private int spawned;
-	private boolean isPlaceFull;
-
 	/* The current group. */
-	private EnumCreatureType type;
-	private int groupX, groupZ;
 	private BiomeGenBase biome;
-	private List<SpawnListEntry> list;
-	/** Unknown until the first mob is there. */
-	private int size;
-	private int attempts;
 	private EntityLiving candidate;
 
 	private NetherSpawnHandler() {
 	}
 
-	/**
-	 * The spawner calls this for each group, before it chooses a mob.
-	 */
 	@SubscribeEvent(priority = EventPriority.LOWEST)
 	public void onGroupStart(WorldEvent.PotentialSpawns event) {
 		if (!(event.world.provider instanceof WorldProviderHell)) {
 			return;
 		}
-		if (!isCurrent(event.world, event.y) || type != event.type || groups >= GROUPS || Math.abs(event.x - startX) > MAX_GROUP_DISTANCE || Math.abs(event.z - startZ) > MAX_GROUP_DISTANCE) {
-			world = event.world;
-			tick = getTick();
-			startX = event.x;
-			startY = event.y;
-			startZ = event.z;
-			groups = 0;
-			spawned = 0;
-			isPlaceFull = false;
-		}
-		groups++;
-		groupX = event.x;
-		groupZ = event.z;
-		type = event.type;
+		startGroup(event);
 		biome = event.world.getBiomeGenForCoords(event.x, event.z);
-		list = event.list;
-		size = -1;
-		attempts = 0;
 		candidate = null;
-	}
-
-	/**
-	 * Not the time of the world, because nothing guarantees that it goes on.
-	 */
-	static int getTick() {
-		return MinecraftServer.getServer().getTickCounter();
-	}
-
-	private boolean isCurrent(World newWorld, int y) {
-		return world == newWorld && tick == getTick() && startY == y;
 	}
 
 	@SubscribeEvent(priority = EventPriority.LOWEST)
@@ -120,7 +72,7 @@ public final class NetherSpawnHandler {
 		if (mob instanceof EntityPigZombie && event.world.getBlock(x, y - 1, z) == ModBlocks.NETHER_WART.get() && event.world.getBlockMetadata(x, y - 1, z) == 0) {
 			event.setResult(Result.DENY);
 		}
-		if (!DimensionProviderEFRNether.isEnabled() || !isCurrent(event.world, y) || list == null) {
+		if (!DimensionProviderEFRNether.isEnabled() || !isCurrent(event.world, y)) {
 			return;
 		}
 		candidate = null;
@@ -139,47 +91,12 @@ public final class NetherSpawnHandler {
 		}
 	}
 
-	/**
-	 * In 1.7.10, groups ignore the size in the list, and the limit counts groups instead of mobs.
-	 */
-	private boolean hasRoom(EntityLiving mob) {
-		if (size < 0) {
-			size = Integer.MAX_VALUE;
-			for (SpawnListEntry entry : list) {
-				if (entry.entityClass == mob.getClass()) {
-					size = entry.minGroupCount + mob.worldObj.rand.nextInt(Math.max(0, entry.maxGroupCount - entry.minGroupCount) + 1);
-					break;
-				}
-			}
-		}
-		return !isPlaceFull && ++attempts <= size;
-	}
-
-	/**
-	 * In 1.7.10, only the place where a group starts matters. Its mobs can't leave the biomes or the fortress where they are in the list.
-	 */
-	private boolean belongsHere(EntityLiving mob, int x, int y, int z) {
-		List<SpawnListEntry> listHere = getList(x, y, z);
-		if (mob instanceof EntitySkeleton && isFortress(list) && !isFortress(listHere)) {
+	@Override
+	protected boolean belongsHere(EntityLiving mob, int x, int y, int z) {
+		if (mob instanceof EntitySkeleton && isFortress(list) && !isFortress(getList(x, y, z))) {
 			return false; //In the valley as well, because it can become a wither skeleton
 		}
-		return isListed(mob, listHere) || !isListed(mob, getList(groupX, y, groupZ)); //Mobs that another mod only added for this group can go anywhere
-	}
-
-	@SuppressWarnings("unchecked")
-	private List<SpawnListEntry> getList(int x, int y, int z) {
-		return world.getChunkProvider().getPossibleCreatures(type, x, y, z);
-	}
-
-	private static boolean isListed(EntityLiving mob, List<SpawnListEntry> list) {
-		if (list != null) {
-			for (SpawnListEntry entry : list) {
-				if (entry.entityClass == mob.getClass()) {
-					return true;
-				}
-			}
-		}
-		return false;
+		return super.belongsHere(mob, x, y, z);
 	}
 
 	/**
@@ -211,9 +128,7 @@ public final class NetherSpawnHandler {
 		if (event.entity != candidate || candidate == null) {
 			return;
 		}
-		if (++spawned >= candidate.getMaxSpawnedInChunk()) {
-			isPlaceFull = true;
-		}
+		countSpawned(candidate);
 		if (!(candidate instanceof EntitySkeleton && isFortress(list))) {
 			NetherSpawnCosts.INSTANCE.onSpawned(candidate);
 		}
@@ -230,7 +145,7 @@ public final class NetherSpawnHandler {
 			return;
 		}
 		EntitySkeleton skeleton = (EntitySkeleton) event.entity;
-		if (!isCurrent(skeleton.worldObj, MathHelper.floor_double(skeleton.posY)) || list == null) {
+		if (!isCurrent(skeleton.worldObj, MathHelper.floor_double(skeleton.posY))) {
 			return;
 		}
 		if (isFortress(list)) {
@@ -255,10 +170,8 @@ public final class NetherSpawnHandler {
 
 	@SubscribeEvent
 	public void onWorldUnload(WorldEvent.Unload event) {
-		if (event.world == world) {
-			world = null;
+		if (forget(event.world)) {
 			biome = null;
-			list = null;
 			candidate = null;
 			NetherSpawnCosts.INSTANCE.clear();
 		}

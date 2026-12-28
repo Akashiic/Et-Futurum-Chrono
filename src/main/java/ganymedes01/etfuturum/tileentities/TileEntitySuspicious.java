@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.tileentities;
 
+import ganymedes01.etfuturum.ModItems;
 import ganymedes01.etfuturum.core.utils.helpers.LootCategory;
 import ganymedes01.etfuturum.lib.Reference;
 import net.minecraft.block.Block;
@@ -115,6 +116,13 @@ public class TileEntitySuspicious extends TileEntitySynced {
 			markDirty();
 		}
 		return false;
+	}
+
+	/**
+	 * Before the first stroke it isn't known yet.
+	 */
+	public boolean hasSherd() {
+		return item != null && ModItems.POTTERY_SHERD.isEnabled() && item.getItem() == ModItems.POTTERY_SHERD.get();
 	}
 
 	private void dropContent() {

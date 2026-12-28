@@ -2,6 +2,7 @@ package ganymedes01.etfuturum.blocks;
 
 import ganymedes01.etfuturum.client.particle.CustomParticles;
 import ganymedes01.etfuturum.core.utils.IInitAction;
+import ganymedes01.etfuturum.entities.AirSupply;
 import ganymedes01.etfuturum.entities.EntityNewBoat;
 import ganymedes01.etfuturum.lib.Reference;
 import ganymedes01.etfuturum.lib.RenderIDs;
@@ -106,7 +107,7 @@ public class BlockBubbleColumn extends BaseBlock implements IInitAction {
 		}
 
 		if (entityIn instanceof EntityLivingBase && hasEyesInside(entityIn, x, y, z)) {
-			entityIn.setAir(300);
+			AirSupply.refillUnderWater(entityIn);
 		}
 	}
 

@@ -4,6 +4,7 @@ import com.google.common.collect.ImmutableSet;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import ganymedes01.etfuturum.ModBlocks;
+import ganymedes01.etfuturum.advancement.OverworldAdvancement;
 import ganymedes01.etfuturum.blocks.BlockFrostedIce;
 import ganymedes01.etfuturum.ModItems;
 import ganymedes01.etfuturum.client.particle.CustomParticles;
@@ -28,7 +29,9 @@ import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.projectile.EntityArrow;
+import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
+import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.DamageSource;
@@ -413,6 +416,12 @@ public class EntitySulfurCube extends EntityAgeable implements IBucketable {
 			EntityItem item = (EntityItem) entity;
 			if (canAbsorb(item)) {
 				absorbOne(item.getEntityItem());
+				if (item.getEntityItem().getItem() == Item.getItemFromBlock(Blocks.tnt) && item.func_145800_j/*getThrower*/() != null) {
+					EntityPlayer thrower = worldObj.getPlayerEntityByName(item.func_145800_j/*getThrower*/());
+					if (thrower != null) {
+						OverworldAdvancement.UH_OH.award(thrower);
+					}
+				}
 				onItemPickup(item, 1);
 				ItemStack rest = item.getEntityItem().copy();
 				if (--rest.stackSize <= 0) {
@@ -782,6 +791,9 @@ public class EntitySulfurCube extends EntityAgeable implements IBucketable {
 				return false;
 			}
 			if (!worldObj.isRemote) {
+				if (held.getItem() == Item.getItemFromBlock(Blocks.tnt)) {
+					OverworldAdvancement.UH_OH.award(player);
+				}
 				useUp(player, held);
 			}
 			return true;

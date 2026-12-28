@@ -2,6 +2,7 @@ package ganymedes01.etfuturum.mixins.early.lightningrod;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import ganymedes01.etfuturum.advancement.OverworldAdvancementHandler;
 import ganymedes01.etfuturum.blocks.BlockLightningRod;
 import net.minecraft.block.Block;
 import net.minecraft.entity.Entity;
@@ -44,6 +45,7 @@ public class MixinWorldServer {
 				Block block = world.getBlock(x, y - offset, z);
 				if (block instanceof BlockLightningRod) {
 					((BlockLightningRod) block).onLightningStrike(world, x, y - offset, z);
+					OverworldAdvancementHandler.onLightningRodStruck(world, x, y - offset, z);
 					return;
 				}
 			}

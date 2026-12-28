@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.world.overworld.biome;
 
+import cpw.mods.fml.common.Loader;
 import ganymedes01.etfuturum.configuration.configs.ConfigEntities;
 import ganymedes01.etfuturum.configuration.configs.ConfigWorld;
 import ganymedes01.etfuturum.entities.EntityArmadillo;
@@ -7,6 +8,7 @@ import ganymedes01.etfuturum.entities.EntityBogged;
 import ganymedes01.etfuturum.entities.EntityCamel;
 import ganymedes01.etfuturum.entities.EntityFox;
 import ganymedes01.etfuturum.entities.EntityFrog;
+import ganymedes01.etfuturum.entities.EntityGoat;
 import ganymedes01.etfuturum.entities.EntityPanda;
 import ganymedes01.etfuturum.entities.EntityParched;
 import ganymedes01.etfuturum.entities.EntityParrot;
@@ -34,6 +36,9 @@ public final class OldBiomeSpawnLists {
 
 	private static final int MUTATED = 128;
 
+	/** If the snowy mountains generate, where goats belong */
+	private static boolean hasPeaks;
+
 	private OldBiomeSpawnLists() {
 	}
 
@@ -44,6 +49,7 @@ public final class OldBiomeSpawnLists {
 		if (!ConfigEntities.enableModernSpawnLists) {
 			return;
 		}
+		hasPeaks = ConfigWorld.enableNewOverworldBiomes && Loader.isModLoaded("vitagenesis");
 		BiomeGenBase[] biomes = BiomeGenBase.getBiomeGenArray();
 		for (int id = 0; id < 40; id++) {
 			update(biomes[id], id, false);
@@ -62,6 +68,9 @@ public final class OldBiomeSpawnLists {
 		boolean isJungle = is(id, BiomeGenBase.jungle, BiomeGenBase.jungleHills);
 		boolean isMesa = is(id, BiomeGenBase.mesa, BiomeGenBase.mesaPlateau, BiomeGenBase.mesaPlateau_F);
 
+		if (hasPeaks) { //Otherwise there would be no goats
+			change(biome, EnumCreatureType.creature, EntityGoat.class, 0, 1, 1);
+		}
 		//The only water creatures in the list, so the weight doesn't matter
 		change(biome, EnumCreatureType.waterCreature, EntitySquid.class, isRiver || isOcean ? 10 : 0, 1, 4);
 

@@ -2,6 +2,7 @@ package ganymedes01.etfuturum.entities;
 
 import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.ModItems;
+import ganymedes01.etfuturum.advancement.OverworldAdvancement;
 import ganymedes01.etfuturum.blocks.BlockPowderSnow;
 import ganymedes01.etfuturum.entities.ai.EntityAIFollowAdult;
 import ganymedes01.etfuturum.entities.ai.EntityAIIdleWalk;
@@ -347,6 +348,9 @@ public class EntityArmadillo extends EntityAnimal implements IHeadTurnLimit {
 		}
 		if (!worldObj.isRemote) {
 			dropItem(ModItems.ARMADILLO_SCUTE.get(), 1);
+			if (player != null) {
+				OverworldAdvancement.BRUSH_ARMADILLO.award(player);
+			}
 			playSound(getSound("brush"), 1, 1);
 			VibrationManager.emit(worldObj, VibrationEvent.ENTITY_INTERACT, posX, boundingBox.minY, posZ, player, null);
 		}

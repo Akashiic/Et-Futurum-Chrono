@@ -3,6 +3,7 @@ package ganymedes01.etfuturum.tileentities;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import ganymedes01.etfuturum.ModItems;
+import ganymedes01.etfuturum.advancement.OverworldAdvancement;
 import ganymedes01.etfuturum.blocks.BlockVault;
 import ganymedes01.etfuturum.client.particle.CustomParticles;
 import ganymedes01.etfuturum.core.utils.HorizontalFacing;
@@ -134,6 +135,7 @@ public class TileEntityVault extends TileEntitySynced {
 		resumeTime = worldObj.getTotalWorldTime() + UNLOCKING_DELAY;
 		setState(State.UNLOCKING);
 		rewardedPlayers.add(player.getUniqueID());
+		(isOminous() ? OverworldAdvancement.REVAULTING : OverworldAdvancement.UNDER_LOCK_AND_KEY).award(player);
 		if (rewardedPlayers.size() > MAX_REWARDED_PLAYERS) {
 			Iterator<UUID> oldest = rewardedPlayers.iterator();
 			oldest.next();

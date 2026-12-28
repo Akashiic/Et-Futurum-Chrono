@@ -51,7 +51,7 @@ public abstract class MixinEntityItem extends Entity {
 	}
 
 	@WrapOperation(method = "onUpdate",
-			at = @At(value = "INVOKE", target = "Lnet/minecraft/world/World;getBlock(III)Lnet/minecraft/block/Block;"))
+			at = @At(value = "INVOKE", target = "Lnet/minecraft/world/World;getBlock(III)Lnet/minecraft/block/Block;", ordinal = 0))
 	private Block noFizzBounce(World instance, int x, int y, int z, Operation<Block> original) { //Returns AIR so the check for lava is false; we do this to remove the fizzing and bouncing that happens when items get incinerated
 		return isImmuneToFire ? Blocks.air : original.call(instance, x, y, z);
 	}

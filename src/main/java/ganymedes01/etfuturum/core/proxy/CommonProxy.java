@@ -6,6 +6,8 @@ import cpw.mods.fml.common.network.IGuiHandler;
 import cpw.mods.fml.common.registry.EntityRegistry;
 import cpw.mods.fml.common.registry.GameRegistry;
 import cpw.mods.fml.relauncher.Side;
+import ganymedes01.etfuturum.advancement.OverworldAdvancement;
+import ganymedes01.etfuturum.advancement.OverworldAdvancementHandler;
 import ganymedes01.etfuturum.items.BookCopies;
 import ganymedes01.etfuturum.EtFuturum;
 import ganymedes01.etfuturum.ModBlocks;
@@ -59,6 +61,7 @@ import ganymedes01.etfuturum.core.handlers.RespawnEventHandler;
 import ganymedes01.etfuturum.core.handlers.SculkEventHandler;
 import ganymedes01.etfuturum.core.handlers.ModernToolUse;
 import ganymedes01.etfuturum.core.handlers.ServerEventHandler;
+import ganymedes01.etfuturum.core.handlers.SpawnGroupHandler;
 import ganymedes01.etfuturum.core.handlers.ShieldEventHandler;
 import ganymedes01.etfuturum.core.handlers.SweepAttackHandler;
 import ganymedes01.etfuturum.core.handlers.TotemEventHandler;
@@ -323,6 +326,9 @@ public class CommonProxy implements IGuiHandler {
 		if (ModBlocks.MAGMA.isEnabled()) {
 			MinecraftForge.EVENT_BUS.register(MagmaSpawnHandler.INSTANCE);
 		}
+		if (ConfigFunctions.enableModernAdvancements) {
+			OverworldAdvancement.registerStory();
+		}
 		if (ConfigFunctions.enableNetherAdvancements) {
 			NetherAdvancement.register();
 			FMLCommonHandler.instance().bus().register(NetherAdvancementHandler.INSTANCE);
@@ -332,6 +338,12 @@ public class CommonProxy implements IGuiHandler {
 			EndAdvancement.register();
 			FMLCommonHandler.instance().bus().register(EndAdvancementHandler.INSTANCE);
 			MinecraftForge.EVENT_BUS.register(EndAdvancementHandler.INSTANCE);
+		}
+		if (ConfigFunctions.enableModernAdvancements) {
+			OverworldAdvancement.registerOthers();
+			OverworldAdvancementHandler.INSTANCE.init();
+			FMLCommonHandler.instance().bus().register(OverworldAdvancementHandler.INSTANCE);
+			MinecraftForge.EVENT_BUS.register(OverworldAdvancementHandler.INSTANCE);
 		}
 
 		if (ModItems.TOTEM_OF_UNDYING.isEnabled()) {
@@ -952,6 +964,7 @@ public class CommonProxy implements IGuiHandler {
 		OldBiomeSpawnLists.init();
 		NetherSpawnLists.register();
 		MinecraftForge.EVENT_BUS.register(NetherSpawnHandler.INSTANCE);
+		SpawnGroupHandler.register();
 	}
 
 	/**

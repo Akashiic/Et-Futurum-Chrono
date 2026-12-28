@@ -29,6 +29,7 @@ import ganymedes01.etfuturum.client.WorldIconManager;
 import ganymedes01.etfuturum.client.gui.GuiConfigWarning;
 import ganymedes01.etfuturum.client.gui.GuiGamemodeSwitcher;
 import ganymedes01.etfuturum.client.particle.DeferredBubbleFX;
+import ganymedes01.etfuturum.client.particle.ExplosionParticles;
 import ganymedes01.etfuturum.client.particle.NetherParticles;
 import ganymedes01.etfuturum.client.renderer.entity.elytra.LayerBetterElytra;
 import ganymedes01.etfuturum.client.sound.BeeFlySound;
@@ -211,6 +212,7 @@ public class ClientEventHandler {
 
 		applyNextEntitySound();
 		underwaterAmbience.tick(mc, player);
+		ExplosionParticles.tick(world, mc.gameSettings.particleSetting == 0);
 
 		DragonFightStatus.INSTANCE.tick(world);
 		DimensionFog.INSTANCE.tick(world, mc.renderViewEntity);

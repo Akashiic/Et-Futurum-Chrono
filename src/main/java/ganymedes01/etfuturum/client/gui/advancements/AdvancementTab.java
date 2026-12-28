@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.client.gui.advancements;
 
+import ganymedes01.etfuturum.advancement.Advancements;
 import ganymedes01.etfuturum.client.gui.modern.GuiSprites;
 import ganymedes01.etfuturum.client.gui.modern.MenuBackground;
 import net.minecraft.client.gui.Gui;
@@ -10,8 +11,12 @@ import net.minecraft.util.MathHelper;
 import net.minecraft.util.ResourceLocation;
 import org.lwjgl.opengl.GL11;
 
+import java.util.ArrayDeque;
+import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Deque;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -22,10 +27,13 @@ class AdvancementTab {
 	static final int INSIDE_WIDTH = 234;
 	static final int INSIDE_HEIGHT = 113;
 	private static final int TILE_SIZE = 16;
+	/** In newer versions players only see what they have, and a bit of what comes after it */
+	private static final int VISIBLE_STEPS = 2;
 
 	final String title;
 	private final ResourceLocation background;
 	private final Map<Achievement, AdvancementNode> nodes = new LinkedHashMap<>();
+	private final List<AdvancementWidget> visible = new ArrayList<>();
 	private AdvancementWidget first;
 	private AdvancementWidget hovered;
 	private int width;
@@ -53,18 +61,49 @@ class AdvancementTab {
 		for (AdvancementNode node : nodes.values()) {
 			if (!nodes.containsKey(node.widget.achievement.parentAchievement)) {
 				row = node.place(row);
-				first = first == null ? node.widget : first;
+				addVisible(node, new ArrayDeque<>());
+				first = first == null && visible.contains(node.widget) ? node.widget : first;
 			}
 		}
-		for (AdvancementNode node : nodes.values()) {
-			width = Math.max(width, node.widget.getX() + AdvancementWidget.WIDTH);
-			height = Math.max(height, node.widget.getY() + AdvancementWidget.HEIGHT);
+		for (AdvancementWidget widget : visible) {
+			width = Math.max(width, widget.getX() + AdvancementWidget.WIDTH);
+			height = Math.max(height, widget.getY() + AdvancementWidget.HEIGHT);
 		}
 		scrollX = canScrollX() ? 0 : INSIDE_WIDTH / 2 - width / 2;
 		scrollY = canScrollY() ? Math.min(0, Math.max(INSIDE_HEIGHT - height, INSIDE_HEIGHT / 2 - height / 2)) : INSIDE_HEIGHT / 2 - height / 2;
 		if (first != null && canScrollY()) {
 			scrollY = MathHelper.clamp_double(INSIDE_HEIGHT / 2 - AdvancementWidget.HEIGHT / 2 - first.getY(), INSIDE_HEIGHT - height, 0);
 		}
+	}
+
+	/**
+	 * @param before The ones before it, the last one first
+	 * @return If the player has it or one of those after it
+	 */
+	private boolean addVisible(AdvancementNode node, Deque<AdvancementWidget> before) {
+		before.push(node.widget);
+		boolean isDone = node.widget.isDone();
+		for (AdvancementNode child : node.getChildren()) {
+			isDone |= addVisible(child, before);
+		}
+		if (isDone || !Advancements.isModern(node.widget.achievement) || isNearDone(before)) {
+			visible.add(node.widget);
+		}
+		before.pop();
+		return isDone;
+	}
+
+	private static boolean isNearDone(Deque<AdvancementWidget> widgets) {
+		int steps = 0;
+		for (AdvancementWidget widget : widgets) {
+			if (widget.isDone()) {
+				return true;
+			}
+			if (steps++ == VISIBLE_STEPS || widget.isSecret()) {
+				return false;
+			}
+		}
+		return false;
 	}
 
 	boolean isEmpty() {
@@ -98,9 +137,9 @@ class AdvancementTab {
 	void update(int mouseX, int mouseY) {
 		hovered = null;
 		if (mouseX > 0 && mouseX < INSIDE_WIDTH && mouseY > 0 && mouseY < INSIDE_HEIGHT) {
-			for (AdvancementNode node : nodes.values()) {
-				if (node.widget.isMouseOver(MathHelper.floor_double(scrollX), MathHelper.floor_double(scrollY), mouseX, mouseY)) {
-					hovered = node.widget;
+			for (AdvancementWidget widget : visible) {
+				if (!widget.isSecret() && widget.isMouseOver(MathHelper.floor_double(scrollX), MathHelper.floor_double(scrollY), mouseX, mouseY)) {
+					hovered = widget;
 					break;
 				}
 			}
@@ -116,17 +155,17 @@ class AdvancementTab {
 		GL11.glTranslatef(left, top, 0F);
 		GL11.glColor4f(1F, 1F, 1F, 1F);
 		GuiSprites.drawPart(background, 0, 0, INSIDE_WIDTH, INSIDE_HEIGHT, -x, -y, INSIDE_WIDTH, INSIDE_HEIGHT, TILE_SIZE, TILE_SIZE);
-		for (AdvancementNode node : nodes.values()) {
-			node.widget.drawLines(x, y, true);
+		for (AdvancementWidget widget : visible) {
+			widget.drawLines(x, y, true);
 		}
-		for (AdvancementNode node : nodes.values()) {
-			node.widget.drawLines(x, y, false);
+		for (AdvancementWidget widget : visible) {
+			widget.drawLines(x, y, false);
 		}
-		for (AdvancementNode node : nodes.values()) {
-			int widgetX = x + node.widget.getX();
-			int widgetY = y + node.widget.getY();
-			if (widgetX > -AdvancementWidget.WIDTH - 1 && widgetX < INSIDE_WIDTH && widgetY > -AdvancementWidget.HEIGHT && widgetY < INSIDE_HEIGHT) {
-				node.widget.draw(x, y);
+		for (AdvancementWidget widget : visible) {
+			int widgetX = x + widget.getX();
+			int widgetY = y + widget.getY();
+			if (!widget.isSecret() && widgetX > -AdvancementWidget.WIDTH - 1 && widgetX < INSIDE_WIDTH && widgetY > -AdvancementWidget.HEIGHT && widgetY < INSIDE_HEIGHT) {
+				widget.draw(x, y);
 			}
 		}
 		GL11.glPopMatrix();

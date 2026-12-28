@@ -82,6 +82,26 @@ public class BlockCreakingHeart extends BlockRotatedPillar {
 		return true;
 	}
 
+	/**
+	 * @return If there is a heart between its logs, and this block is one of the three
+	 */
+	public static boolean isNextToRootedHeart(World world, int x, int y, int z) {
+		int axis = world.getBlockMetadata(x, y, z) & AXIS_MASK;
+		int offsetX = axis == AXIS_X ? 1 : 0;
+		int offsetZ = axis == AXIS_Z ? 1 : 0;
+		int offsetY = 1 - offsetX - offsetZ;
+		for (int i = -1; i <= 1; i++) {
+			int heartX = x + offsetX * i;
+			int heartY = y + offsetY * i;
+			int heartZ = z + offsetZ * i;
+			if (world.getBlock(heartX, heartY, heartZ) instanceof BlockCreakingHeart && (world.getBlockMetadata(heartX, heartY, heartZ) & AXIS_MASK) == axis
+					&& hasRequiredLogs(world, heartX, heartY, heartZ, axis)) {
+				return true;
+			}
+		}
+		return false;
+	}
+
 	private static boolean isSurroundedByLogs(World world, int x, int y, int z) {
 		for (ForgeDirection side : ForgeDirection.VALID_DIRECTIONS) {
 			if (!isLog(world, x + side.offsetX, y + side.offsetY, z + side.offsetZ)) {
