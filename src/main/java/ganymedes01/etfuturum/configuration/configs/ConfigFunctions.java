@@ -151,6 +151,7 @@ public class ConfigFunctions extends ConfigBase {
 	public static boolean enableSticksFromDeadBushes;
 	public static boolean enableStoneBrickRecipes;
 	public static boolean enableShearableCobwebs;
+	public static boolean enableModernPlantDrops;
 	public static boolean registerRawItemAsOre;
 	public static boolean enableFloatingTrapDoors;
 	public static boolean enableHoeMining;
@@ -159,10 +160,13 @@ public class ConfigFunctions extends ConfigBase {
 	public static int totemHealPercent;
 	public static boolean enableNetheriteFlammable;
 	public static boolean enableExtraBurnableBlocks;
+	public static boolean enableModernBlockProperties;
+	public static boolean enableModernItemProperties;
 	public static boolean enableUpdatedHarvestLevels;
 	public static boolean dropVehiclesTogether;
 	public static boolean enableNewF3Behavior;
 	public static boolean enableNewTextures;
+	public static boolean enableNewTexturesInMods;
 	public static boolean enableModernGuis;
 	public static boolean enableModernCreativeTabs;
 	public static boolean enableSavedHotbars;
@@ -231,11 +235,14 @@ public class ConfigFunctions extends ConfigBase {
 
 		//changes
 		enableExtraBurnableBlocks = getBoolean("enableExtraBurnableBlocks", catChanges, true, "Fences, gates and dead bushes burn");
+		enableModernBlockProperties = getBoolean("enableModernBlockProperties", catChanges, true, "Vanilla blocks whose hardness, blast resistance or preferred tool has changed since 1.7.10, such as pistons, buttons and pressure plates, get the new values. Values that another mod has changed are kept.");
+		enableModernItemProperties = getBoolean("enableModernItemProperties", catChanges, true, "Items burn as long as in the newest version, such as boats, wool, bows and buttons, and have the name color of their new rarity. Burn times that another mod has added are kept.");
 		enableUpdatedHarvestLevels = getBoolean("enableUpdatedHarvestLevels", catChanges, true, "Packed Ice, ladders and melons have preferred tools");
 		enableSilkTouchingMushrooms = getBoolean("enableSilkMushroom", catChanges, true, "Mushroom blocks can be silk-touched");
 		enableSticksFromDeadBushes = getBoolean("enableBushSticks", catChanges, true, "Dead Bushes drop sticks");
 		enableSkullDrop = getBoolean("enableSkullDrop", catChanges, true, "Skulls drop from charged creeper kills");
 		enableUpdatedFoodValues = getBoolean("enableUpdatedFood", catChanges, true, "Use updated food values");
+		enableModernPlantDrops = getBoolean("enableModernPlantDrops", catChanges, true, "Leaves sometimes drop sticks and tall grass drops seeds, silk touch gets snow layers, and leaves and grass that are cut with shears only drop themselves.");
 		enableShearableCobwebs = getBoolean("enableShearableCobwebs", catChanges, true, "");
 		enableStoneBrickRecipes = getBoolean("enableStoneBrickRecipes", catChanges, true, "Makes mossy, cracked and chiseled stone brick craftable");
 		enableFloatingTrapDoors = getBoolean("enableFloatingTrapDoors", catChanges, true, "");
@@ -300,6 +307,7 @@ public class ConfigFunctions extends ConfigBase {
 		enableGamemodeSwitcher = getBoolean("enableGamemodeSwitcher", catClient, true, "Enable the new F3+F4 gamemode switcher from 1.16+");
 		enableNewF3Behavior = getBoolean("enableNewF3Behavior", catClient, true, "Make F3 only show/hide info on release, and not if another key is pressed");
 		enableNewTextures = getBoolean("enableNewTextures", catClient, true, "Replace the old textures of blocks, items, mobs and effect icons with the ones of a modern version. They are downloaded from Mojang the first time the game is opened (about 42 MB).");
+		enableNewTexturesInMods = getBoolean("enableNewTexturesInMods", catClient, true, "The blocks of other mods that are drawn over the old stone, netherrack, end stone, gravel, planks, etc., such as their ores, get the new ones behind them. Needs enableNewTextures.");
 		enableModernGuis = getBoolean("enableModernGuis", catClient, true, "The screens look and work like in newer versions: the inventory, the menus, the buttons and the title screen. Their textures are downloaded from Mojang the first time the game is opened, with the ones of enableNewTextures (and 3 MB more for the title screen).");
 		enableModernCreativeTabs = getBoolean("enableModernCreativeTabs", catClient, true, "The creative inventory has the tabs of newer versions, with the items in their places and in their order. The tabs of other mods stay, and what they have in the old tabs goes to the new tab that is most like it. Needs enableModernGuis.");
 		enableSavedHotbars = getBoolean("enableSavedHotbars", catClient, true, "In creative mode, holding C with the key of a hotbar slot saves the hotbar, and X brings it back. The creative inventory has a tab with the saved hotbars, which needs enableModernCreativeTabs. They are kept in hotbar.nbt, in the folder of the game.");

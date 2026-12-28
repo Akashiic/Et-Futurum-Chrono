@@ -197,9 +197,11 @@ public class ModRecipes {
 			Blocks.fire.setFireInfo(Blocks.fence_gate, 5, 20);
 			Blocks.fire.setFireInfo(Blocks.fence, 5, 20);
 			Blocks.fire.setFireInfo(Blocks.deadbush, 60, 100);
+			Blocks.fire.setFireInfo(Blocks.acacia_stairs, 5, 20);
+			Blocks.fire.setFireInfo(Blocks.dark_oak_stairs, 5, 20);
 		}
 
-		for (ModBlocks[] woolBlocks : new ModBlocks[][]{ModBlocks.WOOL_STAIRS, ModBlocks.WOOL_SLABS, {ModBlocks.DRIED_KELP_BLOCK}}) {
+		for (ModBlocks[] woolBlocks : new ModBlocks[][]{ModBlocks.WOOL_STAIRS, ModBlocks.WOOL_SLABS, {ModBlocks.DOUBLE_WOOL_SLAB, ModBlocks.DOUBLE_WOOL_SLAB_2, ModBlocks.DRIED_KELP_BLOCK}}) {
 			for (ModBlocks block : woolBlocks) {
 				if (block.isEnabled()) {
 					Blocks.fire.setFireInfo(block.get(), 30, 60);
@@ -207,10 +209,15 @@ public class ModRecipes {
 			}
 		}
 
+		for (ModBlocks wood : new ModBlocks[]{ModBlocks.MANGROVE_STAIRS, ModBlocks.CHERRY_STAIRS, ModBlocks.BAMBOO_STAIRS, ModBlocks.PALE_OAK_STAIRS, ModBlocks.POPLAR_STAIRS,
+				ModBlocks.BAMBOO_MOSAIC_STAIRS, ModBlocks.BAMBOO_MOSAIC_SLAB, ModBlocks.DOUBLE_BAMBOO_MOSAIC_SLAB}) {
+			setFireInfo(wood, 5, 20);
+		}
+
 		setPlantFireInfo();
 
 		if (ModBlocks.DRIED_KELP_BLOCK.isEnabled()) {
-			GameRegistry.registerFuelHandler(fuel -> fuel.getItem() == ModBlocks.DRIED_KELP_BLOCK.getItem() ? 4000 : 0);
+			GameRegistry.registerFuelHandler(fuel -> fuel.getItem() == ModBlocks.DRIED_KELP_BLOCK.getItem() ? 4001 : 0);
 		}
 
 		if (ModItems.RABBIT_FOOT.isEnabled()) {
@@ -710,6 +717,9 @@ public class ModRecipes {
 		setFireInfo(ModBlocks.LECTERN, 30, 20);
 		setFireInfo(ModBlocks.SCAFFOLDING, 60, 60);
 		setFireInfo(ModBlocks.STRAW_BED, 30, 60);
+		setFireInfo(ModBlocks.TARGET, 15, 20);
+		setFireInfo(ModBlocks.COMPOSTER, 5, 20);
+		setFireInfo(ModBlocks.MANGROVE_ROOTS, 5, 20);
 		if (ModBlocks.SCAFFOLDING.isEnabled()) {
 			GameRegistry.registerFuelHandler(fuel -> fuel.getItem() == ModBlocks.SCAFFOLDING.getItem() ? 50 : 0);
 		}
@@ -718,12 +728,17 @@ public class ModRecipes {
 	private static void setPlantFireInfo() {
 		for (ModBlocks plant : new ModBlocks[] {ModBlocks.BUSH, ModBlocks.FIREFLY_BUSH, ModBlocks.SHORT_DRY_GRASS, ModBlocks.TALL_DRY_GRASS, ModBlocks.RED_SHRUB, ModBlocks.GOLDEN_DANDELION, ModBlocks.OPEN_EYEBLOSSOM,
 				ModBlocks.CLOSED_EYEBLOSSOM, ModBlocks.TORCHFLOWER, ModBlocks.PITCHER_PLANT, ModBlocks.WILDFLOWERS, ModBlocks.LEAF_LITTER, ModBlocks.CACTUS_FLOWER, ModBlocks.SPORE_BLOSSOM, ModBlocks.SMALL_DRIPLEAF,
-				ModBlocks.BIG_DRIPLEAF, ModBlocks.BIG_DRIPLEAF_STEM}) {
+				ModBlocks.BIG_DRIPLEAF, ModBlocks.BIG_DRIPLEAF_STEM, ModBlocks.LILY_OF_THE_VALLEY, ModBlocks.CORNFLOWER, ModBlocks.WITHER_ROSE, ModBlocks.PINK_PETALS}) {
 			setFireInfo(plant, 60, 100);
 		}
+		setFireInfo(ModBlocks.PALE_MOSS_BLOCK, 5, 100);
 		setFireInfo(ModBlocks.PALE_MOSS_CARPET, 5, 100);
 		setFireInfo(ModBlocks.PALE_HANGING_MOSS, 5, 100);
 		setFireInfo(ModBlocks.HANGING_ROOTS, 30, 60);
+		setFireInfo(ModBlocks.AZALEA, 30, 60);
+		setFireInfo(ModBlocks.CAVE_VINE, 15, 60);
+		setFireInfo(ModBlocks.CAVE_VINE_PLANT, 15, 60);
+		setFireInfo(ModBlocks.GLOW_LICHEN, 15, 100);
 	}
 
 	private static void setFireInfo(ModBlocks block, int encouragement, int flammability) {

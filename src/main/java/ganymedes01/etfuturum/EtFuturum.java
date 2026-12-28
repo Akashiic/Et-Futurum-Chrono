@@ -39,6 +39,7 @@ import ganymedes01.etfuturum.blocks.BlockSculkSensor;
 import ganymedes01.etfuturum.blocks.BlockSculkShrieker;
 import ganymedes01.etfuturum.blocks.BlockSculkVein;
 import ganymedes01.etfuturum.blocks.BlockSponge;
+import ganymedes01.etfuturum.blocks.ModernBlockProperties;
 import ganymedes01.etfuturum.client.BuiltInResourcePack;
 import ganymedes01.etfuturum.client.DynamicSoundsResourcePack;
 import ganymedes01.etfuturum.client.GrayscaleWaterResourcePack;
@@ -81,6 +82,7 @@ import ganymedes01.etfuturum.dispenser.ModernDispenserUses;
 import ganymedes01.etfuturum.entities.EntityParrot;
 import ganymedes01.etfuturum.entities.ModEntityList;
 import ganymedes01.etfuturum.entities.PiglinItems;
+import ganymedes01.etfuturum.items.ModernItemProperties;
 import ganymedes01.etfuturum.items.ItemWoodSign;
 import ganymedes01.etfuturum.lib.Reference;
 
@@ -218,6 +220,7 @@ import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.WeightedRandomChestContent;
 import net.minecraft.world.World;
+import net.minecraftforge.common.ForgeHooks;
 import net.minecraftforge.common.ChestGenHooks;
 import net.minecraftforge.oredict.OreDictionary;
 import org.apache.commons.lang3.ArrayUtils;
@@ -398,6 +401,10 @@ public class EtFuturum {
 
 		ModBlocks.init();
 		ModItems.init();
+		ModernBlockProperties.init();
+		if (ConfigFunctions.enableModernItemProperties) {
+			ModernItemProperties.init();
+		}
 		NetherliciousMigration.preInit();
 		ModEnchantments.init();
 		ModPotions.init();
@@ -644,6 +651,7 @@ public class EtFuturum {
 	@SuppressWarnings("unchecked")
 	public void onLoadComplete(FMLLoadCompleteEvent e) {
 		ModPotions.checkConflicts();
+		ForgeHooks.canToolHarvestBlock(Blocks.stone, 0, null); // Loads the harvest levels of the vanilla ores, which the deepslate ores copy below
 		NetherliciousMigration.resolve();
 
 		for (ModBlocks block : ModBlocks.VALUES) {
@@ -699,8 +707,16 @@ public class EtFuturum {
 			}
 		}
 		if (ConfigBlocksItems.enableDyedBeds) {
-			Blocks.bed.blockMaterial = Material.wood;
 			Blocks.bed.setStepSound(Block.soundTypeWood);
+		}
+
+		if (ConfigFunctions.enableHoeMining) {
+			for (ModBlocks block : new ModBlocks[]{ModBlocks.SHROOMLIGHT, ModBlocks.SPONGE, ModBlocks.DRIED_KELP_BLOCK, ModBlocks.MOSS_BLOCK, ModBlocks.MOSS_CARPET,
+					ModBlocks.PALE_MOSS_BLOCK, ModBlocks.PALE_MOSS_CARPET, ModBlocks.STRAW_BED}) {
+				if (block.isEnabled()) {
+					HoeRegistry.addToHoeArray(block.get());
+				}
+			}
 		}
 
 		//Block registry iterator
@@ -711,8 +727,6 @@ public class EtFuturum {
 						|| block instanceof BlockSculkSensor || block instanceof BlockSculkShrieker) {
 					HoeRegistry.addToHoeArray(block);
 				}
-				HoeRegistry.addToHoeArray(ModBlocks.SHROOMLIGHT.get());
-				HoeRegistry.addToHoeArray(ModBlocks.SPONGE.get());
 			}
 
 			if (ConfigSounds.newBlockSounds) {

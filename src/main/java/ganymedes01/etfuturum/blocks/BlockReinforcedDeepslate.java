@@ -22,6 +22,11 @@ public class BlockReinforcedDeepslate extends BaseColumnBlock {
 	}
 
 	@Override
+	protected boolean canSilkHarvest() {
+		return false;
+	}
+
+	@Override
 	public int getMobilityFlag() {
 		return 2;
 	}

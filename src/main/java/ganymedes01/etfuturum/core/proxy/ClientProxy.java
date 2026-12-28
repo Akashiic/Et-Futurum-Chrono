@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.core.proxy;
 
+import ganymedes01.etfuturum.client.ModernBlockTexturesResourcePack;
 import ganymedes01.etfuturum.client.PlayerPushing;
 import ganymedes01.etfuturum.client.offhand.OffhandClient;
 import ganymedes01.etfuturum.client.offhand.OffhandGui;
@@ -531,6 +532,7 @@ public class ClientProxy extends CommonProxy {
 
 	@Override
 	public void loadComplete() {
+		ModernBlockTexturesResourcePack.loadComplete();
 		if (ConfigFunctions.enableSavedHotbars) {
 			KeyBinding.resetKeyBindingArrayAndHash();
 			if (ConfigFunctions.enableModernGuis && ConfigFunctions.enableModernCreativeTabs) {

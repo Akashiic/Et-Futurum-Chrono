@@ -10,9 +10,7 @@ import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
 import net.minecraft.util.IIcon;
-import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
-import net.minecraftforge.common.util.ForgeDirection;
 import ganymedes01.etfuturum.lib.GUIIDs;
 
 public class BlockCartographyTable extends Block {
@@ -52,21 +50,6 @@ public class BlockCartographyTable extends Block {
 		this.topIcon = reg.registerIcon(this.getTextureName() + "_top");
 		this.sideIcon = reg.registerIcon(this.getTextureName() + "_side2");
 		this.bottomIcon = reg.registerIcon(this.getTextureName() + "_side3");
-	}
-
-	@Override
-	public boolean isFlammable(IBlockAccess aWorld, int aX, int aY, int aZ, ForgeDirection aSide) {
-		return true;
-	}
-
-	@Override
-	public int getFlammability(IBlockAccess aWorld, int aX, int aY, int aZ, ForgeDirection aSide) {
-		return 5;
-	}
-
-	@Override
-	public int getFireSpreadSpeed(IBlockAccess aWorld, int aX, int aY, int aZ, ForgeDirection aSide) {
-		return 20;
 	}
 
 }

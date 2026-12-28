@@ -15,9 +15,7 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.IIcon;
 import net.minecraft.util.MathHelper;
-import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
-import net.minecraftforge.common.util.ForgeDirection;
 
 public class BlockLoom extends Block {
 
@@ -77,21 +75,6 @@ public class BlockLoom extends Block {
 		this.topIcon = reg.registerIcon(this.getTextureName() + "_top");
 		this.sideIcon = reg.registerIcon(this.getTextureName() + "_side");
 		this.bottomIcon = reg.registerIcon(this.getTextureName() + "_bottom");
-	}
-
-	@Override
-	public boolean isFlammable(IBlockAccess aWorld, int aX, int aY, int aZ, ForgeDirection aSide) {
-		return true;
-	}
-
-	@Override
-	public int getFlammability(IBlockAccess aWorld, int aX, int aY, int aZ, ForgeDirection aSide) {
-		return 5;
-	}
-
-	@Override
-	public int getFireSpreadSpeed(IBlockAccess aWorld, int aX, int aY, int aZ, ForgeDirection aSide) {
-		return 20;
 	}
 
 	@Override

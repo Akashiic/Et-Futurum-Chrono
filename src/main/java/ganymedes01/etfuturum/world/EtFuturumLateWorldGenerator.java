@@ -184,12 +184,15 @@ public class EtFuturumLateWorldGenerator extends EtFuturumWorldGenerator {
 	public static boolean stopRecording;
 
 	private boolean doesChunkSupportLayerDeepslate(IChunkProvider provider, int dimId) {
-		if (ModBlocks.DEEPSLATE.isEnabled()) {
-			if (ConfigWorld.deepslateGenerationMode == 0 && ConfigWorld.deepslateMaxY > 0) {
-				return !isFlatWorld(provider) && ArrayUtils.contains(ConfigWorld.deepslateLayerDimensionBlacklist, dimId) == ConfigWorld.deepslateLayerDimensionBlacklistAsWhitelist;
-			}
-		}
-		return false;
+		return doesDimensionSupportLayerDeepslate(dimId) && !isFlatWorld(provider);
+	}
+
+	/**
+	 * Only in these dimensions {@link #deepslateRedoCache} is ever emptied.
+	 */
+	public static boolean doesDimensionSupportLayerDeepslate(int dimId) {
+		return ModBlocks.DEEPSLATE.isEnabled() && ConfigWorld.deepslateGenerationMode == 0 && ConfigWorld.deepslateMaxY > 0
+				&& ArrayUtils.contains(ConfigWorld.deepslateLayerDimensionBlacklist, dimId) == ConfigWorld.deepslateLayerDimensionBlacklistAsWhitelist;
 	}
 
 }

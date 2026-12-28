@@ -561,6 +561,10 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("playermovement.MixinEntityPlayer");
 		}
 
+		if (ConfigFunctions.enableModernItemProperties) {
+			mixins.add("itemrarity.MixinItemStack");
+		}
+
 		if (ConfigFunctions.enableItemCooldowns) {
 			mixins.add("itemcooldown.MixinItemEnderPearl");
 		}
@@ -861,6 +865,10 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 
 			if (ConfigFunctions.enableNewTextures) {
 				mixins.add("spawneggs.client.MixinItemMonsterPlacer");
+				if (ConfigFunctions.enableNewTexturesInMods) {
+					mixins.add("oldtextures.client.MixinTextureAtlasSprite");
+					mixins.add("oldtextures.client.MixinTextureMap");
+				}
 			}
 
 			if (ConfigMixins.colorGrassBlockItemSides) {

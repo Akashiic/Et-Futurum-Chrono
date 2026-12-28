@@ -20,6 +20,7 @@ public class ItemBlockSign extends ItemBlock {
 		if (!(sign instanceof BlockWoodSign)) {
 			throw new IllegalArgumentException("ItemBlockSign block must be instance of BlockWoodSign!");
 		}
+		setMaxStackSize(16);
 	}
 
 	@Override

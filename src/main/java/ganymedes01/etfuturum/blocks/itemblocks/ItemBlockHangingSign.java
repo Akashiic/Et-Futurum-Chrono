@@ -15,6 +15,7 @@ public class ItemBlockHangingSign extends ItemBlock {
 
 	public ItemBlockHangingSign(Block block) {
 		super(block);
+		setMaxStackSize(16);
 	}
 
 	@Override

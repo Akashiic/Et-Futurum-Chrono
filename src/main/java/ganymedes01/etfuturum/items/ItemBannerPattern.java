@@ -12,6 +12,7 @@ public class ItemBannerPattern extends BaseSubtypesItem {
 	public ItemBannerPattern() {
 		super(Type.getNames());
 		setNames("banner_pattern");
+		setMaxStackSize(1);
 	}
 
 	public static EnumBannerPattern getPattern(ItemStack stack) {

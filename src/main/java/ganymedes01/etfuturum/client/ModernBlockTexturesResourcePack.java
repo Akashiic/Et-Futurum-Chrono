@@ -2,6 +2,7 @@ package ganymedes01.etfuturum.client;
 
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableSet;
+import com.google.common.collect.Lists;
 import cpw.mods.fml.relauncher.ReflectionHelper;
 import ganymedes01.etfuturum.configuration.configs.ConfigBlocksItems;
 import ganymedes01.etfuturum.configuration.configs.ConfigEntities;
@@ -16,6 +17,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.DefaultResourcePack;
 import net.minecraft.client.resources.IResourceManager;
 import net.minecraft.client.resources.IResourcePack;
+import net.minecraft.client.resources.ResourcePackRepository;
 import net.minecraft.client.resources.SimpleReloadableResourceManager;
 import net.minecraft.client.resources.data.IMetadataSection;
 import net.minecraft.client.resources.data.IMetadataSerializer;
@@ -33,15 +35,14 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
 /**
  * Takes textures from a newer Minecraft version, for two uses: to replace the old textures of blocks, items, mobs and effect icons, as
- * listed in assets/etfuturum/modern_block_textures.txt, modern_item_textures.txt, modern_mob_textures.txt, modern_effect_icons.txt, modern_other_textures.txt and
- * modern_gui_textures.txt, and for the blocks and mobs that were added by that version, as listed in assets/etfuturum/new_block_textures.txt and mob_textures.txt.
+ * listed in assets/etfuturum/modern_block_textures.txt, modern_item_textures.txt, modern_mob_textures.txt, modern_effect_icons.txt, modern_other_textures.txt,
+ * modern_repo_textures.txt and modern_gui_textures.txt, and for the blocks and mobs that were added by that version, as listed in assets/etfuturum/new_block_textures.txt and mob_textures.txt.
  * The particles that are shared by blocks, mobs and effects, and the frames of the effect icons, are in effect_textures.txt.
  *
  * <p>The new textures are not in the mod: AssetDirector downloads the game jar from Mojang, and they are read from it. To get them from
@@ -56,6 +57,7 @@ public class ModernBlockTexturesResourcePack implements IResourcePack {
 	private static final String ITEM_OVERRIDES_FILE = "/assets/etfuturum/modern_item_textures.txt";
 	private static final String MOB_OVERRIDES_FILE = "/assets/etfuturum/modern_mob_textures.txt";
 	private static final String OTHER_OVERRIDES_FILE = "/assets/etfuturum/modern_other_textures.txt";
+	private static final String REPO_OVERRIDES_FILE = "/assets/etfuturum/modern_repo_textures.txt";
 	private static final String EFFECT_ICONS_FILE = "/assets/etfuturum/modern_effect_icons.txt";
 	private static final String GUI_OVERRIDES_FILE = "/assets/etfuturum/modern_gui_textures.txt";
 	private static final String NEW_BLOCKS_FILE = "/assets/etfuturum/new_block_textures.txt";
@@ -73,6 +75,7 @@ public class ModernBlockTexturesResourcePack implements IResourcePack {
 	private static final String SPRITES_FOLDER = "gui/sprites/";
 	/** Textures that are not in the jar, but among the other files that the game downloads. The ones in the jar are only one pixel. */
 	private static final String PANORAMA_PREFIX = "gui/title/background/panorama_";
+	private static final String RAILWAY_PACK = "org.mtr.mapping.render.VanillaTextures";
 	private static final String TEXTURE_SUFFIX = ".png";
 	private static final String ANIMATION_SUFFIX = ".png.mcmeta";
 
@@ -80,8 +83,6 @@ public class ModernBlockTexturesResourcePack implements IResourcePack {
 	private static final byte[] JOINED_FRAMES_ANIMATION = "{\"animation\": {}}".getBytes(StandardCharsets.UTF_8);
 
 	private final Map<String, List<Layer>> overrides;
-	/** What this thread is opening. Packs of other mods can look for the new textures among the old ones, which leads back here. */
-	private final ThreadLocal<Set<String>> opening = ThreadLocal.withInitial(HashSet::new);
 	private boolean modernJarFailed;
 
 	private ModernBlockTexturesResourcePack(Map<String, List<Layer>> overrides) {
@@ -210,8 +211,20 @@ public class ModernBlockTexturesResourcePack implements IResourcePack {
 				case "magma_cube_layout":
 					image = ModernTextureImage.toOldMagmaCubeLayout(image);
 					break;
+				case "chest_layout":
+					image = ModernTextureImage.toOldChestLayout(image);
+					break;
+				case "chest_right_half":
+					image = ModernTextureImage.toOldDoubleChestLayout(image, true);
+					break;
+				case "chest_left_half":
+					image = ModernTextureImage.toOldDoubleChestLayout(image, false);
+					break;
+				case "banner_mask":
+					ModernTextureImage.toOldBannerMask(image);
+					break;
 				case "vanilla_shape":
-					ModernTextureImage.clearOutside(image, readVanilla(resLoc));
+					ModernTextureImage.clearOutside(image, readOld(resLoc));
 					break;
 				default:
 					if (adaptation.startsWith(Layer.TINT_PREFIX)) {
@@ -241,25 +254,31 @@ public class ModernBlockTexturesResourcePack implements IResourcePack {
 	}
 
 	/**
-	 * Opens a texture, or its .mcmeta, of the newer version.
+	 * Opens a texture, or its .mcmeta, of the newer version. Only the resource packs that the player or the server chose can change it: the ones
+	 * that mods add can have copies made from the old textures under the new names, like the one of Minecraft Transit Railway.
 	 */
 	private InputStream openModern(String name) throws IOException {
-		if (isHiddenByOldTexture(name) || !opening.get().add(name)) {
-			return openModernJar(name);
+		if (!hasOldTexture(name)) {
+			ResourceLocation resLoc = new ResourceLocation(TEXTURES_FOLDER + name);
+			ResourcePackRepository repository = Minecraft.getMinecraft().getResourcePackRepository();
+			IResourcePack serverPack = repository.func_148530_e();
+			if (serverPack != null && serverPack.resourceExists(resLoc)) {
+				return serverPack.getInputStream(resLoc);
+			}
+			for (Object entry : Lists.reverse(repository.getRepositoryEntries())) {
+				IResourcePack pack = ((ResourcePackRepository.Entry) entry).getResourcePack();
+				if (pack.resourceExists(resLoc)) {
+					return pack.getInputStream(resLoc);
+				}
+			}
 		}
-		try {
-			ResourceLocation resLoc = new ResourceLocation("minecraft_" + Reference.MODERN_TEXTURES_VERSION, TEXTURES_FOLDER + name);
-			return Minecraft.getMinecraft().getResourceManager().getResource(resLoc).getInputStream();
-		} finally {
-			opening.get().remove(name);
-		}
+		return openModernJar(name);
 	}
 
 	/**
-	 * AssetDirector looks for the path it is given in the other packs first, this one and the one of this mod included. That lets resource packs
-	 * change the new textures, but if there is an old texture with the same path it gives the old one, or never ends if it is of this pack.
+	 * If there is an old texture with the same path, what a resource pack has there is made for the old one.
 	 */
-	private boolean isHiddenByOldTexture(String name) {
+	private boolean hasOldTexture(String name) {
 		return name.endsWith(TEXTURE_SUFFIX) && getLayers(name.substring(0, name.length() - TEXTURE_SUFFIX.length())) != null
 				|| ModernBlockTexturesResourcePack.class.getResource("/assets/minecraft/" + TEXTURES_FOLDER + name) != null;
 	}
@@ -299,6 +318,18 @@ public class ModernBlockTexturesResourcePack implements IResourcePack {
 		try (InputStream stream = openVanilla(resLoc)) {
 			return ModernTextureImage.read(IOUtils.toByteArray(stream));
 		}
+	}
+
+	/**
+	 * Reads the texture that is replaced: the one in this mod, or the one of 1.7.10 if there is none.
+	 */
+	private static BufferedImage readOld(ResourceLocation resLoc) throws IOException {
+		try (InputStream stream = ModernBlockTexturesResourcePack.class.getResourceAsStream("/assets/minecraft/" + resLoc.getResourcePath())) {
+			if (stream != null) {
+				return ModernTextureImage.read(IOUtils.toByteArray(stream));
+			}
+		}
+		return readVanilla(resLoc);
 	}
 
 	/**
@@ -377,6 +408,7 @@ public class ModernBlockTexturesResourcePack implements IResourcePack {
 					readOverrides(ITEM_OVERRIDES_FILE, VANILLA_ITEM_FOLDER, MODERN_ITEM_FOLDER, overrides);
 					readOverrides(MOB_OVERRIDES_FILE, ENTITY_FOLDER, ENTITY_FOLDER, overrides);
 					readOverrides(OTHER_OVERRIDES_FILE, "", "", overrides);
+					readOverrides(REPO_OVERRIDES_FILE, VANILLA_FOLDER, MODERN_FOLDER, overrides);
 					readOverrides(EFFECT_ICONS_FILE, EFFECT_FOLDER, EFFECT_FOLDER, overrides);
 				}
 				if (ConfigFunctions.enableModernGuis) {
@@ -400,6 +432,24 @@ public class ModernBlockTexturesResourcePack implements IResourcePack {
 			IResourceManager resMan = Minecraft.getMinecraft().getResourceManager();
 			if (resMan instanceof SimpleReloadableResourceManager) {
 				((SimpleReloadableResourceManager) resMan).reloadResourcePack(resourcePack);
+			}
+		}
+	}
+
+	/**
+	 * Minecraft Transit Railway has a pack with boats made from the old planks, for when no other mod has them. It is added after this one, so
+	 * they would go over the real ones. The game reads all packs again after this, in the new order.
+	 */
+	@SuppressWarnings("unchecked")
+	public static void loadComplete() {
+		List<IResourcePack> packs = Minecraft.getMinecraft().defaultResourcePacks;
+		int index = -1;
+		for (int i = 0; i < packs.size(); i++) {
+			if (packs.get(i) instanceof ModernBlockTexturesResourcePack) {
+				index = i;
+			} else if (index >= 0 && packs.get(i).getClass().getName().equals(RAILWAY_PACK)) {
+				packs.add(index, packs.remove(i));
+				return;
 			}
 		}
 	}
@@ -478,5 +528,5 @@ public class ModernBlockTexturesResourcePack implements IResourcePack {
 	}
 
 	private static final Set<String> KNOWN_ADAPTATIONS = ImmutableSet.of("animated", "rotate_cw", "rotate_ccw", "fill_gaps", "sign_layout", "mooshroom_layout",
-			"magma_cube_layout", "vanilla_shape");
+			"magma_cube_layout", "chest_layout", "chest_right_half", "chest_left_half", "banner_mask", "vanilla_shape");
 }

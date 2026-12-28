@@ -254,7 +254,7 @@ public abstract class BaseSubtypesDeepslateOre extends BaseSubtypesBlock impleme
 					setHarvestLevel("pickaxe", block.getHarvestLevel(getBaseMeta(i)), i);
 				}
 				setHardnessValues(ConfigFunctions.useStoneHardnessForDeepslate ? block.getBlockHardness(world, 0, 0, 0) : block.getBlockHardness(world, 0, 0, 0) * 1.5F, i);
-				setResistanceValues(block.getExplosionResistance(null, world, 0, 0, 0, 0, 0, 0), i);
+				setResistanceValues(block.getExplosionResistance(null, world, 0, 0, 0, 0, 0, 0) * 5, i);
 			} catch (Exception e) {
 				setHarvestLevel("pickaxe", 1, i);
 				setHardnessValues(ConfigFunctions.useStoneHardnessForDeepslate ? Blocks.iron_ore.blockHardness : Blocks.iron_ore.blockHardness * 1.5F, i);

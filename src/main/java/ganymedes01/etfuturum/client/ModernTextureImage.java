@@ -51,6 +51,12 @@ final class ModernTextureImage {
 			{24, 40, 0, 16, 16, 8}
 	};
 
+	/** Parts of a chest (lid, base and knob), as x and y in the texture, width, height and depth. */
+	private static final int[][] CHEST_BOXES = {{0, 0, 14, 5, 14}, {0, 19, 14, 10, 14}, {0, 0, 2, 4, 1}};
+
+	/** The same for each half of a double chest. */
+	private static final int[][] CHEST_HALF_BOXES = {{0, 0, 15, 5, 14}, {0, 19, 15, 10, 14}, {0, 0, 1, 4, 1}};
+
 	private ModernTextureImage() {
 	}
 
@@ -233,6 +239,90 @@ final class ModernTextureImage {
 
 	static BufferedImage toOldMagmaCubeLayout(BufferedImage image) {
 		return rearrange(image, MOB_WIDTH, MAGMA_CUBE_PARTS);
+	}
+
+	/**
+	 * The model of chests was turned upside down, so in the new texture the top and the bottom of each part are swapped, and so are the front and
+	 * the back.
+	 */
+	static BufferedImage toOldChestLayout(BufferedImage image) {
+		int scale = Math.max(1, image.getWidth() / OLD_WIDTH);
+		BufferedImage result = new BufferedImage(image.getWidth(), image.getHeight(), BufferedImage.TYPE_INT_ARGB);
+		for (int[] box : CHEST_BOXES) {
+			copyChestPart(image, result, box, box[2], 0, 0, scale);
+			copyChestSide(image, result, box, 0, 0, scale);
+			copyChestSide(image, result, box, box[4] + box[2], box[4] + box[2], scale);
+		}
+		return result;
+	}
+
+	/**
+	 * Double chests have a texture for each half now. This is one half of the old one, which has the same height and is twice as wide.
+	 *
+	 * @param right Which half, the right one is the first in the old texture
+	 */
+	static BufferedImage toOldDoubleChestLayout(BufferedImage image, boolean right) {
+		int scale = Math.max(1, image.getWidth() / OLD_WIDTH);
+		BufferedImage result = new BufferedImage(image.getWidth() * 2, image.getHeight(), BufferedImage.TYPE_INT_ARGB);
+		for (int[] box : CHEST_HALF_BOXES) {
+			int width = box[2];
+			int depth = box[4];
+			copyChestPart(image, result, box, width * 2, right ? 0 : width, right ? width : 0, scale);
+			if (right) {
+				copyChestSide(image, result, box, 0, 0, scale);
+			} else {
+				copyChestSide(image, result, box, depth + width, depth + width * 2, scale);
+			}
+		}
+		return result;
+	}
+
+	/**
+	 * Moves the top, the bottom, the front and the back of a part of a chest.
+	 *
+	 * @param oldWidth   Width of the part in the old texture
+	 * @param offset     How far to the right the image goes in the old top, bottom and front
+	 * @param backOffset The same for the back
+	 */
+	private static void copyChestPart(BufferedImage from, BufferedImage to, int[] box, int oldWidth, int offset, int backOffset, int scale) {
+		int x = box[0];
+		int y = box[1];
+		int width = box[2];
+		int height = box[3];
+		int depth = box[4];
+		copyFlipped(from, x + depth + width, y, to, x + depth + offset, y, width, depth, false, scale);
+		copyFlipped(from, x + depth, y, to, x + depth + oldWidth + offset, y, width, depth, false, scale);
+		copyFlipped(from, x + depth * 2 + width, y + depth, to, x + depth + offset, y + depth, width, height, true, scale);
+		copyFlipped(from, x + depth, y + depth, to, x + depth * 2 + oldWidth + backOffset, y + depth, width, height, true, scale);
+	}
+
+	private static void copyChestSide(BufferedImage from, BufferedImage to, int[] box, int newX, int oldX, int scale) {
+		int y = box[1] + box[4];
+		copyFlipped(from, box[0] + newX, y, to, box[0] + oldX, y, box[4], box[3], true, scale);
+	}
+
+	/**
+	 * The patterns of banners were white on black, and now they are transparent and have the shades of the cloth.
+	 */
+	static void toOldBannerMask(BufferedImage image) {
+		for (int y = 0; y < image.getHeight(); y++) {
+			for (int x = 0; x < image.getWidth(); x++) {
+				image.setRGB(x, y, 0xFF000000 | (image.getRGB(x, y) >>> 24) * 0x10101);
+			}
+		}
+	}
+
+	/**
+	 * Copies a part of an image upside down, and also mirrored if asked.
+	 */
+	private static void copyFlipped(BufferedImage from, int fromX, int fromY, BufferedImage to, int toX, int toY, int width, int height, boolean mirror,
+			int scale) {
+		for (int y = 0; y < height * scale; y++) {
+			for (int x = 0; x < width * scale; x++) {
+				int argb = from.getRGB(fromX * scale + (mirror ? width * scale - 1 - x : x), (fromY + height) * scale - 1 - y);
+				to.setRGB(toX * scale + x, toY * scale + y, argb);
+			}
+		}
 	}
 
 	/**

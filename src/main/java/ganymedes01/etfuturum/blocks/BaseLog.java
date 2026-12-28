@@ -83,7 +83,7 @@ public class BaseLog extends BlockLog implements ISubBlocksBlock {
 
 	@Override
 	public int getFlammability(IBlockAccess aWorld, int aX, int aY, int aZ, ForgeDirection aSide) {
-		return 20;
+		return 5;
 	}
 
 	@Override
