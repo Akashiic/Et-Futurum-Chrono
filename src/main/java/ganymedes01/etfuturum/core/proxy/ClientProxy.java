@@ -16,6 +16,7 @@ import ganymedes01.etfuturum.client.renderer.entity.ModernOcelotRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.MooshroomRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.ModernVillagerRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.ModernZombieRenderer;
+import ganymedes01.etfuturum.client.gui.advancements.AdvancementsKey;
 import ganymedes01.etfuturum.client.gui.creative.SavedHotbarKeys;
 import ganymedes01.etfuturum.client.gui.creative.SavedHotbarTab;
 import ganymedes01.etfuturum.client.renderer.item.ItemBundleRenderer;
@@ -726,6 +727,10 @@ public class ClientProxy extends CommonProxy {
 			MinecraftForge.EVENT_BUS.register(AttackIndicator.INSTANCE);
 			MinecraftForge.EVENT_BUS.register(AttackIndicatorOption.INSTANCE);
 			MinecraftForge.EVENT_BUS.register(WeaponTooltip.INSTANCE);
+		}
+		if (ConfigFunctions.enableModernGuis) {
+			AdvancementsKey.INSTANCE.register();
+			FMLCommonHandler.instance().bus().register(AdvancementsKey.INSTANCE);
 		}
 		if (ConfigFunctions.enableSavedHotbars) {
 			SavedHotbarKeys.INSTANCE.register();

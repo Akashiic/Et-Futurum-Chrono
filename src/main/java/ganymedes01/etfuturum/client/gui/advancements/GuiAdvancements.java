@@ -120,7 +120,7 @@ public class GuiAdvancements extends GuiScreen implements IProgressMeter {
 
 	@Override
 	protected void keyTyped(char typedChar, int keyCode) {
-		if (keyCode == Keyboard.KEY_ESCAPE) {
+		if (keyCode == Keyboard.KEY_ESCAPE || AdvancementsKey.INSTANCE.is(keyCode)) {
 			mc.displayGuiScreen(parent);
 		} else if (keyCode == mc.gameSettings.keyBindInventory.getKeyCode()) {
 			mc.displayGuiScreen(null);

@@ -1,6 +1,6 @@
-package ganymedes01.etfuturum.mixins.early.savedhotbars.client;
+package ganymedes01.etfuturum.mixins.early.keys.client;
 
-import ganymedes01.etfuturum.client.gui.creative.SavedHotbarKeys;
+import ganymedes01.etfuturum.client.gui.modern.YieldingKey;
 import net.minecraft.client.settings.KeyBinding;
 import net.minecraft.util.IntHashMap;
 import org.spongepowered.asm.mixin.Final;
@@ -28,7 +28,7 @@ public class MixinKeyBinding {
 	@Inject(method = "resetKeyBindingArrayAndHash", at = @At("RETURN"))
 	private static void letOthersHaveTheKey(CallbackInfo ci) {
 		for (KeyBinding key : keybindArray) {
-			if (!(key instanceof SavedHotbarKeys.Activator) && hash.lookup(key.getKeyCode()) instanceof SavedHotbarKeys.Activator) {
+			if (!(key instanceof YieldingKey) && hash.lookup(key.getKeyCode()) instanceof YieldingKey) {
 				hash.addKey(key.getKeyCode(), key);
 			}
 		}
