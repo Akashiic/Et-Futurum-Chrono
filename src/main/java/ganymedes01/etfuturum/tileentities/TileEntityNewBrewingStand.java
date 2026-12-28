@@ -18,6 +18,7 @@ import net.minecraft.tileentity.TileEntityBrewingStand;
 import net.minecraftforge.common.util.Constants;
 import net.minecraftforge.event.ForgeEventFactory;
 
+import java.util.Arrays;
 import java.util.List;
 
 /*
@@ -45,7 +46,7 @@ public class TileEntityNewBrewingStand extends TileEntityBrewingStand {
 
 	@Override
 	public void updateEntity() {
-		if (fuel <= 0 && inventory[4] != null) {
+		if (fuel <= 0 && inventory[4] != null && BrewingFuelRegistry.isFuel(inventory[4])) {
 			fuel = currentFuel = BrewingFuelRegistry.getBrewingAmount(inventory[4]);
 			if (--inventory[4].stackSize <= 0) {
 				inventory[4] = inventory[4].getItem().hasContainerItem(inventory[4]) ? inventory[4].getItem().getContainerItem(inventory[4]) : null;
@@ -133,8 +134,12 @@ public class TileEntityNewBrewingStand extends TileEntityBrewingStand {
 	}
 
 	private void brewPotions() {
-		if (ForgeEventFactory.onPotionAttemptBreaw(new ItemStack[]{inventory[0], inventory[1], inventory[2], inventory[3]}))
+		ItemStack[] brewed = Arrays.copyOf(inventory, 4);
+		if (ForgeEventFactory.onPotionAttemptBreaw(brewed)) {
+			//Mods that cancel the event put their own results in the array
+			System.arraycopy(brewed, 0, inventory, 0, brewed.length);
 			return;
+		}
 		if (canBrew()) {
 			for (int i = 0; i < 3; i++)
 				if (inventory[i] != null && inventory[i].getItem() instanceof ItemPotion) {

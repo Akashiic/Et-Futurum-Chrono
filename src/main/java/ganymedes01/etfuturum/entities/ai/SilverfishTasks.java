@@ -87,7 +87,7 @@ public final class SilverfishTasks {
 			ImmutablePair<?, ?> host = BlockSilverfish.func_150197_b(meta);
 			world.setBlock(x, y, z, (Block) host.getLeft(), (Integer) host.getRight(), 3);
 		} else if (block instanceof BlockInfestedDeepslate) {
-			world.setBlock(x, y, z, ModBlocks.DEEPSLATE.get(), 0, 3);
+			world.setBlock(x, y, z, ModBlocks.DEEPSLATE.get(), meta, 3);
 		}
 	}
 
@@ -142,7 +142,7 @@ public final class SilverfishTasks {
 			World world = silverfish.worldObj;
 			Block host = world.getBlock(x, y, z);
 			if (isDeepslate(host)) {
-				world.setBlock(x, y, z, ModBlocks.INFESTED_DEEPSLATE.get(), 0, 3);
+				world.setBlock(x, y, z, ModBlocks.INFESTED_DEEPSLATE.get(), world.getBlockMetadata(x, y, z), 3);
 			} else {
 				world.setBlock(x, y, z, Blocks.monster_egg, BlockSilverfish.func_150195_a(host, world.getBlockMetadata(x, y, z)), 3);
 			}

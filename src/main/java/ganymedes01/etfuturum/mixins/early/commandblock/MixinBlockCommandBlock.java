@@ -1,8 +1,8 @@
 package ganymedes01.etfuturum.mixins.early.commandblock;
 
 import ganymedes01.etfuturum.blocks.BlockDirectionalCommandBlock;
+import ganymedes01.etfuturum.shapes.WallAttachment;
 import net.minecraft.block.BlockCommandBlock;
-import net.minecraft.block.BlockPistonBase;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.ItemStack;
@@ -20,7 +20,7 @@ public class MixinBlockCommandBlock {
 	@Inject(method = "onBlockPlacedBy", at = @At("TAIL"))
 	private void etfuturum$setFront(World world, int x, int y, int z, EntityLivingBase placer, ItemStack stack, CallbackInfo ci) {
 		if (world.getBlock(x, y, z) == Blocks.command_block) {
-			BlockDirectionalCommandBlock.setImpulseFront(world, x, y, z, BlockPistonBase.determineOrientation(world, x, y, z, placer));
+			BlockDirectionalCommandBlock.setImpulseFront(world, x, y, z, WallAttachment.getFacing(world, x, y, z, placer));
 		}
 	}
 
