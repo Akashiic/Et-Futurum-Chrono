@@ -942,6 +942,7 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 				mixins.add("spawneggs.client.MixinItemMonsterPlacer");
 				mixins.add("blockmodels.client.MixinRenderBlocks");
 				mixins.add("moblayers.client.MixinGlowingEyes");
+				mixins.add("moblayers.client.MixinModelBiped");
 				mixins.add("moblayers.client.MixinModelBlaze");
 				mixins.add("moblayers.client.MixinModelCreeper");
 				mixins.add("moblayers.client.MixinModelSpider");
