@@ -36,7 +36,9 @@ public class MixinItemSkull extends Item {
 		int wallX = x + (wallSide == 4 ? 1 : wallSide == 5 ? -1 : 0);
 		int wallZ = z + (wallSide == 2 ? 1 : wallSide == 3 ? -1 : 0);
 		if (world.getBlock(wallX, belowY, wallZ).isReplaceable(world, wallX, belowY, wallZ)) {
-			cir.setReturnValue(!world.getBlock(x, belowY - 1, z).isReplaceable(world, x, belowY - 1, z) && onItemUse(stack, player, world, x, belowY - 1, z, 1, hitX, hitY, hitZ));
+			//The game takes the block below itself if the clicked one can be replaced
+			boolean floats = world.getBlock(x, belowY - 1, z).isReplaceable(world, x, belowY - 1, z);
+			cir.setReturnValue(onItemUse(stack, player, world, x, floats ? belowY : belowY - 1, z, 1, hitX, hitY, hitZ));
 		} else {
 			cir.setReturnValue(onItemUse(stack, player, world, wallX, belowY, wallZ, wallSide, hitX, hitY, hitZ));
 		}

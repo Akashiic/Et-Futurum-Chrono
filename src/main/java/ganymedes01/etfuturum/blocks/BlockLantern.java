@@ -36,6 +36,11 @@ public class BlockLantern extends Block {
 	}
 
 	@Override
+	public int getMobilityFlag() {
+		return 1;
+	}
+
+	@Override
 	public void setBlockBoundsBasedOnState(IBlockAccess worldIn, int x, int y, int z) {
 		float r = 0.0625F;
 		float f = 0.375F;

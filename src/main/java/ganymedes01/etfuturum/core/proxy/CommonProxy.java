@@ -55,6 +55,7 @@ import ganymedes01.etfuturum.core.handlers.RaidEventHandler;
 import ganymedes01.etfuturum.core.handlers.RecoveryCompassHandler;
 import ganymedes01.etfuturum.core.handlers.RespawnEventHandler;
 import ganymedes01.etfuturum.core.handlers.SculkEventHandler;
+import ganymedes01.etfuturum.core.handlers.ModernToolUse;
 import ganymedes01.etfuturum.core.handlers.ServerEventHandler;
 import ganymedes01.etfuturum.core.handlers.ShieldEventHandler;
 import ganymedes01.etfuturum.core.handlers.SweepAttackHandler;
@@ -273,6 +274,9 @@ public class CommonProxy implements IGuiHandler {
 
 		FMLCommonHandler.instance().bus().register(ServerEventHandler.INSTANCE);
 		MinecraftForge.EVENT_BUS.register(ServerEventHandler.INSTANCE);
+		if (ConfigFunctions.enableModernToolUse) {
+			MinecraftForge.EVENT_BUS.register(new ModernToolUse());
+		}
 
 		MinecraftForge.EVENT_BUS.register(MobSoundHandler.INSTANCE);
 

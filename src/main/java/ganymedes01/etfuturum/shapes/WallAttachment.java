@@ -8,12 +8,16 @@ import ganymedes01.etfuturum.core.utils.HorizontalFacing;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockButton;
 import net.minecraft.block.BlockLever;
+import net.minecraft.block.BlockPistonBase;
 import net.minecraft.block.BlockTripWireHook;
 import net.minecraft.block.BlockVine;
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
+import net.minecraftforge.common.util.FakePlayer;
 import net.minecraftforge.common.util.ForgeDirection;
 
 /**
@@ -64,6 +68,24 @@ public final class WallAttachment {
 			return withOpposites(y, z, x);
 		}
 		return distanceX > distanceY ? withOpposites(z, x, y) : withOpposites(z, y, x);
+	}
+
+	/**
+	 * Blocks face the one who placed them by where they look. In 1.7.10 it depends on the distance and the height.
+	 */
+	public static boolean isLookUsed(Entity placer) {
+		return ConfigFunctions.enableModernBlockPlacement && placer instanceof EntityPlayer && !(placer instanceof FakePlayer);
+	}
+
+	public static int getSideTowards(Entity placer) {
+		return getLookingDirections(placer)[0].getOpposite().ordinal();
+	}
+
+	/**
+	 * For the blocks that turn in all six directions.
+	 */
+	public static int getFacing(World world, int x, int y, int z, EntityLivingBase placer) {
+		return isLookUsed(placer) ? getSideTowards(placer) : BlockPistonBase.determineOrientation(world, x, y, z, placer);
 	}
 
 	private static ForgeDirection[] withOpposites(ForgeDirection first, ForgeDirection second, ForgeDirection third) {

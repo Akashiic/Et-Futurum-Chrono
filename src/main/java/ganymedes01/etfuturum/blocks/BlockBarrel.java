@@ -10,6 +10,7 @@ import ganymedes01.etfuturum.lib.GUIIDs;
 import ganymedes01.etfuturum.lib.RenderIDs;
 import ganymedes01.etfuturum.tileentities.TileEntityBarrel;
 import ganymedes01.etfuturum.world.map.ExplorationMaps;
+import ganymedes01.etfuturum.shapes.WallAttachment;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockContainer;
 import net.minecraft.block.BlockPistonBase;
@@ -90,7 +91,7 @@ public class BlockBarrel extends BlockContainer {
 			}
 		}
 
-		int l = BlockPistonBase.determineOrientation(worldIn, x, y, z, placer);
+		int l = WallAttachment.getFacing(worldIn, x, y, z, placer);
 		worldIn.setBlockMetadataWithNotify(x, y, z, l, 2);
 	}
 

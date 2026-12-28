@@ -972,7 +972,7 @@ public class ServerEventHandler {
 	@SubscribeEvent
 	public void onSneakingClickOnCopperChest(PlayerInteractEvent event) {
 		EntityPlayer player = event.entityPlayer;
-		if (event.action == Action.RIGHT_CLICK_BLOCK && player.isSneaking() && !SpectatorMode.isSpectator(player) && player.canPlayerEdit(event.x, event.y, event.z, event.face, player.getHeldItem())
+		if (!ConfigFunctions.enableModernToolUse && event.action == Action.RIGHT_CLICK_BLOCK && player.isSneaking() && !SpectatorMode.isSpectator(player) && player.canPlayerEdit(event.x, event.y, event.z, event.face, player.getHeldItem())
 				&& event.world.getBlock(event.x, event.y, event.z) instanceof BlockCopperChest chest && chest.tryWaxOnWaxOff(event.world, event.x, event.y, event.z, player)
 				&& !event.world.isRemote) { //The server isn't told about the click if it is canceled for the client
 			event.setCanceled(true);
@@ -1353,7 +1353,7 @@ public class ServerEventHandler {
 									//TODO dirty solution, make this a list, maybe a HogUtils tag `#etfuturum:no_till_shovels`?
 									&& heldStack.getItem() != ExternalContent.Items.BOTANIA_MANASTEEL_SHOVEL.get()
 									&& heldStack.getItem() != ExternalContent.Items.THAUMCRAFT_EARTHMOVER_SHOVEL.get()) {
-								if (ConfigBlocksItems.enableGrassPath && toolClasses.contains("shovel") && !world.getBlock(x, y + 1, z).getMaterial().isSolid() && (oldBlock == Blocks.grass || oldBlock == Blocks.dirt || oldBlock == Blocks.mycelium)) {
+								if (ConfigBlocksItems.enableGrassPath && toolClasses.contains("shovel") && canFlatten(world, x, y, z, side, oldBlock)) {
 									player.swingItem();
 									if (!world.isRemote) {
 										world.setBlock(x, y, z, ModBlocks.GRASS_PATH.get());
@@ -1377,6 +1377,15 @@ public class ServerEventHandler {
 				}
 			}
 		}
+	}
+
+	private static boolean canFlatten(World world, int x, int y, int z, int side, Block block) {
+		boolean soil = block == Blocks.grass || block == Blocks.dirt || block == Blocks.mycelium;
+		Material above = world.getBlock(x, y + 1, z).getMaterial();
+		if (!ConfigFunctions.enableModernToolUse) {
+			return soil && !above.isSolid();
+		}
+		return side != 0 && above == Material.air && (soil || block == ModBlocks.COARSE_DIRT.get() || block == ModBlocks.ROOTED_DIRT.get());
 	}
 
 	private boolean doMudConversion(World world, int x, int y, int z, EntityPlayer player, Block oldBlock, int meta, ItemStack heldStack) {

@@ -25,4 +25,17 @@ public class MixinRenderBlocks {
 										  @Local(argsOnly = true, ordinal = 0) int x, @Local(argsOnly = true, ordinal = 2) int z) {
 		return BlockConnections.canConnect(wall, world, neighborX, neighborY, neighborZ, BlockConnections.getDirection(neighborX - x, neighborZ - z), original.call(wall, world, neighborX, neighborY, neighborZ));
 	}
+
+	/**
+	 * Tripwires always have the same height.
+	 */
+	@WrapOperation(method = "renderBlockTripWire", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/IBlockAccess;getBlockMetadata(III)I"))
+	private int etfuturum$lowerWire(IBlockAccess world, int x, int y, int z, Operation<Integer> original) {
+		return original.call(world, x, y, z) & ~2;
+	}
+
+	@WrapOperation(method = "renderBlockTripWireSource", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/World;doesBlockHaveSolidTopSurface(Lnet/minecraft/world/IBlockAccess;III)Z"))
+	private boolean etfuturum$lowerHook(IBlockAccess world, int x, int y, int z, Operation<Boolean> original) {
+		return true;
+	}
 }
