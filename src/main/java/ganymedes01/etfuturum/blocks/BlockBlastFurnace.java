@@ -5,6 +5,7 @@ import cpw.mods.fml.relauncher.SideOnly;
 import ganymedes01.etfuturum.EtFuturum;
 import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.configuration.configs.ConfigSounds;
+import ganymedes01.etfuturum.core.utils.FurnaceRules;
 import ganymedes01.etfuturum.core.utils.Utils;
 import ganymedes01.etfuturum.lib.GUIIDs;
 import ganymedes01.etfuturum.lib.Reference;
@@ -103,6 +104,7 @@ public class BlockBlastFurnace extends BlockFurnace {
 			TileEntityBlastFurnace tileentityfurnace = (TileEntityBlastFurnace) worldIn.getTileEntity(x, y, z);
 
 			if (tileentityfurnace != null) {
+				FurnaceRules.dropExperience(worldIn, tileentityfurnace, x + 0.5D, y + 0.5D, z + 0.5D);
 				for (int i1 = 0; i1 < tileentityfurnace.getSizeInventory(); ++i1) {
 					ItemStack itemstack = tileentityfurnace.getStackInSlot(i1);
 
