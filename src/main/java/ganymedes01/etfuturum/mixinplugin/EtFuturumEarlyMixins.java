@@ -289,6 +289,25 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			}
 		}
 
+		if (ConfigFunctions.enableModernFalls) {
+			mixins.add("falls.MixinEntityLivingBase");
+			mixins.add("falls.MixinBlockFarmland");
+			if (side == MixinEnvironment.Side.CLIENT) {
+				mixins.add("falls.client.MixinWorldClient");
+			}
+		}
+
+		if (ConfigFunctions.enableModernEntityPhysics) {
+			mixins.add("entityphysics.MixinEntity");
+			mixins.add("entityphysics.MixinEntityLivingBase");
+			mixins.add("entityphysics.MixinEntityThrowable");
+			mixins.add("entityphysics.MixinEntityArrow");
+			mixins.add("entityphysics.MixinEntityXPOrb");
+			mixins.add("entityphysics.MixinEntityItem");
+			mixins.add("entityphysics.MixinEntityTNTPrimed");
+			mixins.add("entityphysics.MixinBlockSoulSand");
+		}
+
 		if (ConfigFunctions.enableBookGenerations) {
 			mixins.add("bookcopies.MixinRecipeBookCloning");
 		}
@@ -775,13 +794,13 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
             mixins.add("isLadderFix.MixinEntityLivingBase");
         }
 
-		if (ConfigMixins.adjustedLiquidPhysics) {
+		if (ConfigMixins.adjustedLiquidPhysics && !ConfigFunctions.enableModernEntityPhysics) {
 			mixins.add("liquidphysics.MixinEntity");
 			mixins.add("liquidphysics.MixinWorld");
 			mixins.add("liquidphysics.MixinBlockLiquid");
 		}
 
-		if (ConfigMixins.liquidItemFloat) {
+		if (ConfigMixins.liquidItemFloat && !ConfigFunctions.enableModernEntityPhysics) {
 			mixins.add("liquidphysics.MixinEntityItem");
 		}
 

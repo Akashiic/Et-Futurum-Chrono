@@ -5,8 +5,10 @@ import cpw.mods.fml.relauncher.SideOnly;
 import ganymedes01.etfuturum.EtFuturum;
 import ganymedes01.etfuturum.compat.CompatBelowCore;
 import ganymedes01.etfuturum.compat.CompatWater;
+import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
 import ganymedes01.etfuturum.core.utils.Utils;
 import ganymedes01.etfuturum.entities.EntityFallingDripstone;
+import ganymedes01.etfuturum.entities.FallRules;
 import ganymedes01.etfuturum.lib.RenderIDs;
 import ganymedes01.etfuturum.shapes.PlantOffset;
 import net.minecraft.block.Block;
@@ -290,7 +292,7 @@ public abstract class BaseSpeleothem extends Block {
 	protected final void hurtFallenEntity(World world, int x, int y, int z, Entity entity, float distance) {
 		if (!world.isRemote && isUnmergedTip(world, x, y, z, false)) {
 			//Like a fall from 2.5 blocks higher, with twice the damage. The normal fall damage is swallowed by the invulnerability after this hit.
-			int damage = MathHelper.ceiling_float_int((distance + 2.5F - 3.0F) * 2.0F);
+			int damage = ConfigFunctions.enableModernFalls ? FallRules.getDamage(distance + 2.5F, 2.0F) : MathHelper.ceiling_float_int((distance + 2.5F - 3.0F) * 2.0F);
 			if (damage > 0) {
 				entity.attackEntityFrom(STALAGMITE_DAMAGE, damage);
 			}

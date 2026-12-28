@@ -2025,7 +2025,7 @@ public class ServerEventHandler {
 		if (ModPotions.glowing != null && !targetEntity.worldObj.isRemote && event.source.getSourceOfDamage() instanceof EntityTippedArrow arrow && arrow.isSpectral()) {
 			targetEntity.addPotionEffect(new PotionEffect(ModPotions.glowing.id, arrow.getGlowTicks()));
 		}
-		if (ConfigFunctions.enableHayBaleFalls
+		if (ConfigFunctions.enableHayBaleFalls && !ConfigFunctions.enableModernFalls
 				&& targetEntity.worldObj.getBlock(MathHelper.floor_double(targetEntity.posX), MathHelper.floor_double(targetEntity.posY - 0.20000000298023224D - targetEntity.yOffset), MathHelper.floor_double(targetEntity.posZ)) == Blocks.hay_block
 				&& event.source == DamageSource.fall) {
 			event.ammount *= ((float) ConfigFunctions.hayBaleReducePercent / (float) 100);
