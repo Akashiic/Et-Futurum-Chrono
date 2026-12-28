@@ -16,6 +16,7 @@ import ganymedes01.etfuturum.core.utils.EquipmentSlots;
 import ganymedes01.etfuturum.ducks.IModernSign;
 import ganymedes01.etfuturum.entities.EntityArmourStand;
 import ganymedes01.etfuturum.entities.EntityCrossbowFirework;
+import ganymedes01.etfuturum.entities.EntityLlama;
 import ganymedes01.etfuturum.entities.EntityStrider;
 import ganymedes01.etfuturum.items.ItemArmorStand;
 import ganymedes01.etfuturum.items.ItemShield;
@@ -84,6 +85,7 @@ public class ModernDispenserUses {
 			new Wax().register(wax);
 		}
 		new Saddle().register(Items.saddle);
+		new LlamaCarpet().register(Item.getItemFromBlock(Blocks.carpet));
 		new HorseChest().register(Item.getItemFromBlock(Blocks.chest));
 		new Bottle().register(Items.glass_bottle);
 		new WaterBottle().register(Items.potionitem);
@@ -181,7 +183,21 @@ public class ModernDispenserUses {
 		}
 	}
 
-	private static class HorseChest extends DispenserUse {
+	private static class LlamaCarpet extends DispenserUse {
+
+		@Override
+		protected ItemStack use(World world, int x, int y, int z, IBlockSource source, ItemStack stack) {
+			for (EntityLlama llama : getEntities(world, x, y, z, EntityLlama.class)) {
+				if (llama.isEntityAlive() && llama.canWear(stack)) {
+					llama.putOn(stack);
+					return takeOne(stack);
+				}
+			}
+			return null;
+		}
+	}
+
+	private static class HorseChest extends LlamaCarpet {
 
 		@Override
 		protected ItemStack use(World world, int x, int y, int z, IBlockSource source, ItemStack stack) {
@@ -193,7 +209,7 @@ public class ModernDispenserUses {
 					return takeOne(stack);
 				}
 			}
-			return null;
+			return super.use(world, x, y, z, source, stack);
 		}
 	}
 
