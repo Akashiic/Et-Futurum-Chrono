@@ -260,6 +260,10 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("zombifiedpiglins.MixinBlockPortal");
 		}
 
+		if (ConfigFunctions.enableModernUndeadArms) {
+			mixins.add("undeadarms.MixinEntityMob");
+		}
+
 		if (ConfigEntities.enableModernSkeletonAI) {
 			mixins.add("skeletons.MixinEntitySkeleton");
 		}
@@ -692,6 +696,11 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 				mixins.add("sneakpose.client.MixinRenderPlayer");
 			}
 
+			if (ConfigFunctions.enableModernUndeadArms) {
+				mixins.add("undeadarms.client.MixinModelSkeleton");
+				mixins.add("undeadarms.client.MixinModelZombie");
+			}
+
 			if (ConfigFunctions.enableModernHeldItemPose) {
 				mixins.add("itempose.client.MixinRenderBiped");
 				mixins.add("itempose.client.MixinRenderPlayer");
@@ -800,9 +809,19 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 				}
 			}
 
+			if (ConfigFunctions.enableModernDyeColors) {
+				mixins.add("dyecolors.client.MixinRenderSheep");
+			}
+
 			if (ConfigFunctions.enableNewTextures) {
 				mixins.add("spawneggs.client.MixinItemMonsterPlacer");
 				mixins.add("blockmodels.client.MixinRenderBlocks");
+				mixins.add("moblayers.client.MixinGlowingEyes");
+				mixins.add("moblayers.client.MixinModelCreeper");
+				mixins.add("moblayers.client.MixinModelSpider");
+				mixins.add("moblayers.client.MixinRendererLivingEntity");
+				mixins.add("moblayers.client.MixinRenderIronGolem");
+				mixins.add("moblayers.client.MixinRenderSheep");
 				mixins.add("blocktextures.client.MixinBlockJukebox");
 				mixins.add("blocktextures.client.MixinBlockQuartz");
 				if (ConfigBlocksItems.enableNewCommandBlocks) {

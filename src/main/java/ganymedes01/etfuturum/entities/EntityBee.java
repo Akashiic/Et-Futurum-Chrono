@@ -7,6 +7,7 @@ import ganymedes01.etfuturum.blocks.BlockMagma;
 import ganymedes01.etfuturum.blocks.BlockPitcherCrop;
 import ganymedes01.etfuturum.blocks.BlockTorchflowerCrop;
 import ganymedes01.etfuturum.client.particle.CustomParticles;
+import ganymedes01.etfuturum.core.handlers.BeeStingerHandler;
 import ganymedes01.etfuturum.core.utils.EntityVectorUtils;
 import ganymedes01.etfuturum.core.utils.Utils;
 import ganymedes01.etfuturum.core.utils.helpers.BlockPos;
@@ -42,6 +43,7 @@ import net.minecraft.entity.ai.EntityAITempt;
 import net.minecraft.entity.ai.EntityLookHelper;
 import net.minecraft.entity.passive.EntityAnimal;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.pathfinding.PathEntity;
@@ -402,7 +404,9 @@ public class EntityBee extends EntityAnimal implements INoGravityEntity {
 		if (flag) {
 //          this.applyEnchantments(this, entityIn);
 			if (entityIn instanceof EntityLivingBase) {
-//              ((EntityLiving)entityIn).setBeeStingCount(((EntityLiving)entityIn).getBeeStingCount() + 1);
+				if (entityIn instanceof EntityPlayerMP player) {
+					BeeStingerHandler.addStinger(player);
+				}
 				int i = 0;
 				if (this.worldObj.difficultySetting == EnumDifficulty.NORMAL) {
 					i = 10;

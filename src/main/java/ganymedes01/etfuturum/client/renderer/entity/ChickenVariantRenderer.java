@@ -3,7 +3,6 @@ package ganymedes01.etfuturum.client.renderer.entity;
 import ganymedes01.etfuturum.client.model.ChickenVariantModel;
 import net.minecraft.client.model.ModelChicken;
 import net.minecraft.client.renderer.entity.RenderChicken;
-import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.passive.EntityChicken;
 import net.minecraft.util.ResourceLocation;
 
@@ -18,8 +17,8 @@ public class ChickenVariantRenderer extends RenderChicken {
 	}
 
 	@Override
-	public void doRender(EntityLiving chicken, double x, double y, double z, float yaw, float partialTicks) {
-		mainModel = variants.getModel((EntityChicken) chicken);
+	public void doRender(EntityChicken chicken, double x, double y, double z, float yaw, float partialTicks) {
+		mainModel = variants.getModel(chicken);
 		super.doRender(chicken, x, y, z, yaw, partialTicks);
 	}
 

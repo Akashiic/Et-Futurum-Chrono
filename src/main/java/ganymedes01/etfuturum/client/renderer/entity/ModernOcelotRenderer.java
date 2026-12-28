@@ -2,7 +2,6 @@ package ganymedes01.etfuturum.client.renderer.entity;
 
 import ganymedes01.etfuturum.client.model.ModelCat;
 import net.minecraft.client.model.ModelBase;
-import net.minecraft.client.model.ModelOcelot;
 import net.minecraft.client.renderer.entity.RenderOcelot;
 import net.minecraft.entity.passive.EntityOcelot;
 import net.minecraft.util.ResourceLocation;
@@ -18,7 +17,7 @@ public class ModernOcelotRenderer extends RenderOcelot {
 	private final ModelBase babyModel = new ModelCat<EntityOcelot>(true, false);
 
 	public ModernOcelotRenderer() {
-		super(new ModelOcelot(), 0.4F);
+		super(new ModelCat<EntityOcelot>(false, false), 0.4F);
 	}
 
 	private static ResourceLocation getTexture(String name) {

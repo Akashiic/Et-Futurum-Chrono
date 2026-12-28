@@ -87,6 +87,7 @@ import ganymedes01.etfuturum.lib.Reference;
 
 import ganymedes01.etfuturum.entities.villager.VillagerJob;
 import ganymedes01.etfuturum.entities.villager.VillagerTrades;
+import ganymedes01.etfuturum.lib.ModernDyeColors;
 import ganymedes01.etfuturum.network.DragonFightHandler;
 import ganymedes01.etfuturum.network.DragonFightMessage;
 import ganymedes01.etfuturum.network.GhostRecipeHandler;
@@ -161,6 +162,8 @@ import ganymedes01.etfuturum.network.StartElytraFlyingHandler;
 import ganymedes01.etfuturum.network.StartElytraFlyingMessage;
 import ganymedes01.etfuturum.network.SpinAttackHandler;
 import ganymedes01.etfuturum.network.SpinAttackMessage;
+import ganymedes01.etfuturum.network.StuckStingersHandler;
+import ganymedes01.etfuturum.network.StuckStingersMessage;
 import ganymedes01.etfuturum.network.TotemHandler;
 import ganymedes01.etfuturum.network.TotemMessage;
 import ganymedes01.etfuturum.network.VibrationParticleHandler;
@@ -425,6 +428,10 @@ public class EtFuturum {
 		OverworldBiomeManager.init();
 		EndBiomeManager.init();
 
+		if (ConfigFunctions.enableModernDyeColors) {
+			ModernDyeColors.replaceVanillaColors();
+		}
+
 		GameRegistry.registerWorldGenerator(EtFuturumWorldGenerator.INSTANCE, 0);
 		GameRegistry.registerWorldGenerator(EtFuturumLateWorldGenerator.INSTANCE, Integer.MAX_VALUE);
 		GroupSpawner.register();
@@ -474,6 +481,7 @@ public class EtFuturum {
 		networkWrapper.registerMessage(OffhandStackHandler.class, OffhandStackMessage.class, 54, Side.CLIENT);
 		networkWrapper.registerMessage(OffhandActionHandler.class, OffhandActionMessage.class, 55, Side.CLIENT);
 		networkWrapper.registerMessage(OffhandRulesHandler.class, OffhandRulesMessage.class, 56, Side.CLIENT);
+		networkWrapper.registerMessage(StuckStingersHandler.class, StuckStingersMessage.class, 65, Side.CLIENT);
 		networkWrapper.registerMessage(SpearHitHandler.class, SpearHitMessage.class, 42, Side.CLIENT);
 
 		if (!Reference.SNAPSHOT_BUILD && !Reference.DEV_ENVIRONMENT) {
