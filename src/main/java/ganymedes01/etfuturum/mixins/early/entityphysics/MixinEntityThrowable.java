@@ -1,7 +1,11 @@
 package ganymedes01.etfuturum.mixins.early.entityphysics;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import ganymedes01.etfuturum.entities.ProjectileMotion;
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.projectile.EntityThrowable;
 import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
@@ -12,6 +16,8 @@ import org.spongepowered.asm.mixin.injection.Constant;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyConstant;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+import java.util.Random;
 
 /**
  * Thrown things get slower and fall before they move, and not after it. The ones of other mods stay as they are.
@@ -25,7 +31,7 @@ public abstract class MixinEntityThrowable extends Entity {
 	private static final float ETFUTURUM$WATER_DRAG = 0.8F;
 
 	@Unique
-	private final boolean etfuturum$isModern = getClass().getName().startsWith("net.minecraft.") || getClass().getName().startsWith("ganymedes01.");
+	private final boolean etfuturum$isModern = ProjectileMotion.isModern(this);
 
 	@Shadow
 	protected boolean inGround;
@@ -56,5 +62,18 @@ public abstract class MixinEntityThrowable extends Entity {
 	@ModifyExpressionValue(method = "onUpdate", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/projectile/EntityThrowable;getGravityVelocity()F"))
 	private float etfuturum$noGravityAfter(float gravity) {
 		return etfuturum$isModern ? 0 : gravity;
+	}
+
+	@Inject(method = "<init>(Lnet/minecraft/world/World;Lnet/minecraft/entity/EntityLivingBase;)V", at = @At("RETURN"))
+	private void etfuturum$moveWithShooter(World world, EntityLivingBase shooter, CallbackInfo ci) {
+		if (ProjectileMotion.isModern(this)) {
+			ProjectileMotion.startInMiddle(this, shooter);
+			ProjectileMotion.addMotionOf(shooter, this);
+		}
+	}
+
+	@WrapOperation(method = "setThrowableHeading", at = @At(value = "INVOKE", target = "Ljava/util/Random;nextGaussian()D"))
+	private double etfuturum$spreadEvenly(Random random, Operation<Double> original) {
+		return ProjectileMotion.isModern(this) ? (random.nextDouble() - random.nextDouble()) * ProjectileMotion.SPREAD : original.call(random);
 	}
 }
