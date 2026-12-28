@@ -273,6 +273,9 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 
 		if (ConfigFunctions.enableModernArmor) {
 			mixins.add("modernarmor.MixinArmorProperties");
+			if (isCraftBukkit()) {
+				mixins.add("modernarmor.MixinArmorPropertiesWithBukkit");
+			}
 			mixins.add("modernarmor.MixinEnchantmentHelper");
 			mixins.add("modernarmor.MixinEntityLivingBase");
 		}
