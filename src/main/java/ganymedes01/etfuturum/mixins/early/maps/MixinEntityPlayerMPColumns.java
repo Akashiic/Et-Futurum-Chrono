@@ -31,7 +31,7 @@ public class MixinEntityPlayerMPColumns {
 	@Shadow
 	public NetHandlerPlayServer playerNetServerHandler;
 
-	@WrapOperation(method = "onUpdateEntity", at = @At(value = "INVOKE", target = "Lnet/minecraft/item/ItemMapBase;func_150911_c(Lnet/minecraft/item/ItemStack;Lnet/minecraft/world/World;Lnet/minecraft/entity/player/EntityPlayer;)Lnet/minecraft/network/Packet;"))
+	@WrapOperation(method = {"onUpdateEntity", "localOnUpdateEntity"}, at = @At(value = "INVOKE", target = "Lnet/minecraft/item/ItemMapBase;func_150911_c(Lnet/minecraft/item/ItemStack;Lnet/minecraft/world/World;Lnet/minecraft/entity/player/EntityPlayer;)Lnet/minecraft/network/Packet;"))
 	private Packet sendColumns(ItemMapBase item, ItemStack stack, World world, EntityPlayer player, Operation<Packet> original) {
 		Packet packet = original.call(item, stack, world, player);
 		if (item instanceof ItemMap) {

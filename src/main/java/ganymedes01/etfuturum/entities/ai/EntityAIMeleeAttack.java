@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.entities.ai;
 
+import ganymedes01.etfuturum.combat.ExtraKnockback;
 import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityCreature;
@@ -8,7 +9,6 @@ import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.EntityAIBase;
 import net.minecraft.pathfinding.PathEntity;
 import net.minecraft.util.DamageSource;
-import net.minecraft.util.MathHelper;
 
 /**
  * Follows the target and hits it once per second if nothing else is given, with the reach of newer versions.
@@ -51,8 +51,7 @@ public class EntityAIMeleeAttack extends EntityAIBase {
 			return false;
 		}
 		if (knockback > 0) {
-			float yaw = mob.rotationYaw * (float) Math.PI / 180F;
-			target.addVelocity(-MathHelper.sin(yaw) * knockback * 0.5F, 0.1D, MathHelper.cos(yaw) * knockback * 0.5F);
+			ExtraKnockback.push(mob, target, knockback * 0.5F);
 		}
 		int fire = EnchantmentHelper.getFireAspectModifier(mob);
 		if (fire > 0) {

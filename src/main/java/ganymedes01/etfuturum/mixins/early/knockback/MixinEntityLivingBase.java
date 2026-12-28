@@ -5,10 +5,13 @@ import com.llamalad7.mixinextras.sugar.Share;
 import com.llamalad7.mixinextras.sugar.ref.LocalDoubleRef;
 import com.llamalad7.mixinextras.sugar.ref.LocalFloatRef;
 import ganymedes01.etfuturum.combat.ArmorRules;
+import ganymedes01.etfuturum.ducks.IKnockbackTarget;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Constant;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -19,10 +22,29 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  * Resistance makes knockback weaker instead of sometimes stopping it, and who is in the air is not thrown higher.
  */
 @Mixin(EntityLivingBase.class)
-public abstract class MixinEntityLivingBase extends Entity {
+public abstract class MixinEntityLivingBase extends Entity implements IKnockbackTarget {
+
+	@Unique
+	private static final float etfuturum$NORMAL_POWER = 0.4F;
+
+	@Unique
+	private float etfuturum$knockbackPower = etfuturum$NORMAL_POWER;
 
 	private MixinEntityLivingBase(World world) {
 		super(world);
+	}
+
+	@Shadow
+	public abstract void knockBack(Entity attacker, float damage, double x, double z);
+
+	@Override
+	public void etfuturum$knockBack(Entity attacker, float power, double x, double z) {
+		etfuturum$knockbackPower = power;
+		try {
+			knockBack(attacker, 0, x, z);
+		} finally {
+			etfuturum$knockbackPower = etfuturum$NORMAL_POWER;
+		}
 	}
 
 	@Inject(method = "knockBack", at = @At("HEAD"))
@@ -39,7 +61,7 @@ public abstract class MixinEntityLivingBase extends Entity {
 
 	@ModifyConstant(method = "knockBack", constant = @Constant(floatValue = 0.4F))
 	private float useStrength(float power, @Share("strength") LocalFloatRef strength) {
-		return power * strength.get();
+		return etfuturum$knockbackPower * strength.get();
 	}
 
 	@Inject(method = "knockBack", at = @At("TAIL"))

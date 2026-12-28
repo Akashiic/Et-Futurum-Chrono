@@ -282,7 +282,10 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 		}
 
 		if (ConfigFunctions.enableModernKnockback) {
+			mixins.add("knockback.MixinEntityArrow");
 			mixins.add("knockback.MixinEntityLivingBase");
+			mixins.add("knockback.MixinEntityMob");
+			mixins.add("knockback.MixinEntityPlayer");
 		}
 
 		if (ConfigFunctions.enableModernExplosions) {
@@ -980,6 +983,14 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 
 		if (ConfigMechanics.enableModernStrength) {
 			mixins.add("combat.MixinPotionAttackDamage");
+		}
+
+		if (ConfigMechanics.enableModernWeaponDamage) {
+			mixins.add("combat.MixinEnchantmentDamage");
+		}
+
+		if (ConfigMechanics.enableModernThorns) {
+			mixins.add("combat.MixinEnchantmentThorns");
 		}
 
 		if (ConfigMechanics.enableSweepAttack) {
