@@ -32,7 +32,13 @@ public class PlacedEndCrystalRenderer extends RenderEnderCrystal {
 			OpenGLHelper.pushMatrix();
 			OpenGLHelper.translate(x, y, z);
 			bindTexture(TEXTURE);
+			GL11.glLightModeli(GL11.GL_LIGHT_MODEL_TWO_SIDE, GL11.GL_TRUE);
+			OpenGLHelper.enableRescaleNormal();
+			OpenGLHelper.disableCull();
 			MODEL.render(crystal, 0.0F, rotation * 3.0F, height * 0.2F, 0.0F, 0.0F, 0.0625F);
+			OpenGLHelper.enableCull();
+			OpenGLHelper.disableRescaleNormal();
+			GL11.glLightModeli(GL11.GL_LIGHT_MODEL_TWO_SIDE, GL11.GL_FALSE);
 			OpenGLHelper.popMatrix();
 		}
 		ChunkCoordinates target = placed.getBeamTarget();
