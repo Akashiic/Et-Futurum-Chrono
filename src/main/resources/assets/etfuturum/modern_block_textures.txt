@@ -10,7 +10,7 @@
 #   rotate_ccw      turn 90 degrees counterclockwise
 #   tint=RRGGBB     multiply by a color, for textures that became grayscale but are not tinted by 1.7.10
 #   fill_gaps       make the transparent pixels dark and opaque, for the leaves of fast graphics
-#   vanilla_shape   keep transparent what is transparent in the 1.7.10 texture, for blocks whose model was split in more parts later
+#   vanilla_shape   keep transparent what is transparent in the old texture, for blocks whose model was split in more parts later
 
 anvil_base = anvil
 anvil_top_damaged_0 = anvil_top
