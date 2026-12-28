@@ -3,6 +3,7 @@ package ganymedes01.etfuturum.mixins.early.backlytra;
 import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
 import ganymedes01.etfuturum.elytra.IElytraPlayer;
 import ganymedes01.etfuturum.items.equipment.ItemArmorElytra;
+import ganymedes01.etfuturum.potion.EffectMotion;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.InventoryPlayer;
@@ -42,7 +43,7 @@ public abstract class MixinEntityPlayer extends EntityLivingBase implements IEly
 		ItemStack itemstack = ItemArmorElytra.getElytra(this);
 		this.setHideCape(1, itemstack != null);
 		if (itemstack != null && !capabilities.isFlying && !ItemArmorElytra.isBroken(itemstack)) {
-			if (flag && !this.onGround && !this.isRiding() && !this.isInWater()) {
+			if (flag && !this.onGround && !this.isRiding() && !this.isInWater() && !EffectMotion.isLevitating(this)) {
 				if (!this.worldObj.isRemote && (this.etfu$ticksElytraFlying + 1) % 20 == 0) {
 					itemstack.damageItem(1, this);
 				}
