@@ -54,6 +54,7 @@ import ganymedes01.etfuturum.core.handlers.BeeStingerHandler;
 import ganymedes01.etfuturum.core.handlers.ParrotShoulderHandler;
 import ganymedes01.etfuturum.core.handlers.PiglinEventHandler;
 import ganymedes01.etfuturum.core.handlers.RaidEventHandler;
+import ganymedes01.etfuturum.core.handlers.DeathCauseSender;
 import ganymedes01.etfuturum.core.handlers.RecoveryCompassHandler;
 import ganymedes01.etfuturum.core.handlers.RespawnEventHandler;
 import ganymedes01.etfuturum.core.handlers.SculkEventHandler;
@@ -366,6 +367,7 @@ public class CommonProxy implements IGuiHandler {
 		if (ConfigFunctions.enableRecipeBook) {
 			FMLCommonHandler.instance().bus().register(RecipeBookHandler.INSTANCE);
 		}
+		MinecraftForge.EVENT_BUS.register(DeathCauseSender.INSTANCE);
 		if (ModItems.RECOVERY_COMPASS.isEnabled()) {
 			FMLCommonHandler.instance().bus().register(RecoveryCompassHandler.INSTANCE);
 			MinecraftForge.EVENT_BUS.register(RecoveryCompassHandler.INSTANCE);
