@@ -159,6 +159,7 @@ public class ConfigFunctions extends ConfigBase {
 	public static int totemHealPercent;
 	public static boolean enableNetheriteFlammable;
 	public static boolean enableExtraBurnableBlocks;
+	public static boolean enableModernBlockProperties;
 	public static boolean enableUpdatedHarvestLevels;
 	public static boolean dropVehiclesTogether;
 	public static boolean enableNewF3Behavior;
@@ -231,6 +232,7 @@ public class ConfigFunctions extends ConfigBase {
 
 		//changes
 		enableExtraBurnableBlocks = getBoolean("enableExtraBurnableBlocks", catChanges, true, "Fences, gates and dead bushes burn");
+		enableModernBlockProperties = getBoolean("enableModernBlockProperties", catChanges, true, "Vanilla blocks whose hardness, blast resistance or preferred tool has changed since 1.7.10, such as pistons, buttons and pressure plates, get the new values. Values that another mod has changed are kept.");
 		enableUpdatedHarvestLevels = getBoolean("enableUpdatedHarvestLevels", catChanges, true, "Packed Ice, ladders and melons have preferred tools");
 		enableSilkTouchingMushrooms = getBoolean("enableSilkMushroom", catChanges, true, "Mushroom blocks can be silk-touched");
 		enableSticksFromDeadBushes = getBoolean("enableBushSticks", catChanges, true, "Dead Bushes drop sticks");

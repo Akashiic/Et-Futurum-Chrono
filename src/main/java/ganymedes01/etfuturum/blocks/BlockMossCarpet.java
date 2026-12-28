@@ -90,4 +90,9 @@ public class BlockMossCarpet extends BaseBlock {
 		float f = (float) ((1 + b0)) / 16.0F;
 		this.setBlockBounds(0.0F, 0.0F, 0.0F, 1.0F, f, 1.0F);
 	}
+
+	@Override
+	public int getMobilityFlag() {
+		return 1; //Pistons break it
+	}
 }

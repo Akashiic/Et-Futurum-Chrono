@@ -88,4 +88,9 @@ public abstract class BlockCoralPlant extends BlockQuadModel {
 	protected float[][] getCollisionBoxes(World world, int x, int y, int z) {
 		return NO_COLLISION;
 	}
+
+	@Override
+	public int getMobilityFlag() {
+		return dead ? 0 : 1; //Pistons only move the dead ones
+	}
 }

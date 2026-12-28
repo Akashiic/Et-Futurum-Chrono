@@ -142,4 +142,9 @@ public class BlockBrittleIce extends BlockBreakable {
 		}
 		blockIcon = icons[0];
 	}
+
+	@Override
+	public int getMobilityFlag() {
+		return 1; //Pistons break it
+	}
 }

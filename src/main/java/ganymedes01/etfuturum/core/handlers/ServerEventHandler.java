@@ -257,6 +257,8 @@ import java.util.concurrent.atomic.AtomicBoolean;
 @SuppressWarnings({"deprecation", "UnstableApiUsage"})
 public class ServerEventHandler {
 
+	private static final float SHEARS_SPEED_ON_VINES = 2.0F;
+
 	public static final ServerEventHandler INSTANCE = new ServerEventHandler();
 
 	/** Comes before all slots of the inventory. */
@@ -806,27 +808,25 @@ public class ServerEventHandler {
 		}
 	}
 
+	/**
+	 * Hoes of 1.7.10 have no speed, so what the player already gets from haste, water and so on has to be multiplied by it.
+	 */
 	@SubscribeEvent
 	public void breakSpeedEvent(PlayerEvent.BreakSpeed event) {
-		boolean flag = false;
-		float toolSpeed = 0;
-		float speedModifier = 0;
-		if (ConfigFunctions.enableHoeMining && HoeRegistry.hoeArrayHas(event.block)) {
-			ItemStack stack = event.entityPlayer.getHeldItem();
-			if (stack != null && stack.getItem() instanceof ItemHoe) {
-				try {
-					Item hoe = stack.getItem();
-					toolSpeed = getHoeSpeed(hoe);
-					speedModifier = this.speedModifier(event.entityPlayer, event.block, event.metadata, toolSpeed);
-					flag = true;
-				} catch (IllegalArgumentException e) {
-					e.printStackTrace();
-				}
-			}
-
+		ItemStack stack = event.entityPlayer.getHeldItem();
+		if (stack == null || stack.getItem().getDigSpeed(stack, event.block, event.metadata) > 1.0F) {
+			return;
 		}
-		if (flag)
-			event.newSpeed = event.originalSpeed + toolSpeed + speedModifier;
+		float toolSpeed = 1.0F;
+		if (ConfigFunctions.enableHoeMining && stack.getItem() instanceof ItemHoe && HoeRegistry.hoeArrayHas(event.block)) {
+			toolSpeed = getHoeSpeed(stack.getItem());
+		} else if (stack.getItem() instanceof ItemShears && (event.block == Blocks.vine || event.block == ModBlocks.GLOW_LICHEN.get())) {
+			toolSpeed = SHEARS_SPEED_ON_VINES;
+		}
+		if (toolSpeed > 1.0F) {
+			int efficiency = EnchantmentHelper.getEfficiencyModifier(event.entityPlayer);
+			event.newSpeed *= toolSpeed + (efficiency > 0 ? efficiency * efficiency + 1 : 0);
+		}
 	}
 
 	/**
@@ -862,38 +862,6 @@ public class ServerEventHandler {
 			e.printStackTrace();
 		}
 		return returnValue;
-	}
-
-	public float speedModifier(EntityPlayer entity, Block block, int meta, float digSpeed) {
-		float moddedDigSpeed = 1;
-
-		int i = EnchantmentHelper.getEfficiencyModifier(entity);
-		ItemStack itemstack = entity.inventory.getCurrentItem();
-
-		if (i > 0 && itemstack != null) {
-			float f1 = i * i + 1;
-
-			//boolean canHarvest = ForgeHooks.canToolHarvestBlock(block, meta, itemstack); // TODO Do you even care if it is harvestable? Tbh not sure of what to slash the speed by if it isn't
-			moddedDigSpeed += f1;
-		}
-
-		if (entity.isPotionActive(Potion.digSpeed)) {
-			moddedDigSpeed *= 1.0F + (entity.getActivePotionEffect(Potion.digSpeed).getAmplifier() + 1) * 0.2F;
-		}
-
-		if (entity.isPotionActive(Potion.digSlowdown)) {
-			moddedDigSpeed *= 1.0F - (entity.getActivePotionEffect(Potion.digSlowdown).getAmplifier() + 1) * 0.2F;
-		}
-
-		if (entity.isInsideOfMaterial(Material.water) && !EnchantmentHelper.getAquaAffinityModifier(entity)) {
-			moddedDigSpeed /= 5.0F;
-		}
-
-		if (!entity.onGround) {
-			moddedDigSpeed /= 5.0F;
-		}
-
-		return moddedDigSpeed - 1 < 0 ? 0 : moddedDigSpeed - 1;
 	}
 
 	@SubscribeEvent(priority = EventPriority.HIGHEST)

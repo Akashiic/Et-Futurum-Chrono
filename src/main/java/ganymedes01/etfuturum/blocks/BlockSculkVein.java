@@ -40,7 +40,7 @@ public class BlockSculkVein extends BlockMultiface implements ISculkSpreadable {
 	private static final int ALL_FACES = TileEntityGlowLichen.fullSideMap;
 
 	public BlockSculkVein() {
-		super(new MaterialLogic(MapColor.blackColor).setReplaceable(), "sculk_vein"); //Like vines but does not burn
+		super(new MaterialLogic(MapColor.blackColor), "sculk_vein"); //Like vines but does not burn
 		setHardness(0.2F);
 		Utils.setBlockSound(this, ModSounds.soundSculkVein);
 	}
