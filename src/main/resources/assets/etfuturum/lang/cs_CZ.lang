@@ -3609,3 +3609,13 @@ options.vignette=Zobrazit vinětaci
 options.vignette.tooltip=Toto je jemná textura překrývající herní obrazovku, která snižuje jas u okrajů obrazovky a varuje při dosažení hranice světa.
 options.weatherRadius=Dosah efektů počasí
 options.weatherRadius.tooltip=Poloměr okolí, kde je vidět déšť a sněžení. Velmi malý dopad na výkon.
+
+options.modelPart.hat=Pokrývka hlavy
+options.modelPart.jacket=Bunda
+options.modelPart.left_pants_leg=Levá nohavice
+options.modelPart.left_sleeve=Levý rukáv
+options.modelPart.right_pants_leg=Pravá nohavice
+options.modelPart.right_sleeve=Pravý rukáv
+options.mainHand=Dominantní ruka
+options.mainHand.left=Levá
+options.mainHand.right=Pravá

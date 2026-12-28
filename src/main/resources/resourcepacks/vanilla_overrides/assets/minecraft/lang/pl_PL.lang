@@ -996,7 +996,6 @@ options.sounds=Muzyka i dźwięk…
 options.sounds.title=Opcje muzyki i dźwięku
 options.languageWarning=Tłumaczenia mogą nie być w 100%% dokładne.
 options.videoTitle=Ustawienia graficzne
-options.invertMouse=Odwróć oś myszy
 options.fov=Pole widzenia
 options.fov.min=Normalne
 options.gamma=Jasność
@@ -1139,3 +1138,6 @@ soundCategory.neutral=Przyjazne stworzenia
 stat.leaveGame=Wyjść z gry
 stat.playOneMinute=Czas gry
 stat.diveOneCm=Dystans przebyty idąc pod wodą
+
+options.invertMouse=Odwróć oś myszy w pionie
+options.showCape=Peleryna

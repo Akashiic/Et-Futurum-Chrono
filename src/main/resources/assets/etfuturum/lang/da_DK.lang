@@ -3512,3 +3512,12 @@ options.vignette=Vis vignet
 options.vignette.tooltip=Dette er en diskret tekstur over spilskærmen, som bruges til at reducere lysstyrken mod skærmens hjørner og advare om verdensgrænsen.
 options.weatherRadius=Vejreffekt-radius
 options.weatherRadius.tooltip=Radius af det område, hvor regn- og sneeffekter er synlige. Meget lille indvirkning på ydeevnen.
+
+options.modelPart.jacket=Jakke
+options.modelPart.left_pants_leg=Venstre bukseben
+options.modelPart.left_sleeve=Venstre ærme
+options.modelPart.right_pants_leg=Højre bukseben
+options.modelPart.right_sleeve=Højre ærme
+options.mainHand=Primære hånd
+options.mainHand.left=Venstre
+options.mainHand.right=Højre

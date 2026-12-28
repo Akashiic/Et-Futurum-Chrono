@@ -3488,3 +3488,13 @@ options.vignette=비네트 표시
 options.vignette.tooltip=게임 화면의 모서리 부분의 밝기를 줄이고 세계 경계를 경고하는 데 사용되는 옅은 텍스처입니다.
 options.weatherRadius=날씨 효과 반지름
 options.weatherRadius.tooltip=비와 눈 효과의 가시거리의 반경입니다. 성능에 미치는 영향은 미미합니다.
+
+options.modelPart.hat=모자
+options.modelPart.jacket=재킷
+options.modelPart.left_pants_leg=왼쪽 바지 다리
+options.modelPart.left_sleeve=왼쪽 소매
+options.modelPart.right_pants_leg=오른쪽 바지 다리
+options.modelPart.right_sleeve=오른쪽 소매
+options.mainHand=주로 사용하는 손
+options.mainHand.left=왼손
+options.mainHand.right=오른손

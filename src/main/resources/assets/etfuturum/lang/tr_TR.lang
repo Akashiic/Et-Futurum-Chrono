@@ -3499,3 +3499,13 @@ options.vignette=Vinyeti Göster
 options.vignette.tooltip=Ekranın kenarlarına doğru parlaklığı azaltmak ve dünya sınırı uyarısı için kullanılan oyun ekranı üzerinde göze çarpmayan bir doku.
 options.weatherRadius=Hava Durumu Etkisi Yarıçapı
 options.weatherRadius.tooltip=Yağmur ve kar etkilerinin görülebilir olduğu yarıçap. Performansı çok az etkiler.
+
+options.modelPart.hat=Şapka
+options.modelPart.jacket=Ceket
+options.modelPart.left_pants_leg=Pantolonun Sol Bacağı
+options.modelPart.left_sleeve=Sol Kol
+options.modelPart.right_pants_leg=Pantolonun Sağ Bacağı
+options.modelPart.right_sleeve=Sağ Kol
+options.mainHand=Ana El
+options.mainHand.left=Sol
+options.mainHand.right=Sağ

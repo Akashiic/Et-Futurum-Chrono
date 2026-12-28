@@ -4226,3 +4226,13 @@ options.vignette=Виньетирование
 options.vignette.tooltip=Малозаметная текстура, которая снижает яркость по краям экрана и предупреждает о близости границы мира.
 options.weatherRadius=Эффекты погоды
 options.weatherRadius.tooltip=Радиус отрисовки эффектов дождя и снега. Слабо влияет на производительность.
+
+options.modelPart.hat=Головной убор
+options.modelPart.jacket=Куртка
+options.modelPart.left_pants_leg=Левая штанина
+options.modelPart.left_sleeve=Левый рукав
+options.modelPart.right_pants_leg=Правая штанина
+options.modelPart.right_sleeve=Правый рукав
+options.mainHand=Ведущая рука
+options.mainHand.left=Левая
+options.mainHand.right=Правая

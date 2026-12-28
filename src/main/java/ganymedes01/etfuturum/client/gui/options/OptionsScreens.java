@@ -13,6 +13,8 @@ import net.minecraft.client.settings.GameSettings;
 import net.minecraft.client.settings.GameSettings.Options;
 
 import java.util.List;
+import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
+import ganymedes01.etfuturum.configuration.configs.ConfigMechanics;
 
 /**
  * Where newer versions have each option. The options that they don't have anymore are with the ones that are most like them.
@@ -106,7 +108,16 @@ public final class OptionsScreens {
 	}
 
 	private static GuiScreen createSkin(GuiScreen parent) {
-		return new GuiOptionsList(parent, "options.skinCustomisation.title", screen -> screen.addSmall(Options.SHOW_CAPE));
+		return new GuiOptionsList(parent, "options.skinCustomisation.title", screen -> {
+			screen.addSmall(Options.SHOW_CAPE);
+			if (ConfigFunctions.enablePlayerSkinOverlay) {
+				screen.addSmall(ModernOption.JACKET, ModernOption.LEFT_SLEEVE, ModernOption.RIGHT_SLEEVE, ModernOption.LEFT_PANTS, ModernOption.RIGHT_PANTS);
+			}
+			screen.addSmall(ModernOption.HAT);
+			if (ConfigMechanics.enableOffhand) {
+				screen.addSmall(ModernOption.MAIN_HAND);
+			}
+		});
 	}
 
 	public static GuiScreen createAccessibility(GuiScreen parent, GameSettings settings) {

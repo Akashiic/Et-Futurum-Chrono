@@ -997,7 +997,6 @@ options.sounds=Musiikki ja äänet...
 options.sounds.title=Musiikki- ja ääniasetukset
 options.languageWarning=Käännökset eivät välttämättä ole 100%% tarkkoja.
 options.videoTitle=Videoasetukset
-options.invertMouse=Käänteinen hiiri
 options.fov=Näkökenttä
 options.fov.min=Tavallinen
 options.fov.max=Quake-mestari
@@ -1139,3 +1138,6 @@ soundCategory.hostile=Vihamieliset olennot
 stat.leaveGame=Peleistä poistuttu
 stat.playOneMinute=Pelattu aika
 stat.diveOneCm=Kävelty matka veden alla
+
+options.invertMouse=Käänteinen hiiren Y
+options.showCape=Viitta

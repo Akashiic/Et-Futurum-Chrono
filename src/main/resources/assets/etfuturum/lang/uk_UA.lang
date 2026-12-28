@@ -3655,3 +3655,13 @@ options.vignette=Показувати віньєтку
 options.vignette.tooltip=Це малопомітна текстура на ігровому екрані, яка використовується для зменшення яскравости вздовж країв екрана та попереджає про наближення до меж світу.
 options.weatherRadius=Радіус еф. погоди
 options.weatherRadius.tooltip=Радіус области, у якій видно ефекти дощу та снігу. Дуже низький вплив на продуктивність.
+
+options.modelPart.hat=Капелюх
+options.modelPart.jacket=Куртка
+options.modelPart.left_pants_leg=Ліва штанина
+options.modelPart.left_sleeve=Лівий рукав
+options.modelPart.right_pants_leg=Права штанина
+options.modelPart.right_sleeve=Правий рукав
+options.mainHand=Основна рука
+options.mainHand.left=Ліва
+options.mainHand.right=Права

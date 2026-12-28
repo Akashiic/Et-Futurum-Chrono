@@ -65,6 +65,7 @@ import ganymedes01.etfuturum.client.combat.AttackIndicator;
 import ganymedes01.etfuturum.client.combat.AttackIndicatorOption;
 import ganymedes01.etfuturum.client.combat.CombatRules;
 import ganymedes01.etfuturum.client.combat.WeaponTooltip;
+import ganymedes01.etfuturum.client.skins.ClientSkinOptions;
 import ganymedes01.etfuturum.client.tooltip.ModernTooltip;
 import ganymedes01.etfuturum.client.gui.RaidBars;
 import ganymedes01.etfuturum.client.model.ModelShulker;
@@ -395,6 +396,7 @@ public class ClientProxy extends CommonProxy {
 			AutosaveIndicator.register();
 			ChatQueue.register();
 			ReducedDebugInfo.register();
+			ClientSkinOptions.register();
 			FMLCommonHandler.instance().bus().register(new NowPlayingToast());
 		}
 		if (ConfigFunctions.enableSubtitles || ConfigFunctions.enableModernGuis) {

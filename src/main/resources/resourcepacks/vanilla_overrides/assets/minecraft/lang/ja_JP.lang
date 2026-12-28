@@ -997,7 +997,6 @@ options.language=言語設定…
 options.sounds=サウンド設定…
 options.sounds.title=サウンド設定
 options.videoTitle=ビデオ設定
-options.invertMouse=マウス操作の反転
 options.fov=視野
 options.fov.min=標準
 options.fov.max=最大
@@ -1138,3 +1137,6 @@ soundCategory.neutral=友好的Mob
 stat.leaveGame=ゲームを終了した回数
 stat.playOneMinute=プレイした時間
 stat.diveOneCm=水中を歩いた距離
+
+options.invertMouse=縦方向のマウス操作の反転
+options.showCape=マント

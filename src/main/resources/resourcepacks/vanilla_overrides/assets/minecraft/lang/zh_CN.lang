@@ -1010,7 +1010,6 @@ options.sounds=音乐和声音…
 options.sounds.title=音乐和声音选项
 options.languageWarning=语言翻译不一定100%%准确。
 options.videoTitle=视频设置
-options.invertMouse=鼠标反转
 options.fov=视场角
 options.fov.min=中
 options.fov.max=广角
@@ -1152,3 +1151,6 @@ soundCategory.neutral=友好生物
 stat.leaveGame=游戏退出次数
 stat.playOneMinute=游戏时长
 stat.diveOneCm=水下行走距离
+
+options.invertMouse=反转鼠标Y轴
+options.showCape=披风

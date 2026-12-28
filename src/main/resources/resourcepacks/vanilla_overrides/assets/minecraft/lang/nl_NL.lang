@@ -995,7 +995,6 @@ options.language=Taal
 options.sounds=Muziek en geluiden
 options.sounds.title=Muziek- en geluidinstellingen
 options.videoTitle=Grafische instellingen
-options.invertMouse=Muis spiegelen
 options.fov=Gezichtsveld
 options.fov.min=normaal
 options.fov.max=Quakepro
@@ -1134,3 +1133,5 @@ soundCategory.neutral=Vriendelijke wezens
 stat.leaveGame=Spellen afgesloten
 stat.playOneMinute=Tijd gespeeld
 stat.diveOneCm=Afstand gelopen onder water
+
+options.invertMouse=Y-as muis spiegelen

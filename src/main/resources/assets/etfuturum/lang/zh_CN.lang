@@ -4047,3 +4047,13 @@ options.vignette=显示晕影
 options.vignette.tooltip=游戏屏幕周围的细微纹理，用于减弱屏幕边缘亮度和警示世界边界。
 options.weatherRadius=天气效果半径
 options.weatherRadius.tooltip=可见雨雪效果区域的半径。对性能影响很小。
+
+options.modelPart.hat=帽子
+options.modelPart.jacket=外套
+options.modelPart.left_pants_leg=左裤腿
+options.modelPart.left_sleeve=左袖
+options.modelPart.right_pants_leg=右裤腿
+options.modelPart.right_sleeve=右袖
+options.mainHand=主手
+options.mainHand.left=左手
+options.mainHand.right=右手

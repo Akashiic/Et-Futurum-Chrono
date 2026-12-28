@@ -3740,3 +3740,13 @@ options.vignette=Mostrar vinheta
 options.vignette.tooltip=Uma textura discreta aplicada sobre o ecrã do jogo para reduzir o brilho nas bordas no ecrã e para realçar a barreira do mundo.
 options.weatherRadius=Raio do efeito atmosférico
 options.weatherRadius.tooltip=Raio da área de visibilidade dos efeitos de chuva e neve. Impacto de desempenho muito baixo.
+
+options.modelPart.hat=Chapéu
+options.modelPart.jacket=Casaco
+options.modelPart.left_pants_leg=Perna esquerda
+options.modelPart.left_sleeve=Manga esquerda
+options.modelPart.right_pants_leg=Perna direita
+options.modelPart.right_sleeve=Manga direita
+options.mainHand=Mão principal
+options.mainHand.left=Esquerda
+options.mainHand.right=Direita
