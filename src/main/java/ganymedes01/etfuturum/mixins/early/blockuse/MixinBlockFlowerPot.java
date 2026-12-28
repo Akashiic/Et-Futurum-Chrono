@@ -4,6 +4,7 @@ import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.ModItems;
+import ganymedes01.etfuturum.blocks.itemblocks.BasePotableItemBlock;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockFlowerPot;
 import net.minecraft.entity.player.EntityPlayer;
@@ -36,6 +37,9 @@ public abstract class MixinBlockFlowerPot {
 			return false;
 		}
 		Item plant = pot.getFlowerPotItem();
+		if (plant == null && etfuturum$pottedByItem(player.getHeldItem())) {
+			return false;
+		}
 		if (plant != null && !etfuturum$isPlant(player.getHeldItem())) {
 			if (!world.isRemote) {
 				ItemStack stack = new ItemStack(plant, 1, pot.getFlowerPotData());
@@ -53,12 +57,23 @@ public abstract class MixinBlockFlowerPot {
 		return true;
 	}
 
+	/**
+	 * These go into the pot when the item is used, not when the pot is clicked.
+	 */
+	@Unique
+	private static boolean etfuturum$pottedByItem(ItemStack stack) {
+		return stack != null && stack.getItem() instanceof BasePotableItemBlock;
+	}
+
 	@Unique
 	private boolean etfuturum$isPlant(ItemStack stack) {
 		if (stack == null) {
 			return false;
 		}
 		if (ModItems.BAMBOO.isEnabled() && stack.getItem() == ModItems.BAMBOO.get()) {
+			return true;
+		}
+		if (etfuturum$pottedByItem(stack)) {
 			return true;
 		}
 		if (!(stack.getItem() instanceof ItemBlock)) {
