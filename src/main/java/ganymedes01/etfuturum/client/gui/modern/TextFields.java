@@ -25,6 +25,13 @@ public final class TextFields {
 	 * @param suggestions Can be null
 	 */
 	public static void drawText(FontRenderer font, GuiTextField field, int x, int y, CommandSuggestions suggestions) {
+		drawText(font, field, x, y, suggestions, "");
+	}
+
+	/**
+	 * @param format Before every part of the text
+	 */
+	public static void drawText(FontRenderer font, GuiTextField field, int x, int y, CommandSuggestions suggestions, String format) {
 		GuiTextFieldAccessor accessor = (GuiTextFieldAccessor) field;
 		int color = accessor.getIsEnabled() ? accessor.getEnabledColor() : accessor.getDisabledColor();
 		int offset = accessor.getLineScrollOffset();
@@ -35,7 +42,7 @@ public final class TextFields {
 		boolean isInside = field.getCursorPosition() < text.length() || text.length() >= field.getMaxStringLength();
 		int end = x;
 		if (!shown.isEmpty()) {
-			end = drawColored(font, isCursorShown ? shown.substring(0, cursor) : shown, offset, x, y, color, suggestions) + 1;
+			end = drawColored(font, isCursorShown ? shown.substring(0, cursor) : shown, offset, x, y, color, suggestions, format) + 1;
 		}
 		int cursorX = end;
 		if (!isCursorShown) {
@@ -43,7 +50,7 @@ public final class TextFields {
 		} else if (isInside) {
 			cursorX--;
 			if (cursor < shown.length()) {
-				drawColored(font, shown.substring(cursor), offset + cursor, cursorX, y, color, suggestions);
+				drawColored(font, shown.substring(cursor), offset + cursor, cursorX, y, color, suggestions, format);
 			}
 		}
 		String suggestion = suggestions == null ? null : suggestions.getSuffix();
@@ -68,7 +75,7 @@ public final class TextFields {
 	 * @param offset Where the part starts in the whole text
 	 * @return The position after it
 	 */
-	private static int drawColored(FontRenderer font, String part, int offset, int x, int y, int color, CommandSuggestions suggestions) {
+	private static int drawColored(FontRenderer font, String part, int offset, int x, int y, int color, CommandSuggestions suggestions, String format) {
 		int start = 0;
 		while (start < part.length()) {
 			int partColor = suggestions == null ? color : suggestions.getColor(offset + start, color);
@@ -77,7 +84,7 @@ public final class TextFields {
 				end++;
 			}
 			String colored = part.substring(start, end);
-			font.drawStringWithShadow(colored, x, y, partColor);
+			font.drawStringWithShadow(format + colored, x, y, partColor);
 			x += font.getStringWidth(colored);
 			start = end;
 		}

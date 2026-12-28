@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.client.gui.modern;
 
+import ganymedes01.etfuturum.client.options.ModernOption;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.FontRenderer;
 import net.minecraft.client.gui.Gui;
@@ -206,7 +207,7 @@ public class CommandSuggestions {
 				candidates.add(candidate);
 			}
 		}
-		if (allowed || showWhenReady) {
+		if (allowed && ModernOption.COMMAND_SUGGESTIONS.isOn() || showWhenReady) {
 			show();
 		}
 	}

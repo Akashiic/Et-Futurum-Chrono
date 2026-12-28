@@ -1,5 +1,8 @@
 package ganymedes01.etfuturum.client.gui.options;
 
+import ganymedes01.etfuturum.client.gui.modern.WidgetTooltip;
+import ganymedes01.etfuturum.client.options.ModernOption;
+import ganymedes01.etfuturum.client.options.ModernOptionButtons;
 import net.minecraft.client.gui.GuiButton;
 import net.minecraft.client.gui.GuiOptionButton;
 import net.minecraft.client.gui.GuiOptionSlider;
@@ -27,6 +30,8 @@ public class GuiOptionsList extends GuiScreen {
 	private final String title;
 	private final Consumer<GuiOptionsList> options;
 	private OptionsList list;
+	/** The button that waits for another one at its right */
+	private GuiButton lastSmall;
 
 	/**
 	 * @param options Adds the options, every time the size of the screen changes
@@ -45,48 +50,70 @@ public class GuiOptionsList extends GuiScreen {
 		double scroll = list == null ? 0 : list.getScroll();
 		list = new OptionsList(mc, width, height);
 		options.accept(this);
+		endRow();
 		list.setScroll(scroll);
 	}
 
 	void addHeader(String name) {
+		endRow();
 		list.addHeader(name);
 	}
 
 	void addBig(GameSettings.Options option) {
-		GuiButton button = createButton(option, 0);
+		endRow();
+		GuiButton button = createButton(option);
+		button.xPosition = getX(0);
 		button.width = BIG_BUTTON_WIDTH;
 		list.addRow(button);
 	}
 
+	/**
+	 * Two of them are in each row.
+	 */
 	void addSmall(GameSettings.Options... options) {
-		for (int i = 0; i < options.length; i += 2) {
-			if (i + 1 < options.length) {
-				list.addRow(createButton(options[i], 0), createButton(options[i + 1], 1));
-			} else {
-				list.addRow(createButton(options[i], 0));
-			}
+		for (GameSettings.Options option : options) {
+			addSmall(createButton(option));
+		}
+	}
+
+	void addSmall(ModernOption... options) {
+		for (ModernOption option : options) {
+			addSmall(ModernOptionButtons.create(option));
 		}
 	}
 
 	/**
 	 * Adds buttons that do their work when they are pressed, without the screen.
 	 */
-	void addButtons(GuiButton... buttons) {
-		for (int i = 0; i < buttons.length; i++) {
-			buttons[i].xPosition = getX(i);
+	void addSmall(GuiButton... buttons) {
+		for (GuiButton button : buttons) {
+			if (lastSmall == null) {
+				button.xPosition = getX(0);
+				lastSmall = button;
+			} else {
+				button.xPosition = getX(1);
+				list.addRow(lastSmall, button);
+				lastSmall = null;
+			}
 		}
-		list.addRow(buttons);
+	}
+
+	private void endRow() {
+		if (lastSmall != null) {
+			list.addRow(lastSmall);
+			lastSmall = null;
+		}
 	}
 
 	private int getX(int column) {
 		return width / 2 - BIG_BUTTON_WIDTH / 2 + column * (BUTTON_WIDTH + 10);
 	}
 
-	private GuiButton createButton(GameSettings.Options option, int column) {
+	private GuiButton createButton(GameSettings.Options option) {
 		if (option.getEnumFloat()) {
-			return new GuiOptionSlider(option.returnEnumOrdinal(), getX(column), 0, option);
+			return new GuiOptionSlider(option.returnEnumOrdinal(), 0, 0, option);
 		}
-		return new GuiOptionButton(option.returnEnumOrdinal(), getX(column), 0, option, mc.gameSettings.getKeyBinding(option));
+		return new GuiOptionButton(option.returnEnumOrdinal(), 0, 0, option, mc.gameSettings.getKeyBinding(option));
 	}
 
 	private void close() {
@@ -145,5 +172,10 @@ public class GuiOptionsList extends GuiScreen {
 		list.draw(this, mouseX, mouseY);
 		drawCenteredString(fontRendererObj, StringUtils.removeEnd(I18n.format(title), "..."), width / 2, 12, 0xFFFFFF);
 		super.drawScreen(mouseX, mouseY, partialTicks);
+		GuiButton hovered = list.getButton(mouseX, mouseY);
+		String tooltip = hovered == null ? null : ModernOptionButtons.getTooltip(hovered);
+		if (tooltip != null) {
+			WidgetTooltip.draw(this, tooltip, hovered.yPosition, hovered.height, mouseX, mouseY);
+		}
 	}
 }

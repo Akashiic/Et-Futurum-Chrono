@@ -1,5 +1,10 @@
 package ganymedes01.etfuturum.core.proxy;
 
+import ganymedes01.etfuturum.client.options.AutosaveIndicator;
+import ganymedes01.etfuturum.client.options.ModernOptions;
+import ganymedes01.etfuturum.client.options.ReducedDebugInfo;
+import ganymedes01.etfuturum.client.chat.ChatQueue;
+import ganymedes01.etfuturum.client.gui.toast.NowPlayingToast;
 import ganymedes01.etfuturum.client.ModernBlockTexturesResourcePack;
 import ganymedes01.etfuturum.client.PlayerPushing;
 import ganymedes01.etfuturum.api.OffhandAPI;
@@ -384,7 +389,14 @@ public class ClientProxy extends CommonProxy {
 			MinecraftForge.EVENT_BUS.register(SpectatorModeClient.INSTANCE);
 		}
 
-		if (ConfigFunctions.enableSubtitles) {
+		ModernOptions.load();
+		if (ConfigFunctions.enableModernGuis) {
+			AutosaveIndicator.register();
+			ChatQueue.register();
+			ReducedDebugInfo.register();
+			FMLCommonHandler.instance().bus().register(new NowPlayingToast());
+		}
+		if (ConfigFunctions.enableSubtitles || ConfigFunctions.enableModernGuis) {
 			GuiSubtitles.INSTANCE = new GuiSubtitles(FMLClientHandler.instance().getClient());
 			MinecraftForge.EVENT_BUS.register(GuiSubtitles.INSTANCE);
 			if (ModsList.DASHBOARD.isLoaded()) {
