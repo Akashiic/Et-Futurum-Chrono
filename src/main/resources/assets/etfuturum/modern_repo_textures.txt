@@ -250,8 +250,10 @@ yellow_bed_head_side = yellow_bed_head_east vanilla_shape
 yellow_bed_head_top = yellow_bed_head_up rotate_cw
 
 # Parts of 1.7.10 textures
-# Letters and signs: the accents and the symbols are in other textures of the new version, so the old ones stay
-font/ascii += font/ascii crop=128,48,0,16 at=0,16
+# Letters and signs: the new texture has no accents and leaves out some symbols, so the old ones stay there. ModernFont uses the other two textures
+font/ascii += font/ascii crop=128,48,0,16 at=0,16 + font/ascii crop=16,8,48,80 at=48,80 + font/ascii crop=16,8,112,80 at=112,80 + font/ascii crop=16,8,104,112 at=104,112 + font/ascii crop=80,8,0,120 at=0,120 + font/ascii crop=32,8,88,120 at=88,120
+font/accented = font/accented
+font/nonlatin_european = font/nonlatin_european
 font/ascii_sga = font/ascii_sga
 map/map_icons += map/decorations/player at=0,0 + map/decorations/player_off_map at=16,8
 # The old model has no second layer on the arms and legs, which is the lower half
