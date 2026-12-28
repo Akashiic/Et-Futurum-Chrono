@@ -31,6 +31,9 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.EnumDifficulty;
 import net.minecraft.world.World;
+import net.minecraft.world.biome.BiomeGenBase;
+import net.minecraftforge.common.BiomeDictionary;
+import net.minecraftforge.common.BiomeDictionary.Type;
 
 import java.util.List;
 
@@ -120,7 +123,9 @@ public class EntityPolarBear extends EntityAnimal implements INeutralMob {
 		int y = MathHelper.floor_double(boundingBox.minY);
 		int z = MathHelper.floor_double(posZ);
 		Block ground = worldObj.getBlock(x, y - 1, z);
-		return (ground == Blocks.grass || ground == Blocks.snow || ground == Blocks.ice || ground == Blocks.packed_ice) && worldObj.getFullBlockLightValue(x, y, z) > 8
+		BiomeGenBase biome = worldObj.getBiomeGenForCoords(x, z);
+		boolean onSea = BiomeDictionary.isBiomeOfType(biome, Type.OCEAN) && BiomeDictionary.isBiomeOfType(biome, Type.SNOWY);
+		return ground == (onSea ? Blocks.ice : Blocks.grass) && worldObj.getFullBlockLightValue(x, y, z) > 8
 				&& worldObj.checkNoEntityCollision(boundingBox) && worldObj.getCollidingBoundingBoxes(this, boundingBox).isEmpty() && !worldObj.isAnyLiquid(boundingBox);
 	}
 

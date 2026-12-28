@@ -463,6 +463,10 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("effectparticles.MixinEntityLivingBase");
 		}
 
+		if (ConfigEntities.enableModernSpawnLists) {
+			mixins.add("spawnground.MixinEntityAnimal");
+		}
+
 		mixins.add("headturn.MixinEntityBodyHelper");
 		mixins.add("headturn.MixinEntityLookHelper");
 
