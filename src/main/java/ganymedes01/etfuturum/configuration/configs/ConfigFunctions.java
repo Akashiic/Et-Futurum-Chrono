@@ -179,6 +179,8 @@ public class ConfigFunctions extends ConfigBase {
 	public static boolean enableModernJukebox;
 	public static boolean enableModernCauldrons;
 	public static boolean enableModernPlants;
+	public static boolean enableModernFire;
+	public static int fireSpreadRadiusAroundPlayers;
 	public static boolean enableModernArmor;
 	public static boolean enableModernKnockback;
 	public static boolean enableModernExplosions;
@@ -289,6 +291,8 @@ public class ConfigFunctions extends ConfigBase {
 		enableModernRedstone = getBoolean("enableModernRedstone", catChanges, true, "Redstone works with the blocks of the game like in the newest version: wires give power to all sides they are connected to and connect to jukeboxes and to wires on glass, slabs and similar blocks, power goes through shulker boxes, slime blocks, targets and mangrove roots but not through copper bulbs, copper grates and observers, comparators measure cakes, and burned out redstone torches light up again after 8 seconds. Should be the same on the server and the clients.");
 		enableModernJukebox = getBoolean("enableModernJukebox", catChanges, true, "Jukeboxes work like in the newest version: hoppers put records in and take them out, they give power while the music plays (if enableModernRedstone is on), comparators get the right signal from every record, notes come out of them, and a small chest on top is a playlist whose records are played one after the other.");
 		enableModernCauldrons = getBoolean("enableModernCauldrons", catChanges, true, "Cauldrons work like in the newest version: buckets take the water, the lava and the powder snow back out and replace what is inside, bottles of water fill them, powder snow gathers in them when it snows, and washing a banner only takes its last pattern off.");
+		enableModernFire = getBoolean("enableModernFire", catChanges, true, "Fire burns like in the newest version: rain needs some time to put it out, it waits while no player is around, blocks with water in them don't burn, and lava sets the same plants on fire.");
+		fireSpreadRadiusAroundPlayers = getInt("fireSpreadRadiusAroundPlayers", catChanges, 128, -1, 10000, "Needs enableModernFire. Fire only burns and spreads if a player is at most this many blocks away. -1 means everywhere.");
 		enableModernPlants = getBoolean("enableModernPlants", catChanges, true, "Plants grow like in the newest version: crops, stems, bamboo and sweet berries also grow at night if they see the sky, crops need light to stay, mushrooms stay in any light, cactuses grow flowers, leaves stay up to six blocks away from logs instead of four, grass and mycelium die under water, bone meal makes tall grass, and giant spruces make podzol and giant jungle trees get vines when they grow from saplings.");
 		enableModernArmor = getBoolean("enableModernArmor", catChanges, true, "Armor works like in the newest version: strong hits go through a part of it, diamond and netherite armor have toughness against that, and Protection and similar enchantments always take the same part of the damage. Armor of other mods with rules of its own, or with more than 20 armor points in total, keeps the old rules.");
 		enableModernKnockback = getBoolean("enableModernKnockback", catChanges, true, "Knockback resistance makes knockback weaker instead of sometimes stopping it, netherite armor has some of it, and hits do not throw someone in the air higher. Sprinting and the knockback enchantment push like another hit, a bit less far than before.");
