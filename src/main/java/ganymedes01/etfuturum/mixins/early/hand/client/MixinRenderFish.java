@@ -13,7 +13,7 @@ import net.minecraft.util.Vec3;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
-@Mixin(RenderFish.class)
+@Mixin(value = RenderFish.class, priority = 1100) // After Angelica, which replaces this method for random mob textures
 public class MixinRenderFish {
 
 	/**
