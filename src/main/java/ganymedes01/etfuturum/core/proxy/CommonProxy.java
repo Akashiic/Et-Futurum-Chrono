@@ -42,6 +42,7 @@ import ganymedes01.etfuturum.configuration.configs.ConfigMechanics;
 import ganymedes01.etfuturum.configuration.configs.ConfigMixins;
 import ganymedes01.etfuturum.configuration.configs.ConfigTweaks;
 import ganymedes01.etfuturum.configuration.configs.ConfigWorld;
+import ganymedes01.etfuturum.core.handlers.EquipmentShearingHandler;
 import ganymedes01.etfuturum.core.handlers.MagmaSpawnHandler;
 import ganymedes01.etfuturum.core.handlers.AnimalVariantEvents;
 import ganymedes01.etfuturum.core.handlers.DragonFireballHandler;
@@ -368,6 +369,9 @@ public class CommonProxy implements IGuiHandler {
 
 		if (ConfigFunctions.enableModernLeads) {
 			MinecraftForge.EVENT_BUS.register(LeashEventHandler.INSTANCE);
+		}
+		if (ConfigFunctions.enableEquipmentShearing) {
+			MinecraftForge.EVENT_BUS.register(EquipmentShearingHandler.INSTANCE);
 		}
 		if (ConfigFunctions.enableModernGameRules) {
 			MinecraftForge.EVENT_BUS.register(GameRuleEventHandler.INSTANCE);
