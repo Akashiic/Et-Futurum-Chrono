@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.entities;
 
+import ganymedes01.etfuturum.combat.ExtraKnockback;
 import ganymedes01.etfuturum.entities.ai.EntityAIMeleeAttack;
 import ganymedes01.etfuturum.entities.ai.LeafBreakingPathNavigator;
 import ganymedes01.etfuturum.lib.Reference;
@@ -43,7 +44,7 @@ public class EntityRavager extends EntityRaider implements IBlockedByShield, IHe
 
 	private static final double SPEED = 0.3D;
 	private static final double ATTACK_SPEED = 0.35D;
-	private static final double ATTACK_KNOCKBACK = 0.75D;
+	private static final float ATTACK_KNOCKBACK = 0.75F;
 	private static final double ROAR_RANGE = 4;
 	private static final float ROAR_DAMAGE = 6;
 	private static final double ROAR_KNOCKBACK = 4;
@@ -232,9 +233,7 @@ public class EntityRavager extends EntityRaider implements IBlockedByShield, IHe
 		if (target instanceof EntityPlayer player && player.isBlocking()) {
 			onBlocked(player);
 		} else if (target instanceof EntityLivingBase living) {
-			double strength = ATTACK_KNOCKBACK * (1 - living.getEntityAttribute(SharedMonsterAttributes.knockbackResistance).getAttributeValue());
-			float yaw = rotationYaw * (float) Math.PI / 180F;
-			target.addVelocity(-MathHelper.sin(yaw) * strength, 0.1D, MathHelper.cos(yaw) * strength);
+			ExtraKnockback.push(this, living, ATTACK_KNOCKBACK);
 			target.velocityChanged = true;
 		}
 		return true;
