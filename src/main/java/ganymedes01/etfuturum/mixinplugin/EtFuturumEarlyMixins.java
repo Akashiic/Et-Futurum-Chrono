@@ -207,6 +207,7 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 				mixins.add("backlytra.client.MixinAbstractClientPlayer");
 				mixins.add("backlytra.client.MixinEntityPlayerSP");
 				mixins.add("backlytra.client.MixinRenderPlayer");
+				mixins.add("backlytra.client.MixinRenderBiped");
 				mixins.add("backlytra.client.MixinModelBiped");
 				mixins.add("backlytra.client.MixinEntityRenderer");
 			}

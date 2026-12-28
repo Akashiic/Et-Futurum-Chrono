@@ -1,6 +1,5 @@
 package ganymedes01.etfuturum.mixins.early.backlytra.client;
 
-import ganymedes01.etfuturum.client.renderer.entity.elytra.LayerBetterElytra;
 import ganymedes01.etfuturum.elytra.IElytraPlayer;
 import net.minecraft.client.model.ModelBiped;
 import net.minecraft.client.model.ModelRenderer;
@@ -65,11 +64,5 @@ public class MixinModelBiped {
 			this.bipedRightLeg.rotateAngleZ = 0.0F;
 			this.bipedLeftLeg.rotateAngleZ = 0.0F;
 		}
-	}
-
-	@Inject(method = "setRotationAngles", at = @At("RETURN"))
-	private void hookVars(float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch, float scaleFactor, Entity entityIn, CallbackInfo ci) {
-		LayerBetterElytra.netHeadYaw = netHeadYaw;
-		LayerBetterElytra.headPitch = headPitch;
 	}
 }

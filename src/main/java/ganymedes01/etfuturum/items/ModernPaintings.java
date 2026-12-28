@@ -140,6 +140,17 @@ public final class ModernPaintings {
 	public static List<ItemStack> createItems() {
 		List<EnumArt> arts = new ArrayList<>(NAMES.keySet());
 		arts.removeAll(NOT_PLACEABLE);
+		return createItems(arts);
+	}
+
+	/**
+	 * The paintings that are never chosen at random, for the tab of the operators.
+	 */
+	public static List<ItemStack> createOperatorItems() {
+		return createItems(new ArrayList<>(NOT_PLACEABLE));
+	}
+
+	private static List<ItemStack> createItems(List<EnumArt> arts) {
 		arts.sort(Comparator.comparingInt(ModernPaintings::getArea).thenComparingInt(art -> art.sizeX).thenComparing(NAMES::get));
 		List<ItemStack> items = new ArrayList<>();
 		for (EnumArt art : arts) {
