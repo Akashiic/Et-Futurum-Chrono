@@ -178,7 +178,8 @@ public abstract class MixinEntitySlime extends EntityLiving {
 				isJumping = true;
 			}
 		}
-		boolean isMoving = (isSwimming || ridingEntity == null) && (!onGround || etfuturum$jump(isHurried, isSwimming));
+		//On land it only thinks of moving in every other tick
+		boolean isMoving = (isSwimming || ridingEntity == null && ticksExisted % 2 == 0) && (!onGround || etfuturum$jump(isHurried, isSwimming));
 		setAIMoveSpeed(isMoving ? (float) getEntityAttribute(SharedMonsterAttributes.movementSpeed).getAttributeValue() * (isSwimming ? 1.2F : 1) : 0);
 	}
 

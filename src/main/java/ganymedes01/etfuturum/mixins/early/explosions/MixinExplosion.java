@@ -1,11 +1,14 @@
 package ganymedes01.etfuturum.mixins.early.explosions;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import ganymedes01.etfuturum.entities.ExplosionRules;
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.item.EntityTNTPrimed;
+import net.minecraft.entity.projectile.EntityFireball;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.Vec3;
@@ -25,6 +28,9 @@ import java.util.Map;
  */
 @Mixin(Explosion.class)
 public class MixinExplosion {
+
+	@Shadow
+	public Entity exploder;
 
 	@Shadow
 	public float explosionSize;
@@ -52,6 +58,12 @@ public class MixinExplosion {
 		double distance = original.call(entity, x, y + (entity instanceof EntityTNTPrimed ? entity.yOffset : 0), z);
 		etfuturum$distance = distance / explosionSize;
 		return distance;
+	}
+
+	/** So that the ghast or wither that has shot them, or who has sent them back, gets the blame. */
+	@ModifyReturnValue(method = "getExplosivePlacedBy", at = @At("RETURN"))
+	private EntityLivingBase etfuturum$blameShooter(EntityLivingBase source) {
+		return source == null && exploder instanceof EntityFireball fireball ? fireball.shootingEntity : source;
 	}
 
 	/** Other TNT is pushed from its bottom, and everything else from its eyes. */

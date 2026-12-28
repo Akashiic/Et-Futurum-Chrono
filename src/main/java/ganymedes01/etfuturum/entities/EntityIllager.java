@@ -1,10 +1,10 @@
 package ganymedes01.etfuturum.entities;
 
 import ganymedes01.etfuturum.configuration.configs.ConfigEntities;
+import ganymedes01.etfuturum.entities.ai.EntityAIStroll;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.ai.EntityAIAvoidEntity;
-import net.minecraft.entity.ai.EntityAIWander;
 import net.minecraft.entity.ai.EntityAIWatchClosest;
 import net.minecraft.entity.passive.EntityVillager;
 import net.minecraft.entity.player.EntityPlayer;
@@ -48,7 +48,7 @@ public abstract class EntityIllager extends EntityRaider {
 	 * Adds the tasks for when it has nothing to do.
 	 */
 	protected final void addIdleTasks(float playerRange, float mobRange) {
-		tasks.addTask(8, new EntityAIWander(this, WANDER_SPEED));
+		tasks.addTask(8, new EntityAIStroll(this, WANDER_SPEED));
 		tasks.addTask(9, new EntityAIWatchClosest(this, EntityPlayer.class, playerRange, 1));
 		tasks.addTask(10, new EntityAIWatchClosest(this, EntityLiving.class, mobRange));
 	}

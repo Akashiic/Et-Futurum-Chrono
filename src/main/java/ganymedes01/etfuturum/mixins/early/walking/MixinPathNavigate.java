@@ -69,6 +69,17 @@ public abstract class MixinPathNavigate {
 	@Shadow
 	public abstract PathEntity getPathToXYZ(double x, double y, double z);
 
+	@Shadow
+	protected abstract boolean isInLiquid();
+
+	/**
+	 * What can't swim walks on the ground below the water. Something that rides leads what it sits on.
+	 */
+	@ModifyReturnValue(method = "canNavigate", at = @At("RETURN"))
+	private boolean walkBelowWater(boolean canNavigate) {
+		return canNavigate || WalkingPathFinder.isUsedBy(theEntity) && (isInLiquid() || theEntity.isRiding());
+	}
+
 	@ModifyReturnValue(method = "getPathSearchRange", at = @At("RETURN"))
 	private float seeAtLeastAsFarAsNewerVersions(float range) {
 		return WalkingPathFinder.isUsedBy(theEntity) ? Math.max(range, WalkingPathFinder.getMinRange(theEntity)) : range;

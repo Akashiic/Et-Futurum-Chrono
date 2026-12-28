@@ -1,7 +1,7 @@
 package ganymedes01.etfuturum.entities.ai;
 
 import ganymedes01.etfuturum.compat.CompatBelowCore;
-import net.minecraft.block.material.Material;
+import ganymedes01.etfuturum.entities.ai.walking.WalkingPathFinder;
 import net.minecraft.entity.EntityCreature;
 import net.minecraft.util.MathHelper;
 import net.minecraft.util.Vec3;
@@ -26,18 +26,18 @@ public final class AirPositions {
 	 * @return A position a few blocks above something, or null
 	 */
 	public static Vec3 findAboveGround(EntityCreature mob, int range, int height, int minHover, int maxHover, double x, double z, double maxAngle, boolean isLow) {
-		return find(mob, range, height, 0, x, z, maxAngle, minHover, maxHover, isLow, false);
+		return find(mob, range, height, 0, x, z, maxAngle, minHover, maxHover, isLow);
 	}
 
 	/**
 	 * @param offset How much higher than the mob it should be
 	 * @return A position in the air, or null
 	 */
-	public static Vec3 findAnywhere(EntityCreature mob, int range, int height, int offset, double x, double z, double maxAngle, boolean allowWater) {
-		return find(mob, range, height, offset, x, z, maxAngle, 0, 0, false, allowWater);
+	public static Vec3 findAnywhere(EntityCreature mob, int range, int height, int offset, double x, double z, double maxAngle) {
+		return find(mob, range, height, offset, x, z, maxAngle, 0, 0, false);
 	}
 
-	private static Vec3 find(EntityCreature mob, int range, int height, int offset, double x, double z, double maxAngle, int minHover, int maxHover, boolean isLow, boolean allowWater) {
+	private static Vec3 find(EntityCreature mob, int range, int height, int offset, double x, double z, double maxAngle, int minHover, int maxHover, boolean isLow) {
 		World world = mob.worldObj;
 		Random random = mob.getRNG();
 		Vec3 best = null;
@@ -50,9 +50,9 @@ public final class AirPositions {
 			if (Math.abs(offsetX) > range || Math.abs(offsetZ) > range) {
 				continue;
 			}
-			int blockX = MathHelper.floor_double(mob.posX + offsetX);
+			int blockX = MathHelper.floor_double(mob.posX + Math.floor(offsetX));
 			int blockY = MathHelper.floor_double(mob.boundingBox.minY) + random.nextInt(2 * height + 1) - height + offset;
-			int blockZ = MathHelper.floor_double(mob.posZ + offsetZ);
+			int blockZ = MathHelper.floor_double(mob.posZ + Math.floor(offsetZ));
 			if (blockY <= CompatBelowCore.getMinY(world) || blockY >= world.getHeight() || !world.blockExists(blockX, blockY, blockZ) || !mob.isWithinHomeDistance(blockX, blockY, blockZ)) {
 				continue;
 			}
@@ -67,8 +67,7 @@ public final class AirPositions {
 					blockY++;
 				}
 			}
-			Material material = world.getBlock(blockX, blockY, blockZ).getMaterial();
-			if (material == Material.lava || material == Material.fire || material == Material.water && !allowWater) {
+			if (!WalkingPathFinder.isPleasant(mob, blockX, blockY, blockZ)) {
 				continue;
 			}
 			float weight = mob.getBlockPathWeight(blockX, blockY, blockZ);

@@ -7,6 +7,7 @@ import ganymedes01.etfuturum.blocks.BlockPowderSnow;
 import ganymedes01.etfuturum.entities.ai.EntityAIFollowAdult;
 import ganymedes01.etfuturum.entities.ai.EntityAIIdleWalk;
 import ganymedes01.etfuturum.entities.ai.EntityAITemptWith;
+import ganymedes01.etfuturum.entities.ai.walking.RandomPlaces;
 import ganymedes01.etfuturum.lib.Reference;
 import ganymedes01.etfuturum.spectator.SpectatorMode;
 import ganymedes01.etfuturum.vibration.VibrationEvent;
@@ -22,7 +23,6 @@ import net.minecraft.entity.ai.EntityAILookIdle;
 import net.minecraft.entity.ai.EntityAIMate;
 import net.minecraft.entity.ai.EntityAISwimming;
 import net.minecraft.entity.ai.EntityAIWatchClosest;
-import net.minecraft.entity.ai.RandomPositionGenerator;
 import net.minecraft.entity.passive.EntityAnimal;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
@@ -455,7 +455,7 @@ public class EntityArmadillo extends EntityAnimal implements IHeadTurnLimit {
 		}
 
 		private boolean move() {
-			Vec3 target = RandomPositionGenerator.findRandomTarget(EntityArmadillo.this, 5, 4);
+			Vec3 target = RandomPlaces.onLand(EntityArmadillo.this, 5, 4);
 			return target != null && getNavigator().tryMoveToXYZ(target.xCoord, target.yCoord, target.zCoord, 2);
 		}
 

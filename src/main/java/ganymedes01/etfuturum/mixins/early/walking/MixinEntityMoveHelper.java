@@ -3,9 +3,6 @@ package ganymedes01.etfuturum.mixins.early.walking;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import ganymedes01.etfuturum.entities.ai.walking.WalkingPathFinder;
-import net.minecraft.block.Block;
-import net.minecraft.block.BlockDoor;
-import net.minecraft.block.BlockFence;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.EntityMoveHelper;
@@ -66,7 +63,7 @@ public abstract class MixinEntityMoveHelper {
 			float yaw = (float) (Math.atan2(z, x) * 180 / Math.PI) - 90;
 			entity.rotationYaw = limitAngle(entity.rotationYaw, yaw, ETFU$MAX_TURN);
 			entity.setAIMoveSpeed(etfu$getSpeed());
-			if (y > entity.stepHeight && x * x + z * z < Math.max(1, entity.width) || etfu$isInBlock()) {
+			if (y > entity.stepHeight && x * x + z * z < Math.max(1, entity.width) || WalkingPathFinder.isInBlock(entity)) {
 				entity.getJumpHelper().setJumping();
 				etfu$isJumping = true;
 			}
@@ -76,15 +73,5 @@ public abstract class MixinEntityMoveHelper {
 	@Unique
 	private float etfu$getSpeed() {
 		return (float) (speed * entity.getEntityAttribute(SharedMonsterAttributes.movementSpeed).getAttributeValue());
-	}
-
-	@Unique
-	private boolean etfu$isInBlock() {
-		int x = MathHelper.floor_double(entity.posX);
-		int y = MathHelper.floor_double(entity.boundingBox.minY);
-		int z = MathHelper.floor_double(entity.posZ);
-		Block block = entity.worldObj.getBlock(x, y, z);
-		double top = WalkingPathFinder.getTop(entity.worldObj, block, x, y, z);
-		return top > 0 && entity.boundingBox.minY < y + top && !(block instanceof BlockDoor) && !(block instanceof BlockFence);
 	}
 }

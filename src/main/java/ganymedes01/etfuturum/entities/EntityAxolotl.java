@@ -102,7 +102,7 @@ public class EntityAxolotl extends EntityAnimal implements IBucketable {
 		tasks.addTask(3, new EntityAITemptWith(this, SWIM_SPEED, this::isBreedingItem));
 		tasks.addTask(3, new EntityAIFollowAdult(this, CHASE_SPEED));
 		tasks.addTask(4, new FindWaterTask());
-		tasks.addTask(5, new EntityAISwim(this, SWIM_SPEED));
+		tasks.addTask(5, new EntityAISwim(this, SWIM_SPEED).limit());
 		tasks.addTask(5, new EntityAIIdleWalk(this, LAND_SPEED, 1, 0, 0, EntityPlayer.class, 0) {
 			@Override
 			public boolean shouldExecute() {
@@ -648,6 +648,11 @@ public class EntityAxolotl extends EntityAnimal implements IBucketable {
 
 		private FightTask() {
 			super(EntityAxolotl.this, CHASE_SPEED);
+		}
+
+		@Override
+		protected int getCheckInterval() {
+			return 5;
 		}
 
 		@Override

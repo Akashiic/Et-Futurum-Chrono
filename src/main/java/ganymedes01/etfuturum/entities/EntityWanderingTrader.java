@@ -61,14 +61,19 @@ public class EntityWanderingTrader extends EntityCreature implements IMerchant, 
 		tasks.addTask(0, new DrinkTask(new ItemStack(Items.milk_bucket), "drink_milk", "reappeared", () -> worldObj.isDaytime() && isInvisible()));
 		tasks.addTask(1, new TradeTask());
 		addFear(EntityZombie.class, 8);
-		if (ConfigEntities.hasRaiders) {
-			tasks.addTask(1, new EntityAICustomAvoidEntity(this, EntityRaider.class, 15, FLEE_SPEED, FLEE_SPEED, raider -> {
-				float range = ((EntityRaider) raider).getFearRange();
-				return getDistanceSqToEntity(raider) < range * range;
-			}));
-		}
+		//Not from ravagers, and vindicators have to come closer than to villagers
 		if (ConfigEntities.enableEvokers) {
+			addFear(EntityEvoker.class, 12);
 			addFear(EntityVex.class, 8);
+		}
+		if (ConfigEntities.enableVindicators) {
+			addFear(EntityVindicator.class, 8);
+		}
+		if (ConfigEntities.enablePillagers) {
+			addFear(EntityPillager.class, 15);
+		}
+		if (ConfigEntities.enableIllusioners) {
+			addFear(EntityIllusioner.class, 12);
 		}
 		if (ConfigEntities.enableHoglins) {
 			addFear(EntityZoglin.class, 10);

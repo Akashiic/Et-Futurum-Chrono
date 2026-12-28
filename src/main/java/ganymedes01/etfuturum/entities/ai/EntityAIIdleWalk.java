@@ -1,9 +1,9 @@
 package ganymedes01.etfuturum.entities.ai;
 
+import ganymedes01.etfuturum.entities.ai.walking.RandomPlaces;
 import net.minecraft.entity.EntityCreature;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.ai.EntityAIBase;
-import net.minecraft.entity.ai.RandomPositionGenerator;
 import net.minecraft.util.Vec3;
 
 import java.util.List;
@@ -27,6 +27,7 @@ public class EntityAIIdleWalk extends EntityAIBase {
 	private final int restWeight;
 	private final Class<? extends EntityLivingBase> visitedType;
 	private final double visitRange;
+	private final WalkLimit limit;
 	private int restTime;
 	private EntityLivingBase visited;
 
@@ -41,6 +42,14 @@ public class EntityAIIdleWalk extends EntityAIBase {
 	 * @param visitedType Whom it goes to, those that it also looks at
 	 */
 	public EntityAIIdleWalk(EntityCreature entity, double speed, int walkWeight, int visitWeight, int restWeight, Class<? extends EntityLivingBase> visitedType, double visitRange) {
+		this(entity, speed, walkWeight, visitWeight, restWeight, visitedType, visitRange, new WalkLimit());
+	}
+
+	/**
+	 * @param limit How long it walks at most
+	 */
+	public EntityAIIdleWalk(EntityCreature entity, double speed, int walkWeight, int visitWeight, int restWeight, Class<? extends EntityLivingBase> visitedType, double visitRange,
+			WalkLimit limit) {
 		this.entity = entity;
 		this.speed = speed;
 		this.walkWeight = walkWeight;
@@ -48,6 +57,7 @@ public class EntityAIIdleWalk extends EntityAIBase {
 		this.restWeight = restWeight;
 		this.visitedType = visitedType;
 		this.visitRange = visitRange;
+		this.limit = limit;
 		setMutexBits(1);
 	}
 
@@ -58,9 +68,10 @@ public class EntityAIIdleWalk extends EntityAIBase {
 		}
 		restTime = 0;
 		visited = null;
+		limit.start(entity);
 		int choice = entity.getRNG().nextInt(walkWeight + visitWeight + restWeight);
 		if (choice < walkWeight) {
-			Vec3 target = RandomPositionGenerator.findRandomTarget(entity, RANGE, HEIGHT);
+			Vec3 target = RandomPlaces.onLand(entity, RANGE, HEIGHT);
 			return target != null && entity.getNavigator().tryMoveToXYZ(target.xCoord, target.yCoord, target.zCoord, speed);
 		}
 		if (choice < walkWeight + visitWeight) {
@@ -95,7 +106,7 @@ public class EntityAIIdleWalk extends EntityAIBase {
 		if (restTime > 0) {
 			return --restTime > 0;
 		}
-		return !entity.getNavigator().noPath() && (visited == null || entity.getDistanceSqToEntity(visited) > VISIT_DISTANCE * VISIT_DISTANCE);
+		return limit.isWalking(entity) && (visited == null || entity.getDistanceSqToEntity(visited) > VISIT_DISTANCE * VISIT_DISTANCE);
 	}
 
 	@Override
@@ -108,6 +119,6 @@ public class EntityAIIdleWalk extends EntityAIBase {
 	@Override
 	public void resetTask() {
 		visited = null;
-		entity.getNavigator().clearPathEntity();
+		limit.stop(entity);
 	}
 }

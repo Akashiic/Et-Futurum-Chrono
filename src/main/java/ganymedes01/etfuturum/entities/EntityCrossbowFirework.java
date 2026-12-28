@@ -56,7 +56,7 @@ public class EntityCrossbowFirework extends EntityFireworkRocket {
 	public void onUpdate() {
 		boolean wasDead = isDead;
 		if (!worldObj.isRemote && !wasDead) {
-			List<Entity> hit = Utils.getEntitiesInPath(this, 0.3D, entity -> entity != shooter);
+			List<Entity> hit = Utils.getEntitiesInPath(this, entity -> entity != shooter);
 			if (!hit.isEmpty()) {
 				Entity target = hit.get(0);
 				setPosition(target.posX, target.boundingBox.minY + target.height / 2, target.posZ);

@@ -33,7 +33,7 @@ public class EntityAIFlyAround extends EntityAIBase {
 	protected Vec3 findTarget() {
 		Vec3 look = mob.getLook(1);
 		Vec3 position = AirPositions.findAboveGround(mob, RANGE, 7, 1, 3, look.xCoord, look.zCoord, Math.PI / 2, false);
-		return position != null ? position : AirPositions.findAnywhere(mob, RANGE, 4, -2, look.xCoord, look.zCoord, Math.PI / 2, true);
+		return position != null ? position : AirPositions.findAnywhere(mob, RANGE, 4, -2, look.xCoord, look.zCoord, Math.PI / 2);
 	}
 
 	@Override

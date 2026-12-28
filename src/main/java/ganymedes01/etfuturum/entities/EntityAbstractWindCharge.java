@@ -145,7 +145,7 @@ public abstract class EntityAbstractWindCharge extends Entity implements IProjec
 		MovingObjectPosition hit = worldObj.func_147447_a/*rayTraceBlocks*/(start, end, false, true, false);
 		if (!worldObj.isRemote) {
 			updateLeftOwner();
-			List<Entity> targets = Utils.getEntitiesInPath(this, MathHelper.clamp_float((ticksExisted - 2) / 20F, 0, 0.3F), this::canHit);
+			List<Entity> targets = Utils.getEntitiesInPath(this, this::canHit);
 			if (!targets.isEmpty()) {
 				hitEntity(targets.get(0));
 				return;

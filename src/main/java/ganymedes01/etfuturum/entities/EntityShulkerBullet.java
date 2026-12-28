@@ -246,7 +246,7 @@ public class EntityShulkerBullet extends Entity {
 	}
 
 	private boolean hitSomething() {
-		List<Entity> targets = Utils.getEntitiesInPath(this, MathHelper.clamp_float((ticksExisted - 2) / 20F, 0, 0.3F), this::canHit);
+		List<Entity> targets = Utils.getEntitiesInPath(this, this::canHit);
 		if (!targets.isEmpty()) {
 			VibrationManager.emit(VibrationEvent.PROJECTILE_LAND, this);
 			hitEntity(targets.get(0));

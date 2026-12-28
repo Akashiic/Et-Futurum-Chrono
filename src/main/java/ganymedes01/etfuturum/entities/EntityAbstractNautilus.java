@@ -133,7 +133,7 @@ public abstract class EntityAbstractNautilus extends EntityAnimal implements IEn
 			}
 		});
 		tasks.addTask(3, new ChargeTask());
-		tasks.addTask(6, new EntityAISwim(this, 1));
+		tasks.addTask(6, new EntityAISwim(this, 1).limit());
 		tasks.addTask(7, new EntityAIWatchClosest(this, EntityPlayer.class, 6));
 		tasks.addTask(7, new EntityAILookIdle(this));
 	}

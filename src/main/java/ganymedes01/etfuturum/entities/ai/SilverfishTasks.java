@@ -8,7 +8,6 @@ import net.minecraft.entity.ai.EntityAIAttackOnCollide;
 import net.minecraft.entity.ai.EntityAIHurtByTarget;
 import net.minecraft.entity.ai.EntityAINearestAttackableTarget;
 import net.minecraft.entity.ai.EntityAISwimming;
-import net.minecraft.entity.ai.EntityAIWander;
 import net.minecraft.entity.monster.EntitySilverfish;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
@@ -95,7 +94,7 @@ public final class SilverfishTasks {
 	/**
 	 * Walks around, and sometimes goes into a block next to it.
 	 */
-	private static class HideInStone extends EntityAIWander {
+	private static class HideInStone extends EntityAIStroll {
 
 		private static final int CHANCE = 3;
 
@@ -106,7 +105,7 @@ public final class SilverfishTasks {
 		private int z;
 
 		private HideInStone(EntitySilverfish silverfish) {
-			super(silverfish, 1);
+			super(silverfish, 1, false, 10);
 			this.silverfish = silverfish;
 		}
 

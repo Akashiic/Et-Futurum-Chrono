@@ -100,14 +100,15 @@ public abstract class MixinEntityGhast extends EntityFlying {
 	}
 
 	/**
-	 * Fireballs get a random spread when they are created, but ghasts aim exactly.
+	 * Fireballs get a random spread when they are created, but ghasts aim exactly,
+	 * and from where the fireball is, some blocks in front of them.
 	 */
 	@WrapOperation(method = "updateEntityActionState", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/World;spawnEntityInWorld(Lnet/minecraft/entity/Entity;)Z"))
 	private boolean aim(World world, Entity entity, Operation<Boolean> original) {
 		if (entity instanceof EntityFireball fireball && targetedEntity != null && etfuturum$isModern()) {
-			double x = targetedEntity.posX - posX;
-			double y = targetedEntity.boundingBox.minY + targetedEntity.height / 2 - (posY + height / 2);
-			double z = targetedEntity.posZ - posZ;
+			double x = targetedEntity.posX - entity.posX;
+			double y = targetedEntity.boundingBox.minY + targetedEntity.height / 2 - entity.posY;
+			double z = targetedEntity.posZ - entity.posZ;
 			double scale = etfuturum$FIREBALL_ACCELERATION / Math.max(1.0E-4D, Math.sqrt(x * x + y * y + z * z));
 			fireball.accelerationX = x * scale;
 			fireball.accelerationY = y * scale;

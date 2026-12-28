@@ -9,6 +9,7 @@ import ganymedes01.etfuturum.entities.ai.AquaticPathNavigator;
 import ganymedes01.etfuturum.entities.ai.EntityAIFlyAround;
 import ganymedes01.etfuturum.entities.ai.FlyMoveHelper;
 import ganymedes01.etfuturum.entities.ai.SlowMotion;
+import ganymedes01.etfuturum.entities.ai.walking.RandomPlaces;
 import ganymedes01.etfuturum.entities.attributes.EtFuturumEntityAttributes;
 import ganymedes01.etfuturum.lib.Reference;
 import net.minecraft.block.Block;
@@ -24,7 +25,6 @@ import net.minecraft.entity.ai.EntityAIBase;
 import net.minecraft.entity.ai.EntityAIPanic;
 import net.minecraft.entity.ai.EntityAISwimming;
 import net.minecraft.entity.ai.EntityAIWatchClosest;
-import net.minecraft.entity.ai.RandomPositionGenerator;
 import net.minecraft.entity.boss.EntityDragon;
 import net.minecraft.entity.boss.EntityWither;
 import net.minecraft.entity.monster.EntityBlaze;
@@ -283,6 +283,7 @@ public class EntityParrot extends EntityTameable implements INoGravityEntity {
 	public void moveEntityWithHeading(float strafe, float forward) {
 		if (worldObj.isRemote ? !isFlying() : !noGravity || isInWater() || handleLavaMovement()) {
 			super.moveEntityWithHeading(strafe, forward);
+			slowMotion.remember(this);
 			return;
 		}
 		if (worldObj.isRemote) {
@@ -643,7 +644,7 @@ public class EntityParrot extends EntityTameable implements INoGravityEntity {
 
 		@Override
 		protected Vec3 findTarget() {
-			Vec3 position = isInWater() ? RandomPositionGenerator.findRandomTarget(mob, SHORE_RANGE, SHORE_RANGE) : null;
+			Vec3 position = isInWater() ? RandomPlaces.onLand(mob, SHORE_RANGE, SHORE_RANGE) : null;
 			if (rand.nextFloat() >= NO_TREE_CHANCE) {
 				position = findTree();
 			}

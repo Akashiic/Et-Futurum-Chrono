@@ -4,6 +4,8 @@ import cpw.mods.fml.common.network.NetworkRegistry;
 import ganymedes01.etfuturum.EtFuturum;
 import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.core.utils.helpers.BlockPos;
+import ganymedes01.etfuturum.entities.ai.WalkLimit;
+import ganymedes01.etfuturum.entities.ai.walking.RandomPlaces;
 import ganymedes01.etfuturum.lib.Reference;
 import ganymedes01.etfuturum.network.SonicBoomMessage;
 import ganymedes01.etfuturum.potion.ModPotions;
@@ -19,7 +21,6 @@ import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.EntityAISwimming;
-import net.minecraft.entity.ai.RandomPositionGenerator;
 import net.minecraft.entity.monster.EntityMob;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
@@ -131,6 +132,7 @@ public class EntityWarden extends EntityMob implements VibrationListener {
 	private int sonicBoomCooldown;
 	private int sonicBoomTime;
 	private int idleTime;
+	private final WalkLimit walkLimit = new WalkLimit();
 	private int pathDelay;
 	private EntityLivingBase roarTarget;
 	private BlockPos disturbance;
@@ -673,13 +675,14 @@ public class EntityWarden extends EntityMob implements VibrationListener {
 		}
 		if (idleTime > 0) {
 			idleTime--;
-		} else if (getNavigator().noPath()) {
-			Vec3 target = rand.nextInt(3) == 0 ? null : RandomPositionGenerator.findRandomTarget(this, 10, 7);
+		} else if (!walkLimit.isWalking(this)) {
+			walkLimit.stop(this);
+			Vec3 target = rand.nextInt(3) == 0 ? null : RandomPlaces.onLand(this, 10, 7);
 			if (target == null) {
 				idleTime = 30 + rand.nextInt(31);
 			} else {
 				getNavigator().tryMoveToXYZ(target.xCoord, target.yCoord, target.zCoord, IDLE_SPEED);
-				idleTime = 10;
+				walkLimit.start(this);
 			}
 		}
 	}

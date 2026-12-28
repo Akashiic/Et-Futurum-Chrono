@@ -17,6 +17,7 @@ import ganymedes01.etfuturum.entities.ai.EntityAICustomNearestAttackableTarget;
 import ganymedes01.etfuturum.entities.ai.EntityAIFleeSunExtended;
 import ganymedes01.etfuturum.entities.ai.ExtendedEntityLookHelper;
 import ganymedes01.etfuturum.entities.ai.TargetPredicate;
+import ganymedes01.etfuturum.entities.ai.walking.RandomPlaces;
 import ganymedes01.etfuturum.entities.villager.VillagePlaces;
 import ganymedes01.etfuturum.lib.Reference;
 import ganymedes01.etfuturum.spectator.SpectatorMode;
@@ -44,7 +45,6 @@ import net.minecraft.entity.ai.EntityAISwimming;
 import net.minecraft.entity.ai.EntityAIWander;
 import net.minecraft.entity.ai.EntityAIWatchClosest;
 import net.minecraft.entity.ai.EntityMoveHelper;
-import net.minecraft.entity.ai.RandomPositionGenerator;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.item.EntityXPOrb;
 import net.minecraft.entity.monster.EntityMob;
@@ -1065,7 +1065,7 @@ public class EntityFox extends EntityAnimal {
             wantedPos = null;
             int best = Integer.MAX_VALUE;
             for (int i = 0; i < 10; i++) {
-                Vec3 pos = RandomPositionGenerator.findRandomTarget(EntityFox.this, 15, 7);
+                Vec3 pos = RandomPlaces.onLand(EntityFox.this, 15, 7);
                 if (pos != null) {
                     int found = getVillageDistance(places, pos.xCoord, pos.yCoord, pos.zCoord);
                     if (found < best) {

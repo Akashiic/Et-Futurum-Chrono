@@ -121,8 +121,8 @@ public class EntityEvoker extends EntitySpellcasterIllager {
 		}
 
 		@Override
-		public boolean shouldExecute() {
-			return super.shouldExecute() && rand.nextInt(MAX_VEXES) + 1 > worldObj.getEntitiesWithinAABB(EntityVex.class, boundingBox.expand(RANGE, RANGE, RANGE)).size();
+		protected boolean canCast() {
+			return super.canCast() && rand.nextInt(MAX_VEXES) + 1 > worldObj.getEntitiesWithinAABB(EntityVex.class, boundingBox.expand(RANGE, RANGE, RANGE)).size();
 		}
 
 		@Override
@@ -218,7 +218,7 @@ public class EntityEvoker extends EntitySpellcasterIllager {
 
 		@Override
 		@SuppressWarnings("unchecked")
-		public boolean shouldExecute() {
+		protected boolean canCast() {
 			if (getAttackTarget() != null || !isReady() || ticksExisted < nextSearch) {
 				return false;
 			}

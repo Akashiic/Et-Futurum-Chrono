@@ -8,6 +8,7 @@ import ganymedes01.etfuturum.entities.ai.AquaticPathNavigator;
 import ganymedes01.etfuturum.entities.ai.EntityAIBreed;
 import ganymedes01.etfuturum.entities.ai.EntityAIMoveToBlock;
 import ganymedes01.etfuturum.entities.ai.EntityAIPanicToWater;
+import ganymedes01.etfuturum.entities.ai.EntityAIStroll;
 import ganymedes01.etfuturum.entities.ai.EntityAITemptWith;
 import ganymedes01.etfuturum.entities.ai.SlowMotion;
 import ganymedes01.etfuturum.lib.Reference;
@@ -19,7 +20,6 @@ import net.minecraft.entity.EntityAgeable;
 import net.minecraft.entity.IEntityLivingData;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.EntityAIBase;
-import net.minecraft.entity.ai.EntityAIWander;
 import net.minecraft.entity.ai.EntityAIWatchClosest;
 import net.minecraft.entity.ai.EntityMoveHelper;
 import net.minecraft.entity.effect.EntityLightningBolt;
@@ -591,10 +591,10 @@ public class EntityTurtle extends EntityAnimal {
 		}
 	}
 
-	private class WanderTask extends EntityAIWander {
+	private class WanderTask extends EntityAIStroll {
 
 		private WanderTask() {
-			super(EntityTurtle.this, 1);
+			super(EntityTurtle.this, 1, false, 100);
 		}
 
 		@Override

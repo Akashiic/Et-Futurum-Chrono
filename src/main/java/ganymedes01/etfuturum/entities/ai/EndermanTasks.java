@@ -27,7 +27,7 @@ public final class EndermanTasks {
 		enderman.getNavigator().setAvoidsWater(true);
 		enderman.tasks.addTask(0, new EntityAISwimming(enderman));
 		enderman.tasks.addTask(1, new Freeze(enderman, modern));
-		enderman.tasks.addTask(2, new EntityAIMeleeAttack(enderman, 1));
+		enderman.tasks.addTask(2, new EntityAIMeleeAttack(enderman, 1, false));
 		enderman.tasks.addTask(7, new EntityAIWander(enderman, 1));
 		enderman.tasks.addTask(8, new EntityAIWatchClosest(enderman, EntityPlayer.class, 8));
 		enderman.tasks.addTask(8, new EntityAILookIdle(enderman));
