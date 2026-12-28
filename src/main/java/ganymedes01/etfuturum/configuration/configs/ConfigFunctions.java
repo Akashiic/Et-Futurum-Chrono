@@ -155,6 +155,8 @@ public class ConfigFunctions extends ConfigBase {
 	public static boolean registerRawItemAsOre;
 	public static boolean enableFloatingTrapDoors;
 	public static boolean enableHoeMining;
+	public static boolean enableModernHunger;
+	public static boolean enableModernFoodEffects;
 	public static boolean enableHayBaleFalls;
 	public static int hayBaleReducePercent;
 	public static int totemHealPercent;
@@ -249,6 +251,8 @@ public class ConfigFunctions extends ConfigBase {
 		enableStoneBrickRecipes = getBoolean("enableStoneBrickRecipes", catChanges, true, "Makes mossy, cracked and chiseled stone brick craftable");
 		enableFloatingTrapDoors = getBoolean("enableFloatingTrapDoors", catChanges, true, "");
 		enableHayBaleFalls = getBoolean("enableHayBaleFalls", catChanges, true, "If true, fall damage on a hay bale will be reduced");
+		enableModernHunger = getBoolean("enableModernHunger", catChanges, true, "Hunger works like in newer versions: whoever isn't hungry heals fast as long as there is saturation, healing costs more, and jumping, fighting, mining and being hurt make less hungry. Fast healing is left out if AppleCore is installed.");
+		enableModernFoodEffects = getBoolean("enableModernFoodEffects", catChanges, true, "Enchanted golden apples give less regeneration but four times the absorption, and pufferfish are less poisonous, like in newer versions.");
 		enableHoeMining = getBoolean("enableHoeMining", catChanges, true, "Allows blocks like hay bales, leaves etc to mine faster with hoes");
 		hayBaleReducePercent = getInt("hayBaleReducePercent", catChanges, 20, 0, 99, "If enableHayBaleFalls is true, what percent should we keep for the fall damage?");
 		enableModernRecipes = getBoolean("enableModernRecipes", catChanges, true, "Recipes of newer versions for what 1.7.10 already has: saddles, name tags, packed ice, stained glass panes from panes, any two mushrooms for stew, and wool and carpets of any colour can be dyed. Enchanted golden apples can't be crafted.");
