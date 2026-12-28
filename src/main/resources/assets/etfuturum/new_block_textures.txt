@@ -781,6 +781,7 @@ test_block_log = test_block_log
 test_block_fail = test_block_fail
 test_block_accept = test_block_accept
 test_instance_block = test_instance_block
+structure_void = item/structure_void
 items/structure_void = item/structure_void
 mob_effect/trial_omen_icon = mob_effect/trial_omen
 
