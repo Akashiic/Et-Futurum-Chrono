@@ -1421,7 +1421,7 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 		}
 
 		if (ConfigFunctions.enableModernLightning) {
-			mixins.add("lightning.MixinEntity");
+			mixins.add(isCraftBukkit() ? "lightning.MixinEntity_CraftBukkit" : "lightning.MixinEntity");
 		}
 
 		if (ConfigFunctions.enableModernDeathMessages) {
