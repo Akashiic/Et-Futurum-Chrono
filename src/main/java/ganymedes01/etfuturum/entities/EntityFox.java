@@ -9,6 +9,7 @@ import ganymedes01.etfuturum.blocks.BlockBerryBush;
 import ganymedes01.etfuturum.blocks.BlockPowderSnow;
 import ganymedes01.etfuturum.configuration.configs.ConfigBlocksItems;
 import ganymedes01.etfuturum.configuration.configs.ConfigEntities;
+import ganymedes01.etfuturum.core.handlers.MobFood;
 import ganymedes01.etfuturum.core.utils.helpers.BlockPos;
 import ganymedes01.etfuturum.entities.ai.EntityAIClimbPowderSnow;
 import ganymedes01.etfuturum.entities.ai.EntityAICustomAvoidEntity;
@@ -55,12 +56,10 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.Item;
-import net.minecraft.item.ItemFood;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraft.nbt.NBTTagString;
-import net.minecraft.potion.PotionEffect;
 import net.minecraft.stats.StatList;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.MathHelper;
@@ -181,7 +180,7 @@ public class EntityFox extends EntityAnimal {
             if (this.canEat(itemStack)) {
                 int eatDelay = 560;
                 if (this.eatingTime > eatDelay + 40) {
-                    ItemStack itemStack2 = this.eatFood(this.worldObj, itemStack);
+                    ItemStack itemStack2 = this.eatFood(itemStack);
                     if (itemStack2 != null && itemStack2.getItem() != null && itemStack2.stackSize > 0) {
                         this.setCurrentItemOrArmor(0, itemStack2);
                     } else {
@@ -235,7 +234,7 @@ public class EntityFox extends EntityAnimal {
 
     private boolean canEat(ItemStack stack) {
         return stack != null
-                && stack.getItem() instanceof ItemFood
+                && MobFood.isFood(stack)
                 && this.getAttackTarget() == null
                 && this.onGround
                 && !this.isPlayerSleeping();
@@ -487,9 +486,8 @@ public class EntityFox extends EntityAnimal {
     }
 
     public boolean canPickupItem(ItemStack stack) {
-        Item item = stack.getItem();
         ItemStack itemStack = this.getEquipmentInSlot(0);
-        return itemStack == null || this.eatingTime > 0 && item instanceof ItemFood && !(itemStack.getItem() instanceof ItemFood);
+        return itemStack == null || this.eatingTime > 0 && MobFood.isFood(stack) && !MobFood.isFood(itemStack);
     }
 
     private void spit(ItemStack stack) {
@@ -821,23 +819,9 @@ public class EntityFox extends EntityAnimal {
         return !this.isInLove();
     }
 
-    public ItemStack eatFood(World world, ItemStack stack) {
-        if (stack.getItem() instanceof ItemFood food) {
-            world.playSound(
-                    this.posX,
-                    this.posY,
-                    this.posZ,
-                    this.getEatSound(),
-                    1.0F,
-                    1.0F + (world.rand.nextFloat() - world.rand.nextFloat()) * 0.4F,
-                    false);
-
-            if (!world.isRemote && food.potionId > 0 && world.rand.nextFloat() < food.potionEffectProbability) {
-                this.addPotionEffect(new PotionEffect(food.potionId, food.potionDuration * 20, food.potionAmplifier));
-            }
-            stack.stackSize -= 1;
-        }
-        return stack;
+    public ItemStack eatFood(ItemStack stack) {
+        this.playSound(this.getEatSound(), 1.0F, 1.0F + (this.rand.nextFloat() - this.rand.nextFloat()) * 0.4F);
+        return MobFood.eat(this, stack);
     }
 
     public int getLookPitchSpeed() {

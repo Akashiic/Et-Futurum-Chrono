@@ -343,7 +343,7 @@ public class ServerEventHandler {
 			}
 		}
 
-		if (ModBlocks.BRITTLE_ICE.isEnabled() && entity.onGround && !entity.worldObj.isRemote && !(entity instanceof EntityFrostbite)) {
+		if (ModBlocks.BRITTLE_ICE.isEnabled() && (entity.onGround || entity instanceof EntityShulker shulker && shulker.getAttachedSide() == ForgeDirection.DOWN) && !entity.worldObj.isRemote && !(entity instanceof EntityFrostbite)) {
 			int blockX = MathHelper.floor_double(x);
 			int blockY = MathHelper.floor_double(entity.boundingBox.minY - .2D);
 			int blockZ = MathHelper.floor_double(z);

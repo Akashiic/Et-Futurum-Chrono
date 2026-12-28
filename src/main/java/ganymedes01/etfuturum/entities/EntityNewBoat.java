@@ -410,7 +410,7 @@ public class EntityNewBoat extends Entity {
 		this.lerpY = y;
 		this.lerpZ = z;
 		this.lerpXRot = pitch;
-		this.lerpSteps = 5;
+		this.lerpSteps = 3;
 		boatYaw = yaw;
 	}
 
@@ -719,8 +719,8 @@ public class EntityNewBoat extends Entity {
 	}
 
 	private void tickLerp() {
-		if (worldObj.isRemote && this.lerpSteps > 0 && !ConfigTweaks.stopBoatRotationLock) {
-			if (worldObj.isRemote && getSeat() != null && getSeat().riddenByEntity instanceof EntityClientPlayerMP) {
+		if (worldObj.isRemote && this.lerpSteps > 0) {
+			if (!ConfigTweaks.stopBoatRotationLock && getSeat() != null && getSeat().riddenByEntity instanceof EntityClientPlayerMP) {
 				double i = MathHelper.wrapAngleTo180_double(this.boatYaw - (double) this.rotationYaw);
 				getSeat().riddenByEntity.rotationYaw += i / lerpSteps;
 				i = MathHelper.wrapAngleTo180_double(this.boatYaw - (double) this.prevRotationYaw);
@@ -1012,7 +1012,7 @@ public class EntityNewBoat extends Entity {
 			this.motionX += MathHelper.sin(-this.rotationYaw * 0.017453292F) * f;
 			this.motionZ += MathHelper.cos(this.rotationYaw * 0.017453292F) * f;
 			if (!worldObj.isRemote)
-				this.setPaddleState(this.rightInputDown || this.forwardInputDown, this.leftInputDown || this.forwardInputDown);
+				this.setPaddleState(this.rightInputDown && !this.leftInputDown || this.forwardInputDown, this.leftInputDown && !this.rightInputDown || this.forwardInputDown);
 		}
 	}
 
