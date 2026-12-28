@@ -222,9 +222,6 @@ public class ModernBlockTexturesResourcePack implements IResourcePack {
 				case "chest_left_half":
 					image = ModernTextureImage.toOldDoubleChestLayout(image, false);
 					break;
-				case "banner_mask":
-					ModernTextureImage.toOldBannerMask(image);
-					break;
 				case "vanilla_shape":
 					ModernTextureImage.clearOutside(image, readOld(resLoc));
 					break;
@@ -559,5 +556,5 @@ public class ModernBlockTexturesResourcePack implements IResourcePack {
 	}
 
 	private static final Set<String> KNOWN_ADAPTATIONS = ImmutableSet.of("animated", "rotate_cw", "rotate_ccw", "fill_gaps", "sign_layout", "mooshroom_layout",
-			"magma_cube_layout", "chest_layout", "chest_right_half", "chest_left_half", "banner_mask", "vanilla_shape");
+			"magma_cube_layout", "chest_layout", "chest_right_half", "chest_left_half", "vanilla_shape");
 }

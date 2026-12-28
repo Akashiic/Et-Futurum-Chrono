@@ -4,7 +4,6 @@
 #
 # More adaptations are used here:
 #   sign_layout     rearrange the texture of a sign to the layout of 1.7.10
-#   banner_mask     make the pattern of a banner white on black, like the ones in the mod
 
 # Parts of older blocks that have their own texture now
 bamboo_fence = bamboo_fence
@@ -847,10 +846,10 @@ items/vex_armor_trim_smithing_template = item/vex_armor_trim_smithing_template
 items/ward_armor_trim_smithing_template = item/ward_armor_trim_smithing_template
 items/wayfinder_armor_trim_smithing_template = item/wayfinder_armor_trim_smithing_template
 items/wild_armor_trim_smithing_template = item/wild_armor_trim_smithing_template
-entity/banner/globe = entity/banner/globe banner_mask
-entity/banner/piglin = entity/banner/piglin banner_mask
-entity/banner/flow = entity/banner/flow banner_mask
-entity/banner/guster = entity/banner/guster banner_mask
+entity/banner/globe = entity/banner/globe
+entity/banner/piglin = entity/banner/piglin
+entity/banner/flow = entity/banner/flow
+entity/banner/guster = entity/banner/guster
 
 # Stonecutter, cartography table, loom and smithing table
 gui/stonecutter = gui/container/stonecutter

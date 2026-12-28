@@ -5,6 +5,7 @@ import ganymedes01.etfuturum.tileentities.TileEntityBanner;
 import net.minecraft.client.renderer.tileentity.TileEntityRendererDispatcher;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.client.IItemRenderer;
+import org.lwjgl.opengl.GL11;
 
 public class ItemBannerRenderer implements IItemRenderer {
 
@@ -17,7 +18,7 @@ public class ItemBannerRenderer implements IItemRenderer {
 
 	@Override
 	public boolean shouldUseRenderHelper(ItemRenderType type, ItemStack stack, ItemRendererHelper helper) {
-		return true;
+		return type != ItemRenderType.INVENTORY;
 	}
 
 	@Override
@@ -36,11 +37,21 @@ public class ItemBannerRenderer implements IItemRenderer {
 				renderBanner(-.25F, 0.0625F, -1F, 225F, 1);
 				break;
 			case INVENTORY:
-				renderBanner(0.0F, -0.25F, 0.6F, 22.5F, 0.9F);
+				renderInSlot();
 				break;
 			default:
 				break;
 		}
+	}
+
+	private void renderInSlot() {
+		GL11.glPushMatrix();
+		ItemLight.FRONT.moveLights();
+		HandTransforms.startSlot(30, 20, 0, 0, -3.25F, 0, 0.5325F);
+		TileEntityRendererDispatcher.instance.renderTileEntityAt(banner, 0, 0, 0, 0);
+		GL11.glPopMatrix();
+		HandTransforms.endSlot();
+		ItemLight.BLOCK.moveLights();
 	}
 
 	private void renderBanner(float x, float y, float z, float angle, float scale) {

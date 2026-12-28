@@ -134,6 +134,22 @@ public final class HandTransforms {
 	}
 
 	/**
+	 * Starts to draw a model in a slot, for a renderer that does not ask Forge to turn it.
+	 */
+	public static void startSlot(float rotationX, float rotationY, float rotationZ, float x, float y, float z, float scale) {
+		moveToSlot();
+		display(rotationX, rotationY, rotationZ, x, y, z, scale);
+		GL11.glEnable(GL11.GL_LIGHTING);
+		GL11.glEnable(GL11.GL_DEPTH_TEST);
+		GL11.glEnable(GL11.GL_ALPHA_TEST);
+	}
+
+	public static void endSlot() {
+		GL11.glDisable(GL11.GL_ALPHA_TEST);
+		GL11.glDisable(GL11.GL_LIGHTING);
+	}
+
+	/**
 	 * Undoes what ForgeHooksClient.renderEntityItem does. The rotation and the height of the item are left to it.
 	 *
 	 * @param minY the lowest part of the model after its transform, which floats one pixel above the ground

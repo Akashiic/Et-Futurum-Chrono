@@ -2,6 +2,7 @@ package ganymedes01.etfuturum.client.renderer.item;
 
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import ganymedes01.etfuturum.blocks.BlockCopperGolemStatue;
 import ganymedes01.etfuturum.client.ModernBlockTexturesResourcePack;
 import ganymedes01.etfuturum.client.model.quad.ModernModels;
 import ganymedes01.etfuturum.client.model.quad.ModernModels.GuiTransform;
@@ -22,6 +23,7 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
@@ -131,7 +133,7 @@ public final class ModernItemModels {
 		String item = ITEMS.get(Block.blockRegistry.getNameForObject(block) + " " + damage);
 		if (item != null) {
 			try {
-				model = load(item);
+				model = block instanceof BlockCopperGolemStatue statue ? loadStatue(statue) : load(item);
 			} catch (IOException | RuntimeException e) {
 				Logger.error("Could not read the model of the item " + item + ", it will have the old one: " + e);
 			}
@@ -140,8 +142,37 @@ public final class ModernItemModels {
 		return model;
 	}
 
+	/**
+	 * It has no model file, and the game draws it with a part of the numbers in its code.
+	 */
+	private static ItemModel loadStatue(BlockCopperGolemStatue statue) {
+		GuiTransform transform = new GuiTransform(new double[]{30, 45, 0}, new double[]{0, 2, 0}, new double[]{0.55D, 0.55D, 0.55D});
+		return new ItemModel(statue.getItemModel().turned(0).translate(0, -8, 0), transform, new String[]{statue.getModelIcon(0, 0).getIconName()}, 0xFFFFFF);
+	}
+
 	private static ItemModel load(String item) throws IOException {
 		JsonObject json = ModernModels.read("items/" + item).getAsJsonObject("model");
+		if (!ModernModels.withoutDomain(json.get("type").getAsString()).equals("composite")) {
+			return loadPart(json);
+		}
+		QuadModel quads = new QuadModel();
+		ItemModel part = null;
+		for (JsonElement element : json.getAsJsonArray("models")) {
+			JsonObject partJson = element.getAsJsonObject();
+			String[] textures = part == null ? null : part.textures;
+			part = loadPart(partJson);
+			if (part == null || textures != null && !Arrays.equals(textures, part.textures)) {
+				return null;
+			}
+			if (partJson.has("transformation")) {
+				transform(part.model, partJson.getAsJsonObject("transformation"));
+			}
+			quads.add(part.model);
+		}
+		return part == null ? null : new ItemModel(quads, part.transform, part.textures, 0xFFFFFF);
+	}
+
+	private static ItemModel loadPart(JsonObject json) throws IOException {
 		ModernModel model = ModernModels.loadItem(ModernModels.withoutDomain(json.get("model").getAsString()));
 		if (model == null || model.getGuiTransform() == null) {
 			return null;
@@ -158,7 +189,18 @@ public final class ModernItemModels {
 		if (json.has("tints")) {
 			tint = readTint(json.getAsJsonArray("tints").get(0));
 		}
-		return new ItemModel(model, textures, tint);
+		return new ItemModel(model.getQuads(), model.getGuiTransform(), textures, tint);
+	}
+
+	/**
+	 * Only half a turn around the Y axis is known.
+	 */
+	private static void transform(QuadModel model, JsonObject json) {
+		if (Math.abs(json.getAsJsonArray("left_rotation").get(1).getAsDouble()) == 1) {
+			model.rotateY(180, 0, 0, false);
+		}
+		double[] translation = ModernModels.readNumbers(json.getAsJsonArray("translation"));
+		model.translate(translation[0] * 16, translation[1] * 16, translation[2] * 16);
 	}
 
 	private static int readTint(JsonElement json) {
@@ -189,10 +231,10 @@ public final class ModernItemModels {
 		private final String[] textures;
 		private final GuiTransform transform;
 
-		private ItemModel(ModernModel model, String[] textures, int tint) {
-			this.model = model.getQuads();
+		private ItemModel(QuadModel model, GuiTransform transform, String[] textures, int tint) {
+			this.model = model;
 			this.textures = textures;
-			this.transform = model.getGuiTransform();
+			this.transform = transform;
 			for (QuadModel.Quad quad : this.model.getQuads()) {
 				quads.add(new ItemQuad(quad, transform, quad.isTinted() ? tint : 0xFFFFFF));
 			}
@@ -208,7 +250,14 @@ public final class ModernItemModels {
 
 		private ItemQuad(QuadModel.Quad quad, GuiTransform transform, int tint) {
 			this.quad = quad;
-			double[] normal = rotate(quad.getNormalX() / transform.scale[0], quad.getNormalY() / transform.scale[1], quad.getNormalZ() / transform.scale[2], transform);
+			//Turned sides are lit like the side that is closest to them
+			double x = quad.getNormalX();
+			double y = quad.getNormalY();
+			double z = quad.getNormalZ();
+			double largest = Math.max(Math.abs(x), Math.max(Math.abs(y), Math.abs(z))) - 0.0001D;
+			boolean isY = Math.abs(y) >= largest;
+			boolean isZ = !isY && Math.abs(z) >= largest;
+			double[] normal = rotate(isY || isZ ? 0 : x, isY ? y : 0, isZ ? z : 0, transform);
 			float light = ItemLight.BLOCK.getShade(normal[0], -normal[1], normal[2]);
 			color = shade(tint >> 16 & 255, light) << 16 | shade(tint >> 8 & 255, light) << 8 | shade(tint & 255, light);
 			double depth = 0;

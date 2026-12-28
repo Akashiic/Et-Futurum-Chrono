@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.client.renderer.item;
 
+import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
 import net.minecraft.client.renderer.GLAllocation;
 import org.lwjgl.opengl.GL11;
 
@@ -31,6 +32,9 @@ public enum ItemLight {
 	 * Moves the two lights of the standard item lighting. The matrix has to be the one of the screen.
 	 */
 	public void moveLights() {
+		if (!ConfigFunctions.enableNewTextures) {
+			return;
+		}
 		moveLight(GL11.GL_LIGHT0, first);
 		moveLight(GL11.GL_LIGHT1, second);
 	}

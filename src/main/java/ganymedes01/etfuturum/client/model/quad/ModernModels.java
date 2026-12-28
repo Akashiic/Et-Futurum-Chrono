@@ -70,6 +70,12 @@ public final class ModernModels {
 		public final double[] translation;
 		public final double[] scale;
 
+		public GuiTransform(double[] rotation, double[] translation, double[] scale) {
+			this.rotation = rotation;
+			this.translation = translation;
+			this.scale = scale;
+		}
+
 		private GuiTransform(JsonObject json) {
 			rotation = json.has("rotation") ? readNumbers(json.getAsJsonArray("rotation")) : new double[3];
 			translation = json.has("translation") ? readNumbers(json.getAsJsonArray("translation")) : new double[3];
@@ -228,7 +234,7 @@ public final class ModernModels {
 		};
 	}
 
-	private static double[] readNumbers(JsonArray array) {
+	public static double[] readNumbers(JsonArray array) {
 		double[] numbers = new double[array.size()];
 		for (int i = 0; i < numbers.length; i++) {
 			numbers[i] = array.get(i).getAsDouble();

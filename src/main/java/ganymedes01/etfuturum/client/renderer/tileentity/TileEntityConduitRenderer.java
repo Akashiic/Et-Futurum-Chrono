@@ -158,6 +158,7 @@ public class TileEntityConduitRenderer extends TileEntitySpecialRenderer impleme
 		if (type == ItemRenderType.EQUIPPED || type == ItemRenderType.EQUIPPED_FIRST_PERSON) {
 			GL11.glTranslatef(0.5F, 0.5F, 0.5F);
 		} else if (type == ItemRenderType.INVENTORY) {
+			GL11.glRotatef(90, 0, 1, 0);
 			GL11.glScalef(1.6F, 1.6F, 1.6F); //As large as in newer versions, where it isn't made smaller like other blocks
 		}
 		renderShell(0);
