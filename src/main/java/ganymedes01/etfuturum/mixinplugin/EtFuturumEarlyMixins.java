@@ -344,6 +344,7 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("entityphysics.MixinEntityPlayerMP");
 			mixins.add("entityphysics.MixinNetHandlerPlayServer");
 			mixins.add("entityphysics.MixinEntityArrow");
+			mixins.add("entityphysics.MixinEntityFireball");
 			mixins.add("entityphysics.MixinEntityXPOrb");
 			mixins.add("entityphysics.MixinEntityItem");
 			mixins.add("entityphysics.MixinEntityTNTPrimed");
@@ -1494,6 +1495,7 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
         if (ConfigEntities.enableModernWither) {
             mixins.add("wither.MixinBlockSkull_OnPlacingWitherSkull");
             mixins.add("wither.MixinEntityWither");
+            mixins.add("wither.MixinEntityWitherSkull");
 			if (side == MixinEnvironment.Side.CLIENT) {
 				mixins.add("wither.client.MixinRenderWither");
 			}

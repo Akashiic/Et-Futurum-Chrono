@@ -2,7 +2,6 @@ package ganymedes01.etfuturum.combat;
 
 import ganymedes01.etfuturum.blocks.BaseSpeleothem;
 import ganymedes01.etfuturum.ducks.IKnockbackTarget;
-import ganymedes01.etfuturum.entities.EntityAbstractWindCharge;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.IProjectile;
@@ -51,8 +50,7 @@ public final class ExtraKnockback {
 			return null;
 		}
 		boolean isThrown = direct instanceof IProjectile || direct instanceof EntityFireball;
-		boolean pushesAlongPath = isThrown && !(direct instanceof EntityPotion) && !(direct instanceof EntityFireworkRocket)
-				&& !(direct instanceof EntityAbstractWindCharge);
+		boolean pushesAlongPath = isThrown && !(direct instanceof EntityPotion) && !(direct instanceof EntityFireworkRocket);
 		double x = pushesAlongPath ? -direct.motionX : direct.posX - target.posX;
 		double z = pushesAlongPath ? -direct.motionZ : direct.posZ - target.posZ;
 		return x * x + z * z < 1.0E-5D ? getRandomSide(target) : new double[] { x, z };
