@@ -11,6 +11,7 @@ import net.minecraft.entity.Entity;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.world.World;
+import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -38,7 +39,8 @@ public abstract class MixinEntityItem extends Entity {
 		speed.set(motionY);
 	}
 
-	@Inject(method = "onUpdate", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/item/EntityItem;func_145771_j(DDD)Z"), require = 0)
+	/** Right after gravity, because servers with Bukkit skip what comes next in vanilla on most ticks. */
+	@Inject(method = "onUpdate", at = @At(value = "FIELD", target = "Lnet/minecraft/entity/item/EntityItem;motionY:D", opcode = Opcodes.PUTFIELD, ordinal = 0, shift = At.Shift.AFTER), require = 0)
 	private void etfuturum$rise(CallbackInfo ci, @Share("speed") LocalDoubleRef speed) {
 		double drag;
 		if (FluidPhysics.ownsWater() && FluidPhysics.getDepth(this, Material.water) > ETFUTURUM$MIN_DEPTH) {

@@ -55,6 +55,13 @@ public final class FluidPhysics {
 	}
 
 	/**
+	 * @return How much of the block the fluid fills, or 0 if there is none
+	 */
+	public static double getHeight(World world, int x, int y, int z, Material fluid) {
+		return Math.max(getSurface(world, x, y, z, fluid) - y, 0);
+	}
+
+	/**
 	 * @return How high the fluid is above the feet of the entity, or 0 if it isn't in it
 	 */
 	public static double getDepth(Entity entity, Material fluid) {
