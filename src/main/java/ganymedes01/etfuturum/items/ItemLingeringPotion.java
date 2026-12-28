@@ -9,6 +9,7 @@ import ganymedes01.etfuturum.core.utils.Utils;
 import ganymedes01.etfuturum.dispenser.DispenserBehaviourLingeringPotion;
 import ganymedes01.etfuturum.entities.EntityLingeringPotion;
 import ganymedes01.etfuturum.potion.ModernPotion;
+import ganymedes01.etfuturum.potion.PotionNames;
 import net.minecraft.block.BlockDispenser;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.creativetab.CreativeTabs;
@@ -116,6 +117,10 @@ public class ItemLingeringPotion extends ItemPotion {
 
 	@Override
 	public String getItemStackDisplayName(ItemStack stack) {
+		String name = PotionNames.getName(stack, "lingering_potion", getEffects(stack));
+		if (name != null) {
+			return name;
+		}
 		if (stack.getItemDamage() == 0)
 			return StatCollector.translateToLocal("item.emptyPotion.name").trim();
 		String s = StatCollector.translateToLocal("potion.prefix.lingering").trim() + " ";
