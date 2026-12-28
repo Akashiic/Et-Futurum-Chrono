@@ -29,7 +29,7 @@ public abstract class MixinTntHeight extends Entity {
 	}
 
 	@Dynamic("Servers with Bukkit let plugins decide if it burns")
-	@ModifyArg(method = "explode", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/World;newExplosion(Lnet/minecraft/entity/Entity;DDDFZZ)Lnet/minecraft/world/Explosion;"), index = 2, require = 0)
+	@ModifyArg(method = "explode", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/World;newExplosion(Lnet/minecraft/entity/Entity;DDDFZZ)Lnet/minecraft/world/Explosion;"), index = 2, require = 0, expect = 0)
 	private double etfuturum$explodeAtBottomWithBukkit(double y) {
 		return etfuturum$explodeAtBottom(y);
 	}

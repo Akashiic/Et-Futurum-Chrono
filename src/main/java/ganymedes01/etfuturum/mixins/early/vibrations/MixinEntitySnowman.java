@@ -27,7 +27,7 @@ public class MixinEntitySnowman {
 	}
 
 	@Dynamic("Servers with Bukkit place it like this")
-	@ModifyExpressionValue(method = "onLivingUpdate", at = @At(value = "INVOKE", target = "Lorg/bukkit/block/BlockState;update(Z)Z", remap = false), require = 0)
+	@ModifyExpressionValue(method = "onLivingUpdate", at = @At(value = "INVOKE", target = "Lorg/bukkit/block/BlockState;update(Z)Z", remap = false), require = 0, expect = 0)
 	private boolean emitPlaceWithBukkit(boolean isPlaced, @Local(ordinal = 0) int x, @Local(ordinal = 1) int y, @Local(ordinal = 2) int z) {
 		if (isPlaced) {
 			EntitySnowman golem = (EntitySnowman) (Object) this;
