@@ -173,12 +173,13 @@ public final class BlockShapes {
 		return (world, x, y, z) -> boxes;
 	}
 
+	/** EndlessIDs allows more than 15, for example from an anvil item of any damage. */
 	private static IBlockShape byMeta(IntFunction<float[][]> shape) {
 		float[][][] boxes = new float[16][][];
 		for (int meta = 0; meta < boxes.length; meta++) {
 			boxes[meta] = shape.apply(meta);
 		}
-		return (world, x, y, z) -> boxes[world.getBlockMetadata(x, y, z)];
+		return (world, x, y, z) -> boxes[world.getBlockMetadata(x, y, z) & 15];
 	}
 
 	private static IBlockShape withOffset(float[] box) {

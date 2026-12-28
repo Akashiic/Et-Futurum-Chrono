@@ -115,7 +115,7 @@ public class BlockBarrel extends BlockContainer {
 
 		if (player.isSneaking() || barrel.numPlayersUsing != 0 || player.getHeldItem() == null || player.getHeldItem().getItem() != ModItems.BARREL_UPGRADE.get()) {
 			ExplorationMaps.locateAll(barrel, player);
-			player.openGui(EtFuturum.instance, GUIIDs.BARREL, world, x, y, z);
+			player.openGui(EtFuturum.instance, GUIIDs.withType(GUIIDs.BARREL, barrel.type), world, x, y, z);
 			return true;
 		}
 
