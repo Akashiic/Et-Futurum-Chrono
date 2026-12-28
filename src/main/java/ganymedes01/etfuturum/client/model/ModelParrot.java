@@ -90,7 +90,7 @@ public class ModelParrot extends AnimatedModel<EntityParrot> {
 		tail.rotateAngleX += PI / 6;
 		for (AnimatedPart leg : new AnimatedPart[]{leftLeg, rightLeg}) {
 			leg.rotationPointY++;
-			leg.rotateAngleX++;
+			leg.rotateAngleX += PI / 2;
 		}
 	}
 
