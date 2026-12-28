@@ -291,6 +291,10 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			}
 		}
 
+		if (ConfigFunctions.enableModernFishing) {
+			mixins.add("fishing.MixinEntityFishHook");
+		}
+
 		if (ConfigFunctions.enableModernFalls) {
 			mixins.add("falls.MixinEntityLivingBase");
 			mixins.add("falls.MixinBlockFarmland");
@@ -610,7 +614,7 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("weaving.MixinEntityCreeper");
 		}
 
-		if (ConfigEnchantsPotions.enableLuck) {
+		if (ConfigEnchantsPotions.enableLuck && !ConfigFunctions.enableModernFishing) {
 			mixins.add("luck.MixinEntityFishHook");
 		}
 
