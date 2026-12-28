@@ -216,7 +216,14 @@ public class TileEntityTestInstance extends TileEntityStructureArea {
 
 	@Override
 	public int getOutlineColor() {
-		return status.color;
+		return OUTLINE_COLOR;
+	}
+
+	/**
+	 * @return The color of the beam above the block, or null if it has none
+	 */
+	public float[] getBeamColor() {
+		return status.beamColor;
 	}
 
 	@Override
@@ -272,17 +279,17 @@ public class TileEntityTestInstance extends TileEntityStructureArea {
 	}
 
 	public enum Status {
-		CLEARED(0x808080),
-		RUNNING(0xFFFFFF),
-		PASSED(0x55FF55),
-		FAILED(0xFF5555);
+		CLEARED(null),
+		RUNNING(new float[]{128 / 255F, 128 / 255F, 128 / 255F}),
+		PASSED(new float[]{0, 1, 0}),
+		FAILED(new float[]{1, 0, 0});
 
 		public static final Status[] VALUES = values();
 
-		private final int color;
+		private final float[] beamColor;
 
-		Status(int color) {
-			this.color = color;
+		Status(float[] beamColor) {
+			this.beamColor = beamColor;
 		}
 	}
 }

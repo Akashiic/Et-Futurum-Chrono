@@ -14,6 +14,7 @@ import java.util.List;
  */
 public abstract class TileEntityStructureArea extends TileEntitySynced implements IEditableTile {
 
+	protected static final int OUTLINE_COLOR = 0xE5E5E5;
 	private static final double RENDER_DISTANCE = 96;
 
 	/**
