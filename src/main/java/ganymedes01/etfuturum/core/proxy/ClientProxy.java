@@ -65,6 +65,7 @@ import ganymedes01.etfuturum.client.renderer.ArmorTrimRenderer;
 import ganymedes01.etfuturum.client.renderer.ModernGlint;
 import ganymedes01.etfuturum.client.renderer.TintedTextures;
 import ganymedes01.etfuturum.client.renderer.entity.ModernShadows;
+import ganymedes01.etfuturum.client.particle.BlockParticles;
 import ganymedes01.etfuturum.client.renderer.block.ModernBeds;
 import ganymedes01.etfuturum.client.renderer.block.BlockAmethystClusterRenderer;
 import ganymedes01.etfuturum.client.renderer.block.BlockAzaleaRenderer;
@@ -475,6 +476,10 @@ public class ClientProxy extends CommonProxy {
 			MinecraftForge.EVENT_BUS.register(SpinAttackRenderer.INSTANCE);
 		}
 		MinecraftForgeClient.registerItemRenderer(Item.getItemFromBlock(ModBlocks.SHULKER_BOX.get()), new ItemShulkerBoxRenderer());
+		if (ConfigMixins.boundedBlockBreakingParticles) {
+			BlockParticles.load();
+			MinecraftForge.EVENT_BUS.register(new BlockParticles.Textures());
+		}
 		if (ConfigFunctions.enableNewTextures) {
 			ModernBeds.load();
 			MinecraftForge.EVENT_BUS.register(new ModernBeds.Textures());

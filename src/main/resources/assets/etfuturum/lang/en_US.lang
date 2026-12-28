@@ -1314,18 +1314,18 @@ tile.etfuturum.black_shulker_box.name=Black Shulker Box
 
 # Damage types
 
-death.attack.hotFloor=%1$s discovered floor was lava
-death.attack.hotFloor.player=%1$s walked into danger zone due to %2$s
+death.attack.hotFloor=%1$s discovered the floor was lava
+death.attack.hotFloor.player=%1$s walked into the danger zone due to %2$s
 death.attack.sweetBerryBush=%1$s was poked to death by a sweet berry bush
-death.attack.sweetBerryBush.player=%1$s was poked to death by a sweet berry bush whilst trying to escape %2$s
+death.attack.sweetBerryBush.player=%1$s was poked to death by a sweet berry bush while trying to escape %2$s
 death.attack.stalactite=%1$s was skewered by a falling stalactite
-death.attack.stalactite.player=%1$s was skewered by a falling stalactite whilst trying to escape %2$s
+death.attack.stalactite.player=%1$s was skewered by a falling stalactite while fighting %2$s
 death.attack.stalagmite=%1$s was impaled on a stalagmite
-death.attack.stalagmite.player=%1$s was impaled on a stalagmite whilst trying to escape %2$s
+death.attack.stalagmite.player=%1$s was impaled on a stalagmite while fighting %2$s
 death.attack.flyIntoWall=%1$s experienced kinetic energy
-death.attack.flyIntoWall.player=%1$s experienced kinetic energy whilst trying to escape %2$s
+death.attack.flyIntoWall.player=%1$s experienced kinetic energy while trying to escape %2$s
 death.attack.fireworks=%1$s went off with a bang
-death.attack.fireworks.player=%1$s went off with a bang whilst fighting %2$s
+death.attack.fireworks.player=%1$s went off with a bang while fighting %2$s
 death.attack.trident=%1$s was impaled by %2$s
 death.attack.trident.item=%1$s was impaled by %2$s with %3$s
 death.attack.mace_smash=%1$s was smashed by %2$s
@@ -4130,6 +4130,16 @@ painting.minecraft.wind.title=Wind
 painting.minecraft.wither.title=Wither
 painting.dimensions=%sx%s
 painting.random=Random variant
+
+item.etfuturum.spawn_egg.donkey.name=Donkey Spawn Egg
+item.etfuturum.spawn_egg.mule.name=Mule Spawn Egg
+item.etfuturum.spawn_egg.zombie_horse.name=Zombie Horse Spawn Egg
+item.etfuturum.spawn_egg.skeleton_horse.name=Skeleton Horse Spawn Egg
+item.etfuturum.spawn_egg.wither_skeleton.name=Wither Skeleton Spawn Egg
+item.etfuturum.spawn_egg.iron_golem.name=Iron Golem Spawn Egg
+item.etfuturum.spawn_egg.snow_golem.name=Snow Golem Spawn Egg
+item.etfuturum.spawn_egg.wither.name=Wither Spawn Egg
+item.etfuturum.spawn_egg.ender_dragon.name=Ender Dragon Spawn Egg
 item.modifiers.head=When on Head:
 item.modifiers.chest=When on Chest:
 item.modifiers.legs=When on Legs:

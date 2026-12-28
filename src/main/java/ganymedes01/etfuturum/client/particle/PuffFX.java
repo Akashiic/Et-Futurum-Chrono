@@ -115,7 +115,7 @@ public class PuffFX extends EntityFX {
 	}
 
 	private void updateSprite() {
-		int step = Math.min(particleAge * (Math.abs(lastSprite - firstSprite) + 1) / Math.max(particleMaxAge, 1), SPRITES - 1);
+		int step = Math.min(particleAge * Math.abs(lastSprite - firstSprite) / Math.max(particleMaxAge, 1), SPRITES - 1);
 		setParticleTextureIndex(firstSprite <= lastSprite ? Math.min(firstSprite + step, lastSprite) : Math.max(firstSprite - step, lastSprite));
 	}
 

@@ -11,9 +11,9 @@ entity.etfuturum.wooden_armorstand.name=Armour Stand
 
 # Items
 item.etfuturum.armor_stand.name=Armour Stand
-item.etfuturum.rabbit_stew.name=Rabbit Soup
-item.etfuturum.netherite_spade.name=Netherite Spade
-item.etfuturum.suspicious_stew.name=Suspicious Soup
+item.etfuturum.rabbit_stew.name=Rabbit Stew
+item.etfuturum.netherite_spade.name=Netherite Shovel
+item.etfuturum.suspicious_stew.name=Suspicious Stew
 
 # Blocks
 tile.etfuturum.gray_glazed_terracotta.name=Grey Glazed Terracotta
@@ -588,6 +588,21 @@ itemGroup.modern.coloredBlocks=Coloured Blocks
 itemGroup.modern.inventory=Inventory
 itemGroup.modern.search=Search
 record.playingNext=Playing Next
+painting.minecraft.void.title=The Void
+death.attack.sweetBerryBush.player=%1$s was poked to death by a sweet berry bush whilst trying to escape %2$s
+death.attack.stalagmite.player=%1$s was impaled on a stalagmite whilst fighting %2$s
+death.attack.flyIntoWall.player=%1$s experienced kinetic energy whilst trying to escape %2$s
+death.attack.fireworks.player=%1$s went off with a bang whilst fighting %2$s
+death.attack.stalactite.player=%1$s was skewered by a falling stalactite whilst fighting %2$s
+item.etfuturum.spawn_egg.donkey.name=Donkey Spawn Egg
+item.etfuturum.spawn_egg.mule.name=Mule Spawn Egg
+item.etfuturum.spawn_egg.zombie_horse.name=Zombie Horse Spawn Egg
+item.etfuturum.spawn_egg.skeleton_horse.name=Skeleton Horse Spawn Egg
+item.etfuturum.spawn_egg.wither_skeleton.name=Wither Skeleton Spawn Egg
+item.etfuturum.spawn_egg.iron_golem.name=Iron Golem Spawn Egg
+item.etfuturum.spawn_egg.snow_golem.name=Snow Golem Spawn Egg
+item.etfuturum.spawn_egg.wither.name=Wither Spawn Egg
+item.etfuturum.spawn_egg.ender_dragon.name=Ender Dragon Spawn Egg
 item.modifiers.head=When on Head:
 item.modifiers.chest=When on Chest:
 item.modifiers.legs=When on Legs:

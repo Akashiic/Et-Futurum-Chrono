@@ -102,7 +102,7 @@ public class EntityGuardian extends EntityMob {
 	}
 
 	private boolean isPrey(Entity entity) {
-		return (entity instanceof EntityPlayer || entity instanceof EntitySquid || entity instanceof EntityGlowSquid || entity instanceof EntityAxolotl)
+		return (entity instanceof EntityPlayer || entity instanceof EntitySquid || entity instanceof EntityGlowSquid || entity instanceof EntityAxolotl axolotl && !axolotl.isPlayingDead())
 				&& entity.getDistanceSqToEntity(this) > MIN_BEAM_DISTANCE_SQ;
 	}
 

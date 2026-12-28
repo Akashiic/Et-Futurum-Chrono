@@ -49,6 +49,7 @@ import ganymedes01.etfuturum.configuration.configs.ConfigMixins;
 import ganymedes01.etfuturum.configuration.configs.ConfigSounds;
 import ganymedes01.etfuturum.configuration.configs.ConfigTweaks;
 import ganymedes01.etfuturum.configuration.configs.ConfigWorld;
+import ganymedes01.etfuturum.core.utils.EquipSounds;
 import ganymedes01.etfuturum.core.utils.ItemStackMap;
 import ganymedes01.etfuturum.core.utils.ItemStackSet;
 import ganymedes01.etfuturum.core.utils.Utils;
@@ -99,7 +100,7 @@ import ganymedes01.etfuturum.gamerule.DoWeatherCycle;
 import ganymedes01.etfuturum.gamerule.PlayersSleepingPercentage;
 import ganymedes01.etfuturum.gamerule.RandomTickSpeed;
 import ganymedes01.etfuturum.items.ItemArrowTipped;
-import ganymedes01.etfuturum.items.equipment.ItemCopperArmour;
+import ganymedes01.etfuturum.items.ItemMobSpawnEgg;
 import ganymedes01.etfuturum.lib.Reference;
 import ganymedes01.etfuturum.network.AttackYawMessage;
 import ganymedes01.etfuturum.network.BlackHeartParticlesMessage;
@@ -415,50 +416,17 @@ public class ServerEventHandler {
 				} else {
 					List<ItemStack> armorList = armorTracker.get(player);
 
-					String itemEquippedSound = "";
-					ItemStack storedArmor;
-					ItemStack currentArmor;
+					String sound = null;
 					for (int i = 0; i < 4; i++) {
-						storedArmor = armorList.get(i);
-						currentArmor = player.getEquipmentInSlot(i + 1);
-						if (currentArmor != null && (storedArmor == null || (!currentArmor.getItem().equals(storedArmor.getItem()) ||
-								!((currentArmor.stackTagCompound != null || storedArmor.stackTagCompound == null) && (currentArmor.stackTagCompound == null || currentArmor.stackTagCompound.equals(storedArmor.stackTagCompound)))))) {
-							// Equipment is in the slot and either the NBT thinks there's not an item already there, or that the item is different in some way that's not its durability.
-							if (player.inventory.isItemValidForSlot(i, currentArmor)) {
-								String armorString = currentArmor.getUnlocalizedName().toLowerCase();
-								if (EtFuturum.stringListContainsPhrase(ConfigSounds.newArmorEquipCustomRulesNone, armorString)) {
-									continue;
-								} else if (armorString.contains("chain") || EtFuturum.stringListContainsPhrase(ConfigSounds.newArmorEquipCustomRulesChain, armorString)) {
-									itemEquippedSound = "item.armor.equip_chain";
-								} else if (armorString.contains("diamond") || EtFuturum.stringListContainsPhrase(ConfigSounds.newArmorEquipCustomRulesDiamond, armorString)) {
-									itemEquippedSound = "item.armor.equip_diamond";
-								} else if (currentArmor.getItem() instanceof ItemCopperArmour || EtFuturum.stringListContainsPhrase(ConfigSounds.newArmorEquipCustomRulesCopper, armorString)) {
-									itemEquippedSound = "item.armor.equip_copper";
-								} else if (armorString.contains("gold") || EtFuturum.stringListContainsPhrase(ConfigSounds.newArmorEquipCustomRulesGold, armorString)) {
-									itemEquippedSound = "item.armor.equip_gold";
-								} else if (armorString.contains("iron") || EtFuturum.stringListContainsPhrase(ConfigSounds.newArmorEquipCustomRulesIron, armorString)) {
-									itemEquippedSound = "item.armor.equip_iron";
-								} else if (armorString.contains("leather") || EtFuturum.stringListContainsPhrase(ConfigSounds.newArmorEquipCustomRulesLeather, armorString)) {
-									itemEquippedSound = "item.armor.equip_leather";
-								} else if (armorString.contains("netherite") || EtFuturum.stringListContainsPhrase(ConfigSounds.newArmorEquipCustomRulesNetherite, armorString)) {
-									itemEquippedSound = "item.armor.equip_netherite";
-								} else if (armorString.contains("elytra") || EtFuturum.stringListContainsPhrase(ConfigSounds.newArmorEquipCustomRulesElytra, armorString)) {
-									itemEquippedSound = "item.armor.equip_elytra";
-								} else if (armorString.contains("turtle") || EtFuturum.stringListContainsPhrase(ConfigSounds.newArmorEquipCustomRulesTurtle, armorString)) {
-									itemEquippedSound = "item.armor.equip_turtle";
-								} else if (currentArmor.getItem() instanceof ItemArmor || EtFuturum.stringListContainsPhrase(ConfigSounds.newArmorEquipCustomRulesGeneric, armorString)) {
-									itemEquippedSound = "item.armor.equip_generic";//Something not assigned a sound should be silent if it's not gear, and the user didn't specify that sound.
-								}
-							}
+						ItemStack currentArmor = player.getEquipmentInSlot(i + 1);
+						if (currentArmor != null && player.inventory.isItemValidForSlot(i, currentArmor)) {
+							sound = EquipSounds.getSound(armorList.get(i), currentArmor);
 						}
 						armorList.set(i, currentArmor);
-						if (!itemEquippedSound.equals("")) { //We picked a sound, stop iterating.
+						if (sound != null) {
+							player.worldObj.playSoundAtEntity(player, sound, 1, 1);
 							break;
 						}
-					}
-					// Play a sound if one of the equipment pieces changed
-					if (!itemEquippedSound.equals("")) {
-						player.worldObj.playSoundAtEntity(player, Reference.MCAssetVer + ":" + itemEquippedSound, 1, 1);
 					}
 				}
 			} else {
@@ -1355,6 +1323,21 @@ public class ServerEventHandler {
 							}
 						}
 
+						if (ConfigFunctions.mobSpawnerEgging && oldBlock == Blocks.mob_spawner && heldStack != null && heldStack.getItem() instanceof ItemMobSpawnEgg
+								&& world.getTileEntity(x, y, z) instanceof TileEntityMobSpawner spawner && ItemMobSpawnEgg.setSpawner(heldStack, spawner.func_145881_a())) {
+							player.swingItem();
+							if (!world.isRemote) {
+								event.setResult(Result.ALLOW);
+								event.setCanceled(true);
+							}
+							spawner.markDirty();
+							world.markBlockForUpdate(x, y, z);
+							if (!player.capabilities.isCreativeMode) {
+								heldStack.stackSize--;
+							}
+							return;
+						}
+
 						//Grass pathing/Log Stripping
 						//This is nested into the same function since they use similar checks
 						if (heldStack != null) {
@@ -1659,7 +1642,7 @@ public class ServerEventHandler {
 	private int getHeadMetadata(EntityLivingBase entity) {
 		if (entity.getClass() == EntityZombie.class && !((EntityZombie) entity).isVillager())
 			return 2;
-		else if (entity.getClass() == EntitySkeleton.class)
+		else if (ModernMobs.getType(entity) == EntitySkeleton.class)
 			return ((EntitySkeleton) entity).getSkeletonType();
 		else if (entity.getClass() == EntityCreeper.class)
 			return 4;
@@ -1813,6 +1796,10 @@ public class ServerEventHandler {
 		World world = event.entityPlayer.worldObj;
 
 		Entity target = event.target;
+		if (stack != null && stack.getItem() instanceof ItemMobSpawnEgg && ItemMobSpawnEgg.spawnBaby(stack, event.entityPlayer, target)) {
+			event.setCanceled(true);
+			return;
+		}
 		if (target instanceof EntityAnimal && stack != null) {
 			EntityAnimal animal = (EntityAnimal) event.target;
 			if (!animal.isChild()) {
@@ -2154,13 +2141,10 @@ public class ServerEventHandler {
 					EntityDamageSource src = (EntityDamageSource) event.source;
 					Entity attacker = src.getSourceOfDamage();
 					if (attacker instanceof EntityPlayer player && !(attacker instanceof FakePlayer)) {
-						Vec3 look = player.getLookVec();
-						look.rotateAroundY((float) Math.PI / 2);
+						Entity target = event.entityLiving;
+						double y = target.boundingBox.minY + target.height * 0.5D;
 						for (int i = 0; i < amount; i++) {
-							double x = event.entityLiving.posX - (0.35D * look.xCoord / 2 * look.xCoord) + (i / 3);
-							double y = event.entityLiving.posY + (event.entityLiving.height * 0.75D);
-							double z = event.entityLiving.posZ - (0.35D * look.zCoord / 2 * look.zCoord) + (i / 3);
-							EtFuturum.networkWrapper.sendToAllAround(new BlackHeartParticlesMessage(x, y, z), new TargetPoint(player.worldObj.provider.dimensionId, x, y, z, 64));
+							EtFuturum.networkWrapper.sendToAllAround(new BlackHeartParticlesMessage(target.posX, y, target.posZ), new TargetPoint(target.worldObj.provider.dimensionId, target.posX, y, target.posZ, 64));
 						}
 					}
 				}

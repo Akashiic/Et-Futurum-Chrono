@@ -198,10 +198,13 @@ public final class ModernItemModels {
 				boolean rescale = GL11.glIsEnabled(GL12.GL_RESCALE_NORMAL);
 				GL11.glEnable(GL12.GL_RESCALE_NORMAL);
 				GL11.glTranslatef(-0.5F, -0.5F, -0.5F);
+				for (ItemQuad quad : model.quads) {
+					quad.limitLight();
+				}
 				Tessellator tessellator = Tessellator.instance;
 				tessellator.startDrawingQuads();
 				for (ItemQuad quad : model.quads) {
-					tessellator.setColorOpaque_I(quad.tint);
+					tessellator.setColorOpaque_I(quad.limitedTint);
 					tessellator.setNormal(quad.normalX, quad.normalY, quad.normalZ);
 					BlockQuadModelRenderer.addVertices(tessellator, quad.quad, icons[quad.quad.getIcon()], 0, 0, 0);
 				}
@@ -252,7 +255,7 @@ public final class ModernItemModels {
 	 * Its model file says only how it is turned.
 	 */
 	private static ItemModel loadStatue(BlockCopperGolemStatue statue) throws IOException {
-		return new ItemModel(statue.getItemModel().turned(0).translate(0, -8, 0).rotateZ(180, 8, 8), ModernModels.loadDisplays("item/template_copper_golem_statue"), new String[]{statue.getModelIcon(0, 0).getIconName()}, 0xFFFFFF);
+		return new ItemModel(statue.getItemModel().turned(2).translate(0, -8, 0).rotateZ(180, 8, 8), ModernModels.loadDisplays("item/template_copper_golem_statue"), new String[]{statue.getModelIcon(0, 0).getIconName()}, 0xFFFFFF);
 	}
 
 	private static ItemModel load(String item) throws IOException {
@@ -392,6 +395,8 @@ public final class ModernItemModels {
 		/** With the shade. OpenGL would make tinted sides too bright, because it limits the light only after it is multiplied by the color. */
 		private final int color;
 		private final int tint;
+		/** Changes with the matrix. */
+		private int limitedTint;
 		private final float normalX;
 		private final float normalY;
 		private final float normalZ;
@@ -410,9 +415,10 @@ public final class ModernItemModels {
 			normalY = isY ? (float) Math.signum(y) : 0;
 			normalZ = isZ ? (float) Math.signum(z) : 0;
 			this.tint = tint;
+			limitedTint = tint;
 			double[] normal = rotate(normalX, normalY, normalZ, transform);
 			float light = ItemLight.BLOCK.getShade(normal[0], -normal[1], normal[2]);
-			color = shade(tint >> 16 & 255, light) << 16 | shade(tint >> 8 & 255, light) << 8 | shade(tint & 255, light);
+			color = shade(tint, light);
 			double depth = 0;
 			for (int i = 0; i < 4; i++) {
 				depth += rotate((quad.getX(i) - 8) * transform.scale[0], (quad.getY(i) - 8) * transform.scale[1], (quad.getZ(i) - 8) * transform.scale[2], transform)[2];
@@ -420,8 +426,17 @@ public final class ModernItemModels {
 			this.depth = depth;
 		}
 
+		/**
+		 * To be called in the matrix that is used to draw it, before the tessellator is started.
+		 */
+		private void limitLight() {
+			if (tint != 0xFFFFFF) {
+				limitedTint = shade(tint, ItemLight.getLimit(normalX, normalY, normalZ));
+			}
+		}
+
 		private static int shade(int color, float light) {
-			return (int) (color * light);
+			return (int) ((color >> 16 & 255) * light) << 16 | (int) ((color >> 8 & 255) * light) << 8 | (int) ((color & 255) * light);
 		}
 
 		private static double[] rotate(double x, double y, double z, DisplayTransform transform) {

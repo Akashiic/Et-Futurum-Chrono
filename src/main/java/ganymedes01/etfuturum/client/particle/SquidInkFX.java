@@ -33,7 +33,7 @@ public class SquidInkFX extends EtFuturumFXParticle {
 		if (particleAge > particleMaxAge / 2) {
 			setAlphaF(1 - (float) (particleAge - particleMaxAge / 2) / particleMaxAge);
 		}
-		setParticleTextureIndex(Math.max(TEXTURES - 1 - particleAge * TEXTURES / particleMaxAge, 0));
+		setParticleTextureIndex(TEXTURES - 1 - getFrame());
 		moveEntity(motionX, motionY, motionZ);
 		motionX *= FRICTION;
 		motionY *= FRICTION;

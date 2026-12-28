@@ -116,7 +116,8 @@ public class BlockLightningRod extends BaseBlock {
 	@Override
 	public boolean onBlockEventReceived(World world, int x, int y, int z, int id, int param) {
 		if (world.isRemote) {
-			for (int i = 0; i < 10; i++) {
+			int count = 10 + world.rand.nextInt(10);
+			for (int i = 0; i < count; i++) {
 				spawnSpark(world, x, y, z, world.rand);
 			}
 		}
@@ -126,17 +127,24 @@ public class BlockLightningRod extends BaseBlock {
 	@Override
 	@SideOnly(Side.CLIENT)
 	public void randomDisplayTick(World world, int x, int y, int z, Random random) {
-		if (world.isThundering() && random.nextInt(20) == 0 && world.getPrecipitationHeight(x, z) == y + 1) {
-			spawnSpark(world, x, y, z, random);
+		if (world.isThundering() && random.nextInt(200) <= world.getTotalWorldTime() % 200 && world.getPrecipitationHeight(x, z) == y + 1) {
+			int count = 1 + random.nextInt(2);
+			for (int i = 0; i < count; i++) {
+				spawnSpark(world, x, y, z, random);
+			}
 		}
 	}
 
+	/**
+	 * Somewhere along the rod, moving along it.
+	 */
 	private void spawnSpark(World world, int x, int y, int z, Random random) {
 		ForgeDirection facing = getFacing(world.getBlockMetadata(x, y, z));
-		double posX = x + 0.5D + facing.offsetX * (random.nextDouble() - 0.5D) + (random.nextDouble() - 0.5D) * 0.4D;
-		double posY = y + 0.5D + facing.offsetY * (random.nextDouble() - 0.5D) + (random.nextDouble() - 0.5D) * 0.4D;
-		double posZ = z + 0.5D + facing.offsetZ * (random.nextDouble() - 0.5D) + (random.nextDouble() - 0.5D) * 0.4D;
-		CustomParticles.spawnElectricSpark(world, posX, posY, posZ, random.nextGaussian() * 0.05D, random.nextGaussian() * 0.05D, random.nextGaussian() * 0.05D);
+		double posX = x + 0.5D + (random.nextDouble() * 2 - 1) * (facing.offsetX != 0 ? 0.5D : 0.125D);
+		double posY = y + 0.5D + (random.nextDouble() * 2 - 1) * (facing.offsetY != 0 ? 0.5D : 0.125D);
+		double posZ = z + 0.5D + (random.nextDouble() * 2 - 1) * (facing.offsetZ != 0 ? 0.5D : 0.125D);
+		CustomParticles.spawnElectricSpark(world, posX, posY, posZ, facing.offsetX * (random.nextDouble() * 2 - 1), facing.offsetY * (random.nextDouble() * 2 - 1),
+				facing.offsetZ * (random.nextDouble() * 2 - 1));
 	}
 
 	@Override

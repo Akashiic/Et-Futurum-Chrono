@@ -775,6 +775,9 @@ public class EntityFox extends EntityAnimal {
 
             this.dealDamage(this, target);
             this.onAttacking(target);
+        }
+        if (!this.isChasing()) {
+            // It lands on its prey without a sound
             this.playSound(Reference.MCAssetVer + ":entity.fox.bite", 1.0F, 1.0F);
         }
 
@@ -1275,7 +1278,7 @@ public class EntityFox extends EntityAnimal {
             }
 
             BlockPos blockPos = this.getTargetPos();
-            if (EntityFox.this.getDistanceSq(blockPos.getX(), blockPos.getY(), blockPos.getZ()) >= Math.pow(this.getDesiredSquaredDistanceToTarget(), 2)) {
+            if (EntityFox.this.getDistanceSq(blockPos.getX() + 0.5D, blockPos.getY() + 0.5D, blockPos.getZ() + 0.5D) >= Math.pow(this.getDesiredSquaredDistanceToTarget(), 2)) {
                 this.reached = false;
                 ++this.tryingTime;
                 if (this.shouldResetPath()) {
@@ -1398,19 +1401,18 @@ public class EntityFox extends EntityAnimal {
         }
 
         private boolean isIdle() {
-            return EntityFox.this.getEntityToAttack() == null
+            return EntityFox.this.getAITarget() == null
                     && !EntityFox.this.isPlayerSleeping()
                     && EntityFox.this.getAttackTarget() == null
                     && EntityFox.this.getNavigator().noPath()
                     && !EntityFox.this.isChasing()
                     && !EntityFox.this.isInSneakingPose()
-                    && EntityFox.this.getHealth() > EntityFox.this.getMaxHealth() / 4f
                     && !this.canNotCalmDown();
         }
 
         @Override
         public boolean continueExecuting() {
-            return this.counter > 0 && isIdle();
+            return this.counter > 0;
         }
 
         @Override
@@ -1673,7 +1675,7 @@ public class EntityFox extends EntityAnimal {
         public void startExecuting() {
             this.targetEntity = this.offender;
             if (EntityFox.this.friend != null) {
-                this.lastAttackedTime = EntityFox.this.friend.getLastAttackerTime();
+                this.lastAttackedTime = EntityFox.this.friend.func_142015_aE();
             }
 
             EntityFox.this.playSound(Reference.MCAssetVer + ":entity.fox.aggro", 1.0F, 1.0F);

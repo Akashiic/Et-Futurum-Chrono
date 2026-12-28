@@ -73,6 +73,7 @@ public class ModernBlockTexturesResourcePack implements IResourcePack {
 	private static final String GUI_WITHOUT_OFFHAND_FILE = "/assets/etfuturum/modern_gui_without_offhand.txt";
 	private static final String GUI_FOLDER = "gui/";
 	private static final String SPRITES_FOLDER = "gui/sprites/";
+	private static final String SIGNS_FOLDER = "gui/signs/";
 	/** Textures that are not in the jar, but among the other files that the game downloads. The ones in the jar are only one pixel. */
 	private static final String PANORAMA_PREFIX = "gui/title/background/panorama_";
 	private static final String RAILWAY_PACK = "org.mtr.mapping.render.VanillaTextures";
@@ -139,7 +140,7 @@ public class ModernBlockTexturesResourcePack implements IResourcePack {
 
 	private List<Layer> getLayers(String texture) {
 		List<Layer> layers = overrides.get(texture);
-		if (layers == null && ConfigFunctions.enableModernGuis && texture.startsWith(SPRITES_FOLDER)) {
+		if (layers == null && ConfigFunctions.enableModernGuis && (texture.startsWith(SPRITES_FOLDER) || texture.startsWith(SIGNS_FOLDER))) {
 			layers = ImmutableList.of(new Layer(new String[]{texture}, ""));
 		}
 		return layers;

@@ -12,6 +12,9 @@ bamboo_fence_particle = bamboo_fence_particle
 bamboo_fence_gate = bamboo_fence_gate
 bamboo_fence_gate_particle = bamboo_fence_gate_particle
 jukebox_bottom = jukebox_bottom
+bell_bottom = bell_bottom
+straw_bed_particle = straw_bed_particle
+redstone_dust_dot = redstone_dust_dot
 potted_azalea_bush_plant = potted_azalea_bush_plant
 potted_azalea_bush_side = potted_azalea_bush_side
 potted_azalea_bush_top = potted_azalea_bush_top
@@ -1188,3 +1191,14 @@ painting/wasteland = painting/wasteland
 painting/water = painting/water
 painting/wind = painting/wind
 painting/wither = painting/wither
+
+# Spawn eggs of the mobs of 1.7.10 that have none there
+items/donkey_spawn_egg = item/donkey_spawn_egg
+items/mule_spawn_egg = item/mule_spawn_egg
+items/zombie_horse_spawn_egg = item/zombie_horse_spawn_egg
+items/skeleton_horse_spawn_egg = item/skeleton_horse_spawn_egg
+items/wither_skeleton_spawn_egg = item/wither_skeleton_spawn_egg
+items/iron_golem_spawn_egg = item/iron_golem_spawn_egg
+items/snow_golem_spawn_egg = item/snow_golem_spawn_egg
+items/wither_spawn_egg = item/wither_spawn_egg
+items/ender_dragon_spawn_egg = item/ender_dragon_spawn_egg

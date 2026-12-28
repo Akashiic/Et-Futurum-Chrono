@@ -110,7 +110,7 @@ public class EntityDrowned extends EntityZombie implements IRangedAttackMob, ITr
 		addTarget(2, EntityPlayer.class, 3, true, this::isRightTarget);
 		addTarget(3, EntityVillager.class, 3, false, target -> true);
 		addTarget(3, EntityIronGolem.class, 3, true, target -> true);
-		addTarget(3, EntityAxolotl.class, 3, true, target -> true);
+		addTarget(3, EntityAxolotl.class, 3, true, target -> !((EntityAxolotl) target).isPlayingDead());
 		addTarget(5, EntityTurtle.class, 3, true, target -> ((EntityTurtle) target).isChild() && !target.isInWater());
 	}
 

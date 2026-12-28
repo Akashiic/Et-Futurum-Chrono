@@ -19,6 +19,13 @@ public abstract class DeferredBubbleFX extends EntityBubbleFX {
 		DEFERRED_BUBBLES.add(new WeakReference<>(this));
 	}
 
+	/**
+	 * If it uses all of its own texture instead of the sheet with all particles.
+	 */
+	public boolean isWhite() {
+		return false;
+	}
+
 	@Override
 	public void renderParticle(Tessellator tessellator, float partialTicks, float rx, float rxz, float rz, float ryz, float rxy) {
 		if (!isRenderingDeferred) return; // skip normal particle pass

@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.entities.ai;
 
+import ganymedes01.etfuturum.configuration.configs.ConfigEntities;
 import ganymedes01.etfuturum.ModBlocks;
 import net.minecraft.block.Block;
 import net.minecraft.entity.Entity;
@@ -21,7 +22,7 @@ public class PowderSnowAvoidingPathNavigator extends PathNavigate {
 
 	public PowderSnowAvoidingPathNavigator(EntityLiving entity, World world) {
 		super(entity, world);
-		pathFinder = new SnowPathFinder(world);
+		pathFinder = ConfigEntities.enableModernWalking ? new PathFinder(world, true, false, true, true) : new SnowPathFinder(world);
 		setAvoidsWater(true);
 	}
 

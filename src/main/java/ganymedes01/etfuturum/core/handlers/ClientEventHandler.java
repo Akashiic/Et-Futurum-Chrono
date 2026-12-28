@@ -904,6 +904,7 @@ public class ClientEventHandler {
 
 	private static final ResourceLocation POWDER_SNOW_OVERLAY = new ResourceLocation("textures/misc/powder_snow_overlay.png");
 	private static final ResourceLocation particleTextures = new ResourceLocation("textures/particle/particles.png");
+	private static final ResourceLocation WHITE_BUBBLE = new ResourceLocation("textures/particles/bubble_white.png");
 
 	@SubscribeEvent
 	public void onRenderWorldLast(RenderWorldLastEvent event) {
@@ -915,34 +916,37 @@ public class ClientEventHandler {
 		EntityFX.interpPosY = viewEntity.lastTickPosY + (viewEntity.posY - viewEntity.lastTickPosY) * pt;
 		EntityFX.interpPosZ = viewEntity.lastTickPosZ + (viewEntity.posZ - viewEntity.lastTickPosZ) * pt;
 
-		mc.getTextureManager().bindTexture(particleTextures);
 		GL11.glDepthMask(false);
 		OpenGLHelper.enableBlend();
 		OpenGLHelper.blendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
 		GL11.glAlphaFunc(GL11.GL_GREATER, 0.003921569F);
 		GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
 
-		Tessellator tess = Tessellator.instance;
-		tess.startDrawingQuads();
-		tess.setBrightness(0xF000F0);
-
-		float rx = ActiveRenderInfo.rotationX, rxz = ActiveRenderInfo.rotationXZ;
-		float rz = ActiveRenderInfo.rotationZ, ryz = ActiveRenderInfo.rotationYZ;
-		float rxy = ActiveRenderInfo.rotationXY;
-
-		DeferredBubbleFX.isRenderingDeferred = true;
-		Iterator<WeakReference<DeferredBubbleFX>> iter = DeferredBubbleFX.DEFERRED_BUBBLES.iterator();
-		while (iter.hasNext()) {
-			DeferredBubbleFX bubble = iter.next().get();
-			if (bubble == null || bubble.isDead) { iter.remove(); continue; }
-			bubble.renderParticle(tess, pt, rx, rxz, rz, ryz, rxy);
-		}
-		DeferredBubbleFX.isRenderingDeferred = false;
-		tess.draw();
+		DeferredBubbleFX.DEFERRED_BUBBLES.removeIf(reference -> {
+			DeferredBubbleFX bubble = reference.get();
+			return bubble == null || bubble.isDead;
+		});
+		renderBubbles(pt, false);
+		renderBubbles(pt, true);
 
 		GL11.glDepthMask(true);
 		OpenGLHelper.disableBlend();
 		GL11.glAlphaFunc(GL11.GL_GREATER, 0.1F);
 	}
 
+	private void renderBubbles(float partialTicks, boolean white) {
+		mc.getTextureManager().bindTexture(white ? WHITE_BUBBLE : particleTextures);
+		Tessellator tess = Tessellator.instance;
+		tess.startDrawingQuads();
+		tess.setBrightness(0xF000F0);
+		DeferredBubbleFX.isRenderingDeferred = true;
+		for (WeakReference<DeferredBubbleFX> reference : DeferredBubbleFX.DEFERRED_BUBBLES) {
+			DeferredBubbleFX bubble = reference.get();
+			if (bubble != null && bubble.isWhite() == white) {
+				bubble.renderParticle(tess, partialTicks, ActiveRenderInfo.rotationX, ActiveRenderInfo.rotationXZ, ActiveRenderInfo.rotationZ, ActiveRenderInfo.rotationYZ, ActiveRenderInfo.rotationXY);
+			}
+		}
+		DeferredBubbleFX.isRenderingDeferred = false;
+		tess.draw();
+	}
 }

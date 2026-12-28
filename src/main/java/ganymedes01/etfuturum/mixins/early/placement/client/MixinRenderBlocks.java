@@ -11,7 +11,7 @@ import net.minecraft.world.IBlockAccess;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
-@Mixin(RenderBlocks.class)
+@Mixin(value = RenderBlocks.class, priority = 1100) // After Angelica, which replaces the drawing of fences
 public class MixinRenderBlocks {
 
 	@WrapOperation(method = "renderBlockFence", at = @At(value = "INVOKE", target = "Lnet/minecraft/block/BlockFence;canConnectFenceTo(Lnet/minecraft/world/IBlockAccess;III)Z"))

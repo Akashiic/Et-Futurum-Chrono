@@ -3,6 +3,7 @@ package ganymedes01.etfuturum.entities;
 import com.google.common.collect.Lists;
 import ganymedes01.etfuturum.EtFuturum;
 import ganymedes01.etfuturum.ModItems;
+import ganymedes01.etfuturum.blocks.BlockBubbleColumn;
 import ganymedes01.etfuturum.compat.ExternalContent;
 import ganymedes01.etfuturum.configuration.configs.ConfigBlocksItems;
 import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
@@ -16,6 +17,7 @@ import net.minecraft.block.material.Material;
 import net.minecraft.client.entity.EntityClientPlayerMP;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityList;
+import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.passive.EntityAnimal;
 import net.minecraft.entity.passive.EntityWaterMob;
@@ -57,7 +59,13 @@ public class EntityNewBoat extends Entity {
 	private static final int DATA_ID_TYPE = 21;
 	private static final int DATA_ID_RESOURCELOCATION = 22;
 	private static final int DATA_ID_RAFT = 23;
+	private static final int DATA_ID_BUBBLE_TIME = 27;
+	private static final int BUBBLE_TIME = 60;
+	private static final byte STATE_SUNK = 71;
+	private static final byte STATE_THROWN = 72;
 	private static final float PASSENGER_YAW_LIMIT = 105.0F;
+	private static final double EYE_HEIGHT = 0.85D;
+	private static final float MOB_HEAD_LIMIT = 75;
 	private final float[] paddlePositions;
 
 	/**
@@ -86,6 +94,11 @@ public class EntityNewBoat extends Entity {
 	private EntityNewBoat.Status status;
 	private EntityNewBoat.Status previousStatus;
 	private double lastYd;
+	private boolean isAboveBubbleColumn;
+	private boolean isBubbleColumnDown;
+	private float bubbleMultiplier;
+	private float bubbleAngle;
+	private float prevBubbleAngle;
 
 	private EntityNewBoatSeat seat;
 	private EntityNewBoatSeat seatToSpawn;
@@ -145,6 +158,7 @@ public class EntityNewBoat extends Entity {
 		for (int i = 0; i < DATA_ID_PADDLE.length; ++i) {
 			dataWatcher.addObject(DATA_ID_PADDLE[i], (byte) 0);
 		}
+		this.dataWatcher.addObject(DATA_ID_BUBBLE_TIME, 0);
 		getLeash().init();
 	}
 
@@ -164,7 +178,10 @@ public class EntityNewBoat extends Entity {
 	 */
 	@Override
 	public AxisAlignedBB getCollisionBox(Entity entityIn) {
-		return entityIn instanceof EntityNewBoatSeat ? null : entityIn.boundingBox;
+		if (!entityIn.canBePushed() && entityIn.getBoundingBox() == null || isPassenger(entityIn)) {
+			return null;
+		}
+		return entityIn.boundingBox;
 	}
 
 	/**
@@ -211,8 +228,12 @@ public class EntityNewBoat extends Entity {
 	 * These are not put into boats by touching them.
 	 */
 	private static boolean staysOut(Entity entity) {
-		return entity instanceof EntityPlayer || entity instanceof EntityWaterMob || entity instanceof EntityGlowSquid || entity instanceof EntityFish || entity instanceof EntityDolphin || entity instanceof EntityGuardian
+		return entity instanceof EntityPlayer || entity instanceof EntityWaterMob || entity instanceof EntityGlowSquid || entity instanceof EntityFish || entity instanceof EntityDolphin || isElderGuardian(entity)
 				|| entity instanceof EntityTadpole || entity instanceof EntityAbstractNautilus || entity instanceof EntityCreaking || entity instanceof EntitySulfurCube;
+	}
+
+	private static boolean isElderGuardian(Entity entity) {
+		return entity instanceof EntityGuardian && ((EntityGuardian) entity).isElder();
 	}
 
 	public List<EntityLivingBase> getPassengers() {
@@ -235,7 +256,7 @@ public class EntityNewBoat extends Entity {
 	}
 
 	public void addToBoat(Entity entity) {
-		if (!(entity instanceof EntityLivingBase)) return;
+		if (!(entity instanceof EntityLivingBase) || !canFitPassenger(entity)) return;
 		EntityLivingBase oldDriver = (EntityLivingBase) getControllingPassenger();
 		if (getPassengers().isEmpty()) {
 			sitEntity(entity);
@@ -270,7 +291,19 @@ public class EntityNewBoat extends Entity {
 	}
 
 	protected boolean canFitPassenger(Entity passenger) {
-		return this.getPassengers().size() < 2;
+		return this.getPassengers().size() < getMaxPassengers() && !areEyesInWater();
+	}
+
+	protected int getMaxPassengers() {
+		return ConfigBlocksItems.newBoatPassengerSeat ? 2 : 1;
+	}
+
+	private boolean areEyesInWater() {
+		double eyes = boundingBox.minY + height * EYE_HEIGHT;
+		int x = MathHelper.floor_double(posX);
+		int y = MathHelper.floor_double(eyes);
+		int z = MathHelper.floor_double(posZ);
+		return worldObj.getBlock(x, y, z).getMaterial() == Material.water && eyes < getLiquidHeight(worldObj, x, y, z);
 	}
 
 	/**
@@ -291,6 +324,9 @@ public class EntityNewBoat extends Entity {
 			return false;
 		} else if (!this.worldObj.isRemote && !this.isDead) {
 			if (source instanceof EntityDamageSourceIndirect && source.getEntity() != null && this.isPassenger(source.getEntity())) {
+				return false;
+			}
+			if (source.isExplosion() && source.getEntity() instanceof EntityLiving && !worldObj.getGameRules().getGameRuleBooleanValue("mobGriefing")) {
 				return false;
 			}
 			this.setForwardDirection(-this.getForwardDirection());
@@ -323,11 +359,11 @@ public class EntityNewBoat extends Entity {
 
 	@Override
 	public void setDead() {
+		super.setDead();
 		if (riddenByEntity instanceof EntityLivingBase) {
 			((EntityLivingBase) riddenByEntity).dismountEntity(this);
 			riddenByEntity.ridingEntity = null;
 		}
-		super.setDead();
 		getLeash().onDeath();
 	}
 
@@ -340,8 +376,7 @@ public class EntityNewBoat extends Entity {
 			if (entityIn.boundingBox.minY < this.boundingBox.maxY) {
 				super.applyEntityCollision(entityIn);
 			}
-		}
-		if (entityIn instanceof EntityNewBoatSeat || getPassengers().contains(entityIn) || entityIn.ridingEntity instanceof EntityNewBoat || entityIn.ridingEntity instanceof EntityNewBoatSeat) {
+		} else if (entityIn instanceof EntityNewBoatSeat || getPassengers().contains(entityIn) || entityIn.ridingEntity instanceof EntityNewBoat || entityIn.ridingEntity instanceof EntityNewBoatSeat) {
 		} else if (entityIn.boundingBox.minY <= this.boundingBox.minY) {
 			super.applyEntityCollision(entityIn);
 		}
@@ -439,10 +474,7 @@ public class EntityNewBoat extends Entity {
 				for (int z = minZ; z <= maxZ; z++) {
 					Block block = this.worldObj.getBlock(x, y, z);
 
-					if (block == Blocks.snow_layer) {
-						this.worldObj.setBlockToAir(x, y, z);
-						this.isCollidedHorizontally = false;
-					} else if (block == Blocks.waterlily || block == ExternalContent.Blocks.BOP_LILYPAD.get()) {
+					if (block == Blocks.waterlily || block == ExternalContent.Blocks.BOP_LILYPAD.get()) {
 						this.worldObj.func_147480_a(x, y, z, true); // breakBlock
 						this.isCollidedHorizontally = false;
 					}
@@ -488,7 +520,7 @@ public class EntityNewBoat extends Entity {
 
 		if (this.canPassengerSteer() && !chunkMissing) {
 			this.collideWithSurfaceBlocks();
-			if (this.getPassengers().size() == 0) {
+			if (!(this.getControllingPassenger() instanceof EntityPlayer)) {
 				this.setPaddleState(false, false);
 			}
 
@@ -512,13 +544,18 @@ public class EntityNewBoat extends Entity {
 			this.motionY = 0.0D;
 			this.motionZ = 0.0D;
 			this.deltaRotation = 0.0F;
+			this.func_145775_I(); // doBlockCollisions
 		}
 
 		for (int i = 0; i <= 1; ++i) {
 			if (this.getPaddleState(i)) {
 				if ((double) (this.paddlePositions[i] % ((float) Math.PI * 2F)) <= (Math.PI / 4D) && ((double) this.paddlePositions[i] + 0.39269909262657166D) % (Math.PI * 2D) >= (Math.PI / 4D)) {
-					if (getPaddleSound() != null)
-						playSound(getPaddleSound(), 1, 1);
+					String sound = getPaddleSound();
+					if (sound != null) {
+						double yaw = Math.toRadians(rotationYaw);
+						int side = i == 1 ? 1 : -1;
+						worldObj.playSoundEffect(posX - side * Math.cos(yaw), posY, posZ - side * Math.sin(yaw), sound, 1, 0.8F + 0.4F * rand.nextFloat());
+					}
 				}
 				this.paddlePositions[i] = (float) ((double) this.paddlePositions[i] + 0.39269909262657166D);
 			} else {
@@ -526,7 +563,8 @@ public class EntityNewBoat extends Entity {
 			}
 		}
 
-		this.func_145775_I(); // doBlockCollisions
+		tickBubbleColumn();
+
 		List<Entity> list = this.worldObj.getEntitiesWithinAABBExcludingEntity(this,
 				this.boundingBox.expand(0.20000000298023224D, -0.009999999776482582D,
 						0.20000000298023224D)/* , EntitySelectors.<Entity>getTeamCollisionPredicate(this) */);
@@ -538,10 +576,9 @@ public class EntityNewBoat extends Entity {
 				Entity entity = list.get(j);
 
 				if (entity.ridingEntity != this) {
-					if (flag && this.getPassengers().size() < 2 && !entity.isRiding() && entity.width < this.width && entity instanceof EntityLivingBase && !staysOut(entity)) {
-						if (canEntitySit(entity)) {
-							addToBoat(entity);
-						}
+					if (flag && this.getPassengers().size() < getMaxPassengers() && !entity.isRiding() && entity.width < this.width && entity instanceof EntityLivingBase
+							&& !staysOut(entity) && canEntitySit(entity)) {
+						addToBoat(entity);
 					} else {
 						this.applyEntityCollision(entity);
 					}
@@ -562,6 +599,79 @@ public class EntityNewBoat extends Entity {
 	private boolean isChunkMissingOnClient() {
 		return this.worldObj.isRemote && this.worldObj
 				.getChunkFromBlockCoords(MathHelper.floor_double(this.posX), MathHelper.floor_double(this.posZ)).isEmpty();
+	}
+
+	/**
+	 * The column rocks the boat for a while, then sinks it or throws it up.
+	 */
+	public void onAboveBubbleColumn(boolean down) {
+		if (!worldObj.isRemote) {
+			isAboveBubbleColumn = true;
+			isBubbleColumnDown = down;
+			if (getBubbleTime() == 0) {
+				setBubbleTime(BUBBLE_TIME);
+			}
+		}
+		if (!isUnderWater() && rand.nextInt(100) == 0) {
+			if (worldObj.isRemote) {
+				worldObj.playSound(posX, posY, posZ, getSplashSound(), 1, 0.8F + 0.4F * rand.nextFloat(), false);
+				worldObj.spawnParticle("splash", posX + rand.nextFloat(), posY + 0.7D, posZ + rand.nextFloat(), 0, 0, 0);
+			} else {
+				VibrationManager.emit(worldObj, VibrationEvent.SPLASH, posX, boundingBox.minY, posZ, getControllingPassenger(), null);
+			}
+		}
+	}
+
+	private void tickBubbleColumn() {
+		if (worldObj.isRemote) {
+			bubbleMultiplier = MathHelper.clamp_float(bubbleMultiplier + (getBubbleTime() > 0 ? 0.05F : -0.1F), 0, 1);
+			prevBubbleAngle = bubbleAngle;
+			bubbleAngle = 10 * (float) Math.sin(0.5D * ticksExisted) * bubbleMultiplier;
+			return;
+		}
+		int time = isAboveBubbleColumn ? getBubbleTime() - 1 : 0;
+		setBubbleTime(Math.max(time, 0));
+		if (isAboveBubbleColumn && time == 0) {
+			if (isBubbleColumnDown) {
+				removePassengers();
+			}
+			worldObj.setEntityState(this, isBubbleColumnDown ? STATE_SUNK : STATE_THROWN);
+			leaveBubbleColumn(isBubbleColumnDown);
+		}
+		isAboveBubbleColumn = false;
+	}
+
+	private void leaveBubbleColumn(boolean down) {
+		if (down) {
+			motionY -= 0.7D;
+		} else {
+			motionY = 0.6D;
+		}
+	}
+
+	@Override
+	public void handleHealthUpdate(byte state) {
+		if (state == STATE_SUNK || state == STATE_THROWN) {
+			leaveBubbleColumn(state == STATE_SUNK);
+		} else {
+			super.handleHealthUpdate(state);
+		}
+	}
+
+	private int getBubbleTime() {
+		return dataWatcher.getWatchableObjectInt(DATA_ID_BUBBLE_TIME);
+	}
+
+	private void setBubbleTime(int time) {
+		dataWatcher.updateObject(DATA_ID_BUBBLE_TIME, time);
+	}
+
+	public float getBubbleAngle(float partialTicks) {
+		return prevBubbleAngle + (bubbleAngle - prevBubbleAngle) * partialTicks;
+	}
+
+	public boolean isUnderWater() {
+		return status == Status.UNDER_WATER || status == Status.UNDER_FLOWING_WATER;
 	}
 
 	private boolean canEntitySit(Entity entity) {
@@ -751,8 +861,8 @@ public class EntityNewBoat extends Entity {
 		int l = MathHelper.ceiling_double_int(axisalignedbb.minY + 0.001D);
 		int i1 = MathHelper.floor_double(axisalignedbb.minZ);
 		int j1 = MathHelper.ceiling_double_int(axisalignedbb.maxZ);
-		boolean flag = false; //TODO: Cleanup
-		this.waterLevel = Double.MIN_VALUE;
+		boolean flag = false;
+		this.waterLevel = -Double.MAX_VALUE;
 
 		for (int k1 = i; k1 < j; ++k1) {
 			for (int l1 = k; l1 < l; ++l1) {
@@ -763,7 +873,6 @@ public class EntityNewBoat extends Entity {
 						float f = getLiquidHeight(this.worldObj, k1, l1, i2);
 						this.waterLevel = Math.max(f, this.waterLevel);
 						flag |= axisalignedbb.minY < (double) f;
-						if (flag) return true;
 					}
 				}
 			}
@@ -792,7 +901,7 @@ public class EntityNewBoat extends Entity {
 					Block iblockstate = this.worldObj.getBlock(k1, l1, i2);
 
 					if (iblockstate.getMaterial() == Material.water && d0 < (double) getLiquidHeight(this.worldObj, k1, l1, i2)) {
-						if (worldObj.getBlockMetadata(k1, l1, i2) != 0) {
+						if (worldObj.getBlockMetadata(k1, l1, i2) != 0 && !(iblockstate instanceof BlockBubbleColumn)) {
 							EntityNewBoat.Status EntityNewBoat$status = EntityNewBoat.Status.UNDER_FLOWING_WATER;
 							return EntityNewBoat$status;
 						}
@@ -808,7 +917,7 @@ public class EntityNewBoat extends Entity {
 
 	public static float getBlockLiquidHeight(World world, int x, int y, int z) {
 		int i = world.getBlockMetadata(x, y, z);
-		return (i % 8) == 0 && world.getBlock(x, y + 1, z).getMaterial() == Material.water ? 1.0F : 1.0F - BlockLiquid.getLiquidHeightPercent(i);
+		return world.getBlock(x, y + 1, z).getMaterial() == Material.water ? 1.0F : 1.0F - BlockLiquid.getLiquidHeightPercent(i);
 	}
 
 	public static float getLiquidHeight(World world, int x, int y, int z) {
@@ -826,9 +935,12 @@ public class EntityNewBoat extends Entity {
 
 		if (this.previousStatus == EntityNewBoat.Status.IN_AIR && this.status != EntityNewBoat.Status.IN_AIR && this.status != EntityNewBoat.Status.ON_LAND) {
 			this.waterLevel = this.getBoundingBox().minY + (double) this.height;
-			this.setPosition(this.posX, (double) (this.getWaterLevelAbove() - this.height) + 0.101D, this.posZ);
-			this.motionY = 0.0D;
-			this.lastYd = 0.0D;
+			double y = (double) (this.getWaterLevelAbove() - this.height) + 0.101D;
+			if (worldObj.getCollidingBoundingBoxes(this, boundingBox.getOffsetBoundingBox(0, y - posY, 0)).isEmpty()) {
+				this.setPosition(this.posX, y, this.posZ);
+				this.motionY = 0.0D;
+				this.lastYd = 0.0D;
+			}
 			this.status = EntityNewBoat.Status.IN_WATER;
 		} else {
 			if (this.status == EntityNewBoat.Status.IN_WATER) {
@@ -930,12 +1042,27 @@ public class EntityNewBoat extends Entity {
 		Vec3 vec3d = (Vec3.createVectorHelper(f, 0.0D, 0.0D));
 		vec3d.rotateAroundY(-this.rotationYaw * 0.017453292F - ((float) Math.PI / 2F));
 		passenger.setPosition(this.posX + vec3d.xCoord, this.posY + (double) f1, this.posZ + vec3d.zCoord);
-		if (ConfigTweaks.stopBoatRotationLock) {
-			return;
-		} else {
+		if (passenger instanceof EntityLiving mob) {
+			turnMob(mob);
+		} else if (!ConfigTweaks.stopBoatRotationLock) {
 			passenger.rotationYaw += this.deltaRotation;
 			this.applyYawToEntity(passenger);
 		}
+	}
+
+	/**
+	 * Mobs look around, but their body always faces the front.
+	 */
+	private void turnMob(EntityLiving mob) {
+		if (mob instanceof EntityBreeze) {
+			return;
+		}
+		int offset = getPassengerYawOffset(mob);
+		float limit = IHeadTurnLimit.get(mob, MOB_HEAD_LIMIT);
+		mob.rotationYaw = mob.renderYawOffset = rotationYaw + offset;
+		mob.prevRotationYaw = mob.prevRenderYawOffset = prevRotationYaw + offset;
+		float turn = MathHelper.wrapAngleTo180_float(mob.rotationYawHead + deltaRotation - mob.rotationYaw);
+		mob.rotationYawHead = mob.rotationYaw + MathHelper.clamp_float(turn, -limit, limit);
 	}
 
 	/**
@@ -1002,7 +1129,7 @@ public class EntityNewBoat extends Entity {
 			}
 		}
 
-		if (compound.hasKey("CustomName", 9) && compound.getString("CustomName").length() > 0) {
+		if (compound.hasKey("CustomName", 8) && compound.getString("CustomName").length() > 0) {
 			this.entityName = compound.getString("CustomName");
 		}
 	}
@@ -1035,35 +1162,8 @@ public class EntityNewBoat extends Entity {
 	protected void updateFallState(double y, boolean onGroundIn) {
 		this.lastYd = this.motionY;
 
-		if (!this.isRiding()) {
-			if (onGroundIn) {
-				if (this.fallDistance > 3.0F) {
-					if (this.status != EntityNewBoat.Status.ON_LAND && this.getControllingPassenger() instanceof EntityPlayer) {
-						this.fallDistance = 0.0F;
-						return;
-					}
-
-					this.fall(this.fallDistance);
-
-					if (!this.worldObj.isRemote && !this.isDead) {
-						this.setDead();
-
-						if (this.worldObj.getGameRules().getGameRuleBooleanValue("doMobLoot")) {
-							for (int i = 0; i < 3; ++i) {
-								this.entityDropItem(getPlankToDrop(), 0.0F);
-							}
-
-							for (int j = 0; j < 2; ++j) {
-								this.entityDropItem(new ItemStack(Items.stick), 0.0F);
-							}
-						}
-					}
-				}
-
-				this.fallDistance = 0.0F;
-			} else if (this.worldObj.getBlock((int) posX, (int) (posY - 1D), (int) posZ).getMaterial() != Material.water && y < 0.0D) {
-				this.fallDistance = (float) ((double) this.fallDistance - y);
-			}
+		if (onGroundIn) {
+			this.fallDistance = 0.0F;
 		}
 	}
 

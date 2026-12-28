@@ -22,6 +22,11 @@ public class EntityNewBoatWithChest extends EntityNewBoat implements IInventory 
 	}
 
 	@Override
+	protected int getMaxPassengers() {
+		return 1;
+	}
+
+	@Override
 	public int getSizeInventory() {
 		return 27;
 	}
@@ -191,8 +196,10 @@ public class EntityNewBoatWithChest extends EntityNewBoat implements IInventory 
 	 */
 	@Override
 	public boolean interactFirst(EntityPlayer player) {
-		if (!this.worldObj.isRemote && player.isSneaking()) {
-			player.displayGUIChest(this);
+		if (player.isSneaking() || !canFitPassenger(player)) {
+			if (!worldObj.isRemote) {
+				player.displayGUIChest(this);
+			}
 			return true;
 		}
 		return super.interactFirst(player);
@@ -200,7 +207,7 @@ public class EntityNewBoatWithChest extends EntityNewBoat implements IInventory 
 
 	@Override
 	protected float getDefaultRiderOffset() {
-		return 0.2f;
+		return 0.15f;
 	}
 
 	public float getChestHeight() {

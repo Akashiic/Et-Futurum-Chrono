@@ -6,6 +6,7 @@ import ganymedes01.etfuturum.client.renderer.ModernGlint;
 import net.minecraft.client.renderer.OpenGlHelper;
 import net.minecraft.client.renderer.Tessellator;
 import net.minecraft.client.renderer.entity.RenderItem;
+import net.minecraft.item.ItemStack;
 import org.lwjgl.opengl.GL11;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -24,6 +25,8 @@ public abstract class MixinRenderItem {
 	@Unique
 	private static final String etfuturum$METHOD = "renderDroppedItem(Lnet/minecraft/entity/item/EntityItem;Lnet/minecraft/util/IIcon;IFFFFI)V";
 	@Unique
+	private static final String etfuturum$GUI_METHOD = "renderItemIntoGUI(Lnet/minecraft/client/gui/FontRenderer;Lnet/minecraft/client/renderer/texture/TextureManager;Lnet/minecraft/item/ItemStack;IIZ)V";
+	@Unique
 	private static final String etfuturum$GLINT = "Lnet/minecraft/client/renderer/entity/RenderItem;RES_ITEM_GLINT:Lnet/minecraft/util/ResourceLocation;";
 	@Unique
 	private static final String etfuturum$DEPTH_FUNC = "Lorg/lwjgl/opengl/GL11;glDepthFunc(I)V";
@@ -35,6 +38,25 @@ public abstract class MixinRenderItem {
 
 	@Unique
 	private int etfuturum$glintLayer;
+
+	@WrapOperation(method = {etfuturum$METHOD, etfuturum$GUI_METHOD}, at = @At(value = "INVOKE", target = "Lnet/minecraft/item/ItemStack;hasEffect(I)Z", remap = false), remap = false)
+	private boolean etfuturum$drawGlintLast(ItemStack stack, int pass, Operation<Boolean> original) {
+		return ModernGlint.hasEffect(stack, pass, original.call(stack, pass));
+	}
+
+	/**
+	 * It is not visible, but the glint would be drawn on it and not only on the icon.
+	 */
+	@WrapOperation(method = etfuturum$GUI_METHOD, at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/Tessellator;draw()I", ordinal = 0, remap = true), remap = false)
+	private int etfuturum$keepDepthBehindIcon(Tessellator tessellator, Operation<Integer> original) {
+		if (!ModernGlint.isEnabled()) {
+			return original.call(tessellator);
+		}
+		GL11.glDepthMask(false);
+		int size = original.call(tessellator);
+		GL11.glDepthMask(true);
+		return size;
+	}
 
 	@WrapOperation(method = etfuturum$METHOD, at = @At(value = "INVOKE", target = "Lorg/lwjgl/opengl/GL11;glColor4f(FFFF)V", ordinal = 0, remap = false),
 			slice = @Slice(from = @At(value = "FIELD", target = etfuturum$GLINT, remap = true), to = @At(value = "INVOKE", target = etfuturum$DEPTH_FUNC, ordinal = 1, remap = false)), remap = false)

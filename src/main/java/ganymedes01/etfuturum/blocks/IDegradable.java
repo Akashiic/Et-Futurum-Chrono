@@ -239,50 +239,8 @@ public interface IDegradable {
 	 */
 	default void spawnParticles(World world, int x, int y, int z, int type) {
 		if (world.isRemote) {
-			Random random = world.rand;
-			double d0 = 0.0625D;
-
 			playSound(world, x + 0.5D, y + 0.5D, z + 0.5D, type);
-
-			for (int l = 0; l < 10; ++l) {
-				double d1 = x + random.nextFloat();
-				double d2 = y + random.nextFloat();
-				double d3 = z + random.nextFloat();
-
-				if (l == 0 && !world.getBlock(x, y + 1, z).isOpaqueCube()) {
-					d2 = y + 1 + d0;
-				}
-
-				if (l == 1 && !world.getBlock(x, y - 1, z).isOpaqueCube()) {
-					d2 = y - d0;
-				}
-
-				if (l == 2 && !world.getBlock(x, y, z + 1).isOpaqueCube()) {
-					d3 = z + 1 + d0;
-				}
-
-				if (l == 3 && !world.getBlock(x, y, z - 1).isOpaqueCube()) {
-					d3 = z - d0;
-				}
-
-				if (l == 4 && !world.getBlock(x + 1, y, z).isOpaqueCube()) {
-					d1 = x + 1 + d0;
-				}
-
-				if (l == 5 && !world.getBlock(x - 1, y, z).isOpaqueCube()) {
-					d1 = x - d0;
-				}
-
-				if (d1 < x || d1 > x + 1 || d2 < 0.0D || d2 > y + 1 || d3 < z || d3 > z + 1) {
-					if (type == 0) {
-						CustomParticles.spawnCopperWaxOnParticle(world, d1, d2, d3);
-					} else if (type == 1) {
-						CustomParticles.spawnCopperWaxOffParticle(world, d1, d2, d3);
-					} else {
-						CustomParticles.spawnCopperScrapeParticle(world, d1, d2, d3);
-					}
-				}
-			}
+			CustomParticles.spawnOnBlockFaces(world, x, y, z, type == 0 ? CustomParticles.BlockParticle.WAX_ON : type == 1 ? CustomParticles.BlockParticle.WAX_OFF : CustomParticles.BlockParticle.SCRAPE);
 		}
 	}
 }

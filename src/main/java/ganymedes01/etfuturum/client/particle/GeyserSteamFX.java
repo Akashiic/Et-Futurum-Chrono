@@ -8,7 +8,7 @@ import net.minecraft.world.World;
  */
 public class GeyserSteamFX extends EtFuturumFXParticle {
 
-	private static final double FRICTION = 0.725D;
+	private static final double FRICTION = 0.725D / 0.98D;
 	private static final int TEXTURES = 8;
 
 	public GeyserSteamFX(World world, double x, double y, double z, int waterHeight, float baseSpeed, String texture) {
@@ -35,6 +35,6 @@ public class GeyserSteamFX extends EtFuturumFXParticle {
 		motionX *= FRICTION;
 		motionY *= FRICTION;
 		motionZ *= FRICTION;
-		currentTexture = Math.min(particleAge * textures / particleMaxAge, textures - 1);
+		currentTexture = getFrame();
 	}
 }

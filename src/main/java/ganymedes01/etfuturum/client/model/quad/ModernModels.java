@@ -162,8 +162,15 @@ public final class ModernModels {
 
 	private static void readDisplays(JsonObject json, Map<String, DisplayTransform> displays) {
 		if (json.has("display")) {
-			for (Map.Entry<String, JsonElement> entry : json.getAsJsonObject("display").entrySet()) {
-				displays.putIfAbsent(entry.getKey(), new DisplayTransform(entry.getValue().getAsJsonObject()));
+			JsonObject display = json.getAsJsonObject("display");
+			for (Map.Entry<String, JsonElement> entry : display.entrySet()) {
+				DisplayTransform transform = new DisplayTransform(entry.getValue().getAsJsonObject());
+				displays.putIfAbsent(entry.getKey(), transform);
+				//Without its own transform the left hand uses the one of the right hand, and not the one of the parent
+				String leftHand = entry.getKey().replace("_righthand", "_lefthand");
+				if (!display.has(leftHand)) {
+					displays.putIfAbsent(leftHand, transform);
+				}
 			}
 		}
 	}

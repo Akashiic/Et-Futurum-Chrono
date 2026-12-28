@@ -392,6 +392,9 @@ public class Raid {
 		if (ForgeEventFactory.canEntitySpawn(raider, world, pos.posX, pos.posY, pos.posZ) == Event.Result.DENY) {
 			return false;
 		}
+		if (raider instanceof EntityRaider member) {
+			member.spawnAsMember();
+		}
 		raider.onSpawnWithEgg(null);
 		if (raider instanceof EntityRaider illager && random.nextFloat() < ENCHANTMENT_CHANCES[omenLevel]) {
 			illager.enchantForRaid(wave > NORMAL_WAVES ? 2 : wave > getWaves(EnumDifficulty.EASY) ? 1 : 0);

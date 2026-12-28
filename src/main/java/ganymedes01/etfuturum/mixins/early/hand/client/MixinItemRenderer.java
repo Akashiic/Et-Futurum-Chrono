@@ -86,6 +86,7 @@ public class MixinItemRenderer {
 	private ResourceLocation placeMap(ResourceLocation background, float partialTicks) {
 		HandMatrix matrix = HandTransform.mapPaper(mc.thePlayer.getSwingProgress(partialTicks), etfuturum$getPitch(partialTicks), etfuturum$getHeight(partialTicks));
 		HandPlacer.multiply(matrix);
+		GL11.glDisable(GL11.GL_LIGHTING); // Maps are as bright from each side. It is turned off after the hands anyway.
 		return MapBackground.get(itemToRender, background);
 	}
 
