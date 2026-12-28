@@ -869,6 +869,7 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 
 			if (ConfigMixins.boundedBlockBreakingParticles) {
 				mixins.add("boundedparticles.client.MixinEffectRenderer");
+				mixins.add("boundedparticles.client.MixinEntityDiggingFX");
 			}
 
 			if (ConfigMixins.furnaceCrackle) {
