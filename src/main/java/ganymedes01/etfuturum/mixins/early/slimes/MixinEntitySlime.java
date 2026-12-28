@@ -18,11 +18,13 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
+import org.spongepowered.asm.mixin.Dynamic;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
@@ -112,8 +114,19 @@ public abstract class MixinEntitySlime extends EntityLiving {
 	/**
 	 * The small ones keep the name and stay in the world if the large one did.
 	 */
-	@WrapOperation(method = "setDead", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/World;spawnEntityInWorld(Lnet/minecraft/entity/Entity;)Z"))
-	private boolean keepName(World world, Entity small, Operation<Boolean> original) {
+	@ModifyArg(method = "setDead", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/World;spawnEntityInWorld(Lnet/minecraft/entity/Entity;)Z"), require = 0)
+	private Entity keepName(Entity small) {
+		return etfuturum$inheritName(small);
+	}
+
+	@Dynamic("Used by servers with Bukkit")
+	@ModifyArg(method = "setDead", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/World;addEntity(Lnet/minecraft/entity/Entity;Lorg/bukkit/event/entity/CreatureSpawnEvent$SpawnReason;)Z", remap = false), index = 0, require = 0, expect = 0)
+	private Entity keepNameWithBukkit(Entity small) {
+		return etfuturum$inheritName(small);
+	}
+
+	@Unique
+	private Entity etfuturum$inheritName(Entity small) {
 		if (etfuturum$isModern() && small instanceof EntityLiving living) {
 			if (hasCustomNameTag()) {
 				living.setCustomNameTag(getCustomNameTag());
@@ -123,7 +136,7 @@ public abstract class MixinEntitySlime extends EntityLiving {
 				living.func_110163_bv/*enablePersistence*/();
 			}
 		}
-		return original.call(world, small);
+		return small;
 	}
 
 	@Inject(method = "makesSoundOnLand", at = @At("HEAD"), cancellable = true)

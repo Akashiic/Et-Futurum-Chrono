@@ -7,6 +7,7 @@ import ganymedes01.etfuturum.blocks.BlockBubbleColumn;
 import ganymedes01.etfuturum.compat.ExternalContent;
 import ganymedes01.etfuturum.configuration.configs.ConfigBlocksItems;
 import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
+import ganymedes01.etfuturum.core.utils.BlockBounce;
 import ganymedes01.etfuturum.items.ItemNewBoat;
 import ganymedes01.etfuturum.leash.BoatLeash;
 import ganymedes01.etfuturum.lib.Reference;
@@ -539,6 +540,10 @@ public class EntityNewBoat extends Entity {
 			this.controlBoat();
 
 			this.moveEntity(this.motionX, this.motionY, this.motionZ);
+			if (this.onGround && ConfigFunctions.enableModernEntityPhysics) {
+				//Boats touch the ground twice in a tick, so slime slows them down more than others
+				BlockBounce.stepOn(this);
+			}
 		} else {
 			this.motionX = 0.0D;
 			this.motionY = 0.0D;
@@ -575,7 +580,7 @@ public class EntityNewBoat extends Entity {
 			for (int j = 0; j < list.size(); ++j) {
 				Entity entity = list.get(j);
 
-				if (entity.ridingEntity != this) {
+				if (entity.canBePushed() && entity.ridingEntity != this) {
 					if (flag && this.getPassengers().size() < getMaxPassengers() && !entity.isRiding() && entity.width < this.width && entity instanceof EntityLivingBase
 							&& !staysOut(entity) && canEntitySit(entity)) {
 						addToBoat(entity);

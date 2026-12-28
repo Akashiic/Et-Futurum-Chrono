@@ -1,6 +1,7 @@
 package ganymedes01.etfuturum.blocks;
 
 import ganymedes01.etfuturum.EtFuturum;
+import ganymedes01.etfuturum.advancement.OverworldAdvancementHandler;
 import ganymedes01.etfuturum.client.model.quad.FurnitureModels;
 import ganymedes01.etfuturum.client.model.quad.QuadModel;
 import ganymedes01.etfuturum.core.utils.HorizontalFacing;
@@ -111,6 +112,7 @@ public class BlockCrafter extends BlockQuadModel {
 		}
 		InventoryCrafting grid = crafter.getGrid();
 		crafter.consumeIngredients();
+		OverworldAdvancementHandler.onCrafterUsed(world, x, y, z, result);
 		crafter.startCrafting();
 		ForgeDirection front = getFront(world.getBlockMetadata(x, y, z));
 		dispense(world, x, y, z, front, result);

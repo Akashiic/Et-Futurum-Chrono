@@ -12,9 +12,16 @@ public class MixinGuiTextField {
 
 	@Shadow
 	private boolean isFocused;
+	@Shadow
+	private int enabledColor;
 
 	@ModifyConstant(method = "drawTextBox", constant = @Constant(intValue = -6250336), require = 0)
 	private int highlightBorder(int color) {
 		return ModernGuis.areActive() && isFocused ? 0xFFFFFFFF : color;
+	}
+
+	@ModifyConstant(method = "drawTextBox", constant = @Constant(intValue = -3092272), require = 0)
+	private int makeCursorLikeText(int color) {
+		return ModernGuis.areActive() ? 0xFF000000 | enabledColor : color;
 	}
 }

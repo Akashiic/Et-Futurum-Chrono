@@ -22,6 +22,8 @@ public enum ModernCreativeTab {
 	FOOD_AND_DRINKS("foodAndDrink", CreativeTabs.tabFood, 2, false, new ItemStack(Items.golden_apple)),
 	INGREDIENTS("ingredients", CreativeTabs.tabMaterials, 3, false, new ItemStack(Items.iron_ingot)),
 	SPAWN_EGGS("spawnEggs", CreativeTabs.tabMisc, 4, false, new ItemStack(Items.spawn_egg, 1, 50)),
+	/** This one takes the place of no tab, and there is none if it is turned off. */
+	OPERATOR("op", OperatorTab.get(), 5, false, new ItemStack(Blocks.command_block)),
 	INVENTORY("inventory", CreativeTabs.tabInventory, 6, false, new ItemStack(Blocks.chest));
 
 	/** Columns of tabs on the screen */

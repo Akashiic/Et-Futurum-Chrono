@@ -4,6 +4,8 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import ganymedes01.etfuturum.client.gui.modern.GuiSprites;
 import ganymedes01.etfuturum.client.gui.modern.ModernGuis;
+import ganymedes01.etfuturum.client.gui.modern.ScrollingText;
+import net.minecraft.client.gui.FontRenderer;
 import net.minecraft.client.gui.GuiButton;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -37,5 +39,12 @@ public class MixinGuiButton {
 	@ModifyConstant(method = "drawButton", constant = {@Constant(intValue = 14737632), @Constant(intValue = 16777120)}, require = 0)
 	private int makeTextWhite(int color) {
 		return ModernGuis.areActive() ? 0xFFFFFF : color;
+	}
+
+	@WrapOperation(method = "drawButton", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiButton;drawCenteredString(Lnet/minecraft/client/gui/FontRenderer;Ljava/lang/String;III)V"), require = 0)
+	private void scrollText(GuiButton button, FontRenderer font, String text, int x, int y, int color, Operation<Void> original) {
+		if (!ScrollingText.draw(font, text, button.xPosition + 2, button.xPosition + button.width - 2, y, color)) {
+			original.call(button, font, text, x, y, color);
+		}
 	}
 }

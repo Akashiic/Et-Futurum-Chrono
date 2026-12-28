@@ -41,6 +41,7 @@ dependencies {
     compileOnly('com.github.GTNewHorizons:Baubles-Expanded:2.2.21-GTNH:dev')
     compileOnly("com.github.GTNewHorizons:Botania:1.13.28-GTNH:api") {transitive = false}
     compileOnly("com.github.GTNewHorizons:CraftTweaker:3.4.7:dev")
+    compileOnly("com.github.GTNewHorizons:inventory-tweaks:1.7.1:api") {transitive = false}
     compileOnly "team.chisel:Chisel:2.9.5.12:deobf"
     compileOnly "team.chisel.ctmlib:CTMLib:MC1.7.10-1.4.1.5:deobf"
     compileOnly "codechicken:NotEnoughItems:1.7.10-1.0.5.120:dev"

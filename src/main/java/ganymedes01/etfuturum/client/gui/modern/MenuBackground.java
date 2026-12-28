@@ -8,6 +8,7 @@ import net.minecraft.client.shader.Framebuffer;
 import net.minecraft.util.MathHelper;
 import net.minecraft.util.ResourceLocation;
 import org.lwjgl.opengl.GL11;
+import org.lwjgl.opengl.GL12;
 import org.lwjgl.opengl.GL14;
 import org.lwjgl.util.glu.Project;
 
@@ -26,6 +27,8 @@ public final class MenuBackground {
 	private static final ResourceLocation WORLD_HEADER = getTexture("inworld_header_separator");
 	private static final ResourceLocation FOOTER = getTexture("footer_separator");
 	private static final ResourceLocation WORLD_FOOTER = getTexture("inworld_footer_separator");
+
+	private static final ResourceLocation TAB_HEADER = getTexture("tab_header_background");
 
 	static {
 		for (int i = 0; i < PANORAMA.length; i++) {
@@ -50,6 +53,7 @@ public final class MenuBackground {
 
 	/** Size of the pattern of the menus and lists on the screen. */
 	private static final int PATTERN_SIZE = 32;
+	private static final int TAB_HEADER_PATTERN_SIZE = 16;
 	private static final int SEPARATOR_HEIGHT = 2;
 	private static final int SCROLLER_WIDTH = 6;
 
@@ -59,6 +63,7 @@ public final class MenuBackground {
 	private static boolean drawnInThisFrame;
 	private static float spin;
 	private static long lastTime;
+	private static long lastLoadingTime;
 
 	private MenuBackground() {
 	}
@@ -76,12 +81,68 @@ public final class MenuBackground {
 		lastTime = time;
 	}
 
+	private static ResourceLocation getMenu() {
+		return Minecraft.getMinecraft().theWorld == null ? MENU : WORLD_MENU;
+	}
+
 	/**
 	 * Draws it only once in each frame, because both the screens and the lists on them ask for it, and it would cover what is already there.
 	 */
 	public static void draw(int width, int height) {
+		if (drawBlurred(width, height)) {
+			drawPattern(getMenu(), 0, 0, width, height, 0);
+		}
+	}
+
+	/**
+	 * Draws it with another pattern behind the tabs.
+	 */
+	public static void drawWithTabs(int width, int height) {
+		if (drawBlurred(width, height)) {
+			GuiSprites.drawPart(TAB_HEADER, 0, 0, width, TabBar.HEIGHT, 0, 0, width, TabBar.HEIGHT, TAB_HEADER_PATTERN_SIZE, TAB_HEADER_PATTERN_SIZE);
+			drawPattern(getMenu(), 0, TabBar.HEIGHT, width, height - TabBar.HEIGHT, -TabBar.HEIGHT);
+		}
+	}
+
+	/**
+	 * Draws it with the pattern of the title screen, which can be moved.
+	 */
+	public static void drawScrolled(int width, int height, float scroll) {
+		if (drawBlurred(width, height)) {
+			GuiSprites.drawPart(MENU, 0, 0, width, height, 0, scroll, width, height, PATTERN_SIZE, PATTERN_SIZE);
+		}
+	}
+
+	/**
+	 * Draws the panorama even with a world open. While something is loading there are no frames of the game, so this also moves it.
+	 *
+	 * @param screen Where everything is being drawn
+	 */
+	public static void drawForLoading(int width, int height, Framebuffer screen) {
+		long time = Minecraft.getSystemTime();
+		spin = MathHelper.wrapAngleTo180_float(spin + Math.min(time - lastLoadingTime, 100L) / MILLISECONDS_PER_TICK * SPIN_PER_TICK);
+		lastLoadingTime = time;
+		lastTime = time;
+		drawnInThisFrame = true;
+		GL11.glDisable(GL11.GL_LIGHTING);
+		GL11.glDisable(GL11.GL_FOG);
+		drawPanorama(width, height);
+		blur(Minecraft.getMinecraft(), screen, width, height);
+		GL11.glColor4f(1F, 1F, 1F, 1F);
+		drawPattern(getMenu(), 0, 0, width, height, 0);
+	}
+
+	static void drawTabBackground(int x, int y, int width, int height) {
+		GL11.glColor4f(1F, 1F, 1F, 1F);
+		GuiSprites.drawPart(MENU, x, y, width, height, 0, 0, width, height, PATTERN_SIZE, PATTERN_SIZE);
+	}
+
+	/**
+	 * @return Whether it had not been drawn in this frame
+	 */
+	private static boolean drawBlurred(int width, int height) {
 		if (drawnInThisFrame) {
-			return;
+			return false;
 		}
 		drawnInThisFrame = true;
 		Minecraft mc = Minecraft.getMinecraft();
@@ -90,9 +151,9 @@ public final class MenuBackground {
 		if (mc.theWorld == null) {
 			drawPanorama(width, height);
 		}
-		blur(mc, width, height);
+		blur(mc, mc.getFramebuffer(), width, height);
 		GL11.glColor4f(1F, 1F, 1F, 1F);
-		drawPattern(mc.theWorld == null ? MENU : WORLD_MENU, 0, 0, width, height, 0);
+		return true;
 	}
 
 	private static void drawPattern(ResourceLocation texture, int x, int y, int width, int height, int scroll) {
@@ -126,6 +187,7 @@ public final class MenuBackground {
 			GuiSprites.bind(PANORAMA[side]);
 			GL11.glTexParameteri(GL11.GL_TEXTURE_2D, GL11.GL_TEXTURE_MIN_FILTER, GL11.GL_LINEAR);
 			GL11.glTexParameteri(GL11.GL_TEXTURE_2D, GL11.GL_TEXTURE_MAG_FILTER, GL11.GL_LINEAR);
+			clampToEdge();
 			tessellator.startDrawingQuads();
 			for (int corner = 0; corner < CORNERS.length; corner++) {
 				int[] position = SIDES[side][corner];
@@ -145,9 +207,17 @@ public final class MenuBackground {
 	}
 
 	/**
+	 * Without it, the borders of the texture that is bound are mixed with the other side of it, or with black.
+	 */
+	private static void clampToEdge() {
+		GL11.glTexParameteri(GL11.GL_TEXTURE_2D, GL11.GL_TEXTURE_WRAP_S, GL12.GL_CLAMP_TO_EDGE);
+		GL11.glTexParameteri(GL11.GL_TEXTURE_2D, GL11.GL_TEXTURE_WRAP_T, GL12.GL_CLAMP_TO_EDGE);
+	}
+
+	/**
 	 * Blurs what is on the screen. Needs framebuffers, without them the menus are only darkened.
 	 */
-	private static void blur(Minecraft mc, int width, int height) {
+	private static void blur(Minecraft mc, Framebuffer screen, int width, int height) {
 		if (!OpenGlHelper.isFramebufferEnabled()) {
 			return;
 		}
@@ -155,7 +225,6 @@ public final class MenuBackground {
 		GL11.glDisable(GL11.GL_ALPHA_TEST);
 		GL11.glDisable(GL11.GL_DEPTH_TEST);
 		GL11.glColor4f(1F, 1F, 1F, 1F);
-		Framebuffer screen = mc.getFramebuffer();
 		int filter = screen.framebufferFilter;
 		screen.setFramebufferFilter(GL11.GL_LINEAR);
 		Framebuffer source = screen;
@@ -188,6 +257,7 @@ public final class MenuBackground {
 	private static void copy(Framebuffer source, Framebuffer target, int width, int height) {
 		target.bindFramebuffer(true);
 		source.bindFramebufferTexture();
+		clampToEdge();
 		double maxU = (double) source.framebufferWidth / source.framebufferTextureWidth;
 		double maxV = (double) source.framebufferHeight / source.framebufferTextureHeight;
 		double offsetU = 0.5D / source.framebufferTextureWidth;
@@ -223,9 +293,24 @@ public final class MenuBackground {
 	 */
 	public static void drawListSeparators(int left, int top, int width, int bottom) {
 		boolean inWorld = Minecraft.getMinecraft().theWorld != null;
+		drawSeparator(inWorld ? WORLD_HEADER : HEADER, left, top - SEPARATOR_HEIGHT, width);
+		drawSeparator(inWorld ? WORLD_FOOTER : FOOTER, left, bottom, width);
+	}
+
+	static void drawTabSeparator(int left, int width) {
+		drawSeparator(HEADER, left, TabBar.HEIGHT - SEPARATOR_HEIGHT, width);
+	}
+
+	/**
+	 * The line above the buttons of the screens with tabs.
+	 */
+	public static void drawTabFooter(int width, int y) {
+		drawSeparator(FOOTER, 0, y, width);
+	}
+
+	private static void drawSeparator(ResourceLocation texture, int x, int y, int width) {
 		GL11.glColor4f(1F, 1F, 1F, 1F);
-		GuiSprites.drawPart(inWorld ? WORLD_HEADER : HEADER, left, top - SEPARATOR_HEIGHT, width, SEPARATOR_HEIGHT, 0, 0, width, SEPARATOR_HEIGHT, PATTERN_SIZE, SEPARATOR_HEIGHT);
-		GuiSprites.drawPart(inWorld ? WORLD_FOOTER : FOOTER, left, bottom, width, SEPARATOR_HEIGHT, 0, 0, width, SEPARATOR_HEIGHT, PATTERN_SIZE, SEPARATOR_HEIGHT);
+		GuiSprites.drawPart(texture, x, y, width, SEPARATOR_HEIGHT, 0, 0, width, SEPARATOR_HEIGHT, PATTERN_SIZE, SEPARATOR_HEIGHT);
 	}
 
 	public static void drawScrollbar(int x, int top, int height, int scrollerY, int scrollerHeight) {

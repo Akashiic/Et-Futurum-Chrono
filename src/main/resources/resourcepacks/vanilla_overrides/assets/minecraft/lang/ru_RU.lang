@@ -1144,3 +1144,7 @@ disconnect.loginFailedInfo.serversUnavailable=Серверы аутентифи�
 selectWorld.allowCommands.info=Такие команды, как /gamemode, /experience
 soundCategory.hostile=Враждебные мобы
 soundCategory.neutral=Мирные мобы
+
+stat.leaveGame=Выходов из игры
+stat.playOneMinute=Проведено в игре
+stat.diveOneCm=Преодолено пешком под водой

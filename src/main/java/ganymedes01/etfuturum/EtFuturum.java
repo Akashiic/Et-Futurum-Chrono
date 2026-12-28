@@ -73,6 +73,7 @@ import ganymedes01.etfuturum.configuration.configs.ConfigMechanics;
 import ganymedes01.etfuturum.configuration.configs.ConfigModCompat;
 import ganymedes01.etfuturum.configuration.configs.ConfigSounds;
 import ganymedes01.etfuturum.core.handlers.ServerEventHandler;
+import ganymedes01.etfuturum.core.handlers.StatsHandler;
 import ganymedes01.etfuturum.core.handlers.WorldEventHandler;
 import ganymedes01.etfuturum.core.proxy.CommonProxy;
 import ganymedes01.etfuturum.core.utils.IInitAction;
@@ -91,6 +92,8 @@ import ganymedes01.etfuturum.lib.Reference;
 import ganymedes01.etfuturum.entities.villager.VillagerJob;
 import ganymedes01.etfuturum.entities.villager.VillagerTrades;
 import ganymedes01.etfuturum.lib.ModernDyeColors;
+import ganymedes01.etfuturum.network.DeathCauseHandler;
+import ganymedes01.etfuturum.network.DeathCauseMessage;
 import ganymedes01.etfuturum.network.DragonFightHandler;
 import ganymedes01.etfuturum.network.DragonFightMessage;
 import ganymedes01.etfuturum.network.GhostRecipeHandler;
@@ -490,6 +493,7 @@ public class EtFuturum {
 		networkWrapper.registerMessage(OffhandStackHandler.class, OffhandStackMessage.class, 54, Side.CLIENT);
 		networkWrapper.registerMessage(OffhandActionHandler.class, OffhandActionMessage.class, 55, Side.CLIENT);
 		networkWrapper.registerMessage(OffhandRulesHandler.class, OffhandRulesMessage.class, 56, Side.CLIENT);
+		networkWrapper.registerMessage(DeathCauseHandler.class, DeathCauseMessage.class, 66, Side.CLIENT);
 		networkWrapper.registerMessage(StuckStingersHandler.class, StuckStingersMessage.class, 65, Side.CLIENT);
 		networkWrapper.registerMessage(SpearHitHandler.class, SpearHitMessage.class, 42, Side.CLIENT);
 
@@ -695,6 +699,7 @@ public class EtFuturum {
 		}
 
 		ConfigBase.postInit();
+		StatsHandler.INSTANCE.register();
 
 		OverworldBiomeManager.loadComplete();
 		EtFuturumWorldGenerator.INSTANCE.postInit();
@@ -1228,6 +1233,7 @@ public class EtFuturum {
 		config.addSoundEvent(ver, "entity.ender_eye.launch", "neutral");
 		config.addSoundEvent(ver, "entity.fishing_bobber.retrieve", "neutral");
 		config.addSoundEvent(ver, "entity.fishing_bobber.throw", "neutral");
+		config.addSoundEvent(ver, "entity.fishing_bobber.splash", "neutral");
 		config.addSoundEvent(ver, "entity.horse.eat", "neutral");
 		config.addSoundEvent(ver, "entity.cow.milk", "neutral");
 		config.addSoundEvent(ver, "entity.mooshroom.milk", "neutral");
@@ -1568,9 +1574,9 @@ public class EtFuturum {
 				"block.note_block.imitate.skeleton", "block.note_block.imitate.wither_skeleton",
 				"block.note_block.imitate.zombie", "block.note_block.trumpet", "block.note_block.trumpet_exposed", "block.note_block.trumpet_oxidized",
 				"block.note_block.trumpet_weathered", "block.pumpkin.carve", "entity.armor_stand.break", "entity.armor_stand.fall", "entity.armor_stand.hit",
-				"entity.armor_stand.place", "entity.donkey.eat", "entity.iron_golem.repair", "entity.mooshroom.eat", "entity.mooshroom.shear", "entity.mooshroom.suspicious_milk", "entity.mule.eat", "entity.player.hurt_freeze",
+				"entity.armor_stand.place", "entity.donkey.eat", "entity.donkey.jump", "entity.iron_golem.repair", "entity.mooshroom.eat", "entity.mooshroom.shear", "entity.mooshroom.suspicious_milk", "entity.mule.chest", "entity.mule.eat", "entity.mule.jump", "entity.player.hurt_freeze",
 				"entity.player.teleport", "entity.snow_golem.shear", "entity.witch.throw", "entity.zombie_horse.eat", "event.mob_effect.bad_omen", "event.mob_effect.trial_omen", "item.armor.equip_copper",
-				"item.firecharge.use", "item.lead.break", "item.lead.tied", "item.lead.untied", "item.shears.snip", "music_disc.bounce", "music_disc.flurry", "music_disc.relic");
+				"item.firecharge.use", "item.lead.break", "item.lead.tied", "item.lead.untied", "item.shears.snip", "item.horse_armor.unequip", "item.llama_carpet.unequip", "item.saddle.unequip", "music_disc.bounce", "music_disc.flurry", "music_disc.relic");
 
 		if (ConfigEntities.enablePolarBears) {
 			config.addModernSoundEvents("entity.polar_bear.ambient", "entity.polar_bear.ambient_baby", "entity.polar_bear.death", "entity.polar_bear.hurt",

@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.world.overworld.biome;
 
+import cpw.mods.fml.common.Loader;
 import ganymedes01.etfuturum.configuration.configs.ConfigEntities;
 import ganymedes01.etfuturum.configuration.configs.ConfigWorld;
 import ganymedes01.etfuturum.entities.EntityArmadillo;
@@ -7,6 +8,7 @@ import ganymedes01.etfuturum.entities.EntityBogged;
 import ganymedes01.etfuturum.entities.EntityCamel;
 import ganymedes01.etfuturum.entities.EntityFox;
 import ganymedes01.etfuturum.entities.EntityFrog;
+import ganymedes01.etfuturum.entities.EntityGoat;
 import ganymedes01.etfuturum.entities.EntityPanda;
 import ganymedes01.etfuturum.entities.EntityParched;
 import ganymedes01.etfuturum.entities.EntityParrot;
@@ -17,6 +19,7 @@ import net.minecraft.entity.monster.EntitySkeleton;
 import net.minecraft.entity.monster.EntityZombie;
 import net.minecraft.entity.passive.EntityChicken;
 import net.minecraft.entity.passive.EntityCow;
+import net.minecraft.entity.passive.EntityHorse;
 import net.minecraft.entity.passive.EntityOcelot;
 import net.minecraft.entity.passive.EntityPig;
 import net.minecraft.entity.passive.EntitySheep;
@@ -34,6 +37,9 @@ public final class OldBiomeSpawnLists {
 
 	private static final int MUTATED = 128;
 
+	/** If the snowy mountains generate, where goats belong */
+	private static boolean hasPeaks;
+
 	private OldBiomeSpawnLists() {
 	}
 
@@ -44,6 +50,7 @@ public final class OldBiomeSpawnLists {
 		if (!ConfigEntities.enableModernSpawnLists) {
 			return;
 		}
+		hasPeaks = ConfigWorld.enableNewOverworldBiomes && Loader.isModLoaded("vitagenesis");
 		BiomeGenBase[] biomes = BiomeGenBase.getBiomeGenArray();
 		for (int id = 0; id < 40; id++) {
 			update(biomes[id], id, false);
@@ -62,6 +69,9 @@ public final class OldBiomeSpawnLists {
 		boolean isJungle = is(id, BiomeGenBase.jungle, BiomeGenBase.jungleHills);
 		boolean isMesa = is(id, BiomeGenBase.mesa, BiomeGenBase.mesaPlateau, BiomeGenBase.mesaPlateau_F);
 
+		if (hasPeaks) { //Otherwise there would be no goats
+			change(biome, EnumCreatureType.creature, EntityGoat.class, 0, 1, 1);
+		}
 		//The only water creatures in the list, so the weight doesn't matter
 		change(biome, EnumCreatureType.waterCreature, EntitySquid.class, isRiver || isOcean ? 10 : 0, 1, 4);
 
@@ -74,6 +84,12 @@ public final class OldBiomeSpawnLists {
 			set(biome, EnumCreatureType.creature, EntityArmadillo.class, ConfigEntities.enableArmadillos, 10, 2, 3);
 		} else {
 			set(biome, EnumCreatureType.creature, EntityArmadillo.class, ConfigEntities.enableArmadillos, isMesa ? 6 : 0, 1, 2);
+		}
+		//Together with the donkeys, which MixinEntityHorse picks out of them
+		if (id == BiomeGenBase.plains.biomeID) {
+			change(biome, EnumCreatureType.creature, EntityHorse.class, 6, 2, 6);
+		} else if (is(id, BiomeGenBase.savanna, BiomeGenBase.savannaPlateau)) {
+			change(biome, EnumCreatureType.creature, EntityHorse.class, 2, 2, 6);
 		}
 		if (isMesa) {
 			set(biome, EnumCreatureType.creature, EntitySheep.class, true, 12, 4, 4);

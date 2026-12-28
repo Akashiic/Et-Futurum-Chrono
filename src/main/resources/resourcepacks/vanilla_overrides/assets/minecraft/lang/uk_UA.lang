@@ -1134,3 +1134,7 @@ menu.online=Minecraft Realms
 selectWorld.allowCommands.info=Команди на кшталт /gamemode, /experience
 soundCategory.hostile=Ворожі моби
 soundCategory.neutral=Дружні моби
+
+stat.leaveGame=Виходів із гри
+stat.playOneMinute=Часу зіграно
+stat.diveOneCm=Відстань ходьби під водою

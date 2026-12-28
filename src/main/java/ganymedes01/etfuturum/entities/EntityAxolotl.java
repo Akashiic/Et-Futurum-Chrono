@@ -2,6 +2,7 @@ package ganymedes01.etfuturum.entities;
 
 import com.google.common.collect.ImmutableSet;
 import ganymedes01.etfuturum.ModItems;
+import ganymedes01.etfuturum.advancement.OverworldAdvancement;
 import ganymedes01.etfuturum.core.utils.helpers.BlockPos;
 import ganymedes01.etfuturum.entities.ai.AquaticMovement;
 import ganymedes01.etfuturum.entities.ai.AquaticPathNavigator;
@@ -434,6 +435,7 @@ public class EntityAxolotl extends EntityAnimal implements IBucketable {
 				player.addPotionEffect(new PotionEffect(Potion.regeneration.id, Math.min(MAX_REGENERATION_TICKS, REGENERATION_TICKS + duration)));
 			}
 			player.removePotionEffect(Potion.digSlowdown.id);
+			OverworldAdvancement.KILL_AXOLOTL_TARGET.award(player);
 		}
 	}
 

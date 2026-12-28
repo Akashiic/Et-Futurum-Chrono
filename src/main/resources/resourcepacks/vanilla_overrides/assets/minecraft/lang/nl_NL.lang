@@ -1130,3 +1130,7 @@ disconnect.loginFailedInfo.serversUnavailable=De verificatieservers zijn momente
 selectWorld.allowCommands.info=Opdrachten zoals /gamemode en /experience
 soundCategory.hostile=Vijandige wezens
 soundCategory.neutral=Vriendelijke wezens
+
+stat.leaveGame=Spellen afgesloten
+stat.playOneMinute=Tijd gespeeld
+stat.diveOneCm=Afstand gelopen onder water

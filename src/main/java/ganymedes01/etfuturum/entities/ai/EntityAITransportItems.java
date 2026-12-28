@@ -4,6 +4,7 @@ import ganymedes01.etfuturum.blocks.BlockCopperChest;
 import ganymedes01.etfuturum.configuration.configs.ConfigEntities;
 import ganymedes01.etfuturum.core.utils.helpers.BlockPos;
 import ganymedes01.etfuturum.entities.EntityCopperGolem;
+import ganymedes01.etfuturum.entities.PanicCauses;
 import ganymedes01.etfuturum.vibration.VibrationEvent;
 import ganymedes01.etfuturum.vibration.VibrationManager;
 import net.minecraft.block.Block;
@@ -98,7 +99,7 @@ public class EntityAITransportItems extends EntityAIBase {
 	}
 
 	private boolean canWork() {
-		return !golem.getLeashed() && golem.getAITarget() == null && !golem.isBurning();
+		return !golem.getLeashed() && golem.getAITarget() == null && !PanicCauses.isAlarmed(golem);
 	}
 
 	@Override

@@ -6,6 +6,9 @@ import cpw.mods.fml.common.network.IGuiHandler;
 import cpw.mods.fml.common.registry.EntityRegistry;
 import cpw.mods.fml.common.registry.GameRegistry;
 import cpw.mods.fml.relauncher.Side;
+import ganymedes01.etfuturum.advancement.OverworldAdvancement;
+import ganymedes01.etfuturum.advancement.OverworldAdvancementHandler;
+import ganymedes01.etfuturum.entities.PanicCauses;
 import ganymedes01.etfuturum.items.BookCopies;
 import ganymedes01.etfuturum.EtFuturum;
 import ganymedes01.etfuturum.ModBlocks;
@@ -40,6 +43,7 @@ import ganymedes01.etfuturum.configuration.configs.ConfigMechanics;
 import ganymedes01.etfuturum.configuration.configs.ConfigMixins;
 import ganymedes01.etfuturum.configuration.configs.ConfigTweaks;
 import ganymedes01.etfuturum.configuration.configs.ConfigWorld;
+import ganymedes01.etfuturum.core.handlers.EquipmentShearingHandler;
 import ganymedes01.etfuturum.core.handlers.MagmaSpawnHandler;
 import ganymedes01.etfuturum.core.handlers.AnimalVariantEvents;
 import ganymedes01.etfuturum.core.handlers.DragonFireballHandler;
@@ -54,11 +58,13 @@ import ganymedes01.etfuturum.core.handlers.BeeStingerHandler;
 import ganymedes01.etfuturum.core.handlers.ParrotShoulderHandler;
 import ganymedes01.etfuturum.core.handlers.PiglinEventHandler;
 import ganymedes01.etfuturum.core.handlers.RaidEventHandler;
+import ganymedes01.etfuturum.core.handlers.DeathCauseSender;
 import ganymedes01.etfuturum.core.handlers.RecoveryCompassHandler;
 import ganymedes01.etfuturum.core.handlers.RespawnEventHandler;
 import ganymedes01.etfuturum.core.handlers.SculkEventHandler;
 import ganymedes01.etfuturum.core.handlers.ModernToolUse;
 import ganymedes01.etfuturum.core.handlers.ServerEventHandler;
+import ganymedes01.etfuturum.core.handlers.SpawnGroupHandler;
 import ganymedes01.etfuturum.core.handlers.ShieldEventHandler;
 import ganymedes01.etfuturum.core.handlers.SweepAttackHandler;
 import ganymedes01.etfuturum.core.handlers.TotemEventHandler;
@@ -323,6 +329,9 @@ public class CommonProxy implements IGuiHandler {
 		if (ModBlocks.MAGMA.isEnabled()) {
 			MinecraftForge.EVENT_BUS.register(MagmaSpawnHandler.INSTANCE);
 		}
+		if (ConfigFunctions.enableModernAdvancements) {
+			OverworldAdvancement.registerStory();
+		}
 		if (ConfigFunctions.enableNetherAdvancements) {
 			NetherAdvancement.register();
 			FMLCommonHandler.instance().bus().register(NetherAdvancementHandler.INSTANCE);
@@ -332,6 +341,12 @@ public class CommonProxy implements IGuiHandler {
 			EndAdvancement.register();
 			FMLCommonHandler.instance().bus().register(EndAdvancementHandler.INSTANCE);
 			MinecraftForge.EVENT_BUS.register(EndAdvancementHandler.INSTANCE);
+		}
+		if (ConfigFunctions.enableModernAdvancements) {
+			OverworldAdvancement.registerOthers();
+			OverworldAdvancementHandler.INSTANCE.init();
+			FMLCommonHandler.instance().bus().register(OverworldAdvancementHandler.INSTANCE);
+			MinecraftForge.EVENT_BUS.register(OverworldAdvancementHandler.INSTANCE);
 		}
 
 		if (ModItems.TOTEM_OF_UNDYING.isEnabled()) {
@@ -356,6 +371,12 @@ public class CommonProxy implements IGuiHandler {
 		if (ConfigFunctions.enableModernLeads) {
 			MinecraftForge.EVENT_BUS.register(LeashEventHandler.INSTANCE);
 		}
+		if (ConfigEntities.enableModernAnimals) {
+			MinecraftForge.EVENT_BUS.register(PanicCauses.INSTANCE);
+		}
+		if (ConfigFunctions.enableEquipmentShearing) {
+			MinecraftForge.EVENT_BUS.register(EquipmentShearingHandler.INSTANCE);
+		}
 		if (ConfigFunctions.enableModernGameRules) {
 			MinecraftForge.EVENT_BUS.register(GameRuleEventHandler.INSTANCE);
 			FMLCommonHandler.instance().bus().register(GameRuleEventHandler.INSTANCE);
@@ -366,6 +387,7 @@ public class CommonProxy implements IGuiHandler {
 		if (ConfigFunctions.enableRecipeBook) {
 			FMLCommonHandler.instance().bus().register(RecipeBookHandler.INSTANCE);
 		}
+		MinecraftForge.EVENT_BUS.register(DeathCauseSender.INSTANCE);
 		if (ModItems.RECOVERY_COMPASS.isEnabled()) {
 			FMLCommonHandler.instance().bus().register(RecoveryCompassHandler.INSTANCE);
 			MinecraftForge.EVENT_BUS.register(RecoveryCompassHandler.INSTANCE);
@@ -952,6 +974,7 @@ public class CommonProxy implements IGuiHandler {
 		OldBiomeSpawnLists.init();
 		NetherSpawnLists.register();
 		MinecraftForge.EVENT_BUS.register(NetherSpawnHandler.INSTANCE);
+		SpawnGroupHandler.register();
 	}
 
 	/**

@@ -34,7 +34,7 @@ public class MixinGuiScreenOptionsSounds extends GuiScreen {
 		for (Object object : buttonList) {
 			GuiButton button = (GuiButton) object;
 			if (button.id == 200) {
-				button.yPosition = height - 27;
+				button.yPosition = height - 26;
 			} else if (button.id == SoundCategory.MASTER.getCategoryId()) {
 				button.yPosition = top;
 			} else {

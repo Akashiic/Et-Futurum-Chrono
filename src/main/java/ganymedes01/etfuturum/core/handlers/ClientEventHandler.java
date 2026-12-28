@@ -29,6 +29,7 @@ import ganymedes01.etfuturum.client.WorldIconManager;
 import ganymedes01.etfuturum.client.gui.GuiConfigWarning;
 import ganymedes01.etfuturum.client.gui.GuiGamemodeSwitcher;
 import ganymedes01.etfuturum.client.particle.DeferredBubbleFX;
+import ganymedes01.etfuturum.client.particle.ExplosionParticles;
 import ganymedes01.etfuturum.client.particle.NetherParticles;
 import ganymedes01.etfuturum.client.renderer.entity.elytra.LayerBetterElytra;
 import ganymedes01.etfuturum.client.sound.BeeFlySound;
@@ -74,11 +75,9 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.audio.ISound;
 import net.minecraft.client.audio.PositionedSound;
 import net.minecraft.client.audio.PositionedSoundRecord;
-import net.minecraft.client.entity.EntityClientPlayerMP;
 import net.minecraft.client.entity.EntityPlayerSP;
 import net.minecraft.client.gui.GuiMainMenu;
 import net.minecraft.client.gui.GuiScreen;
-import net.minecraft.client.gui.GuiScreenBook;
 import net.minecraft.client.gui.GuiWinGame;
 import net.minecraft.client.gui.inventory.GuiInventory;
 import net.minecraft.client.particle.EntityDiggingFX;
@@ -131,6 +130,7 @@ public class ClientEventHandler {
 
 	public static final ClientEventHandler INSTANCE = new ClientEventHandler();
 	private final Minecraft mc = FMLClientHandler.instance().getClient();
+	private static final int CHESTPLATE = 2;
 	private static final ResourceLocation CAVE_SOUND = new ResourceLocation("ambient.cave.cave");
 	private final MoodSounds endMood = new MoodSounds(true);
 	private final EndFlashState endFlashState = new EndFlashState();
@@ -140,7 +140,6 @@ public class ClientEventHandler {
 	private PositionedSound musicOverride;
 	private boolean wasInEnd;
 	private boolean loggedStartupWarnings;
-	private int currPage;
 	/**
 	 * Represents the two values that govern the last chime age in 1.17 and up.
 	 * Left = field_26997 (Seems to be related to pitch)
@@ -214,6 +213,7 @@ public class ClientEventHandler {
 
 		applyNextEntitySound();
 		underwaterAmbience.tick(mc, player);
+		ExplosionParticles.tick(world, mc.gameSettings.particleSetting == 0);
 
 		DragonFightStatus.INSTANCE.tick(world);
 		DimensionFog.INSTANCE.tick(world, mc.renderViewEntity);
@@ -249,10 +249,6 @@ public class ClientEventHandler {
 		}
 		wasShowingDebugInfo = mc.gameSettings.showDebugInfo;
 		wasShowingProfiler = mc.gameSettings.showDebugProfilerChart;
-
-		if (mc.currentScreen == null && currPage > -1) {
-			currPage = -1;
-		}
 	}
 
 	private void tickEndFlashes(World world) {
@@ -341,8 +337,9 @@ public class ClientEventHandler {
 
 	@SubscribeEvent
 	public void renderPlayerSetArmour(SetArmorModel event) {
-		if (event.entityPlayer instanceof IElytraPlayer) {
-			LayerBetterElytra.doRenderLayer(event.entityLiving, event.entityPlayer.limbSwing, event.entityPlayer.limbSwingAmount, Minecraft.getMinecraft().timer.renderPartialTicks, event.entityPlayer.getAge(), 0.0625F);
+		//This is called for each piece of armor
+		if (event.slot == CHESTPLATE && event.entityPlayer instanceof IElytraPlayer) {
+			LayerBetterElytra.render(event.entityPlayer, event.partialRenderTick);
 		}
 
 		if (isSpectator(event.entityPlayer)) {
@@ -532,19 +529,6 @@ public class ClientEventHandler {
 
 				event.result = new PositionedSoundRecord(new ResourceLocation(instrumentToPlay), instrumentToPlay.equals(Reference.MCAssetVer + ":block.note_block.iron_xylophone") ? 1F : event.sound.getVolume(), event.sound.getPitch(), soundX, soundY, soundZ);
 				return;
-			}
-
-
-			// --- Book page turn --- //
-			if (mc.currentScreen instanceof GuiScreenBook gui && event.name.equals("gui.button.press")) {
-				// If there is a disagreement on page, play the page-turning sound
-				if (gui.currPage != this.currPage) {
-					this.currPage = gui.currPage;
-					EntityClientPlayerMP player = mc.thePlayer;
-					player.playSound(Reference.MCAssetVer + ":item.book.page_turn", 1.0F, 1.0F);
-					event.result = null;
-					return;
-				}
 			}
 
 			if (ConfigSounds.rainSounds && event.name.equals("ambient.weather.rain")) {

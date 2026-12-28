@@ -1,7 +1,10 @@
 package ganymedes01.etfuturum.mixins.early.worldthumbnail.client;
 
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import ganymedes01.etfuturum.client.GuiLoadingBridge;
+import ganymedes01.etfuturum.client.gui.modern.ModernGuis;
 import ganymedes01.etfuturum.client.loading.LoadingScreenHooks;
+import ganymedes01.etfuturum.client.loading.ModernLoadingScreen;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.client.gui.ScaledResolution;
@@ -21,6 +24,18 @@ public class MixinMinecraft_LoadingBridge {
     @Inject(method = "launchIntegratedServer", at = @At("HEAD"))
     private void etfu$resetLoadingState(String folderName, String worldName, WorldSettings settings, CallbackInfo ci) {
         LoadingScreenHooks.resetForNewLaunch();
+        ModernLoadingScreen.startOpeningWorld();
+    }
+
+    @Inject(method = "launchIntegratedServer", at = @At("RETURN"))
+    private void etfu$stopOpeningWorld(String folderName, String worldName, WorldSettings settings, CallbackInfo ci) {
+        ModernLoadingScreen.stopOpeningWorld();
+    }
+
+    /** The bar and the panorama of the loading screen move more smoothly with it. */
+    @ModifyExpressionValue(method = "launchIntegratedServer", at = @At(value = "CONSTANT", args = "longValue=200"))
+    private long etfu$updateLoadingScreenFaster(long delay) {
+        return ModernGuis.areActive() ? 50L : delay;
     }
 
     @Redirect(method = "launchIntegratedServer",

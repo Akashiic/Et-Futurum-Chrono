@@ -1137,3 +1137,7 @@ disconnect.loginFailedInfo.serversUnavailable=Die Authentifizierungsserver sind 
 selectWorld.allowCommands.info=Befehle wie /gamemode, /experience
 soundCategory.hostile=Feindliche Kreaturen
 soundCategory.neutral=Freundliche Kreaturen
+
+stat.leaveGame=Spiele verlassen
+stat.playOneMinute=Spieldauer
+stat.diveOneCm=Strecke unter Wasser gelaufen

@@ -2,6 +2,7 @@ package ganymedes01.etfuturum.entities;
 
 import ganymedes01.etfuturum.ModItems;
 import ganymedes01.etfuturum.core.utils.helpers.BlockPos;
+import ganymedes01.etfuturum.entities.ai.EntityAIClimbPowderSnow;
 import ganymedes01.etfuturum.entities.ai.EntityAICustomAvoidEntity;
 import ganymedes01.etfuturum.entities.ai.EntityAIMoveToBlock;
 import ganymedes01.etfuturum.entities.ai.EntityAITemptWith;
@@ -96,6 +97,7 @@ public class EntityRabbit extends EntityAnimal {
 		idleAnimationDelay = pickIdleAnimationDelay();
 		getNavigator().setAvoidsWater(true);
 		tasks.addTask(1, new EntityAISwimming(this));
+		tasks.addTask(1, new EntityAIClimbPowderSnow(this));
 		tasks.addTask(1, new AIPanic());
 		tasks.addTask(2, new EntityAIMate(this, 0.8D));
 		tasks.addTask(3, new EntityAITemptWith(this, 1.0D, this::isBreedingItem));

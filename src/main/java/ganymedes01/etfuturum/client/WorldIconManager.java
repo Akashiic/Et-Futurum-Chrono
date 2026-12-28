@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.client;
 
+import ganymedes01.etfuturum.client.gui.modern.ModernGuis;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import net.minecraft.client.Minecraft;
@@ -31,6 +32,7 @@ public class WorldIconManager {
     private static final int ICON_FILE_SIZE = 64;
     private static final long INITIAL_DELAY_MS = 5_000;
     private static final ResourceLocation MISSING_ICON = new ResourceLocation("minecraft", "textures/misc/unknown_pack.png");
+    private static final ResourceLocation MODERN_MISSING_ICON = new ResourceLocation("minecraft", "textures/gui/modern/unknown_server.png");
 
     private static final Map<String, ResourceLocation> iconCache = new HashMap<>();
 
@@ -39,23 +41,27 @@ public class WorldIconManager {
     private static boolean startPlaceholderDone;
     private static long worldLoadTime;
 
+    private static ResourceLocation getMissingIcon() {
+        return ModernGuis.areActive() ? MODERN_MISSING_ICON : MISSING_ICON;
+    }
+
     public static ResourceLocation getOrLoadIcon(String worldFolderName) {
         ResourceLocation cached = iconCache.get(worldFolderName);
         if (cached != null) return cached;
 
         File iconFile = iconFileFor(worldFolderName);
-        if (iconFile == null || !iconFile.exists()) return MISSING_ICON;
+        if (iconFile == null || !iconFile.exists()) return getMissingIcon();
 
         try {
             BufferedImage img = ImageIO.read(iconFile);
-            if (img == null) return MISSING_ICON;
+            if (img == null) return getMissingIcon();
             DynamicTexture tex = new DynamicTexture(img);
             ResourceLocation loc = Minecraft.getMinecraft().getTextureManager()
                     .getDynamicTextureLocation("etfu_world_icon_" + worldFolderName, tex);
             iconCache.put(worldFolderName, loc);
             return loc;
         } catch (Exception e) {
-            return MISSING_ICON;
+            return getMissingIcon();
         }
     }
 

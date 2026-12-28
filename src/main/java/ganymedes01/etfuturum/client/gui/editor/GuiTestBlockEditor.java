@@ -14,12 +14,12 @@ public class GuiTestBlockEditor extends GuiBlockEditor {
 
 	@Override
 	protected void addContent() {
-		int left = getLeft();
 		TileEntityTestBlock.Mode mode = TileEntityTestBlock.Mode.VALUES[data.getByte("mode") & 3];
-		addOptionButton("mode", left, 40, HALF_WIDTH * 2, "", "test_block.mode.start", "test_block.mode.log", "test_block.mode.fail", "test_block.mode.accept");
-		addLabel(left, 66, I18n.format("test_block.mode_info." + mode.name().toLowerCase()));
-		if (mode == TileEntityTestBlock.Mode.LOG || mode == TileEntityTestBlock.Mode.FAIL) {
-			addTextField("message", left, 96, HALF_WIDTH * 2, MESSAGE_LENGTH, "test_block.message");
+		if (mode != TileEntityTestBlock.Mode.START) {
+			addLabel(-153, 70, I18n.format("test_block.message"));
+			addTextField("message", -152, 80, 240, MESSAGE_LENGTH);
 		}
+		addLabel(-153, 174, I18n.format("test_block.mode_info." + mode.name().toLowerCase()));
+		addOptionButton("mode", -154, 185, 50, "test_block.mode.start", "test_block.mode.log", "test_block.mode.fail", "test_block.mode.accept");
 	}
 }

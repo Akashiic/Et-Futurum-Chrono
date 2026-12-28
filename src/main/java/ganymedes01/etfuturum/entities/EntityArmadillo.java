@@ -2,6 +2,7 @@ package ganymedes01.etfuturum.entities;
 
 import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.ModItems;
+import ganymedes01.etfuturum.advancement.OverworldAdvancement;
 import ganymedes01.etfuturum.blocks.BlockPowderSnow;
 import ganymedes01.etfuturum.entities.ai.EntityAIFollowAdult;
 import ganymedes01.etfuturum.entities.ai.EntityAIIdleWalk;
@@ -238,12 +239,14 @@ public class EntityArmadillo extends EntityAnimal implements IHeadTurnLimit {
 
 	@Override
 	public boolean attackEntityFrom(DamageSource source, float amount) {
-		return super.attackEntityFrom(source, isScared() ? Math.max(0, (amount - 1) / 2) : amount);
+		boolean isHurt = super.attackEntityFrom(source, isScared() ? Math.max(0, (amount - 1) / 2) : amount);
+		if (isHurt) {
+			reactTo(source);
+		}
+		return isHurt;
 	}
 
-	@Override
-	protected void damageEntity(DamageSource source, float amount) {
-		super.damageEntity(source, amount);
+	private void reactTo(DamageSource source) {
 		if (worldObj.isRemote || getHealth() <= 0) {
 			return;
 		}
@@ -347,6 +350,9 @@ public class EntityArmadillo extends EntityAnimal implements IHeadTurnLimit {
 		}
 		if (!worldObj.isRemote) {
 			dropItem(ModItems.ARMADILLO_SCUTE.get(), 1);
+			if (player != null) {
+				OverworldAdvancement.BRUSH_ARMADILLO.award(player);
+			}
 			playSound(getSound("brush"), 1, 1);
 			VibrationManager.emit(worldObj, VibrationEvent.ENTITY_INTERACT, posX, boundingBox.minY, posZ, player, null);
 		}

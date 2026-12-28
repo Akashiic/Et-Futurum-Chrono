@@ -1,6 +1,10 @@
 package ganymedes01.etfuturum.client.gui.modern;
 
+import ganymedes01.etfuturum.mixins.early.moderngui.client.GuiScreenButtonsAccessor;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiScreen;
+
+import java.util.List;
 
 /**
  * Where newer versions put the tooltips of buttons and slots: below them, or above where there is no space, so that they don't cover them.
@@ -13,6 +17,7 @@ public final class WidgetTooltip {
 	private static final int OFFSET = 12;
 	private static final int LINE_HEIGHT = 10;
 	private static final int TITLE_SPACE = 2;
+	private static final int MAX_WIDTH = 170;
 
 	private static boolean isPlain;
 	private static boolean isFirstLine;
@@ -37,6 +42,16 @@ public final class WidgetTooltip {
 			y -= height + getDistance(y, widgetY + widgetHeight, widgetHeight);
 		}
 		return y + OFFSET;
+	}
+
+	/**
+	 * Draws the explanation of a button or text field, which is not wide.
+	 */
+	public static void draw(GuiScreen screen, String text, int widgetY, int widgetHeight, int mouseX, int mouseY) {
+		List<String> lines = Minecraft.getMinecraft().fontRenderer.listFormattedStringToWidth(text, MAX_WIDTH);
+		setPlain(true);
+		((GuiScreenButtonsAccessor) screen).etfuturum$drawText(lines, mouseX, getMouseY(mouseY, widgetY, widgetHeight, lines.size(), screen.height));
+		setPlain(false);
 	}
 
 	/**

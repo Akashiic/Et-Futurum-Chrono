@@ -3,6 +3,7 @@ package ganymedes01.etfuturum.entities.ai;
 import ganymedes01.etfuturum.entities.EntityFox;
 import ganymedes01.etfuturum.entities.EntityRabbit;
 import ganymedes01.etfuturum.entities.EntityTurtle;
+import ganymedes01.etfuturum.entities.PanicCauses;
 import net.minecraft.command.IEntitySelector;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.ai.EntityAINearestAttackableTarget;
@@ -77,7 +78,7 @@ public final class WolfTasks {
 
 		@Override
 		public boolean shouldExecute() {
-			return wolf.isBurning() && super.shouldExecute();
+			return PanicCauses.isInDangerousPlace(wolf) && super.shouldExecute();
 		}
 	}
 }

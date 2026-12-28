@@ -33,7 +33,9 @@ public interface IEditableTile {
 		STRUCTURE_BLOCK,
 		JIGSAW,
 		TEST_BLOCK,
-		TEST_INSTANCE_BLOCK;
+		TEST_INSTANCE_BLOCK,
+		/** An entity instead of a tile entity. */
+		COMMAND_MINECART;
 
 		public static final Editor[] VALUES = values();
 	}

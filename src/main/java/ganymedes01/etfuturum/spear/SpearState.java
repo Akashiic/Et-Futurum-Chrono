@@ -3,6 +3,7 @@ package ganymedes01.etfuturum.spear;
 import com.google.common.collect.MapMaker;
 import ganymedes01.etfuturum.items.ItemSpear;
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
@@ -124,6 +125,19 @@ public final class SpearState {
 		}
 		stabbed.put(target, tick);
 		return true;
+	}
+
+	/**
+	 * @return How many different ones were touched since the spear is held forward
+	 */
+	int countStabbedMobs() {
+		int count = 0;
+		for (Entity entity : stabbed.keySet()) {
+			if (entity instanceof EntityLiving) {
+				count++;
+			}
+		}
+		return count;
 	}
 
 	public void setHit(EntityLivingBase entity) {

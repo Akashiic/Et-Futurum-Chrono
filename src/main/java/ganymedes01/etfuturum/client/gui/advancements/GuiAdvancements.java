@@ -1,6 +1,8 @@
 package ganymedes01.etfuturum.client.gui.advancements;
 
+import ganymedes01.etfuturum.advancement.Advancements;
 import ganymedes01.etfuturum.client.gui.modern.GuiSprites;
+import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiButton;
 import net.minecraft.client.gui.GuiScreen;
@@ -60,20 +62,26 @@ public class GuiAdvancements extends GuiScreen implements IProgressMeter {
 		this.stats = stats;
 		List<Achievement> withoutPage = new ArrayList<>();
 		for (Object achievement : AchievementList.achievementList) {
-			if (!AchievementPage.isAchievementInPages((Achievement) achievement)) {
+			if (!AchievementPage.isAchievementInPages((Achievement) achievement) && !Advancements.isReplaced((Achievement) achievement)) {
 				withoutPage.add((Achievement) achievement);
 			}
 		}
-		addTab(AchievementPage.getTitle(-1), "stone", withoutPage);
 		//The set doesn't keep the order in which the pages were registered
+		List<AchievementPage> modernPages = new ArrayList<>();
+		List<AchievementPage> otherPages = new ArrayList<>();
 		for (int i = 0; i < AchievementPage.getAchievementPages().size(); i++) {
 			AchievementPage achievementPage = AchievementPage.getAchievementPage(i);
-			String background = switch (achievementPage.getName()) {
-				case "Nether" -> "nether";
-				case "The End" -> "end";
-				default -> "adventure";
-			};
-			addTab(achievementPage.getName(), background, achievementPage.getAchievements());
+			(isModern(achievementPage) ? modernPages : otherPages).add(achievementPage);
+		}
+		if (ConfigFunctions.enableModernAdvancements) {
+			modernPages.forEach(this::addTab);
+			otherPages.forEach(this::addTab);
+			//Only what other mods added without a page is left
+			addTab(I18n.format("key.categories.misc"), "stone", withoutPage);
+		} else {
+			addTab(AchievementPage.getTitle(-1), "stone", withoutPage);
+			modernPages.forEach(this::addTab);
+			otherPages.forEach(this::addTab);
 		}
 		if (!tabs.isEmpty()) {
 			selectedTab = tabs.get(0);
@@ -84,6 +92,33 @@ public class GuiAdvancements extends GuiScreen implements IProgressMeter {
 			}
 			page = tabs.indexOf(selectedTab) / AdvancementTabSide.TABS;
 		}
+	}
+
+	private static boolean isModern(AchievementPage page) {
+		return page.getAchievements().stream().anyMatch(Advancements::isModern);
+	}
+
+	private void addTab(AchievementPage achievementPage) {
+		String background = switch (achievementPage.getName()) {
+			case "Nether" -> "nether";
+			case "The End" -> "end";
+			case "Story" -> "stone";
+			case "Husbandry" -> "husbandry";
+			default -> "adventure";
+		};
+		addTab(getTitle(achievementPage), background, achievementPage.getAchievements());
+	}
+
+	/**
+	 * Names of pages can't be translated, but advancements have the name of the first one.
+	 */
+	private static String getTitle(AchievementPage page) {
+		for (Achievement achievement : page.getAchievements()) {
+			if (Advancements.isModern(achievement)) {
+				return achievement.func_150951_e().getUnformattedText();
+			}
+		}
+		return page.getName();
 	}
 
 	private void addTab(String title, String background, Collection<Achievement> achievements) {
@@ -100,10 +135,10 @@ public class GuiAdvancements extends GuiScreen implements IProgressMeter {
 		windowX = (width - WINDOW_WIDTH) / 2;
 		windowY = (height - WINDOW_HEIGHT) / 2;
 		buttonList.clear();
-		buttonList.add(new GuiButton(DONE, width / 2 - 100, height - 27, 200, 20, I18n.format("gui.done")));
+		buttonList.add(new GuiButton(DONE, width / 2 - 100, height - 26, 200, 20, I18n.format("gui.done")));
 		if (tabs.size() > AdvancementTabSide.TABS) {
-			buttonList.add(new GuiButton(PREVIOUS, width / 2 - 124, height - 27, 20, 20, "<"));
-			buttonList.add(new GuiButton(NEXT, width / 2 + 104, height - 27, 20, 20, ">"));
+			buttonList.add(new GuiButton(PREVIOUS, width / 2 - 124, height - 26, 20, 20, "<"));
+			buttonList.add(new GuiButton(NEXT, width / 2 + 104, height - 26, 20, 20, ">"));
 		}
 	}
 

@@ -14,10 +14,7 @@ public class PotionLevitation extends ModPotions {
 	@Override
 	public void performEffect(EntityLivingBase entity, int level) {
 		if (!(entity instanceof EntityPlayer) || !((EntityPlayer) entity).capabilities.isFlying) {
-			entity.fallDistance = 0;
-			entity.addVelocity(0, (0.05D * (double) (level + 1) - entity.motionY) * 0.2D, 0);
-			if (!entity.isInWater() && !entity.handleLavaMovement())
-				entity.motionY += 0.08D; //Counter falling velocity
+			entity.fallDistance = 0; //EffectMotion does the rest
 		}
 	}
 

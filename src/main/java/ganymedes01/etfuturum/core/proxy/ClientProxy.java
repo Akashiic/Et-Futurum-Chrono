@@ -16,6 +16,7 @@ import ganymedes01.etfuturum.client.renderer.entity.ModernOcelotRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.MooshroomRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.ModernVillagerRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.ModernZombieRenderer;
+import ganymedes01.etfuturum.client.gui.creative.OperatorTab;
 import ganymedes01.etfuturum.client.gui.creative.SavedHotbarKeys;
 import ganymedes01.etfuturum.client.gui.creative.SavedHotbarTab;
 import ganymedes01.etfuturum.client.renderer.item.ItemBundleRenderer;
@@ -31,8 +32,9 @@ import net.minecraft.entity.monster.EntityZombie;
 import ganymedes01.etfuturum.client.gui.EffectIcons;
 import ganymedes01.etfuturum.client.gui.modern.ModernGuis;
 import ganymedes01.etfuturum.client.gui.modern.ScreenReplacer;
+import ganymedes01.etfuturum.client.gui.modern.SystemToast;
 import ganymedes01.etfuturum.client.gui.recipebook.RecipeBookGui;
-import ganymedes01.etfuturum.client.gui.recipebook.RecipeToast;
+import ganymedes01.etfuturum.client.gui.toast.Toasts;
 import ganymedes01.etfuturum.client.particle.PowderSnowParticles;
 import ganymedes01.etfuturum.client.renderer.entity.ModernBatRenderer;
 import net.minecraft.entity.passive.EntityBat;
@@ -202,6 +204,7 @@ import ganymedes01.etfuturum.client.renderer.tileentity.TileEntityBellRenderer;
 import ganymedes01.etfuturum.client.renderer.tileentity.TileEntityCampfireRenderer;
 import ganymedes01.etfuturum.client.renderer.tileentity.TileEntityConduitRenderer;
 import ganymedes01.etfuturum.client.renderer.tileentity.TileEntityCopperChestRenderer;
+import ganymedes01.etfuturum.client.renderer.tileentity.ModernEndPortalRenderer;
 import ganymedes01.etfuturum.client.renderer.tileentity.TileEntityDecoratedPotRenderer;
 import ganymedes01.etfuturum.client.renderer.tileentity.TileEntityFancySkullRenderer;
 import ganymedes01.etfuturum.client.renderer.tileentity.TileEntityGatewayRenderer;
@@ -314,6 +317,7 @@ import ganymedes01.etfuturum.entities.EntityVindicator;
 import ganymedes01.etfuturum.entities.EntityWindCharge;
 import ganymedes01.etfuturum.entities.EntityZombieNautilus;
 import ganymedes01.etfuturum.entities.EntityZombieVillager;
+import ganymedes01.etfuturum.gamerule.NewWorldRules;
 import ganymedes01.etfuturum.items.ItemSpear;
 import ganymedes01.etfuturum.lib.RenderIDs;
 import ganymedes01.etfuturum.spectator.SpectatorModeClient;
@@ -358,6 +362,7 @@ import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Item;
 import net.minecraft.tileentity.TileEntity;
+import net.minecraft.tileentity.TileEntityEndPortal;
 import net.minecraft.tileentity.TileEntitySkull;
 import net.minecraftforge.client.IItemRenderer;
 import net.minecraftforge.client.MinecraftForgeClient;
@@ -434,10 +439,12 @@ public class ClientProxy extends CommonProxy {
 		if (ConfigFunctions.enableModernGuis) {
 			resourceManager.registerReloadListener(ModernGuis.INSTANCE);
 			FMLCommonHandler.instance().bus().register(ModernGuis.INSTANCE);
+			FMLCommonHandler.instance().bus().register(Toasts.INSTANCE);
 			MinecraftForge.EVENT_BUS.register(new ScreenReplacer());
+			MinecraftForge.EVENT_BUS.register(new NewWorldRules());
+			FMLCommonHandler.instance().bus().register(SystemToast.INSTANCE);
 			if (ConfigFunctions.enableRecipeBook) {
 				MinecraftForge.EVENT_BUS.register(RecipeBookGui.EVENTS);
-				FMLCommonHandler.instance().bus().register(RecipeToast.INSTANCE);
 			}
 		}
 		if (ModItems.SMITHING_TEMPLATE.isEnabled()) {
@@ -501,6 +508,9 @@ public class ClientProxy extends CommonProxy {
 		ClientRegistry.bindTileEntitySpecialRenderer(TileEntityNewBeacon.class, new TileEntityNewBeaconRenderer());
 		ClientRegistry.bindTileEntitySpecialRenderer(TileEntityShulkerBox.class, new TileEntityShulkerBoxRenderer(new ModelShulker()));
 		ClientRegistry.bindTileEntitySpecialRenderer(TileEntityGateway.class, new TileEntityGatewayRenderer());
+		if (ConfigFunctions.enableNewTextures) {
+			ClientRegistry.bindTileEntitySpecialRenderer(TileEntityEndPortal.class, new ModernEndPortalRenderer());
+		}
 		ClientRegistry.bindTileEntitySpecialRenderer(TileEntityHangingSign.class, new TileEntityHangingSignRenderer());
 		ClientRegistry.bindTileEntitySpecialRenderer(TileEntityShelf.class, new TileEntityShelfRenderer());
 		ClientRegistry.bindTileEntitySpecialRenderer(TileEntityBell.class, new TileEntityBellRenderer());
@@ -561,11 +571,15 @@ public class ClientProxy extends CommonProxy {
 		if (ConfigFunctions.enableModernTooltips) {
 			MinecraftForge.EVENT_BUS.register(ModernTooltip.INSTANCE);
 		}
+		boolean hasModernTabs = ConfigFunctions.enableModernGuis && ConfigFunctions.enableModernCreativeTabs;
 		if (ConfigFunctions.enableSavedHotbars) {
 			KeyBinding.resetKeyBindingArrayAndHash();
-			if (ConfigFunctions.enableModernGuis && ConfigFunctions.enableModernCreativeTabs) {
+			if (hasModernTabs) {
 				SavedHotbarTab.register();
 			}
+		}
+		if (hasModernTabs && ConfigFunctions.operatorItemsTab) {
+			OperatorTab.register();
 		}
 	}
 

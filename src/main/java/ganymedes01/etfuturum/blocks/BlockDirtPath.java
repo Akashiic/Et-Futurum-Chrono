@@ -5,6 +5,7 @@ import cpw.mods.fml.relauncher.SideOnly;
 import ganymedes01.etfuturum.EtFuturum;
 import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
 import ganymedes01.etfuturum.core.utils.Utils;
+import ganymedes01.etfuturum.entities.FallRules;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockFarmland;
 import net.minecraft.block.material.Material;
@@ -68,8 +69,10 @@ public class BlockDirtPath extends Block {
 
 	@Override
 	public void onNeighborBlockChange(World world, int x, int y, int z, Block block) {
-		if (world.getBlock(x, y + 1, z).getMaterial().isSolid())
+		if (world.getBlock(x, y + 1, z).getMaterial().isSolid()) {
 			world.setBlock(x, y, z, Blocks.dirt);
+			FallRules.pushUp(world, x, y, z);
+		}
 	}
 
 	@Override

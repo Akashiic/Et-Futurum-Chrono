@@ -42,7 +42,7 @@ public class MixinGuiControls extends GuiScreen {
 			GuiButton button = (GuiButton) object;
 			if (button.id == 200 || button.id == 201) {
 				button.xPosition = button.id == 201 ? width / 2 - 154 : width / 2 + 4;
-				button.yPosition = height - 27;
+				button.yPosition = height - 26;
 			}
 		}
 		keyBindingList.func_148122_a(width, height, GuiOptionsList.HEADER_HEIGHT, height - GuiOptionsList.HEADER_HEIGHT);

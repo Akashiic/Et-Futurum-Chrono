@@ -30,6 +30,7 @@ import ganymedes01.etfuturum.configuration.configs.ConfigModCompat;
 import ganymedes01.etfuturum.configuration.configs.ConfigWorld;
 import ganymedes01.etfuturum.core.utils.Utils;
 import ganymedes01.etfuturum.core.utils.WoodVariant;
+import ganymedes01.etfuturum.entities.FishingRules;
 import ganymedes01.etfuturum.items.ItemNewBoat;
 import ganymedes01.etfuturum.items.ItemSuspiciousStew;
 import ganymedes01.etfuturum.items.rawore.modded.ItemGeneralModdedRawOre;
@@ -746,6 +747,9 @@ public class ModRecipes {
 				addShapedRecipe(ModItems.HARNESS.newItemStack(1, i), "lll", "gwg", 'l', Items.leather, 'g', "blockGlassColorless", 'w', new ItemStack(Blocks.wool, 1, i));
 				addShapelessRecipe(ModItems.HARNESS.newItemStack(1, i), ModItems.HARNESS.newItemStack(1, OreDictionary.WILDCARD_VALUE), ore_dyes[15 - i]);
 			}
+		}
+		if (ConfigFunctions.enableModernFishing) {
+			FishingRules.changeLoot();
 		}
 		if (ModItems.NAUTILUS_SHELL.isEnabled()) {
 			FishingHooks.addTreasure(new WeightedRandomFishable(ModItems.NAUTILUS_SHELL.newItemStack(), 1));

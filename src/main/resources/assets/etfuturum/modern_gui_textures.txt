@@ -17,7 +17,8 @@ gui/container/enchanting_table += gui/container/enchanting_table crop=176,166 at
 gui/container/horse += gui/container/horse crop=176,166 at=0,0 + gui/sprites/container/slot at=7,17 + gui/sprites/container/slot at=0,220
 gui/container/nautilus = gui/container/nautilus
 
-gui/book += gui/book crop=192,192 at=0,0
+gui/book += gui/book crop=192,192 at=0,0 + gui/sprites/widget/page_forward at=0,192 + gui/sprites/widget/page_forward_highlighted at=23,192
+gui/book += gui/sprites/widget/page_backward at=0,205 + gui/sprites/widget/page_backward_highlighted at=23,205
 
 gui/icons += gui/sprites/hud/armor_empty at=16,9 + gui/sprites/hud/armor_half at=25,9 + gui/sprites/hud/armor_full at=34,9
 
@@ -43,13 +44,17 @@ gui/modern/menu_background = gui/menu_background
 gui/modern/menu_list_background = gui/menu_list_background
 gui/modern/inworld_menu_background = gui/inworld_menu_background
 gui/modern/inworld_menu_list_background = gui/inworld_menu_list_background
+gui/modern/tab_header_background = gui/tab_header_background
 gui/modern/header_separator = gui/header_separator
 gui/modern/footer_separator = gui/footer_separator
 gui/modern/inworld_header_separator = gui/inworld_header_separator
 gui/modern/inworld_footer_separator = gui/inworld_footer_separator
+gui/modern/unknown_server = misc/unknown_server
+gui/modern/unknown_pack = misc/unknown_pack
 gui/modern/recipe_book = gui/recipe_book
 gui/modern/advancements/window = gui/advancements/window
 gui/modern/advancements/adventure = gui/advancements/backgrounds/adventure
 gui/modern/advancements/end = gui/advancements/backgrounds/end
+gui/modern/advancements/husbandry = gui/advancements/backgrounds/husbandry
 gui/modern/advancements/nether = gui/advancements/backgrounds/nether
 gui/modern/advancements/stone = gui/advancements/backgrounds/stone

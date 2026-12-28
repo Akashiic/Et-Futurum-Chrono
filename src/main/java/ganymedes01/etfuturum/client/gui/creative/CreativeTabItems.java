@@ -3,6 +3,8 @@ package ganymedes01.etfuturum.client.gui.creative;
 import com.google.common.collect.Sets;
 import cpw.mods.fml.common.registry.GameData;
 import ganymedes01.etfuturum.EtFuturum;
+import ganymedes01.etfuturum.configuration.configs.ConfigBlocksItems;
+import ganymedes01.etfuturum.items.ModernPaintings;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.enchantment.Enchantment;
 import net.minecraft.enchantment.EnchantmentData;
@@ -83,6 +85,11 @@ public final class CreativeTabItems {
 			return;
 		}
 		List<ItemStack> tab = tabs.get(entry.tab);
+		if (entry.tab == ModernCreativeTab.OPERATOR) {
+			//They have no tab, so that nobody finds them if this one is turned off
+			addOperatorItem(item, entry, tab);
+			return;
+		}
 		if (item instanceof ItemFirework) {
 			addFireworks(item, tab);
 		} else if (item.getCreativeTab() == null) {
@@ -97,6 +104,16 @@ public final class CreativeTabItems {
 				tab.add(stack.copy());
 				placed.add(getKey(stack));
 			}
+		}
+	}
+
+	private static void addOperatorItem(Item item, Entry entry, List<ItemStack> tab) {
+		if (item == Items.painting) {
+			if (ConfigBlocksItems.enableNewPaintings) {
+				tab.addAll(ModernPaintings.createOperatorItems());
+			}
+		} else {
+			tab.add(new ItemStack(item, 1, entry.minMetadata));
 		}
 	}
 
