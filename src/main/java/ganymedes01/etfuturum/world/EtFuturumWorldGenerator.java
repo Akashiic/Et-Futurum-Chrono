@@ -641,7 +641,8 @@ public class EtFuturumWorldGenerator implements IWorldGenerator {
 		return !isFlatWorld(chunkProvider) || world.getWorldInfo().getGeneratorOptions().contains("decoration");
 	}
 
-	protected final boolean isFlatWorld(IChunkProvider chunkProvider) {
+	protected final boolean isFlatWorld(IChunkProvider wrapped) {
+		IChunkProvider chunkProvider = ChunkGenerators.unwrap(wrapped);
 		return chunkProvider instanceof ChunkProviderFlat && !chunkProvider.getClass().getName().equals("com.rwtema.extrautils.worldgen.Underdark.ChunkProviderUnderdark");
 	}
 

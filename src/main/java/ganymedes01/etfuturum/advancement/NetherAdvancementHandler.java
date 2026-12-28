@@ -11,6 +11,7 @@ import ganymedes01.etfuturum.core.utils.StructureHelper;
 import ganymedes01.etfuturum.entities.EntityStrider;
 import ganymedes01.etfuturum.potion.ModPotions;
 import ganymedes01.etfuturum.world.nether.biome.utils.NetherBiomeManager;
+import ganymedes01.etfuturum.world.ChunkGenerators;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.monster.EntityGhast;
 import net.minecraft.entity.player.EntityPlayer;
@@ -215,7 +216,7 @@ public class NetherAdvancementHandler {
 		if (!(world instanceof WorldServer) || ((WorldServer) world).theChunkProviderServer == null) {
 			return false;
 		}
-		IChunkProvider generator = ((WorldServer) world).theChunkProviderServer.currentChunkProvider;
+		IChunkProvider generator = ChunkGenerators.unwrap(((WorldServer) world).theChunkProviderServer.currentChunkProvider);
 		return generator instanceof ChunkProviderHell && StructureHelper.hasStructureAt(((ChunkProviderHell) generator).genNetherBridge, x, y, z);
 	}
 
