@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.mixins.early.undeadarms.client;
 
+import ganymedes01.etfuturum.client.model.SpearPose;
 import net.minecraft.client.model.ModelBiped;
 import net.minecraft.client.model.ModelZombie;
 import net.minecraft.entity.Entity;
@@ -25,6 +26,9 @@ public abstract class MixinModelZombie extends ModelBiped {
 
 	@Inject(method = "setRotationAngles", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/model/ModelBiped;setRotationAngles(FFFFFFLnet/minecraft/entity/Entity;)V", shift = At.Shift.AFTER), cancellable = true)
 	private void etfuturum$poseArms(float limbSwing, float limbSwingAmount, float age, float headYaw, float headPitch, float scale, Entity entity, CallbackInfo ci) {
+		if (SpearPose.isHeldBy(entity)) {
+			return; // Has a pose of its own
+		}
 		if (entity instanceof EntitySkeleton) {
 			// Without a bow, angry skeletons hold their arms like zombies of this version
 			if (aimedBow || !entity.isEating()) {
