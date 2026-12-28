@@ -50,6 +50,16 @@ public abstract class MixinEntityLiving extends EntityLivingBase {
 		}
 	}
 
+	/**
+	 * The game doesn't tell the clients about the leads of mobs that have just been loaded.
+	 */
+	@Inject(method = "recreateLeash", at = @At("TAIL"))
+	private void sendLead(CallbackInfo ci) {
+		if (isLeashed && leashedToEntity != null) {
+			setLeashedToEntity(leashedToEntity, true);
+		}
+	}
+
 	@Inject(method = "writeEntityToNBT", at = @At("TAIL"))
 	private void saveHolder(NBTTagCompound nbt, CallbackInfo ci) {
 		if (isLeashed && leashedToEntity == null && field_110170_bx != null) {

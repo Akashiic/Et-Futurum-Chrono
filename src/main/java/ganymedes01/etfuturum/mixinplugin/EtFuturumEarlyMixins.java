@@ -994,6 +994,7 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 		if (ConfigFunctions.enableModernLeads) {
 			mixins.add("leads.MixinEntityLiving");
 			mixins.add("leads.MixinEntityCreature");
+			mixins.add("leads.MixinEntityTrackerEntry");
 			mixins.add("leads.MixinItemLead");
 		}
 

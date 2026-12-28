@@ -10,6 +10,7 @@ import ganymedes01.etfuturum.tileentities.TileEntityBanner;
 import ganymedes01.etfuturum.tileentities.TileEntityBanner.EnumBannerPattern;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.tileentity.TileEntitySpecialRenderer;
+import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.MathHelper;
 import net.minecraft.util.ResourceLocation;
@@ -90,6 +91,8 @@ public class TileEntityBannerRenderer extends TileEntitySpecialRenderer {
 		}
 	}
 
+	private final TileEntityBanner itemBanner = new TileEntityBanner();
+
 	@Override
 	public void renderTileEntityAt(TileEntity tile, double x, double y, double z, float partialTicks) {
 		TileEntityBanner banner = (TileEntityBanner) tile;
@@ -136,5 +139,14 @@ public class TileEntityBannerRenderer extends TileEntitySpecialRenderer {
 
 		OpenGLHelper.colour(1.0F, 1.0F, 1.0F);
 		OpenGLHelper.popMatrix();
+	}
+
+	/**
+	 * In the space of a block, from 0 to 1.
+	 */
+	public void renderItem(ItemStack stack) {
+		itemBanner.setItemValues(stack);
+		itemBanner.isStanding = true;
+		renderTileEntityAt(itemBanner, 0, 0, 0, 0);
 	}
 }

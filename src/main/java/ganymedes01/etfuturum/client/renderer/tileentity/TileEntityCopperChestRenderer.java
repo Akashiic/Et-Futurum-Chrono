@@ -3,7 +3,6 @@ package ganymedes01.etfuturum.client.renderer.tileentity;
 import ganymedes01.etfuturum.blocks.BlockCopperChest;
 import ganymedes01.etfuturum.blocks.IDegradableStages;
 import ganymedes01.etfuturum.client.model.ModelCopperChest;
-import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
 import ganymedes01.etfuturum.core.utils.HorizontalFacing;
 import ganymedes01.etfuturum.tileentities.TileEntityCopperChest;
 import net.minecraft.block.Block;
@@ -11,7 +10,6 @@ import net.minecraft.client.renderer.tileentity.TileEntitySpecialRenderer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.ResourceLocation;
-import net.minecraftforge.client.IItemRenderer;
 import net.minecraftforge.common.util.ForgeDirection;
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL12;
@@ -19,13 +17,11 @@ import org.lwjgl.opengl.GL12;
 /**
  * Renders the chests in the world and as items.
  */
-public class TileEntityCopperChestRenderer extends TileEntitySpecialRenderer implements IItemRenderer {
+public class TileEntityCopperChestRenderer extends TileEntitySpecialRenderer {
 
 	private static final int SINGLE = 0;
 	private static final int LEFT = 1;
 	private static final int RIGHT = 2;
-	private static final int WEST = 3;
-	private static final int EAST = 1;
 	private static final int SOUTH = 2;
 	private static final int STAGES = 4;
 	private static final String[] TEXTURE_SUFFIXES = {"", "_left", "_right"};
@@ -72,27 +68,10 @@ public class TileEntityCopperChestRenderer extends TileEntitySpecialRenderer imp
 		models[type].render(openness);
 	}
 
-	@Override
-	public boolean handleRenderType(ItemStack stack, ItemRenderType type) {
-		return type != ItemRenderType.FIRST_PERSON_MAP;
-	}
-
-	@Override
-	public boolean shouldUseRenderHelper(ItemRenderType type, ItemStack stack, ItemRendererHelper helper) {
-		return true;
-	}
-
-	@Override
-	public void renderItem(ItemRenderType type, ItemStack stack, Object... data) {
-		GL11.glPushMatrix();
-		if (type == ItemRenderType.ENTITY || type == ItemRenderType.INVENTORY) {
-			GL11.glTranslatef(-0.5F, -0.5F, -0.5F);
-		}
-		int facing = type == ItemRenderType.INVENTORY ? EAST : SOUTH;
-		if (type == ItemRenderType.EQUIPPED || type == ItemRenderType.EQUIPPED_FIRST_PERSON) {
-			facing = type == ItemRenderType.EQUIPPED_FIRST_PERSON && ConfigFunctions.enableModernFirstPersonHand ? WEST : EAST;
-		}
-		render(((BlockCopperChest) Block.getBlockFromItem(stack.getItem())).getStage(), SINGLE, facing, 0);
-		GL11.glPopMatrix();
+	/**
+	 * In the space of a block, from 0 to 1.
+	 */
+	public void renderItem(ItemStack stack) {
+		render(((BlockCopperChest) Block.getBlockFromItem(stack.getItem())).getStage(), SINGLE, SOUTH, 0);
 	}
 }

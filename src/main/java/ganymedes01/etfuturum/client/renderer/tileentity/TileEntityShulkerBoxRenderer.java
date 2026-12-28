@@ -30,6 +30,7 @@ public class TileEntityShulkerBoxRenderer extends TileEntitySpecialRenderer {
 			new ResourceLocation("textures/blocks/destroy_stage_6.png"), new ResourceLocation("textures/blocks/destroy_stage_7.png"),
 			new ResourceLocation("textures/blocks/destroy_stage_8.png"), new ResourceLocation("textures/blocks/destroy_stage_9.png")};
 	private final ModelShulker modelShulker;
+	private final TileEntityShulkerBox itemBox = new TileEntityShulkerBox();
 
 	public TileEntityShulkerBoxRenderer(ModelShulker p_i47216_1_) {
 		this.modelShulker = p_i47216_1_;
@@ -196,6 +197,15 @@ public class TileEntityShulkerBoxRenderer extends TileEntitySpecialRenderer {
 	@Override
 	public void renderTileEntityAt(TileEntity te, double x, double y, double z, float partialTicks) {
 		this.renderTileEntityAt((TileEntityShulkerBox) te, x, y, z, partialTicks, -1);
+	}
+
+	/**
+	 * In the space of a block, from 0 to 1.
+	 */
+	public void renderItem(ItemStack stack) {
+		itemBox.color = stack.hasTagCompound() ? stack.getTagCompound().getByte("Color") : 0;
+		itemBox.type = TileEntityShulkerBox.ShulkerBoxType.VALUES[stack.hasTagCompound() ? stack.getTagCompound().getByte("Type") : 0];
+		renderTileEntityAt(itemBox, 0, 0, 0, 0);
 	}
 
 }

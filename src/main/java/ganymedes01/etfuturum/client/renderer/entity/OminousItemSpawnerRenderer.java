@@ -27,9 +27,8 @@ public class OminousItemSpawnerRenderer extends Render {
 		GL11.glTranslated(x, y, z);
 		GL11.glScalef(scale, scale, scale);
 		GL11.glRotatef(age * SPIN % 360, 0, 1, 0);
-		GL11.glTranslatef(0, 0.125F, 0);
 		OpenGlHelper.setLightmapTextureCoords(OpenGlHelper.lightmapTexUnit, 240, 240);
-		ItemDisplayRenderer.render(item, 0.5F, 0.25F);
+		ItemDisplayRenderer.renderGroup(item);
 		GL11.glPopMatrix();
 	}
 

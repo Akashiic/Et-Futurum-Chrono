@@ -27,12 +27,19 @@ public class Item3DBedRenderer extends ItemDisplayRenderer {
 	private static final double LEG = 0.1875D;
 	private static final double MATTRESS_TOP = 0.5625D;
 
+	private static final Display SHELF = new Display(90, 0, 0, 0, 7.5F, 2.5F, 0.9375F);
+
 	private final BlockBed bed;
 
 	public Item3DBedRenderer(BlockBed block) {
 		super(new Display(30, 340, 0, 2, 3, 0, 0.5325F), new Display(0, 180, 0, 0, 1, 2, 0.25F), new Display(270, 180, 0, 0, 4, -2, 0.5F),
 				new Display(30, 340, 0, 0, 3, -2, 0.23F), new Display(30, 340, 0, 0, 3, 0, 0.375F));
 		bed = block;
+	}
+
+	@Override
+	protected Display getShelfDisplay() {
+		return SHELF;
 	}
 
 	@Override

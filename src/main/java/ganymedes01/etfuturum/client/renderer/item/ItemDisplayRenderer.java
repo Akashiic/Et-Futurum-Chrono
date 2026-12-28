@@ -18,6 +18,8 @@ public abstract class ItemDisplayRenderer implements IItemRenderer {
 	private static final int COPIES_SEED = 187;
 	private static final float COPIES_SPREAD = 0.3F;
 
+	private static final Display NOT_MOVED = new Display(0, 0, 0, 0, 0, 0, 1);
+
 	private final Display slot;
 	private final Display ground;
 	private final Display frame;
@@ -36,6 +38,28 @@ public abstract class ItemDisplayRenderer implements IItemRenderer {
 	 * Draws the model in the space of a block, from 0 to 1.
 	 */
 	protected abstract void renderModel(ItemStack stack);
+
+	protected Display getThirdPerson(ItemStack stack, Object... data) {
+		return thirdPerson;
+	}
+
+	protected Display getFirstPerson(ItemStack stack, Object... data) {
+		return firstPerson;
+	}
+
+	/**
+	 * @return How it stands on a shelf, with its middle at the origin. Null if it lies there like a flat picture.
+	 */
+	protected Display getShelfDisplay() {
+		return null;
+	}
+
+	/**
+	 * @return The height of the lowest point of the model
+	 */
+	protected float getModelFloor() {
+		return 0;
+	}
 
 	/**
 	 * From where the renderer of the player or the mob has left it.
@@ -71,23 +95,47 @@ public abstract class ItemDisplayRenderer implements IItemRenderer {
 			case EQUIPPED_FIRST_PERSON -> {
 				HandTransforms.undoForgeTransform();
 				HandTransforms.moveToFirstPersonHand();
-				render(firstPerson, stack);
+				render(getFirstPerson(stack, data), stack);
 			}
 			case EQUIPPED -> {
 				moveToHand();
-				render(thirdPerson, stack);
+				render(getThirdPerson(stack, data), stack);
 			}
 			default -> {
 				if (RenderItem.renderInFrame) {
 					HandTransforms.moveToFrame();
 					render(frame, stack);
 				} else {
-					HandTransforms.moveToGround(ground.getFloor());
+					HandTransforms.moveToGround(ground.getFloor(getModelFloor()));
 					renderCopies(stack, data);
 				}
 			}
 		}
 		GL11.glPopMatrix();
+	}
+
+	/**
+	 * Draws one item around the origin.
+	 *
+	 * @param display The name that the place has in the model files of newer versions
+	 * @return false if it isn't known how the item is turned there
+	 */
+	public boolean renderDisplayed(ItemStack stack, String display) {
+		Display transform = switch (display) {
+			case "none" -> NOT_MOVED;
+			case "gui" -> slot;
+			case "ground" -> ground;
+			case "fixed" -> frame;
+			case "thirdperson_righthand" -> thirdPerson;
+			case "firstperson_righthand" -> firstPerson;
+			case "on_shelf" -> getShelfDisplay();
+			default -> null;
+		};
+		if (transform == null) {
+			return false;
+		}
+		render(transform, stack);
+		return true;
 	}
 
 	private void renderCopies(ItemStack stack, Object[] data) {
@@ -146,10 +194,10 @@ public abstract class ItemDisplayRenderer implements IItemRenderer {
 		}
 
 		/**
-		 * The height of the lower side of the block, when it isn't tilted.
+		 * The height of the lowest point of the model, when it isn't tilted.
 		 */
-		private float getFloor() {
-			return y * 0.0625F - scale / 2;
+		private float getFloor(float modelFloor) {
+			return y * 0.0625F + (modelFloor - 0.5F) * scale;
 		}
 	}
 }
