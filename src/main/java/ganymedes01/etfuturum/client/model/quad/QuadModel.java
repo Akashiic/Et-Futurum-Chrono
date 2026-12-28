@@ -206,6 +206,10 @@ public class QuadModel {
 		return transform((x, y, z) -> new double[]{(x - 8) * scale + 8, (y - 8) * scale + 8, (z - 8) * scale + 8});
 	}
 
+	public QuadModel stretch(double scaleX, double scaleY, double scaleZ, double originX, double originY, double originZ) {
+		return transform((x, y, z) -> new double[]{(x - originX) * scaleX + originX, (y - originY) * scaleY + originY, (z - originZ) * scaleZ + originZ});
+	}
+
 	/**
 	 * Moves everything that is in the model so far like a part of an entity model.
 	 *
@@ -260,6 +264,9 @@ public class QuadModel {
 	}
 
 	public static class Quad {
+		/** Two directions of a quad are the same if the difference is less than this. */
+		private static final float SAME_ANGLE = 0.0001F;
+
 		private final double[] positions;
 		private final double[] uvs;
 		private final int icon;
@@ -285,7 +292,7 @@ public class QuadModel {
 		}
 
 		/**
-		 * The shade depends on the direction the quad mostly points in.
+		 * The shade depends on the direction the quad mostly points in. Up and down come first if it is between two of them, then north and south.
 		 */
 		private void updateNormal() {
 			double ax = positions[3] - positions[0];
@@ -301,12 +308,13 @@ public class QuadModel {
 			normal[0] = (float) (nx / length);
 			normal[1] = (float) (ny / length);
 			normal[2] = (float) (nz / length);
-			if (Math.abs(nx) > Math.abs(ny) && Math.abs(nx) > Math.abs(nz)) {
-				shade = 0.6F;
-			} else if (Math.abs(ny) > Math.abs(nz)) {
+			float x = Math.abs(normal[0]);
+			float y = Math.abs(normal[1]);
+			float z = Math.abs(normal[2]);
+			if (y > Math.max(x, z) - SAME_ANGLE) {
 				shade = ny > 0 ? 1.0F : 0.5F;
 			} else {
-				shade = 0.8F;
+				shade = z > x - SAME_ANGLE ? 0.8F : 0.6F;
 			}
 		}
 

@@ -83,7 +83,7 @@ public class ModernBlockTexturesResourcePack implements IResourcePack {
 	private static final byte[] JOINED_FRAMES_ANIMATION = "{\"animation\": {}}".getBytes(StandardCharsets.UTF_8);
 
 	private final Map<String, List<Layer>> overrides;
-	private boolean modernJarFailed;
+	private static boolean modernJarFailed;
 
 	private ModernBlockTexturesResourcePack(Map<String, List<Layer>> overrides) {
 		this.overrides = overrides;
@@ -286,13 +286,24 @@ public class ModernBlockTexturesResourcePack implements IResourcePack {
 	/**
 	 * Opens a texture of the newer version without looking for it in the resource packs.
 	 */
-	private InputStream openModernJar(String name) throws IOException {
-		String file = "assets/minecraft/" + TEXTURES_FOLDER + name;
+	private static InputStream openModernJar(String name) throws IOException {
+		return openModernFile(TEXTURES_FOLDER + name);
+	}
+
+	/**
+	 * @param name Name in the folder models, without the file extension
+	 */
+	public static InputStream openModernModel(String name) throws IOException {
+		return openModernFile("models/" + name + ".json");
+	}
+
+	private static InputStream openModernFile(String name) throws IOException {
+		String file = "assets/minecraft/" + name;
 		if (!modernJarFailed) {
 			try {
 				AssetDirector assetDirector = ReflectionHelper.getPrivateValue(AssetDirector.class, null, "instance");
-				if (name.startsWith(PANORAMA_PREFIX)) {
-					return openModernObject(assetDirector.getFetcher(), "minecraft/" + TEXTURES_FOLDER + name);
+				if (name.startsWith(TEXTURES_FOLDER + PANORAMA_PREFIX)) {
+					return openModernObject(assetDirector.getFetcher(), "minecraft/" + name);
 				}
 				AssetFetcher.VersionIndex version = assetDirector.getFetcher().versionIndexes.get(Reference.MODERN_TEXTURES_VERSION);
 				if (version != null && version.jarContainsFile(file)) {
