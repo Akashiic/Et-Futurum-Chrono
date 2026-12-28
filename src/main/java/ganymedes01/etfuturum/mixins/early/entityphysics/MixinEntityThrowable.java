@@ -3,10 +3,13 @@ package ganymedes01.etfuturum.mixins.early.entityphysics;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import ganymedes01.etfuturum.entities.EntityLlamaSpit;
 import ganymedes01.etfuturum.entities.ProjectileMotion;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.projectile.EntityThrowable;
+import net.minecraft.util.MovingObjectPosition;
+import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -31,7 +34,7 @@ public abstract class MixinEntityThrowable extends Entity {
 	private static final float ETFUTURUM$WATER_DRAG = 0.8F;
 
 	@Unique
-	private final boolean etfuturum$isModern = ProjectileMotion.isModern(this);
+	private final boolean etfuturum$isModern = ProjectileMotion.isModern(this) && !((Object) this instanceof EntityLlamaSpit);
 
 	@Shadow
 	protected boolean inGround;
@@ -48,7 +51,7 @@ public abstract class MixinEntityThrowable extends Entity {
 		if (!etfuturum$isModern || inGround) {
 			return;
 		}
-		float drag = isInWater() ? ETFUTURUM$WATER_DRAG : ETFUTURUM$AIR_DRAG;
+		float drag = ProjectileMotion.isInWater(this) ? ETFUTURUM$WATER_DRAG : ETFUTURUM$AIR_DRAG;
 		motionX *= drag;
 		motionY = (motionY - getGravityVelocity()) * drag;
 		motionZ *= drag;
@@ -75,5 +78,20 @@ public abstract class MixinEntityThrowable extends Entity {
 	@WrapOperation(method = "setThrowableHeading", at = @At(value = "INVOKE", target = "Ljava/util/Random;nextGaussian()D"))
 	private double etfuturum$spreadEvenly(Random random, Operation<Double> original) {
 		return ProjectileMotion.isModern(this) ? (random.nextDouble() - random.nextDouble()) * ProjectileMotion.SPREAD : original.call(random);
+	}
+
+	@ModifyConstant(method = "onUpdate", constant = @Constant(floatValue = 0.3F))
+	private float etfuturum$hitCloser(float margin) {
+		return ProjectileMotion.getMargin(this, margin);
+	}
+
+	@WrapOperation(method = "onUpdate", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/World;rayTraceBlocks(Lnet/minecraft/util/Vec3;Lnet/minecraft/util/Vec3;)Lnet/minecraft/util/MovingObjectPosition;"))
+	private MovingObjectPosition etfuturum$flyThroughPlants(World world, Vec3 start, Vec3 end, Operation<MovingObjectPosition> original) {
+		return ProjectileMotion.findBlock(this, world, start, end, original);
+	}
+
+	@WrapOperation(method = "onUpdate", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/projectile/EntityThrowable;onImpact(Lnet/minecraft/util/MovingObjectPosition;)V"))
+	private void etfuturum$hitAtPlace(EntityThrowable projectile, MovingObjectPosition hit, Operation<Void> original) {
+		ProjectileMotion.hit(projectile, hit, () -> original.call(projectile, hit));
 	}
 }
