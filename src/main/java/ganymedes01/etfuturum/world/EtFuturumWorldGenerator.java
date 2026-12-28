@@ -242,7 +242,7 @@ public class EtFuturumWorldGenerator implements IWorldGenerator {
 
 				@Override
 				public boolean isValidWorld(World world) {
-					return world.provider.dimensionId == 0;
+					return world.provider.dimensionId == 0 && !OverworldAPI.hasStructure(world, getId());
 				}
 
 				@Override
@@ -273,7 +273,7 @@ public class EtFuturumWorldGenerator implements IWorldGenerator {
 
 				@Override
 				public boolean isValidWorld(World world) {
-					return world.provider.dimensionId == 0;
+					return world.provider.dimensionId == 0 && !OverworldAPI.hasStructure(world, getId());
 				}
 
 				@Override
@@ -303,7 +303,7 @@ public class EtFuturumWorldGenerator implements IWorldGenerator {
 
 				@Override
 				public boolean isValidWorld(World world) {
-					return !(world.provider instanceof WorldProviderEnd) && !(world.provider instanceof WorldProviderHell);
+					return !(world.provider instanceof WorldProviderEnd) && !(world.provider instanceof WorldProviderHell) && !OverworldAPI.hasStructure(world, getId());
 				}
 
 				@Override
@@ -528,7 +528,7 @@ public class EtFuturumWorldGenerator implements IWorldGenerator {
 				}
 			}
 
-			if (shipwreckGen != null && world.provider.dimensionId == 0) {
+			if (shipwreckGen != null && world.provider.dimensionId == 0 && !OverworldAPI.hasStructure(world, "shipwreck")) {
 				Random shipwreckRand = getShipwreckRandom(world.getSeed(), chunkX, chunkZ);
 				if (shipwreckRand.nextInt(ConfigWorld.shipwreckRarity) == 0) {
 					x = (chunkX << 4) + shipwreckRand.nextInt(16) + 8;
@@ -539,7 +539,7 @@ public class EtFuturumWorldGenerator implements IWorldGenerator {
 				}
 			}
 
-			if (ruinedPortalGen != null && world.provider.dimensionId == 0) {
+			if (ruinedPortalGen != null && world.provider.dimensionId == 0 && !OverworldAPI.hasStructure(world, "ruined_portal")) {
 				Random portalRand = getRuinedPortalRandom(world.getSeed(), chunkX, chunkZ);
 				if (portalRand.nextInt(ConfigWorld.ruinedPortalRarity) == 0) {
 					x = (chunkX << 4) + portalRand.nextInt(16) + 8;
@@ -548,7 +548,7 @@ public class EtFuturumWorldGenerator implements IWorldGenerator {
 				}
 			}
 
-			if (isMonumentGenerationEnabled()
+			if (isMonumentGenerationEnabled() && !OverworldAPI.hasStructure(world, "monument")
 					&& !(world.provider instanceof WorldProviderEnd) && !(world.provider instanceof WorldProviderHell)) {
 				if (OceanMonument.canSpawnAt(world, chunkX, chunkZ)) {
 					x = (chunkX << 4) + rand.nextInt(16) + 8;
