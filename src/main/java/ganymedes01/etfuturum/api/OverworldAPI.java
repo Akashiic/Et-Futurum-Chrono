@@ -77,10 +77,14 @@ public final class OverworldAPI {
 	}
 
 	/**
-	 * @return If the generator of this world builds a structure in place of this mod. Always false for the worlds of clients.
+	 * @return If this mod must not build a structure, as the generator of this world does it or the world is one without structures. Of
+	 * the worlds of clients only the second is known.
 	 * @since 3
 	 */
 	public static synchronized boolean hasStructure(World world, String structure) {
+		if (!world.getWorldInfo().isMapFeaturesEnabled()) {
+			return true;
+		}
 		Set<String> structures = STRUCTURES.get(world);
 		return structures != null && structures.contains(structure);
 	}

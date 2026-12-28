@@ -414,7 +414,7 @@ public class EntityPhantom extends EntityFlying implements IMob {
 		private void moveAnchorAboveTarget() {
 			if (anchor != null && getAttackTarget() != null) {
 				anchor = new BlockPos(getAttackTarget()).up(20 + rand.nextInt(20));
-				int seaLevel = worldObj.provider.getAverageGroundLevel();
+				int seaLevel = worldObj.provider.getAverageGroundLevel() - 1;
 				if (anchor.getY() < seaLevel) {
 					anchor = new BlockPos(anchor.getX(), seaLevel + 1, anchor.getZ());
 				}

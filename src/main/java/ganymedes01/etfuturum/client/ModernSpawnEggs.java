@@ -127,6 +127,13 @@ public final class ModernSpawnEggs {
 	}
 
 	/**
+	 * @return The name that the mob of an egg with this damage value has in newer versions, or null if it is not one of them
+	 */
+	public static String getMob(int damage) {
+		return TEXTURES.get(EntityList.getStringFromID(damage));
+	}
+
+	/**
 	 * Returns the icon of the egg with this damage value, or null if it has to look like in 1.7.10.
 	 */
 	public static IIcon getIcon(int damage) {

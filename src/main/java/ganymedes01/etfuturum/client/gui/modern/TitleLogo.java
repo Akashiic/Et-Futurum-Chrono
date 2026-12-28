@@ -16,8 +16,12 @@ public final class TitleLogo {
 	}
 
 	public static void draw(int screenWidth) {
+		draw(screenWidth, TOP);
+	}
+
+	public static void draw(int screenWidth, int top) {
 		GL11.glColor4f(1F, 1F, 1F, 1F);
-		GuiSprites.drawPart(LOGO, screenWidth / 2 - 128, TOP, 256, 44, 0, 0, 256, 44, 256, 64);
-		GuiSprites.drawPart(EDITION, screenWidth / 2 - 64, TOP + 37, 128, 14, 0, 0, 128, 14, 128, 16);
+		GuiSprites.drawPart(LOGO, screenWidth / 2 - 128, top, 256, 44, 0, 0, 256, 44, 256, 64);
+		GuiSprites.drawPart(EDITION, screenWidth / 2 - 64, top + 37, 128, 14, 0, 0, 128, 14, 128, 16);
 	}
 }

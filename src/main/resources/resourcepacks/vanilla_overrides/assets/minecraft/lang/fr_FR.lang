@@ -993,7 +993,6 @@ options.language=Langue...
 options.sounds=Musique et sons...
 options.sounds.title=Options pour la musique et les sons
 options.videoTitle=Options graphiques
-options.invertMouse=Inverser la souris
 options.fov=Champ de vision
 options.gamma=Luminosité
 options.gamma.min=Sombre
@@ -1128,3 +1127,9 @@ disconnect.loginFailedInfo.serversUnavailable=Les serveurs d'authentification so
 selectWorld.allowCommands.info=Des commandes telles que /gamemode ou /experience.
 soundCategory.hostile=Créatures hostiles
 soundCategory.neutral=Créatures passives
+
+stat.leaveGame=Parties quittées
+stat.playOneMinute=Temps de jeu
+stat.diveOneCm=Distance parcourue sous l'eau
+
+options.invertMouse=Inverser l'axe Y

@@ -997,7 +997,6 @@ options.sounds=Hudba a zvuky…
 options.sounds.title=Nastavení hudby a zvuku
 options.languageWarning=Překlady nemusí být 100%% přesné.
 options.videoTitle=Nastavení grafiky
-options.invertMouse=Invertovat myš
 options.fov=Šíře zorného pole
 options.fov.min=Normální
 options.gamma=Jas
@@ -1132,3 +1131,10 @@ disconnect.loginFailedInfo.serversUnavailable=Ověřovací servery nejsou moment
 selectWorld.allowCommands.info=Příkazy jako /gamemode, /experience
 soundCategory.hostile=Nepřátelé
 soundCategory.neutral=Přátelská stvoření
+
+stat.leaveGame=Opuštěno her
+stat.playOneMinute=Odehráno
+stat.diveOneCm=Nachozeno pod vodou
+
+options.invertMouse=Prohodit myš svisle
+options.showCape=Plášť

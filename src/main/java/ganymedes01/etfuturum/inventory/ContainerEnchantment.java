@@ -6,6 +6,7 @@ import ganymedes01.etfuturum.api.EnchantingFuelRegistry;
 import ganymedes01.etfuturum.core.utils.EnchantingPower;
 import ganymedes01.etfuturum.lib.Reference;
 import ganymedes01.etfuturum.storage.EtFuturumPlayer;
+import invtweaks.api.container.InventoryContainer;
 import net.minecraft.enchantment.EnchantmentData;
 import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.entity.player.EntityPlayer;
@@ -22,6 +23,7 @@ import net.minecraft.world.World;
 import java.util.List;
 import java.util.Random;
 
+@InventoryContainer
 public class ContainerEnchantment extends Container {
 
 	/**

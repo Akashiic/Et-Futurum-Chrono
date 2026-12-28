@@ -1,5 +1,10 @@
 package ganymedes01.etfuturum.core.proxy;
 
+import ganymedes01.etfuturum.client.options.AutosaveIndicator;
+import ganymedes01.etfuturum.client.options.ModernOptions;
+import ganymedes01.etfuturum.client.options.ReducedDebugInfo;
+import ganymedes01.etfuturum.client.chat.ChatQueue;
+import ganymedes01.etfuturum.client.gui.toast.NowPlayingToast;
 import ganymedes01.etfuturum.client.hud.ActionBarMessages;
 import ganymedes01.etfuturum.client.ModernBlockTexturesResourcePack;
 import ganymedes01.etfuturum.client.PlayerPushing;
@@ -18,6 +23,7 @@ import ganymedes01.etfuturum.client.renderer.entity.MooshroomRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.ModernVillagerRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.ModernZombieRenderer;
 import ganymedes01.etfuturum.client.gui.creative.OperatorTab;
+import ganymedes01.etfuturum.client.gui.advancements.AdvancementsKey;
 import ganymedes01.etfuturum.client.gui.creative.SavedHotbarKeys;
 import ganymedes01.etfuturum.client.gui.creative.SavedHotbarTab;
 import ganymedes01.etfuturum.client.renderer.item.ItemBundleRenderer;
@@ -33,6 +39,7 @@ import net.minecraft.entity.monster.EntityZombie;
 import ganymedes01.etfuturum.client.gui.EffectIcons;
 import ganymedes01.etfuturum.client.gui.modern.ModernGuis;
 import ganymedes01.etfuturum.client.gui.modern.ScreenReplacer;
+import ganymedes01.etfuturum.client.gui.modern.SystemToast;
 import ganymedes01.etfuturum.client.gui.recipebook.RecipeBookGui;
 import ganymedes01.etfuturum.client.gui.toast.Toasts;
 import ganymedes01.etfuturum.client.particle.PowderSnowParticles;
@@ -59,6 +66,7 @@ import ganymedes01.etfuturum.client.combat.AttackIndicator;
 import ganymedes01.etfuturum.client.combat.AttackIndicatorOption;
 import ganymedes01.etfuturum.client.combat.CombatRules;
 import ganymedes01.etfuturum.client.combat.WeaponTooltip;
+import ganymedes01.etfuturum.client.skins.ClientSkinOptions;
 import ganymedes01.etfuturum.client.tooltip.ModernTooltip;
 import ganymedes01.etfuturum.client.gui.RaidBars;
 import ganymedes01.etfuturum.client.model.ModelShulker;
@@ -204,6 +212,7 @@ import ganymedes01.etfuturum.client.renderer.tileentity.TileEntityBellRenderer;
 import ganymedes01.etfuturum.client.renderer.tileentity.TileEntityCampfireRenderer;
 import ganymedes01.etfuturum.client.renderer.tileentity.TileEntityConduitRenderer;
 import ganymedes01.etfuturum.client.renderer.tileentity.TileEntityCopperChestRenderer;
+import ganymedes01.etfuturum.client.renderer.tileentity.ModernEndPortalRenderer;
 import ganymedes01.etfuturum.client.renderer.tileentity.TileEntityDecoratedPotRenderer;
 import ganymedes01.etfuturum.client.renderer.tileentity.TileEntityFancySkullRenderer;
 import ganymedes01.etfuturum.client.renderer.tileentity.TileEntityGatewayRenderer;
@@ -316,6 +325,7 @@ import ganymedes01.etfuturum.entities.EntityVindicator;
 import ganymedes01.etfuturum.entities.EntityWindCharge;
 import ganymedes01.etfuturum.entities.EntityZombieNautilus;
 import ganymedes01.etfuturum.entities.EntityZombieVillager;
+import ganymedes01.etfuturum.gamerule.NewWorldRules;
 import ganymedes01.etfuturum.items.ItemSpear;
 import ganymedes01.etfuturum.lib.RenderIDs;
 import ganymedes01.etfuturum.spectator.SpectatorModeClient;
@@ -360,6 +370,7 @@ import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Item;
 import net.minecraft.tileentity.TileEntity;
+import net.minecraft.tileentity.TileEntityEndPortal;
 import net.minecraft.tileentity.TileEntitySkull;
 import net.minecraftforge.client.IItemRenderer;
 import net.minecraftforge.client.MinecraftForgeClient;
@@ -381,7 +392,15 @@ public class ClientProxy extends CommonProxy {
 			MinecraftForge.EVENT_BUS.register(SpectatorModeClient.INSTANCE);
 		}
 
-		if (ConfigFunctions.enableSubtitles) {
+		ModernOptions.load();
+		if (ConfigFunctions.enableModernGuis) {
+			AutosaveIndicator.register();
+			ChatQueue.register();
+			ReducedDebugInfo.register();
+			ClientSkinOptions.register();
+			FMLCommonHandler.instance().bus().register(new NowPlayingToast());
+		}
+		if (ConfigFunctions.enableSubtitles || ConfigFunctions.enableModernGuis) {
 			GuiSubtitles.INSTANCE = new GuiSubtitles(FMLClientHandler.instance().getClient());
 			MinecraftForge.EVENT_BUS.register(GuiSubtitles.INSTANCE);
 			if (ModsList.DASHBOARD.isLoaded()) {
@@ -441,6 +460,8 @@ public class ClientProxy extends CommonProxy {
 			FMLCommonHandler.instance().bus().register(ModernGuis.INSTANCE);
 			FMLCommonHandler.instance().bus().register(Toasts.INSTANCE);
 			MinecraftForge.EVENT_BUS.register(new ScreenReplacer());
+			MinecraftForge.EVENT_BUS.register(new NewWorldRules());
+			FMLCommonHandler.instance().bus().register(SystemToast.INSTANCE);
 			if (ConfigFunctions.enableRecipeBook) {
 				MinecraftForge.EVENT_BUS.register(RecipeBookGui.EVENTS);
 			}
@@ -506,6 +527,9 @@ public class ClientProxy extends CommonProxy {
 		ClientRegistry.bindTileEntitySpecialRenderer(TileEntityNewBeacon.class, new TileEntityNewBeaconRenderer());
 		ClientRegistry.bindTileEntitySpecialRenderer(TileEntityShulkerBox.class, new TileEntityShulkerBoxRenderer(new ModelShulker()));
 		ClientRegistry.bindTileEntitySpecialRenderer(TileEntityGateway.class, new TileEntityGatewayRenderer());
+		if (ConfigFunctions.enableNewTextures) {
+			ClientRegistry.bindTileEntitySpecialRenderer(TileEntityEndPortal.class, new ModernEndPortalRenderer());
+		}
 		ClientRegistry.bindTileEntitySpecialRenderer(TileEntityHangingSign.class, new TileEntityHangingSignRenderer());
 		ClientRegistry.bindTileEntitySpecialRenderer(TileEntityShelf.class, new TileEntityShelfRenderer());
 		ClientRegistry.bindTileEntitySpecialRenderer(TileEntityBell.class, new TileEntityBellRenderer());
@@ -726,6 +750,10 @@ public class ClientProxy extends CommonProxy {
 			MinecraftForge.EVENT_BUS.register(AttackIndicator.INSTANCE);
 			MinecraftForge.EVENT_BUS.register(AttackIndicatorOption.INSTANCE);
 			MinecraftForge.EVENT_BUS.register(WeaponTooltip.INSTANCE);
+		}
+		if (ConfigFunctions.enableModernGuis) {
+			AdvancementsKey.INSTANCE.register();
+			FMLCommonHandler.instance().bus().register(AdvancementsKey.INSTANCE);
 		}
 		if (ConfigFunctions.enableSavedHotbars) {
 			SavedHotbarKeys.INSTANCE.register();

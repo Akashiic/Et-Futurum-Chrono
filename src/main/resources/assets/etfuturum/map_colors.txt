@@ -361,6 +361,7 @@ minecraft:packed_ice = ice
 minecraft:double_plant = plant
 etfuturum:brown_mushroom = color_brown
 etfuturum:red_mushroom = color_red
+etfuturum:mushroom_stem = wool
 etfuturum:coarse_dirt = dirt
 etfuturum:banner = wood
 etfuturum:slime = grass

@@ -20,16 +20,27 @@ public class MixinModelBiped extends ModelBase {
 
 	@WrapMethod(method = "setRotationAngles")
 	private void mirrorPose(float limbSwing, float limbSwingAmount, float age, float headYaw, float headPitch, float scale, Entity entity, Operation<Void> original) {
-		if (!(entity instanceof EntityPlayer player) || !OffhandPose.isMirrored(player, onGround)) {
+		if (!(entity instanceof EntityPlayer player)) {
 			original.call(limbSwing, limbSwingAmount, age, headYaw, headPitch, scale, entity);
 			return;
 		}
+		boolean ofOffhand = OffhandPose.isOfOffhand(player, onGround);
+		boolean isMirrored = OffhandPose.isMirrored(player, ofOffhand);
+		Runnable setAngles = () -> original.call(isMirrored ? limbSwing + ETFUTURUM$HALF_SWING : limbSwing, limbSwingAmount, age, isMirrored ? -headYaw : headYaw, headPitch, scale, entity);
 		ModelBiped model = (ModelBiped) (Object) this;
-		OffhandPose.mirror(model);
-		try {
-			Offhand.run(player, () -> original.call(limbSwing + ETFUTURUM$HALF_SWING, limbSwingAmount, age, -headYaw, headPitch, scale, entity));
-		} finally {
+		if (isMirrored) {
 			OffhandPose.mirror(model);
+		}
+		try {
+			if (ofOffhand) {
+				Offhand.run(player, setAngles);
+			} else {
+				setAngles.run();
+			}
+		} finally {
+			if (isMirrored) {
+				OffhandPose.mirror(model);
+			}
 		}
 	}
 }

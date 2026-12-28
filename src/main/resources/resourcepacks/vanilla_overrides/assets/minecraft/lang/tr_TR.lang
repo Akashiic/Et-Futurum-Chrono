@@ -996,7 +996,6 @@ options.sounds=Müzik ve Sesler...
 options.sounds.title=Müzik ve Ses Seçenekleri
 options.languageWarning=Dil çevirileri %%100 kesin olmayabilir
 options.videoTitle=Görüntü Ayarları
-options.invertMouse=Ters Fare Kontrolleri
 options.fov=Görüş Açısı
 options.fov.max=Quake Ustası
 options.gamma=Parlaklık
@@ -1136,3 +1135,10 @@ menu.online=Minecraft Realms
 selectWorld.allowCommands.info=/gamemode, /experience gibi komutlar
 soundCategory.hostile=Saldırgan Canlılar
 soundCategory.neutral=Dost Canlılar
+
+stat.leaveGame=Çıkılan Oyunlar
+stat.playOneMinute=Oynanan Süre
+stat.diveOneCm=Su Altında Yürünen Mesafe
+
+options.invertMouse=Fare Y Eksenini Ters Çevir
+options.showCape=Pelerin

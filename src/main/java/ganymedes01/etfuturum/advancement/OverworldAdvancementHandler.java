@@ -8,6 +8,7 @@ import cpw.mods.fml.relauncher.Side;
 import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.ModItems;
 import ganymedes01.etfuturum.advancement.OverworldAdvancement;
+import ganymedes01.etfuturum.api.OffhandAPI;
 import ganymedes01.etfuturum.api.OverworldAPI;
 import ganymedes01.etfuturum.blocks.BlockCreakingHeart;
 import ganymedes01.etfuturum.core.utils.StructureHelper;
@@ -159,6 +160,11 @@ public final class OverworldAdvancementHandler {
 		items.put(item, advancement);
 	}
 
+	/** getItemInUse doesn't exist on dedicated servers. */
+	private static boolean isLookingThroughSpyglass(EntityPlayer player) {
+		return player.isUsingItem() && ItemSpyglass.isSpyglass(OffhandAPI.isUsingOffhand(player) ? OffhandAPI.getOffhandItem(player) : player.getHeldItem());
+	}
+
 	@SubscribeEvent
 	public void onPlayerTick(TickEvent.PlayerTickEvent event) {
 		if (event.side != Side.SERVER || event.phase != TickEvent.Phase.END || !(event.player instanceof EntityPlayerMP player) || !player.isEntityAlive()) {
@@ -170,7 +176,7 @@ public final class OverworldAdvancementHandler {
 			SLEEP_IN_BED.award(player);
 		}
 		int time = player.ticksExisted + player.getEntityId();
-		if (time % LOOK_INTERVAL == 0 && ItemSpyglass.isSpyglass(player.getItemInUse())) {
+		if (time % LOOK_INTERVAL == 0 && isLookingThroughSpyglass(player)) {
 			checkSpyglass(player);
 		}
 		if (time % CHECK_INTERVAL == 0) {

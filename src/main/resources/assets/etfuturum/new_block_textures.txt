@@ -85,6 +85,7 @@ stripped_pale_oak_log_top = stripped_pale_oak_log_top
 entity/signs/pale_oak = block/pale_oak_sign sign_layout
 items/pale_oak_door = item/pale_oak_door
 items/pale_oak_sign = item/pale_oak_sign
+entity/new_boat/chest = entity/chest_boat/oak
 entity/new_boat/pale_oak = entity/boat/pale_oak
 items/pale_oak_boat = item/pale_oak_boat
 items/pale_oak_chest_boat = item/pale_oak_chest_boat
@@ -759,6 +760,7 @@ items/ominous_bottle = item/ominous_bottle
 # Technical blocks
 command_block_side = command_block_side animated
 command_block_back = command_block_back animated
+command_block_conditional = command_block_conditional animated
 chain_command_block_front = chain_command_block_front animated
 chain_command_block_back = chain_command_block_back animated
 chain_command_block_side = chain_command_block_side animated

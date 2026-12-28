@@ -249,6 +249,8 @@ public class EntityRavager extends EntityRaider implements IBlockedByShield, IHe
 		}
 		if (rand.nextBoolean()) {
 			stun();
+			player.applyEntityCollision(this);
+			player.velocityChanged = true;
 		} else {
 			throwBack(player);
 		}

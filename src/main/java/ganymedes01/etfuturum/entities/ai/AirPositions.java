@@ -22,10 +22,11 @@ public final class AirPositions {
 	/**
 	 * @param x        The direction it should be in, together with z
 	 * @param maxAngle How far it can be from that direction, in radians
+	 * @param isLow    If it can also be right above something, like bees
 	 * @return A position a few blocks above something, or null
 	 */
-	public static Vec3 findAboveGround(EntityCreature mob, int range, int height, int minHover, int maxHover, double x, double z, double maxAngle) {
-		return find(mob, range, height, 0, x, z, maxAngle, minHover, maxHover, false);
+	public static Vec3 findAboveGround(EntityCreature mob, int range, int height, int minHover, int maxHover, double x, double z, double maxAngle, boolean isLow) {
+		return find(mob, range, height, 0, x, z, maxAngle, minHover, maxHover, isLow, false);
 	}
 
 	/**
@@ -33,10 +34,10 @@ public final class AirPositions {
 	 * @return A position in the air, or null
 	 */
 	public static Vec3 findAnywhere(EntityCreature mob, int range, int height, int offset, double x, double z, double maxAngle, boolean allowWater) {
-		return find(mob, range, height, offset, x, z, maxAngle, 0, 0, allowWater);
+		return find(mob, range, height, offset, x, z, maxAngle, 0, 0, false, allowWater);
 	}
 
-	private static Vec3 find(EntityCreature mob, int range, int height, int offset, double x, double z, double maxAngle, int minHover, int maxHover, boolean allowWater) {
+	private static Vec3 find(EntityCreature mob, int range, int height, int offset, double x, double z, double maxAngle, int minHover, int maxHover, boolean isLow, boolean allowWater) {
 		World world = mob.worldObj;
 		Random random = mob.getRNG();
 		Vec3 best = null;
@@ -55,7 +56,7 @@ public final class AirPositions {
 			if (blockY <= CompatBelowCore.getMinY(world) || blockY >= world.getHeight() || !world.blockExists(blockX, blockY, blockZ) || !mob.isWithinHomeDistance(blockX, blockY, blockZ)) {
 				continue;
 			}
-			if (maxHover > 0 && world.isAirBlock(blockX, blockY - 1, blockZ)) {
+			if (maxHover > 0 && (isLow ? world.isAirBlock(blockX, blockY - 1, blockZ) : !World.doesBlockHaveSolidTopSurface(world, blockX, blockY, blockZ))) {
 				continue;
 			}
 			if (isSolid(world, blockX, blockY, blockZ)) {

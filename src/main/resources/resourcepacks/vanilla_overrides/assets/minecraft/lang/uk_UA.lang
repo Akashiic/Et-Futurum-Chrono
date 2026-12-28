@@ -997,7 +997,6 @@ options.sounds=Музика та звуки…
 options.sounds.title=Налаштування музики й звуку
 options.languageWarning=Переклади можуть бути не на 100%% точними.
 options.videoTitle=Налаштування відео
-options.invertMouse=Інвертувати мишу
 options.fov=Поле зору
 options.fov.min=Нормальне
 options.gamma=Яскравість
@@ -1134,3 +1133,10 @@ menu.online=Minecraft Realms
 selectWorld.allowCommands.info=Команди на кшталт /gamemode, /experience
 soundCategory.hostile=Ворожі моби
 soundCategory.neutral=Дружні моби
+
+stat.leaveGame=Виходів із гри
+stat.playOneMinute=Часу зіграно
+stat.diveOneCm=Відстань ходьби під водою
+
+options.invertMouse=Інвертувати Y миші
+options.showCape=Плащ

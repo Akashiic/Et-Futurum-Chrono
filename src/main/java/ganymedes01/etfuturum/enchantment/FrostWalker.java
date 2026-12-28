@@ -43,6 +43,9 @@ public class FrostWalker extends Enchantment {
 		return 2;
 	}
 
+	/**
+	 * No enchanting table gives it, not even to books.
+	 */
 	@Override
 	public boolean canApplyAtEnchantingTable(ItemStack stack) {
 		return false;

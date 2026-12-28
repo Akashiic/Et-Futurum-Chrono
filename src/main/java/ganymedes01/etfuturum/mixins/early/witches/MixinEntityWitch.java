@@ -53,6 +53,14 @@ public abstract class MixinEntityWitch extends EntityMob {
 	}
 
 	/**
+	 * They resist the sonic booms of wardens as much as magic.
+	 */
+	@ModifyExpressionValue(method = "applyPotionDamageCalculations", at = @At(value = "INVOKE", target = "Lnet/minecraft/util/DamageSource;isMagicDamage()Z"))
+	private boolean resistSonicBooms(boolean isMagic, DamageSource source) {
+		return isMagic || source.getDamageType().equals("sonic_boom") && ModernMobs.isKnown(this);
+	}
+
+	/**
 	 * It asks twice for swiftness, once is enough with this chance.
 	 */
 	@ModifyConstant(method = "onLivingUpdate", constant = @Constant(floatValue = 0.25F, ordinal = 0))

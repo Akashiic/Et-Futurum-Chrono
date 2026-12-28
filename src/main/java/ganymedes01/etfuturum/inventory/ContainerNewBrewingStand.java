@@ -2,6 +2,7 @@ package ganymedes01.etfuturum.inventory;
 
 import ganymedes01.etfuturum.api.BrewingFuelRegistry;
 import ganymedes01.etfuturum.tileentities.TileEntityNewBrewingStand;
+import invtweaks.api.container.InventoryContainer;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.init.Items;
@@ -13,6 +14,7 @@ import net.minecraft.item.ItemPotion;
 import net.minecraft.item.ItemStack;
 import net.minecraft.stats.AchievementList;
 
+@InventoryContainer
 public class ContainerNewBrewingStand extends Container {
 
 	private final TileEntityNewBrewingStand tile;

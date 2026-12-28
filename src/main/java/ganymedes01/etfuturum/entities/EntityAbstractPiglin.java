@@ -57,7 +57,6 @@ public abstract class EntityAbstractPiglin extends EntityMob implements IHoglinH
 	protected static final int SENSE_INTERVAL = 20;
 	/** Nobody sees what it does if all players are further away. */
 	private static final int AWAKE_RANGE = 64;
-	private static final double MIN_VISIBLE_DISTANCE = 2;
 	private static final int IDLE_RANGE = 8;
 	private static final int LAND_ATTEMPTS = 10;
 	private static final int UNREACHABLE_TIME = 200;
@@ -261,17 +260,7 @@ public abstract class EntityAbstractPiglin extends EntityMob implements IHoglinH
 	 * Players are harder to see if they sneak, are invisible or wear the head of a piglin.
 	 */
 	protected boolean seesPlayer(EntityPlayer player) {
-		double range = getSenseRange();
-		if (player.isSneaking()) {
-			range *= 0.8D;
-		}
-		if (player.isInvisible()) {
-			range *= 0.7D * Math.max(player.getArmorVisibility(), 0.1D);
-		}
-		if (PiglinItems.isPiglinHead(player.getEquipmentInSlot(4))) {
-			range *= 0.5D;
-		}
-		range = Math.max(range, MIN_VISIBLE_DISTANCE);
+		double range = MobVisibility.getRange(this, player, getSenseRange());
 		return getDistanceSqToEntity(player) < range * range && getEntitySenses().canSee(player);
 	}
 
@@ -578,7 +567,8 @@ public abstract class EntityAbstractPiglin extends EntityMob implements IHoglinH
 				y++;
 			}
 			Material material = worldObj.getBlock(x, y, z).getMaterial();
-			if (worldObj.getBlock(x, y - 1, z).isOpaqueCube() && !material.isLiquid() && material != Material.fire) {
+			Block ground = worldObj.getBlock(x, y - 1, z);
+			if (ground.isOpaqueCube() && ground.getMaterial() != Material.leaves && !material.isLiquid() && material != Material.fire) {
 				return Vec3.createVectorHelper(x + 0.5D, y, z + 0.5D);
 			}
 		}

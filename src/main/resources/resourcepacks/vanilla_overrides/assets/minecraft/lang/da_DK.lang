@@ -993,7 +993,6 @@ options.sounds=Musik & lyde...
 options.sounds.title=Musik & lydindstillinger
 options.languageWarning=Sprogoversættelser er muligvis ikke 100%% nøjagtige.
 options.videoTitle=Videoindstillinger
-options.invertMouse=Spejlvend mus
 options.fov=Synsfelt
 options.gamma=Lysstyrke
 options.gamma.min=Dunkel
@@ -1121,3 +1120,10 @@ menu.online=Minecraft Realms
 selectWorld.allowCommands.info=Kommandoer som /gamemode, /experience
 soundCategory.hostile=Fjendtlige væsener
 soundCategory.neutral=Venlige væsener
+
+stat.leaveGame=Spil afsluttet
+stat.playOneMinute=Spilletid
+stat.diveOneCm=Afstand gået under vand
+
+options.invertMouse=Inverter musens Y-akse
+options.showCape=Kappe

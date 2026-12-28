@@ -471,6 +471,7 @@ etfuturum:raw_ore_block 2 = raw_gold_block
 etfuturum:red_concrete_stairs 0 = red_concrete_stairs
 etfuturum:red_glazed_terracotta 0 = red_glazed_terracotta
 etfuturum:red_mushroom 0 = red_mushroom_block
+etfuturum:mushroom_stem 0 = mushroom_stem
 etfuturum:red_nether_brick_wall 0 = red_nether_brick_wall
 etfuturum:red_netherbrick 0 = red_nether_bricks
 etfuturum:red_netherbrick 1 = cracked_nether_bricks

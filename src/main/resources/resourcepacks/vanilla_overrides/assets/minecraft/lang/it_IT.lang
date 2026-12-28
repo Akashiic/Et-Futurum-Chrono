@@ -995,7 +995,6 @@ options.language=Lingua...
 options.sounds=Audio...
 options.sounds.title=Impostazioni dell'audio
 options.videoTitle=Impostazioni grafiche
-options.invertMouse=Inverti il mouse
 options.fov=Campo visivo
 options.fov.min=Normale
 options.fov.max=Pro di Quake
@@ -1131,3 +1130,10 @@ disconnect.loginFailedInfo.serversUnavailable=I server di autenticazione non son
 selectWorld.allowCommands.info=Comandi come «/gamemode», «/experience» ecc.
 soundCategory.neutral=Creature pacifiche
 soundCategory.hostile=Creature ostili
+
+stat.leaveGame=Sessioni abbandonate
+stat.playOneMinute=Tempo di gioco
+stat.diveOneCm=Distanza a piedi sott'acqua
+
+options.invertMouse=Inverti asse y del mouse
+options.showCape=Mantello

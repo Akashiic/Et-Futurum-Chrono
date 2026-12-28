@@ -995,7 +995,6 @@ options.language=Nyelv...
 options.sounds=Zene és hangok...
 options.sounds.title=Zene- és hangbeállítások
 options.videoTitle=Videobeállítások
-options.invertMouse=Fordított egérmozgás
 options.fov=Látószög
 options.fov.min=Normál
 options.gamma=Fényerő
@@ -1129,3 +1128,10 @@ menu.online=Minecraft Realms
 selectWorld.allowCommands.info=Olyan parancsok, mint /gamemode, /experience
 soundCategory.hostile=Ellenséges lények
 soundCategory.neutral=Barátságos lények
+
+stat.leaveGame=Kilépések száma
+stat.playOneMinute=Játékidő
+stat.diveOneCm=Távolság víz alatt sétálva
+
+options.invertMouse=Egérmozgás invertálása Y irányban
+options.showCape=Köpeny

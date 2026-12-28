@@ -1,6 +1,7 @@
 package ganymedes01.etfuturum.entities.ai.walking;
 
 import com.github.bsideup.jabel.Desugar;
+import ganymedes01.etfuturum.core.utils.helpers.BlockPos;
 import ganymedes01.etfuturum.compat.CompatBelowCore;
 import ganymedes01.etfuturum.entities.EntityWarden;
 import ganymedes01.etfuturum.entities.ModernMobs;
@@ -22,6 +23,8 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * Finds the ways of mobs that walk like newer versions do: around fire, cactus and other things that hurt if that isn't too far, never into them if they can't stand it,
@@ -39,6 +42,7 @@ public final class WalkingPathFinder {
 	private static final int VISITED_PER_BLOCK = 16;
 	private static final int MAX_NODES = 1 << 14;
 	private static final float HEURISTIC_WEIGHT = 1.5F;
+	private static final int POINTS_TO_CHECK = 8;
 	private static final double JUMP_HEIGHT = 1.125D;
 	private static final float DIAGONAL = MathHelper.sqrt_float(2);
 
@@ -49,6 +53,7 @@ public final class WalkingPathFinder {
 	private static final int DOORS_AND_FENCES = GroundType.FENCE.getFlag() | GroundType.DOOR_WOOD_CLOSED.getFlag() | GroundType.DOOR_IRON_CLOSED.getFlag();
 
 	/** Everything happens on the thread of the server, so that one is enough. */
+	private static final Map<Block, Double> CUBE_TOPS = new ConcurrentHashMap<>();
 	private static final WalkingPathFinder INSTANCE = new WalkingPathFinder();
 
 	private final PositionTable blockTypes = new PositionTable(1 << 16);
@@ -129,6 +134,66 @@ public final class WalkingPathFinder {
 			Arrays.fill(finder.sides, null);
 			Arrays.fill(finder.heap, 0, finder.heapSize, null);
 		}
+	}
+
+	/**
+	 * @return If every mob can stand there, without anything nearby that it wouldn't like
+	 */
+	public static boolean isSafeGround(World world, int x, int y, int z) {
+		WalkingPathFinder finder = INSTANCE;
+		finder.world = world;
+		finder.minY = CompatBelowCore.getMinY(world);
+		finder.blockTypes.clear();
+		try {
+			return finder.getPlaceType(x, y, z) == GroundType.WALKABLE;
+		} finally {
+			finder.world = null;
+			finder.chunk = null;
+		}
+	}
+
+	/**
+	 * @return If something that wasn't there when the path was made is in the way soon
+	 */
+	public static boolean isBlocked(PathEntity path, EntityLiving mob, boolean canOpenDoors) {
+		World world = mob.worldObj;
+		int width = MathHelper.floor_float(mob.width + 1);
+		int height = MathHelper.floor_float(mob.height + 1);
+		int first = Math.max(path.getCurrentPathIndex(), 1);
+		int last = Math.min(first + POINTS_TO_CHECK, path.getCurrentPathLength());
+		for (int i = first; i < last; i++) {
+			PathPoint point = path.getPathPointFromIndex(i);
+			if (!world.blockExists(point.xCoord, 0, point.zCoord)) {
+				return false;
+			}
+			for (int x = point.xCoord; x < point.xCoord + width; x++) {
+				for (int z = point.zCoord; z < point.zCoord + width; z++) {
+					for (int y = point.yCoord; y < point.yCoord + height; y++) {
+						GroundType type = GroundTypes.get(world, world.getBlock(x, y, z), x, y, z);
+						if (type == GroundType.BLOCKED || type == GroundType.FENCE || type == GroundType.DOOR_IRON_CLOSED || type == GroundType.DOOR_WOOD_CLOSED && !canOpenDoors) {
+							return true;
+						}
+					}
+				}
+			}
+		}
+		return false;
+	}
+
+	/**
+	 * Removes the places where the mob would rather not be, whatever is around them.
+	 */
+	public static void removeUnpleasant(EntityLiving mob, List<BlockPos> places) {
+		WalkingPathFinder finder = INSTANCE;
+		finder.mob = mob;
+		finder.world = mob.worldObj;
+		finder.minY = CompatBelowCore.getMinY(mob.worldObj);
+		finder.blockTypes.clear();
+		WalkingCosts.fill(finder.costs, mob);
+		places.removeIf(place -> finder.getCost(finder.getPlaceType(place.getX(), place.getY(), place.getZ())) != 0);
+		finder.mob = null;
+		finder.world = null;
+		finder.chunk = null;
 	}
 
 	private Result search(EntityLiving entity, int reach, float range) {
@@ -413,8 +478,13 @@ public final class WalkingPathFinder {
 		if (block.getMaterial() == Material.air || block.getMaterial().isLiquid()) {
 			return 0;
 		} else if (block.isNormalCube()) {
-			return 1;
+			// Soul sand and mud are lower than their look
+			return CUBE_TOPS.computeIfAbsent(block, cube -> findTop(world, cube, x, y, z, collisions));
 		}
+		return findTop(world, block, x, y, z, collisions);
+	}
+
+	private static double findTop(World world, Block block, int x, int y, int z, List<AxisAlignedBB> collisions) {
 		collisions.clear();
 		block.addCollisionBoxesToList(world, x, y, z, AxisAlignedBB.getBoundingBox(x, y, z, x + 1, y + 2, z + 1), collisions, null);
 		double top = 0;

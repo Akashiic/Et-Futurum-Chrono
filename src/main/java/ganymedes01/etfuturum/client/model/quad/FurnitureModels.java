@@ -155,7 +155,7 @@ public final class FurnitureModels {
 	 * The model of the entity is upside down and has its center at the origin.
 	 */
 	private static QuadModel golem(QuadModel model) {
-		return model.rotateZ(180, 0, 0).translate(8, 0, 8);
+		return model.rotateZ(180, 0, 0).translate(8, 0, 8).entityShaded();
 	}
 
 	private static QuadModel hangingSignWall() {

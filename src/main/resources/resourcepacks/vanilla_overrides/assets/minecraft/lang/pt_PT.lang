@@ -994,7 +994,6 @@ options.language=Idioma...
 options.sounds=Música e sons...
 options.sounds.title=Opções de música e sons
 options.videoTitle=Definições gráficas
-options.invertMouse=Inverter rato
 options.fov=Campo de visão
 options.gamma=Brilho
 options.gamma.min=Sombrio
@@ -1127,3 +1126,10 @@ options.fov.max=Quake Pro
 selectWorld.allowCommands.info=/gamemode, /experience e outros.
 soundCategory.hostile=Criaturas hostis
 soundCategory.neutral=Criaturas inofensivas
+
+stat.leaveGame=Jogos abandonados
+stat.playOneMinute=Tempo de jogo
+stat.diveOneCm=Distância debaixo de água
+
+options.invertMouse=Inverter eixo Y do rato
+options.showCape=Capa

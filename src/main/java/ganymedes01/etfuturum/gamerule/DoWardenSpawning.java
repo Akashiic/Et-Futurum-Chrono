@@ -8,7 +8,7 @@ import net.minecraft.world.World;
 public class DoWardenSpawning {
 
 	public static final String GAMERULE_NAME = "doWardenSpawning";
-	private static final String DEFAULT_VALUE = "true";
+	public static final String DEFAULT_VALUE = "true";
 
 	private DoWardenSpawning() {
 	}

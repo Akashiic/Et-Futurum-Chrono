@@ -40,8 +40,9 @@ public final class ExtraKnockback {
 	}
 
 	/**
-	 * @return Where a hit comes from, seen from the target: flying things push along their way, everything else pushes away from itself. Null
-	 * if nothing flew or fell between the attacker and the target, or if it already stopped.
+	 * @return Where a hit comes from, seen from the target: flying things push along their way, potions, fireworks, wind charges and
+	 * everything else push away from themselves, and what stopped or is in the target pushes to any side. Null if nothing flew or fell between
+	 * the attacker and the target.
 	 */
 	public static double[] getSource(EntityLivingBase target, DamageSource source) {
 		Entity direct = source.getSourceOfDamage();
@@ -52,7 +53,7 @@ public final class ExtraKnockback {
 		boolean pushesAlongPath = isThrown && !(direct instanceof EntityPotion) && !(direct instanceof EntityFireworkRocket);
 		double x = pushesAlongPath ? -direct.motionX : direct.posX - target.posX;
 		double z = pushesAlongPath ? -direct.motionZ : direct.posZ - target.posZ;
-		return x * x + z * z < 1.0E-5D ? null : new double[] { x, z };
+		return x * x + z * z < 1.0E-5D ? getRandomSide(target) : new double[] { x, z };
 	}
 
 	/**
@@ -65,11 +66,15 @@ public final class ExtraKnockback {
 		}
 		double[] from = isFallingBlock ? null : getSource(target, source);
 		if (from == null) {
-			double angle = target.getRNG().nextDouble() * Math.PI * 2;
-			from = new double[] { Math.cos(angle), Math.sin(angle) };
+			from = getRandomSide(target);
 		}
 		Entity pusher = source.getSourceOfDamage();
 		target.knockBack(pusher == null ? target : pusher, damage, from[0], from[1]);
+	}
+
+	private static double[] getRandomSide(EntityLivingBase target) {
+		double angle = target.getRNG().nextDouble() * Math.PI * 2;
+		return new double[] { Math.cos(angle), Math.sin(angle) };
 	}
 
 	private static boolean isFallingBlock(DamageSource source) {

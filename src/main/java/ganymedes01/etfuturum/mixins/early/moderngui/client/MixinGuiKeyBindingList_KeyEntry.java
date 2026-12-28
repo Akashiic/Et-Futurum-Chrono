@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.mixins.early.moderngui.client;
 
+import ganymedes01.etfuturum.client.gui.modern.KeyCategories;
 import ganymedes01.etfuturum.client.gui.modern.ModernGuis;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Gui;
@@ -79,7 +80,7 @@ public class MixinGuiKeyBindingList_KeyEntry {
 			return false;
 		}
 		for (KeyBinding other : keyBindings) {
-			if (other != field_148282_b && other.getKeyCode() == field_148282_b.getKeyCode()) {
+			if (other != field_148282_b && !KeyCategories.isHidden(other) && other.getKeyCode() == field_148282_b.getKeyCode()) {
 				return true;
 			}
 		}

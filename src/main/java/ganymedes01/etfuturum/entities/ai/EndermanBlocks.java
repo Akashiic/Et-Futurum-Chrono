@@ -144,7 +144,7 @@ public final class EndermanBlocks {
 		return isDangerous(ground) || ground == Blocks.bedrock || isDangerous(inside);
 	}
 
-	private static boolean isDangerous(Block block) {
+	public static boolean isDangerous(Block block) {
 		return block == Blocks.fire || block == Blocks.cactus || block != Blocks.air && (block == ModBlocks.MAGMA.get() || block == ModBlocks.SWEET_BERRY_BUSH.get()
 				|| block == ModBlocks.WITHER_ROSE.get() || block == ModBlocks.POWDER_SNOW.get() || block == ModBlocks.CAMPFIRE.get() || block == ModBlocks.SOUL_CAMPFIRE.get()
 				|| block == ModBlocks.POINTED_DRIPSTONE.get() || block == ModBlocks.LAVA_CAULDRON.get() || block == ModBlocks.SULFUR_SPIKE.get() || block == ModBlocks.ICICLE.get());

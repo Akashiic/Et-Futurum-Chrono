@@ -31,6 +31,7 @@ public final class SilverfishTasks {
 
 	public static void addTo(EntitySilverfish silverfish) {
 		silverfish.tasks.addTask(1, new EntityAISwimming(silverfish));
+		silverfish.tasks.addTask(1, new EntityAIClimbPowderSnow(silverfish));
 		silverfish.tasks.addTask(4, new EntityAIAttackOnCollide(silverfish, 1, false));
 		silverfish.tasks.addTask(5, new HideInStone(silverfish));
 		silverfish.targetTasks.addTask(1, new EntityAIHurtByTarget(silverfish, true));

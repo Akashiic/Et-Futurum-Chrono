@@ -168,14 +168,14 @@ public class ModernDispenserUses {
 			for (EntityPig pig : getEntities(world, x, y, z, EntityPig.class)) {
 				if (pig.isEntityAlive() && !pig.getSaddled() && !pig.isChild()) {
 					pig.setSaddled(true);
-					pig.playSound("mob.horse.leather", 0.5F, 1);
+					pig.playSound("mob.horse.leather", 1, 1);
 					return takeOne(stack);
 				}
 			}
 			for (EntityStrider strider : getEntities(world, x, y, z, EntityStrider.class)) {
 				if (strider.isEntityAlive() && !strider.isSaddled() && !strider.isChild()) {
 					strider.setSaddled(true);
-					strider.playSound(Reference.MCAssetVer + ":entity.strider.saddle", 0.5F, 1);
+					strider.playSound(Reference.MCAssetVer + ":entity.strider.saddle", 1, 1);
 					return takeOne(stack);
 				}
 			}

@@ -2,10 +2,12 @@ package ganymedes01.etfuturum.mixins.early.worldthumbnail.client;
 
 import ganymedes01.etfuturum.client.ChunkLoadingProgress;
 import ganymedes01.etfuturum.client.SpawnChunkProgress;
+import ganymedes01.etfuturum.client.gui.modern.ModernGuis;
 import ganymedes01.etfuturum.client.loading.LoadingScreenHooks;
 import ganymedes01.etfuturum.client.loading.LoadingScreenRenderManager;
 import ganymedes01.etfuturum.client.loading.LoadingScreenStateTracker;
 import ganymedes01.etfuturum.client.loading.LoadingScreenText;
+import ganymedes01.etfuturum.client.loading.ModernLoadingScreen;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiDownloadTerrain;
 import net.minecraft.client.gui.GuiScreen;
@@ -31,11 +33,22 @@ public abstract class MixinGuiDownloadTerrain extends GuiScreen {
         LoadingScreenHooks.beginDownloadTerrain(mc.getIntegratedServer() != null);
     }
 
+    @Override
+    public void onGuiClosed() {
+        super.onGuiClosed();
+        ModernLoadingScreen.stopShowingSpawn();
+    }
+
     @Inject(method = "drawScreen", at = @At("HEAD"), cancellable = true)
     private void etfu$modernLoadingScreen(int mouseX, int mouseY, float partialTicks, CallbackInfo ci) {
         ci.cancel();
 
         Minecraft mc = Minecraft.getMinecraft();
+        if (ModernGuis.areActive()) {
+            ModernLoadingScreen.drawTerrain(width, height, mc.getFramebuffer());
+            return;
+        }
+
         float serverProgress = SpawnChunkProgress.getProgress();
         float clientProgress = ChunkLoadingProgress.getRawProgress();
         float progress = Math.max(serverProgress, clientProgress);

@@ -6,9 +6,12 @@ import ganymedes01.etfuturum.ModItems;
 import ganymedes01.etfuturum.advancement.OverworldAdvancementHandler;
 import ganymedes01.etfuturum.blocks.BaseCaveVines;
 import ganymedes01.etfuturum.blocks.BlockBerryBush;
+import ganymedes01.etfuturum.blocks.BlockPowderSnow;
 import ganymedes01.etfuturum.configuration.configs.ConfigBlocksItems;
 import ganymedes01.etfuturum.configuration.configs.ConfigEntities;
+import ganymedes01.etfuturum.core.handlers.MobFood;
 import ganymedes01.etfuturum.core.utils.helpers.BlockPos;
+import ganymedes01.etfuturum.entities.ai.EntityAIClimbPowderSnow;
 import ganymedes01.etfuturum.entities.ai.EntityAICustomAvoidEntity;
 import ganymedes01.etfuturum.entities.ai.EntityAICustomNearestAttackableTarget;
 import ganymedes01.etfuturum.entities.ai.EntityAIFleeSunExtended;
@@ -53,12 +56,10 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.Item;
-import net.minecraft.item.ItemFood;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraft.nbt.NBTTagString;
-import net.minecraft.potion.PotionEffect;
 import net.minecraft.stats.StatList;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.MathHelper;
@@ -116,7 +117,6 @@ public class EntityFox extends EntityAnimal {
         this.lookHelper = new EntityFox.FoxLookHelper();
         this.moveHelper = new EntityFox.FoxMoveHelper();
         this.setSize(0.6F, 0.7F);
-        this.setCanPickUpLoot(true);
         initTasks();
     }
 
@@ -138,6 +138,7 @@ public class EntityFox extends EntityAnimal {
                 entity -> true);
 
         this.tasks.addTask(0, new EntityFox.AISwim());
+        this.tasks.addTask(0, new EntityAIClimbPowderSnow(this));
         this.tasks.addTask(1, new EntityFox.AIStopWandering());
         this.tasks.addTask(2, new EntityFox.AIEscapeWhenNotAggressive(2.2D));
 
@@ -179,7 +180,7 @@ public class EntityFox extends EntityAnimal {
             if (this.canEat(itemStack)) {
                 int eatDelay = 560;
                 if (this.eatingTime > eatDelay + 40) {
-                    ItemStack itemStack2 = this.eatFood(this.worldObj, itemStack);
+                    ItemStack itemStack2 = this.eatFood(itemStack);
                     if (itemStack2 != null && itemStack2.getItem() != null && itemStack2.stackSize > 0) {
                         this.setCurrentItemOrArmor(0, itemStack2);
                     } else {
@@ -215,7 +216,6 @@ public class EntityFox extends EntityAnimal {
         }
 
         if (!this.worldObj.isRemote
-                && this.canPickUpLoot()
                 && this.isEntityAlive()
                 && !this.dead
                 && this.worldObj.getGameRules().getGameRuleBooleanValue("mobGriefing")) {
@@ -234,7 +234,7 @@ public class EntityFox extends EntityAnimal {
 
     private boolean canEat(ItemStack stack) {
         return stack != null
-                && stack.getItem() instanceof ItemFood
+                && MobFood.isFood(stack)
                 && this.getAttackTarget() == null
                 && this.onGround
                 && !this.isPlayerSleeping();
@@ -390,6 +390,10 @@ public class EntityFox extends EntityAnimal {
         return list;
     }
 
+    void trust(EntityPlayer player) {
+        this.addTrustedUuid(player.getUniqueID());
+    }
+
     private void addTrustedUuid(UUID uuid) {
         if (!this.dataWatcher.getWatchableObjectString(OWNER).isEmpty()) {
             this.dataWatcher.updateObject(OTHER_TRUSTED, uuid.toString());
@@ -420,6 +424,8 @@ public class EntityFox extends EntityAnimal {
     @Override
     public void readEntityFromNBT(NBTTagCompound tag) {
         super.readEntityFromNBT(tag);
+        // It has its own way to pick up things, with the other one it wears armor
+        this.setCanPickUpLoot(false);
         NBTTagList listTag = tag.getTagList("Trusted", Constants.NBT.TAG_STRING);
 
         this.dataWatcher.updateObject(OWNER, "");
@@ -484,9 +490,8 @@ public class EntityFox extends EntityAnimal {
     }
 
     public boolean canPickupItem(ItemStack stack) {
-        Item item = stack.getItem();
         ItemStack itemStack = this.getEquipmentInSlot(0);
-        return itemStack == null || this.eatingTime > 0 && item instanceof ItemFood && !(itemStack.getItem() instanceof ItemFood);
+        return itemStack == null || this.eatingTime > 0 && MobFood.isFood(stack) && !MobFood.isFood(itemStack);
     }
 
     private void spit(ItemStack stack) {
@@ -521,7 +526,7 @@ public class EntityFox extends EntityAnimal {
             this.spit(this.getEquipmentInSlot(0));
             this.setCurrentItemOrArmor(0, itemStack.splitStack(1));
             this.equipmentDropChances[0] = 2.0F;
-            this.onItemPickup(item, itemStack.stackSize);
+            this.onItemPickup(item, 1);
             item.setDead();
             this.eatingTime = 0;
         }
@@ -818,23 +823,9 @@ public class EntityFox extends EntityAnimal {
         return !this.isInLove();
     }
 
-    public ItemStack eatFood(World world, ItemStack stack) {
-        if (stack.getItem() instanceof ItemFood food) {
-            world.playSound(
-                    this.posX,
-                    this.posY,
-                    this.posZ,
-                    this.getEatSound(),
-                    1.0F,
-                    1.0F + (world.rand.nextFloat() - world.rand.nextFloat()) * 0.4F,
-                    false);
-
-            if (!world.isRemote && food.potionId > 0 && world.rand.nextFloat() < food.potionEffectProbability) {
-                this.addPotionEffect(new PotionEffect(food.potionId, food.potionDuration * 20, food.potionAmplifier));
-            }
-            stack.stackSize -= 1;
-        }
-        return stack;
+    public ItemStack eatFood(ItemStack stack) {
+        this.playSound(this.getEatSound(), 1.0F, 1.0F + (this.rand.nextFloat() - this.rand.nextFloat()) * 0.4F);
+        return MobFood.eat(this, stack);
     }
 
     public int getLookPitchSpeed() {
@@ -1482,7 +1473,8 @@ public class EntityFox extends EntityAnimal {
                 --this.timer;
                 return false;
             } else {
-                return EntityFox.this.worldObj.isDaytime() && this.isAtFavoredLocation() && !this.canNotCalmDown();
+                return EntityFox.this.worldObj.isDaytime() && this.isAtFavoredLocation() && !this.canNotCalmDown()
+                        && !BlockPowderSnow.isInside(EntityFox.this);
             }
         }
 

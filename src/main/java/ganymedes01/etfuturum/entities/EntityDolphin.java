@@ -912,7 +912,8 @@ public class EntityDolphin extends EntityAgeable implements IAnimals {
 
 		private boolean isMovingBoat() {
 			Entity vehicle = player.ridingEntity;
-			return (vehicle instanceof EntityBoat || vehicle instanceof EntityNewBoat) && movement.isMoving(vehicle);
+			return (vehicle instanceof EntityBoat || vehicle instanceof EntityNewBoat || vehicle instanceof EntityAbstractNautilus nautilus && nautilus.isSaddled())
+					&& movement.isMoving(vehicle);
 		}
 
 		@Override

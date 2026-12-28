@@ -2,8 +2,10 @@ package ganymedes01.etfuturum.network;
 
 import cpw.mods.fml.common.network.ByteBufUtils;
 import cpw.mods.fml.common.network.simpleimpl.IMessage;
+import ganymedes01.etfuturum.core.utils.helpers.CommandBlocks;
 import ganymedes01.etfuturum.tileentities.IEditableTile;
 import io.netty.buffer.ByteBuf;
+import net.minecraft.entity.EntityMinecartCommandBlock;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
 
@@ -12,6 +14,7 @@ import net.minecraft.tileentity.TileEntity;
  */
 public class BlockEditorOpenMessage implements IMessage {
 
+	/** The ID of the entity if it is one. */
 	public int x;
 	public int y;
 	public int z;
@@ -27,6 +30,12 @@ public class BlockEditorOpenMessage implements IMessage {
 		z = tile.zCoord;
 		editor = tile.getEditor();
 		data = tile.getEditorData();
+	}
+
+	public BlockEditorOpenMessage(EntityMinecartCommandBlock minecart) {
+		x = minecart.getEntityId();
+		editor = IEditableTile.Editor.COMMAND_MINECART;
+		data = CommandBlocks.getEditorData(minecart.func_145822_e());
 	}
 
 	@Override

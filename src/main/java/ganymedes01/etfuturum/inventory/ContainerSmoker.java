@@ -4,6 +4,7 @@ import ganymedes01.etfuturum.core.utils.FurnaceRules;
 import ganymedes01.etfuturum.inventory.slot.SlotFurnaceFuel;
 import ganymedes01.etfuturum.recipes.SmokerRecipes;
 import ganymedes01.etfuturum.tileentities.TileEntitySmoker;
+import invtweaks.api.container.InventoryContainer;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.inventory.Container;
@@ -13,6 +14,7 @@ import net.minecraft.inventory.SlotFurnace;
 import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntityFurnace;
 
+@InventoryContainer
 public class ContainerSmoker extends Container {
 	private final TileEntitySmoker tileFurnace;
 	private int lastCookTime;

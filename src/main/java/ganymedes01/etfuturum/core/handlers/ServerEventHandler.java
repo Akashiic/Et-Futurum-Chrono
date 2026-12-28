@@ -28,6 +28,7 @@ import ganymedes01.etfuturum.blocks.BlockCoralPlant;
 import ganymedes01.etfuturum.blocks.BlockDriedGhast;
 import ganymedes01.etfuturum.blocks.BlockHoney;
 import ganymedes01.etfuturum.blocks.BlockMagma;
+import ganymedes01.etfuturum.blocks.BlockSilkedMushroom;
 import ganymedes01.etfuturum.blocks.BlockNylium;
 import ganymedes01.etfuturum.blocks.BlockSeaPickle;
 import ganymedes01.etfuturum.blocks.BlockSeagrass;
@@ -343,7 +344,7 @@ public class ServerEventHandler {
 			}
 		}
 
-		if (ModBlocks.BRITTLE_ICE.isEnabled() && entity.onGround && !entity.worldObj.isRemote && !(entity instanceof EntityFrostbite)) {
+		if (ModBlocks.BRITTLE_ICE.isEnabled() && (entity.onGround || entity instanceof EntityShulker shulker && shulker.getAttachedSide() == ForgeDirection.DOWN) && !entity.worldObj.isRemote && !(entity instanceof EntityFrostbite)) {
 			int blockX = MathHelper.floor_double(x);
 			int blockY = MathHelper.floor_double(entity.boundingBox.minY - .2D);
 			int blockZ = MathHelper.floor_double(z);
@@ -728,10 +729,20 @@ public class ServerEventHandler {
 		}
 	}
 
+	/**
+	 * With and without the inside of the mushroom above and below it.
+	 */
+	private static boolean isMushroomStem(int metadata) {
+		return metadata == 10 || metadata == BlockSilkedMushroom.STEM;
+	}
+
 	@SubscribeEvent(priority = EventPriority.HIGHEST)
 	public void harvestEvent(BlockEvent.HarvestDropsEvent event) {
 		if (ConfigFunctions.enableSilkTouchingMushrooms && event.isSilkTouching)
-			if (event.block == Blocks.brown_mushroom_block) {
+			if ((event.block == Blocks.brown_mushroom_block || event.block == Blocks.red_mushroom_block) && isMushroomStem(event.blockMetadata)) {
+				event.drops.clear();
+				event.drops.add(new ItemStack(ModBlocks.MUSHROOM_STEM.get()));
+			} else if (event.block == Blocks.brown_mushroom_block) {
 				event.drops.clear();
 				event.drops.add(new ItemStack(ModBlocks.BROWN_MUSHROOM.get()));
 			} else if (event.block == Blocks.red_mushroom_block) {
@@ -1759,7 +1770,7 @@ public class ServerEventHandler {
 	public void spawnEvent(EntityJoinWorldEvent event) {
 		if (ConfigEntities.enableWanderingTraders && event.entity instanceof EntityZombie zombie && !(zombie instanceof EntityPigZombie)) {
 			zombie.tasks.addTask(4, new EntityAIAttackOnCollide(zombie, EntityWanderingTrader.class, 1, true));
-			zombie.targetTasks.addTask(2, new EntityAINearestAttackableTarget(zombie, EntityWanderingTrader.class, 0, false));
+			zombie.targetTasks.addTask(2, new EntityAINearestAttackableTarget(zombie, EntityWanderingTrader.class, 3, false));
 		}
 		if (ConfigEntities.hasLlamas && event.entity instanceof EntityWolf wolf) {
 			wolf.tasks.addTask(3, new EntityAIAvoidLlama(wolf));

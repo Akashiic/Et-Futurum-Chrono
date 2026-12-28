@@ -997,7 +997,6 @@ options.sounds=音樂和音效...
 options.sounds.title=音樂和音效選項
 options.languageWarning=語言翻譯並不一定是 100%% 精確。
 options.videoTitle=顯示設定
-options.invertMouse=滑鼠反轉
 options.fov=視角廣度
 options.fov.min=正常
 options.fov.max=超廣角
@@ -1141,3 +1140,10 @@ menu.online=Minecraft Realms
 selectWorld.allowCommands.info=例如 /gamemode 、 /experience 等指令
 soundCategory.hostile=敵對生物
 soundCategory.neutral=友好生物
+
+stat.leaveGame=離開遊戲次數
+stat.playOneMinute=遊戲時間
+stat.diveOneCm=水面下的行走距離
+
+options.invertMouse=反轉滑鼠 Y 軸
+options.showCape=披風

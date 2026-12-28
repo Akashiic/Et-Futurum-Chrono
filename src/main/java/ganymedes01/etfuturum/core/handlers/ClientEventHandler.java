@@ -41,6 +41,7 @@ import ganymedes01.etfuturum.client.sound.ModSounds;
 import ganymedes01.etfuturum.client.sound.NoteBlockInstruments;
 import ganymedes01.etfuturum.client.sound.NetherSounds;
 import ganymedes01.etfuturum.client.sound.UnderwaterAmbience;
+import ganymedes01.etfuturum.client.options.ModernOption;
 import ganymedes01.etfuturum.configuration.ConfigBase;
 import ganymedes01.etfuturum.configuration.configs.ConfigBlocksItems;
 import ganymedes01.etfuturum.configuration.configs.ConfigExperiments;
@@ -76,11 +77,9 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.audio.ISound;
 import net.minecraft.client.audio.PositionedSound;
 import net.minecraft.client.audio.PositionedSoundRecord;
-import net.minecraft.client.entity.EntityClientPlayerMP;
 import net.minecraft.client.entity.EntityPlayerSP;
 import net.minecraft.client.gui.GuiMainMenu;
 import net.minecraft.client.gui.GuiScreen;
-import net.minecraft.client.gui.GuiScreenBook;
 import net.minecraft.client.gui.GuiWinGame;
 import net.minecraft.client.gui.inventory.GuiInventory;
 import net.minecraft.client.particle.EntityDiggingFX;
@@ -143,7 +142,6 @@ public class ClientEventHandler {
 	private PositionedSound musicOverride;
 	private boolean wasInEnd;
 	private boolean loggedStartupWarnings;
-	private int currPage;
 	/**
 	 * Represents the two values that govern the last chime age in 1.17 and up.
 	 * Left = field_26997 (Seems to be related to pitch)
@@ -253,10 +251,6 @@ public class ClientEventHandler {
 		}
 		wasShowingDebugInfo = mc.gameSettings.showDebugInfo;
 		wasShowingProfiler = mc.gameSettings.showDebugProfilerChart;
-
-		if (mc.currentScreen == null && currPage > -1) {
-			currPage = -1;
-		}
 	}
 
 	private void tickEndFlashes(World world) {
@@ -281,7 +275,7 @@ public class ClientEventHandler {
 	}
 
 	public static float getEndFlashIntensity(float partialTicks) {
-		if (!ConfigWorld.endFlashes || !INSTANCE.wasInEnd) {
+		if (!ConfigWorld.endFlashes || !INSTANCE.wasInEnd || ModernOption.HIDE_SKY_FLASHES.isOn()) {
 			return 0.0F;
 		}
 		return INSTANCE.endFlashState.getIntensity(partialTicks);
@@ -495,18 +489,6 @@ public class ClientEventHandler {
 					if (instrument != null && !instrument.equals(event.name)) {
 						event.result = new PositionedSoundRecord(new ResourceLocation(instrument), event.sound.getVolume(), event.sound.getPitch(), soundX, soundY, soundZ);
 					}
-					return;
-				}
-			}
-
-			// --- Book page turn --- //
-			if (mc.currentScreen instanceof GuiScreenBook gui && event.name.equals("gui.button.press")) {
-				// If there is a disagreement on page, play the page-turning sound
-				if (gui.currPage != this.currPage) {
-					this.currPage = gui.currPage;
-					EntityClientPlayerMP player = mc.thePlayer;
-					player.playSound(Reference.MCAssetVer + ":item.book.page_turn", 1.0F, 1.0F);
-					event.result = null;
 					return;
 				}
 			}

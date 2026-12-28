@@ -63,13 +63,13 @@ public class SignTextRenderer {
 		float lightY = OpenGlHelper.lastBrightnessY;
 		if (glowing) {
 			OpenGlHelper.setLightmapTextureCoords(OpenGlHelper.lightmapTexUnit, 0xF0, 0xF0);
-			GL11.glDisable(GL11.GL_LIGHTING);
 		}
+		GL11.glDisable(GL11.GL_LIGHTING);
 		drawText(font, contents.getText(side), lineHeight, contents.getColor(side), glowing);
 		if (glowing) {
 			OpenGlHelper.setLightmapTextureCoords(OpenGlHelper.lightmapTexUnit, lightX, lightY);
-			GL11.glEnable(GL11.GL_LIGHTING);
 		}
+		GL11.glEnable(GL11.GL_LIGHTING);
 	}
 
 	/**

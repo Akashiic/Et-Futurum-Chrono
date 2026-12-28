@@ -308,7 +308,7 @@ public class EntityPolarBear extends EntityAnimal implements INeutralMob {
 
 		@Override
 		public boolean shouldExecute() {
-			return (isChild() || isBurning()) && super.shouldExecute();
+			return (isChild() || PanicCauses.isInDangerousPlace(EntityPolarBear.this)) && super.shouldExecute();
 		}
 	}
 

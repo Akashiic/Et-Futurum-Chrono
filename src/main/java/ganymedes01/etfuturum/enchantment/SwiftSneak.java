@@ -28,6 +28,9 @@ public class SwiftSneak extends Enchantment {
 		return 3;
 	}
 
+	/**
+	 * No enchanting table gives it, not even to books.
+	 */
 	@Override
 	public boolean canApplyAtEnchantingTable(ItemStack stack) {
 		return false;

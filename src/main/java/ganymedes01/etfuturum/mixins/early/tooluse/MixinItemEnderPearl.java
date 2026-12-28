@@ -12,8 +12,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
  * In 1.7.10 pearls can't be thrown in creative mode.
+ * After the one of BugTorch, which replaces the whole method.
  */
-@Mixin(ItemEnderPearl.class)
+@Mixin(value = ItemEnderPearl.class, priority = 1100)
 public class MixinItemEnderPearl {
 
 	@ModifyExpressionValue(method = "onItemRightClick", at = @At(value = "FIELD", target = "Lnet/minecraft/entity/player/PlayerCapabilities;isCreativeMode:Z"))

@@ -3,6 +3,7 @@ package ganymedes01.etfuturum.world.end.dimension;
 import ganymedes01.etfuturum.configuration.configs.ConfigExperiments;
 import ganymedes01.etfuturum.core.utils.Logger;
 import ganymedes01.etfuturum.world.end.biome.EndBiomeManager;
+import ganymedes01.etfuturum.world.ChunkGenerators;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
 import net.minecraft.world.biome.WorldChunkManager;
@@ -68,7 +69,7 @@ public class DimensionProviderEFREnd {
 
 	public static IChunkProvider getGenerator(World world) {
 		return world instanceof WorldServer server && server.theChunkProviderServer != null
-				&& server.theChunkProviderServer.currentChunkProvider instanceof ChunkProviderEFREnd shell ? shell.getGenerator() : null;
+				&& ChunkGenerators.unwrap(server.theChunkProviderServer.currentChunkProvider) instanceof ChunkProviderEFREnd shell ? shell.getGenerator() : null;
 	}
 
 	/**

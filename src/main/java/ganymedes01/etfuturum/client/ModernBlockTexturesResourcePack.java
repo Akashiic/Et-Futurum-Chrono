@@ -298,6 +298,13 @@ public class ModernBlockTexturesResourcePack implements IResourcePack {
 	}
 
 	/**
+	 * @param name Name in the folder assets/minecraft/texts
+	 */
+	public static InputStream openModernText(String name) throws IOException {
+		return openModernFile("texts/" + name);
+	}
+
+	/**
 	 * @return The names of the block textures of this version for the ones of the newer version that they are replaced with, both without the
 	 * folder. The ones that are changed in any way are left out.
 	 */
@@ -314,15 +321,31 @@ public class ModernBlockTexturesResourcePack implements IResourcePack {
 		});
 	}
 
+	/**
+	 * Opens the image that newer versions show for their own textures in the list of the resource packs.
+	 */
+	public static InputStream openModernIcon() throws IOException {
+		return openModernJarFile("pack" + TEXTURE_SUFFIX);
+	}
+
 	private static InputStream openModernFile(String name) throws IOException {
-		String file = "assets/minecraft/" + name;
+		if (name.startsWith(TEXTURES_FOLDER + PANORAMA_PREFIX)) {
+			return openModernObject("minecraft/" + name);
+		}
+		return openModernJarFile("assets/minecraft/" + name);
+	}
+
+	private static AssetFetcher getFetcher() {
+		return ((AssetDirector) ReflectionHelper.getPrivateValue(AssetDirector.class, null, "instance")).getFetcher();
+	}
+
+	/**
+	 * @param file Path in the jar of the newer version
+	 */
+	private static InputStream openModernJarFile(String file) throws IOException {
 		if (!modernJarFailed) {
 			try {
-				AssetDirector assetDirector = ReflectionHelper.getPrivateValue(AssetDirector.class, null, "instance");
-				if (name.startsWith(TEXTURES_FOLDER + PANORAMA_PREFIX)) {
-					return openModernObject(assetDirector.getFetcher(), "minecraft/" + name);
-				}
-				AssetFetcher.VersionIndex version = assetDirector.getFetcher().versionIndexes.get(Reference.MODERN_TEXTURES_VERSION);
+				AssetFetcher.VersionIndex version = getFetcher().versionIndexes.get(Reference.MODERN_TEXTURES_VERSION);
 				if (version != null && version.jarContainsFile(file)) {
 					return version.getJarFileStream(file);
 				}
@@ -334,7 +357,13 @@ public class ModernBlockTexturesResourcePack implements IResourcePack {
 		throw new FileNotFoundException(file);
 	}
 
-	private static InputStream openModernObject(AssetFetcher fetcher, String name) throws IOException {
+	private static InputStream openModernObject(String name) throws IOException {
+		AssetFetcher fetcher;
+		try {
+			fetcher = getFetcher();
+		} catch (RuntimeException | LinkageError e) {
+			throw new FileNotFoundException(name);
+		}
 		String hash = fetcher.getAssetHash(Reference.MODERN_TEXTURES_VERSION, name);
 		if (hash == null || !fetcher.hashExists(hash)) {
 			throw new FileNotFoundException(name);

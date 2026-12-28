@@ -1,6 +1,7 @@
 package ganymedes01.etfuturum.entities.dragon;
 
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.boss.EntityDragonPart;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.DamageSource;
 
@@ -13,7 +14,10 @@ public interface DragonAccess {
 
 	void etfuturum$updateCrystal();
 
-	void etfuturum$push(List<Entity> entities);
+	/**
+	 * @return Between the head and the body. Dragons of this version have none.
+	 */
+	EntityDragonPart etfuturum$getNeck();
 
 	void etfuturum$bite(List<Entity> entities);
 

@@ -1,14 +1,14 @@
 package ganymedes01.etfuturum.client.gui.modern;
 
+import ganymedes01.etfuturum.client.options.ModernOption;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Gui;
-import net.minecraft.client.renderer.OpenGlHelper;
 import net.minecraft.client.renderer.Tessellator;
 import net.minecraft.client.shader.Framebuffer;
 import net.minecraft.util.MathHelper;
 import net.minecraft.util.ResourceLocation;
 import org.lwjgl.opengl.GL11;
-import org.lwjgl.opengl.GL14;
+import org.lwjgl.opengl.GL12;
 import org.lwjgl.util.glu.Project;
 
 /**
@@ -26,6 +26,8 @@ public final class MenuBackground {
 	private static final ResourceLocation WORLD_HEADER = getTexture("inworld_header_separator");
 	private static final ResourceLocation FOOTER = getTexture("footer_separator");
 	private static final ResourceLocation WORLD_FOOTER = getTexture("inworld_footer_separator");
+
+	private static final ResourceLocation TAB_HEADER = getTexture("tab_header_background");
 
 	static {
 		for (int i = 0; i < PANORAMA.length; i++) {
@@ -50,15 +52,14 @@ public final class MenuBackground {
 
 	/** Size of the pattern of the menus and lists on the screen. */
 	private static final int PATTERN_SIZE = 32;
+	private static final int TAB_HEADER_PATTERN_SIZE = 16;
 	private static final int SEPARATOR_HEIGHT = 2;
 	private static final int SCROLLER_WIDTH = 6;
-
-	/** Each one has half of the size of the one before. Drawing the screen on them and back is what blurs it. */
-	private static final Framebuffer[] BLUR_STEPS = new Framebuffer[3];
 
 	private static boolean drawnInThisFrame;
 	private static float spin;
 	private static long lastTime;
+	private static long lastLoadingTime;
 
 	private MenuBackground() {
 	}
@@ -71,17 +72,77 @@ public final class MenuBackground {
 		drawnInThisFrame = false;
 		long time = Minecraft.getSystemTime();
 		if (mc.theWorld == null) {
-			spin = MathHelper.wrapAngleTo180_float(spin + Math.min(time - lastTime, 1000L) / MILLISECONDS_PER_TICK * SPIN_PER_TICK);
+			turn(Math.min(time - lastTime, 1000L));
 		}
 		lastTime = time;
+	}
+
+	private static void turn(long time) {
+		spin = MathHelper.wrapAngleTo180_float(spin + time / MILLISECONDS_PER_TICK * SPIN_PER_TICK * ModernOption.PANORAMA_SPEED.getScale());
+	}
+
+	private static ResourceLocation getMenu() {
+		return Minecraft.getMinecraft().theWorld == null ? MENU : WORLD_MENU;
 	}
 
 	/**
 	 * Draws it only once in each frame, because both the screens and the lists on them ask for it, and it would cover what is already there.
 	 */
 	public static void draw(int width, int height) {
+		if (drawBlurred(width, height)) {
+			drawPattern(getMenu(), 0, 0, width, height, 0);
+		}
+	}
+
+	/**
+	 * Draws it with another pattern behind the tabs.
+	 */
+	public static void drawWithTabs(int width, int height) {
+		if (drawBlurred(width, height)) {
+			GuiSprites.drawPart(TAB_HEADER, 0, 0, width, TabBar.HEIGHT, 0, 0, width, TabBar.HEIGHT, TAB_HEADER_PATTERN_SIZE, TAB_HEADER_PATTERN_SIZE);
+			drawPattern(getMenu(), 0, TabBar.HEIGHT, width, height - TabBar.HEIGHT, -TabBar.HEIGHT);
+		}
+	}
+
+	/**
+	 * Draws it with the pattern of the title screen, which can be moved.
+	 */
+	public static void drawScrolled(int width, int height, float scroll) {
+		if (drawBlurred(width, height)) {
+			GuiSprites.drawPart(MENU, 0, 0, width, height, 0, scroll, width, height, PATTERN_SIZE, PATTERN_SIZE);
+		}
+	}
+
+	/**
+	 * Draws the panorama even with a world open. While something is loading there are no frames of the game, so this also moves it.
+	 *
+	 * @param screen Where everything is being drawn
+	 */
+	public static void drawForLoading(int width, int height, Framebuffer screen) {
+		long time = Minecraft.getSystemTime();
+		turn(Math.min(time - lastLoadingTime, 100L));
+		lastLoadingTime = time;
+		lastTime = time;
+		drawnInThisFrame = true;
+		GL11.glDisable(GL11.GL_LIGHTING);
+		GL11.glDisable(GL11.GL_FOG);
+		drawPanorama(width, height);
+		BlurShader.blur(screen, ModernOption.MENU_BLUR.get(), width, height);
+		GL11.glColor4f(1F, 1F, 1F, 1F);
+		drawPattern(getMenu(), 0, 0, width, height, 0);
+	}
+
+	static void drawTabBackground(int x, int y, int width, int height) {
+		GL11.glColor4f(1F, 1F, 1F, 1F);
+		GuiSprites.drawPart(MENU, x, y, width, height, 0, 0, width, height, PATTERN_SIZE, PATTERN_SIZE);
+	}
+
+	/**
+	 * @return Whether it had not been drawn in this frame
+	 */
+	private static boolean drawBlurred(int width, int height) {
 		if (drawnInThisFrame) {
-			return;
+			return false;
 		}
 		drawnInThisFrame = true;
 		Minecraft mc = Minecraft.getMinecraft();
@@ -90,9 +151,9 @@ public final class MenuBackground {
 		if (mc.theWorld == null) {
 			drawPanorama(width, height);
 		}
-		blur(mc, width, height);
+		BlurShader.blur(mc.getFramebuffer(), ModernOption.MENU_BLUR.get(), width, height);
 		GL11.glColor4f(1F, 1F, 1F, 1F);
-		drawPattern(mc.theWorld == null ? MENU : WORLD_MENU, 0, 0, width, height, 0);
+		return true;
 	}
 
 	private static void drawPattern(ResourceLocation texture, int x, int y, int width, int height, int scroll) {
@@ -126,6 +187,7 @@ public final class MenuBackground {
 			GuiSprites.bind(PANORAMA[side]);
 			GL11.glTexParameteri(GL11.GL_TEXTURE_2D, GL11.GL_TEXTURE_MIN_FILTER, GL11.GL_LINEAR);
 			GL11.glTexParameteri(GL11.GL_TEXTURE_2D, GL11.GL_TEXTURE_MAG_FILTER, GL11.GL_LINEAR);
+			clampToEdge();
 			tessellator.startDrawingQuads();
 			for (int corner = 0; corner < CORNERS.length; corner++) {
 				int[] position = SIDES[side][corner];
@@ -145,72 +207,11 @@ public final class MenuBackground {
 	}
 
 	/**
-	 * Blurs what is on the screen. Needs framebuffers, without them the menus are only darkened.
+	 * Without it, the borders of the texture that is bound are mixed with the other side of it, or with black.
 	 */
-	private static void blur(Minecraft mc, int width, int height) {
-		if (!OpenGlHelper.isFramebufferEnabled()) {
-			return;
-		}
-		GL11.glDisable(GL11.GL_BLEND);
-		GL11.glDisable(GL11.GL_ALPHA_TEST);
-		GL11.glDisable(GL11.GL_DEPTH_TEST);
-		GL11.glColor4f(1F, 1F, 1F, 1F);
-		Framebuffer screen = mc.getFramebuffer();
-		int filter = screen.framebufferFilter;
-		screen.setFramebufferFilter(GL11.GL_LINEAR);
-		Framebuffer source = screen;
-		for (int i = 0; i < BLUR_STEPS.length; i++) {
-			int stepWidth = Math.max(mc.displayWidth >> i + 1, 1);
-			int stepHeight = Math.max(mc.displayHeight >> i + 1, 1);
-			if (BLUR_STEPS[i] == null) {
-				BLUR_STEPS[i] = new Framebuffer(stepWidth, stepHeight, false);
-				BLUR_STEPS[i].setFramebufferFilter(GL11.GL_LINEAR);
-			} else if (BLUR_STEPS[i].framebufferWidth != stepWidth || BLUR_STEPS[i].framebufferHeight != stepHeight) {
-				BLUR_STEPS[i].createBindFramebuffer(stepWidth, stepHeight);
-				BLUR_STEPS[i].setFramebufferFilter(GL11.GL_LINEAR);
-			}
-			copy(source, BLUR_STEPS[i], width, height);
-			source = BLUR_STEPS[i];
-		}
-		for (int i = BLUR_STEPS.length - 2; i >= 0; i--) {
-			copy(source, BLUR_STEPS[i], width, height);
-			source = BLUR_STEPS[i];
-		}
-		copy(source, screen, width, height);
-		screen.setFramebufferFilter(filter);
-		GL11.glEnable(GL11.GL_ALPHA_TEST);
-		GL11.glEnable(GL11.GL_DEPTH_TEST);
-	}
-
-	/**
-	 * Every pixel is the average of four places half a pixel away, which makes the squares of the smaller sizes disappear.
-	 */
-	private static void copy(Framebuffer source, Framebuffer target, int width, int height) {
-		target.bindFramebuffer(true);
-		source.bindFramebufferTexture();
-		double maxU = (double) source.framebufferWidth / source.framebufferTextureWidth;
-		double maxV = (double) source.framebufferHeight / source.framebufferTextureHeight;
-		double offsetU = 0.5D / source.framebufferTextureWidth;
-		double offsetV = 0.5D / source.framebufferTextureHeight;
-		Tessellator tessellator = Tessellator.instance;
-		GL11.glEnable(GL11.GL_BLEND);
-		//The framebuffers do not have a useful alpha, so it does not come from them
-		GL11.glBlendFunc(GL11.GL_CONSTANT_ALPHA, GL11.GL_ONE_MINUS_CONSTANT_ALPHA);
-		GL11.glColorMask(true, true, true, false);
-		for (int i = 0; i < 4; i++) {
-			double u = (i & 1) == 0 ? -offsetU : offsetU;
-			double v = (i & 2) == 0 ? -offsetV : offsetV;
-			GL14.glBlendColor(0F, 0F, 0F, 1F / (i + 1));
-			tessellator.startDrawingQuads();
-			tessellator.addVertexWithUV(0, height, 0, u, v);
-			tessellator.addVertexWithUV(width, height, 0, maxU + u, v);
-			tessellator.addVertexWithUV(width, 0, 0, maxU + u, maxV + v);
-			tessellator.addVertexWithUV(0, 0, 0, u, maxV + v);
-			tessellator.draw();
-		}
-		GL11.glColorMask(true, true, true, true);
-		GL11.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
-		source.unbindFramebufferTexture();
+	private static void clampToEdge() {
+		GL11.glTexParameteri(GL11.GL_TEXTURE_2D, GL11.GL_TEXTURE_WRAP_S, GL12.GL_CLAMP_TO_EDGE);
+		GL11.glTexParameteri(GL11.GL_TEXTURE_2D, GL11.GL_TEXTURE_WRAP_T, GL12.GL_CLAMP_TO_EDGE);
 	}
 
 	public static void drawList(int left, int top, int width, int height, int scroll) {
@@ -223,9 +224,24 @@ public final class MenuBackground {
 	 */
 	public static void drawListSeparators(int left, int top, int width, int bottom) {
 		boolean inWorld = Minecraft.getMinecraft().theWorld != null;
+		drawSeparator(inWorld ? WORLD_HEADER : HEADER, left, top - SEPARATOR_HEIGHT, width);
+		drawSeparator(inWorld ? WORLD_FOOTER : FOOTER, left, bottom, width);
+	}
+
+	static void drawTabSeparator(int left, int width) {
+		drawSeparator(HEADER, left, TabBar.HEIGHT - SEPARATOR_HEIGHT, width);
+	}
+
+	/**
+	 * The line above the buttons of the screens with tabs.
+	 */
+	public static void drawTabFooter(int width, int y) {
+		drawSeparator(FOOTER, 0, y, width);
+	}
+
+	private static void drawSeparator(ResourceLocation texture, int x, int y, int width) {
 		GL11.glColor4f(1F, 1F, 1F, 1F);
-		GuiSprites.drawPart(inWorld ? WORLD_HEADER : HEADER, left, top - SEPARATOR_HEIGHT, width, SEPARATOR_HEIGHT, 0, 0, width, SEPARATOR_HEIGHT, PATTERN_SIZE, SEPARATOR_HEIGHT);
-		GuiSprites.drawPart(inWorld ? WORLD_FOOTER : FOOTER, left, bottom, width, SEPARATOR_HEIGHT, 0, 0, width, SEPARATOR_HEIGHT, PATTERN_SIZE, SEPARATOR_HEIGHT);
+		GuiSprites.drawPart(texture, x, y, width, SEPARATOR_HEIGHT, 0, 0, width, SEPARATOR_HEIGHT, PATTERN_SIZE, SEPARATOR_HEIGHT);
 	}
 
 	public static void drawScrollbar(int x, int top, int height, int scrollerY, int scrollerHeight) {

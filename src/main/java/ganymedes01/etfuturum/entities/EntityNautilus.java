@@ -53,7 +53,7 @@ public class EntityNautilus extends EntityAbstractNautilus {
 		EntityNautilus child = new EntityNautilus(worldObj);
 		if (isTamed()) {
 			child.setTamed(true);
-			child.getOwner().copyFrom(getOwner());
+			child.getOwnerReference().copyFrom(getOwnerReference());
 		}
 		return child;
 	}
