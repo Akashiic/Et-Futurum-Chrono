@@ -362,7 +362,7 @@ public class EntityBee extends EntityAnimal implements INoGravityEntity, INeutra
 
 	@Override
 	public boolean isBreedingItem(ItemStack stack) {
-		return stack != null && stack.getItem() instanceof ItemBlock && BeePlantRegistry.isFlower(Block.getBlockFromItem(stack.getItem()), stack.getItemDamage());
+		return stack != null && stack.getItem() instanceof ItemBlock && Block.getBlockFromItem(stack.getItem()) != ModBlocks.GOLDEN_DANDELION.get() && BeePlantRegistry.isFlower(Block.getBlockFromItem(stack.getItem()), stack.getItemDamage());
 	}
 
 	/**

@@ -1516,9 +1516,9 @@ public class EtFuturum {
 			for (String cat : new String[]{"cat", "cat_royal", "baby_cat"}) {
 				config.addModernSoundEvents("entity." + cat + ".beg_for_food", "entity." + cat + ".eat");
 			}
-			config.addModernSoundEvents("entity.pig.eat", "entity.pig_big.eat", "entity.pig_mini.eat", "entity.baby_pig.eat", "entity.ocelot.ambient", "entity.ocelot.death",
+			config.addModernSoundEvents("entity.pig.eat", "entity.pig_big.eat", "entity.pig_mini.eat", "entity.baby_pig.eat", "entity.ocelot.ambient", "entity.ocelot.death", "entity.ocelot.hurt", "entity.cat.death",
 					"entity.iron_golem.damage", "entity.zombie_horse.angry", "entity.skeleton_horse.ambient_water", "entity.skeleton_horse.gallop_water",
-					"entity.skeleton_horse.jump_water", "entity.skeleton_horse.step_water");
+					"entity.skeleton_horse.jump_water", "entity.skeleton_horse.step_water", "entity.skeleton_horse.swim");
 		}
 		if (ConfigSounds.underwaterAmbience) {
 			config.addModernSoundEvents("ambient.underwater.enter", "ambient.underwater.exit", "ambient.underwater.loop", "ambient.underwater.loop.additions",
