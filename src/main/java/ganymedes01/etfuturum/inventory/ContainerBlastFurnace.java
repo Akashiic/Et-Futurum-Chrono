@@ -1,5 +1,7 @@
 package ganymedes01.etfuturum.inventory;
 
+import ganymedes01.etfuturum.core.utils.FurnaceRules;
+import ganymedes01.etfuturum.inventory.slot.SlotFurnaceFuel;
 import ganymedes01.etfuturum.recipes.BlastFurnaceRecipes;
 import ganymedes01.etfuturum.tileentities.TileEntityBlastFurnace;
 import invtweaks.api.container.InventoryContainer;
@@ -22,7 +24,7 @@ public class ContainerBlastFurnace extends Container {
 	public ContainerBlastFurnace(InventoryPlayer invPlayer, TileEntityBlastFurnace teFurnace) {
 		this.tileFurnace = teFurnace;
 		this.addSlotToContainer(new Slot(teFurnace, 0, 56, 17));
-		this.addSlotToContainer(new Slot(teFurnace, 1, 56, 53));
+		this.addSlotToContainer(FurnaceRules.isEnabled() ? new SlotFurnaceFuel(teFurnace, 1, 56, 53) : new Slot(teFurnace, 1, 56, 53));
 		this.addSlotToContainer(new SlotFurnace(invPlayer.player, teFurnace, 2, 116, 35));
 		int i;
 
