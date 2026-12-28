@@ -95,7 +95,7 @@ public final class BlockSupport {
 				flags[Integer.parseInt(parts[i].substring(0, split))] = Integer.parseInt(parts[i].substring(split + 1));
 			}
 		}
-		return (world, x, y, z) -> flags[world.getBlockMetadata(x, y, z)];
+		return (world, x, y, z) -> flags[world.getBlockMetadata(x, y, z) & 15]; // EndlessIDs lets blocks have more than 16 states
 	}
 
 	/**
