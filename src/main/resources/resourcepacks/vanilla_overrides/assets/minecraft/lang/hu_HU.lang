@@ -1129,3 +1129,7 @@ menu.online=Minecraft Realms
 selectWorld.allowCommands.info=Olyan parancsok, mint /gamemode, /experience
 soundCategory.hostile=Ellenséges lények
 soundCategory.neutral=Barátságos lények
+
+stat.leaveGame=Kilépések száma
+stat.playOneMinute=Játékidő
+stat.diveOneCm=Távolság víz alatt sétálva

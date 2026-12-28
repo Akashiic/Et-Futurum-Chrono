@@ -1128,3 +1128,7 @@ disconnect.loginFailedInfo.serversUnavailable=Les serveurs d'authentification so
 selectWorld.allowCommands.info=Des commandes telles que /gamemode ou /experience.
 soundCategory.hostile=Créatures hostiles
 soundCategory.neutral=Créatures passives
+
+stat.leaveGame=Parties quittées
+stat.playOneMinute=Temps de jeu
+stat.diveOneCm=Distance parcourue sous l'eau

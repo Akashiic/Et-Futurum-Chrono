@@ -813,6 +813,9 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("singlelevel.MixinEnchantment");
 		}
 
+		mixins.add("stats.MixinEntityItem");
+		mixins.add("stats.MixinStatisticsFile");
+
 		if (ConfigMixins.fireproofItems) {
 			mixins.add("uninflammableitem.MixinEntityItem");
 		}
@@ -1207,6 +1210,20 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 				mixins.add("moderngui.client.MixinGuiBeacon_Button");
 				mixins.add("moderngui.client.MixinRenderItem_DurabilityBar");
 				mixins.add("moderngui.client.MixinGuiIngameMenu");
+				mixins.add("moderngui.client.GuiScreenButtonsAccessor");
+				mixins.add("moderngui.client.GuiSelectWorldAccessor");
+				mixins.add("moderngui.client.MixinGuiCreateWorld");
+				mixins.add("moderngui.client.MixinGuiMultiplayer");
+				mixins.add("moderngui.client.MixinServerListEntryNormal");
+				mixins.add("moderngui.client.MixinServerListEntryNormal_Pinger");
+				mixins.add("moderngui.client.MixinServerListEntryLanDetected");
+				mixins.add("moderngui.client.MixinServerListEntryLanScan");
+				mixins.add("moderngui.client.MixinGuiScreenAddServer");
+				mixins.add("moderngui.client.MixinGuiScreenServerList");
+				mixins.add("moderngui.client.MixinGuiYesNo");
+				mixins.add("moderngui.client.MixinGuiConfirmOpenLink");
+				mixins.add("moderngui.client.MixinGuiDisconnected");
+				mixins.add("moderngui.client.MixinGuiConnecting");
 				if (ConfigFunctions.enableModernCreativeTabs) {
 					mixins.add("moderngui.client.MixinGuiContainerCreative_Tabs");
 				}
@@ -1217,8 +1234,6 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 				mixins.add("moderngui.client.MixinGuiKeyBindingList_KeyEntry");
 				mixins.add("moderngui.client.MixinGuiKeyBindingList_CategoryEntry");
 				mixins.add("moderngui.client.GuiEditSignAccessor");
-				mixins.add("moderngui.client.GuiLanguageListAccessor");
-				mixins.add("moderngui.client.MixinGuiLanguage");
 				if (ConfigFunctions.enableRecipeBook) {
 					mixins.add("recipebook.client.GuiContainerAccessor");
 					mixins.add("recipebook.client.GuiScreenAccessor");

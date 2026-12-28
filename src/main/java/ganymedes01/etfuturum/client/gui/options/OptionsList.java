@@ -1,31 +1,25 @@
 package ganymedes01.etfuturum.client.gui.options;
 
+import ganymedes01.etfuturum.client.gui.modern.MenuList;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiButton;
-import net.minecraft.client.gui.GuiListExtended;
 import net.minecraft.client.gui.GuiOptionButton;
-import net.minecraft.client.renderer.Tessellator;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.client.settings.GameSettings;
 import net.minecraft.util.EnumChatFormatting;
 
-import java.util.ArrayList;
-import java.util.List;
-
 /**
  * The list of buttons and sliders on the screens of options, with one or two of them in each row.
  */
-class OptionsList extends GuiListExtended {
+class OptionsList extends MenuList<MenuList.Row> {
 
+	private static final int ROW_WIDTH = 310;
 	private static final int ROW_HEIGHT = 25;
-
-	private final List<IGuiListEntry> rows = new ArrayList<>();
-	private final Minecraft mc;
+	private static final int HEADER_HEIGHT = 18;
+	private static final int TEXT_Y = 4;
 
 	OptionsList(Minecraft mc, int width, int height) {
-		super(mc, width, height, GuiOptionsList.HEADER_HEIGHT, height - GuiOptionsList.HEADER_HEIGHT, ROW_HEIGHT);
-		this.mc = mc;
-		field_148163_i = false;
+		super(mc, width, GuiOptionsList.HEADER_HEIGHT, height - GuiOptionsList.HEADER_HEIGHT, ROW_WIDTH, ROW_HEIGHT, true);
 	}
 
 	void addRow(GuiButton... buttons) {
@@ -33,39 +27,20 @@ class OptionsList extends GuiListExtended {
 	}
 
 	void addHeader(String name) {
-		rows.add(new HeaderRow(EnumChatFormatting.BOLD + "" + EnumChatFormatting.UNDERLINE + I18n.format(name)));
+		rows.add(new HeaderRow(rows.isEmpty() ? 0 : HEADER_HEIGHT, EnumChatFormatting.BOLD + "" + EnumChatFormatting.UNDERLINE + I18n.format(name)));
 	}
 
-	@Override
-	public IGuiListEntry getListEntry(int index) {
-		return rows.get(index);
-	}
-
-	@Override
-	protected int getSize() {
-		return rows.size();
-	}
-
-	@Override
-	public int getListWidth() {
-		return 310;
-	}
-
-	@Override
-	protected int getScrollBarX() {
-		return width / 2 + 163;
-	}
-
-	private class ButtonRow implements IGuiListEntry {
+	private class ButtonRow extends Row {
 
 		private final GuiButton[] buttons;
 
 		private ButtonRow(GuiButton[] buttons) {
+			super(ROW_HEIGHT);
 			this.buttons = buttons;
 		}
 
 		@Override
-		public void drawEntry(int index, int x, int y, int width, int height, Tessellator tessellator, int mouseX, int mouseY, boolean isHovered) {
+		protected void draw(int index, int x, int y, int width, int height, int mouseX, int mouseY, boolean isHovered) {
 			for (GuiButton button : buttons) {
 				button.yPosition = y;
 				button.drawButton(mc, mouseX, mouseY);
@@ -73,7 +48,7 @@ class OptionsList extends GuiListExtended {
 		}
 
 		@Override
-		public boolean mousePressed(int index, int mouseX, int mouseY, int mouseButton, int relativeX, int relativeY) {
+		protected void press(int mouseX, int mouseY) {
 			for (GuiButton button : buttons) {
 				if (button.mousePressed(mc, mouseX, mouseY)) {
 					button.func_146113_a(mc.getSoundHandler());
@@ -82,40 +57,36 @@ class OptionsList extends GuiListExtended {
 						mc.gameSettings.setOptionValue(option, 1);
 						button.displayString = mc.gameSettings.getKeyBinding(option);
 					}
-					return true;
+					return;
 				}
 			}
-			return false;
 		}
 
 		@Override
-		public void mouseReleased(int index, int mouseX, int mouseY, int mouseButton, int relativeX, int relativeY) {
+		protected void release(int mouseX, int mouseY) {
 			for (GuiButton button : buttons) {
 				button.mouseReleased(mouseX, mouseY);
 			}
 		}
 	}
 
-	private class HeaderRow implements IGuiListEntry {
+	private class HeaderRow extends Row {
 
+		private final int space;
 		private final String text;
 
-		private HeaderRow(String text) {
+		/**
+		 * @param space Above the text
+		 */
+		private HeaderRow(int space, String text) {
+			super(space + HEADER_HEIGHT);
+			this.space = space;
 			this.text = text;
 		}
 
 		@Override
-		public void drawEntry(int index, int x, int y, int width, int height, Tessellator tessellator, int mouseX, int mouseY, boolean isHovered) {
-			mc.fontRenderer.drawStringWithShadow(text, OptionsList.this.width / 2 - mc.fontRenderer.getStringWidth(text) / 2, y + 7, 0xFFFFFF);
-		}
-
-		@Override
-		public boolean mousePressed(int index, int mouseX, int mouseY, int mouseButton, int relativeX, int relativeY) {
-			return false;
-		}
-
-		@Override
-		public void mouseReleased(int index, int mouseX, int mouseY, int mouseButton, int relativeX, int relativeY) {
+		protected void draw(int index, int x, int y, int width, int height, int mouseX, int mouseY, boolean isHovered) {
+			mc.fontRenderer.drawStringWithShadow(text, OptionsList.this.width / 2 - mc.fontRenderer.getStringWidth(text) / 2, y + space + TEXT_Y, 0xFFFFFF);
 		}
 	}
 }

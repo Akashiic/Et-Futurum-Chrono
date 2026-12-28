@@ -8,7 +8,7 @@ import net.minecraft.world.World;
 public class DoRaids {
 
 	public static final String GAMERULE_NAME = "raids";
-	private static final String DEFAULT_VALUE = "true";
+	public static final String DEFAULT_VALUE = "true";
 
 	private DoRaids() {
 	}

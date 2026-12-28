@@ -8,7 +8,7 @@ import net.minecraft.world.World;
 public class DoInsomnia {
 
 	public static final String GAMERULE_NAME = "doInsomnia";
-	private static final String DEFAULT_VALUE = "true";
+	public static final String DEFAULT_VALUE = "true";
 
 	private DoInsomnia() {
 	}

@@ -1135,3 +1135,7 @@ options.guiScale.auto=Auto
 selectWorld.allowCommands.info=Polecenia typu /gamemode, /experience
 soundCategory.hostile=Wrogie stworzenia
 soundCategory.neutral=Przyjazne stworzenia
+
+stat.leaveGame=Wyjść z gry
+stat.playOneMinute=Czas gry
+stat.diveOneCm=Dystans przebyty idąc pod wodą

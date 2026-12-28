@@ -24,6 +24,9 @@ public class LinkButton extends GuiButton {
 		if (!super.mousePressed(mc, mouseX, mouseY)) {
 			return false;
 		}
+		if (screen == null) {
+			return true;
+		}
 		mc.gameSettings.saveOptions();
 		mc.displayGuiScreen(screen.get());
 		return true;
