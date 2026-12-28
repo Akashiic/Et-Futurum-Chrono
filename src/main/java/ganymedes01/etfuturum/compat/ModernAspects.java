@@ -28,6 +28,7 @@ class ModernAspects {
 		registerPlants();
 		registerSea();
 		registerCopper();
+		registerModdedOres();
 		registerDeep();
 		registerMisc();
 		registerItems();
@@ -190,6 +191,35 @@ class ModernAspects {
 			block(statue, Aspect.METAL, 6, Aspect.MECHANISM, 1, Aspect.SENSES, 1);
 		}
 		block(ModBlocks.COPPER_TORCH, Aspect.LIGHT, 1, Aspect.METAL, 1);
+	}
+
+	/** The ores of other mods in deepslate, by metadata: some of those mods give theirs no aspects either. */
+	private static void registerModdedOres() {
+		ore(1, Aspect.CRYSTAL);
+		ore(2, Aspect.GREED);
+		ore(3, Aspect.ORDER);
+		ore(4, Aspect.ORDER);
+		ore(7, Aspect.POISON);
+		ore(8, Aspect.ENERGY);
+		ore(9, Aspect.WEAPON);
+		ore(10, Aspect.ARMOR);
+		ore(12, Aspect.LIGHT);
+		ore(13, Aspect.ENTROPY);
+		block(ModBlocks.DEEPSLATE_CERTUS_QUARTZ_ORE, Aspect.EARTH, 1, Aspect.CRYSTAL, 2, Aspect.ENERGY, 1);
+		block(ModBlocks.DEEPSLATE_DRACONIUM_ORE, Aspect.EARTH, 1, Aspect.METAL, 2, Aspect.ELDRITCH, 2);
+		block(ModBlocks.DEEPSLATE_AM2_ORE, Aspect.EARTH, 1, Aspect.CRYSTAL, 2, Aspect.MAGIC, 1);
+	}
+
+	private static void ore(int meta, Aspect kind) {
+		if (ModBlocks.MODDED_DEEPSLATE_ORE.isEnabled()) {
+			tag(ModBlocks.MODDED_DEEPSLATE_ORE.newItemStack(1, meta), Aspect.METAL, 2, Aspect.EARTH, 1, kind, 1);
+		}
+		if (ModItems.MODDED_RAW_ORE.isEnabled()) {
+			tag(ModItems.MODDED_RAW_ORE.newItemStack(1, meta), Aspect.METAL, 2, Aspect.EARTH, 1, kind, 1);
+		}
+		if (ModBlocks.MODDED_RAW_ORE_BLOCK.isEnabled()) {
+			tag(ModBlocks.MODDED_RAW_ORE_BLOCK.newItemStack(1, meta), Aspect.METAL, 14, Aspect.EARTH, 7, kind, 7);
+		}
 	}
 
 	private static void registerDeep() {
