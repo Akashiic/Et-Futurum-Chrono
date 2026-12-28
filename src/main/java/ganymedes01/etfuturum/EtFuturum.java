@@ -82,6 +82,7 @@ import ganymedes01.etfuturum.dispenser.ModernDispenserUses;
 import ganymedes01.etfuturum.entities.EntityParrot;
 import ganymedes01.etfuturum.entities.ModEntityList;
 import ganymedes01.etfuturum.entities.PiglinItems;
+import ganymedes01.etfuturum.items.ModernItemProperties;
 import ganymedes01.etfuturum.items.ItemWoodSign;
 import ganymedes01.etfuturum.lib.Reference;
 
@@ -401,6 +402,9 @@ public class EtFuturum {
 		ModBlocks.init();
 		ModItems.init();
 		ModernBlockProperties.init();
+		if (ConfigFunctions.enableModernItemProperties) {
+			ModernItemProperties.init();
+		}
 		NetherliciousMigration.preInit();
 		ModEnchantments.init();
 		ModPotions.init();

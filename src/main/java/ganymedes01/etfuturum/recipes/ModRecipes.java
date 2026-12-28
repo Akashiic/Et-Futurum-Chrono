@@ -217,7 +217,7 @@ public class ModRecipes {
 		setPlantFireInfo();
 
 		if (ModBlocks.DRIED_KELP_BLOCK.isEnabled()) {
-			GameRegistry.registerFuelHandler(fuel -> fuel.getItem() == ModBlocks.DRIED_KELP_BLOCK.getItem() ? 4000 : 0);
+			GameRegistry.registerFuelHandler(fuel -> fuel.getItem() == ModBlocks.DRIED_KELP_BLOCK.getItem() ? 4001 : 0);
 		}
 
 		if (ModItems.RABBIT_FOOT.isEnabled()) {

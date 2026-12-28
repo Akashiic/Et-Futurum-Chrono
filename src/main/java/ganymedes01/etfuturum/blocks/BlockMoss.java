@@ -46,6 +46,11 @@ public class BlockMoss extends BaseBlock implements IGrowable {
 		return true;
 	}
 
+	@Override
+	public int getMobilityFlag() {
+		return 1; //Pistons break it
+	}
+
 	private static final int VERTICAL_RANGE = 5;
 	private static final float EDGE_CHANCE = 0.75F;
 	private static final float VEGETATION_CHANCE = 0.6F;

@@ -764,6 +764,10 @@ public class ServerEventHandler {
 			}
 		}
 
+		if (ConfigFunctions.enableModernPlantDrops) {
+			ModernPlantDrops.change(event);
+		}
+
 		if (ConfigBlocksItems.enableRawOres && !event.isSilkTouching) {
 			//Looks at the list of drops, and replaces all drops with its respective raw ore
 			//For example all oreIron in the drops turn into Raw Iron
@@ -783,7 +787,7 @@ public class ServerEventHandler {
 		if (ConfigFunctions.enableShearableCobwebs) {
 			if (event.block == Blocks.web && event.harvester != null) {
 				ItemStack stack = event.harvester.getCurrentEquippedItem();
-				if (stack != null && stack.getItem() instanceof ItemShears) {
+				if (stack != null && stack.getItem() instanceof ItemShears || EnchantmentHelper.getSilkTouchModifier(event.harvester)) {
 					event.drops.clear();
 					event.drops.add(new ItemStack(Blocks.web));
 				}
@@ -798,6 +802,13 @@ public class ServerEventHandler {
 			if (itemstack != null && itemstack.getItem() instanceof ItemHoe) {
 				itemstack.damageItem(1, event.getPlayer());
 			}
+		}
+	}
+
+	@SubscribeEvent(priority = EventPriority.LOWEST)
+	public void onTallGrassBroken(BlockEvent.BreakEvent event) {
+		if (ConfigFunctions.enableModernPlantDrops) {
+			ModernPlantDrops.onUpperHalfBroken(event);
 		}
 	}
 

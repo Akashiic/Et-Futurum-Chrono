@@ -266,7 +266,7 @@ public class BlockBeeHive extends BlockContainer {
 				int fortune = EnchantmentHelper.getFortuneModifier(player);
 				boolean empty = beehivetileentity.hasNoBees() && beehivetileentity.getHoneyLevel() == 0;
 				if ((!empty && player.capabilities.isCreativeMode) || silk) {
-					ArrayList<ItemStack> itemStacks = getDrops(world, x, y, z, meta, fortune);
+					ArrayList<ItemStack> itemStacks = Lists.newArrayList(createHiveStack(beehivetileentity));
 					ForgeEventFactory.fireBlockHarvesting(itemStacks, world, this, x, y, z, meta, fortune, 1.0F, silk, player);
 					for (ItemStack stack : itemStacks) {
 						dropBlockAsItem(world, x, y, z, stack);
@@ -292,12 +292,18 @@ public class BlockBeeHive extends BlockContainer {
 	}
 
 	@Override
-	public void harvestBlock(World worldIn, EntityPlayer player, int x, int y, int z, int meta) {
+	public void harvestBlock(World world, EntityPlayer player, int x, int y, int z, int meta) {
+		if (!EnchantmentHelper.getSilkTouchModifier(player)) { //With silk touch it has dropped in onBlockHarvested, while the bees were still there
+			super.harvestBlock(world, player, x, y, z, meta);
+		}
 	}
 
+	/**
+	 * Without silk touch, a beehive is empty when it drops and a nest does not drop at all.
+	 */
 	@Override
 	public ArrayList<ItemStack> getDrops(World world, int x, int y, int z, int metadata, int fortune) {
-		return Lists.newArrayList(createHiveStack(world.getTileEntity(x, y, z)));
+		return isNest ? Lists.newArrayList() : Lists.newArrayList(new ItemStack(this));
 	}
 
 	private ItemStack createHiveStack(TileEntity te) {
