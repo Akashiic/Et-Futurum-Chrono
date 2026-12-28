@@ -524,6 +524,7 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 
 		if (ConfigEntities.enableModernLooting) {
 			mixins.add("loot.MixinEntityLivingBase");
+			mixins.add(isCraftBukkit() ? "loot.MixinEntityLivingBase_ExperienceWithBukkit" : "loot.MixinEntityLivingBase_Experience");
 			mixins.add("loot.MixinLootingDrops");
 			mixins.add("loot.MixinEntityChicken");
 			mixins.add("loot.MixinEntitySpider");

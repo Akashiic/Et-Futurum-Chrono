@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.mixins.early.skeletons;
 
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import ganymedes01.etfuturum.entities.EntityTippedArrowSkeleton;
 import ganymedes01.etfuturum.entities.ModernMobs;
 import ganymedes01.etfuturum.entities.ai.EntityAIBowAttack;
@@ -49,6 +50,14 @@ public abstract class MixinEntitySkeleton extends EntityMob implements IRangedAt
 			tasks.removeTask(aiArrowAttack);
 			tasks.addTask(4, etfuturum$bowAttack);
 		}
+	}
+
+	/**
+	 * Water, rain and powder snow protect them.
+	 */
+	@ModifyExpressionValue(method = "onLivingUpdate", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/World;canBlockSeeTheSky(III)Z"))
+	private boolean stayWet(boolean seesSky) {
+		return seesSky && !(ModernMobs.isKnown(this) && isWet());
 	}
 
 	@Unique
