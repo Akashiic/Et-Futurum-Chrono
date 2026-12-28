@@ -1134,3 +1134,7 @@ disconnect.loginFailedInfo.serversUnavailable=認証サーバーに接続でき�
 selectWorld.allowCommands.info=/gamemode、/experience等のコマンド
 soundCategory.hostile=敵対的Mob
 soundCategory.neutral=友好的Mob
+
+stat.leaveGame=ゲームを終了した回数
+stat.playOneMinute=プレイした時間
+stat.diveOneCm=水中を歩いた距離

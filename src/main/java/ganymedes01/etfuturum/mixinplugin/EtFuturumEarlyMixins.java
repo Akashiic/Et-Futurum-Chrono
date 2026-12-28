@@ -739,6 +739,9 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("singlelevel.MixinEnchantment");
 		}
 
+		mixins.add("stats.MixinEntityItem");
+		mixins.add("stats.MixinStatisticsFile");
+
 		if (ConfigMixins.fireproofItems) {
 			mixins.add("uninflammableitem.MixinEntityItem");
 		}
@@ -1129,6 +1132,11 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 				mixins.add("moderngui.client.MixinGuiBeacon_Button");
 				mixins.add("moderngui.client.MixinRenderItem_DurabilityBar");
 				mixins.add("moderngui.client.MixinGuiIngameMenu");
+				mixins.add("moderngui.client.GuiScreenButtonsAccessor");
+				mixins.add("moderngui.client.MixinGuiYesNo");
+				mixins.add("moderngui.client.MixinGuiConfirmOpenLink");
+				mixins.add("moderngui.client.MixinGuiDisconnected");
+				mixins.add("moderngui.client.MixinGuiConnecting");
 				if (ConfigFunctions.enableModernCreativeTabs) {
 					mixins.add("moderngui.client.MixinGuiContainerCreative_Tabs");
 				}

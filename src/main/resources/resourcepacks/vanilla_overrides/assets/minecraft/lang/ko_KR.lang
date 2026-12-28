@@ -1134,3 +1134,7 @@ disconnect.loginFailedInfo.serversUnavailable=인증 서버에 현재 연결할 
 selectWorld.allowCommands.info=/gamemode, /experience 같은 명령어들
 soundCategory.hostile=적대적 몹
 soundCategory.neutral=친화적 몹
+
+stat.leaveGame=종료 횟수
+stat.playOneMinute=플레이 시간
+stat.diveOneCm=물속을 걸어간 거리

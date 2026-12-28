@@ -1121,3 +1121,7 @@ menu.online=Minecraft Realms
 selectWorld.allowCommands.info=Kommandoer som /gamemode, /experience
 soundCategory.hostile=Fjendtlige væsener
 soundCategory.neutral=Venlige væsener
+
+stat.leaveGame=Spil afsluttet
+stat.playOneMinute=Spilletid
+stat.diveOneCm=Afstand gået under vand

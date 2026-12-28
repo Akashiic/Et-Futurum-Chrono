@@ -100,10 +100,10 @@ public class GuiAdvancements extends GuiScreen implements IProgressMeter {
 		windowX = (width - WINDOW_WIDTH) / 2;
 		windowY = (height - WINDOW_HEIGHT) / 2;
 		buttonList.clear();
-		buttonList.add(new GuiButton(DONE, width / 2 - 100, height - 27, 200, 20, I18n.format("gui.done")));
+		buttonList.add(new GuiButton(DONE, width / 2 - 100, height - 26, 200, 20, I18n.format("gui.done")));
 		if (tabs.size() > AdvancementTabSide.TABS) {
-			buttonList.add(new GuiButton(PREVIOUS, width / 2 - 124, height - 27, 20, 20, "<"));
-			buttonList.add(new GuiButton(NEXT, width / 2 + 104, height - 27, 20, 20, ">"));
+			buttonList.add(new GuiButton(PREVIOUS, width / 2 - 124, height - 26, 20, 20, "<"));
+			buttonList.add(new GuiButton(NEXT, width / 2 + 104, height - 26, 20, 20, ">"));
 		}
 	}
 

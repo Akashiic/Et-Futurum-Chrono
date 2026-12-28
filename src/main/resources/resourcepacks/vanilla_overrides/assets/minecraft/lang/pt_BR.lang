@@ -1132,3 +1132,7 @@ options.chat.visibility=Chat
 selectWorld.allowCommands.info=Comandos como /gamemode, /experience
 soundCategory.hostile=Criaturas hostis
 soundCategory.neutral=Criaturas inofensivas
+
+stat.leaveGame=Jogos abandonados
+stat.playOneMinute=Tempo de jogo
+stat.diveOneCm=Distância debaixo d'água

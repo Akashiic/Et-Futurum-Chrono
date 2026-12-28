@@ -1135,3 +1135,7 @@ menu.online=Minecraft Realms
 selectWorld.allowCommands.info=Komennot kuten /gamemode, /experience
 soundCategory.neutral=Ystävälliset olennot
 soundCategory.hostile=Vihamieliset olennot
+
+stat.leaveGame=Peleistä poistuttu
+stat.playOneMinute=Pelattu aika
+stat.diveOneCm=Kävelty matka veden alla

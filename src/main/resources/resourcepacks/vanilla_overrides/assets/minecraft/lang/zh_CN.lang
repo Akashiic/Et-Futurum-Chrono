@@ -1148,3 +1148,7 @@ menu.online=Minecraft Realms
 selectWorld.allowCommands.info=例如/gamemode、/experience等命令
 soundCategory.hostile=敌对生物
 soundCategory.neutral=友好生物
+
+stat.leaveGame=游戏退出次数
+stat.playOneMinute=游戏时长
+stat.diveOneCm=水下行走距离

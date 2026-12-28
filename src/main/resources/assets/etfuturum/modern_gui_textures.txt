@@ -44,6 +44,7 @@ gui/modern/menu_background = gui/menu_background
 gui/modern/menu_list_background = gui/menu_list_background
 gui/modern/inworld_menu_background = gui/inworld_menu_background
 gui/modern/inworld_menu_list_background = gui/inworld_menu_list_background
+gui/modern/tab_header_background = gui/tab_header_background
 gui/modern/header_separator = gui/header_separator
 gui/modern/footer_separator = gui/footer_separator
 gui/modern/inworld_header_separator = gui/inworld_header_separator

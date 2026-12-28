@@ -1127,3 +1127,7 @@ options.fov.max=Quake Pro
 selectWorld.allowCommands.info=/gamemode, /experience e outros.
 soundCategory.hostile=Criaturas hostis
 soundCategory.neutral=Criaturas inofensivas
+
+stat.leaveGame=Jogos abandonados
+stat.playOneMinute=Tempo de jogo
+stat.diveOneCm=Distância debaixo de água

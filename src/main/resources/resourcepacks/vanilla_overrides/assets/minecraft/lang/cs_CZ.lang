@@ -1132,3 +1132,7 @@ disconnect.loginFailedInfo.serversUnavailable=Ověřovací servery nejsou moment
 selectWorld.allowCommands.info=Příkazy jako /gamemode, /experience
 soundCategory.hostile=Nepřátelé
 soundCategory.neutral=Přátelská stvoření
+
+stat.leaveGame=Opuštěno her
+stat.playOneMinute=Odehráno
+stat.diveOneCm=Nachozeno pod vodou

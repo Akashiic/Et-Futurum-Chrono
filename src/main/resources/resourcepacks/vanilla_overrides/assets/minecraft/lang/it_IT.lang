@@ -1131,3 +1131,7 @@ disconnect.loginFailedInfo.serversUnavailable=I server di autenticazione non son
 selectWorld.allowCommands.info=Comandi come «/gamemode», «/experience» ecc.
 soundCategory.neutral=Creature pacifiche
 soundCategory.hostile=Creature ostili
+
+stat.leaveGame=Sessioni abbandonate
+stat.playOneMinute=Tempo di gioco
+stat.diveOneCm=Distanza a piedi sott'acqua

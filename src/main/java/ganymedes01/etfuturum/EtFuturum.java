@@ -73,6 +73,7 @@ import ganymedes01.etfuturum.configuration.configs.ConfigMechanics;
 import ganymedes01.etfuturum.configuration.configs.ConfigModCompat;
 import ganymedes01.etfuturum.configuration.configs.ConfigSounds;
 import ganymedes01.etfuturum.core.handlers.ServerEventHandler;
+import ganymedes01.etfuturum.core.handlers.StatsHandler;
 import ganymedes01.etfuturum.core.handlers.WorldEventHandler;
 import ganymedes01.etfuturum.core.proxy.CommonProxy;
 import ganymedes01.etfuturum.core.utils.IInitAction;
@@ -695,6 +696,7 @@ public class EtFuturum {
 		}
 
 		ConfigBase.postInit();
+		StatsHandler.INSTANCE.register();
 
 		OverworldBiomeManager.loadComplete();
 		EtFuturumWorldGenerator.INSTANCE.postInit();
