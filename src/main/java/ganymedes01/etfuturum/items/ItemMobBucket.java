@@ -4,6 +4,7 @@ import ganymedes01.etfuturum.EtFuturum;
 import ganymedes01.etfuturum.ModItems;
 import ganymedes01.etfuturum.advancement.OverworldAdvancement;
 import ganymedes01.etfuturum.compat.CompatBelowCore;
+import ganymedes01.etfuturum.compat.CompatWater;
 import ganymedes01.etfuturum.dispenser.DispenserBehaviourMobBucket;
 import ganymedes01.etfuturum.entities.EntityFish;
 import ganymedes01.etfuturum.entities.IBucketable;
@@ -140,6 +141,10 @@ public class ItemMobBucket extends ItemBucket {
 		//For mods that protect areas. Its result is what another bucket would have, and the mob would be lost.
 		if (MinecraftForge.EVENT_BUS.post(new FillBucketEvent(player, stack, world, hit))) {
 			return stack;
+		}
+		if (water && !player.isSneaking() && CompatWater.canPourInto(world, hit.blockX, hit.blockY, hit.blockZ)
+				&& player.canPlayerEdit(hit.blockX, hit.blockY, hit.blockZ, hit.sideHit, stack) && empty(world, hit.blockX, hit.blockY, hit.blockZ, stack)) {
+			return player.capabilities.isCreativeMode ? stack : new ItemStack(Items.bucket);
 		}
 		ForgeDirection side = ForgeDirection.getOrientation(hit.sideHit);
 		int x = hit.blockX + side.offsetX;

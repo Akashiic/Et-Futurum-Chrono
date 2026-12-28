@@ -130,6 +130,13 @@ public final class CompatWater {
 	}
 
 	/**
+	 * @return If a bucket can pour its water into the block at this position
+	 */
+	public static boolean canPourInto(World world, int x, int y, int z) {
+		return ModsList.NEOSTATES.isLoaded() && CompatNeoStates.canHoldWater(world.getBlock(x, y, z));
+	}
+
+	/**
 	 * Fills the block at this position with water if it can hold it. Has to be called after a block was placed into water by something else
 	 * than a player.
 	 */

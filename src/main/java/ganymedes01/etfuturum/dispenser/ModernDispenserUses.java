@@ -4,6 +4,7 @@ import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.ModItems;
 import ganymedes01.etfuturum.api.OffhandAPI;
 import ganymedes01.etfuturum.blocks.BlockBeeHive;
+import ganymedes01.etfuturum.compat.CompatWater;
 import ganymedes01.etfuturum.blocks.BlockCampfire;
 import ganymedes01.etfuturum.blocks.BlockCandleBase;
 import ganymedes01.etfuturum.blocks.BlockRespawnAnchor;
@@ -27,7 +28,6 @@ import ganymedes01.etfuturum.tileentities.TileEntityBeeHive;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockDispenser;
 import net.minecraft.block.BlockTNT;
-import net.minecraft.block.material.Material;
 import net.minecraft.dispenser.IBlockSource;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLiving;
@@ -220,7 +220,7 @@ public class ModernDispenserUses {
 			ItemStack filled;
 			if (ModItems.HONEY_BOTTLE.isEnabled() && takeHoney(world, x, y, z)) {
 				filled = ModItems.HONEY_BOTTLE.newItemStack();
-			} else if (world.getBlock(x, y, z).getMaterial() == Material.water) {
+			} else if (CompatWater.isWater(world, x, y, z)) {
 				filled = new ItemStack(Items.potionitem);
 			} else {
 				return null;

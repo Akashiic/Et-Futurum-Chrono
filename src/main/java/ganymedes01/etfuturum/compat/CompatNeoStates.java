@@ -82,7 +82,7 @@ final class CompatNeoStates {
 		return IS_WATER_AT != null && canHoldWater(Blocks.oak_stairs);
 	}
 
-	private static boolean canHoldWater(Block block) {
+	static boolean canHoldWater(Block block) {
 		if (CAN_HOLD_WATER == null) {
 			return false;
 		}
