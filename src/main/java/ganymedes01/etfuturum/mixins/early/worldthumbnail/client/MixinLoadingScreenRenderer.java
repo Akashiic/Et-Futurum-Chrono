@@ -7,11 +7,15 @@ import com.llamalad7.mixinextras.sugar.ref.LocalIntRef;
 import cpw.mods.fml.client.FMLClientHandler;
 import ganymedes01.etfuturum.client.GuiLoadingBridge;
 import ganymedes01.etfuturum.client.SpawnChunkProgress;
+import ganymedes01.etfuturum.client.gui.modern.ModernGuis;
 import ganymedes01.etfuturum.client.loading.LoadingScreenStateTracker;
 import ganymedes01.etfuturum.client.loading.LoadingScreenText;
+import ganymedes01.etfuturum.client.loading.ModernLoadingScreen;
 import net.minecraft.client.LoadingScreenRenderer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.ScaledResolution;
+import net.minecraft.client.renderer.OpenGlHelper;
+import net.minecraft.client.shader.Framebuffer;
 import net.minecraft.server.integrated.IntegratedServer;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -31,6 +35,9 @@ public class MixinLoadingScreenRenderer {
     @Shadow
     private String field_73727_a;
 
+    @Shadow
+    private Framebuffer field_146588_g;
+
     @Inject(method = "setLoadingProgress", at = @At("HEAD"))
     private void etfu$captureProgress(int progress, CallbackInfo ci, @Share("progress") LocalIntRef ref) {
         ref.set(progress);
@@ -47,6 +54,12 @@ public class MixinLoadingScreenRenderer {
     private boolean etfu$modernLoadingScreen(FMLClientHandler handler, ScaledResolution resolution,
                                              Operation<Boolean> original, @Share("progress") LocalIntRef progressRef) {
         if (original.call(handler, resolution)) {
+            return true;
+        }
+
+        if (ModernGuis.areActive()) {
+            Framebuffer target = OpenGlHelper.isFramebufferEnabled() ? field_146588_g : mc.getFramebuffer();
+            ModernLoadingScreen.drawWork(resolution.getScaledWidth(), resolution.getScaledHeight(), target, currentlyDisplayedText, field_73727_a, progressRef.get());
             return true;
         }
 

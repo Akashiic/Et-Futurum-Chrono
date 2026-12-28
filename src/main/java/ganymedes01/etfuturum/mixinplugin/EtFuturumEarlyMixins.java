@@ -1156,8 +1156,12 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 				mixins.add("moderngui.client.MixinGuiKeyBindingList_KeyEntry");
 				mixins.add("moderngui.client.MixinGuiKeyBindingList_CategoryEntry");
 				mixins.add("moderngui.client.GuiEditSignAccessor");
+				mixins.add("moderngui.client.GuiChatAccessor");
 				mixins.add("moderngui.client.MixinChatLine");
 				mixins.add("moderngui.client.MixinGuiNewChat");
+				mixins.add("moderngui.client.MixinIntegratedServer");
+				mixins.add("moderngui.client.NetworkSystemAccessor");
+				mixins.add("moderngui.client.WorldInfoAccessor");
 				mixins.add("moderngui.client.MixinGuiGameOver");
 				if (ConfigFunctions.enableRecipeBook) {
 					mixins.add("recipebook.client.GuiContainerAccessor");
@@ -1226,6 +1230,7 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 				mixins.add("worldthumbnail.client.MixinLoadingScreenRenderer");
 				mixins.add("worldthumbnail.client.MixinGuiDownloadTerrain");
 				mixins.add("worldthumbnail.client.MixinMinecraft_LoadingBridge");
+				mixins.add("worldthumbnail.client.MixinNetHandlerPlayClient_Loading");
 				mixins.add("worldthumbnail.MixinMinecraftServer");
 				mixins.add("worldthumbnail.MixinChunkProviderServer");
 			}

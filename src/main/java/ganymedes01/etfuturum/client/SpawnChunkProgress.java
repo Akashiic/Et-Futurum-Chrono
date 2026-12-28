@@ -56,6 +56,18 @@ public class SpawnChunkProgress {
         return !chunks.isEmpty() || lastProgress > 0.0F;
     }
 
+    public static boolean hasChunks() {
+        return !chunks.isEmpty();
+    }
+
+    /**
+     * @return EMPTY, GENERATED or POPULATED
+     */
+    public static byte getState(int chunkX, int chunkZ) {
+        Byte state = chunks.get(key(chunkX, chunkZ));
+        return state == null ? EMPTY : state.byteValue();
+    }
+
     public static float getProgress() {
         float chunkProgress;
         if (chunks.isEmpty()) {

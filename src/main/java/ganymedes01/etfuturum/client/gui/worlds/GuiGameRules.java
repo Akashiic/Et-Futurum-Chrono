@@ -20,9 +20,10 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.TreeMap;
+import java.util.function.Consumer;
 
 /**
- * Chooses the game rules of the world that is being created.
+ * Chooses the game rules of a world.
  */
 public class GuiGameRules extends GuiScreen {
 
@@ -37,7 +38,7 @@ public class GuiGameRules extends GuiScreen {
 	private static final int INVALID_COLOR = 0xFF0000;
 
 	private final GuiScreen parent;
-	private final Map<String, String> chosen;
+	private final Consumer<Map<String, String>> applier;
 	private final Map<String, String> defaults = GameRuleInfo.getDefaults();
 	/** What was written or pressed here, which is only kept with the button that says so */
 	private final Map<String, String> values;
@@ -46,13 +47,18 @@ public class GuiGameRules extends GuiScreen {
 	private GuiButton done;
 
 	/**
-	 * @param chosen The rules that don't have their default value, which are changed when the player is done
+	 * @param current The ones that are missing have their default value.
+	 * @param applier Gets all the rules when the player is done
 	 */
-	public GuiGameRules(GuiScreen parent, Map<String, String> chosen) {
+	public GuiGameRules(GuiScreen parent, Map<String, String> current, Consumer<Map<String, String>> applier) {
 		this.parent = parent;
-		this.chosen = chosen;
+		this.applier = applier;
 		values = new HashMap<>(defaults);
-		values.putAll(chosen);
+		for (String rule : defaults.keySet()) {
+			if (current.containsKey(rule)) {
+				values.put(rule, current.get(rule));
+			}
+		}
 	}
 
 	@Override
@@ -77,12 +83,7 @@ public class GuiGameRules extends GuiScreen {
 	@Override
 	protected void actionPerformed(GuiButton button) {
 		if (button == done) {
-			chosen.clear();
-			for (Map.Entry<String, String> rule : values.entrySet()) {
-				if (!rule.getValue().equals(defaults.get(rule.getKey()))) {
-					chosen.put(rule.getKey(), rule.getValue());
-				}
-			}
+			applier.accept(values);
 		}
 		mc.displayGuiScreen(parent);
 	}
