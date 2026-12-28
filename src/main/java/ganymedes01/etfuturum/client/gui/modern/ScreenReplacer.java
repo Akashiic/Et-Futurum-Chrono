@@ -5,6 +5,7 @@ import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import ganymedes01.etfuturum.client.gui.advancements.GuiAdvancements;
 import ganymedes01.etfuturum.client.gui.options.OptionsScreens;
+import ganymedes01.etfuturum.compat.ModsList;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiControls;
 import net.minecraft.client.gui.GuiOptions;
@@ -46,9 +47,16 @@ public class ScreenReplacer {
 				event.gui = OptionsScreens.createControls(current, mc.gameSettings);
 			} else if (type == ScreenChatOptions.class) {
 				event.gui = OptionsScreens.createChat(current);
-			} else if (type == GuiVideoSettings.class && !FMLClientHandler.instance().hasOptifine()) {
+			} else if (type == GuiVideoSettings.class && !hasOtherVideoSettings()) {
 				event.gui = OptionsScreens.createVideo(current);
 			}
 		}
+	}
+
+	/**
+	 * Angelica only opens its own screen when the one of the game is initialized, which is after this event.
+	 */
+	private static boolean hasOtherVideoSettings() {
+		return ModsList.ANGELICA.isLoaded() || FMLClientHandler.instance().hasOptifine();
 	}
 }
