@@ -28,6 +28,7 @@ import ganymedes01.etfuturum.configuration.configs.ConfigExperiments;
 import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
 import ganymedes01.etfuturum.configuration.configs.ConfigModCompat;
 import ganymedes01.etfuturum.configuration.configs.ConfigWorld;
+import ganymedes01.etfuturum.core.utils.Logger;
 import ganymedes01.etfuturum.core.utils.Utils;
 import ganymedes01.etfuturum.core.utils.WoodVariant;
 import ganymedes01.etfuturum.entities.FishingRules;
@@ -84,8 +85,10 @@ import org.apache.commons.lang3.tuple.Pair;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Iterator;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Map.Entry;
 import java.util.function.IntFunction;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
@@ -96,6 +99,7 @@ public class ModRecipes {
 	public static final String[] dye_names = new String[]{"white", "orange", "magenta", "light_blue", "yellow", "lime", "pink", "gray", "light_gray", "cyan", "purple", "blue", "brown", "green", "red", "black"};
 	public static final String[] woodTypes = new String[]{"oak", "spruce", "birch", "jungle", "acacia", "dark_oak"};
 	public static final String[] modernWoodTypes = new String[]{"crimson", "warped", "mangrove", "cherry"};
+	private static final Map<ItemStack, ItemStack> smelting = new LinkedHashMap<>();
 	private static final boolean[] modernWoodTypesEnabled = new boolean[7];
 
 	/**
@@ -151,7 +155,8 @@ public class ModRecipes {
 	 */
 	private static void registerModernVanillaRecipes() {
 		addShapelessRecipe(new ItemStack(Items.mushroom_stew), getMushrooms(), getMushrooms(), "bowlWood");
-		addShapelessRecipe(new ItemStack(Blocks.packed_ice), Blocks.ice, Blocks.ice, Blocks.ice, Blocks.ice, Blocks.ice, Blocks.ice, Blocks.ice, Blocks.ice, Blocks.ice);
+		// Shaped, because shapeless recipes come after those of other mods, and ExtraPlanets has two for nine blocks of ice
+		addShapedRecipe(new ItemStack(Blocks.packed_ice), "xxx", "xxx", "xxx", 'x', Blocks.ice);
 		addShapedRecipe(new ItemStack(Items.saddle), " x ", "xix", 'x', Items.leather, 'i', "ingotIron");
 		for (Object nugget : new Object[]{"nuggetIron", "nuggetGold", "nuggetCopper"}) {
 			addShapedRecipe(new ItemStack(Items.name_tag), " n", "p ", 'n', nugget, 'p', Items.paper);
@@ -219,6 +224,28 @@ public class ModRecipes {
 	public static void loadComplete() {
 		if (!NetherAPI.hasGenerator()) { //A way to get soul soil without new Nether
 			addShapelessRecipe(ModBlocks.SOUL_SOIL.newItemStack(5), Blocks.dirt, Blocks.soul_sand, Blocks.soul_sand, Blocks.soul_sand, Blocks.soul_sand);
+		}
+		restoreSmelting();
+	}
+
+	/**
+	 * Other mods may melt the same things into something of theirs, and the last one to say so wins: Ars Magica 2 makes a
+	 * rune out of stone, which leaves no way to smooth stone and the blast furnace.
+	 */
+	@SuppressWarnings("unchecked")
+	private static void restoreSmelting() {
+		for (Entry<ItemStack, ItemStack> recipe : smelting.entrySet()) {
+			ItemStack input = recipe.getKey();
+			ItemStack output = recipe.getValue();
+			boolean isAnyDamage = input.getItemDamage() == OreDictionary.WILDCARD_VALUE;
+			ItemStack result = FurnaceRecipes.smelting().getSmeltingResult(isAnyDamage ? new ItemStack(input.getItem()) : input);
+			if (result == null || result.isItemEqual(output)) {
+				continue;
+			}
+			Logger.info("Smelting " + input.getUnlocalizedName() + " gives " + output.getUnlocalizedName() + " again, not " + result.getUnlocalizedName());
+			FurnaceRecipes.smelting().getSmeltingList().keySet().removeIf(key -> key instanceof ItemStack && ((ItemStack) key).getItem() == input.getItem()
+					&& (isAnyDamage || ((ItemStack) key).getItemDamage() == input.getItemDamage()));
+			GameRegistry.addSmelting(input, output, FurnaceRecipes.smelting().func_151398_b/*getSmeltingExperience*/(output));
 		}
 	}
 
@@ -2029,8 +2056,8 @@ public class ModRecipes {
 	}
 
 	private static void addSmelting(Item input, ItemStack output, float exp) {
-		if (validateItems(input) && validateItems(output)) {
-			GameRegistry.addSmelting(input, output, exp);
+		if (validateItems(input)) {
+			addSmelting(new ItemStack(input, 1, OreDictionary.WILDCARD_VALUE), output, exp);
 		}
 	}
 
@@ -2098,13 +2125,14 @@ public class ModRecipes {
 	}
 
 	private static void addSmelting(Block input, ItemStack output, float exp) {
-		if (validateItems(input) && validateItems(output)) {
-			GameRegistry.addSmelting(input, output, exp);
+		if (validateItems(input)) {
+			addSmelting(new ItemStack(input, 1, OreDictionary.WILDCARD_VALUE), output, exp);
 		}
 	}
 
 	private static void addSmelting(ItemStack input, ItemStack output, float exp) {
 		if (validateItems(input) && validateItems(output)) {
+			smelting.put(input, output);
 			GameRegistry.addSmelting(input, output, exp);
 		}
 	}

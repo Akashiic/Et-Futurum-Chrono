@@ -26,6 +26,7 @@ import ganymedes01.etfuturum.client.gui.creative.OperatorTab;
 import ganymedes01.etfuturum.client.gui.advancements.AdvancementsKey;
 import ganymedes01.etfuturum.client.gui.creative.SavedHotbarKeys;
 import ganymedes01.etfuturum.client.gui.creative.SavedHotbarTab;
+import ganymedes01.etfuturum.client.renderer.item.BlockEntityItemRenderer;
 import ganymedes01.etfuturum.client.renderer.item.ItemBundleRenderer;
 import ganymedes01.etfuturum.client.renderer.item.ItemShieldRenderer;
 import ganymedes01.etfuturum.client.renderer.item.ItemSpyglassRenderer;
@@ -198,12 +199,10 @@ import ganymedes01.etfuturum.client.renderer.entity.WindChargeRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.WolfVariantRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.ZombieNautilusRenderer;
 import ganymedes01.etfuturum.client.renderer.item.Item3DBedRenderer;
-import ganymedes01.etfuturum.client.renderer.item.ItemBannerRenderer;
 import ganymedes01.etfuturum.client.renderer.item.ItemBowRenderer;
 import ganymedes01.etfuturum.client.renderer.item.ItemCrossbowRenderer;
 import ganymedes01.etfuturum.client.renderer.item.ItemMaceRenderer;
 import ganymedes01.etfuturum.client.renderer.item.ItemMobHeadRenderer;
-import ganymedes01.etfuturum.client.renderer.item.ItemShulkerBoxRenderer;
 import ganymedes01.etfuturum.client.renderer.item.ItemSkullRenderer;
 import ganymedes01.etfuturum.client.renderer.item.ItemSpearRenderer;
 import ganymedes01.etfuturum.client.renderer.item.ItemTridentRenderer;
@@ -447,6 +446,9 @@ public class ClientProxy extends CommonProxy {
 		registerItemRenderers();
 		registerBlockRenderers();
 		registerEntityRenderers();
+		if (ConfigFunctions.enableModernCamera) {
+			CompatKunftig.disableCamera();
+		}
 		if (ConfigFunctions.enableModernFirstPersonHand) {
 			CompatKunftig.disableHand();
 		}
@@ -472,7 +474,6 @@ public class ClientProxy extends CommonProxy {
 	}
 
 	private void registerItemRenderers() {
-		MinecraftForgeClient.registerItemRenderer(Item.getItemFromBlock(ModBlocks.BANNER.get()), new ItemBannerRenderer());
 		MinecraftForgeClient.registerItemRenderer(Items.skull, new ItemSkullRenderer());
 		MinecraftForgeClient.registerItemRenderer(Items.bow, new ItemBowRenderer());
 		if (ModItems.CROSSBOW.isEnabled()) {
@@ -501,7 +502,6 @@ public class ClientProxy extends CommonProxy {
 			MinecraftForgeClient.registerItemRenderer(ModItems.TRIDENT.get(), new ItemTridentRenderer());
 			MinecraftForge.EVENT_BUS.register(SpinAttackRenderer.INSTANCE);
 		}
-		MinecraftForgeClient.registerItemRenderer(Item.getItemFromBlock(ModBlocks.SHULKER_BOX.get()), new ItemShulkerBoxRenderer());
 		if (ConfigMixins.boundedBlockBreakingParticles) {
 			BlockParticles.load();
 			MinecraftForge.EVENT_BUS.register(new BlockParticles.Textures());
@@ -522,10 +522,12 @@ public class ClientProxy extends CommonProxy {
 
 	private void registerBlockRenderers() {
 		ClientRegistry.bindTileEntitySpecialRenderer(TileEntityWoodSign.class, new TileEntityWoodSignRenderer());
-		ClientRegistry.bindTileEntitySpecialRenderer(TileEntityBanner.class, new TileEntityBannerRenderer());
+		TileEntityBannerRenderer bannerRenderer = new TileEntityBannerRenderer();
+		registerTileEntityItemRenderer(TileEntityBanner.class, bannerRenderer, BlockEntityItemRenderer.banner(bannerRenderer::renderItem), ModBlocks.BANNER);
 		ClientRegistry.bindTileEntitySpecialRenderer(TileEntitySkull.class, new TileEntityFancySkullRenderer());
 		ClientRegistry.bindTileEntitySpecialRenderer(TileEntityNewBeacon.class, new TileEntityNewBeaconRenderer());
-		ClientRegistry.bindTileEntitySpecialRenderer(TileEntityShulkerBox.class, new TileEntityShulkerBoxRenderer(new ModelShulker()));
+		TileEntityShulkerBoxRenderer shulkerBoxRenderer = new TileEntityShulkerBoxRenderer(new ModelShulker());
+		registerTileEntityItemRenderer(TileEntityShulkerBox.class, shulkerBoxRenderer, BlockEntityItemRenderer.box(shulkerBoxRenderer::renderItem, 1), ModBlocks.SHULKER_BOX);
 		ClientRegistry.bindTileEntitySpecialRenderer(TileEntityGateway.class, new TileEntityGatewayRenderer());
 		if (ConfigFunctions.enableNewTextures) {
 			ClientRegistry.bindTileEntitySpecialRenderer(TileEntityEndPortal.class, new ModernEndPortalRenderer());
@@ -541,10 +543,13 @@ public class ClientProxy extends CommonProxy {
 		TileEntityStructureAreaRenderer structureRenderer = new TileEntityStructureAreaRenderer();
 		ClientRegistry.bindTileEntitySpecialRenderer(TileEntityStructureBlock.class, structureRenderer);
 		ClientRegistry.bindTileEntitySpecialRenderer(TileEntityTestInstance.class, structureRenderer);
-		registerTileEntityItemRenderer(TileEntityDecoratedPot.class, new TileEntityDecoratedPotRenderer(), ModBlocks.DECORATED_POT);
-		registerTileEntityItemRenderer(TileEntityConduit.class, new TileEntityConduitRenderer(), ModBlocks.CONDUIT);
+		TileEntityDecoratedPotRenderer potRenderer = new TileEntityDecoratedPotRenderer();
+		registerTileEntityItemRenderer(TileEntityDecoratedPot.class, potRenderer, BlockEntityItemRenderer.decoratedPot(potRenderer::renderItem), ModBlocks.DECORATED_POT);
+		TileEntityConduitRenderer conduitRenderer = new TileEntityConduitRenderer();
+		registerTileEntityItemRenderer(TileEntityConduit.class, conduitRenderer, BlockEntityItemRenderer.conduit(conduitRenderer::renderItem), ModBlocks.CONDUIT);
 		registerMobHeadRenderer();
-		registerTileEntityItemRenderer(TileEntityCopperChest.class, new TileEntityCopperChestRenderer(), ModBlocks.COPPER_CHEST_STAGES);
+		TileEntityCopperChestRenderer copperChestRenderer = new TileEntityCopperChestRenderer();
+		registerTileEntityItemRenderer(TileEntityCopperChest.class, copperChestRenderer, BlockEntityItemRenderer.box(copperChestRenderer::renderItem, 0.875F), ModBlocks.COPPER_CHEST_STAGES);
 
 		RenderingRegistry.registerBlockHandler(new BlockExtendedCrossedSquaresRenderer());
 		RenderingRegistry.registerBlockHandler(new BlockNewFenceRenderer());
@@ -616,11 +621,11 @@ public class ClientProxy extends CommonProxy {
 	/**
 	 * For renderers that render the tile entity and also the items of its blocks.
 	 */
-	private static <T extends TileEntitySpecialRenderer & IItemRenderer> void registerTileEntityItemRenderer(Class<? extends TileEntity> tile, T renderer, ModBlocks... blocks) {
+	private static void registerTileEntityItemRenderer(Class<? extends TileEntity> tile, TileEntitySpecialRenderer renderer, IItemRenderer itemRenderer, ModBlocks... blocks) {
 		ClientRegistry.bindTileEntitySpecialRenderer(tile, renderer);
 		for (ModBlocks block : blocks) {
 			if (block.isEnabled()) {
-				MinecraftForgeClient.registerItemRenderer(block.getItem(), renderer);
+				MinecraftForgeClient.registerItemRenderer(block.getItem(), itemRenderer);
 			}
 		}
 	}

@@ -3,6 +3,9 @@ package ganymedes01.etfuturum.entities;
 import cpw.mods.fml.common.network.NetworkRegistry;
 import ganymedes01.etfuturum.EtFuturum;
 import ganymedes01.etfuturum.ModBlocks;
+import ganymedes01.etfuturum.combat.ExtraKnockback;
+import ganymedes01.etfuturum.combat.ModernArmor;
+import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
 import ganymedes01.etfuturum.core.utils.helpers.BlockPos;
 import ganymedes01.etfuturum.entities.ai.WalkLimit;
 import ganymedes01.etfuturum.entities.ai.walking.RandomPlaces;
@@ -625,12 +628,16 @@ public class EntityWarden extends EntityMob implements VibrationListener {
 		Vec3 direction = start.subtract(end).normalize();
 		EtFuturum.networkWrapper.sendToAllAround(new SonicBoomMessage(start, end), new NetworkRegistry.TargetPoint(dimension, posX, posY, posZ, PARTICLE_RANGE));
 		playSound(getSound("sonic_boom"), 3, 1);
-		//Absolute damage also ignores the effect of resistance, unlike this
+		DamageSource source = new EntityDamageSource(ModernArmor.SONIC_BOOM, this).setDamageBypassesArmor().setDifficultyScaled();
 		float damage = SONIC_BOOM_DAMAGE;
-		if (target.isPotionActive(Potion.resistance)) {
-			damage *= Math.max(0, 1 - 0.2F * (target.getActivePotionEffect(Potion.resistance).getAmplifier() + 1));
+		if (!ConfigFunctions.enableModernArmor) {
+			//Only absolute damage ignores the enchantments then, but it also ignores the effect of resistance, unlike this
+			source.setDamageIsAbsolute();
+			if (target.isPotionActive(Potion.resistance)) {
+				damage *= Math.max(0, 1 - 0.2F * (target.getActivePotionEffect(Potion.resistance).getAmplifier() + 1));
+			}
 		}
-		if (target.attackEntityFrom(new EntityDamageSource("sonic_boom", this).setDamageBypassesArmor().setDamageIsAbsolute().setDifficultyScaled(), damage)) {
+		if (target.attackEntityFrom(source, damage)) {
 			double strength = 1 - target.getEntityAttribute(SharedMonsterAttributes.knockbackResistance).getAttributeValue();
 			target.addVelocity(direction.xCoord * 2.5D * strength, direction.yCoord * 0.5D * strength, direction.zCoord * 2.5D * strength);
 			target.velocityChanged = true;
@@ -645,11 +652,7 @@ public class EntityWarden extends EntityMob implements VibrationListener {
 		if (!super.attackEntityAsMob(target)) {
 			return false;
 		}
-		float yaw = rotationYaw * (float) Math.PI / 180F;
-		double strength = KNOCKBACK * 0.5D * (target instanceof EntityLivingBase living ? 1 - living.getEntityAttribute(SharedMonsterAttributes.knockbackResistance).getAttributeValue() : 1);
-		if (strength > 0) {
-			target.addVelocity(-MathHelper.sin(yaw) * strength, 0.1D, MathHelper.cos(yaw) * strength);
-		}
+		ExtraKnockback.push(this, target, KNOCKBACK * 0.5F);
 		return true;
 	}
 

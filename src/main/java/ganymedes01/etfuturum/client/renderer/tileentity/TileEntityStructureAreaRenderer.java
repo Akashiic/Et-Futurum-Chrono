@@ -1,7 +1,9 @@
 package ganymedes01.etfuturum.client.renderer.tileentity;
 
 import ganymedes01.etfuturum.ModBlocks;
+import ganymedes01.etfuturum.client.renderer.boundingbox.BlockOutlineRenderer;
 import ganymedes01.etfuturum.tileentities.TileEntityStructureArea;
+import ganymedes01.etfuturum.tileentities.TileEntityTestInstance;
 import net.minecraft.block.Block;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.OpenGlHelper;
@@ -18,19 +20,25 @@ import org.lwjgl.opengl.GL11;
  */
 public class TileEntityStructureAreaRenderer extends TileEntitySpecialRenderer {
 
-	private static final int X_COLOR = 0xFF7F7F;
-	private static final int Y_COLOR = 0x7FFF7F;
-	private static final int Z_COLOR = 0x7F7FFF;
+	private static final int X_COLOR = 0xE56A6A;
+	private static final int Y_COLOR = 0x6AE56A;
+	private static final int Z_COLOR = 0x6A6AE5;
 	private static final int AIR_COLOR = 0x7F7FFF;
 	private static final int VOID_COLOR = 0xFFBFBF;
 	private static final int BARRIER_COLOR = 0xFF0000;
-	private static final double AIR_SIZE = 0.05D;
-	private static final double MARKER_SIZE = 0.1D;
+	private static final int LIGHT_COLOR = 0xFFFF00;
+	private static final double AIR_SIZE = 0.1D;
+	private static final double MARKER_SIZE = 0.05D;
 	private static final float FULL_BRIGHTNESS = 240;
 
 	@Override
 	public void renderTileEntityAt(TileEntity tile, double x, double y, double z, float partialTicks) {
 		TileEntityStructureArea structure = (TileEntityStructureArea) tile;
+		float[] beamColor = structure instanceof TileEntityTestInstance ? ((TileEntityTestInstance) structure).getBeamColor() : null;
+		if (beamColor != null) {
+			bindTexture(BeaconBeamRenderer.TEXTURE);
+			BeaconBeamRenderer.render(x, y, z, BeaconBeamRenderer.getTime(tile.getWorldObj(), partialTicks), 0, BeaconBeamRenderer.ENDLESS, beamColor);
+		}
 		int color = structure.getOutlineColor();
 		int[] area = structure.getArea();
 		if (color < 0 || area == null || !Minecraft.getMinecraft().thePlayer.capabilities.isCreativeMode) {
@@ -42,7 +50,7 @@ public class TileEntityStructureAreaRenderer extends TileEntitySpecialRenderer {
 		GL11.glDisable(GL11.GL_TEXTURE_2D);
 		GL11.glDisable(GL11.GL_LIGHTING);
 		GL11.glDisable(GL11.GL_FOG);
-		GL11.glLineWidth(2);
+		GL11.glLineWidth(BlockOutlineRenderer.getLineWidth());
 		float lightX = OpenGlHelper.lastBrightnessX;
 		float lightY = OpenGlHelper.lastBrightnessY;
 		OpenGlHelper.setLightmapTextureCoords(OpenGlHelper.lightmapTexUnit, FULL_BRIGHTNESS, FULL_BRIGHTNESS);
@@ -82,6 +90,8 @@ public class TileEntityStructureAreaRenderer extends TileEntitySpecialRenderer {
 						drawMarker(x, y, z, MARKER_SIZE, VOID_COLOR);
 					} else if (block == ModBlocks.BARRIER.get()) {
 						drawMarker(x, y, z, MARKER_SIZE, BARRIER_COLOR);
+					} else if (block == ModBlocks.LIGHT.get()) {
+						drawMarker(x, y, z, MARKER_SIZE, LIGHT_COLOR);
 					}
 				}
 			}

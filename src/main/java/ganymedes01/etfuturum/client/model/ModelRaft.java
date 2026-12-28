@@ -14,17 +14,11 @@ public class ModelRaft extends ModelNewBoat {
 		this.boatSides[1] = (new ModelRenderer(this, 0, 0)).setTextureSize(128, 64);
 
 		this.boatSides[0].addBox(-14.0F, -11.0F, -4.0F, 28, 20, 4)
-				.setRotationPoint(1.5708F, 0.0F, 0.0F);
+				.setRotationPoint(0.0F, -2.1F, 1.0F);
 		this.boatSides[1].addBox(-14.0F, -9.0F, -8.0F, 28, 16, 4)
-				.setRotationPoint(1.5708F, 0.0F, 0.0F);
+				.setRotationPoint(0.0F, -2.1F, 1.0F);
 		boatSides[0].rotateAngleX = ((float) Math.PI / 2F);
-		boatSides[0].offsetX = -0.09375F;
-		boatSides[0].offsetY = -0.13125F;
-		boatSides[0].offsetZ = 0.09375F;
 		boatSides[1].rotateAngleX = ((float) Math.PI / 2F);
-		boatSides[1].offsetX = -0.09375F;
-		boatSides[1].offsetY = -0.13125F;
-		boatSides[1].offsetZ = 0.09375F;
 		this.paddles[0] = this.makePaddle(true);
 		this.paddles[0].setRotationPoint(3.0F, -4.0F, 9.0F);
 		this.paddles[1] = this.makePaddle(false);

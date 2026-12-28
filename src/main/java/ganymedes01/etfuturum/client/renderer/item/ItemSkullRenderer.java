@@ -16,10 +16,17 @@ public class ItemSkullRenderer extends ItemDisplayRenderer {
 	static final Display THIRD_PERSON = new Display(45, 45, 0, 0, 3, 0, 0.5F);
 	static final Display FIRST_PERSON = new Display(0, 0, 0, 0, 0, 0, 1);
 
+	static final Display SHELF = new Display(0, 0, 0, 0, 8, 0, 2);
+
 	private static final int STANDING = 1;
 
 	public ItemSkullRenderer() {
 		super(SLOT, GROUND, FRAME, THIRD_PERSON, FIRST_PERSON);
+	}
+
+	@Override
+	protected Display getShelfDisplay() {
+		return SHELF;
 	}
 
 	@Override

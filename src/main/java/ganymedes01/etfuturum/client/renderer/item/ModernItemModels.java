@@ -30,6 +30,8 @@ import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.DoubleStream;
+import java.util.stream.IntStream;
 
 /**
  * Draws the blocks in inventories, hands and frames and on the ground with the models that their items have in the newer version. Which item has which model is listed in
@@ -43,6 +45,7 @@ public final class ModernItemModels {
 	private static final double BLOCK_SCALE = 0.625D;
 	private static final double PIXELS_PER_UNIT = 10;
 	private static final int RENDER_TYPE_CHEST = 22;
+	private static final int CHEST_HEIGHT = 14;
 	private static final DisplayTransform NO_TRANSFORM = new DisplayTransform(new double[3], new double[3], new double[]{1, 1, 1});
 
 	/** The names of the new items, by the name of the block and the damage. */
@@ -182,13 +185,48 @@ public final class ModernItemModels {
 		GL11.glPushMatrix();
 		place.moveFromOldPlace(model, scale);
 		if (place.display != null) {
-			DisplayTransform transform = model.displays.getOrDefault(place.display, NO_TRANSFORM);
-			GL11.glTranslated(transform.translation[0] / 16, transform.translation[1] / 16, transform.translation[2] / 16);
-			GL11.glRotated(transform.rotation[0], 1, 0, 0);
-			GL11.glRotated(transform.rotation[1], 0, 1, 0);
-			GL11.glRotated(transform.rotation[2], 0, 0, 1);
-			GL11.glScaled(transform.scale[0], transform.scale[1], transform.scale[2]);
+			transform(model.displays.getOrDefault(place == Place.THIRD_PERSON && HandMirror.isMirrored() ? "thirdperson_lefthand" : place.display, NO_TRANSFORM), false);
 		}
+		draw(model, icons, original);
+		GL11.glPopMatrix();
+	}
+
+	/**
+	 * Draws a block around the origin.
+	 *
+	 * @param display  The name that the place has in the model file
+	 * @param isLeft   If the numbers of the model are for the other hand
+	 * @param original Draws the block in the old way
+	 * @return false if it has no new model
+	 */
+	public static boolean renderDisplayed(Block block, int damage, String display, boolean isLeft, Runnable original) {
+		ItemModel model = getModel(block, damage);
+		IIcon[] icons = model == null ? null : model.getIcons();
+		if (icons == null) {
+			return false;
+		}
+		GL11.glPushMatrix();
+		DisplayTransform transform = model.displays.getOrDefault(display, NO_TRANSFORM);
+		if (display.equals("on_shelf")) {
+			//They stand in the middle
+			GL11.glTranslated(0, -model.shelfCenter, 0);
+		}
+		transform(transform, isLeft);
+		draw(model, icons, original);
+		GL11.glPopMatrix();
+		return true;
+	}
+
+	private static void transform(DisplayTransform transform, boolean isLeft) {
+		int side = isLeft ? -1 : 1;
+		GL11.glTranslated(side * transform.translation[0] / 16, transform.translation[1] / 16, transform.translation[2] / 16);
+		GL11.glRotated(transform.rotation[0], 1, 0, 0);
+		GL11.glRotated(side * transform.rotation[1], 0, 1, 0);
+		GL11.glRotated(side * transform.rotation[2], 0, 0, 1);
+		GL11.glScaled(transform.scale[0], transform.scale[1], transform.scale[2]);
+	}
+
+	private static void draw(ItemModel model, IIcon[] icons, Runnable original) {
 		if (model.model == null) {
 			//The old model looks to another side
 			GL11.glRotatef(-90, 0, 1, 0);
@@ -216,7 +254,6 @@ public final class ModernItemModels {
 				}
 			});
 		}
-		GL11.glPopMatrix();
 	}
 
 	private static ItemModel getModel(Block block, int damage) {
@@ -339,6 +376,7 @@ public final class ModernItemModels {
 		private final List<ItemQuad> quads = new ArrayList<>();
 		private final String[] textures;
 		private final double floor;
+		private final double shelfCenter;
 		private final DisplayTransform transform;
 		private final Map<String, DisplayTransform> displays;
 
@@ -353,7 +391,9 @@ public final class ModernItemModels {
 				}
 				quads.sort(Comparator.comparingDouble(quad -> quad.depth));
 			}
-			floor = calculateFloor(displays.getOrDefault("ground", NO_TRANSFORM));
+			floor = getLowest(displays.getOrDefault("ground", NO_TRANSFORM));
+			DisplayTransform shelf = displays.getOrDefault("on_shelf", NO_TRANSFORM);
+			shelfCenter = (getLowest(shelf) + getHighest(shelf)) / 2;
 		}
 
 		/**
@@ -378,15 +418,17 @@ public final class ModernItemModels {
 			return floor;
 		}
 
-		private double calculateFloor(DisplayTransform ground) {
-			double lowest = model == null ? -8 * ground.scale[1] : Double.MAX_VALUE;
-			for (ItemQuad quad : quads) {
-				for (int i = 0; i < 4; i++) {
-					double[] position = ItemQuad.rotate((quad.quad.getX(i) - 8) * ground.scale[0], (quad.quad.getY(i) - 8) * ground.scale[1], (quad.quad.getZ(i) - 8) * ground.scale[2], ground);
-					lowest = Math.min(lowest, position[1]);
-				}
-			}
-			return (lowest + ground.translation[1]) / 16;
+		private double getLowest(DisplayTransform transform) {
+			return getHeights(transform).min().orElse(-8 * transform.scale[1] + transform.translation[1]) / 16;
+		}
+
+		private double getHighest(DisplayTransform transform) {
+			return getHeights(transform).max().orElse((CHEST_HEIGHT - 8) * transform.scale[1] + transform.translation[1]) / 16;
+		}
+
+		private DoubleStream getHeights(DisplayTransform transform) {
+			return quads.stream().flatMapToDouble(quad -> IntStream.range(0, 4).mapToDouble(i -> ItemQuad.rotate((quad.quad.getX(i) - 8) * transform.scale[0], (quad.quad.getY(i) - 8) * transform.scale[1],
+					(quad.quad.getZ(i) - 8) * transform.scale[2], transform)[1] + transform.translation[1]));
 		}
 	}
 

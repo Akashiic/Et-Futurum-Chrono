@@ -43,8 +43,7 @@ public class DolphinRenderer extends AnimatedMobRenderer<EntityDolphin> {
 		} else {
 			GL11.glTranslatef(0, 1 + tilt * 0.8F, -1 + tilt * 0.2F);
 		}
-		GL11.glTranslatef(0, ITEM_SIZE / 4, 0);
-		ItemDisplayRenderer.render(stack, ITEM_SIZE, BLOCK_SIZE);
+		ItemDisplayRenderer.render(stack, ItemDisplayRenderer.GROUND, 1, ITEM_SIZE, BLOCK_SIZE);
 		GL11.glPopMatrix();
 	}
 }

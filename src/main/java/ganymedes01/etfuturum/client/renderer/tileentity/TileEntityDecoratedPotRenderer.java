@@ -4,21 +4,18 @@ import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.blocks.BlockDecoratedPot;
 import ganymedes01.etfuturum.client.model.quad.FurnitureModels;
 import ganymedes01.etfuturum.client.renderer.block.BlockQuadModelRenderer;
-import ganymedes01.etfuturum.client.renderer.item.HandTransforms;
-import ganymedes01.etfuturum.client.renderer.item.ItemLight;
 import ganymedes01.etfuturum.tileentities.TileEntityDecoratedPot;
 import net.minecraft.client.renderer.texture.TextureMap;
 import net.minecraft.client.renderer.tileentity.TileEntitySpecialRenderer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.MathHelper;
-import net.minecraftforge.client.IItemRenderer;
 import org.lwjgl.opengl.GL11;
 
 /**
  * Renders the pot in the world and as an item.
  */
-public class TileEntityDecoratedPotRenderer extends TileEntitySpecialRenderer implements IItemRenderer {
+public class TileEntityDecoratedPotRenderer extends TileEntitySpecialRenderer {
 
 	private static final int BASE_ICON = 1;
 	private static final float TILT = 1 / 64.0F;
@@ -58,30 +55,11 @@ public class TileEntityDecoratedPotRenderer extends TileEntitySpecialRenderer im
 		BlockQuadModelRenderer.drawModel(FurnitureModels.DECORATED_POT_SIDES, side -> block.getPatternIcon(sherds[side]));
 	}
 
-	@Override
-	public boolean handleRenderType(ItemStack stack, ItemRenderType type) {
-		return type != ItemRenderType.FIRST_PERSON_MAP;
-	}
-
-	@Override
-	public boolean shouldUseRenderHelper(ItemRenderType type, ItemStack stack, ItemRendererHelper helper) {
-		return type != ItemRenderType.INVENTORY;
-	}
-
-	@Override
-	public void renderItem(ItemRenderType type, ItemStack stack, Object... data) {
-		GL11.glPushMatrix();
-		if (type == ItemRenderType.ENTITY) {
-			GL11.glTranslatef(-0.5F, -0.5F, -0.5F);
-		} else if (type == ItemRenderType.INVENTORY) {
-			ItemLight.FRONT.moveLights();
-			HandTransforms.startSlot(30, 45, 0, 0, 0, 0, 0.6F);
-		}
+	/**
+	 * In the space of a block, from 0 to 1.
+	 */
+	public void renderItem(ItemStack stack) {
+		bindTexture(TextureMap.locationBlocksTexture);
 		render(TileEntityDecoratedPot.readSherds(stack.getTagCompound()));
-		GL11.glPopMatrix();
-		if (type == ItemRenderType.INVENTORY) {
-			HandTransforms.endSlot();
-			ItemLight.BLOCK.moveLights();
-		}
 	}
 }

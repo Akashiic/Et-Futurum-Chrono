@@ -83,6 +83,7 @@ import ganymedes01.etfuturum.entities.EntityTippedArrow;
 import ganymedes01.etfuturum.entities.EntityTippedArrowSkeleton;
 import ganymedes01.etfuturum.entities.EntityWanderingTrader;
 import ganymedes01.etfuturum.entities.EntityZombieVillager;
+import ganymedes01.etfuturum.entities.ItemFrames;
 import ganymedes01.etfuturum.entities.LavaSpawner;
 import ganymedes01.etfuturum.entities.WaterSpawner;
 import ganymedes01.etfuturum.entities.ZombieDrowning;
@@ -133,6 +134,7 @@ import net.minecraft.enchantment.Enchantment;
 import net.minecraft.enchantment.EnchantmentHelper;
 
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityHanging;
 import net.minecraft.entity.EntityLeashKnot;
 import net.minecraft.entity.EntityList;
 import net.minecraft.entity.EntityLiving;
@@ -441,7 +443,7 @@ public class ServerEventHandler {
 	public void onAttackEntityEvent(AttackEntityEvent event) { //Fires when a player presses the attack button on an entity
 		if (!event.target.worldObj.isRemote) {
 			// --- Left-click an item frame --- //
-			if (ConfigSounds.paintingItemFramePlacing && event.target instanceof EntityItemFrame itemframe) {
+			if (ConfigSounds.paintingItemFramePlacing && !ConfigFunctions.enableModernItemFrames && event.target instanceof EntityItemFrame itemframe) {
 				if (itemframe.getDisplayedItem() != null) {
 					event.target.playSound(getFrameSound(itemframe, "remove_item"), 1.0F, 1.0F);
 				} else {
@@ -455,7 +457,7 @@ public class ServerEventHandler {
 		}
 	}
 
-	private static String getFrameSound(EntityItemFrame frame, String sound) {
+	public static String getFrameSound(EntityItemFrame frame, String sound) {
 		return Reference.MCAssetVer + (frame instanceof EntityGlowItemFrame ? ":entity.glow_item_frame." : ":entity.item_frame.") + sound;
 	}
 
@@ -473,7 +475,17 @@ public class ServerEventHandler {
 	public void entityAdded(EntityJoinWorldEvent event) {
 		if (event.world.isRemote) return;
 
+		if (event.entity instanceof EntityItemFrame frame && ItemFrames.isVertical(frame) && !ConfigFunctions.enableModernItemFrames) {
+			frame.setDead(); // Clients can't draw it anymore
+			frame.onBroken(null);
+			event.setCanceled(true);
+			return;
+		}
+
 		String sound = "";
+		if (event.entity instanceof EntityHanging && event.entity.addedToChunk) {
+			return; // Loaded with its chunk, not placed
+		}
 		if (ConfigSounds.paintingItemFramePlacing && event.entity instanceof EntityItemFrame) {
 			sound = event.entity instanceof EntityGlowItemFrame ? "glow_item_frame" : "item_frame";
 		} else if (ConfigSounds.paintingItemFramePlacing && event.entity instanceof EntityPainting) {
@@ -930,6 +942,21 @@ public class ServerEventHandler {
 		if (ConfigFunctions.enableModernBlockPlacement && (event.placedBlock instanceof BlockTrapDoor || event.placedBlock instanceof BlockFenceGate)
 				&& event.world.isBlockIndirectlyGettingPowered(event.x, event.y, event.z)) {
 			event.world.setBlockMetadataWithNotify(event.x, event.y, event.z, event.world.getBlockMetadata(event.x, event.y, event.z) | OPEN, 2);
+		}
+	}
+
+	/**
+	 * What was replaced is already gone when the blocks themselves are told that they were placed.
+	 */
+	@SubscribeEvent
+	public void onPlaceBlockInWater(BlockEvent.PlaceEvent event) {
+		if (event.world.isRemote || event.blockSnapshot == null || event.blockSnapshot.getReplacedBlock().getMaterial() != Material.water) {
+			return;
+		}
+		if (event.placedBlock == ModBlocks.CONCRETE_POWDER.get() && ModBlocks.CONCRETE.isEnabled()) {
+			event.world.setBlock(event.x, event.y, event.z, ModBlocks.CONCRETE.get(), event.world.getBlockMetadata(event.x, event.y, event.z), 3);
+		} else if (event.placedBlock == ModBlocks.LIGHT.get()) {
+			CompatWater.removeWater(event.world, event.x, event.y, event.z);
 		}
 	}
 

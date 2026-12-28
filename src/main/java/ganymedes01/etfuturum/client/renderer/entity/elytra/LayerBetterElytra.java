@@ -54,6 +54,14 @@ public class LayerBetterElytra {
 		GL11.glPopAttrib();
 	}
 
+	/**
+	 * Futura 3D finds it by its name, to draw the wings on its models.
+	 */
+	@SuppressWarnings("unused")
+	public static void doRenderLayer(EntityLivingBase entity, float limbSwing, float limbSwingAmount, float partialTicks, float ageInTicks, float scale) {
+		render(entity, partialTicks);
+	}
+
 	private static ResourceLocation getTexture(EntityLivingBase entity) {
 		return entity instanceof AbstractClientPlayer player && player.func_152122_n()/*hasCape*/ && !player.getHideCape() ? player.getLocationCape() : TEXTURE_ELYTRA;
 	}

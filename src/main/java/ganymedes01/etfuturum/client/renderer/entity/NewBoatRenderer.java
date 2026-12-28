@@ -13,8 +13,6 @@ public class NewBoatRenderer extends Render {
 
 	private static final ResourceLocation DEFAULT_TEXTURE = new ResourceLocation("minecraft:textures/entity/boat/oak.png"); //If the resource location is null for some reason
 
-	private static final double LEASH_HEIGHT = 0.88D;
-	private static final double LEASH_FORWARD = 0.5D;
 	/** The newer versions turn it around an axis that is longer than one block. */
 	private static final float BUBBLE_ANGLE_SCALE = 1.4142135F;
 
@@ -42,7 +40,6 @@ public class NewBoatRenderer extends Render {
 //        }
 
 		(entity.isRaft() ? modelRaft : modelBoat).render(entity, partialTicks, 0.0F, -0.1F, 0.0F, 0.0F, 0.0625F);
-		GL11.glScalef(-1.0F, -1.0F, 1.0F);
 		this.renderExtraBoatContents(entity, partialTicks);
 
 //        if (this.renderOutlines)
@@ -55,10 +52,13 @@ public class NewBoatRenderer extends Render {
 		this.renderMultipass(entity, x, y, z, entityYaw, partialTicks);
 		Entity holder = entity.getLeash().getHolder();
 		if (holder != null) {
-			LeashRenderer.render(entity, holder, x, y, z, entity.height * LEASH_HEIGHT, entity.width * LEASH_FORWARD, partialTicks);
+			LeashRenderer.render(entity, holder, x, y, z, partialTicks);
 		}
 	}
 
+	/**
+	 * Renders everything that is in the boat, in the place and with the scale of its model.
+	 */
 	protected void renderExtraBoatContents(EntityNewBoat boat, float partialTicks) {
 
 	}
@@ -105,8 +105,6 @@ public class NewBoatRenderer extends Render {
 		if (!p_188300_1_.isRaft()) {
 			modelBoat.renderMultipass(p_188300_1_, p_188300_9_, 0.0F, -0.1F, 0.0F, 0.0F, 0.0625F);
 		}
-		GL11.glScalef(-1.0F, -1.0F, 1.0F);
-		this.renderExtraBoatContents(p_188300_1_, p_188300_9_);
 		GL11.glPopMatrix();
 	}
 }

@@ -5,6 +5,7 @@ import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 import ganymedes01.etfuturum.EtFuturum;
 import ganymedes01.etfuturum.advancement.OverworldAdvancement;
+import ganymedes01.etfuturum.combat.ExtraKnockback;
 import ganymedes01.etfuturum.elytra.IElytraPlayer;
 import ganymedes01.etfuturum.entities.EntityDrowned;
 import ganymedes01.etfuturum.entities.ai.EntityAISpearAttack;
@@ -366,8 +367,7 @@ public final class SpearCombat {
 		}
 		int level = living == null ? 0 : EnchantmentHelper.getKnockbackModifier(attacker, living);
 		if (level > 0) {
-			float yaw = (float) Math.toRadians(attacker.rotationYaw);
-			target.addVelocity(-MathHelper.sin(yaw) * level * KNOCKBACK_PER_LEVEL, 0.1D, MathHelper.cos(yaw) * level * KNOCKBACK_PER_LEVEL);
+			ExtraKnockback.push(attacker, target, level * KNOCKBACK_PER_LEVEL);
 		}
 		target.velocityChanged = true;
 	}

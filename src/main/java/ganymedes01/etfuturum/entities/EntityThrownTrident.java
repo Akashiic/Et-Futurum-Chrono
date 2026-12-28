@@ -4,6 +4,7 @@ import ganymedes01.etfuturum.ModEnchantments;
 import ganymedes01.etfuturum.ModItems;
 import ganymedes01.etfuturum.advancement.OverworldAdvancement;
 import ganymedes01.etfuturum.blocks.BlockLightningRod;
+import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
 import ganymedes01.etfuturum.core.utils.Utils;
 import ganymedes01.etfuturum.items.ItemTrident;
 import ganymedes01.etfuturum.lib.Reference;
@@ -129,7 +130,7 @@ public class EntityThrownTrident extends EntityArrow {
 			if (!worldObj.isRemote) {
 				onHitBlock(lastMotionX, lastMotionY, lastMotionZ);
 			}
-		} else if (isInWater()) {
+		} else if (isInWater() && !ConfigFunctions.enableModernEntityPhysics) {
 			//Water slows arrows down much more
 			motionX *= DRAG / WATER_DRAG;
 			motionY = (motionY + GRAVITY) * DRAG / WATER_DRAG - GRAVITY;

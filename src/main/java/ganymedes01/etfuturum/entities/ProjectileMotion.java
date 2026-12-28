@@ -1,9 +1,19 @@
 package ganymedes01.etfuturum.entities;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
 import ganymedes01.etfuturum.ducks.IMovingPlayer;
+import ganymedes01.etfuturum.entities.FluidPhysics;
+import net.minecraft.block.BlockPortal;
+import net.minecraft.block.material.Material;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.item.EntityEnderPearl;
+import net.minecraft.entity.projectile.EntityEgg;
+import net.minecraft.util.MathHelper;
+import net.minecraft.util.MovingObjectPosition;
+import net.minecraft.util.Vec3;
+import net.minecraft.world.World;
 
 /**
  * Things that are thrown or shot start in the middle of the one who does it, and move with players.
@@ -12,6 +22,8 @@ public final class ProjectileMotion {
 
 	/** The numbers for the spread are between -1 and 1 now, and end at this distance from the middle once 1.7.10 has multiplied them by 0.0075. */
 	public static final double SPREAD = 0.0172275 / 0.0075;
+
+	private static final float HIT_MARGIN = 0.3F;
 
 	private ProjectileMotion() {
 	}
@@ -49,5 +61,67 @@ public final class ProjectileMotion {
 		projectile.motionX += player.etfuturum$getMovementX();
 		projectile.motionY += shooter.onGround ? 0 : player.etfuturum$getMovementY();
 		projectile.motionZ += player.etfuturum$getMovementZ();
+	}
+
+	/**
+	 * The game only checks that before something moves, so it would find out one tick later. Something new still flies like in air for a tick.
+	 */
+	public static boolean isInWater(Entity projectile) {
+		if (projectile.ticksExisted <= 1) {
+			return false;
+		}
+		return FluidPhysics.ownsWater() ? FluidPhysics.getDepth(projectile, Material.water) > 0 : projectile.isInWater();
+	}
+
+	/**
+	 * @return How far from an entity they hit it, first they have to be more exact
+	 */
+	public static float getMargin(Entity projectile, float margin) {
+		return isModern(projectile) ? MathHelper.clamp_float((projectile.ticksExisted - 2) / 20F, 0, margin) : margin;
+	}
+
+	/**
+	 * They fly through plants and other things that nothing stops at, except for portals.
+	 */
+	public static MovingObjectPosition findBlock(Entity projectile, World world, Vec3 start, Vec3 end, Operation<MovingObjectPosition> original) {
+		Vec3 firstStart = Vec3.createVectorHelper(start.xCoord, start.yCoord, start.zCoord);
+		Vec3 firstEnd = Vec3.createVectorHelper(end.xCoord, end.yCoord, end.zCoord);
+		MovingObjectPosition hit = original.call(world, start, end);
+		if (hit == null || !isModern(projectile) || world.getBlock(hit.blockX, hit.blockY, hit.blockZ) instanceof BlockPortal) {
+			return hit;
+		}
+		return world.func_147447_a/*rayTraceBlocks*/(firstStart, firstEnd, false, true, false);
+	}
+
+	/**
+	 * It hits where it touches something, and not where it was before. Pearls and eggs need the free place that is before it.
+	 */
+	public static void hit(Entity projectile, MovingObjectPosition hit, Runnable impact) {
+		if (!isModern(projectile) || projectile instanceof EntityEnderPearl || projectile instanceof EntityEgg || projectile instanceof EntityLlamaSpit) {
+			impact.run();
+			return;
+		}
+		double x = projectile.posX;
+		double y = projectile.posY;
+		double z = projectile.posZ;
+		Vec3 place = hit.hitVec;
+		if (hit.entityHit != null) {
+			float margin = getMargin(projectile, HIT_MARGIN);
+			MovingObjectPosition touched = hit.entityHit.boundingBox.expand(margin, margin, margin).calculateIntercept(Vec3.createVectorHelper(x, y, z),
+					Vec3.createVectorHelper(x + projectile.motionX, y + projectile.motionY, z + projectile.motionZ));
+			place = touched == null ? null : touched.hitVec;
+		}
+		if (place == null) {
+			impact.run();
+			return;
+		}
+		projectile.setPosition(place.xCoord, place.yCoord, place.zCoord);
+		impact.run();
+		if (projectile.isDead) {
+			//It still gets moved after that
+			projectile.setPosition(place.xCoord - projectile.motionX, place.yCoord - projectile.motionY, place.zCoord - projectile.motionZ);
+		} else {
+			projectile.setPosition(x, y, z);
+		}
 	}
 }

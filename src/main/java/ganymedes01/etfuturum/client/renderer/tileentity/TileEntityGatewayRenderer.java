@@ -21,21 +21,21 @@ public class TileEntityGatewayRenderer extends TileEntitySpecialRenderer {
 	private static final double TEXTURE_PART = 0.2D;
 	/** Milliseconds until the texture is at the same place again. */
 	private static final long TEXTURE_PERIOD = 100000L;
+	private static final double SPAWN_BEAM_HEIGHT = 255;
+	private static final double ENTRY_BEAM_HEIGHT = 50;
+	private static final double BEAM_RADIUS = 0.15D;
+	private static final double BEAM_GLOW_RADIUS = 0.175D;
 	private static final int FULL_BRIGHTNESS = 0xF000F0;
 
 	public void renderTileEntityAt(TileEntityGateway te, double x, double y, double z, float destroyStage) {
 		if (te.isSpawning() || te.isCoolingDown()) {
-			GL11.glDisable(GL11.GL_FOG);
-			GL11.glAlphaFunc(GL11.GL_GREATER, 0.1F);
-			this.bindTexture(END_GATEWAY_BEAM_TEXTURE);
-			float f = te.isSpawning() ? te.getSpawnPercent(destroyStage) : te.getCooldownPercent(destroyStage);
-			double d0 = te.isSpawning() ? 255.0D : 50.0D;
-			f = MathHelper.sin(f * (float) Math.PI);
-			int j = MathHelper.floor_double((double) f * d0);
-			float[] afloat = EntitySheep.fleeceColorTable[te.isSpawning() ? ConfigBlocksItems.endGatewaySpawnColor : ConfigBlocksItems.endGatewayEntryColor];
-			TileEntityNewBeaconRenderer.renderBeamSegment(x, y, z, destroyStage, f, (double) te.getWorldObj().getTotalWorldTime(), 0, j, afloat, 0.15D, 0.175D);
-			TileEntityNewBeaconRenderer.renderBeamSegment(x, y, z, destroyStage, f, (double) te.getWorldObj().getTotalWorldTime(), 0, -j, afloat, 0.15D, 0.175D);
-			GL11.glEnable(GL11.GL_FOG);
+			float scale = MathHelper.sin((te.isSpawning() ? te.getSpawnPercent(destroyStage) : te.getCooldownPercent(destroyStage)) * (float) Math.PI);
+			int height = MathHelper.floor_double(scale * (te.isSpawning() ? SPAWN_BEAM_HEIGHT : ENTRY_BEAM_HEIGHT));
+			if (height > 0) {
+				bindTexture(END_GATEWAY_BEAM_TEXTURE);
+				float[] color = EntitySheep.fleeceColorTable[te.isSpawning() ? ConfigBlocksItems.endGatewaySpawnColor : ConfigBlocksItems.endGatewayEntryColor];
+				BeaconBeamRenderer.render(x, y, z, BeaconBeamRenderer.getTime(te.getWorldObj(), destroyStage), -height, height * 2, scale, color, BEAM_RADIUS, BEAM_GLOW_RADIUS);
+			}
 		}
 
 		if (ShaderPacks.isInUse()) {

@@ -39,8 +39,15 @@ public final class BlockOutlineRenderer {
 			drawing.run();
 			GL11.glColor4f(HIGH_CONTRAST_RED, 1, HIGH_CONTRAST_BLUE, 1);
 		}
-		GL11.glLineWidth(Math.max(MIN_WIDTH, Minecraft.getMinecraft().displayWidth / REFERENCE_WIDTH * MIN_WIDTH));
+		GL11.glLineWidth(getLineWidth());
 		drawing.run();
+	}
+
+	/**
+	 * @return The width that lines in the world have, which depends on the size of the window
+	 */
+	public static float getLineWidth() {
+		return Math.max(MIN_WIDTH, Minecraft.getMinecraft().displayWidth / REFERENCE_WIDTH * MIN_WIDTH);
 	}
 
 	/**

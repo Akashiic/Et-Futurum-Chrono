@@ -8,6 +8,8 @@ import net.minecraft.enchantment.Enchantment;
 import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.enchantment.EnchantmentProtection;
 import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.monster.EntityZombie;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemArmor;
 import net.minecraft.item.ItemStack;
@@ -25,6 +27,7 @@ public final class ModernArmor {
 
 	/** Armor of other mods that protects more than this keeps the rules it was made for */
 	private static final int MAX_ARMOR = 20;
+	private static final int ZOMBIE_ARMOR = 2;
 	private static final float ARMOR_DIVIDER = 25;
 	private static final float BASE_TOUGHNESS = 2;
 	private static final float MIN_ARMOR_RATIO = 0.2F;
@@ -33,6 +36,9 @@ public final class ModernArmor {
 	private static final int MAX_PROTECTION = 20;
 	/** The random numbers of 1.7.10 take this part of the value of an enchantment in the middle */
 	private static final float OLD_PROTECTION_AVERAGE = 0.75F;
+
+	/** Goes through armor and its enchantments, but not through resistance */
+	public static final String SONIC_BOOM = "sonic_boom";
 
 	private static final int PROTECTION = 0;
 	private static final int FIRE_PROTECTION = 1;
@@ -65,11 +71,28 @@ public final class ModernArmor {
 		if (source.isUnblockable() || damage <= 0) {
 			return damage;
 		}
-		int armor = entity.getTotalArmorValue();
+		int armor = getArmor(entity);
 		float toughness = BASE_TOUGHNESS + ArmorRules.getToughness(entity) / 4F;
 		float part = MathHelper.clamp_float(armor - damage / toughness, armor * MIN_ARMOR_RATIO, MAX_ARMOR) / ARMOR_DIVIDER;
 		part = MathHelper.clamp_float(part - BREACH_EFFECT * getBreach(source), 0, 1);
 		return damage * (1 - part);
+	}
+
+	/**
+	 * Zombies of 1.7.10 cut off what is over the limit, but it still helps against strong hits.
+	 */
+	private static int getArmor(EntityLivingBase entity) {
+		int armor = entity.getTotalArmorValue();
+		if (entity instanceof EntityZombie && armor == MAX_ARMOR) {
+			int worn = ZOMBIE_ARMOR;
+			for (ItemStack stack : entity.getLastActiveItems()) {
+				if (stack != null && stack.getItem() instanceof ItemArmor piece) {
+					worn += piece.damageReduceAmount;
+				}
+			}
+			return Math.max(armor, worn);
+		}
+		return armor;
 	}
 
 	private static int getBreach(DamageSource source) {
@@ -81,13 +104,24 @@ public final class ModernArmor {
 	}
 
 	/**
+	 * @return How much falling things damage a helmet, those of mobs stay as they are
+	 */
+	public static int getHelmetLoss(EntityLivingBase entity, float damage) {
+		return entity instanceof EntityPlayer ? getArmorLoss(damage) : 0;
+	}
+
+	private static int getArmorLoss(float damage) {
+		return (int) Math.max(1, damage / DAMAGE_PER_DURABILITY);
+	}
+
+	/**
 	 * Every worn piece loses the same, also the ones that protect little.
 	 */
 	public static void damageArmor(EntityLivingBase entity, ItemStack[] armor, DamageSource source, float damage) {
 		if (source.isUnblockable() || damage <= 0) {
 			return;
 		}
-		int loss = (int) Math.max(1, damage / DAMAGE_PER_DURABILITY);
+		int loss = getArmorLoss(damage);
 		for (int slot = 0; slot < armor.length; slot++) {
 			ItemStack stack = armor[slot];
 			if (stack == null || !(stack.getItem() instanceof ItemArmor)) {
@@ -128,7 +162,7 @@ public final class ModernArmor {
 	}
 
 	private static int getProtectionPerLevel(int type, DamageSource source) {
-		if (source.canHarmInCreative()) {
+		if (source.canHarmInCreative() || SONIC_BOOM.equals(source.damageType)) {
 			return 0;
 		}
 		return switch (type) {

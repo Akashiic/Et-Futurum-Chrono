@@ -2,6 +2,7 @@ package ganymedes01.etfuturum.tileentities;
 
 import com.google.common.collect.Lists;
 import ganymedes01.etfuturum.EtFuturum;
+import ganymedes01.etfuturum.core.utils.BeaconBeam;
 import ganymedes01.etfuturum.recipes.ModRecipes;
 import net.minecraft.block.Block;
 import net.minecraft.entity.passive.EntitySheep;
@@ -15,6 +16,9 @@ import java.util.List;
 
 public class TileEntityNewBeacon extends TileEntityBeacon {
 
+	/** The newest version looks at 10 blocks in each tick, up to the surface */
+	private static final int UPDATE_TICKS = 5;
+
 	private final List<BeamSegment> segments = Lists.newArrayList();
 
 	@Override
@@ -26,7 +30,7 @@ public class TileEntityNewBeacon extends TileEntityBeacon {
 	public void updateEntity() {
 		super.updateEntity();
 
-		if (worldObj.isRemote && worldObj.getTotalWorldTime() % 80L == 0L)
+		if (worldObj.isRemote && worldObj.getTotalWorldTime() % UPDATE_TICKS == 0)
 			updateSegments();
 	}
 
@@ -38,8 +42,10 @@ public class TileEntityNewBeacon extends TileEntityBeacon {
 		TileEntityNewBeacon.BeamSegment beamsegment = new TileEntityNewBeacon.BeamSegment(EntitySheep.fleeceColorTable[0]);
 		segments.add(beamsegment);
 		boolean flag = true;
+		// The blocks above that are air
+		int top = worldObj.getChunkFromBlockCoords(x, z).getTopFilledSegment() + 16;
 
-		for (int i = y + 1; i < worldObj.getActualHeight(); i++) {
+		for (int i = y + 1; i < top; i++) {
 			Block iblockstate = worldObj.getBlock(x, i, z);
 			float[] colors = null;
 
@@ -63,7 +69,7 @@ public class TileEntityNewBeacon extends TileEntityBeacon {
 			}
 
 			if (colors == null) {
-				if (iblockstate.getLightOpacity() >= 15) {
+				if (!BeaconBeam.canPass(worldObj, x, i, z)) {
 					segments.clear();
 					break;
 				}

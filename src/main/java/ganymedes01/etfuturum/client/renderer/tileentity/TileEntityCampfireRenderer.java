@@ -28,8 +28,7 @@ public class TileEntityCampfireRenderer extends TileEntitySpecialRenderer {
 			GL11.glRotatef(180 - (tile.getBlockMetadata() + slot & 3) * 90, 0, 1, 0);
 			GL11.glRotatef(90, 1, 0, 0);
 			GL11.glTranslatef(-TileEntityCampfire.ITEM_OFFSET, -TileEntityCampfire.ITEM_OFFSET, 0);
-			GL11.glRotatef(180, 0, 1, 0);
-			ItemDisplayRenderer.render(stack, ITEM_SIZE, ITEM_SIZE / 2);
+			ItemDisplayRenderer.render(stack, ItemDisplayRenderer.FIXED, ITEM_SIZE, ITEM_SIZE, ITEM_SIZE / 2);
 			GL11.glPopMatrix();
 		}
 	}

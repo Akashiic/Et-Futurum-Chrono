@@ -35,6 +35,10 @@ public final class SweepAttackHandler {
 	/** Without the attack cooldown. This is how long a sword takes to recharge with it, and only a recharged one sweeps. */
 	private static final int RECHARGE_TIME = 11;
 	private static final double MAX_DISTANCE_SQ = 9;
+	/** How much of each block counts for the walked distance. */
+	private static final float WALK_STEP = 0.6F;
+	/** Who walks still sweeps, but not who runs or flies. */
+	private static final float MAX_SPEED = 2.5F;
 
 	private final Map<EntityPlayer, Attack> attacks = new WeakHashMap<>();
 
@@ -60,7 +64,7 @@ public final class SweepAttackHandler {
 	private static boolean canSweep(EntityPlayer player, Entity target) {
 		ItemStack held = player.getCurrentEquippedItem();
 		return held != null && held.getItem() instanceof ItemSword && player.onGround && !player.isSprinting() && !isCritical(player, target)
-				&& player.distanceWalkedModified - player.prevDistanceWalkedModified < player.getAIMoveSpeed();
+				&& (player.distanceWalkedModified - player.prevDistanceWalkedModified) / WALK_STEP < player.getAIMoveSpeed() * MAX_SPEED;
 	}
 
 	private static boolean isCritical(EntityPlayer player, Entity target) {

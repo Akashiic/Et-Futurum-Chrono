@@ -2,6 +2,7 @@ package ganymedes01.etfuturum.core.handlers;
 
 import com.google.common.collect.Lists;
 import cpw.mods.fml.client.FMLClientHandler;
+import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.InputEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
@@ -321,8 +322,20 @@ public class ClientEventHandler {
 			};
 			event.toolTip.addAll(1, Arrays.asList(lines));
 		}
+	}
+
+	/// After every other mod, since many of them add the name of the item too.
+	@SubscribeEvent(priority = EventPriority.LOWEST)
+	public void addItemName(ItemTooltipEvent event) {
 		if (ConfigFunctions.enableExtraF3HTooltips && event.showAdvancedItemTooltips) {
-			event.toolTip.add("\u00a78" + Item.itemRegistry.getNameForObject(event.itemStack.getItem()));
+			String name = Item.itemRegistry.getNameForObject(event.itemStack.getItem());
+			boolean known = false;
+			for (String line : event.toolTip) {
+				known |= line != null && EnumChatFormatting.getTextWithoutFormattingCodes(line).trim().equals(name);
+			}
+			if (!known) {
+				event.toolTip.add("\u00a78" + name);
+			}
 			if (event.itemStack.stackTagCompound != null && !event.itemStack.stackTagCompound.hasNoTags()) {
 				event.toolTip.add("\u00a78NBT: " + event.itemStack.stackTagCompound.func_150296_c/*getKeySet*/().size() + " Tag(s)");
 			}

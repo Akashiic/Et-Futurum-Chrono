@@ -319,6 +319,8 @@ public class CompatThaumcraft {
 		for (int i = 0; i < 8; i++) {
 			ThaumcraftApi.registerObjectTag(ModBlocks.DEEPSLATE_THAUMCRAFT_ORE.newItemStack(1, i), new AspectList(new ItemStack(ConfigBlocks.blockCustomOre, 1, i)));
 		}
+
+		ModernAspects.register();
 	}
 
 	public static void doRecipes() {

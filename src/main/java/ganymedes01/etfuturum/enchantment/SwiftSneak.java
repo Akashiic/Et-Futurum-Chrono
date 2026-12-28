@@ -36,6 +36,9 @@ public class SwiftSneak extends Enchantment {
 		return false;
 	}
 
+	/**
+	 * Books from the enchanting table never have it, only those that are found or bought.
+	 */
 	@Override
 	public boolean isAllowedOnBooks() {
 		return false;

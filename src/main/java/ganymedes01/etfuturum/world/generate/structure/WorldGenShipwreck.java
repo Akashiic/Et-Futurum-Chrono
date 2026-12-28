@@ -9,6 +9,7 @@ import ganymedes01.etfuturum.world.map.ExplorationMaps;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockDoor;
 import net.minecraft.block.BlockTrapDoor;
+import net.minecraft.block.material.Material;
 import net.minecraft.inventory.IInventory;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.world.World;
@@ -52,16 +53,39 @@ public class WorldGenShipwreck extends WorldGenerator {
         ShipwreckStructure structure = structures.get(rand.nextInt(structures.size()));
         ForgeDirection dir = ForgeDirection.getOrientation(rand.nextInt(4) + 2);
 
-        // Water does not block movement, so this skips it and returns the seabed surface + 1
-        int seafloor = world.getTopSolidOrLiquidBlock(x, z);
+        // The ship stays inside of the four chunks around the place, so that it does not generate more of them
+        BlockPos size = structure.getSize(dir);
+        x = Math.min(x, (x - 8 & ~15) + 32 - size.getX());
+        z = Math.min(z, (z - 8 & ~15) + 32 - size.getZ());
 
-        // seafloor is the surface + 1, so -2 sinks the bottom layer of the ship 1 block into the seabed
-        int placeY = seafloor - 2;
+        // The mean height of the seabed below the whole ship, like in newer versions
+        int sum = 0;
+        for (int i = 0; i < size.getX(); i++) {
+            for (int k = 0; k < size.getZ(); k++) {
+                sum += getSeafloor(world, x + i, z + k);
+            }
+        }
+        int placeY = sum / (size.getX() * size.getZ());
         // Ensure we're not clipping into bedrock
         if (placeY < 5) return false;
 
         structure.placeStructure(world, rand, x, placeY, z, dir);
         return true;
+    }
+
+    /**
+     * @return The height above the highest block that is not water or ice
+     */
+    private static int getSeafloor(World world, int x, int z) {
+        int y = world.getTopSolidOrLiquidBlock(x, z);
+        while (y > 1 && isWaterOrIce(world.getBlock(x, y - 1, z).getMaterial())) {
+            y--;
+        }
+        return y;
+    }
+
+    private static boolean isWaterOrIce(Material material) {
+        return material == Material.water || material == Material.ice || material == Material.packedIce;
     }
 
     private static class ShipwreckStructure extends NBTStructure {

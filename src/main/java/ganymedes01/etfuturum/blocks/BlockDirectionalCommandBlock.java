@@ -42,7 +42,6 @@ public class BlockDirectionalCommandBlock extends BlockCommandBlock implements I
 		this.chain = chain;
 		setBlockUnbreakable();
 		setResistance(6000000);
-		setStepSound(soundTypeMetal);
 		setBlockName(Utils.getUnlocalisedName(type + "_command_block"));
 		setBlockTextureName(type + "_command_block");
 		setCreativeTab(EtFuturum.creativeTabBlocks);

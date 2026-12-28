@@ -12,6 +12,7 @@ public class ItemMobHeadRenderer extends ItemDisplayRenderer {
 
 	private static final Display DRAGON_SLOT = new Display(30, 45, 0, -2, 2, 0, 0.6F);
 	private static final Display DRAGON_THIRD_PERSON = new Display(0, 180, 0, 0, -1, 2, 0.5F);
+	private static final Display DRAGON_SHELF = new Display(0, 0, 0, 0, 2, 0, 1.25F);
 	private static final int HELMET_SLOT = 4;
 	private static final float HELMET_SCALE = 1.9F;
 
@@ -31,6 +32,11 @@ public class ItemMobHeadRenderer extends ItemDisplayRenderer {
 	@Override
 	public boolean shouldUseRenderHelper(ItemRenderType type, ItemStack stack, ItemRendererHelper helper) {
 		return type == ItemRenderType.EQUIPPED || super.shouldUseRenderHelper(type, stack, helper);
+	}
+
+	@Override
+	protected Display getShelfDisplay() {
+		return isDragon ? DRAGON_SHELF : ItemSkullRenderer.SHELF;
 	}
 
 	@Override

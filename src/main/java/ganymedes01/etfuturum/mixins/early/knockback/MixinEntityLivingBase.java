@@ -8,54 +8,50 @@ import com.llamalad7.mixinextras.sugar.Share;
 import com.llamalad7.mixinextras.sugar.ref.LocalDoubleRef;
 import com.llamalad7.mixinextras.sugar.ref.LocalFloatRef;
 import ganymedes01.etfuturum.combat.ArmorRules;
-import ganymedes01.etfuturum.entities.EntityAbstractWindCharge;
+import ganymedes01.etfuturum.combat.ExtraKnockback;
+import ganymedes01.etfuturum.ducks.IKnockbackTarget;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
-import net.minecraft.entity.IProjectile;
-import net.minecraft.entity.item.EntityFireworkRocket;
-import net.minecraft.entity.projectile.EntityFireball;
-import net.minecraft.entity.projectile.EntityPotion;
 import net.minecraft.util.DamageSource;
 import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Constant;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyConstant;
+import org.spongepowered.asm.mixin.injection.Slice;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
  * Resistance makes knockback weaker instead of sometimes stopping it, and who is in the air is not thrown higher.
  */
 @Mixin(EntityLivingBase.class)
-public abstract class MixinEntityLivingBase extends Entity {
+public abstract class MixinEntityLivingBase extends Entity implements IKnockbackTarget {
 
 	@Unique
-	private static final double etfuturum$MIN_DISTANCE = 1.0E-5D;
+	private static final float etfuturum$NORMAL_POWER = 0.4F;
+
+	@Unique
+	private float etfuturum$knockbackPower = etfuturum$NORMAL_POWER;
 
 	private MixinEntityLivingBase(World world) {
 		super(world);
 	}
 
-	/**
-	 * Projectiles push the way they fly, wherever the shooter is, and potions, fireworks and wind charges away from where they burst.
-	 */
-	@WrapOperation(method = "attackEntityFrom", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/EntityLivingBase;knockBack(Lnet/minecraft/entity/Entity;FDD)V"))
-	private void pushAlongFlight(EntityLivingBase hurt, Entity attacker, float damage, double x, double z, Operation<Void> original, @Local(argsOnly = true) DamageSource source) {
-		Entity projectile = source.getSourceOfDamage();
-		if (projectile instanceof EntityPotion || projectile instanceof EntityFireworkRocket || projectile instanceof EntityAbstractWindCharge) {
-			x = projectile.posX - posX;
-			z = projectile.posZ - posZ;
-		} else if (projectile instanceof IProjectile || projectile instanceof EntityFireball) {
-			x = -projectile.motionX;
-			z = -projectile.motionZ;
+	@Shadow
+	public abstract void knockBack(Entity attacker, float damage, double x, double z);
+
+	@Override
+	public void etfuturum$knockBack(Entity attacker, float power, double x, double z) {
+		etfuturum$knockbackPower = power;
+		try {
+			knockBack(attacker, 0, x, z);
+		} finally {
+			etfuturum$knockbackPower = etfuturum$NORMAL_POWER;
 		}
-		while (x * x + z * z < etfuturum$MIN_DISTANCE) {
-			x = (rand.nextDouble() - rand.nextDouble()) * 0.01D;
-			z = (rand.nextDouble() - rand.nextDouble()) * 0.01D;
-		}
-		original.call(hurt, attacker, damage, x, z);
 	}
 
 	@Inject(method = "knockBack", at = @At("HEAD"))
@@ -72,7 +68,7 @@ public abstract class MixinEntityLivingBase extends Entity {
 
 	@ModifyConstant(method = "knockBack", constant = @Constant(floatValue = 0.4F))
 	private float useStrength(float power, @Share("strength") LocalFloatRef strength) {
-		return power * strength.get();
+		return etfuturum$knockbackPower * strength.get();
 	}
 
 	@Inject(method = "knockBack", at = @At("TAIL"))
@@ -80,5 +76,17 @@ public abstract class MixinEntityLivingBase extends Entity {
 		if (!onGround) {
 			motionY = oldMotionY.get();
 		}
+	}
+
+	@WrapOperation(method = "attackEntityFrom", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/EntityLivingBase;knockBack(Lnet/minecraft/entity/Entity;FDD)V"))
+	private void pushAwayFromProjectile(EntityLivingBase hurt, Entity attacker, float damage, double x, double z, Operation<Void> original, @Local(argsOnly = true) DamageSource source) {
+		double[] from = ExtraKnockback.getSource(hurt, source);
+		original.call(hurt, attacker, damage, from == null ? x : from[0], from == null ? z : from[1]);
+	}
+
+	@Inject(method = "attackEntityFrom", at = @At(value = "INVOKE", target = "Ljava/lang/Math;random()D"),
+			slice = @Slice(from = @At(value = "INVOKE", target = "Lnet/minecraft/entity/EntityLivingBase;knockBack(Lnet/minecraft/entity/Entity;FDD)V")))
+	private void pushWithoutAttacker(DamageSource source, float damage, CallbackInfoReturnable<Boolean> cir) {
+		ExtraKnockback.pushWithoutAttacker((EntityLivingBase) (Object) this, source, damage);
 	}
 }

@@ -67,7 +67,7 @@ public class BlockPowderSnow extends BlockQuadModel {
 	private static final QuadModel[] MODELS = createModels();
 
 	public BlockPowderSnow() {
-		super(Material.craftedSnow, "powder_snow", "powder_snow");
+		super(MaterialNotSolid.POWDER_SNOW, "powder_snow", "powder_snow");
 		setHardness(0.25F);
 		setLightOpacity(1);
 		setBlockSound(ModSounds.soundPowderSnow);

@@ -14,7 +14,6 @@ import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
-import ganymedes01.etfuturum.core.handlers.ModernToolUse;
 import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.world.IBlockAccess;
@@ -100,7 +99,7 @@ public class BlockLectern extends BlockQuadModel {
 		}
 		ItemStack stack = player.getHeldItem();
 		if (!TileEntityLectern.isBook(stack)) {
-			return ConfigFunctions.enableModernToolUse && ModernToolUse.isNoBlock(stack);
+			return ConfigFunctions.enableModernToolUse && stack != null;
 		}
 		if (!world.isRemote) {
 			ItemStack book = stack.copy();
