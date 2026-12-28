@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.entities.ai;
 
+import ganymedes01.etfuturum.entities.MobVisibility;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
 
@@ -26,7 +27,7 @@ public final class PlayerSearch {
 				continue;
 			}
 			double distance = mob.getDistanceSqToEntity(player);
-			double visibleRange = range * getVisibility(player);
+			double visibleRange = MobVisibility.getRange(mob, player, range);
 			if (distance < nearestDistance && distance < visibleRange * visibleRange && filter.test(player)) {
 				nearest = player;
 				nearestDistance = distance;
@@ -37,13 +38,5 @@ public final class PlayerSearch {
 
 	public static boolean isAttackable(EntityPlayer player) {
 		return player.isEntityAlive() && !player.capabilities.disableDamage;
-	}
-
-	private static double getVisibility(EntityPlayer player) {
-		double visibility = player.isSneaking() ? 0.8D : 1;
-		if (player.isInvisible()) {
-			visibility *= 0.7D * Math.max(0.1F, player.getArmorVisibility());
-		}
-		return visibility;
 	}
 }

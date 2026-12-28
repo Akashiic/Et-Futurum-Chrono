@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.entities.ai;
 
+import ganymedes01.etfuturum.entities.MobVisibility;
 import net.minecraft.command.IEntitySelector;
 import net.minecraft.entity.EntityCreature;
 import net.minecraft.entity.EntityLivingBase;
@@ -35,7 +36,8 @@ public class EntityAITargetAround extends EntityAITarget {
 		double nearest = range * range;
 		for (EntityLivingBase entity : (List<EntityLivingBase>) taskOwner.worldObj.selectEntitiesWithinAABB(type, taskOwner.boundingBox.expand(range, range, range), selector)) {
 			double distance = taskOwner.getDistanceSqToEntity(entity);
-			if (distance < nearest && isSuitableTarget(entity, false)) {
+			double visibleRange = MobVisibility.getRange(taskOwner, entity, range);
+			if (distance < nearest && distance < visibleRange * visibleRange && isSuitableTarget(entity, false)) {
 				nearest = distance;
 				target = entity;
 			}

@@ -457,6 +457,16 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("dismounting.MixinEntityLivingBase");
 		}
 
+		if (ConfigEntities.enableModernMobEquipment) {
+			mixins.add("mobequipment.MixinEntityLiving");
+		}
+
+		if (ConfigEntities.enableModernTargeting) {
+			mixins.add("targeting.MixinEntityAIAvoidEntity");
+			mixins.add("targeting.MixinEntityAIHurtByTarget");
+			mixins.add("targeting.MixinEntityAINearestAttackableTarget");
+		}
+
 		if (ConfigEntities.enableModernMeleeAttacks) {
 			mixins.add("melee.MixinEntityAIAttackOnCollide");
 		}
@@ -526,6 +536,7 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 
 		if (ConfigEntities.enableModernLooting) {
 			mixins.add("loot.MixinEntityLivingBase");
+			mixins.add(isCraftBukkit() ? "loot.MixinEntityLivingBase_ExperienceWithBukkit" : "loot.MixinEntityLivingBase_Experience");
 			mixins.add("loot.MixinLootingDrops");
 			mixins.add("loot.MixinEntityChicken");
 			mixins.add("loot.MixinEntitySpider");

@@ -118,7 +118,6 @@ public class EntityFox extends EntityAnimal {
         this.lookHelper = new EntityFox.FoxLookHelper();
         this.moveHelper = new EntityFox.FoxMoveHelper();
         this.setSize(0.6F, 0.7F);
-        this.setCanPickUpLoot(true);
         initTasks();
     }
 
@@ -218,7 +217,6 @@ public class EntityFox extends EntityAnimal {
         }
 
         if (!this.worldObj.isRemote
-                && this.canPickUpLoot()
                 && this.isEntityAlive()
                 && !this.dead
                 && this.worldObj.getGameRules().getGameRuleBooleanValue("mobGriefing")) {
@@ -423,6 +421,8 @@ public class EntityFox extends EntityAnimal {
     @Override
     public void readEntityFromNBT(NBTTagCompound tag) {
         super.readEntityFromNBT(tag);
+        // It has its own way to pick up things, with the other one it wears armor
+        this.setCanPickUpLoot(false);
         NBTTagList listTag = tag.getTagList("Trusted", Constants.NBT.TAG_STRING);
 
         this.dataWatcher.updateObject(OWNER, "");
@@ -524,7 +524,7 @@ public class EntityFox extends EntityAnimal {
             this.spit(this.getEquipmentInSlot(0));
             this.setCurrentItemOrArmor(0, itemStack.splitStack(1));
             this.equipmentDropChances[0] = 2.0F;
-            this.onItemPickup(item, itemStack.stackSize);
+            this.onItemPickup(item, 1);
             item.setDead();
             this.eatingTime = 0;
         }
