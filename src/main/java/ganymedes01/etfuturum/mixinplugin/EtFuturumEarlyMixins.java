@@ -307,6 +307,11 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("furnaces.MixinBlockFurnace");
 		}
 
+		if (ConfigFunctions.enableModernChests) {
+			mixins.add("chests.MixinBlockChest");
+			mixins.add("chests.MixinBlockEnderChest");
+		}
+
 		if (ConfigFunctions.enableModernHoppers) {
 			mixins.add("hoppers.MixinTileEntityHopper");
 			mixins.add("hoppers.MixinEntityMinecartHopper");

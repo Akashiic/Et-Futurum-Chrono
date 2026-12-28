@@ -4,14 +4,17 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Share;
 import com.llamalad7.mixinextras.sugar.ref.LocalBooleanRef;
+import ganymedes01.etfuturum.core.utils.ChestRules;
 import ganymedes01.etfuturum.core.utils.HopperRules;
 import ganymedes01.etfuturum.tileentities.ITimedHopper;
+import net.minecraft.block.BlockChest;
 import net.minecraft.inventory.IInventory;
 import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.IHopper;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.tileentity.TileEntityHopper;
 import net.minecraft.util.AxisAlignedBB;
+import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
@@ -96,5 +99,11 @@ public abstract class MixinTileEntityHopper extends TileEntity implements ITimed
 	private static AxisAlignedBB lookAroundMiddle(double minX, double minY, double minZ, double maxX, double maxY, double maxZ, Operation<AxisAlignedBB> original) {
 		double offset = HopperRules.isBlock(minX, minY, minZ) ? 0 : 0.5D;
 		return original.call(minX - offset, minY, minZ - offset, maxX - offset, maxY, maxZ - offset);
+	}
+
+	@WrapOperation(method = "func_145893_b", at = @At(value = "INVOKE", target = "Lnet/minecraft/block/BlockChest;func_149951_m(Lnet/minecraft/world/World;III)Lnet/minecraft/inventory/IInventory;"))
+	private static IInventory reachIntoClosedChest(BlockChest block, World world, int x, int y, int z, Operation<IInventory> original) {
+		IInventory inventory = original.call(block, world, x, y, z);
+		return inventory == null ? ChestRules.getInventoryOfClosed(block, world, x, y, z) : inventory;
 	}
 }
