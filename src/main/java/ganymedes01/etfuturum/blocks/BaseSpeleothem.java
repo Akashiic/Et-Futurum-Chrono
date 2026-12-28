@@ -7,6 +7,7 @@ import ganymedes01.etfuturum.compat.CompatWater;
 import ganymedes01.etfuturum.core.utils.Utils;
 import ganymedes01.etfuturum.entities.EntityFallingDripstone;
 import ganymedes01.etfuturum.lib.RenderIDs;
+import ganymedes01.etfuturum.shapes.PlantOffset;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.client.renderer.texture.IIconRegister;
@@ -65,6 +66,10 @@ public abstract class BaseSpeleothem extends Block {
 	 * @return The full name of the sound for a stalactite that hits the ground
 	 */
 	public abstract String getLandingSound();
+
+	public PlantOffset getOffset() {
+		return PlantOffset.SPELEOTHEM;
+	}
 
 	/**
 	 * Called for the topmost block of a stalactite.
@@ -299,7 +304,9 @@ public abstract class BaseSpeleothem extends Block {
 		int meta = access.getBlockMetadata(x, y, z);
 		boolean tip = getThickness(meta) == TIP;
 		float offset = (1.0F - WIDTHS[getThickness(meta)]) / 2.0F;
-		setBlockBounds(offset, tip && isHanging(meta) ? 0.3125F : 0.0F, offset, 1.0F - offset, tip && !isHanging(meta) ? 0.6875F : 1.0F, 1.0F - offset);
+		float offsetX = (float) getOffset().getX(x, z);
+		float offsetZ = (float) getOffset().getZ(x, z);
+		setBlockBounds(offset + offsetX, tip && isHanging(meta) ? 0.3125F : 0.0F, offset + offsetZ, 1.0F - offset + offsetX, tip && !isHanging(meta) ? 0.6875F : 1.0F, 1.0F - offset + offsetZ);
 	}
 
 	@Override

@@ -61,11 +61,6 @@ public class BlockLeafLitter extends BlockSmallPlant {
 	}
 
 	@Override
-	public double getMaxModelOffset() {
-		return 0;
-	}
-
-	@Override
 	@SideOnly(Side.CLIENT)
 	public int colorMultiplier(IBlockAccess world, int x, int y, int z) {
 		return DryFoliageColors.getColor(world, x, z);

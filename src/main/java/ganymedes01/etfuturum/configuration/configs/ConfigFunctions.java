@@ -162,6 +162,7 @@ public class ConfigFunctions extends ConfigBase {
 	public static boolean enableExtraBurnableBlocks;
 	public static boolean enableModernBlockProperties;
 	public static boolean enableModernItemProperties;
+	public static boolean enableModernBlockShapes;
 	public static boolean enableUpdatedHarvestLevels;
 	public static boolean dropVehiclesTogether;
 	public static boolean enableNewF3Behavior;
@@ -201,6 +202,7 @@ public class ConfigFunctions extends ConfigBase {
 	public static boolean enableGlowingOutline;
 	public static boolean useStoneHardnessForDeepslate;
 	public static boolean enableDoorRecipeBuffs;
+	public static boolean enableModernRecipes;
 	public static boolean inventoryBedModels;
 	public static boolean enableModernHeldItemPose;
 	public static boolean mobSpawnerEgging;
@@ -236,6 +238,7 @@ public class ConfigFunctions extends ConfigBase {
 		//changes
 		enableExtraBurnableBlocks = getBoolean("enableExtraBurnableBlocks", catChanges, true, "Fences, gates and dead bushes burn");
 		enableModernBlockProperties = getBoolean("enableModernBlockProperties", catChanges, true, "Vanilla blocks whose hardness, blast resistance or preferred tool has changed since 1.7.10, such as pistons, buttons and pressure plates, get the new values. Values that another mod has changed are kept.");
+		enableModernBlockShapes = getBoolean("enableModernBlockShapes", catChanges, true, "Anvils, hoppers, beds, cauldrons, plants, redstone, torches and other blocks have the outline, the clickable area and the collision box of the newest version, and plants are moved away from the center of their block the same way. Has to be the same on the server and the clients.");
 		enableModernItemProperties = getBoolean("enableModernItemProperties", catChanges, true, "Items burn as long as in the newest version, such as boats, wool, bows and buttons, and have the name color of their new rarity. Burn times that another mod has added are kept.");
 		enableUpdatedHarvestLevels = getBoolean("enableUpdatedHarvestLevels", catChanges, true, "Packed Ice, ladders and melons have preferred tools");
 		enableSilkTouchingMushrooms = getBoolean("enableSilkMushroom", catChanges, true, "Mushroom blocks can be silk-touched");
@@ -249,6 +252,7 @@ public class ConfigFunctions extends ConfigBase {
 		enableHayBaleFalls = getBoolean("enableHayBaleFalls", catChanges, true, "If true, fall damage on a hay bale will be reduced");
 		enableHoeMining = getBoolean("enableHoeMining", catChanges, true, "Allows blocks like hay bales, leaves etc to mine faster with hoes");
 		hayBaleReducePercent = getInt("hayBaleReducePercent", catChanges, 20, 0, 99, "If enableHayBaleFalls is true, what percent should we keep for the fall damage?");
+		enableModernRecipes = getBoolean("enableModernRecipes", catChanges, true, "Recipes of newer versions for what 1.7.10 already has: saddles, name tags, packed ice, stained glass panes from panes, any two mushrooms for stew, and wool and carpets of any colour can be dyed. Enchanted golden apples can't be crafted.");
 		enableDoorRecipeBuffs = getBoolean("enableDoorRecipeBuffs", catChanges, true, "Backports recipe buffs to doors (from 1 to 3)");
 		mobSpawnerEgging = getBoolean("mobSpawnerEgging", catChanges, true, "Click a mob spawner with a vanilla or EFR egg, and it'll change the mob inside. Doesn't support modded eggs.");
 		fireworkRecipeFixes = getBoolean("fireworkRecipeFixes", catChanges, true, "Fixes fireworks not being able to have an extra duration without a star, and they'll output 3 instead of 1. Note: This currently does NOT update NEI, it'll still show the old recipe outputs.");

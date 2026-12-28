@@ -120,8 +120,8 @@ public class BlastFurnaceRecipes {
 					String oreName = OreDictionary.getOreName(id);
 					// It should not be possible for this to be null, but better safe than sorry...
 					if (oreName == null) continue;
-					// Outputs Ingots.
-					if (oreName.startsWith("ingot")) {
+					// Outputs Ingots, not bricks.
+					if (oreName.startsWith("ingot") && !oreName.startsWith("ingotBrick")) {
 						return true;
 					}
 					// Outputs GregTechs Quarter-of-Ingot Nuggets.

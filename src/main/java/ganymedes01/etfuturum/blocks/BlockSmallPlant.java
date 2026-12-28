@@ -7,6 +7,7 @@ import ganymedes01.etfuturum.client.model.quad.PlantModels;
 import ganymedes01.etfuturum.client.model.quad.QuadModel;
 import ganymedes01.etfuturum.core.utils.Utils;
 import ganymedes01.etfuturum.lib.RenderIDs;
+import ganymedes01.etfuturum.shapes.PlantOffset;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockBush;
 import net.minecraft.block.material.Material;
@@ -26,12 +27,11 @@ import java.util.Random;
  */
 public class BlockSmallPlant extends BlockBush implements IShearable, IQuadModelBlock {
 
-	private static final double MAX_OFFSET = 0.25D;
-
 	private boolean needsShears;
 	private boolean ignoresSilkTouch;
 	private boolean growsOnDryGround;
 	private boolean hasItemTexture;
+	private PlantOffset offset = PlantOffset.NONE;
 
 	/**
 	 * @param replaceable If other blocks can be placed at the position of the plant, like tall grass
@@ -78,6 +78,11 @@ public class BlockSmallPlant extends BlockBush implements IShearable, IQuadModel
 	 */
 	public BlockSmallPlant setHasItemTexture() {
 		hasItemTexture = true;
+		return this;
+	}
+
+	public BlockSmallPlant setOffset(PlantOffset offset) {
+		this.offset = offset;
 		return this;
 	}
 
@@ -135,8 +140,8 @@ public class BlockSmallPlant extends BlockBush implements IShearable, IQuadModel
 	}
 
 	@Override
-	public double getMaxModelOffset() {
-		return MAX_OFFSET;
+	public PlantOffset getModelOffset() {
+		return offset;
 	}
 
 	/**

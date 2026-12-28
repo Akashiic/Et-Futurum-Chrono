@@ -56,7 +56,8 @@ public class CompostingRegistry {
 				ModItems.PITCHER_POD.newItemStack(),
 				ModBlocks.KELP.newItemStack(),
 				ModItems.DRIED_KELP.newItemStack(),
-				ModBlocks.SEAGRASS.newItemStack()
+				ModBlocks.SEAGRASS.newItemStack(),
+				ModItems.GLOW_BERRIES_ITEM.newItemStack()
 		), 30);
 
 		remove(ModBlocks.AZALEA.newItemStack(1, OreDictionary.WILDCARD_VALUE));
@@ -68,7 +69,7 @@ public class CompostingRegistry {
 				new ItemStack(Items.reeds),
 				new ItemStack(Blocks.double_plant, 1, 2),
 				new ItemStack(Blocks.vine),
-				ModBlocks.NETHER_ROOTS.newItemStack(1, OreDictionary.WILDCARD_VALUE),
+				ModBlocks.GLOW_LICHEN.newItemStack(),
 				ModBlocks.NETHER_SPROUTS.newItemStack(1, OreDictionary.WILDCARD_VALUE),
 				ModBlocks.TWISTING_VINES.newItemStack(),
 				ModBlocks.WEEPING_VINES.newItemStack(),
@@ -102,6 +103,7 @@ public class CompostingRegistry {
 				ModBlocks.LILY_OF_THE_VALLEY.newItemStack(),
 				ModBlocks.WITHER_ROSE.newItemStack(),
 				ModBlocks.NETHER_FUNGUS.newItemStack(1, OreDictionary.WILDCARD_VALUE),
+				ModBlocks.NETHER_ROOTS.newItemStack(1, OreDictionary.WILDCARD_VALUE),
 				ModBlocks.SHROOMLIGHT.newItemStack(),
 				ModBlocks.AZALEA.newItemStack(1, 0),
 				ModBlocks.MOSS_BLOCK.newItemStack(),
@@ -125,6 +127,8 @@ public class CompostingRegistry {
 				ModBlocks.RED_MUSHROOM.newItemStack(1, OreDictionary.WILDCARD_VALUE),
 				ModBlocks.BROWN_MUSHROOM.newItemStack(1, OreDictionary.WILDCARD_VALUE),
 				ModBlocks.AZALEA.newItemStack(1, 1),
+				ModBlocks.NETHER_WART.newItemStack(1, OreDictionary.WILDCARD_VALUE),
+				ModBlocks.STRAW_BED.newItemStack(),
 				ModBlocks.TORCHFLOWER.newItemStack(),
 				ModBlocks.PITCHER_PLANT.newItemStack()
 		), 85);

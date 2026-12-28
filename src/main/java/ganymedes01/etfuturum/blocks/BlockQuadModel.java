@@ -44,6 +44,10 @@ public abstract class BlockQuadModel extends BaseBlock implements IQuadModelBloc
 		return getBoxes(world, x, y, z);
 	}
 
+	public final float[][] getOutlineBoxes(IBlockAccess world, int x, int y, int z) {
+		return getBoxes(world, x, y, z);
+	}
+
 	private void setBounds(float[] box) {
 		setBlockBounds(box[0] / 16, box[1] / 16, box[2] / 16, box[3] / 16, box[4] / 16, box[5] / 16);
 	}

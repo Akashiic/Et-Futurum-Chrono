@@ -297,6 +297,7 @@ import ganymedes01.etfuturum.core.utils.Utils;
 import ganymedes01.etfuturum.core.utils.WoodVariant;
 import ganymedes01.etfuturum.tileentities.TileEntityBarrel;
 import ganymedes01.etfuturum.tileentities.TileEntityWoodSign;
+import ganymedes01.etfuturum.shapes.PlantOffset;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.init.Blocks;
@@ -1179,13 +1180,13 @@ public enum ModBlocks {
 	TORCHFLOWER_CROP(ConfigBlocksItems.enableTorchflower, new BlockTorchflowerCrop(), null),
 	PITCHER_PLANT(ConfigBlocksItems.enablePitcherPlant, new BlockPitcherPlant()),
 	PITCHER_CROP(ConfigBlocksItems.enablePitcherPlant, new BlockPitcherCrop(), null),
-	RED_SHRUB(ConfigBlocksItems.enableRedShrub, new BlockSmallPlant("red_shrub", ModSounds.soundRedShrub, true, 12, 13)),
+	RED_SHRUB(ConfigBlocksItems.enableRedShrub, new BlockSmallPlant("red_shrub", ModSounds.soundRedShrub, true, 16, 13)),
 	SHELF_MUSHROOM(ConfigBlocksItems.enableShelfMushroom, new BlockShelfMushroom()),
 	SMALL_DRIPLEAF(ConfigBlocksItems.enableDripleaf, new BlockSmallDripleaf()),
 	BIG_DRIPLEAF(ConfigBlocksItems.enableDripleaf, new BlockBigDripleaf()),
 	BIG_DRIPLEAF_STEM(ConfigBlocksItems.enableDripleaf, new BlockBigDripleafStem(), null),
 	SPORE_BLOSSOM(ConfigBlocksItems.enableSporeBlossom, new BlockSporeBlossom()),
-	HANGING_ROOTS(ConfigBlocksItems.enableHangingRoots, new BlockHangingPlant("hanging_roots", ModSounds.soundHangingRoots, true, 12, 10).setNeedsShearsOnly()),
+	HANGING_ROOTS(ConfigBlocksItems.enableHangingRoots, new BlockHangingPlant("hanging_roots", ModSounds.soundHangingRoots, true, 12, 10).setNeedsShearsOnly().setOffset(PlantOffset.HORIZONTAL)),
 	PALE_HANGING_MOSS(ConfigBlocksItems.enablePaleMoss, new BlockPaleHangingMoss()),
 	PALE_MOSS_CARPET(ConfigBlocksItems.enablePaleMoss, new BlockPaleMossCarpet()),
 	RESIN_CLUMP(ConfigBlocksItems.enableResin, new BlockResinClump(), ItemBlockGlowLichen.class),

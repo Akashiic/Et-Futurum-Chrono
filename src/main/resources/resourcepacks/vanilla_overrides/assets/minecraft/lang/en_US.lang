@@ -299,3 +299,7 @@ deathScreen.title.hardcore=Game Over!
 deathScreen.title=You Died!
 item.etfuturum.enchanted_golden_apple.name=Enchanted Golden Apple
 tile.crops.name=Wheat Crops
+tile.pumpkin.name=Carved Pumpkin
+item.skull.char.name=Player Head
+item.clay.name=Clay Ball
+tile.etfuturum.snow_block.name=Snow Block

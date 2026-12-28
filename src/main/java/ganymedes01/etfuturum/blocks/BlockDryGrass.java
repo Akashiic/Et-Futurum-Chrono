@@ -4,6 +4,7 @@ import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.lib.Reference;
+import ganymedes01.etfuturum.shapes.PlantOffset;
 import net.minecraft.block.Block;
 import net.minecraft.world.World;
 
@@ -23,6 +24,7 @@ public class BlockDryGrass extends BlockSpreadingPlant {
 		this.tall = tall;
 		setGrowsOnDryGround();
 		setNeedsShears();
+		setOffset(PlantOffset.GRASS);
 	}
 
 	@Override

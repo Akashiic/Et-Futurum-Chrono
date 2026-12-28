@@ -9,6 +9,7 @@ import ganymedes01.etfuturum.client.particle.CustomParticles;
 import ganymedes01.etfuturum.client.sound.ModSounds;
 import ganymedes01.etfuturum.lib.Reference;
 import ganymedes01.etfuturum.lib.RenderIDs;
+import ganymedes01.etfuturum.shapes.PlantOffset;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.client.renderer.texture.IIconRegister;
@@ -42,6 +43,11 @@ public class BlockIcicle extends BaseSpeleothem implements IQuadModelBlock {
 		super(Material.packedIce, "icicle", ModSounds.soundIcicle);
 		this.setHardness(0.5F);
 		this.setHarvestLevel("pickaxe", 0);
+	}
+
+	@Override
+	public PlantOffset getOffset() {
+		return PlantOffset.NONE;
 	}
 
 	@Override

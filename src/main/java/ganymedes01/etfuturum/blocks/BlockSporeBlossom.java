@@ -63,11 +63,6 @@ public class BlockSporeBlossom extends BlockHangingPlant {
 	}
 
 	@Override
-	public double getMaxModelOffset() {
-		return 0;
-	}
-
-	@Override
 	@SideOnly(Side.CLIENT)
 	public IIcon getModelIcon(int icon, int meta) {
 		return icon == 1 ? baseIcon : blockIcon;
