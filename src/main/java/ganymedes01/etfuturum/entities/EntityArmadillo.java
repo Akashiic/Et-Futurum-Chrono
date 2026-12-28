@@ -239,12 +239,14 @@ public class EntityArmadillo extends EntityAnimal implements IHeadTurnLimit {
 
 	@Override
 	public boolean attackEntityFrom(DamageSource source, float amount) {
-		return super.attackEntityFrom(source, isScared() ? Math.max(0, (amount - 1) / 2) : amount);
+		boolean isHurt = super.attackEntityFrom(source, isScared() ? Math.max(0, (amount - 1) / 2) : amount);
+		if (isHurt) {
+			reactTo(source);
+		}
+		return isHurt;
 	}
 
-	@Override
-	protected void damageEntity(DamageSource source, float amount) {
-		super.damageEntity(source, amount);
+	private void reactTo(DamageSource source) {
 		if (worldObj.isRemote || getHealth() <= 0) {
 			return;
 		}
