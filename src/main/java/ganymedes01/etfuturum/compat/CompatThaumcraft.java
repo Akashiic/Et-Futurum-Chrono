@@ -217,6 +217,7 @@ public class CompatThaumcraft {
 
 		ThaumcraftApi.registerObjectTag(ModBlocks.BROWN_MUSHROOM.newItemStack(), new AspectList(new ItemStack(Blocks.brown_mushroom)));
 		ThaumcraftApi.registerObjectTag(ModBlocks.RED_MUSHROOM.newItemStack(), new AspectList(new ItemStack(Blocks.red_mushroom)));
+		ThaumcraftApi.registerObjectTag(ModBlocks.MUSHROOM_STEM.newItemStack(), new AspectList(new ItemStack(Blocks.brown_mushroom)));
 
 		ThaumcraftApi.registerObjectTag(ModBlocks.RED_SANDSTONE.newItemStack(1, 0), new AspectList(new ItemStack(Blocks.sandstone)));
 		ThaumcraftApi.registerObjectTag(ModBlocks.RED_SANDSTONE.newItemStack(1, 1), new AspectList(new ItemStack(Blocks.sandstone,1,1)) );

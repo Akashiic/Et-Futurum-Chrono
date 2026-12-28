@@ -96,7 +96,8 @@ final class RandomPlaces {
 	}
 
 	private static boolean isStable(World world, int x, int y, int z) {
-		return world.getBlock(x, y - 1, z).isOpaqueCube();
+		Block ground = world.getBlock(x, y - 1, z);
+		return ground.isOpaqueCube() && ground.getMaterial() != Material.leaves; //Leaves are opaque on servers only
 	}
 
 	private static boolean isDangerous(World world, int x, int y, int z) {

@@ -1,0 +1,715 @@
+# The blocks and items that shader packs know by the IDs of Minecraft 26.4.1 and that have another ID here. Read by ShaderNames. Those with the same name are not in it.
+# <new ID> = <ID of etfuturum> ...: with /damage only the metadata that drop an item with this damage, with :metadata only these. Nothing: it is another block here.
+# <new ID>:<property>=<value> = ...: for the blocks in this state.
+acacia_button = button_acacia
+acacia_door = door_acacia
+acacia_fence = fence_acacia
+acacia_fence_gate = fence_gate_acacia
+acacia_pressure_plate = pressure_plate_acacia
+acacia_sign = sign_acacia
+acacia_trapdoor = trapdoor_acacia
+acacia_wall_sign = wall_sign_acacia
+acacia_wood = bark2/0
+amethyst_cluster = amethyst_cluster_2/6
+andesite = stone/5
+andesite_slab = stone_slab_2/4 double_stone_slab_2/4
+andesite_wall = stone_wall_2/2
+angler_pottery_sherd = pottery_sherd
+anvil = anvil/0
+archer_pottery_sherd = pottery_sherd/1
+armor_stand = wooden_armorstand
+arms_up_pottery_sherd = pottery_sherd/2
+azalea = azalea/0
+azalea_leaves = azalea_leaves/0
+bamboo_block = bamboo_block/0
+bamboo_fence = wood_fence/4
+bamboo_mosaic_slab = bamboo_mosaic_slab double_bamboo_mosaic_slab
+bamboo_planks = wood_planks/4
+bamboo_slab = wood_slab/4 double_wood_slab/4
+basalt = basalt/0
+birch_button = button_birch
+birch_door = door_birch
+birch_fence = fence_birch
+birch_fence_gate = fence_gate_birch
+birch_pressure_plate = pressure_plate_birch
+birch_sign = sign_birch
+birch_trapdoor = trapdoor_birch
+birch_wall_sign = wall_sign_birch
+birch_wood = bark/2
+black_bundle = bundle/16
+black_candle:lit=false = black_candle:0,1,2,3
+black_candle:lit=true = black_candle:4,5,6,7
+black_candle_cake = dyed_candle_cake_2:14,15
+black_candle_cake:lit=false = dyed_candle_cake_2:14
+black_candle_cake:lit=true = dyed_candle_cake_2:15
+black_concrete = concrete/15
+black_concrete_powder = concrete_powder/15
+black_concrete_slab = concrete_slab_2/7 double_concrete_slab_2/7
+black_dye = dye/3
+black_wool_slab = wool_slab_2/7 double_wool_slab_2/7
+blackstone = blackstone/0
+blackstone_slab = blackstone_slab/0 double_blackstone_slab/0
+blackstone_wall = blackstone_wall/0
+blade_pottery_sherd = pottery_sherd/3
+blast_furnace = blast_furnace lit_blast_furnace
+blast_furnace:lit=false = blast_furnace
+blast_furnace:lit=true = lit_blast_furnace
+blue_bundle = bundle/12
+blue_candle:lit=false = blue_candle:0,1,2,3
+blue_candle:lit=true = blue_candle:4,5,6,7
+blue_candle_cake = dyed_candle_cake_2:6,7
+blue_candle_cake:lit=false = dyed_candle_cake_2:6
+blue_candle_cake:lit=true = dyed_candle_cake_2:7
+blue_concrete = concrete/11
+blue_concrete_powder = concrete_powder/11
+blue_concrete_slab = concrete_slab_2/3 double_concrete_slab_2/3
+blue_dye = dye/1
+blue_wool_slab = wool_slab_2/3 double_wool_slab_2/3
+bone_block = bone
+bordure_indented_banner_pattern = banner_pattern/9
+brain_coral = coral/1
+brain_coral_block = coral_block/1
+brain_coral_wall_fan = brain_coral_fan
+brewer_pottery_sherd = pottery_sherd/4
+brick_wall = stone_wall/3
+brown_bundle = bundle/13
+brown_candle:lit=false = brown_candle:0,1,2,3
+brown_candle:lit=true = brown_candle:4,5,6,7
+brown_candle_cake = dyed_candle_cake_2:8,9
+brown_candle_cake:lit=false = dyed_candle_cake_2:8
+brown_candle_cake:lit=true = dyed_candle_cake_2:9
+brown_concrete = concrete/12
+brown_concrete_powder = concrete_powder/12
+brown_concrete_slab = concrete_slab_2/4 double_concrete_slab_2/4
+brown_dye = dye/2
+brown_mushroom =
+brown_mushroom_block = brown_mushroom
+brown_wool_slab = wool_slab_2/4 double_wool_slab_2/4
+bubble_coral = coral/2
+bubble_coral_block = coral_block/2
+bubble_coral_wall_fan = bubble_coral_fan
+burn_pottery_sherd = pottery_sherd/5
+calcite_slab = calcite_slab/0 double_calcite_slab/0
+calcite_wall = calcite_wall/0
+calibrated_sculk_sensor:sculk_sensor_phase=active = calibrated_sculk_sensor:1,5,9,13
+calibrated_sculk_sensor:sculk_sensor_phase=cooldown = calibrated_sculk_sensor:2,6,10,14
+calibrated_sculk_sensor:sculk_sensor_phase=inactive = calibrated_sculk_sensor:0,4,8,12
+campfire:lit=false = campfire:0,1,2,3
+campfire:lit=true = campfire:4,5,6,7
+candle:lit=false = candle:0,1,2,3
+candle:lit=true = candle:4,5,6,7
+candle_cake:lit=false = candle_cake:0
+candle_cake:lit=true = candle_cake:1
+cave_vines = cave_vine
+cave_vines:berries=false = cave_vine:0
+cave_vines:berries=true = cave_vine:1
+cave_vines_plant = cave_vine_plant
+cave_vines_plant:berries=false = cave_vine_plant:0
+cave_vines_plant:berries=true = cave_vine_plant:1
+cherry_fence = wood_fence/3
+cherry_leaves = leaves/1
+cherry_log = cherry_log/0
+cherry_planks = wood_planks/3
+cherry_sapling = sapling/1
+cherry_slab = wood_slab/3 double_wood_slab/3
+cherry_wood = cherry_log/1
+chipped_anvil = anvil/1
+chiseled_cinnabar = cinnabar/3
+chiseled_copper = chiseled_copper/0
+chiseled_deepslate = deepslate_bricks/4
+chiseled_nether_bricks = red_netherbrick/2
+chiseled_packed_ice = packed_ice_bricks/1
+chiseled_polished_blackstone = blackstone/4
+chiseled_red_sandstone = red_sandstone/1
+chiseled_resin_bricks = resin_bricks/1
+chiseled_sulfur = sulfur/3
+chiseled_tuff = tuff/3
+chiseled_tuff_bricks = tuff/4
+chorus_flower:age=0 = chorus_flower:0
+chorus_flower:age=1 = chorus_flower:1
+chorus_flower:age=2 = chorus_flower:2
+chorus_flower:age=3 = chorus_flower:3
+chorus_flower:age=4 = chorus_flower:4
+chorus_flower:age=5 = chorus_flower:5
+cinnabar = cinnabar/0
+cinnabar_brick_slab = cinnabar_slab/2 double_cinnabar_slab/2
+cinnabar_brick_wall = cinnabar_wall/2
+cinnabar_bricks = cinnabar/2
+cinnabar_slab = cinnabar_slab/0 double_cinnabar_slab/0
+cinnabar_wall = cinnabar_wall/0
+cobbled_deepslate_slab = deepslate_slab/0 double_deepslate_slab/0
+cobbled_deepslate_wall = deepslate_wall/0
+cooked_mutton = mutton_cooked
+cooked_rabbit = rabbit_cooked
+copper_block = copper_block/0
+copper_bulb = copper_bulb:0,4 powered_copper_bulb:0,4
+copper_bulb:lit=false = copper_bulb:0 powered_copper_bulb:0
+copper_bulb:lit=true = copper_bulb:4 powered_copper_bulb:4
+copper_grate = copper_grate/0
+copper_lantern:hanging=false = copper_lantern:0
+copper_lantern:hanging=true = copper_lantern:1
+copper_nautilus_armor = nautilus_armor
+copper_wall_torch = copper_torch
+cracked_deepslate_bricks = deepslate_bricks/1
+cracked_deepslate_tiles = deepslate_bricks/3
+cracked_nether_bricks = red_netherbrick/1
+cracked_polished_blackstone_bricks = blackstone/3
+creaking_heart:creaking_heart_state=awake = creaking_heart:2,6,10
+creaking_heart:creaking_heart_state=dormant = creaking_heart:1,5,9
+creaking_heart:creaking_heart_state=uprooted = creaking_heart:0,4,8
+creeper_banner_pattern = banner_pattern/1
+crimson_fence = wood_fence/0
+crimson_fungus = nether_fungus/0
+crimson_hyphae = crimson_stem/1
+crimson_nylium = nylium/0
+crimson_planks = wood_planks/0
+crimson_roots = nether_roots/0
+crimson_slab = wood_slab/0 double_wood_slab/0
+crimson_stem = crimson_stem/0
+cut_copper = copper_block/4
+cut_copper_slab = cut_copper_slab/0 double_cut_copper_slab/0
+cut_red_sandstone = red_sandstone/2
+cut_red_sandstone_slab = red_sandstone_slab/1 double_red_sandstone_slab/1
+cut_sandstone_slab = stone_slab/3 double_stone_slab/3
+cyan_bundle = bundle/10
+cyan_candle:lit=false = cyan_candle:0,1,2,3
+cyan_candle:lit=true = cyan_candle:4,5,6,7
+cyan_candle_cake = dyed_candle_cake_2:2,3
+cyan_candle_cake:lit=false = dyed_candle_cake_2:2
+cyan_candle_cake:lit=true = dyed_candle_cake_2:3
+cyan_concrete = concrete/9
+cyan_concrete_powder = concrete_powder/9
+cyan_concrete_slab = concrete_slab_2/1 double_concrete_slab_2/1
+cyan_wool_slab = wool_slab_2/1 double_wool_slab_2/1
+damaged_anvil = anvil/2
+danger_pottery_sherd = pottery_sherd/6
+dark_oak_button = button_dark_oak
+dark_oak_door = door_dark_oak
+dark_oak_fence = fence_dark_oak
+dark_oak_fence_gate = fence_gate_dark_oak
+dark_oak_pressure_plate = pressure_plate_dark_oak
+dark_oak_sign = sign_dark_oak
+dark_oak_trapdoor = trapdoor_dark_oak
+dark_oak_wall_sign = wall_sign_dark_oak
+dark_oak_wood = bark2/1
+dark_prismarine = prismarine_block/2
+dark_prismarine_slab = prismarine_slab/2 double_prismarine_slab/2
+dark_prismarine_stairs = prismarine_stairs_dark
+dead_brain_coral = dead_coral/1
+dead_brain_coral_block = dead_coral_block/1
+dead_brain_coral_wall_fan = dead_brain_coral_fan
+dead_bubble_coral = dead_coral/2
+dead_bubble_coral_block = dead_coral_block/2
+dead_bubble_coral_wall_fan = dead_bubble_coral_fan
+dead_fire_coral = dead_coral/3
+dead_fire_coral_block = dead_coral_block/3
+dead_fire_coral_wall_fan = dead_fire_coral_fan
+dead_horn_coral = dead_coral/4
+dead_horn_coral_block = dead_coral_block/4
+dead_horn_coral_wall_fan = dead_horn_coral_fan
+dead_tube_coral = dead_coral/0
+dead_tube_coral_block = dead_coral_block/0
+dead_tube_coral_wall_fan = dead_tube_coral_fan
+deepslate_brick_slab = deepslate_brick_slab/0 double_deepslate_brick_slab/0
+deepslate_brick_wall = deepslate_brick_wall/0
+deepslate_bricks = deepslate_bricks/0
+deepslate_redstone_ore = deepslate_redstone_ore deepslate_lit_redstone_ore
+deepslate_redstone_ore:lit=false = deepslate_redstone_ore
+deepslate_redstone_ore:lit=true = deepslate_lit_redstone_ore
+deepslate_tile_slab = deepslate_brick_slab/1 double_deepslate_brick_slab/1
+deepslate_tile_wall = deepslate_brick_wall/1
+deepslate_tiles = deepslate_bricks/2
+diamond_nautilus_armor = nautilus_armor/3
+diorite = stone/3
+diorite_slab = stone_slab_2/2 double_stone_slab_2/2
+diorite_wall = stone_wall_2/1
+dirt_path = grass_path
+double_stone_slab =
+enchanting_table = enchantment_table
+end_stone_brick_slab = end_brick_slab double_end_brick_slab
+end_stone_brick_stairs = end_brick_stairs
+end_stone_brick_wall = end_brick_wall
+end_stone_bricks = end_bricks
+explorer_pottery_sherd = pottery_sherd/7
+exposed_chiseled_copper = chiseled_copper/1
+exposed_copper = copper_block/1
+exposed_copper_bulb = copper_bulb:1,5 powered_copper_bulb:1,5
+exposed_copper_bulb:lit=false = copper_bulb:1 powered_copper_bulb:1
+exposed_copper_bulb:lit=true = copper_bulb:5 powered_copper_bulb:5
+exposed_copper_grate = copper_grate/1
+exposed_copper_lantern:hanging=false = exposed_copper_lantern:0
+exposed_copper_lantern:hanging=true = exposed_copper_lantern:1
+exposed_cut_copper = copper_block/5
+exposed_cut_copper_slab = cut_copper_slab/1 double_cut_copper_slab/1
+field_masoned_banner_pattern = banner_pattern/8
+fire_coral = coral/3
+fire_coral_block = coral_block/3
+fire_coral_wall_fan = fire_coral_fan
+flow_banner_pattern = banner_pattern/6
+flow_pottery_sherd = pottery_sherd/8
+flower_banner_pattern = banner_pattern
+flowering_azalea = azalea/1
+flowering_azalea_leaves = azalea_leaves/1
+friend_pottery_sherd = pottery_sherd/9
+globe_banner_pattern = banner_pattern/4
+glow_berries = glow_berries_item
+golden_nautilus_armor = nautilus_armor/2
+granite = stone/1
+granite_slab = stone_slab_2/0 double_stone_slab_2/0
+granite_wall = stone_wall_2/0
+gray_bundle = bundle/8
+gray_candle:lit=false = gray_candle:0,1,2,3
+gray_candle:lit=true = gray_candle:4,5,6,7
+gray_candle_cake = dyed_candle_cake:14,15
+gray_candle_cake:lit=false = dyed_candle_cake:14
+gray_candle_cake:lit=true = dyed_candle_cake:15
+gray_concrete = concrete/7
+gray_concrete_powder = concrete_powder/7
+gray_concrete_slab = concrete_slab/7 double_concrete_slab/7
+gray_wool_slab = wool_slab/7 double_wool_slab/7
+green_bundle = bundle/14
+green_candle:lit=false = green_candle:0,1,2,3
+green_candle:lit=true = green_candle:4,5,6,7
+green_candle_cake = dyed_candle_cake_2:10,11
+green_candle_cake:lit=false = dyed_candle_cake_2:10
+green_candle_cake:lit=true = dyed_candle_cake_2:11
+green_concrete = concrete/13
+green_concrete_powder = concrete_powder/13
+green_concrete_slab = concrete_slab_2/5 double_concrete_slab_2/5
+green_wool_slab = wool_slab_2/5 double_wool_slab_2/5
+guster_banner_pattern = banner_pattern/7
+guster_pottery_sherd = pottery_sherd/10
+heart_pottery_sherd = pottery_sherd/11
+heartbreak_pottery_sherd = pottery_sherd/12
+horn_coral = coral/4
+horn_coral_block = coral_block/4
+horn_coral_wall_fan = horn_coral_fan
+howl_pottery_sherd = pottery_sherd/13
+iron_chain = chain
+iron_nautilus_armor = nautilus_armor/1
+iron_nugget = nugget_iron
+jungle_button = button_jungle
+jungle_door = door_jungle
+jungle_fence = fence_jungle
+jungle_fence_gate = fence_gate_jungle
+jungle_pressure_plate = pressure_plate_jungle
+jungle_sign = sign_jungle
+jungle_trapdoor = trapdoor_jungle
+jungle_wall_sign = wall_sign_jungle
+jungle_wood = bark/3
+kelp_plant = kelp
+lantern:hanging=false = lantern:0
+lantern:hanging=true = lantern:1
+large_amethyst_bud = amethyst_cluster_2/0
+leaves =
+light_blue_bundle = bundle/4
+light_blue_candle:lit=false = light_blue_candle:0,1,2,3
+light_blue_candle:lit=true = light_blue_candle:4,5,6,7
+light_blue_candle_cake = dyed_candle_cake:6,7
+light_blue_candle_cake:lit=false = dyed_candle_cake:6
+light_blue_candle_cake:lit=true = dyed_candle_cake:7
+light_blue_concrete = concrete/3
+light_blue_concrete_powder = concrete_powder/3
+light_blue_concrete_slab = concrete_slab/3 double_concrete_slab/3
+light_blue_wool_slab = wool_slab/3 double_wool_slab/3
+light_gray_bundle = bundle/9
+light_gray_candle:lit=false = light_gray_candle:0,1,2,3
+light_gray_candle:lit=true = light_gray_candle:4,5,6,7
+light_gray_candle_cake = dyed_candle_cake_2:0,1
+light_gray_candle_cake:lit=false = dyed_candle_cake_2:0
+light_gray_candle_cake:lit=true = dyed_candle_cake_2:1
+light_gray_concrete = concrete/8
+light_gray_concrete_powder = concrete_powder/8
+light_gray_concrete_slab = concrete_slab_2/0 double_concrete_slab_2/0
+light_gray_wool_slab = wool_slab_2/0 double_wool_slab_2/0
+lime_bundle = bundle/6
+lime_candle:lit=false = lime_candle:0,1,2,3
+lime_candle:lit=true = lime_candle:4,5,6,7
+lime_candle_cake = dyed_candle_cake:10,11
+lime_candle_cake:lit=false = dyed_candle_cake:10
+lime_candle_cake:lit=true = dyed_candle_cake:11
+lime_concrete = concrete/5
+lime_concrete_powder = concrete_powder/5
+lime_concrete_slab = concrete_slab/5 double_concrete_slab/5
+lime_wool_slab = wool_slab/5 double_wool_slab/5
+magenta_bundle = bundle/3
+magenta_candle:lit=false = magenta_candle:0,1,2,3
+magenta_candle:lit=true = magenta_candle:4,5,6,7
+magenta_candle_cake = dyed_candle_cake:4,5
+magenta_candle_cake:lit=false = dyed_candle_cake:4
+magenta_candle_cake:lit=true = dyed_candle_cake:5
+magenta_concrete = concrete/2
+magenta_concrete_powder = concrete_powder/2
+magenta_concrete_slab = concrete_slab/2 double_concrete_slab/2
+magenta_wool_slab = wool_slab/2 double_wool_slab/2
+magma_block = magma
+mangrove_boat = mangrove_oak_boat
+mangrove_fence = wood_fence/2
+mangrove_leaves = leaves/0
+mangrove_log = mangrove_log/0
+mangrove_planks = wood_planks/2
+mangrove_propagule = sapling/0 hanging_propagule
+mangrove_slab = wood_slab/2 double_wood_slab/2
+mangrove_wood = mangrove_log/1
+medium_amethyst_bud = amethyst_cluster_1/6
+miner_pottery_sherd = pottery_sherd/14
+mojang_banner_pattern = banner_pattern/3
+mossy_cobblestone_slab = stone_slab/1 double_stone_slab/1
+mossy_stone_brick_slab = stone_slab/2 double_stone_slab/2
+mossy_stone_brick_wall = stone_wall/1
+mourner_pottery_sherd = pottery_sherd/15
+mud_brick_slab = mud_brick_slab double_mud_brick_slab
+mud_bricks = packed_mud/1
+music_disc_5 = five_record
+music_disc_bounce = bounce_record
+music_disc_creator = creator_record
+music_disc_creator_music_box = creator_music_box_record
+music_disc_flurry = flurry_record
+music_disc_lava_chicken = lava_chicken_record
+music_disc_otherside = otherside_record
+music_disc_pigstep = pigstep_record
+music_disc_precipice = precipice_record
+music_disc_relic = relic_record
+music_disc_tears = tears_record
+mutton = mutton_raw
+nether_wart =
+nether_wart_block = nether_wart/0
+netherite_nautilus_armor = nautilus_armor/4
+netherite_shovel = netherite_spade
+oak_wood = bark/0
+ochre_froglight = froglight/0
+orange_bundle = bundle/2
+orange_candle:lit=false = orange_candle:0,1,2,3
+orange_candle:lit=true = orange_candle:4,5,6,7
+orange_candle_cake = dyed_candle_cake:2,3
+orange_candle_cake:lit=false = dyed_candle_cake:2
+orange_candle_cake:lit=true = dyed_candle_cake:3
+orange_concrete = concrete/1
+orange_concrete_powder = concrete_powder/1
+orange_concrete_slab = concrete_slab/1 double_concrete_slab/1
+orange_poplar_leaves = poplar_leaves/0
+orange_wool_slab = wool_slab/1 double_wool_slab/1
+oxidized_chiseled_copper = chiseled_copper/3
+oxidized_copper = copper_block/3
+oxidized_copper_bulb = copper_bulb:3,7 powered_copper_bulb:3,7
+oxidized_copper_bulb:lit=false = copper_bulb:3 powered_copper_bulb:3
+oxidized_copper_bulb:lit=true = copper_bulb:7 powered_copper_bulb:7
+oxidized_copper_grate = copper_grate/3
+oxidized_copper_lantern:hanging=false = oxidized_copper_lantern:0
+oxidized_copper_lantern:hanging=true = oxidized_copper_lantern:1
+oxidized_cut_copper = copper_block/7
+oxidized_cut_copper_slab = cut_copper_slab/3 double_cut_copper_slab/3
+packed_ice_bricks = packed_ice_bricks/0
+packed_mud = packed_mud/0
+pale_oak_fence = wood_fence/5
+pale_oak_leaves = leaves/2
+pale_oak_log = pale_oak_log/0
+pale_oak_planks = wood_planks/5
+pale_oak_sapling = sapling/2
+pale_oak_slab = wood_slab/5 double_wood_slab/5
+pale_oak_wood = pale_oak_log/1
+pearlescent_froglight = froglight/2
+piglin_banner_pattern = banner_pattern/5
+pink_bundle = bundle/7
+pink_candle:lit=false = pink_candle:0,1,2,3
+pink_candle:lit=true = pink_candle:4,5,6,7
+pink_candle_cake = dyed_candle_cake:12,13
+pink_candle_cake:lit=false = dyed_candle_cake:12
+pink_candle_cake:lit=true = dyed_candle_cake:13
+pink_concrete = concrete/6
+pink_concrete_powder = concrete_powder/6
+pink_concrete_slab = concrete_slab/6 double_concrete_slab/6
+pink_wool_slab = wool_slab/6 double_wool_slab/6
+pitcher_crop:half=lower = pitcher_crop:0,1,2,3,4,5,6,7
+pitcher_crop:half=upper = pitcher_crop:8,9,10,11,12,13,14,15
+pitcher_plant:half=lower = pitcher_plant:0,1,2,3,4,5,6,7
+pitcher_plant:half=upper = pitcher_plant:8,9,10,11,12,13,14,15
+plenty_pottery_sherd = pottery_sherd/16
+polished_andesite = stone/6
+polished_andesite_slab = stone_slab_2/5 double_stone_slab_2/5
+polished_basalt = basalt/1
+polished_blackstone = blackstone/1
+polished_blackstone_brick_slab = blackstone_slab/2 double_blackstone_slab/2
+polished_blackstone_brick_wall = blackstone_wall/2
+polished_blackstone_bricks = blackstone/2
+polished_blackstone_slab = blackstone_slab/1 double_blackstone_slab/1
+polished_blackstone_wall = blackstone_wall/1
+polished_calcite = polished_calcite/0
+polished_calcite_brick_slab = calcite_slab/2 double_calcite_slab/2
+polished_calcite_brick_wall = calcite_wall/2
+polished_calcite_bricks = polished_calcite/1
+polished_calcite_slab = calcite_slab/1 double_calcite_slab/1
+polished_calcite_wall = calcite_wall/1
+polished_cinnabar = cinnabar/1
+polished_cinnabar_slab = cinnabar_slab/1 double_cinnabar_slab/1
+polished_cinnabar_wall = cinnabar_wall/1
+polished_deepslate_slab = deepslate_slab/1 double_deepslate_slab/1
+polished_deepslate_wall = deepslate_wall/1
+polished_diorite = stone/4
+polished_diorite_slab = stone_slab_2/3 double_stone_slab_2/3
+polished_granite = stone/2
+polished_granite_slab = stone_slab_2/1 double_stone_slab_2/1
+polished_sulfur = sulfur/1
+polished_sulfur_slab = sulfur_slab/1 double_sulfur_slab/1
+polished_sulfur_wall = sulfur_wall/1
+polished_tuff = tuff/1
+polished_tuff_slab = tuff_slab/1 double_tuff_slab/1
+polished_tuff_wall = tuff_wall/1
+poplar_fence = wood_fence/6
+poplar_log = poplar_log/0
+poplar_planks = wood_planks/6
+poplar_sapling = sapling/3
+poplar_slab = wood_slab/6 double_wood_slab/6
+poplar_wood = poplar_log/1
+popped_chorus_fruit = chorus_fruit_popped
+prismarine = prismarine_block/0
+prismarine_brick_slab = prismarine_slab/1 double_prismarine_slab/1
+prismarine_brick_stairs = prismarine_stairs_brick
+prismarine_bricks = prismarine_block/1
+prismarine_slab = prismarine_slab/0 double_prismarine_slab/0
+prize_pottery_sherd = pottery_sherd/17
+purple_bundle = bundle/11
+purple_candle:lit=false = purple_candle:0,1,2,3
+purple_candle:lit=true = purple_candle:4,5,6,7
+purple_candle_cake = dyed_candle_cake_2:4,5
+purple_candle_cake:lit=false = dyed_candle_cake_2:4
+purple_candle_cake:lit=true = dyed_candle_cake_2:5
+purple_concrete = concrete/10
+purple_concrete_powder = concrete_powder/10
+purple_concrete_slab = concrete_slab_2/2 double_concrete_slab_2/2
+purple_wool_slab = wool_slab_2/2 double_wool_slab_2/2
+purpur_slab = purpur_slab double_purpur_slab
+rabbit = rabbit_raw
+raw_copper = raw_ore
+raw_copper_block = raw_ore_block/0
+raw_gold = raw_ore/2
+raw_gold_block = raw_ore_block/2
+raw_iron = raw_ore/1
+raw_iron_block = raw_ore_block/1
+red_bundle = bundle/15
+red_candle:lit=false = red_candle:0,1,2,3
+red_candle:lit=true = red_candle:4,5,6,7
+red_candle_cake = dyed_candle_cake_2:12,13
+red_candle_cake:lit=false = dyed_candle_cake_2:12
+red_candle_cake:lit=true = dyed_candle_cake_2:13
+red_concrete = concrete/14
+red_concrete_powder = concrete_powder/14
+red_concrete_slab = concrete_slab_2/6 double_concrete_slab_2/6
+red_mushroom =
+red_mushroom_block = red_mushroom
+red_nether_brick_slab = red_netherbrick_slab double_red_netherbrick_slab
+red_nether_brick_stairs = red_netherbrick_stairs
+red_nether_bricks = red_netherbrick/0
+red_poplar_leaves = poplar_leaves/1
+red_sandstone = red_sandstone/0
+red_sandstone_slab = red_sandstone_slab/0 double_red_sandstone_slab/0
+red_wool_slab = wool_slab_2/6 double_wool_slab_2/6
+resin_brick_slab = resin_brick_slab double_resin_brick_slab
+resin_bricks = resin_bricks/0
+respawn_anchor:charges=0 = respawn_anchor:0
+respawn_anchor:charges=1 = respawn_anchor:1
+respawn_anchor:charges=2 = respawn_anchor:2
+respawn_anchor:charges=3 = respawn_anchor:3
+respawn_anchor:charges=4 = respawn_anchor:4
+sandstone_wall = stone_wall/2
+sapling =
+scrape_pottery_sherd = pottery_sherd/18
+sculk_sensor:sculk_sensor_phase=active = sculk_sensor:1
+sculk_sensor:sculk_sensor_phase=cooldown = sculk_sensor:2
+sculk_sensor:sculk_sensor_phase=inactive = sculk_sensor:0
+sheaf_pottery_sherd = pottery_sherd/19
+shelter_pottery_sherd = pottery_sherd/20
+shulker_box = shulker_box/0
+skull_banner_pattern = banner_pattern/2
+skull_pottery_sherd = pottery_sherd/21
+slime_block = slime
+small_amethyst_bud = amethyst_cluster_1/0
+small_dripleaf:half=lower = small_dripleaf:0,1,2,3,4,5,6,7
+small_dripleaf:half=upper = small_dripleaf:8,9,10,11,12,13,14,15
+smoker = smoker lit_smoker
+smoker:lit=false = smoker
+smoker:lit=true = lit_smoker
+smooth_quartz_slab = smooth_quartz_slab double_smooth_quartz_slab
+smooth_red_sandstone_slab = smooth_red_sandstone_slab double_smooth_red_sandstone_slab
+smooth_sandstone_slab = smooth_sandstone_slab double_smooth_sandstone_slab
+snort_pottery_sherd = pottery_sherd/22
+soul_campfire:lit=false = soul_campfire:0,1,2,3
+soul_campfire:lit=true = soul_campfire:4,5,6,7
+soul_lantern:hanging=false = soul_lantern:0
+soul_lantern:hanging=true = soul_lantern:1
+soul_wall_torch = soul_torch
+sponge = sponge/0
+spruce_button = button_spruce
+spruce_door = door_spruce
+spruce_fence = fence_spruce
+spruce_fence_gate = fence_gate_spruce
+spruce_pressure_plate = pressure_plate_spruce
+spruce_sign = sign_spruce
+spruce_trapdoor = trapdoor_spruce
+spruce_wall_sign = wall_sign_spruce
+spruce_wood = bark/1
+stone =
+stone_brick_wall = stone_wall/0
+stone_slab = stone_slab/0 double_stone_slab/0
+stripped_acacia_log = log2_stripped/0
+stripped_acacia_wood = wood2_stripped/0
+stripped_bamboo_block = bamboo_block/1
+stripped_birch_log = log_stripped/2
+stripped_birch_wood = wood_stripped/2
+stripped_cherry_log = cherry_log/2
+stripped_cherry_wood = cherry_log/3
+stripped_crimson_hyphae = crimson_stem/3
+stripped_crimson_stem = crimson_stem/2
+stripped_dark_oak_log = log2_stripped/1
+stripped_dark_oak_wood = wood2_stripped/1
+stripped_jungle_log = log_stripped/3
+stripped_jungle_wood = wood_stripped/3
+stripped_mangrove_log = mangrove_log/2
+stripped_mangrove_wood = mangrove_log/3
+stripped_oak_log = log_stripped/0
+stripped_oak_wood = wood_stripped/0
+stripped_pale_oak_log = pale_oak_log/2
+stripped_pale_oak_wood = pale_oak_log/3
+stripped_poplar_log = poplar_log/2
+stripped_poplar_wood = poplar_log/3
+stripped_spruce_log = log_stripped/1
+stripped_spruce_wood = wood_stripped/1
+stripped_warped_hyphae = warped_stem/3
+stripped_warped_stem = warped_stem/2
+sulfur = sulfur/0
+sulfur_brick_slab = sulfur_slab/2 double_sulfur_slab/2
+sulfur_brick_wall = sulfur_wall/2
+sulfur_bricks = sulfur/2
+sulfur_slab = sulfur_slab/0 double_sulfur_slab/0
+sulfur_wall = sulfur_wall/0
+tall_seagrass:half=upper =
+target:power=0 = target:0
+target:power=1 = target:1
+target:power=10 = target:10
+target:power=11 = target:11
+target:power=12 = target:12
+target:power=13 = target:13
+target:power=14 = target:14
+target:power=15 = target:15
+target:power=2 = target:2
+target:power=3 = target:3
+target:power=4 = target:4
+target:power=5 = target:5
+target:power=6 = target:6
+target:power=7 = target:7
+target:power=8 = target:8
+target:power=9 = target:9
+trial_spawner:ominous=false:trial_spawner_state=active = trial_spawner:2
+trial_spawner:ominous=false:trial_spawner_state=cooldown = trial_spawner:5
+trial_spawner:ominous=false:trial_spawner_state=ejecting_reward = trial_spawner:4
+trial_spawner:ominous=false:trial_spawner_state=inactive = trial_spawner:0
+trial_spawner:ominous=false:trial_spawner_state=waiting_for_players = trial_spawner:1
+trial_spawner:ominous=false:trial_spawner_state=waiting_for_reward_ejection = trial_spawner:3
+trial_spawner:ominous=true:trial_spawner_state=active = trial_spawner:10
+trial_spawner:ominous=true:trial_spawner_state=cooldown = trial_spawner:13
+trial_spawner:ominous=true:trial_spawner_state=ejecting_reward = trial_spawner:12
+trial_spawner:ominous=true:trial_spawner_state=inactive = trial_spawner:8
+trial_spawner:ominous=true:trial_spawner_state=waiting_for_players = trial_spawner:9
+trial_spawner:ominous=true:trial_spawner_state=waiting_for_reward_ejection = trial_spawner:11
+tube_coral = coral/0
+tube_coral_block = coral_block/0
+tube_coral_wall_fan = tube_coral_fan
+tuff = tuff/0
+tuff_brick_slab = tuff_slab/2 double_tuff_slab/2
+tuff_brick_wall = tuff_wall/2
+tuff_bricks = tuff/2
+tuff_slab = tuff_slab/0 double_tuff_slab/0
+tuff_wall = tuff_wall/0
+twisting_vines_plant = twisting_vines
+vault:vault_state=active = vault:4,5,6,7
+vault:vault_state=ejecting = vault:12,13,14,15
+vault:vault_state=inactive = vault:0,1,2,3
+vault:vault_state=unlocking = vault:8,9,10,11
+verdant_froglight = froglight/1
+warped_fence = wood_fence/1
+warped_fungus = nether_fungus/1
+warped_hyphae = warped_stem/1
+warped_nylium = nylium/1
+warped_planks = wood_planks/1
+warped_roots = nether_roots/1
+warped_slab = wood_slab/1 double_wood_slab/1
+warped_stem = warped_stem/0
+warped_wart_block = nether_wart/1
+water_cauldron = potion_cauldron
+waxed_chiseled_copper = chiseled_copper/4
+waxed_copper_block = copper_block/8
+waxed_copper_bulb = copper_bulb:8,12 powered_copper_bulb:8,12
+waxed_copper_bulb:lit=false = copper_bulb:8 powered_copper_bulb:8
+waxed_copper_bulb:lit=true = copper_bulb:12 powered_copper_bulb:12
+waxed_copper_grate = copper_grate/4
+waxed_copper_lantern:hanging=false = waxed_copper_lantern:0
+waxed_copper_lantern:hanging=true = waxed_copper_lantern:1
+waxed_cut_copper = copper_block/12
+waxed_cut_copper_slab = cut_copper_slab/4 double_cut_copper_slab/4
+waxed_exposed_chiseled_copper = chiseled_copper/5
+waxed_exposed_copper = copper_block/9
+waxed_exposed_copper_bulb = copper_bulb:9,13 powered_copper_bulb:9,13
+waxed_exposed_copper_bulb:lit=false = copper_bulb:9 powered_copper_bulb:9
+waxed_exposed_copper_bulb:lit=true = copper_bulb:13 powered_copper_bulb:13
+waxed_exposed_copper_grate = copper_grate/5
+waxed_exposed_copper_lantern:hanging=false = waxed_exposed_copper_lantern:0
+waxed_exposed_copper_lantern:hanging=true = waxed_exposed_copper_lantern:1
+waxed_exposed_cut_copper = copper_block/13
+waxed_exposed_cut_copper_slab = cut_copper_slab/5 double_cut_copper_slab/5
+waxed_oxidized_chiseled_copper = chiseled_copper/7
+waxed_oxidized_copper = copper_block/11
+waxed_oxidized_copper_bulb = copper_bulb:11,15 powered_copper_bulb:11,15
+waxed_oxidized_copper_bulb:lit=false = copper_bulb:11 powered_copper_bulb:11
+waxed_oxidized_copper_bulb:lit=true = copper_bulb:15 powered_copper_bulb:15
+waxed_oxidized_copper_grate = copper_grate/7
+waxed_oxidized_copper_lantern:hanging=false = waxed_oxidized_copper_lantern:0
+waxed_oxidized_copper_lantern:hanging=true = waxed_oxidized_copper_lantern:1
+waxed_oxidized_cut_copper = copper_block/15
+waxed_oxidized_cut_copper_slab = cut_copper_slab/7 double_cut_copper_slab/7
+waxed_weathered_chiseled_copper = chiseled_copper/6
+waxed_weathered_copper = copper_block/10
+waxed_weathered_copper_bulb = copper_bulb:10,14 powered_copper_bulb:10,14
+waxed_weathered_copper_bulb:lit=false = copper_bulb:10 powered_copper_bulb:10
+waxed_weathered_copper_bulb:lit=true = copper_bulb:14 powered_copper_bulb:14
+waxed_weathered_copper_grate = copper_grate/6
+waxed_weathered_copper_lantern:hanging=false = waxed_weathered_copper_lantern:0
+waxed_weathered_copper_lantern:hanging=true = waxed_weathered_copper_lantern:1
+waxed_weathered_cut_copper = copper_block/14
+waxed_weathered_cut_copper_slab = cut_copper_slab/6 double_cut_copper_slab/6
+weathered_chiseled_copper = chiseled_copper/2
+weathered_copper = copper_block/2
+weathered_copper_bulb = copper_bulb:2,6 powered_copper_bulb:2,6
+weathered_copper_bulb:lit=false = copper_bulb:2 powered_copper_bulb:2
+weathered_copper_bulb:lit=true = copper_bulb:6 powered_copper_bulb:6
+weathered_copper_grate = copper_grate/2
+weathered_copper_lantern:hanging=false = weathered_copper_lantern:0
+weathered_copper_lantern:hanging=true = weathered_copper_lantern:1
+weathered_cut_copper = copper_block/6
+weathered_cut_copper_slab = cut_copper_slab/2 double_cut_copper_slab/2
+weeping_vines_plant = weeping_vines
+wet_sponge = sponge/1
+white_banner = banner
+white_bundle = bundle/1
+white_candle:lit=false = white_candle:0,1,2,3
+white_candle:lit=true = white_candle:4,5,6,7
+white_candle_cake = dyed_candle_cake:0,1
+white_candle_cake:lit=false = dyed_candle_cake:0
+white_candle_cake:lit=true = dyed_candle_cake:1
+white_concrete = concrete/0
+white_concrete_powder = concrete_powder/0
+white_concrete_slab = concrete_slab/0 double_concrete_slab/0
+white_dye = dye
+white_shulker_box = shulker_box
+white_wall_banner = banner
+white_wool_slab = wool_slab/0 double_wool_slab/0
+yellow_bundle = bundle/5
+yellow_candle:lit=false = yellow_candle:0,1,2,3
+yellow_candle:lit=true = yellow_candle:4,5,6,7
+yellow_candle_cake = dyed_candle_cake:8,9
+yellow_candle_cake:lit=false = dyed_candle_cake:8
+yellow_candle_cake:lit=true = dyed_candle_cake:9
+yellow_concrete = concrete/4
+yellow_concrete_powder = concrete_powder/4
+yellow_concrete_slab = concrete_slab/4 double_concrete_slab/4
+yellow_poplar_leaves = poplar_leaves/2
+yellow_wool_slab = wool_slab/4 double_wool_slab/4

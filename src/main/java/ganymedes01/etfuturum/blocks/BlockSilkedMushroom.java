@@ -14,14 +14,20 @@ import java.util.Random;
 
 public class BlockSilkedMushroom extends Block {
 
-	private final Block block;
+	/** Shows the same side on all of them */
+	public static final int CAP = 14;
+	public static final int STEM = 15;
 
-	public BlockSilkedMushroom(Block block, String str) {
+	private final Block block;
+	private final int metadata;
+
+	public BlockSilkedMushroom(Block block, String name, int metadata) {
 		super(Material.wood);
 		this.block = block;
+		this.metadata = metadata;
 		setHardness(0.2F);
 		setStepSound(soundTypeWood);
-		setBlockName(Utils.getUnlocalisedName(str + "_mushroom"));
+		setBlockName(Utils.getUnlocalisedName(name));
 		setCreativeTab(EtFuturum.creativeTabBlocks);
 	}
 
@@ -32,7 +38,7 @@ public class BlockSilkedMushroom extends Block {
 
 	@Override
 	public int quantityDropped(Random rand) {
-		return Math.max(0, rand.nextInt(10) - 7);
+		return metadata == STEM ? 0 : Math.max(0, rand.nextInt(10) - 7);
 	}
 
 	@Override
@@ -42,7 +48,7 @@ public class BlockSilkedMushroom extends Block {
 
 	@Override
 	public IIcon getIcon(int side, int meta) {
-		return block.getIcon(side, 14);
+		return block.getIcon(side, metadata);
 	}
 
 	@Override

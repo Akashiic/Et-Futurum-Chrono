@@ -55,7 +55,7 @@ public class BlockNylium extends BaseSubtypesBlock implements IGrowable {
 	 */
 	private static boolean isCovered(World world, int x, int y, int z) {
 		Block block = world.getBlock(x, y, z);
-		if (block.isOpaqueCube() || block.getMaterial() == Material.snow || block.getMaterial() == Material.craftedSnow) {
+		if (block.isOpaqueCube() && block.getMaterial() != Material.leaves || block.getMaterial() == Material.snow || block.getMaterial() == Material.craftedSnow) {
 			return true;
 		}
 		int meta = world.getBlockMetadata(x, y, z);

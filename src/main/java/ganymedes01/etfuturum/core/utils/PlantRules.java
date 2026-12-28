@@ -75,7 +75,7 @@ public final class PlantRules {
 			return (meta & 7) == 0;
 		} else if (above.getMaterial().isLiquid()) {
 			return meta != 0 && meta < 8;
-		} else if (above.isOpaqueCube()) {
+		} else if (above.isOpaqueCube() && above.getMaterial() != Material.leaves) { //Leaves say so on servers, where the graphics are not fancy
 			return false;
 		}
 		return above.getLightOpacity(world, x, y + 1, z) < FULL_OPACITY || !above.isSideSolid(world, x, y + 1, z, ForgeDirection.DOWN);

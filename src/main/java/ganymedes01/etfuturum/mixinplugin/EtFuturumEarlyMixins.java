@@ -253,6 +253,7 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 
 		if (ConfigFunctions.enableModernToolUse) {
 			mixins.add("tooluse.MixinBlockDragonEgg");
+			mixins.add("tooluse.MixinItemEnderPearl");
 			mixins.add("tooluse.MixinBlockRedstoneOre");
 		}
 
@@ -327,6 +328,8 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("entityphysics.MixinEntity");
 			mixins.add("entityphysics.MixinEntityLivingBase");
 			mixins.add("entityphysics.MixinEntityThrowable");
+			mixins.add("entityphysics.MixinEntityPlayerMP");
+			mixins.add("entityphysics.MixinNetHandlerPlayServer");
 			mixins.add("entityphysics.MixinEntityArrow");
 			mixins.add("entityphysics.MixinEntityXPOrb");
 			mixins.add("entityphysics.MixinEntityItem");
@@ -338,6 +341,10 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 
 		if (ConfigFunctions.enableBookGenerations) {
 			mixins.add("bookcopies.MixinRecipeBookCloning");
+		}
+
+		if (ConfigFunctions.enableModernSleeping) {
+			mixins.add("sleeping.MixinEntityPlayer");
 		}
 
 		if (ConfigFunctions.modernExperienceLevels) {
@@ -725,6 +732,10 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 		if (ConfigFunctions.enableModernFoodEffects) {
 			mixins.add("foodeffects.MixinItemAppleGold");
 			mixins.add("foodeffects.MixinItemFishFood");
+		}
+
+		if (ConfigEnchantsPotions.enableMending || ConfigEnchantsPotions.enableFrostWalker || ConfigEnchantsPotions.enableBindingCurse || ConfigEnchantsPotions.enableVanishingCurse) {
+			mixins.add("enchantments.MixinWeightedRandomFishable");
 		}
 
 		if (ConfigEnchantsPotions.modernEnchantmentRules) {
@@ -1405,8 +1416,19 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("playerssleepingpercentage.MixinWorldServer");
 		}
 
-		if (ConfigExperiments.enableLightningRod) {
-			mixins.add("lightningrod.MixinWorldServer");
+		if (ConfigExperiments.enableLightningRod || ConfigFunctions.enableModernLightning) {
+			mixins.add("lightning.MixinWorldServer");
+		}
+
+		if (ConfigFunctions.enableModernLightning) {
+			mixins.add("lightning.MixinEntity");
+		}
+
+		if (ConfigFunctions.enableModernDeathMessages) {
+			mixins.add("deathmessages.MixinDamageSource");
+			mixins.add("deathmessages.MixinBlockBed");
+			mixins.add("deathmessages.MixinCombatTracker");
+			mixins.add("deathmessages.MixinEntityWitherSkull");
 		}
 
 		if (ConfigWorld.enableNewOverworldBiomes) {
@@ -1443,6 +1465,10 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 				mixins.add("wither.client.MixinRenderWither");
 			}
         }
+
+		if (side == MixinEnvironment.Side.CLIENT) {
+			mixins.add("shaders.client.MixinIdMap");
+		}
 
 		return mixins;
 	}

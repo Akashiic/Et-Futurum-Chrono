@@ -11,6 +11,7 @@ import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.network.play.server.S2BPacketChangeGameState;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.ChunkCoordinates;
 import net.minecraft.world.Teleporter;
 import net.minecraft.world.World;
@@ -73,6 +74,20 @@ public class RespawnEventHandler {
 		}
 		data.setTag(ANCHOR_TAG, anchor);
 		return true;
+	}
+
+	/**
+	 * Makes a player respawn at a bed in the same dimension, and tells it if that wasn't the case already.
+	 */
+	public void setBed(EntityPlayer player, int x, int y, int z) {
+		ChunkCoordinates bed = new ChunkCoordinates(x, y, z);
+		NBTTagCompound data = getPersistedData(player);
+		if (!data.hasKey(ANCHOR_TAG) && bed.equals(player.getBedLocation(player.dimension))) {
+			return;
+		}
+		data.removeTag(ANCHOR_TAG);
+		player.setSpawnChunk(bed, false, player.dimension);
+		player.addChatComponentMessage(new ChatComponentTranslation("message.etfuturum.spawn_set"));
 	}
 
 	@SubscribeEvent

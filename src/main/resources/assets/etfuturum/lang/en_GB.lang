@@ -642,4 +642,19 @@ options.vignette.tooltip=This is a subtle texture over the game screen used for 
 
 options.modelPart.left_pants_leg=Left Trouser Leg
 options.modelPart.right_pants_leg=Right Trouser Leg
+
+
+death.attack.anvil.player=%1$s was squashed by a falling anvil whilst fighting %2$s
 death.attack.dryout.player=%1$s died from dehydration whilst trying to escape %2$s
+death.attack.fall.player=%1$s hit the ground too hard whilst trying to escape %2$s
+death.attack.fallingBlock.player=%1$s was squashed by a falling block whilst fighting %2$s
+death.attack.inWall.player=%1$s suffocated in a wall whilst fighting %2$s
+death.attack.lightningBolt.player=%1$s was struck by lightning whilst fighting %2$s
+death.attack.magic.player=%1$s was killed by magic whilst trying to escape %2$s
+death.attack.onFire.item=%1$s was burnt to a crisp whilst fighting %2$s wielding %3$s
+death.attack.starve.player=%1$s starved to death whilst fighting %2$s
+death.attack.thorns.item=%1$s was killed by %3$s whilst trying to hurt %2$s
+death.attack.wither.player=%1$s withered away whilst fighting %2$s
+death.fell.accident.other_climbable=%1$s fell whilst climbing
+message.etfuturum.bed_obstructed=This Bed is obstructed
+message.etfuturum.bed_too_far=You may not rest now; the Bed is too far away

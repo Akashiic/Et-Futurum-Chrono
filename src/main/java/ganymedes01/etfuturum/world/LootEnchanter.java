@@ -18,7 +18,7 @@ import java.util.Random;
 /**
  * Enchants loot like an enchanting table, but also with what no table gives: mending, frost walker and the curses.
  */
-final class LootEnchanter {
+public final class LootEnchanter {
 
 	private static final int CHANCE = 50;
 	private static final float SPREAD = 0.15F;
@@ -26,28 +26,32 @@ final class LootEnchanter {
 	private LootEnchanter() {
 	}
 
-	static ItemStack enchant(ItemStack stack, int levels, Random random) {
+	/**
+	 * Enchants the stack itself. A book becomes an enchanted one.
+	 */
+	public static void enchant(ItemStack stack, int levels, Random random) {
 		int bonus = stack.getItem().getItemEnchantability(stack) / 4 + 1;
 		int cost = levels + 1 + random.nextInt(bonus) + random.nextInt(bonus);
 		cost = Math.max(Math.round(cost + cost * (random.nextFloat() + random.nextFloat() - 1.0F) * SPREAD), 1);
 
 		List<EnchantmentData> possible = getPossible(stack, cost);
-		ItemStack result = stack.getItem() == Items.book ? new ItemStack(Items.enchanted_book) : stack;
 		if (possible.isEmpty()) {
-			return stack;
+			return;
+		}
+		if (stack.getItem() == Items.book) {
+			stack.func_150996_a/*setItem*/(Items.enchanted_book);
 		}
 		EnchantmentData last = (EnchantmentData) WeightedRandom.getRandomItem(random, possible);
-		add(result, last);
+		add(stack, last);
 		while (random.nextInt(CHANCE) <= cost) {
 			removeOthers(possible, last.enchantmentobj);
 			if (possible.isEmpty()) {
 				break;
 			}
 			last = (EnchantmentData) WeightedRandom.getRandomItem(random, possible);
-			add(result, last);
+			add(stack, last);
 			cost /= 2;
 		}
-		return result;
 	}
 
 	private static List<EnchantmentData> getPossible(ItemStack stack, int cost) {

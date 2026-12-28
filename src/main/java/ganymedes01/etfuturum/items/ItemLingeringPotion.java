@@ -7,6 +7,7 @@ import ganymedes01.etfuturum.EtFuturum;
 import ganymedes01.etfuturum.ModItems;
 import ganymedes01.etfuturum.client.tooltip.PotionTooltip;
 import ganymedes01.etfuturum.configuration.configs.ConfigBlocksItems;
+import ganymedes01.etfuturum.configuration.configs.ConfigEnchantsPotions;
 import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
 import ganymedes01.etfuturum.core.utils.Utils;
 import ganymedes01.etfuturum.dispenser.DispenserBehaviourLingeringPotion;
@@ -226,7 +227,8 @@ public class ItemLingeringPotion extends ItemPotion {
 		super.getSubItems(item, tab, potions);
 
 		for (ItemStack potion : potions)
-			if (!isSplash(potion.getItemDamage()))
+			//Newer versions make the bottle of water another potion
+			if (!isSplash(potion.getItemDamage()) && (potion.getItemDamage() != 0 || !ConfigEnchantsPotions.modernBrewing))
 				list.add(potion);
 		ModernBrewing.addItems(list, item, false, true);
 	}

@@ -112,6 +112,7 @@ etfuturum:pottery_sherd rarity=uncommon
 etfuturum:precipice_record rarity=uncommon
 etfuturum:purple_wool_stairs fuel=100
 etfuturum:red_mushroom fuel=0
+etfuturum:mushroom_stem fuel=0
 etfuturum:red_wool_stairs fuel=100
 etfuturum:relic_record rarity=uncommon
 etfuturum:sapling fuel=100

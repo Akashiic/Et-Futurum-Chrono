@@ -8,7 +8,6 @@ import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.enchantment.EnumEnchantmentType;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.ChunkCoordinates;
 import net.minecraft.util.MathHelper;
@@ -44,9 +43,17 @@ public class FrostWalker extends Enchantment {
 		return 2;
 	}
 
+	/**
+	 * No enchanting table gives it, not even to books.
+	 */
 	@Override
 	public boolean canApplyAtEnchantingTable(ItemStack stack) {
-		return stack != null && stack.getItem() == Items.book;
+		return false;
+	}
+
+	@Override
+	public boolean isAllowedOnBooks() {
+		return false;
 	}
 
 	@Override
