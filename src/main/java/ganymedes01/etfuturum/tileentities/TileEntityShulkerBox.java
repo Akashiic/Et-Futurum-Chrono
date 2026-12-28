@@ -37,7 +37,8 @@ public class TileEntityShulkerBox extends TileEntity implements IInventory {
 	protected boolean brokenInCreative = false;
 	public boolean destroyed = false;
 	public byte color = 0;
-	public byte facing = 0;
+	/** Up, like a shulker box that a command or a structure places. */
+	public byte facing = 1;
 	public ShulkerBoxType type;
 
 	private boolean firstTick = true;
