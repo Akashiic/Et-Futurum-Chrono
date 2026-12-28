@@ -297,6 +297,7 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("animals.MixinEntityAIPanic");
 			mixins.add("animals.MixinEntityCow");
 			mixins.add("animals.MixinEntityHorse");
+			mixins.add("animals.MixinEntityMooshroom");
 			mixins.add("animals.MixinEntityOcelot");
 			mixins.add("animals.MixinEntityPig");
 			mixins.add("animals.MixinEntitySheep");

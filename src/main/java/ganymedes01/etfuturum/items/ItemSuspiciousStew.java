@@ -48,7 +48,7 @@ public class ItemSuspiciousStew extends ItemSoup {
 						effectDuration = nbt.getInteger(stewEffectDuration);
 					}
 					effectDuration = effectDuration > 1 ? effectDuration : 1;
-					player.addPotionEffect(new PotionEffect(nbt.getByte(stewEffect), effectDuration, nbt.getByte(stewEffectLevel)));
+					player.addPotionEffect(new PotionEffect(nbt.getInteger(stewEffect), effectDuration, nbt.getByte(stewEffectLevel)));
 				}
 			}
 		}

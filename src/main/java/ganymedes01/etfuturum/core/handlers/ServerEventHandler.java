@@ -80,6 +80,7 @@ import ganymedes01.etfuturum.entities.LavaSpawner;
 import ganymedes01.etfuturum.entities.WaterSpawner;
 import ganymedes01.etfuturum.entities.ZombieDrowning;
 import ganymedes01.etfuturum.entities.MobConversion;
+import ganymedes01.etfuturum.entities.Mooshrooms;
 import ganymedes01.etfuturum.entities.SeatedMount;
 import ganymedes01.etfuturum.entities.ModernMobs;
 import ganymedes01.etfuturum.entities.ai.EntityAIAvoidLlama;
@@ -1786,8 +1787,10 @@ public class ServerEventHandler {
 
 		// --- Milk Mooshroom --- //
 		if (target instanceof EntityCow && stack != null && ConfigSounds.horseEatCowMilk) {
-			if (target instanceof EntityMooshroom && stack.getItem() == Items.bowl) {
-				world.playSoundEffect(target.posX, target.posY, target.posZ, Reference.MCAssetVer + ":entity.mooshroom.milk", 1.0F, 0.9F + (world.rand.nextInt(3) - 1) * 0.1F);
+			if (target instanceof EntityMooshroom mooshroom && stack.getItem() == Items.bowl) {
+				if (!mooshroom.isChild() && !Mooshrooms.hasEffect(mooshroom)) {
+					world.playSoundEffect(target.posX, target.posY, target.posZ, Reference.MCAssetVer + ":entity.mooshroom.milk", 1.0F, 1.0F);
+				}
 			} else if (stack.getItem() == Items.bucket && !((EntityCow) target).isChild()) {
 				world.playSoundEffect(target.posX, target.posY, target.posZ, Reference.MCAssetVer + ":entity.cow.milk", 1.0F, 1.0F);
 			}
