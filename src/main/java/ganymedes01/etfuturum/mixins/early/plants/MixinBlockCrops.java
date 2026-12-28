@@ -13,7 +13,10 @@ import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
-@Mixin(BlockCrops.class)
+/**
+ * Applied after AppleCore, which replaces updateTick.
+ */
+@Mixin(value = BlockCrops.class, priority = 1100)
 public class MixinBlockCrops extends BlockBush {
 
 	@WrapOperation(method = "updateTick", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/World;getBlockLightValue(III)I"))
