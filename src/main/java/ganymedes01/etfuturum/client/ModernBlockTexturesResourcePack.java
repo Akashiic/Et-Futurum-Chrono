@@ -2,6 +2,7 @@ package ganymedes01.etfuturum.client;
 
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableSet;
+import com.google.common.collect.Lists;
 import cpw.mods.fml.relauncher.ReflectionHelper;
 import ganymedes01.etfuturum.configuration.configs.ConfigBlocksItems;
 import ganymedes01.etfuturum.configuration.configs.ConfigEntities;
@@ -16,6 +17,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.DefaultResourcePack;
 import net.minecraft.client.resources.IResourceManager;
 import net.minecraft.client.resources.IResourcePack;
+import net.minecraft.client.resources.ResourcePackRepository;
 import net.minecraft.client.resources.SimpleReloadableResourceManager;
 import net.minecraft.client.resources.data.IMetadataSection;
 import net.minecraft.client.resources.data.IMetadataSerializer;
@@ -33,7 +35,6 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -81,8 +82,6 @@ public class ModernBlockTexturesResourcePack implements IResourcePack {
 	private static final byte[] JOINED_FRAMES_ANIMATION = "{\"animation\": {}}".getBytes(StandardCharsets.UTF_8);
 
 	private final Map<String, List<Layer>> overrides;
-	/** What this thread is opening. Packs of other mods can look for the new textures among the old ones, which leads back here. */
-	private final ThreadLocal<Set<String>> opening = ThreadLocal.withInitial(HashSet::new);
 	private boolean modernJarFailed;
 
 	private ModernBlockTexturesResourcePack(Map<String, List<Layer>> overrides) {
@@ -254,25 +253,31 @@ public class ModernBlockTexturesResourcePack implements IResourcePack {
 	}
 
 	/**
-	 * Opens a texture, or its .mcmeta, of the newer version.
+	 * Opens a texture, or its .mcmeta, of the newer version. Only the resource packs that the player or the server chose can change it: the ones
+	 * that mods add can have copies made from the old textures under the new names, like the one of Minecraft Transit Railway.
 	 */
 	private InputStream openModern(String name) throws IOException {
-		if (isHiddenByOldTexture(name) || !opening.get().add(name)) {
-			return openModernJar(name);
+		if (!hasOldTexture(name)) {
+			ResourceLocation resLoc = new ResourceLocation(TEXTURES_FOLDER + name);
+			ResourcePackRepository repository = Minecraft.getMinecraft().getResourcePackRepository();
+			IResourcePack serverPack = repository.func_148530_e();
+			if (serverPack != null && serverPack.resourceExists(resLoc)) {
+				return serverPack.getInputStream(resLoc);
+			}
+			for (Object entry : Lists.reverse(repository.getRepositoryEntries())) {
+				IResourcePack pack = ((ResourcePackRepository.Entry) entry).getResourcePack();
+				if (pack.resourceExists(resLoc)) {
+					return pack.getInputStream(resLoc);
+				}
+			}
 		}
-		try {
-			ResourceLocation resLoc = new ResourceLocation("minecraft_" + Reference.MODERN_TEXTURES_VERSION, TEXTURES_FOLDER + name);
-			return Minecraft.getMinecraft().getResourceManager().getResource(resLoc).getInputStream();
-		} finally {
-			opening.get().remove(name);
-		}
+		return openModernJar(name);
 	}
 
 	/**
-	 * AssetDirector looks for the path it is given in the other packs first, this one and the one of this mod included. That lets resource packs
-	 * change the new textures, but if there is an old texture with the same path it gives the old one, or never ends if it is of this pack.
+	 * If there is an old texture with the same path, what a resource pack has there is made for the old one.
 	 */
-	private boolean isHiddenByOldTexture(String name) {
+	private boolean hasOldTexture(String name) {
 		return name.endsWith(TEXTURE_SUFFIX) && getLayers(name.substring(0, name.length() - TEXTURE_SUFFIX.length())) != null
 				|| ModernBlockTexturesResourcePack.class.getResource("/assets/minecraft/" + TEXTURES_FOLDER + name) != null;
 	}
