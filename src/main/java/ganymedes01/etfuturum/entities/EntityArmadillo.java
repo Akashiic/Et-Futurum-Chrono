@@ -46,7 +46,7 @@ public class EntityArmadillo extends EntityAnimal implements IHeadTurnLimit {
 	private static final byte PEEK_EVENT = 64;
 	private static final float BABY_SCALE = 0.6F;
 	private static final int DANGER_TICKS = 80;
-	private static final int DANGER_CHECK_INTERVAL = 10;
+	private static final int DANGER_CHECK_INTERVAL = 5;
 	private static final double SCARE_DISTANCE = 7;
 	private static final double SCARE_HEIGHT = 2;
 	private static final int MIN_SCUTE_TICKS = 6000;
@@ -527,7 +527,7 @@ public class EntityArmadillo extends EntityAnimal implements IHeadTurnLimit {
 				}
 				return;
 			}
-			boolean isDangerNear = dangerTicks >= NEAR_DANGER_TICKS;
+			boolean isDangerNear = dangerTicks > NEAR_DANGER_TICKS;
 			if (isDangerNear != wasDangerNear) {
 				peekTicks = pickPeekTicks();
 				wasDangerNear = isDangerNear;

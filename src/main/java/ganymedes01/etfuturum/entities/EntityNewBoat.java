@@ -16,6 +16,7 @@ import net.minecraft.block.material.Material;
 import net.minecraft.client.entity.EntityClientPlayerMP;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityList;
+import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.passive.EntityAnimal;
 import net.minecraft.entity.passive.EntityWaterMob;
@@ -58,6 +59,7 @@ public class EntityNewBoat extends Entity {
 	private static final int DATA_ID_RESOURCELOCATION = 22;
 	private static final int DATA_ID_RAFT = 23;
 	private static final float PASSENGER_YAW_LIMIT = 105.0F;
+	private static final float MOB_HEAD_LIMIT = 75;
 	private final float[] paddlePositions;
 
 	/**
@@ -930,12 +932,27 @@ public class EntityNewBoat extends Entity {
 		Vec3 vec3d = (Vec3.createVectorHelper(f, 0.0D, 0.0D));
 		vec3d.rotateAroundY(-this.rotationYaw * 0.017453292F - ((float) Math.PI / 2F));
 		passenger.setPosition(this.posX + vec3d.xCoord, this.posY + (double) f1, this.posZ + vec3d.zCoord);
-		if (ConfigTweaks.stopBoatRotationLock) {
-			return;
-		} else {
+		if (passenger instanceof EntityLiving mob) {
+			turnMob(mob);
+		} else if (!ConfigTweaks.stopBoatRotationLock) {
 			passenger.rotationYaw += this.deltaRotation;
 			this.applyYawToEntity(passenger);
 		}
+	}
+
+	/**
+	 * Mobs look around, but their body always faces the front.
+	 */
+	private void turnMob(EntityLiving mob) {
+		if (mob instanceof EntityBreeze) {
+			return;
+		}
+		int offset = getPassengerYawOffset(mob);
+		float limit = IHeadTurnLimit.get(mob, MOB_HEAD_LIMIT);
+		mob.rotationYaw = mob.renderYawOffset = rotationYaw + offset;
+		mob.prevRotationYaw = mob.prevRenderYawOffset = prevRotationYaw + offset;
+		float turn = MathHelper.wrapAngleTo180_float(mob.rotationYawHead + deltaRotation - mob.rotationYaw);
+		mob.rotationYawHead = mob.rotationYaw + MathHelper.clamp_float(turn, -limit, limit);
 	}
 
 	/**

@@ -133,4 +133,9 @@ public class EntityCamelHusk extends EntityCamel {
 	protected void dropFewItems(boolean hitByPlayer, int looting) {
 		dropItem(Items.rotten_flesh, MIN_FLESH + rand.nextInt(2) + rand.nextInt(looting + 1));
 	}
+
+	@Override
+	public boolean shouldDismountInWater(Entity rider) {
+		return false;
+	}
 }

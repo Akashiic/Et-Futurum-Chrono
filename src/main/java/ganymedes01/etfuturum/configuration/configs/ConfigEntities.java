@@ -104,6 +104,7 @@ public class ConfigEntities extends ConfigBase {
 	public static boolean modernRidingHeights;
 	public static boolean enableModernImmunities;
 	public static boolean enableModernDespawning;
+	public static boolean enableModernMobSwimming;
 	public static boolean enableDrowned;
 	public static boolean enableFrostbites;
 	public static boolean enableSulfurCubes;
@@ -276,7 +277,7 @@ public class ConfigEntities extends ConfigBase {
 		enableModernBatSpawns = getBoolean("enableModernBatSpawns", catMisc, true, "Bats spawn in dark caves at any height, also above sea level, but only on stone, granite, diorite, andesite, tuff and deepslate.\nModified Classes: net.minecraft.entity.passive.EntityBat");
 		enableWaterAvoidingMobs = getBoolean("enableWaterAvoidingMobs", catMisc, true, "Mobs that walk around without a goal stay on land. Those of other mods don't change.\nModified Classes: net.minecraft.entity.ai.EntityAIWander");
 		enableModernIdling = getBoolean("enableModernIdling", catMisc, true, "Mobs without a goal walk around three times as often as in 1.7.10, and look around more. Sheep eat grass three times as often. Those of other mods don't change.\nModified Classes: net.minecraft.entity.ai.EntityAIWander net.minecraft.entity.ai.EntityAIWatchClosest net.minecraft.entity.ai.EntityAILookIdle net.minecraft.entity.ai.EntityAIEatGrass net.minecraft.entity.ai.EntityAILookAtVillager");
-		enableModernSpawnLists = getBoolean("enableModernSpawnLists", catMisc, true, "The biomes of vanilla have the mobs of newer versions, also their rare variants. Squids only spawn in rivers and oceans, badlands have farm animals, and rabbits live in deserts, taigas, flower forests and snowy plains. Doesn't change biomes and mobs of other mods.");
+		enableModernSpawnLists = getBoolean("enableModernSpawnLists", catMisc, true, "The biomes of vanilla have the mobs of newer versions, also their rare variants. Squids only spawn in rivers and oceans, badlands have farm animals, and rabbits live in deserts, taigas, flower forests and snowy plains. Rabbits also spawn on sand and snow, wolves and foxes on snow, podzol and coarse dirt, and mooshrooms on mycelium. Doesn't change biomes and mobs of other mods.\nModified Classes: net.minecraft.entity.passive.EntityAnimal");
 		enableModernLooting = getBoolean("enableModernLooting", catMisc, true, "Looting gives more chicken and spider eyes and makes rare drops, like wither skeleton skulls, more likely. Zombie horses always drop rotten flesh. Mobs of other mods don't change.\nModified Classes: net.minecraft.entity.EntityLivingBase net.minecraft.entity.monster.EntityBlaze net.minecraft.entity.monster.EntitySkeleton net.minecraft.entity.monster.EntitySpider net.minecraft.entity.passive.EntityChicken net.minecraft.entity.passive.EntityHorse");
 		enableModernVillagers = getBoolean("enableModernVillagers", catMisc, true, "Villagers and zombie villagers look like in newer versions, with clothes for their biome and profession. Those with a profession of another mod keep their look. Only for their looks.");
 		enableSquidInk = getBoolean("enableSquidInk", catMisc, true, "Squids squirt a cloud of black ink when they are attacked.\nModified Classes: net.minecraft.entity.passive.EntitySquid");
@@ -286,6 +287,7 @@ public class ConfigEntities extends ConfigBase {
 		enableMarkers = getBoolean("enableMarkers", catMisc, true, "Places with data for map makers and other mods, only by commands. Clients never know about them.");
 		enableMannequins = getBoolean("enableMannequins", catMisc, true, "Things that look like players, for map makers and other mods, only by commands.");
 		enableModernImmunities = getBoolean("enableModernImmunities", catMisc, true, "Undead mobs don't drown, withers and wither skeletons don't wither, and nautiluses can't be poisoned. Those of other mods don't change.\nModified Classes: net.minecraft.entity.EntityLivingBase");
+		enableModernMobSwimming = getBoolean("enableModernMobSwimming", catMisc, true, "Mobs swim half as fast and sink slower in water, and skeleton horses walk on the ground of it without losing their speed. Those of other mods don't change.\nModified Classes: net.minecraft.entity.EntityLivingBase");
 		enableModernDespawning = getBoolean("enableModernDespawning", catMisc, true, "Mobs that ride something or have a lead don't despawn, and villagers can't have a lead. Those of other mods don't change.\nModified Classes: net.minecraft.entity.EntityLiving");
 		modernRidingHeights = getBoolean("modernRidingHeights", catMisc, true, "Players and mobs sit as high on animals, spiders, minecarts and other mobs as in newer versions. Those of other mods don't change.\nModified Classes: net.minecraft.entity.Entity net.minecraft.entity.passive.EntityChicken net.minecraft.entity.passive.EntityHorse");
 		hasLlamas = enableLlamas || enableWanderingTraders;
