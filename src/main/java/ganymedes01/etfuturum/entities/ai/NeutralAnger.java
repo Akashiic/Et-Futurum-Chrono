@@ -76,7 +76,7 @@ public final class NeutralAnger {
 		return player != null && (player.capabilities.disableDamage || mob.worldObj.difficultySetting == EnumDifficulty.PEACEFUL);
 	}
 
-	private void calmDown() {
+	public void calmDown() {
 		target = null;
 		endTime = 0;
 		mob.setRevengeTarget(null);
