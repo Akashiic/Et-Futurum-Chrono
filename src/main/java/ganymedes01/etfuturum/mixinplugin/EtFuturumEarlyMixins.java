@@ -414,7 +414,9 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 		}
 
 		if (ConfigFunctions.enableModernPlants) {
+			mixins.add("plants.MixinBlockBush");
 			mixins.add("plants.MixinBlockCactus");
+			mixins.add("plants.MixinBlockCocoa");
 			mixins.add("plants.MixinBlockCrops");
 			mixins.add("plants.MixinBlockGrass");
 			mixins.add("plants.MixinBlockLeaves");
