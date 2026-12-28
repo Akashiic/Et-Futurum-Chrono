@@ -82,6 +82,7 @@ import ganymedes01.etfuturum.entities.EntityParrot;
 import ganymedes01.etfuturum.entities.ModEntityList;
 import ganymedes01.etfuturum.entities.PiglinItems;
 import ganymedes01.etfuturum.items.ItemWoodSign;
+import ganymedes01.etfuturum.items.ModernPaintings;
 import ganymedes01.etfuturum.lib.Reference;
 
 import ganymedes01.etfuturum.entities.villager.VillagerJob;
@@ -399,6 +400,9 @@ public class EtFuturum {
 		ModBlocks.init();
 		ModItems.init();
 		NetherliciousMigration.preInit();
+		if (ConfigBlocksItems.enableNewPaintings) {
+			ModernPaintings.register();
+		}
 		ModEnchantments.init();
 		ModPotions.init();
 		ModernPotion.initIngredients();

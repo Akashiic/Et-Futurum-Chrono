@@ -117,6 +117,15 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			}
 		}
 
+		if (ConfigBlocksItems.enableNewPaintings) {
+			mixins.add("paintings.MixinEntityPainting");
+			mixins.add("paintings.MixinItemHangingEntity");
+			if (side == MixinEnvironment.Side.CLIENT) {
+				mixins.add("paintings.client.MixinItemHangingEntity");
+				mixins.add("paintings.client.MixinRenderPainting");
+			}
+		}
+
 		if (ConfigBlocksItems.enableNewCommandBlocks) {
 			mixins.add("commandblock.MixinBlockCommandBlock");
 		}
