@@ -1435,6 +1435,10 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			}
         }
 
+		if (side == MixinEnvironment.Side.CLIENT) {
+			mixins.add("shaders.client.MixinIdMap");
+		}
+
 		return mixins;
 	}
 
