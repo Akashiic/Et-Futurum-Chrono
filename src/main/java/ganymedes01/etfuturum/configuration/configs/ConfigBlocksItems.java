@@ -72,6 +72,7 @@ public class ConfigBlocksItems extends ConfigBase {
 	public static boolean trimModdedArmor;
 	public static boolean enableCopperEquipment;
 	public static boolean enableHorseArmors;
+	public static boolean enableMissingSpawnEggs;
 	public static boolean enableGearSmelting;
 	public static boolean enableLingeringPotions;
 	public static boolean enableCryingObsidian;
@@ -519,6 +520,7 @@ public class ConfigBlocksItems extends ConfigBase {
 		netheriteUpgradeNeedsTemplate = getBoolean("netheriteUpgradeNeedsTemplate", catItemMisc, true, "Upgrading diamond gear to netherite uses up a netherite upgrade template, as in new versions. It is in the chests of bastions, which VitaGenesis generates, and of nether fortresses, see netheriteTemplateChestWeight. Seven diamonds and netherrack make a copy of it. Requires enableSmithingTemplates.");
 		trimModdedArmor = getBoolean("trimModdedArmor", catItemMisc, false, "Armor of other mods can be decorated with smithing templates too. If it has a model of its own the decoration can look wrong.");
 		enableCopperEquipment = getBoolean("enableCopperEquipment", catItemMisc, true, "Copper tools, weapons and armor, between stone or leather and iron. They are made and repaired with any copper ingot.");
+		enableMissingSpawnEggs = getBoolean("enableMissingSpawnEggs", catItemMisc, true, "Spawn eggs for the mobs of 1.7.10 that have none: donkey, mule, skeleton and zombie horse, wither skeleton, iron and snow golem, wither and ender dragon. They are only in the creative inventory.");
 		enableHorseArmors = getBoolean("enableHorseArmors", catItemMisc, true, "Leather, copper and netherite armor for horses. Leather can be dyed. Copper has no recipe.");
 		enableGearSmelting = getBoolean("enableGearSmelting", catItemMisc, true, "Iron, chain, gold and copper equipment can be smelted into one nugget.");
 		enableLingeringPotions = getBoolean("enableLingeringPotions", catItemMisc, true, "");
@@ -587,7 +589,7 @@ public class ConfigBlocksItems extends ConfigBase {
 				|| enableCandles || enableHangingSigns || enableShelves || enableBell || enableCampfires || enableChiseledBookshelf || enableCrafter || enableDecoratedPot
 				|| enableMobHeads || enableGrindstone || enableHeavyCore || enableLectern || enablePowderSnow || enableRespawnAnchor || enableScaffolding || enableStrawBed
 				|| enableCorals || enableKelp || enableSeagrass || enableSeaPickle || enableConduit
-				|| enableFrogspawn || enableDriedGhast || enableSnifferEgg || enableTurtleEgg || enableSuspiciousBlocks || enableCrossbow || enableTrident || enableMace || enableSpears || enableLodestoneCompass || enableShield || enableBundles || enableSpyglass || enableRecoveryCompass || enableStonecutter || enableCartographyTable || enableExplorationMaps || enableLoom || enableSmithingTemplates || enableCopperEquipment || enableHorseArmors || enableCreakingHeart || enableTrialChamberBlocks
+				|| enableFrogspawn || enableDriedGhast || enableSnifferEgg || enableTurtleEgg || enableSuspiciousBlocks || enableCrossbow || enableTrident || enableMace || enableSpears || enableLodestoneCompass || enableShield || enableBundles || enableSpyglass || enableRecoveryCompass || enableStonecutter || enableCartographyTable || enableExplorationMaps || enableLoom || enableSmithingTemplates || enableCopperEquipment || enableHorseArmors || enableMissingSpawnEggs || enableCreakingHeart || enableTrialChamberBlocks
 				|| enableNewCommandBlocks || enableStructureBlocks || enableTestBlocks
 				|| enableSpectralArrows || enableGlowItemFrames || enableCushions || enableBounce || enableFlurry;
 	}

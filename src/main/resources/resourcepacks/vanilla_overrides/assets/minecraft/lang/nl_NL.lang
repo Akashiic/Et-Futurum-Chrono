@@ -1126,3 +1126,5 @@ mount.onboard=Druk op %1$s om af te stappen
 build.tooHigh=Hoogtelimiet voor bouwen is %s
 screenshot.success=Schermafbeelding opgeslagen als %s
 screenshot.failure=Schermafbeelding opslaan mislukt: %s
+disconnect.loginFailedInfo.serversUnavailable=De verificatieservers zijn momenteel niet bereikbaar. Probeer het later opnieuw.
+selectWorld.allowCommands.info=Opdrachten zoals /gamemode en /experience

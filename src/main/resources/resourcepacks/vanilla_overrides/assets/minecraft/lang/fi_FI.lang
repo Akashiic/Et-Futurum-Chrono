@@ -1130,3 +1130,7 @@ mount.onboard=Hyppää pois painamalla %1$s
 build.tooHigh=Rakentamisen enimmäiskorkeus on %s
 screenshot.success=Kuvankaappaus tallennettu nimellä %s
 screenshot.failure=Kuvankaappausta ei voitu tallentaa: %s
+disconnect.loginFailedInfo.serversUnavailable=Todentamispalvelimet eivät ole juuri nyt saavutettavissa. Yritä uudestaan.
+menu.online=Minecraft Realms
+selectWorld.allowCommands.info=Komennot kuten /gamemode, /experience
+soundCategory.neutral=Ystävälliset olennot

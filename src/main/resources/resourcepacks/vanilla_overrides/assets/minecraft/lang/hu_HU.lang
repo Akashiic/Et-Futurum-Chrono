@@ -1124,3 +1124,6 @@ mount.onboard=Nyomd meg a %1$s gombot a leszálláshoz
 build.tooHigh=Az építés felső határa %s blokk
 screenshot.success=Képernyőkép elmentve %s fájlnéven
 screenshot.failure=Képernyőkép mentése sikertelen: %s
+disconnect.loginFailedInfo.serversUnavailable=A hitelesítő szerverek jelenleg nem elérhetőek. Próbálkozz újra később.
+menu.online=Minecraft Realms
+selectWorld.allowCommands.info=Olyan parancsok, mint /gamemode, /experience

@@ -496,6 +496,16 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("cartography.MixinItemMap");
 		}
 
+		if (ConfigFunctions.enableModernMapColors) {
+			mixins.add("maps.MixinEntityPlayerMPColumns");
+			mixins.add("maps.MixinItemMapColors");
+			mixins.add("maps.MixinMapInfo");
+			if (side == MixinEnvironment.Side.CLIENT) {
+				mixins.add("maps.client.MixinMapItemRendererLight");
+				mixins.add("maps.client.MixinMapItemRendererInstance");
+			}
+		}
+
 		if (ConfigBlocksItems.enableExplorationMaps) {
 			mixins.add("maps.MixinEntityPlayerMP");
 			mixins.add("maps.MixinItemEmptyMap");
@@ -1068,6 +1078,7 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 				mixins.add("moderngui.client.MixinGuiKeyBindingList");
 				mixins.add("moderngui.client.MixinGuiKeyBindingList_KeyEntry");
 				mixins.add("moderngui.client.MixinGuiKeyBindingList_CategoryEntry");
+				mixins.add("moderngui.client.GuiEditSignAccessor");
 				mixins.add("moderngui.client.GuiLanguageListAccessor");
 				mixins.add("moderngui.client.MixinGuiLanguage");
 				if (ConfigFunctions.enableRecipeBook) {

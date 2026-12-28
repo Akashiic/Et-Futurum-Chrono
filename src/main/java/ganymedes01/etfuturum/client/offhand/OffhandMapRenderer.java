@@ -119,10 +119,10 @@ final class OffhandMapRenderer {
 		GL11.glScalef(0.38F, 0.38F, 0.38F);
 		GL11.glTranslatef(-0.5F, -0.5F, 0);
 		GL11.glScalef(1F / MAP_SIZE, 1F / MAP_SIZE, 1F / MAP_SIZE);
+		GL11.glDisable(GL11.GL_LIGHTING); // Maps are as bright from each side
 		GL11.glColor4f(1, 1, 1, 1);
 		mc.getTextureManager().bindTexture(MapBackground.get(stack, BACKGROUND));
 		Tessellator tessellator = Tessellator.instance;
-		GL11.glNormal3f(0, 0, -1);
 		tessellator.startDrawingQuads();
 		tessellator.addVertexWithUV(-BORDER, MAP_SIZE + BORDER, 0, 0, 1);
 		tessellator.addVertexWithUV(MAP_SIZE + BORDER, MAP_SIZE + BORDER, 0, 1, 1);

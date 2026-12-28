@@ -1128,3 +1128,7 @@ mount.onboard=Stisknutím %1$s sesedneš
 build.tooHigh=Výškový limit pro stavbu je %s
 screenshot.success=Snímek uložen jako %s
 screenshot.failure=Snímek nelze uložit: %s
+disconnect.loginFailedInfo.serversUnavailable=Ověřovací servery nejsou momentálně dostupné. Zkus to znovu později.
+selectWorld.allowCommands.info=Příkazy jako /gamemode, /experience
+soundCategory.hostile=Nepřátelé
+soundCategory.neutral=Přátelská stvoření

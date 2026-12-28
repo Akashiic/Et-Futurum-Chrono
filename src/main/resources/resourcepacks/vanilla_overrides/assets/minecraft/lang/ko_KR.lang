@@ -1130,3 +1130,7 @@ mount.onboard=내리려면 %1$s을(를) 누르세요
 build.tooHigh=건축 높이 제한은 %s입니다
 screenshot.success=%s로 스크린샷을 저장했습니다
 screenshot.failure=스크린샷을 저장하지 못했습니다: %s
+disconnect.loginFailedInfo.serversUnavailable=인증 서버에 현재 연결할 수 없습니다. 다시 시도해 주세요.
+selectWorld.allowCommands.info=/gamemode, /experience 같은 명령어들
+soundCategory.hostile=적대적 몹
+soundCategory.neutral=친화적 몹

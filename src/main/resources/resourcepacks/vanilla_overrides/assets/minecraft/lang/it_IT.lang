@@ -1127,3 +1127,6 @@ mount.onboard=Premi %1$s per scendere
 build.tooHigh=Altezza massima di costruzione: %s
 screenshot.success=Schermata salvata: %s
 screenshot.failure=Impossibile salvare la schermata: %s
+disconnect.loginFailedInfo.serversUnavailable=I server di autenticazione non sono al momento raggiungibili. Riprova più tardi.
+selectWorld.allowCommands.info=Comandi come «/gamemode», «/experience» ecc.
+soundCategory.neutral=Creature pacifiche

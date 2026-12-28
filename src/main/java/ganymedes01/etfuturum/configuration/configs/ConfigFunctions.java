@@ -163,6 +163,7 @@ public class ConfigFunctions extends ConfigBase {
 	public static boolean enableNetheriteFlammable;
 	public static boolean enableExtraBurnableBlocks;
 	public static boolean enableModernBlockProperties;
+	public static boolean enableModernMapColors;
 	public static boolean enableModernItemProperties;
 	public static boolean enableModernBlockShapes;
 	public static boolean enableModernBlockPlacement;
@@ -249,6 +250,7 @@ public class ConfigFunctions extends ConfigBase {
 		//changes
 		enableExtraBurnableBlocks = getBoolean("enableExtraBurnableBlocks", catChanges, true, "Fences, gates and dead bushes burn");
 		enableModernBlockProperties = getBoolean("enableModernBlockProperties", catChanges, true, "Vanilla blocks whose hardness, blast resistance or preferred tool has changed since 1.7.10, such as pistons, buttons and pressure plates, get the new values. Values that another mod has changed are kept. Entities also suffocate in ice, glowstone, slime blocks, pistons, TNT and similar blocks.");
+		enableModernMapColors = getBoolean("enableModernMapColors", catChanges, true, "Maps show blocks with the colors of newer versions, which have 26 more colors, find the highest block like them, and are drawn faster.");
 		enableModernBlockShapes = getBoolean("enableModernBlockShapes", catChanges, true, "Anvils, hoppers, beds, cauldrons, plants, redstone, torches and other blocks have the outline, the clickable area and the collision box of the newest version, and plants are moved away from the center of their block the same way. Has to be the same on the server and the clients.");
 		enableModernBlockPlacement = getBoolean("enableModernBlockPlacement", catChanges, true, "Blocks can be placed and stay where they can in the newest version: torches, buttons and levers on glass, rails and repeaters on cauldrons, lanterns below fences, snow on glass, flower pots, beds, fence gates, heads and carved pumpkins anywhere. Fences, walls and panes connect to every full side. Blocks for walls look for another side if the clicked one cannot hold them. Buttons on the floor turn to the player, and signs replace grass. Pistons, dispensers, droppers, observers and barrels face the player by where they look, not by where they stand. Tripwires and candles stay without a block below. Water and lava do not wash away rails, candles, scaffolding and other blocks that can hold water there. Mobs also spawn on the same blocks as there. Has to be the same on the server and the clients.");
 		enableModernToolUse = getBoolean("enableModernToolUse", catChanges, true, "Tools change blocks like in the newest version: shovels make paths of coarse and rooted dirt too and only below air, hoes till paths but not podzol, and axes and honeycombs change all copper blocks when sneaking, and doors, trapdoors and chests only then. A click with an item that isn't a block does nothing more on lecterns and redstone ore, and dragon eggs only teleport above a block.");

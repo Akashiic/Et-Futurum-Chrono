@@ -183,6 +183,7 @@ import ganymedes01.etfuturum.recipes.StonecutterRecipes;
 import ganymedes01.etfuturum.shapes.BlockShapes;
 import ganymedes01.etfuturum.shapes.BlockSupport;
 import ganymedes01.etfuturum.spectator.SpectatorMode;
+import ganymedes01.etfuturum.world.map.ModernMapColors;
 import ganymedes01.etfuturum.world.EtFuturumLateWorldGenerator;
 import ganymedes01.etfuturum.world.EtFuturumWorldGenerator;
 import ganymedes01.etfuturum.world.GroupSpawner;
@@ -407,6 +408,7 @@ public class EtFuturum {
 		ModBlocks.init();
 		ModItems.init();
 		ModernBlockProperties.init();
+		ModernMapColors.load();
 		if (ConfigFunctions.enableModernItemProperties) {
 			ModernItemProperties.init();
 		}
