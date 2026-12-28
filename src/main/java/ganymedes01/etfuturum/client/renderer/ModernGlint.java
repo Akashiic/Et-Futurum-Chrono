@@ -7,6 +7,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.OpenGlHelper;
 import net.minecraft.client.resources.IResourceManager;
 import net.minecraft.client.resources.IResourceManagerReloadListener;
+import net.minecraft.item.ItemStack;
 import net.minecraft.util.ResourceLocation;
 import org.lwjgl.BufferUtils;
 import org.lwjgl.opengl.GL11;
@@ -57,6 +58,25 @@ public enum ModernGlint {
 	 */
 	public static boolean isEnabled() {
 		return isAvailable;
+	}
+
+	/**
+	 * Items with more than one icon get their glint after the last one, so that the parts that are not covered don't get it twice.
+	 *
+	 * @param hasEffect What the item says about the pass
+	 */
+	public static boolean hasEffect(ItemStack stack, int pass, boolean hasEffect) {
+		if (!isAvailable || !stack.getItem().requiresMultipleRenderPasses()) {
+			return hasEffect;
+		}
+		int last = stack.getItem().getRenderPasses(stack.getItemDamage()) - 1;
+		if (pass != last) {
+			return false;
+		}
+		for (int i = 0; i < last && !hasEffect; i++) {
+			hasEffect = stack.hasEffect(i);
+		}
+		return hasEffect;
 	}
 
 	/**

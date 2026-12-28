@@ -5,6 +5,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import ganymedes01.etfuturum.client.renderer.ModernGlint;
 import net.minecraft.client.renderer.ItemRenderer;
 import net.minecraft.client.renderer.Tessellator;
+import net.minecraft.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -25,6 +26,11 @@ public abstract class MixinItemRenderer {
 
 	@Unique
 	private int etfuturum$glintLayer;
+
+	@WrapOperation(method = etfuturum$METHOD, at = @At(value = "INVOKE", target = "Lnet/minecraft/item/ItemStack;hasEffect(I)Z", remap = false), remap = false)
+	private boolean etfuturum$drawGlintLast(ItemStack stack, int pass, Operation<Boolean> original) {
+		return ModernGlint.hasEffect(stack, pass, original.call(stack, pass));
+	}
 
 	@WrapOperation(method = etfuturum$METHOD, at = @At(value = "INVOKE", target = "Lorg/lwjgl/opengl/GL11;glColor4f(FFFF)V", ordinal = 0, remap = false),
 			slice = @Slice(from = @At(value = "FIELD", target = etfuturum$GLINT, remap = true), to = @At(value = "INVOKE", target = etfuturum$DEPTH_FUNC, ordinal = 1, remap = false)), remap = false)

@@ -957,6 +957,7 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 				mixins.add("moblayers.client.MixinRenderPlayer");
 				mixins.add("moblayers.client.MixinRenderMinecart");
 				mixins.add("moblayers.client.RenderAccessor");
+				mixins.add("glint.client.MixinItemPotion");
 				mixins.add("glint.client.MixinItemRenderer");
 				mixins.add("glint.client.MixinRenderItem");
 				mixins.add("glint.client.MixinRendererLivingEntity");
