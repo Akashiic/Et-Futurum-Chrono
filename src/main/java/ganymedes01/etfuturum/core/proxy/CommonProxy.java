@@ -249,6 +249,7 @@ import net.minecraft.entity.EnumCreatureType;
 import net.minecraft.entity.monster.EntitySkeleton;
 import net.minecraft.entity.monster.EntityZombie;
 import net.minecraft.entity.passive.EntityWolf;
+import net.minecraft.block.Block;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
 import net.minecraft.world.World;
@@ -1019,6 +1020,13 @@ public class CommonProxy implements IGuiHandler {
 	 * When other mods are ready too.
 	 */
 	public void loadComplete() {
+	}
+
+	/**
+	 * @return If this is the client and its player has the block in one of the hands
+	 */
+	public boolean isClientHolding(Block block) {
+		return false;
 	}
 
 	/**

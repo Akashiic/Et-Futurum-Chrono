@@ -165,6 +165,7 @@ public class ConfigFunctions extends ConfigBase {
 	public static boolean enableModernBlockProperties;
 	public static boolean enableModernItemProperties;
 	public static boolean enableModernBlockShapes;
+	public static boolean enableModernBlockPlacement;
 	public static boolean enableUpdatedHarvestLevels;
 	public static boolean dropVehiclesTogether;
 	public static boolean enableNewF3Behavior;
@@ -240,6 +241,7 @@ public class ConfigFunctions extends ConfigBase {
 		enableExtraBurnableBlocks = getBoolean("enableExtraBurnableBlocks", catChanges, true, "Fences, gates and dead bushes burn");
 		enableModernBlockProperties = getBoolean("enableModernBlockProperties", catChanges, true, "Vanilla blocks whose hardness, blast resistance or preferred tool has changed since 1.7.10, such as pistons, buttons and pressure plates, get the new values. Values that another mod has changed are kept.");
 		enableModernBlockShapes = getBoolean("enableModernBlockShapes", catChanges, true, "Anvils, hoppers, beds, cauldrons, plants, redstone, torches and other blocks have the outline, the clickable area and the collision box of the newest version, and plants are moved away from the center of their block the same way. Has to be the same on the server and the clients.");
+		enableModernBlockPlacement = getBoolean("enableModernBlockPlacement", catChanges, true, "Blocks can be placed and stay where they can in the newest version: torches, buttons and levers on glass, rails and repeaters on cauldrons, lanterns below fences, snow on glass, flower pots, beds, fence gates, heads and carved pumpkins anywhere. Fences, walls and panes connect to every full side. Blocks for walls look for another side if the clicked one cannot hold them. Buttons on the floor turn to the player, and signs replace grass. Mobs also spawn on the same blocks as there. Has to be the same on the server and the clients.");
 		enableModernItemProperties = getBoolean("enableModernItemProperties", catChanges, true, "Items burn as long as in the newest version, such as boats, wool, bows and buttons, and have the name color of their new rarity. Burn times that another mod has added are kept.");
 		enableUpdatedHarvestLevels = getBoolean("enableUpdatedHarvestLevels", catChanges, true, "Packed Ice, ladders and melons have preferred tools");
 		enableSilkTouchingMushrooms = getBoolean("enableSilkMushroom", catChanges, true, "Mushroom blocks can be silk-touched");

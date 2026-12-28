@@ -92,7 +92,7 @@ public class BlockAzalea extends BlockBush implements ISubBlocksBlock, IGrowable
 
 	@Override
 	public boolean canBlockStay(World world, int x, int y, int z) {
-		return world.getBlock(x, y - 1, z).getMaterial() == Material.clay || super.canBlockStay(world, x, y, z);
+		return world.getBlock(x, y - 1, z) == Blocks.clay || super.canBlockStay(world, x, y, z);
 	}
 
 	@Override

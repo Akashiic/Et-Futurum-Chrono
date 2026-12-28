@@ -1,6 +1,7 @@
 package ganymedes01.etfuturum.core.proxy;
 
 import ganymedes01.etfuturum.client.PlayerPushing;
+import ganymedes01.etfuturum.api.OffhandAPI;
 import ganymedes01.etfuturum.client.offhand.OffhandClient;
 import ganymedes01.etfuturum.client.offhand.OffhandGui;
 import ganymedes01.etfuturum.client.offhand.OffhandHud;
@@ -326,6 +327,7 @@ import ganymedes01.etfuturum.tileentities.TileEntityTestInstance;
 import ganymedes01.etfuturum.tileentities.TileEntityTrialSpawner;
 import ganymedes01.etfuturum.tileentities.TileEntityVault;
 import ganymedes01.etfuturum.tileentities.TileEntityWoodSign;
+import net.minecraft.block.Block;
 import net.minecraft.block.BlockBed;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.settings.KeyBinding;
@@ -343,6 +345,7 @@ import net.minecraft.entity.passive.EntitySquid;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
+import net.minecraft.item.ItemStack;
 import net.minecraft.item.Item;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.tileentity.TileEntitySkull;
@@ -732,6 +735,17 @@ public class ClientProxy extends CommonProxy {
 
 			RenderManager.instance.entityRenderMap.put(EntityPlayer.class, new NewRenderPlayer());
 		}
+	}
+
+	@Override
+	public boolean isClientHolding(Block block) {
+		EntityPlayer player = Minecraft.getMinecraft().thePlayer;
+		if (player == null) {
+			return false;
+		}
+		ItemStack stack = player.getHeldItem();
+		ItemStack offhand = OffhandAPI.getOffhandItem(player);
+		return stack != null && Block.getBlockFromItem(stack.getItem()) == block || offhand != null && Block.getBlockFromItem(offhand.getItem()) == block;
 	}
 
 	@Override

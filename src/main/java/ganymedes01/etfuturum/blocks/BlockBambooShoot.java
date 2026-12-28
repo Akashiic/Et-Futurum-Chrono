@@ -4,9 +4,11 @@ import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.ModItems;
 import ganymedes01.etfuturum.client.sound.ModSounds;
 import ganymedes01.etfuturum.core.utils.Utils;
+import net.minecraft.block.Block;
 import net.minecraft.block.BlockBush;
 import net.minecraft.block.IGrowable;
 import net.minecraft.block.material.Material;
+import net.minecraft.init.Blocks;
 import net.minecraft.item.Item;
 import net.minecraft.world.World;
 
@@ -18,6 +20,16 @@ public class BlockBambooShoot extends BlockBush implements IGrowable {
 		setBlockTextureName("bamboo_stage0");
 		Utils.setBlockSound(this, ModSounds.soundBambooSapling);
 		setTickRandomly(true);
+	}
+
+	@Override
+	protected boolean canPlaceBlockOn(Block ground) {
+		return ground == Blocks.grass || ground == Blocks.dirt || ground == Blocks.mycelium || ground == Blocks.sand || ground == Blocks.gravel || ground instanceof BlockSuspicious;
+	}
+
+	@Override
+	public boolean canBlockStay(World world, int x, int y, int z) {
+		return super.canBlockStay(world, x, y, z) && world.getBlock(x, y - 1, z) != Blocks.farmland;
 	}
 
 	@Override

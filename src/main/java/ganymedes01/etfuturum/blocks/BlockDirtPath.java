@@ -3,6 +3,7 @@ package ganymedes01.etfuturum.blocks;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import ganymedes01.etfuturum.EtFuturum;
+import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
 import ganymedes01.etfuturum.core.utils.Utils;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockFarmland;
@@ -60,6 +61,12 @@ public class BlockDirtPath extends Block {
 	}
 
 	@Override
+	public void onBlockAdded(World world, int x, int y, int z) {
+		super.onBlockAdded(world, x, y, z);
+		onNeighborBlockChange(world, x, y, z, this);
+	}
+
+	@Override
 	public void onNeighborBlockChange(World world, int x, int y, int z, Block block) {
 		if (world.getBlock(x, y + 1, z).getMaterial().isSolid())
 			world.setBlock(x, y, z, Blocks.dirt);
@@ -81,7 +88,7 @@ public class BlockDirtPath extends Block {
 
 	@Override
 	public boolean isSideSolid(IBlockAccess world, int x, int y, int z, ForgeDirection side) {
-		return side != ForgeDirection.UP;
+		return ConfigFunctions.enableModernBlockPlacement ? side == ForgeDirection.DOWN : side != ForgeDirection.UP;
 	}
 
 	@Override

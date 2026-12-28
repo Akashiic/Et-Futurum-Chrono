@@ -1,8 +1,10 @@
 package ganymedes01.etfuturum.blocks.itemblocks;
 
+import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
 import ganymedes01.etfuturum.entities.OminousBanner;
 import ganymedes01.etfuturum.lib.EnumColor;
 import ganymedes01.etfuturum.recipes.ModRecipes;
+import ganymedes01.etfuturum.shapes.WallAttachment;
 import ganymedes01.etfuturum.tileentities.TileEntityBanner;
 import ganymedes01.etfuturum.tileentities.TileEntityBanner.EnumBannerPattern;
 import net.minecraft.block.Block;
@@ -42,9 +44,20 @@ public class ItemBlockBanner extends ItemBlock {
 			}
 		}
 
+		if (ConfigFunctions.enableModernBlockPlacement) {
+			int[] holder = WallAttachment.getSignHolder(world, x, y, z, side, player);
+			if (holder == null) {
+				return false;
+			}
+			x = holder[0];
+			y = holder[1];
+			z = holder[2];
+			side = holder[3];
+		}
+
 		if (side == 0) {
 			return false;
-		} else if (!block.getMaterial().isSolid()) {
+		} else if (!world.getBlock(x, y, z).getMaterial().isSolid()) {
 			return false;
 		} else {
 			switch (side) {

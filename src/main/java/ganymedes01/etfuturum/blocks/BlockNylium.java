@@ -3,6 +3,7 @@ package ganymedes01.etfuturum.blocks;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import ganymedes01.etfuturum.EtFuturum;
+import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.client.sound.ModSounds;
 import ganymedes01.etfuturum.configuration.configs.ConfigExperiments;
 import ganymedes01.etfuturum.core.utils.WoodVariant;
@@ -86,7 +87,8 @@ public class BlockNylium extends BaseSubtypesBlock implements IGrowable {
 
 	@Override
 	public boolean canSustainPlant(IBlockAccess world, int x, int y, int z, ForgeDirection direction, IPlantable plantable) {
-		return plantable != Blocks.nether_wart && plantable.getPlantType(world, x, y, z) == EnumPlantType.Nether || plantable instanceof BlockMushroom;
+		Block plant = plantable.getPlant(world, x, y, z);
+		return plant != Blocks.nether_wart && plant != ModBlocks.WITHER_ROSE.get() && plantable.getPlantType(world, x, y, z) == EnumPlantType.Nether || plant instanceof BlockMushroom;
 	}
 
 	@Override

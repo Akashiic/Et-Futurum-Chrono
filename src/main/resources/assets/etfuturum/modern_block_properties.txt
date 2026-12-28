@@ -129,6 +129,7 @@ etfuturum:oxidized_copper_trapdoor resistance=6 tool=pickaxe:1
 etfuturum:oxidized_cut_copper_stairs resistance=6 tool=pickaxe:1
 etfuturum:packed_mud resistance=3
 etfuturum:pale_oak_button tool=axe:0
+etfuturum:pale_moss_block resistance=0.1
 etfuturum:pink_concrete_stairs resistance=1.8
 etfuturum:pink_glazed_terracotta resistance=1.4
 etfuturum:pointed_dripstone resistance=3 hand=true

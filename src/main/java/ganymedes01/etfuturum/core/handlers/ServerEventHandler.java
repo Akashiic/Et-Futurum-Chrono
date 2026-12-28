@@ -114,6 +114,7 @@ import net.minecraft.block.BlockEndPortalFrame;
 import net.minecraft.block.BlockFarmland;
 import net.minecraft.block.BlockLilyPad;
 import net.minecraft.block.BlockSoulSand;
+import net.minecraft.block.BlockFenceGate;
 import net.minecraft.block.BlockTrapDoor;
 import net.minecraft.block.IGrowable;
 import net.minecraft.block.material.Material;
@@ -914,11 +915,13 @@ public class ServerEventHandler {
 		}
 	}
 
+	/** The metadata of open fence gates and trapdoors */
+	private static final int OPEN = 4;
 	private final ThreadLocal<Integer> sideHit = new ThreadLocal<>();
 
 	@SubscribeEvent
 	public void onPlaceBlock(BlockEvent.PlaceEvent event) {
-		if (ConfigFunctions.enableFloatingTrapDoors && event.placedBlock instanceof BlockTrapDoor && (sideHit.get() == 0 || sideHit.get() == 1)) {
+		if (ConfigFunctions.enableFloatingTrapDoors && event.placedBlock instanceof BlockTrapDoor && sideHit.get() != null && sideHit.get() <= 1) {
 			int l = (MathHelper.floor_double(event.player.rotationYaw * 4.0F / 360.0F + 0.5D) + 1) & 3;
 			if (l == 0) {
 				l = 2;
@@ -933,6 +936,10 @@ public class ServerEventHandler {
 				l += 8;
 			}
 			event.world.setBlockMetadataWithNotify(event.x, event.y, event.z, l, 2);
+		}
+		if (ConfigFunctions.enableModernBlockPlacement && (event.placedBlock instanceof BlockTrapDoor || event.placedBlock instanceof BlockFenceGate)
+				&& event.world.isBlockIndirectlyGettingPowered(event.x, event.y, event.z)) {
+			event.world.setBlockMetadataWithNotify(event.x, event.y, event.z, event.world.getBlockMetadata(event.x, event.y, event.z) | OPEN, 2);
 		}
 	}
 
