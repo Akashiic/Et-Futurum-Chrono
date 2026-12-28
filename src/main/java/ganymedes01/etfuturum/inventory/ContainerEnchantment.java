@@ -3,6 +3,7 @@ package ganymedes01.etfuturum.inventory;
 import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.advancement.OverworldAdvancement;
 import ganymedes01.etfuturum.api.EnchantingFuelRegistry;
+import ganymedes01.etfuturum.core.utils.EnchantingPower;
 import ganymedes01.etfuturum.lib.Reference;
 import ganymedes01.etfuturum.storage.EtFuturumPlayer;
 import invtweaks.api.container.InventoryContainer;
@@ -11,7 +12,6 @@ import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.init.Items;
-
 import net.minecraft.inventory.Container;
 import net.minecraft.inventory.ICrafting;
 import net.minecraft.inventory.IInventory;
@@ -19,7 +19,6 @@ import net.minecraft.inventory.InventoryBasic;
 import net.minecraft.inventory.Slot;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
-import net.minecraftforge.common.ForgeHooks;
 
 import java.util.List;
 import java.util.Random;
@@ -181,22 +180,8 @@ public class ContainerEnchantment extends Container {
 
 			if (var2 != null && var2.isItemEnchantable()) {
 				if (!world.isRemote) {
-					power = 0;
+					power = EnchantingPower.getPower(world, posX, posY, posZ);
 					int j;
-
-					for (j = -1; j <= 1; ++j)
-						for (int k = -1; k <= 1; ++k)
-							if ((j != 0 || k != 0) && world.isAirBlock(posX + k, posY, posZ + j) && world.isAirBlock(posX + k, posY + 1, posZ + j)) {
-								power += (int) ForgeHooks.getEnchantPower(world, posX + k * 2, posY, posZ + j * 2);
-								power += (int) ForgeHooks.getEnchantPower(world, posX + k * 2, posY + 1, posZ + j * 2);
-
-								if (k != 0 && j != 0) {
-									power += (int) ForgeHooks.getEnchantPower(world, posX + k * 2, posY, posZ + j);
-									power += (int) ForgeHooks.getEnchantPower(world, posX + k * 2, posY + 1, posZ + j);
-									power += (int) ForgeHooks.getEnchantPower(world, posX + k, posY, posZ + j * 2);
-									power += (int) ForgeHooks.getEnchantPower(world, posX + k, posY + 1, posZ + j * 2);
-								}
-							}
 
 					rand.setSeed(enchantmentSeed);
 
@@ -272,7 +257,7 @@ public class ContainerEnchantment extends Container {
 					}
 
 					tableInventory.markDirty();
-					enchantmentSeed = rand.nextInt();
+					enchantmentSeed = getEnchantSeed(player);
 					onCraftMatrixChanged(tableInventory);
 				}
 			}

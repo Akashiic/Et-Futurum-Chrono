@@ -1,6 +1,7 @@
 package ganymedes01.etfuturum.inventory;
 
 import ganymedes01.etfuturum.ModBlocks;
+import ganymedes01.etfuturum.enchantment.Curse;
 import ganymedes01.etfuturum.lib.Reference;
 import net.minecraft.enchantment.Enchantment;
 import net.minecraft.enchantment.EnchantmentHelper;
@@ -17,6 +18,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.world.World;
 
+import java.util.LinkedHashMap;
 import java.util.Map;
 
 /**
@@ -66,8 +68,17 @@ public class ContainerGrindstone extends Container {
 		return enchantments;
 	}
 
-	private static ItemStack withoutEnchantments(ItemStack stack) {
-		if (stack.getItem() == Items.enchanted_book) {
+	/**
+	 * Curses stay on the item.
+	 *
+	 * @param other Another item whose curses are added, or null
+	 */
+	private static ItemStack withoutEnchantments(ItemStack stack, ItemStack other) {
+		Map<Integer, Integer> curses = getCurses(stack);
+		if (other != null) {
+			getCurses(other).forEach(curses::putIfAbsent);
+		}
+		if (stack.getItem() == Items.enchanted_book && curses.isEmpty()) {
 			ItemStack book = new ItemStack(Items.book, stack.stackSize);
 			if (stack.hasDisplayName()) {
 				book.setStackDisplayName(stack.getDisplayName());
@@ -78,12 +89,23 @@ public class ContainerGrindstone extends Container {
 		NBTTagCompound nbt = plain.getTagCompound();
 		if (nbt != null) {
 			nbt.removeTag("ench");
+			nbt.removeTag("StoredEnchantments");
 			nbt.removeTag("RepairCost");
 			if (nbt.hasNoTags()) {
 				plain.setTagCompound(null);
 			}
 		}
+		if (!curses.isEmpty()) {
+			EnchantmentHelper.setEnchantments(curses, plain);
+			plain.setRepairCost((1 << curses.size()) - 1); // As if each of them had been added in an anvil
+		}
 		return plain;
+	}
+
+	private static Map<Integer, Integer> getCurses(ItemStack stack) {
+		Map<Integer, Integer> curses = new LinkedHashMap<>(getEnchantments(stack));
+		curses.keySet().removeIf(id -> !Curse.isCurse(Enchantment.enchantmentsList[id]));
+		return curses;
 	}
 
 	private static ItemStack getResult(ItemStack first, ItemStack second) {
@@ -92,7 +114,7 @@ public class ContainerGrindstone extends Container {
 		}
 		if (first == null || second == null) {
 			ItemStack stack = first == null ? second : first;
-			return getEnchantments(stack).isEmpty() ? null : withoutEnchantments(stack);
+			return getEnchantments(stack).isEmpty() ? null : withoutEnchantments(stack, null);
 		}
 		if (first.getItem() != second.getItem()) {
 			return null;
@@ -108,7 +130,7 @@ public class ContainerGrindstone extends Container {
 			}
 			merged.stackSize = 2;
 		}
-		return withoutEnchantments(merged);
+		return withoutEnchantments(merged, second);
 	}
 
 	/**
@@ -125,7 +147,7 @@ public class ContainerGrindstone extends Container {
 			if (stack != null) {
 				for (Map.Entry<Integer, Integer> entry : getEnchantments(stack).entrySet()) {
 					Enchantment enchantment = Enchantment.enchantmentsList[entry.getKey()];
-					if (enchantment != null) {
+					if (enchantment != null && !Curse.isCurse(enchantment)) {
 						amount += enchantment.getMinEnchantability(entry.getValue());
 					}
 				}

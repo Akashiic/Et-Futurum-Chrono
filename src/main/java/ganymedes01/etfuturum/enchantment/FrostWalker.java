@@ -52,11 +52,6 @@ public class FrostWalker extends Enchantment {
 	}
 
 	@Override
-	public boolean isAllowedOnBooks() {
-		return false;
-	}
-
-	@Override
 	public boolean canApplyTogether(Enchantment other) {
 		return super.canApplyTogether(other) && other != ModEnchantments.depthStrider;
 	}
@@ -79,5 +74,13 @@ public class FrostWalker extends Enchantment {
 			return;
 		}
 		BlockFrostedIce.freezeWater(entity, Math.min(MAX_RADIUS, 2 + level));
+	}
+
+	/**
+	 * Books from the enchanting table never have it, only those that are found or bought.
+	 */
+	@Override
+	public boolean isAllowedOnBooks() {
+		return false;
 	}
 }

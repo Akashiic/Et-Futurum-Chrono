@@ -215,21 +215,27 @@ public class ContainerAnvil extends ContainerRepair {
 
 			maximumCost = wasRenamed && !wasFixed ? Math.min(cost + i, TOO_EXPENSIVE - 1) : cost + i;
 
-			if (i <= 0)
+			if (i <= 0) {
 				itemstack1 = null;
+				maximumCost = 0;
+			}
 
 			if (maximumCost >= TOO_EXPENSIVE && !player.capabilities.isCreativeMode)
 				itemstack1 = null;
 
-			if (itemstack1 != null && wasFixed) {
+			if (itemstack1 != null) {
 				int repairCost = itemstack1.getRepairCost();
 
 				if (itemstack2 != null && repairCost < itemstack2.getRepairCost())
 					repairCost = itemstack2.getRepairCost();
 
-				repairCost = repairCost * 2 + 1;
-				itemstack1.setRepairCost(repairCost);
-				EnchantmentHelper.setEnchantments(map, itemstack1);
+				if (wasFixed) {
+					repairCost = repairCost * 2 + 1;
+					EnchantmentHelper.setEnchantments(map, itemstack1);
+				}
+				if (repairCost != itemstack1.getRepairCost()) {
+					itemstack1.setRepairCost(repairCost);
+				}
 			}
 
 			outputSlot.setInventorySlotContents(0, itemstack1);

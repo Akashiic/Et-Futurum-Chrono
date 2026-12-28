@@ -28,14 +28,14 @@ public class Mending extends Enchantment {
 		return other != Enchantment.infinity && super.canApplyTogether(other);
 	}
 
-	/**
-	 * No enchanting table gives it, not even to books.
-	 */
 	@Override
 	public boolean canApplyAtEnchantingTable(ItemStack stack) {
 		return false;
 	}
 
+	/**
+	 * Books from the enchanting table never have it, only those that are found or bought.
+	 */
 	@Override
 	public boolean isAllowedOnBooks() {
 		return false;
