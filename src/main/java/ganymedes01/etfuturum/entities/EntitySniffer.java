@@ -448,6 +448,11 @@ public class EntitySniffer extends EntityAnimal implements IHeadTurnLimit {
 			if (ticks == SEED_TICK) {
 				dropSeed();
 			}
+			BlockPos head = getHeadBlock();
+			if (!canDig(head.getX(), head.getY() - 1, head.getZ())) {
+				begin(State.IDLING, 0);
+				return;
+			}
 			if (ticks >= endTick) {
 				digCooldown = COOLDOWN;
 				playSound(getSound("digging_stop"), 1, 1);

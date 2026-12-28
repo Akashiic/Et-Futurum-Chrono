@@ -116,7 +116,7 @@ public class EntityPufferfish extends EntityFish {
 
 	private static boolean isScary(EntityLivingBase entity) {
 		return entity.isEntityAlive() && !(entity instanceof EntityFish) && !(entity instanceof EntityWaterMob) && !(entity instanceof EntityTurtle)
-				&& !(entity instanceof EntityDolphin) && !(entity instanceof EntityGuardian) && !(entity instanceof EntityAbstractNautilus)
+				&& !(entity instanceof EntityDolphin) && !(entity instanceof EntityGuardian) && !(entity instanceof EntityAbstractNautilus) && !(entity instanceof EntitySulfurCube)
 				&& !(entity instanceof EntityPlayer player && (player.capabilities.isCreativeMode || SpectatorMode.isSpectator(player)));
 	}
 

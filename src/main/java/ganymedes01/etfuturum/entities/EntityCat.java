@@ -5,6 +5,7 @@ import ganymedes01.etfuturum.compat.CompatBelowCore;
 import ganymedes01.etfuturum.core.handlers.MobSoundHandler;
 import ganymedes01.etfuturum.core.handlers.ParrotShoulderHandler;
 import ganymedes01.etfuturum.core.utils.helpers.BlockPos;
+import ganymedes01.etfuturum.entities.ai.EndermanBlocks;
 import ganymedes01.etfuturum.entities.ai.EntityAICustomAvoidEntity;
 import ganymedes01.etfuturum.entities.ai.EntityAICustomNearestAttackableTarget;
 import ganymedes01.etfuturum.entities.ai.EntityAIMoveToBlock;
@@ -851,7 +852,7 @@ public class EntityCat extends EntityOcelot {
 			double offsetZ = z + 0.5D - posZ;
 			AxisAlignedBB target = boundingBox.getOffsetBoundingBox(offsetX, offsetY, offsetZ);
 			Block ground = worldObj.getBlock(x, y - 1, z);
-			if (y > minY && ground != Blocks.cactus && worldObj.getCollidingBoundingBoxes(EntityCat.this, target).isEmpty() && !worldObj.isAnyLiquid(target)
+			if (y > minY && !EndermanBlocks.isDangerous(ground) && !EndermanBlocks.isDangerous(worldObj.getBlock(x, y, z)) && worldObj.getCollidingBoundingBoxes(EntityCat.this, target).isEmpty() && !worldObj.isAnyLiquid(target)
 					&& !worldObj.func_147470_e/*isBurning*/(target)) {
 				setPositionAndUpdate(x + 0.5D, y, z + 0.5D);
 			}
