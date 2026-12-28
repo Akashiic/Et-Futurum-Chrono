@@ -449,8 +449,11 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 		}
 
 		if (ConfigFunctions.enableModernMapColors) {
+			mixins.add("maps.MixinEntityPlayerMPColumns");
 			mixins.add("maps.MixinItemMapColors");
+			mixins.add("maps.MixinMapInfo");
 			if (side == MixinEnvironment.Side.CLIENT) {
+				mixins.add("maps.client.MixinMapItemRendererLight");
 				mixins.add("maps.client.MixinMapItemRendererInstance");
 			}
 		}
