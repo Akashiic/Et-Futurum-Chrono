@@ -284,7 +284,7 @@ public final class DragonBrain implements IExtendedEntityProperties {
 		dragon.renderYawOffset = dragon.rotationYaw;
 		moveParts();
 		if (!world.isRemote) {
-			dragon.slowed = ((DragonAccess) dragon).etfuturum$destroyBlocks(dragon.dragonPartHead.boundingBox) | ((DragonAccess) dragon).etfuturum$destroyBlocks(dragon.dragonPartBody.boundingBox);
+			dragon.slowed = ((DragonAccess) dragon).etfuturum$destroyBlocks(dragon.dragonPartHead.boundingBox) | ((DragonAccess) dragon).etfuturum$destroyBlocks(((DragonAccess) dragon).etfuturum$getNeck().boundingBox) | ((DragonAccess) dragon).etfuturum$destroyBlocks(dragon.dragonPartBody.boundingBox);
 		}
 	}
 
@@ -355,7 +355,9 @@ public final class DragonBrain implements IExtendedEntityProperties {
 	@SuppressWarnings("unchecked")
 	private void moveParts() {
 		boolean isSitting = getPhase().isSitting();
-		dragon.dragonPartHead.width = dragon.dragonPartHead.height = 3;
+		EntityDragonPart neckPart = ((DragonAccess) dragon).etfuturum$getNeck();
+		dragon.dragonPartHead.width = dragon.dragonPartHead.height = 1;
+		neckPart.width = neckPart.height = 3;
 		dragon.dragonPartTail1.width = dragon.dragonPartTail1.height = 2;
 		dragon.dragonPartTail2.width = dragon.dragonPartTail2.height = 2;
 		dragon.dragonPartTail3.width = dragon.dragonPartTail3.height = 2;
@@ -363,7 +365,7 @@ public final class DragonBrain implements IExtendedEntityProperties {
 		dragon.dragonPartBody.width = 5;
 		dragon.dragonPartWing1.height = 2;
 		dragon.dragonPartWing1.width = 4;
-		dragon.dragonPartWing2.height = 3;
+		dragon.dragonPartWing2.height = 2;
 		dragon.dragonPartWing2.width = 4;
 
 		double[] neck = dragon.getMovementOffsets(5, 1);
@@ -381,7 +383,7 @@ public final class DragonBrain implements IExtendedEntityProperties {
 			DragonAccess access = (DragonAccess) dragon;
 			for (EntityDragonPart wing : new EntityDragonPart[]{dragon.dragonPartWing1, dragon.dragonPartWing2}) {
 				List<Entity> hit = getVictims(wing.boundingBox.expand(4, 2, 4).offset(0, -2, 0));
-				access.etfuturum$push(hit);
+				push(hit);
 				if (!isSitting) {
 					for (Entity entity : hit) {
 						if (entity instanceof EntityLivingBase living && living.func_142015_aE/*getRevengeTimer*/() < living.ticksExisted - 2) {
@@ -391,18 +393,32 @@ public final class DragonBrain implements IExtendedEntityProperties {
 				}
 			}
 			access.etfuturum$bite(getVictims(dragon.dragonPartHead.boundingBox.expand(1, 1, 1)));
+			access.etfuturum$bite(getVictims(neckPart.boundingBox.expand(1, 1, 1)));
 		}
 
 		float yaw = dragon.rotationYaw * RADIANS - ((DragonAccess) dragon).etfuturum$getYawVelocity() * 0.01F;
 		double headY = isSitting ? -1 : dragon.getMovementOffsets(0, 1)[1] - neck[1];
-		movePart(dragon.dragonPartHead, MathHelper.sin(yaw) * 5.5F * tiltX, headY - tiltY * 5.5F, -MathHelper.cos(yaw) * 5.5F * tiltX);
+		movePart(dragon.dragonPartHead, MathHelper.sin(yaw) * 6.5F * tiltX, headY + tiltY * 6.5F, -MathHelper.cos(yaw) * 6.5F * tiltX);
+		movePart(neckPart, MathHelper.sin(yaw) * 5.5F * tiltX, headY + tiltY * 5.5F, -MathHelper.cos(yaw) * 5.5F * tiltX);
 
 		EntityDragonPart[] tail = {dragon.dragonPartTail1, dragon.dragonPartTail2, dragon.dragonPartTail3};
 		for (int i = 0; i < tail.length; i++) {
 			double[] offset = dragon.getMovementOffsets(12 + i * 2, 1);
 			float angle = dragon.rotationYaw * RADIANS + MathHelper.wrapAngleTo180_float((float) (offset[0] - neck[0])) * RADIANS;
 			float distance = (i + 1) * 2;
-			movePart(tail[i], -(x * 1.5F + MathHelper.sin(angle) * distance) * tiltX, offset[1] - neck[1] + (distance + 1.5F) * tiltY + 1.5D, (z * 1.5F + MathHelper.cos(angle) * distance) * tiltX);
+			movePart(tail[i], -(x * 1.5F + MathHelper.sin(angle) * distance) * tiltX, offset[1] - neck[1] - (distance + 1.5F) * tiltY + 1.5D, (z * 1.5F + MathHelper.cos(angle) * distance) * tiltX);
+		}
+	}
+
+	private void push(List<Entity> entities) {
+		AxisAlignedBB body = dragon.dragonPartBody.boundingBox;
+		for (Entity entity : entities) {
+			if (entity instanceof EntityLivingBase) {
+				double x = entity.posX - (body.minX + body.maxX) / 2;
+				double z = entity.posZ - (body.minZ + body.maxZ) / 2;
+				double distance = Math.max(x * x + z * z, 0.1D);
+				entity.addVelocity(x / distance * 4, 0.2D, z / distance * 4);
+			}
 		}
 	}
 
@@ -812,7 +828,7 @@ public final class DragonBrain implements IExtendedEntityProperties {
 			}
 			return false;
 		}
-		if (part != dragon.dragonPartHead) {
+		if (part != dragon.dragonPartHead && part != ((DragonAccess) dragon).etfuturum$getNeck()) {
 			amount = amount / 4 + Math.min(amount, 1);
 		}
 		if (amount < 0.01F) {

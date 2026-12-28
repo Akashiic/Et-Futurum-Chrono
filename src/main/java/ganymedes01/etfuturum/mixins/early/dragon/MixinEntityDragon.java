@@ -12,8 +12,10 @@ import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
+import org.apache.commons.lang3.ArrayUtils;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
@@ -33,8 +35,13 @@ public abstract class MixinEntityDragon extends EntityLiving implements DragonAc
 	}
 
 	@Shadow
-	private void collideWithEntities(List<Entity> entities) {
-	}
+	public EntityDragonPart[] dragonPartArray;
+
+	@Shadow
+	public EntityDragonPart dragonPartHead;
+
+	@Unique
+	private EntityDragonPart etfuturum$neck;
 
 	@Shadow
 	private void attackEntitiesInList(List<Entity> entities) {
@@ -52,14 +59,21 @@ public abstract class MixinEntityDragon extends EntityLiving implements DragonAc
 	@Shadow
 	protected abstract boolean func_82195_e(DamageSource source, float amount);
 
+	/** The last one, so that the others keep their numbers. */
+	@Inject(method = "<init>", at = @At("RETURN"))
+	private void addNeck(World world, CallbackInfo ci) {
+		etfuturum$neck = new EntityDragonPart((EntityDragon) (Object) this, "neck", 0, 0);
+		dragonPartArray = ArrayUtils.add(dragonPartArray, etfuturum$neck);
+	}
+
 	@Override
 	public void etfuturum$updateCrystal() {
 		updateDragonEnderCrystal();
 	}
 
 	@Override
-	public void etfuturum$push(List<Entity> entities) {
-		collideWithEntities(entities);
+	public EntityDragonPart etfuturum$getNeck() {
+		return etfuturum$neck;
 	}
 
 	@Override
@@ -107,6 +121,8 @@ public abstract class MixinEntityDragon extends EntityLiving implements DragonAc
 		if (brain != null) {
 			brain.tick();
 			ci.cancel();
+		} else {
+			etfuturum$neck.setPosition(dragonPartHead.posX, dragonPartHead.posY, dragonPartHead.posZ);
 		}
 	}
 
