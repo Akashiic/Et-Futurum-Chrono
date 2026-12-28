@@ -7,6 +7,7 @@
 
 # Parts of older blocks that have their own texture now
 bamboo_fence = bamboo_fence
+mangrove_propagule_item = item/mangrove_propagule
 bamboo_fence_particle = bamboo_fence_particle
 bamboo_fence_gate = bamboo_fence_gate
 bamboo_fence_gate_particle = bamboo_fence_gate_particle
