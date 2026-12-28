@@ -672,8 +672,12 @@ public class EntityAxolotl extends EntityAnimal implements IBucketable {
 			if (isInWater()) {
 				return false;
 			}
-			runDelay = Math.min(runDelay, INTERVAL / 3);
 			return super.shouldExecute();
+		}
+
+		@Override
+		protected int getSearchDelay() {
+			return INTERVAL;
 		}
 
 		@Override

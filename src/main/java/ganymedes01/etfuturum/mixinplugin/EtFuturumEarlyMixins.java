@@ -295,6 +295,7 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 
 		if (ConfigEntities.enableModernAnimals) {
 			mixins.add("animals.MixinEntityAIPanic");
+			mixins.add("animals.MixinEntityAITempt");
 			mixins.add("animals.MixinEntityCow");
 			mixins.add("animals.MixinEntityHorse");
 			mixins.add("animals.MixinEntityMooshroom");
@@ -314,6 +315,12 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 
 		if (ConfigEntities.enableWaterAvoidingMobs) {
 			mixins.add("wandering.MixinEntityAIWander");
+		}
+
+		if (ConfigEntities.enableModernIdling) {
+			mixins.add("idling.MixinEntityAIWander");
+			mixins.add("idling.MixinEntityAIWatchClosest");
+			mixins.add("idling.MixinEntityAILookIdle");
 		}
 
 		if (ConfigEntities.enableModernSkeletonAI) {

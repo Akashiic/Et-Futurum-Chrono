@@ -581,7 +581,8 @@ public class EntityFrog extends EntityAnimal implements EntityAILongJump.Jumper 
 	private class CroakTask extends EntityAIBase {
 
 		private static final int TICKS = 60;
-		private static final int CHANCE = 15;
+		/** The others are walks. */
+		private static final float CHANCE = 0.6F;
 
 		private int ticks;
 
@@ -591,7 +592,7 @@ public class EntityFrog extends EntityAnimal implements EntityAILongJump.Jumper 
 
 		@Override
 		public boolean shouldExecute() {
-			return onGround && !isInWater() && getPose() == Pose.STANDING && getNavigator().noPath() && rand.nextInt(CHANCE) == 0;
+			return onGround && !isInWater() && getPose() == Pose.STANDING && getNavigator().noPath() && rand.nextFloat() < CHANCE;
 		}
 
 		@Override
@@ -620,8 +621,6 @@ public class EntityFrog extends EntityAnimal implements EntityAILongJump.Jumper 
 
 	private class StrollTask extends EntityAIBase {
 
-		private static final int CHANCE = 20;
-
 		private Vec3 target;
 
 		private StrollTask() {
@@ -630,9 +629,6 @@ public class EntityFrog extends EntityAnimal implements EntityAILongJump.Jumper 
 
 		@Override
 		public boolean shouldExecute() {
-			if (!isInWater() && rand.nextInt(CHANCE) != 0) {
-				return false;
-			}
 			target = AquaticMovement.findTarget(EntityFrog.this, 10, 7, null, 0,
 					position -> isInWater() ? AquaticMovement.isWater(worldObj, position) : AquaticMovement.isReachable(worldObj, position));
 			return target != null;
