@@ -82,6 +82,8 @@ public class ModernBlockTexturesResourcePack implements IResourcePack {
 	/** For the textures joined from many, which have no .mcmeta. It makes the game play all of their frames. */
 	private static final byte[] JOINED_FRAMES_ANIMATION = "{\"animation\": {}}".getBytes(StandardCharsets.UTF_8);
 
+	private static final Map<String, String> BLOCK_TEXTURE_NAMES = new HashMap<>();
+
 	private final Map<String, List<Layer>> overrides;
 	private static boolean modernJarFailed;
 
@@ -291,10 +293,27 @@ public class ModernBlockTexturesResourcePack implements IResourcePack {
 	}
 
 	/**
-	 * @param name Name in the folder models, without the file extension
+	 * @param name Name in the folder assets/minecraft, without the file extension
 	 */
-	public static InputStream openModernModel(String name) throws IOException {
-		return openModernFile("models/" + name + ".json");
+	public static InputStream openModernJson(String name) throws IOException {
+		return openModernFile(name + ".json");
+	}
+
+	/**
+	 * @return The names of the block textures of this version for the ones of the newer version that they are replaced with, both without the
+	 * folder. The ones that are changed in any way are left out.
+	 */
+	public static Map<String, String> getBlockTextureNames() {
+		return BLOCK_TEXTURE_NAMES;
+	}
+
+	private static void addBlockTextureNames(Map<String, List<Layer>> overrides) {
+		overrides.forEach((name, layers) -> {
+			Layer layer = layers.get(0);
+			if (layers.size() == 1 && !layer.isVanilla() && !layer.changesImage() && layer.frames == 0 && name.startsWith(VANILLA_FOLDER) && layer.texture.startsWith(MODERN_FOLDER)) {
+				BLOCK_TEXTURE_NAMES.merge(layer.texture.substring(MODERN_FOLDER.length()), name.substring(VANILLA_FOLDER.length()), (first, second) -> first.compareTo(second) < 0 ? first : second);
+			}
+		});
 	}
 
 	private static InputStream openModernFile(String name) throws IOException {
@@ -438,6 +457,7 @@ public class ModernBlockTexturesResourcePack implements IResourcePack {
 				Logger.error("Could not read the lists of textures, the old ones will be used and the new blocks will have none: " + e);
 				return;
 			}
+			addBlockTextureNames(overrides);
 			IResourcePack resourcePack = new ModernBlockTexturesResourcePack(overrides);
 			Minecraft.getMinecraft().defaultResourcePacks.add(resourcePack);
 			IResourceManager resMan = Minecraft.getMinecraft().getResourceManager();

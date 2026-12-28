@@ -38,10 +38,12 @@ public final class ModernModels {
 	public static class ModernModel {
 		private final QuadModel quads;
 		private final List<String> textures;
+		private final GuiTransform guiTransform;
 
-		private ModernModel(QuadModel quads, List<String> textures) {
+		private ModernModel(QuadModel quads, List<String> textures, GuiTransform guiTransform) {
 			this.quads = quads;
 			this.textures = textures;
+			this.guiTransform = guiTransform;
 		}
 
 		public QuadModel getQuads() {
@@ -50,6 +52,28 @@ public final class ModernModels {
 
 		public List<String> getTextures() {
 			return textures;
+		}
+
+		/**
+		 * @return How the item of the block is turned in inventories, or null if the model does not say it
+		 */
+		public GuiTransform getGuiTransform() {
+			return guiTransform;
+		}
+	}
+
+	/**
+	 * The rotation is in degrees and the translation in pixels. Everything is in the order x, y and z.
+	 */
+	public static class GuiTransform {
+		public final double[] rotation;
+		public final double[] translation;
+		public final double[] scale;
+
+		private GuiTransform(JsonObject json) {
+			rotation = json.has("rotation") ? readNumbers(json.getAsJsonArray("rotation")) : new double[3];
+			translation = json.has("translation") ? readNumbers(json.getAsJsonArray("translation")) : new double[3];
+			scale = json.has("scale") ? readNumbers(json.getAsJsonArray("scale")) : new double[]{1, 1, 1};
 		}
 	}
 
@@ -66,10 +90,28 @@ public final class ModernModels {
 	 * @param culledFaces If it has the faces that are not rendered when something is in front of them
 	 */
 	public static ModernModel load(String name, int rotationX, int rotationY, boolean culledFaces) throws IOException {
+		return loadFile("block/" + name, rotationX, rotationY, culledFaces);
+	}
+
+	/**
+	 * Loads the model that an item has.
+	 *
+	 * @param name Name in the folder models
+	 * @return null if the item is flat
+	 */
+	public static ModernModel loadItem(String name) throws IOException {
+		return loadFile(name, 0, 0, true);
+	}
+
+	private static ModernModel loadFile(String name, int rotationX, int rotationY, boolean culledFaces) throws IOException {
 		Map<String, String> variables = new HashMap<>();
 		JsonArray elements = null;
-		for (String file = "block/" + name; file != null; ) {
-			JsonObject json = read(file);
+		GuiTransform guiTransform = null;
+		for (String file = name; file != null; ) {
+			if (file.startsWith("builtin/")) {
+				return null;
+			}
+			JsonObject json = read("models/" + file);
 			if (json.has("textures")) {
 				for (Map.Entry<String, JsonElement> entry : json.getAsJsonObject("textures").entrySet()) {
 					JsonElement texture = entry.getValue();
@@ -78,6 +120,9 @@ public final class ModernModels {
 			}
 			if (elements == null && json.has("elements")) {
 				elements = json.getAsJsonArray("elements");
+			}
+			if (guiTransform == null && json.has("display") && json.getAsJsonObject("display").has("gui")) {
+				guiTransform = new GuiTransform(json.getAsJsonObject("display").getAsJsonObject("gui"));
 			}
 			file = json.has("parent") ? withoutDomain(json.get("parent").getAsString()) : null;
 		}
@@ -93,18 +138,21 @@ public final class ModernModels {
 		if (rotationX != 0) {
 			model.rotateX(-rotationX, 8, 8);
 		}
-		return new ModernModel(model.turned(rotationY / 90), textures);
+		return new ModernModel(model.turned(rotationY / 90), textures, guiTransform);
 	}
 
-	private static JsonObject read(String file) throws IOException {
-		try (Reader reader = new InputStreamReader(ModernBlockTexturesResourcePack.openModernModel(file), StandardCharsets.UTF_8)) {
+	/**
+	 * @param file Name in the folder assets/minecraft, without the file extension
+	 */
+	public static JsonObject read(String file) throws IOException {
+		try (Reader reader = new InputStreamReader(ModernBlockTexturesResourcePack.openModernJson(file), StandardCharsets.UTF_8)) {
 			return new JsonParser().parse(reader).getAsJsonObject();
 		} catch (RuntimeException e) {
-			throw new IOException("Could not read the model " + file, e);
+			throw new IOException("Could not read " + file, e);
 		}
 	}
 
-	private static String withoutDomain(String name) {
+	public static String withoutDomain(String name) {
 		return name.startsWith("minecraft:") ? name.substring("minecraft:".length()) : name;
 	}
 
@@ -120,6 +168,9 @@ public final class ModernModels {
 			}
 			JsonObject face = json.getAsJsonObject();
 			String texture = face.get("texture").getAsString();
+			if (variables.containsKey("#" + texture)) {
+				texture = "#" + texture;
+			}
 			while (variables.containsKey(texture)) {
 				texture = variables.get(texture);
 			}
