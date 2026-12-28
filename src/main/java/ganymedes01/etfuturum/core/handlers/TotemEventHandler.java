@@ -9,6 +9,8 @@ import ganymedes01.etfuturum.ModItems;
 import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
 import ganymedes01.etfuturum.network.TotemMessage;
 import ganymedes01.etfuturum.offhand.OtherHand;
+import ganymedes01.etfuturum.vibration.VibrationEvent;
+import ganymedes01.etfuturum.vibration.VibrationManager;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
@@ -73,6 +75,7 @@ public final class TotemEventHandler {
 		event.setCanceled(true);
 		entity.setHealth(Math.max(entity.getMaxHealth() * ConfigFunctions.totemHealPercent / 100F, 0.5F));
 		saved.add(entity);
+		VibrationManager.emit(VibrationEvent.ITEM_INTERACT_FINISH, entity);
 		EtFuturum.networkWrapper.sendToAllAround(new TotemMessage(entity.getEntityId()), new TargetPoint(entity.dimension, entity.posX, entity.posY, entity.posZ, EFFECT_RANGE));
 	}
 

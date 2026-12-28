@@ -10,6 +10,8 @@ import ganymedes01.etfuturum.core.utils.Utils;
 import ganymedes01.etfuturum.entities.EntityBee;
 import ganymedes01.etfuturum.lib.Reference;
 import ganymedes01.etfuturum.tileentities.TileEntityBeeHive;
+import ganymedes01.etfuturum.vibration.VibrationEvent;
+import ganymedes01.etfuturum.vibration.VibrationManager;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockContainer;
 import net.minecraft.block.material.Material;
@@ -198,6 +200,7 @@ public class BlockBeeHive extends BlockContainer {
 				world.playSoundAtEntity(player, Reference.MCAssetVer + ":block.beehive.shear", 1.0F, 1.0F);
 				dropHoneyComb(world, x, y, z);
 				itemstack.damageItem(1, player);
+				VibrationManager.emit(world, VibrationEvent.SHEAR, x, y, z, player, null);
 				flag = true;
 			} else if (itemstack.getItem() == Items.glass_bottle) {
 				if (!player.capabilities.isCreativeMode) {

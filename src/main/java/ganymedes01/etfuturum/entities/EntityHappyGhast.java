@@ -7,6 +7,7 @@ import ganymedes01.etfuturum.entities.ai.EntityAITemptWith;
 import ganymedes01.etfuturum.entities.ai.SlowMotion;
 import ganymedes01.etfuturum.leash.Leashes;
 import ganymedes01.etfuturum.lib.Reference;
+import ganymedes01.etfuturum.spectator.SpectatorMode;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.Entity;
@@ -393,7 +394,7 @@ public class EntityHappyGhast extends EntityAnimal implements SeatedMount {
 	}
 
 	private boolean isAbove(EntityPlayer player, double margin, double height) {
-		return !(player.ridingEntity instanceof EntityHappyGhast) && !(player.ridingEntity instanceof EntityMobSeat)
+		return !SpectatorMode.isSpectator(player) && !(player.ridingEntity instanceof EntityHappyGhast) && !(player.ridingEntity instanceof EntityMobSeat)
 				&& player.boundingBox.minY >= boundingBox.maxY - TOP_TOLERANCE && player.boundingBox.minY <= boundingBox.maxY + height
 				&& Math.abs(player.posX - posX) <= width / 2 + margin && Math.abs(player.posZ - posZ) <= width / 2 + margin;
 	}

@@ -372,7 +372,7 @@ public class EntityWarden extends EntityMob implements VibrationListener {
 
 	@Override
 	public boolean canReceiveVibration(VibrationEvent event, int x, int y, int z, Entity source) {
-		return isEntityAlive() && vibrationCooldown == 0 && !isInGround() && (!(source instanceof EntityLivingBase) || canTarget(source));
+		return event != VibrationEvent.FLAP && isEntityAlive() && vibrationCooldown == 0 && !isInGround() && (!(source instanceof EntityLivingBase) || canTarget(source));
 	}
 
 	@Override

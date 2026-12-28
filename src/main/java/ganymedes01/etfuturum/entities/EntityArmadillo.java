@@ -219,12 +219,14 @@ public class EntityArmadillo extends EntityAnimal {
 			resetInLove();
 			playSound(getSound("roll"), getSoundVolume(), getSoundPitch());
 			setState(State.ROLLING);
+			VibrationManager.emit(VibrationEvent.ENTITY_ACTION, this);
 		}
 	}
 
 	private void rollOut() {
 		if (isScared()) {
 			playSound(getSound("unroll_finish"), getSoundVolume(), getSoundPitch());
+			VibrationManager.emit(VibrationEvent.ENTITY_ACTION, this);
 			setState(State.IDLE);
 		}
 	}

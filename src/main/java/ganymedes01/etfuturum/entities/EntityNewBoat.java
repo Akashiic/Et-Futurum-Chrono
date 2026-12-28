@@ -36,6 +36,8 @@ import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
 import org.apache.commons.lang3.ArrayUtils;
 import ganymedes01.etfuturum.configuration.configs.ConfigTweaks;
+import ganymedes01.etfuturum.vibration.VibrationEvent;
+import ganymedes01.etfuturum.vibration.VibrationManager;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -295,6 +297,7 @@ public class EntityNewBoat extends Entity {
 			this.setTimeSinceHit(10);
 			this.setDamageTaken(this.getDamageTaken() + amount * 10.0F);
 			this.setBeenAttacked();
+			VibrationManager.emit(worldObj, VibrationEvent.ENTITY_DAMAGE, posX, boundingBox.minY, posZ, source.getEntity(), null);
 			boolean flag = source.getEntity() instanceof EntityPlayer && ((EntityPlayer) source.getEntity()).capabilities.isCreativeMode;
 
 			if (flag || this.getDamageTaken() > 40.0F) {

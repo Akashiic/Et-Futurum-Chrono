@@ -6,6 +6,8 @@ import ganymedes01.etfuturum.entities.ai.EntityAIFollowAdult;
 import ganymedes01.etfuturum.entities.ai.EntityAIIdleWalk;
 import ganymedes01.etfuturum.entities.ai.EntityAITemptWith;
 import ganymedes01.etfuturum.lib.Reference;
+import ganymedes01.etfuturum.vibration.VibrationEvent;
+import ganymedes01.etfuturum.vibration.VibrationManager;
 import net.minecraft.block.Block;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityAgeable;
@@ -344,6 +346,7 @@ public class EntityCamel extends EntityHorse implements SeatedMount {
 		}
 		if (eats) {
 			playSound(getSound("eat"), 1, 1 + (rand.nextFloat() - rand.nextFloat()) * 0.2F);
+			VibrationManager.emit(VibrationEvent.EAT, this);
 			consume(player, stack);
 		}
 		return eats;
@@ -546,6 +549,7 @@ public class EntityCamel extends EntityHorse implements SeatedMount {
 	public void sitDown() {
 		if (!isSitting()) {
 			playSound(getSound("sit"), 1, 1);
+			VibrationManager.emit(VibrationEvent.ENTITY_ACTION, this);
 			setPoseTick(-Math.max(1, (int) worldObj.getTotalWorldTime()));
 		}
 	}
@@ -553,6 +557,7 @@ public class EntityCamel extends EntityHorse implements SeatedMount {
 	public void standUp() {
 		if (isSitting()) {
 			playSound(getSound("stand"), 1, 1);
+			VibrationManager.emit(VibrationEvent.ENTITY_ACTION, this);
 			setPoseTick((int) worldObj.getTotalWorldTime());
 		}
 	}
@@ -563,6 +568,7 @@ public class EntityCamel extends EntityHorse implements SeatedMount {
 	public void setStanding() {
 		if (refusesToMove()) {
 			setPoseTick(Math.max(0, (int) worldObj.getTotalWorldTime() - STAND_UP_TIME));
+			VibrationManager.emit(VibrationEvent.ENTITY_ACTION, this);
 		}
 	}
 
@@ -646,6 +652,7 @@ public class EntityCamel extends EntityHorse implements SeatedMount {
 		dashCooldown = DASH_COOLDOWN;
 		setDashing(true);
 		playSound(getSound("dash"), 1, 1);
+		VibrationManager.emit(VibrationEvent.ENTITY_ACTION, this);
 	}
 
 	/* Movement */

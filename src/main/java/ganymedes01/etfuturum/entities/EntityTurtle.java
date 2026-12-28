@@ -238,7 +238,9 @@ public class EntityTurtle extends EntityAnimal {
 			int y = MathHelper.floor_double(boundingBox.minY) - 1;
 			int z = MathHelper.floor_double(posZ);
 			if (isSand(worldObj, x, y, z)) {
-				worldObj.playAuxSFX(2001, x, y, z, Block.getIdFromBlock(worldObj.getBlock(x, y, z)) + (worldObj.getBlockMetadata(x, y, z) << 12));
+				int data = Block.getIdFromBlock(worldObj.getBlock(x, y, z)) + (worldObj.getBlockMetadata(x, y, z) << 12);
+				VibrationManager.runMuted(() -> worldObj.playAuxSFX(2001, x, y, z, data));
+				VibrationManager.emit(VibrationEvent.ENTITY_ACTION, this);
 			}
 		}
 	}

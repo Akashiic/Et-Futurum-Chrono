@@ -1,6 +1,8 @@
 package ganymedes01.etfuturum.entities;
 
 import ganymedes01.etfuturum.core.utils.Utils;
+import ganymedes01.etfuturum.vibration.VibrationEvent;
+import ganymedes01.etfuturum.vibration.VibrationManager;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.item.EntityFireworkRocket;
@@ -86,6 +88,7 @@ public class EntityCrossbowFirework extends EntityFireworkRocket {
 
 	private void explode() {
 		worldObj.setEntityState(this, (byte) 17);
+		VibrationManager.emit(worldObj, VibrationEvent.EXPLODE, posX, posY, posZ, shooter, null);
 		setDead();
 		dealDamage();
 	}

@@ -26,6 +26,8 @@ import net.minecraft.entity.item.EntityMinecart;
 import net.minecraft.entity.item.EntityTNTPrimed;
 import net.minecraft.entity.monster.EntityCreeper;
 import net.minecraft.entity.monster.EntityEnderman;
+import net.minecraft.entity.passive.EntityChicken;
+import net.minecraft.entity.passive.EntityWolf;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.entity.projectile.EntityArrow;
@@ -197,7 +199,10 @@ public class VibrationEventHandler {
 		return projectile instanceof EntityFireball ? ((EntityFireball) projectile).shootingEntity : null;
 	}
 
-	@SubscribeEvent(priority = EventPriority.LOWEST)
+	/**
+	 * It has to see the names of the game, before other sounds replace them.
+	 */
+	@SubscribeEvent(priority = EventPriority.HIGHEST)
 	public void onEntitySound(PlaySoundAtEntityEvent event) {
 		if (event.entity == null || event.entity.worldObj.isRemote || event.name == null) {
 			return;
@@ -206,6 +211,10 @@ public class VibrationEventHandler {
 			VibrationManager.emit(VibrationEvent.PROJECTILE_LAND, event.entity);
 		} else if (event.entity instanceof EntityCreeper && event.name.equals("creeper.primed")) {
 			VibrationManager.emit(VibrationEvent.PRIME_FUSE, event.entity);
+		} else if (event.entity instanceof EntityChicken && event.name.equals("mob.chicken.plop")) {
+			VibrationManager.emit(VibrationEvent.ENTITY_PLACE, event.entity);
+		} else if (event.entity instanceof EntityWolf && event.name.equals("mob.wolf.shake")) {
+			VibrationManager.emit(VibrationEvent.ENTITY_ACTION, event.entity);
 		} else if (event.entity instanceof EntityEnderman && event.name.equals("mob.endermen.portal")) {
 			Entity entity = event.entity;
 			VibrationManager.emit(entity.worldObj, VibrationEvent.TELEPORT, entity.prevPosX, entity.prevPosY, entity.prevPosZ, entity, null);

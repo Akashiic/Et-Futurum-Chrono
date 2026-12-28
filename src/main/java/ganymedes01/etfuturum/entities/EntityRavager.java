@@ -3,6 +3,8 @@ package ganymedes01.etfuturum.entities;
 import ganymedes01.etfuturum.entities.ai.EntityAIMeleeAttack;
 import ganymedes01.etfuturum.entities.ai.LeafBreakingPathNavigator;
 import ganymedes01.etfuturum.lib.Reference;
+import ganymedes01.etfuturum.vibration.VibrationEvent;
+import ganymedes01.etfuturum.vibration.VibrationManager;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockCrops;
 import net.minecraft.entity.Entity;
@@ -266,6 +268,7 @@ public class EntityRavager extends EntityRaider implements IBlockedByShield {
 			throwBack(target);
 		}
 		worldObj.setEntityState(this, ROAR_EVENT);
+		VibrationManager.emit(VibrationEvent.ENTITY_ACTION, this);
 	}
 
 	private void throwBack(Entity target) {

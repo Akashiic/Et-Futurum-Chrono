@@ -7,6 +7,8 @@ import ganymedes01.etfuturum.entities.ai.EntityAIBreed;
 import ganymedes01.etfuturum.entities.ai.EntityAIIdleWalk;
 import ganymedes01.etfuturum.entities.ai.EntityAITemptWith;
 import ganymedes01.etfuturum.lib.Reference;
+import ganymedes01.etfuturum.vibration.VibrationEvent;
+import ganymedes01.etfuturum.vibration.VibrationManager;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.EntityAgeable;
@@ -143,6 +145,9 @@ public class EntitySniffer extends EntityAnimal {
 				spawnDigParticles();
 			}
 			return;
+		}
+		if (state == State.DIGGING && ticksExisted % 10 == 0) {
+			VibrationManager.emit(VibrationEvent.ENTITY_ACTION, this);
 		}
 		if (digCooldown > 0) {
 			digCooldown--;
