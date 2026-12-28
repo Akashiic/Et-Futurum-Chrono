@@ -3,6 +3,8 @@ package ganymedes01.etfuturum.blocks;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import ganymedes01.etfuturum.EtFuturum;
+import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
+import ganymedes01.etfuturum.core.utils.HorizontalFacing;
 import ganymedes01.etfuturum.core.utils.Utils;
 import ganymedes01.etfuturum.ducks.IObserverWorldExtension;
 import ganymedes01.etfuturum.lib.RenderIDs;
@@ -127,6 +129,13 @@ public class BlockObserver extends Block implements IBlockObserver {
 	@Override
 	public boolean canProvidePower() {
 		return true;
+	}
+
+	@Override
+	public boolean canConnectRedstone(IBlockAccess world, int x, int y, int z, int side) {
+		//Wires only connect to the back, where the power comes out
+		return ConfigFunctions.enableModernRedstone ? side >= 0 && BlockPistonBase.getPistonOrientation(world.getBlockMetadata(x, y, z)) == HorizontalFacing.getDirection(side + 2).ordinal()
+				: super.canConnectRedstone(world, x, y, z, side);
 	}
 
 	@Override

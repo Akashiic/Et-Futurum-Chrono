@@ -217,8 +217,23 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("tooluse.MixinBlockRedstoneOre");
 		}
 
+		if (ConfigFunctions.enableModernBlockProperties) {
+			mixins.add("suffocation.MixinEntity");
+			if (side == MixinEnvironment.Side.CLIENT) {
+				mixins.add("suffocation.client.MixinEntityPlayerSP");
+				mixins.add("suffocation.client.MixinItemRenderer");
+			}
+		}
+
 		if (ConfigFunctions.enableModernRedstone) {
+			mixins.add("redstone.MixinBlock");
 			mixins.add("redstone.MixinBlockCake");
+			mixins.add("redstone.MixinBlockRedstoneComparator");
+			mixins.add("redstone.MixinBlockRedstoneWire");
+			mixins.add("redstone.MixinWorld");
+			if (side == MixinEnvironment.Side.CLIENT) {
+				mixins.add("redstone.client.MixinRenderBlocks");
+			}
 		}
 
 		if (ConfigFunctions.enableModernBlockPlacement) {
