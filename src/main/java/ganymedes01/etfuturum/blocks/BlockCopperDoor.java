@@ -25,7 +25,10 @@ public class BlockCopperDoor extends BaseDoor implements IDegradable {
 
 	@Override
 	public void updateTick(World world, int x, int y, int z, Random rand) {
-		tickDegradation(world, x, y, z, rand);
+		//The lower half changes both
+		if (world.getBlockMetadata(x, y, z) < 8) {
+			tickDegradation(world, x, y, z, rand);
+		}
 	}
 
 	@Override

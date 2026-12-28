@@ -46,8 +46,10 @@ import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
 import ganymedes01.etfuturum.configuration.configs.ConfigMixins;
 import ganymedes01.etfuturum.configuration.configs.ConfigSounds;
 import ganymedes01.etfuturum.configuration.configs.ConfigWorld;
+import ganymedes01.etfuturum.core.utils.JukeboxSongs;
 import ganymedes01.etfuturum.core.utils.Logger;
 import ganymedes01.etfuturum.core.utils.Utils;
+import ganymedes01.etfuturum.ducks.IPlaylistContainer;
 import ganymedes01.etfuturum.elytra.IElytraPlayer;
 import ganymedes01.etfuturum.entities.EntityAbstractNautilus;
 import ganymedes01.etfuturum.entities.EntityBee;
@@ -305,6 +307,12 @@ public class ClientEventHandler {
 //		}
 		if (event.itemStack.getItem() == Items.filled_map && ContainerCartographyTable.isLocked(event.itemStack)) {
 			event.toolTip.add(EnumChatFormatting.GRAY + I18n.format("filled_map.locked"));
+		}
+		if (JukeboxSongs.isRecord(event.itemStack) && event.entityPlayer != null && event.entityPlayer.openContainer instanceof IPlaylistContainer chest) {
+			int next = chest.etfuturum$getNextRecord();
+			if (next >= 0 && event.entityPlayer.openContainer.getSlot(next).getStack() == event.itemStack) {
+				event.toolTip.add(I18n.format("record.playingNext"));
+			}
 		}
 		ArmorTrim trim = ArmorTrim.get(event.itemStack);
 		if (trim != null) {

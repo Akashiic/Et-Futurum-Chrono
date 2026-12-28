@@ -9,6 +9,7 @@ import ganymedes01.etfuturum.vibration.VibrationManager;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.SharedMonsterAttributes;
+import net.minecraft.entity.ai.EntityAIAvoidEntity;
 import net.minecraft.entity.monster.EntityIronGolem;
 import net.minecraft.entity.passive.EntitySheep;
 import net.minecraft.entity.player.EntityPlayer;
@@ -37,6 +38,11 @@ public class EntityEvoker extends EntitySpellcasterIllager {
 		addTarget(2, EntityPlayer.class, LONG_MEMORY);
 		addVillagerTargets(3, false);
 		addTarget(3, EntityIronGolem.class, false);
+	}
+
+	@Override
+	protected void avoidCreakings() {
+		tasks.addTask(3, new EntityAIAvoidEntity(this, EntityCreaking.class, 8, 0.6D, 1));
 	}
 
 	@Override

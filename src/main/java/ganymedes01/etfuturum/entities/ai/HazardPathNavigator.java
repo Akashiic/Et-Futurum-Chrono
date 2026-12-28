@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.entities.ai;
 
+import ganymedes01.etfuturum.configuration.configs.ConfigEntities;
 import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.blocks.BlockCampfire;
 import net.minecraft.block.Block;
@@ -56,7 +57,7 @@ public class HazardPathNavigator extends PathNavigate {
 	@Override
 	public void onUpdateNavigation() {
 		PathEntity path = getPath();
-		if (path != null && !path.isFinished() && !theEntity.onGround && (theEntity.isInWater() || theEntity.handleLavaMovement())) {
+		if (!ConfigEntities.enableModernWalking && path != null && !path.isFinished() && !theEntity.onGround && (theEntity.isInWater() || theEntity.handleLavaMovement())) {
 			PathPoint point = path.getPathPointFromIndex(path.getCurrentPathIndex());
 			double reach = theEntity.width > 0.75F ? theEntity.width / 2 : 0.75F - theEntity.width / 2;
 			if (Math.abs(point.xCoord + 0.5D - theEntity.posX) < reach && Math.abs(point.zCoord + 0.5D - theEntity.posZ) < reach
@@ -68,6 +69,10 @@ public class HazardPathNavigator extends PathNavigate {
 	}
 
 	private PathEntity findPath(double x, double y, double z) {
+		if (ConfigEntities.enableModernWalking) {
+			//Knows these hazards by itself
+			return new PathFinder(worldObj, canPassOpenWoodenDoors, getCanBreakDoors(), getAvoidsWater(), canSwim).createEntityPathTo(theEntity, x, y, z, getPathSearchRange());
+		}
 		PathEntity path = findPath(x, y, z, false);
 		int cost = path == null ? 0 : getCost(path);
 		if (cost == 0) {

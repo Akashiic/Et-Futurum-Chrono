@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.entities.ai;
 
+import ganymedes01.etfuturum.configuration.configs.ConfigEntities;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.pathfinding.PathEntity;
@@ -30,7 +31,7 @@ public class LeafBreakingPathNavigator extends PathNavigate {
 
 	@Override
 	public PathEntity getPathToXYZ(double x, double y, double z) {
-		if (!canBreakLeaves()) {
+		if (ConfigEntities.enableModernWalking || !canBreakLeaves()) {
 			return super.getPathToXYZ(x, y, z);
 		}
 		return canNavigate() ? pathFinder.createEntityPathTo(theEntity, MathHelper.floor_double(x), (int) y, MathHelper.floor_double(z), getPathSearchRange()) : null;
@@ -38,7 +39,7 @@ public class LeafBreakingPathNavigator extends PathNavigate {
 
 	@Override
 	public PathEntity getPathToEntityLiving(Entity target) {
-		if (!canBreakLeaves()) {
+		if (ConfigEntities.enableModernWalking || !canBreakLeaves()) {
 			return super.getPathToEntityLiving(target);
 		}
 		return canNavigate() ? pathFinder.createEntityPathTo(theEntity, target, getPathSearchRange()) : null;

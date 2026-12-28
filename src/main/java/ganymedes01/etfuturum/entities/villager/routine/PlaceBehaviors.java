@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.entities.villager.routine;
 
+import ganymedes01.etfuturum.entities.ai.walking.WalkingPathFinder;
 import ganymedes01.etfuturum.entities.villager.VillagePlaces;
 import ganymedes01.etfuturum.entities.villager.VillagerData;
 import ganymedes01.etfuturum.entities.villager.VillagerJob;
@@ -76,7 +77,7 @@ final class PlaceBehaviors {
 				Attempt attempt = attempts.get(pos);
 				return attempt == null || time >= attempt.nextTime;
 			}), MAX_TRIED);
-			VillagerPathFinder.Result way = VillagerPathFinder.find(mind.villager, places, kind.reach);
+			WalkingPathFinder.Result way = VillagerWays.find(mind.villager, places, kind.reach);
 			if (way != null && way.isReached()) {
 				if (mind.getPlaces().claim(kind, way.target(), mind.villager)) {
 					attempts.clear();
@@ -327,7 +328,7 @@ final class PlaceBehaviors {
 				return false;
 			}
 			lastTime[0] = time + mind.random.nextInt(SEARCH_INTERVAL);
-			VillagerPathFinder.Result way = VillagerPathFinder.find(mind.villager, beds.subList(0, Math.min(beds.size(), MAX_TRIED)), 1);
+			WalkingPathFinder.Result way = VillagerWays.find(mind.villager, beds.subList(0, Math.min(beds.size(), MAX_TRIED)), 1);
 			if (way != null && way.isReached()) {
 				mind.walkTarget = new WalkTarget(way.target(), speed, 1);
 			}

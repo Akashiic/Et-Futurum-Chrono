@@ -469,7 +469,7 @@ public class EntityParrot extends EntityTameable implements INoGravityEntity {
 		if (mob instanceof EntityHorse horse && !(horse instanceof EntityCamel)) {
 			return horse.getHorseType() == 3 ? "zombie_horse" : null;
 		}
-		String imitation = IMITATIONS.get(mob.getClass());
+		String imitation = IMITATIONS.get(ModernMobs.getType(mob));
 		if (mob instanceof EntitySkeleton skeleton && skeleton.getSkeletonType() == 1 && "skeleton".equals(imitation)) {
 			return "wither_skeleton";
 		}

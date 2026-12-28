@@ -7,6 +7,7 @@ import ganymedes01.etfuturum.ModItems;
 import ganymedes01.etfuturum.client.model.quad.PlantModels;
 import ganymedes01.etfuturum.client.model.quad.QuadModel;
 import ganymedes01.etfuturum.client.sound.ModSounds;
+import ganymedes01.etfuturum.core.utils.PlantRules;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockFarmland;
 import net.minecraft.block.IGrowable;
@@ -28,7 +29,7 @@ public class BlockPitcherCrop extends BlockTallPlant implements IGrowable {
 
 	private static final int MIN_TALL_AGE = 3;
 	private static final int MAX_AGE = 4;
-	private static final int MIN_LIGHT = 9;
+	private static final int MIN_LIGHT = 8;
 
 	private static final String[] ICON_NAMES = {"side", "top", "bottom", "bottom_stage_1", "bottom_stage_2", "bottom_stage_3", "bottom_stage_4", "top_stage_3", "top_stage_4"};
 
@@ -49,6 +50,12 @@ public class BlockPitcherCrop extends BlockTallPlant implements IGrowable {
 	@Override
 	protected boolean hasUpperHalf(int lowerMeta) {
 		return getAge(lowerMeta) >= MIN_TALL_AGE;
+	}
+
+	@Override
+	public boolean canBlockStay(World world, int x, int y, int z) {
+		boolean isUpperHalf = world.getBlock(x, y, z) == this && isUpper(world.getBlockMetadata(x, y, z));
+		return super.canBlockStay(world, x, y, z) && (isUpperHalf || PlantRules.hasLightToStay(world, x, y, z));
 	}
 
 	@Override
@@ -74,7 +81,7 @@ public class BlockPitcherCrop extends BlockTallPlant implements IGrowable {
 	 */
 	private boolean canGrow(World world, int x, int y, int z) {
 		int meta = world.getBlockMetadata(x, y, z);
-		if (isUpper(meta) || getAge(meta) >= MAX_AGE || world.getBlockLightValue(x, y + 1, z) < MIN_LIGHT) {
+		if (isUpper(meta) || getAge(meta) >= MAX_AGE || PlantRules.getLightForCrops(world, x, y + 1, z) < MIN_LIGHT) {
 			return false;
 		}
 		return !hasUpperHalf(meta + 1) || y + 1 < world.getHeight() && (world.isAirBlock(x, y + 1, z) || world.getBlock(x, y + 1, z) == this);

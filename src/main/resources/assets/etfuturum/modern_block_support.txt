@@ -29,6 +29,7 @@ etfuturum:copper_lantern 0:128 1:0
 etfuturum:crimson_wall_hanging_sign 0:192 1:192 2:192 3:192 4:128 5:128 6:128 7:128
 etfuturum:cyan_candle 128
 etfuturum:dark_oak_wall_hanging_sign 0:192 1:192 2:192 3:192 4:128 5:128 6:128 7:128
+etfuturum:daylight_detector 129
 etfuturum:decorated_pot 192
 etfuturum:dragon_head 0:128 1:0 2:0 3:0 4:0
 etfuturum:dried_ghast 128
@@ -120,13 +121,17 @@ etfuturum:weathered_copper_lantern 0:128 1:0
 etfuturum:weathered_lightning_rod 0:192 1:192 2:0 3:0 4:0 5:0
 etfuturum:white_candle 128
 etfuturum:yellow_candle 128
+minecraft:anvil 192
+minecraft:beacon 511
 minecraft:bedrock 511
+minecraft:brewing_stand 128
 minecraft:cake 128
 minecraft:carpet 129
 minecraft:cauldron 256
 minecraft:chest 128
 minecraft:daylight_detector 129
 minecraft:dragon_egg 192
+minecraft:enchanting_table 129
 minecraft:end_portal_frame 129
 minecraft:ender_chest 128
 minecraft:farmland 129

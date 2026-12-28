@@ -33,8 +33,15 @@ public abstract class EntityIllager extends EntityRaider {
 		super(world);
 		setSize(0.6F, 1.95F);
 		if (ConfigEntities.enableCreakings) {
-			tasks.addTask(1, new EntityAIAvoidEntity(this, EntityCreaking.class, 8, 1, 1.2D));
+			avoidCreakings();
 		}
+	}
+
+	/**
+	 * Adds the task to run from creakings.
+	 */
+	protected void avoidCreakings() {
+		tasks.addTask(1, new EntityAIAvoidEntity(this, EntityCreaking.class, 8, 1, 1.2D));
 	}
 
 	/**

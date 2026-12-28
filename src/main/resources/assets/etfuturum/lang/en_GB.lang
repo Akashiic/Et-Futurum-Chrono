@@ -11,9 +11,9 @@ entity.etfuturum.wooden_armorstand.name=Armour Stand
 
 # Items
 item.etfuturum.armor_stand.name=Armour Stand
-item.etfuturum.rabbit_stew.name=Rabbit Soup
-item.etfuturum.netherite_spade.name=Netherite Spade
-item.etfuturum.suspicious_stew.name=Suspicious Soup
+item.etfuturum.rabbit_stew.name=Rabbit Stew
+item.etfuturum.netherite_spade.name=Netherite Shovel
+item.etfuturum.suspicious_stew.name=Suspicious Stew
 
 # Blocks
 tile.etfuturum.gray_glazed_terracotta.name=Grey Glazed Terracotta
@@ -51,11 +51,11 @@ item.banner.square_top_left.gray=Grey Chief Dexter Canton
 item.banner.square_top_right.light_gray=Light Grey Chief Sinister Canton
 item.banner.square_top_right.gray=Grey Chief Sinister Canton
 
-item.banner.stripe_bottom.light_gray=Light Grey Base Fess
-item.banner.stripe_bottom.gray=Grey Base Fess
+item.banner.stripe_bottom.light_gray=Light Grey Base
+item.banner.stripe_bottom.gray=Grey Base
 
-item.banner.stripe_top.light_gray=Light Grey Chief Fess
-item.banner.stripe_top.gray=Grey Chief Fess
+item.banner.stripe_top.light_gray=Light Grey Chief
+item.banner.stripe_top.gray=Grey Chief
 
 item.banner.stripe_left.light_gray=Light Grey Pale Dexter
 item.banner.stripe_left.gray=Grey Pale Dexter
@@ -392,7 +392,13 @@ options.skinCustomisation.title=Skin Customisation
 itemGroup.modern.coloredBlocks=Coloured Blocks
 itemGroup.modern.inventory=Inventory
 itemGroup.modern.search=Search
-
+record.playingNext=Playing Next
+painting.minecraft.void.title=The Void
+death.attack.sweetBerryBush.player=%1$s was poked to death by a sweet berry bush whilst trying to escape %2$s
+death.attack.stalagmite.player=%1$s was impaled on a stalagmite whilst fighting %2$s
+death.attack.flyIntoWall.player=%1$s experienced kinetic energy whilst trying to escape %2$s
+death.attack.fireworks.player=%1$s went off with a bang whilst fighting %2$s
+death.attack.stalactite.player=%1$s was skewered by a falling stalactite whilst fighting %2$s
 item.etfuturum.spawn_egg.donkey.name=Donkey Spawn Egg
 item.etfuturum.spawn_egg.mule.name=Mule Spawn Egg
 item.etfuturum.spawn_egg.zombie_horse.name=Zombie Horse Spawn Egg
@@ -402,3 +408,22 @@ item.etfuturum.spawn_egg.iron_golem.name=Iron Golem Spawn Egg
 item.etfuturum.spawn_egg.snow_golem.name=Snow Golem Spawn Egg
 item.etfuturum.spawn_egg.wither.name=Wither Spawn Egg
 item.etfuturum.spawn_egg.ender_dragon.name=Ender Dragon Spawn Egg
+item.modifiers.head=When on Head:
+item.modifiers.chest=When on Chest:
+item.modifiers.legs=When on Legs:
+item.modifiers.feet=When on Feet:
+item.modifiers.body=When equipped:
+attribute.name.armor=Armour
+attribute.name.armor_toughness=Armour Toughness
+attribute.name.knockback_resistance=Knockback Resistance
+book.generation.0=Original
+book.generation.1=Copy of original
+book.generation.2=Copy of a copy
+book.generation.3=Tattered
+filled_map.unknown=Unknown Map
+container.beehive.bees=Bees: %s / %s
+container.beehive.honey=Honey: %s / %s
+block.minecraft.spawner.desc1=Interact with Spawn Egg:
+block.minecraft.spawner.desc2=Sets Mob Type
+container.shulkerBox.itemCount=%s x %s
+container.shulkerBox.more=and %s more...

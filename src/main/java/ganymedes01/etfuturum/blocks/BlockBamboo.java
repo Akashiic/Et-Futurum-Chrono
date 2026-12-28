@@ -3,6 +3,7 @@ package ganymedes01.etfuturum.blocks;
 import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.ModItems;
 import ganymedes01.etfuturum.client.sound.ModSounds;
+import ganymedes01.etfuturum.core.utils.PlantRules;
 import ganymedes01.etfuturum.core.utils.Utils;
 import ganymedes01.etfuturum.lib.RenderIDs;
 import ganymedes01.etfuturum.shapes.PlantOffset;
@@ -100,7 +101,7 @@ public class BlockBamboo extends BaseBlock implements IPlantable, IGrowable {
 
 		int meta = world.getBlockMetadata(x, y, z);
 		if (getStage(meta) == 0) {
-			if (rand.nextInt(3) == 0 && world.isAirBlock(x, y + 1, z) && world.getBlockLightValue(x, y + 1, z) >= 9) {
+			if (rand.nextInt(3) == 0 && world.isAirBlock(x, y + 1, z) && PlantRules.hasLightToGrow(world, x, y + 1, z)) {
 				int i = this.getHeightBelowUpToMax(world, x, y, z) + 1;
 				if (i < 16) {
 					this.growBamboo(world, x, y, z, rand, i);

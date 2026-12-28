@@ -41,7 +41,7 @@ public class WorldGenAzaleaTree extends WorldGenSpreadLeavesTree {
 			return false;
 		}
 
-		setBlockAndNotifyAdequately(world, x, y - 1, z, Blocks.dirt, 0);
+		setBlockAndNotifyAdequately(world, x, y - 1, z, ModBlocks.ROOTED_DIRT.isEnabled() ? ModBlocks.ROOTED_DIRT.get() : Blocks.dirt, 0);
 
 		ForgeDirection direction = ForgeDirection.VALID_DIRECTIONS[2 + rand.nextInt(4)];
 		List<ChunkCoordinates> leafCenters = new ArrayList<>();

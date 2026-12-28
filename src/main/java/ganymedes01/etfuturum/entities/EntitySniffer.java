@@ -45,6 +45,10 @@ public class EntitySniffer extends EntityAnimal implements IHeadTurnLimit {
 	public static final int BABY_AGE = -48000;
 
 	private static final int STATE = 16;
+	private static final float WIDTH = 1.9F;
+	private static final float HEIGHT = 1.75F;
+	private static final float DIGGING_HEIGHT = HEIGHT - 0.4F;
+	private static final float DIGGING_EYE_HEIGHT = 0.81F;
 	private static final int MAX_EXPLORED_POSITIONS = 20;
 	private static final double HEAD_DISTANCE = 2.25D;
 	private static final float PARTICLES_START_SECONDS = 1.7F;
@@ -62,7 +66,7 @@ public class EntitySniffer extends EntityAnimal implements IHeadTurnLimit {
 
 	public EntitySniffer(World world) {
 		super(world);
-		setSize(1.9F, 1.75F);
+		setSize(WIDTH, HEIGHT);
 		getNavigator().setAvoidsWater(true);
 		tasks.addTask(0, new EntityAISwimming(this));
 		tasks.addTask(1, new EntityAIPanic(this, 2));
@@ -141,6 +145,7 @@ public class EntitySniffer extends EntityAnimal implements IHeadTurnLimit {
 	public void onLivingUpdate() {
 		super.onLivingUpdate();
 		State state = getState();
+		updateSize();
 		if (worldObj.isRemote) {
 			happyAnimation.animateWhen(state == State.FEELING_HAPPY, ticksExisted);
 			scentAnimation.animateWhen(state == State.SCENTING, ticksExisted);
@@ -161,6 +166,21 @@ public class EntitySniffer extends EntityAnimal implements IHeadTurnLimit {
 		if (state == State.SEARCHING && ticksExisted % 20 == 0) {
 			playSound(getSound("searching"), 1, 1);
 		}
+	}
+
+	private void updateSize() {
+		if (!isChild()) {
+			float newHeight = getState() == State.DIGGING ? DIGGING_HEIGHT : HEIGHT;
+			if (height != newHeight) {
+				setSize(WIDTH, newHeight);
+				setScale(1);
+			}
+		}
+	}
+
+	@Override
+	public float getEyeHeight() {
+		return getState() == State.DIGGING ? DIGGING_EYE_HEIGHT : super.getEyeHeight();
 	}
 
 	private void spawnDigParticles() {
@@ -217,7 +237,7 @@ public class EntitySniffer extends EntityAnimal implements IHeadTurnLimit {
 			return;
 		}
 		BlockPos head = getHeadBlock();
-		dropAt(head.getX() + 0.5D, head.getY(), head.getZ() + 0.5D, seeds.get(rand.nextInt(seeds.size())));
+		dropAt(head.getX(), head.getY(), head.getZ(), seeds.get(rand.nextInt(seeds.size())));
 		playSound(getSound("drop_seed"), 1, 1);
 	}
 

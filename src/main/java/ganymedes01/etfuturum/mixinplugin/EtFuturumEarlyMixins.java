@@ -239,8 +239,70 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("tooluse.MixinBlockRedstoneOre");
 		}
 
+		if (ConfigFunctions.enableModernBlockProperties) {
+			mixins.add("suffocation.MixinEntity");
+			if (side == MixinEnvironment.Side.CLIENT) {
+				mixins.add("suffocation.client.MixinEntityPlayerSP");
+				mixins.add("suffocation.client.MixinItemRenderer");
+			}
+		}
+
+		if (ConfigFunctions.enableModernCauldrons) {
+			mixins.add("cauldrons.MixinBlockCauldron");
+			mixins.add("cauldrons.MixinWorldServer");
+		}
+
+		if (ConfigFunctions.enableModernTooltips && side == MixinEnvironment.Side.CLIENT) {
+			mixins.add("tooltips.client.MixinItemEnchantedBook");
+			mixins.add("tooltips.client.MixinItemPotion");
+			mixins.add("tooltips.client.MixinItemStack");
+		}
+
+		if (ConfigFunctions.enableModernArmor) {
+			mixins.add("modernarmor.MixinArmorProperties");
+			mixins.add("modernarmor.MixinEnchantmentHelper");
+			mixins.add("modernarmor.MixinEntityLivingBase");
+		}
+
+		if (ConfigFunctions.enableModernKnockback) {
+			mixins.add("knockback.MixinEntityLivingBase");
+		}
+
+		if (ConfigFunctions.enableBookGenerations) {
+			mixins.add("bookcopies.MixinRecipeBookCloning");
+		}
+
+		if (ConfigFunctions.enableModernPlants) {
+			mixins.add("plants.MixinBlockCactus");
+			mixins.add("plants.MixinBlockCrops");
+			mixins.add("plants.MixinBlockGrass");
+			mixins.add("plants.MixinBlockMushroom");
+			mixins.add("plants.MixinBlockSapling");
+			mixins.add("plants.MixinBlockStem");
+			mixins.add("plants.MixinBlocksWithGrass");
+			mixins.add("plants.MixinItemSeeds");
+			mixins.add("plants.MixinWorldGenBigMushroom");
+			if (side == MixinEnvironment.Side.CLIENT) {
+				mixins.add("plants.client.MixinBlockStem");
+			}
+		}
+
+		if (ConfigFunctions.enableModernJukebox) {
+			mixins.add("jukebox.MixinBlockJukebox");
+			mixins.add("jukebox.MixinContainerChest");
+			mixins.add("jukebox.MixinTileEntityHopper");
+			mixins.add("jukebox.MixinTileEntityJukebox");
+		}
+
 		if (ConfigFunctions.enableModernRedstone) {
+			mixins.add("redstone.MixinBlock");
 			mixins.add("redstone.MixinBlockCake");
+			mixins.add("redstone.MixinBlockRedstoneComparator");
+			mixins.add("redstone.MixinBlockRedstoneWire");
+			mixins.add("redstone.MixinWorld");
+			if (side == MixinEnvironment.Side.CLIENT) {
+				mixins.add("redstone.client.MixinRenderBlocks");
+			}
 		}
 
 		if (ConfigFunctions.enableModernBlockPlacement) {
@@ -329,6 +391,11 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("mobsight.MixinEntityLivingBase");
 		}
 
+		if (ConfigEntities.enableModernDismounting) {
+			mixins.add("dismounting.MixinEntity");
+			mixins.add("dismounting.MixinEntityLivingBase");
+		}
+
 		if (ConfigEntities.enableModernMeleeAttacks) {
 			mixins.add("melee.MixinEntityAIAttackOnCollide");
 		}
@@ -411,6 +478,12 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("idling.MixinEntityAILookIdle");
 			mixins.add("idling.MixinEntityAIEatGrass");
 			mixins.add("idling.MixinEntityAILookAtVillager");
+		}
+
+		if (ConfigEntities.enableModernWalking) {
+			mixins.add("walking.MixinPathFinder");
+			mixins.add("walking.MixinPathNavigate");
+			mixins.add("walking.MixinEntityMoveHelper");
 		}
 
 		if (ConfigEntities.enableModernSkeletonAI) {
@@ -544,6 +617,13 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("effectparticles.MixinEntityLivingBase");
 		}
 
+		if (ConfigEntities.enableModernMobSwimming) {
+			mixins.add("mobswimming.MixinEntityLivingBase");
+		}
+		if (ConfigEntities.enableModernSpawnLists) {
+			mixins.add("spawnground.MixinEntityAnimal");
+		}
+
 		mixins.add("headturn.MixinEntityBodyHelper");
 		mixins.add("headturn.MixinEntityLookHelper");
 
@@ -564,6 +644,10 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 		if (ConfigSounds.mobInteractionSounds) {
 			mixins.add("sounds.MixinEntityAnimal");
 			mixins.add("sounds.MixinEntityHorse");
+		}
+
+		if (ConfigSounds.armorEquip) {
+			mixins.add("sounds.MixinEntityLivingBase");
 		}
 
 		if (ConfigSounds.leashSounds) {

@@ -4,6 +4,7 @@ import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import ganymedes01.etfuturum.ModItems;
 import ganymedes01.etfuturum.client.JukeboxMusic;
+import ganymedes01.etfuturum.ducks.IModernJukebox;
 import ganymedes01.etfuturum.core.utils.Utils;
 import ganymedes01.etfuturum.core.utils.helpers.BlockPos;
 import ganymedes01.etfuturum.entities.ai.AquaticMovement;
@@ -301,7 +302,8 @@ public class EntityAllay extends EntityCreature implements INoGravityEntity, Vib
 					continue;
 				}
 				for (Object tile : worldObj.getChunkFromChunkCoords(x, z).chunkTileEntityMap.values()) {
-					if (tile instanceof BlockJukebox.TileEntityJukebox jukebox && jukebox.func_145856_a/*getRecord*/() != null && isNear(jukebox)) {
+					if (tile instanceof BlockJukebox.TileEntityJukebox jukebox && jukebox.func_145856_a/*getRecord*/() != null
+							&& (!(jukebox instanceof IModernJukebox modern) || modern.etfuturum$isPlaying()) && isNear(jukebox)) {
 						return true;
 					}
 				}

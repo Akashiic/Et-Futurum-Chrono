@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.blocks;
 
+import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import ganymedes01.etfuturum.api.HoeRegistry;
@@ -95,12 +96,11 @@ public class BlockTarget extends BaseBlock {
 	}
 
 	/**
-	 * For some reason, returning FALSE will do the power updates??
-	 * This function should be named shouldNOTCheckPower?!
+	 * If the block passes on the power of its neighbors, which comes on top of its own only with the mixin
 	 */
 	@Override
 	public boolean shouldCheckWeakPower(IBlockAccess world, int x, int y, int z, int side) {
-		return false;
+		return ConfigFunctions.enableModernRedstone;
 	}
 
 	@Override

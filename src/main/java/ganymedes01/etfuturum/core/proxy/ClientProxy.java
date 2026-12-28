@@ -57,6 +57,7 @@ import ganymedes01.etfuturum.client.combat.AttackIndicator;
 import ganymedes01.etfuturum.client.combat.AttackIndicatorOption;
 import ganymedes01.etfuturum.client.combat.CombatRules;
 import ganymedes01.etfuturum.client.combat.WeaponTooltip;
+import ganymedes01.etfuturum.client.tooltip.ModernTooltip;
 import ganymedes01.etfuturum.client.gui.RaidBars;
 import ganymedes01.etfuturum.client.model.ModelShulker;
 
@@ -87,6 +88,7 @@ import ganymedes01.etfuturum.client.renderer.block.BlockGlowLichenRenderer;
 import ganymedes01.etfuturum.client.renderer.block.BlockHangingPropaguleRenderer;
 import ganymedes01.etfuturum.client.renderer.block.BlockLanternRenderer;
 import ganymedes01.etfuturum.client.renderer.block.BlockLavaCauldronRenderer;
+import ganymedes01.etfuturum.client.renderer.block.BlockPowderSnowCauldronRenderer;
 import ganymedes01.etfuturum.client.renderer.block.BlockLightningRodRenderer;
 import ganymedes01.etfuturum.client.renderer.block.BlockLoomRenderer;
 import ganymedes01.etfuturum.client.renderer.block.BlockMangroveRootsRenderer;
@@ -527,6 +529,7 @@ public class ClientProxy extends CommonProxy {
 		RenderingRegistry.registerBlockHandler(new BlockBarrelRenderer(RenderIDs.BARREL));
 		RenderingRegistry.registerBlockHandler(new BlockGlazedTerracottaRenderer(RenderIDs.GLAZED_TERRACOTTA));
 		RenderingRegistry.registerBlockHandler(new BlockLavaCauldronRenderer(RenderIDs.LAVA_CAULDRON));
+		RenderingRegistry.registerBlockHandler(new BlockPowderSnowCauldronRenderer(RenderIDs.POWDER_SNOW_CAULDRON));
 		RenderingRegistry.registerBlockHandler(new BlockStonecutterRenderer(RenderIDs.STONECUTTER));
 		RenderingRegistry.registerBlockHandler(new BlockComposterRenderer(RenderIDs.COMPOSTER));
 		RenderingRegistry.registerBlockHandler(new BlockLoomRenderer(RenderIDs.LOOM));
@@ -555,6 +558,9 @@ public class ClientProxy extends CommonProxy {
 	@Override
 	public void loadComplete() {
 		ModernBlockTexturesResourcePack.loadComplete();
+		if (ConfigFunctions.enableModernTooltips) {
+			MinecraftForge.EVENT_BUS.register(ModernTooltip.INSTANCE);
+		}
 		if (ConfigFunctions.enableSavedHotbars) {
 			KeyBinding.resetKeyBindingArrayAndHash();
 			if (ConfigFunctions.enableModernGuis && ConfigFunctions.enableModernCreativeTabs) {

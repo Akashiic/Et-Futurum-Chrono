@@ -51,6 +51,7 @@ public class ModelArmorStand extends ModelArmorStandArmor {
 		standBase = new ModelRenderer(this, 0, 32);
 		standBase.addBox(-6.0F, 11.0F, -6.0F, 12, 1, 12, size);
 		standBase.setRotationPoint(0.0F, 12.0F, 0.0F);
+		bipedHeadwear.showModel = false;
 	}
 
 	@Override
