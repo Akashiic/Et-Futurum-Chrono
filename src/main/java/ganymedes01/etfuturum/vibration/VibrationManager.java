@@ -116,7 +116,7 @@ public final class VibrationManager {
 				iterator.remove();
 				continue;
 			}
-			//The squares of far listeners don't fit in an int, they would seem to be in range
+			//The squares of an int overflow from 46341 blocks on, so listeners that are far away would seem to be in range
 			long distanceX = MathHelper.floor_double(listener.getListenerX()) - blockX;
 			long distanceY = MathHelper.floor_double(listener.getListenerY()) - blockY;
 			long distanceZ = MathHelper.floor_double(listener.getListenerZ()) - blockZ;

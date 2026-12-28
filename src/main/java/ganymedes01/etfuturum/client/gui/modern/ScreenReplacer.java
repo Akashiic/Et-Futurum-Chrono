@@ -15,6 +15,7 @@ import ganymedes01.etfuturum.client.gui.stats.GuiStatistics;
 import ganymedes01.etfuturum.client.gui.worlds.GuiFlatWorld;
 import ganymedes01.etfuturum.client.gui.worlds.GuiWorldOptions;
 import ganymedes01.etfuturum.client.gui.worlds.GuiWorlds;
+import ganymedes01.etfuturum.compat.ModsList;
 import ganymedes01.etfuturum.mixins.early.moderngui.client.GuiChatAccessor;
 import ganymedes01.etfuturum.mixins.early.moderngui.client.GuiEditSignAccessor;
 import ganymedes01.etfuturum.mixins.early.moderngui.client.GuiScreenButtonsAccessor;
@@ -120,7 +121,7 @@ public class ScreenReplacer {
 				event.gui = OptionsScreens.createControls(current, mc.gameSettings);
 			} else if (type == ScreenChatOptions.class) {
 				event.gui = OptionsScreens.createChat(current);
-			} else if (type == GuiVideoSettings.class && !FMLClientHandler.instance().hasOptifine()) {
+			} else if (type == GuiVideoSettings.class && !hasOtherVideoSettings()) {
 				event.gui = OptionsScreens.createVideo(current);
 			}
 		}
@@ -129,5 +130,12 @@ public class ScreenReplacer {
 	private static GuiScreen createSignEditor(GuiScreen screen, TileEntitySign sign) {
 		ResourceLocation texture = sign == null ? null : SignEditor.getSignTexture(sign.getBlockType());
 		return texture == null ? screen : new GuiEditPlacedSign(sign, texture);
+	}
+
+	/**
+	 * Angelica only opens its own screen when the one of the game is initialized, which is after this event.
+	 */
+	private static boolean hasOtherVideoSettings() {
+		return ModsList.ANGELICA.isLoaded() || FMLClientHandler.instance().hasOptifine();
 	}
 }

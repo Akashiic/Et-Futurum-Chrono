@@ -1176,6 +1176,7 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 		if (side == MixinEnvironment.Side.CLIENT) {
 			mixins.add("moderngui.client.GuiTextFieldAccessor");
 			mixins.add("books.client.MixinGuiScreenBook_NextPageButton");
+			mixins.add("sounds.client.MixinMultiVersionDefaultResourcePack");
 
 			if (ConfigMixins.dustUnderFallingBlocks) {
 				mixins.add("blockfallingparticles.client.MixinBlockFalling");
