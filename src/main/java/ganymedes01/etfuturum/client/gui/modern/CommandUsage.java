@@ -18,7 +18,8 @@ final class CommandUsage {
 
 	private static final String[] PREFIXES = {"commands.etfuturum.", "commands."};
 	private static final String SUFFIX = ".usage";
-	private static final String ALTERNATIVE = " OR ";
+	/** The word between two ways to write the command, which is "OR" in English. */
+	private static final Pattern ALTERNATIVE = Pattern.compile(" [^\\s<>\\[\\]|]+ (?=/)");
 	private static final String REST = "...";
 	private static final Pattern NOT_WORD = Pattern.compile("[<>\\[\\]|]+");
 	/** Newer versions have only one argument for all three. */
@@ -63,7 +64,7 @@ final class CommandUsage {
 		}
 		List<String> lines = new ArrayList<>();
 		int position = getPosition(words, argument, start);
-		for (String way : usage.split(ALTERNATIVE)) {
+		for (String way : ALTERNATIVE.split(usage)) {
 			List<String> parts = split(way);
 			int part = Math.min(argument, parts.size() - 1);
 			if (part < 1 || part < argument && !parts.get(part).contains(REST) || !fits(words, parts, part)) {
@@ -96,7 +97,7 @@ final class CommandUsage {
 		String usage = arguments.length < 2 ? null : getText(words);
 		List<String> parts = Collections.emptyList();
 		if (usage != null) {
-			for (String way : usage.split(ALTERNATIVE)) {
+			for (String way : ALTERNATIVE.split(usage)) {
 				List<String> other = split(way);
 				if (parts.isEmpty() || matches(words, other) && (!matches(words, parts) || parts.size() < words.size())) {
 					parts = other;
