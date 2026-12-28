@@ -49,8 +49,8 @@ class CommandRotate extends ModernCommand {
 		} else {
 			target.rotationYaw = yaw;
 			target.rotationPitch = pitch;
-			target.setRotationYawHead(yaw);
 			if (target instanceof EntityLivingBase living) {
+				living.rotationYawHead = yaw;
 				living.renderYawOffset = yaw;
 			}
 		}
