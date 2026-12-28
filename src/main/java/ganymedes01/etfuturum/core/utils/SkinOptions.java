@@ -24,7 +24,7 @@ public final class SkinOptions {
 	}
 
 	public static int get(EntityPlayer player) {
-		return player.getDataWatcher().getWatchableObjectByte(WATCHER) & ~CAPE;
+		return player.getDataWatcher().getWatchableObjectByte(WATCHER) & 0xFF & ~CAPE;
 	}
 
 	public static void set(EntityPlayer player, int options) {
