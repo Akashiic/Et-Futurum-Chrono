@@ -1,6 +1,7 @@
 package ganymedes01.etfuturum.entities;
 
 import ganymedes01.etfuturum.ModBlocks;
+import ganymedes01.etfuturum.core.utils.LineOfSight;
 import ganymedes01.etfuturum.core.utils.helpers.BlockPos;
 import ganymedes01.etfuturum.entities.ai.EntityAIIdleWalk;
 import ganymedes01.etfuturum.entities.ai.EntityAIMeleeAttack;
@@ -272,8 +273,8 @@ public class EntityCreaking extends EntityMob {
 	private boolean isWatchedBy(EntityPlayer player, double y) {
 		double playerEyeY = player.posY + player.getEyeHeight();
 		Vec3 direction = Vec3.createVectorHelper(posX - player.posX, y - playerEyeY, posZ - player.posZ).normalize();
-		return player.getLook(1).dotProduct(direction) > MIN_LOOK_PRECISION && worldObj.func_147447_a/*rayTraceBlocks*/(Vec3.createVectorHelper(player.posX, playerEyeY, player.posZ),
-				Vec3.createVectorHelper(posX, y, posZ), false, true, false) == null;
+		return player.getLook(1).dotProduct(direction) > MIN_LOOK_PRECISION && LineOfSight.findObstacle(worldObj, Vec3.createVectorHelper(player.posX, playerEyeY, player.posZ),
+				Vec3.createVectorHelper(posX, y, posZ)) == null;
 	}
 
 	@Override
