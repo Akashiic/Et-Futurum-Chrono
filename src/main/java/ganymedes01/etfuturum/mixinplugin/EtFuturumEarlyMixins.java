@@ -399,6 +399,7 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("placement.MixinItemDoor");
 			mixins.add("placement.MixinItemSign");
 			mixins.add("placement.MixinItemSkull");
+			mixins.add("placement.MixinRail");
 			if (side == MixinEnvironment.Side.CLIENT) {
 				mixins.add("placement.client.MixinBlockTripWire");
 				mixins.add("placement.client.MixinRenderBlocks");
@@ -471,6 +472,21 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 
 		if (ConfigEntities.enableModernMobEquipment) {
 			mixins.add("mobequipment.MixinEntityLiving");
+		}
+
+		if (ConfigEntities.enableModernPushing) {
+			mixins.add("pushing.MixinEntity");
+			mixins.add("pushing.MixinEntityLivingBase");
+		}
+
+		if (ConfigEntities.enableModernMobTasks) {
+			mixins.add("mobtasks.EntityAISitAccessor");
+			mixins.add("mobtasks.MixinEntityAIArrowAttack");
+			mixins.add("mobtasks.MixinEntityAIFleeSun");
+			mixins.add("mobtasks.MixinEntityAILeapAtTarget");
+			mixins.add("mobtasks.MixinEntityAIRestrictSun");
+			mixins.add("mobtasks.MixinEntityAIRunAroundLikeCrazy");
+			mixins.add("mobtasks.MixinOwnerTargetTasks");
 		}
 
 		if (ConfigEntities.enableModernTargeting) {
@@ -1418,6 +1434,10 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 				mixins.add("wither.client.MixinRenderWither");
 			}
         }
+
+		if (side == MixinEnvironment.Side.CLIENT) {
+			mixins.add("shaders.client.MixinIdMap");
+		}
 
 		return mixins;
 	}

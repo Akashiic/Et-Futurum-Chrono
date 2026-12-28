@@ -12,6 +12,7 @@ import net.minecraft.entity.boss.EntityWither;
 import net.minecraft.entity.monster.EntitySilverfish;
 import net.minecraft.entity.monster.EntitySkeleton;
 import net.minecraft.entity.monster.EntitySlime;
+import net.minecraft.entity.passive.EntityHorse;
 import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
 import net.minecraft.world.World;
@@ -32,6 +33,14 @@ public abstract class MixinEntityLivingBase extends Entity {
 
 	@Shadow
 	public abstract EnumCreatureAttribute getCreatureAttribute();
+
+	/**
+	 * Zombie and skeleton horses are undead too.
+	 */
+	@ModifyReturnValue(method = "getCreatureAttribute", at = @At("RETURN"))
+	private EnumCreatureAttribute addHorses(EnumCreatureAttribute attribute) {
+		return (Entity) this instanceof EntityHorse horse && horse.func_110256_cu/*isUndead*/() && ModernMobs.isKnown(this) ? EnumCreatureAttribute.UNDEAD : attribute;
+	}
 
 	@ModifyExpressionValue(method = "onEntityUpdate", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/EntityLivingBase;canBreatheUnderwater()Z"))
 	private boolean letUndeadBreathe(boolean canBreathe) {
