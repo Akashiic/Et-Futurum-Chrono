@@ -146,7 +146,10 @@ public class BlockPitcherCrop extends BlockTallPlant implements IGrowable {
 	 */
 	@Override
 	public void func_149853_b(World world, Random random, int x, int y, int z) {
-		grow(world, x, getLowerY(world, x, y, z), z);
+		int lowerY = getLowerY(world, x, y, z);
+		if (canGrow(world, x, lowerY, z)) { //Machines of other mods fertilize without asking
+			grow(world, x, lowerY, z);
+		}
 	}
 
 	@Override

@@ -29,6 +29,7 @@ class CompatFarmMachines {
 			for (ModBlocks log : new ModBlocks[]{ModBlocks.CRIMSON_STEM, ModBlocks.WARPED_STEM, ModBlocks.MANGROVE_LOG, ModBlocks.CHERRY_LOG, ModBlocks.PALE_OAK_LOG, ModBlocks.POPLAR_LOG}) {
 				register(registry, "Harvestable", log, "harvestables.HarvestableWood");
 			}
+			register(registry, "Harvestable", ModBlocks.MANGROVE_ROOTS, "harvestables.HarvestableWood"); //The trunk starts above them
 			for (ModBlocks leaves : new ModBlocks[]{ModBlocks.LEAVES, ModBlocks.AZALEA_LEAVES, ModBlocks.POPLAR_LEAVES}) {
 				register(registry, "Harvestable", leaves, "harvestables.HarvestableTreeLeaves");
 			}
@@ -76,7 +77,8 @@ class CompatFarmMachines {
 	static void registerForestry() {
 		try {
 			Map<?, ?> farms = (Map<?, ?>) Class.forName("forestry.api.farming.Farmables").getField("farmables").get(null);
-			for (int type = 0; type <= BlockModernSapling.POPLAR; type++) {
+			//No mangroves: the farms only cut a tree whose trunk starts at the ground
+			for (int type = 1; type <= BlockModernSapling.POPLAR; type++) {
 				addSapling(farms, ModBlocks.SAPLING, type);
 			}
 			addSapling(farms, ModBlocks.AZALEA, 0);
