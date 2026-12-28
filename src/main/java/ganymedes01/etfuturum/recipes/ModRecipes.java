@@ -400,6 +400,24 @@ public class ModRecipes {
 		registerOre("listAllmeatcooked", ModItems.MUTTON_COOKED.get());
 		registerOre("listAllmuttoncooked", ModItems.MUTTON_COOKED.get());
 
+		registerOre("listAllegg", ModItems.BROWN_EGG.get());
+		registerOre("listAllegg", ModItems.BLUE_EGG.get());
+
+		registerOre("listAllseed", ModItems.TORCHFLOWER_SEEDS.get());
+		registerOre("listAllseed", ModItems.PITCHER_POD.get());
+		registerOre("listAllfruit", ModItems.SWEET_BERRIES.get());
+		registerOre("listAllberry", ModItems.SWEET_BERRIES.get());
+
+		registerOre("cropPumpkin", ModBlocks.PUMPKIN.get());
+		registerOre("listAllveggie", ModBlocks.PUMPKIN.get());
+
+		for (ModBlocks flower : new ModBlocks[]{ModBlocks.CORNFLOWER, ModBlocks.LILY_OF_THE_VALLEY, ModBlocks.WITHER_ROSE, ModBlocks.ROSE, ModBlocks.TORCHFLOWER,
+				ModBlocks.OPEN_EYEBLOSSOM, ModBlocks.CLOSED_EYEBLOSSOM}) {
+			registerOre("flower", flower.get());
+		}
+
+		registerOre("sandstone", ModBlocks.RED_SANDSTONE.newItemStack(1, OreDictionary.WILDCARD_VALUE));
+
 		registerOre("shardPrismarine", ModItems.PRISMARINE_SHARD.get());
 		registerOre("crystalPrismarine", ModItems.PRISMARINE_CRYSTALS.get());
 		registerOre("blockPrismarine", ModBlocks.PRISMARINE_BLOCK.newItemStack(1, OreDictionary.WILDCARD_VALUE));
