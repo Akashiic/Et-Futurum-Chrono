@@ -88,6 +88,21 @@ public class AnimatedPart extends ModelRenderer {
 	}
 
 	/**
+	 * @return How far it was moved from its resting pose
+	 */
+	public float getMovedX() {
+		return rotationPointX - restX;
+	}
+
+	public float getMovedY() {
+		return rotationPointY - restY;
+	}
+
+	public float getMovedZ() {
+		return rotationPointZ - restZ;
+	}
+
+	/**
 	 * Puts every part of the model back in its resting pose.
 	 */
 	public void resetAll() {
