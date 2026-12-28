@@ -345,6 +345,7 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 		if (ConfigFunctions.enableModernRedstone) {
 			mixins.add("redstone.MixinBlock");
 			mixins.add("redstone.MixinBlockCake");
+			mixins.add("redstone.MixinBlockDoor");
 			mixins.add("redstone.MixinBlockRedstoneComparator");
 			mixins.add("redstone.MixinBlockRedstoneWire");
 			mixins.add("redstone.MixinWorld");
