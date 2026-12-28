@@ -245,6 +245,7 @@ import ganymedes01.etfuturum.world.WardenSummoner;
 import ganymedes01.etfuturum.world.nether.spawn.NetherSpawnHandler;
 import ganymedes01.etfuturum.world.nether.spawn.NetherSpawnLists;
 import ganymedes01.etfuturum.world.end.fight.EndFightHandler;
+import ganymedes01.etfuturum.world.overworld.biome.OldBiomeSpawnLists;
 import ganymedes01.etfuturum.world.portal.PortalEventHandler;
 import net.minecraft.entity.EnumCreatureType;
 import net.minecraft.entity.monster.EntitySkeleton;
@@ -263,6 +264,7 @@ import org.apache.commons.lang3.ArrayUtils;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Locale;
 import java.util.Objects;
 import java.util.stream.Stream;
 
@@ -539,16 +541,9 @@ public class CommonProxy implements IGuiHandler {
 		if (ConfigEntities.enableRabbit) {
 			ModEntityList.registerEntity(EntityRabbit.class, "rabbit", 3, EtFuturum.instance, 80, 3, true, 0x995F40, 0x734831);
 
-			EntityRegistry.addSpawn(EntityRabbit.class, 3, 1, 3, EnumCreatureType.creature, BiomeDictionary.getBiomesForType(Type.SANDY));
-			BiomeGenBase[] array = BiomeDictionary.getBiomesForType(Type.SNOWY);
-			array = ArrayUtils.addAll(array, BiomeDictionary.getBiomesForType(Type.PLAINS));
-			array = ArrayUtils.addAll(array, BiomeDictionary.getBiomesForType(Type.FOREST));
-			for (BiomeGenBase biome : ArrayUtils.clone(array)) {
-				if (biome.getClass().getName().toLowerCase().contains("divinerpg")) {
-					ArrayUtils.removeElement(array, biome);
-				}
-			}
-			EntityRegistry.addSpawn(EntityRabbit.class, 6, 1, 3, EnumCreatureType.creature, array);
+			EntityRegistry.addSpawn(EntityRabbit.class, 12, 2, 3, EnumCreatureType.creature, withoutDivineRPG(Arrays.stream(getDeserts())));
+			EntityRegistry.addSpawn(EntityRabbit.class, 4, 2, 3, EnumCreatureType.creature, withoutDivineRPG(Arrays.stream(BiomeDictionary.getBiomesForType(Type.CONIFEROUS))));
+			EntityRegistry.addSpawn(EntityRabbit.class, 10, 2, 3, EnumCreatureType.creature, withoutDivineRPG(getSnowyPlains().filter(biome -> !BiomeDictionary.isBiomeOfType(biome, Type.OCEAN))));
 		}
 
 		if (ConfigBlocksItems.enableArmourStand) {
@@ -681,10 +676,8 @@ public class CommonProxy implements IGuiHandler {
 
 		if (ConfigEntities.enablePolarBears) {
 			ModEntityList.registerEntity(EntityPolarBear.class, "polar_bear", 40, EtFuturum.instance, 160, 3, true, 0xEEEEDE, 0xD5D6CD);
-			Stream<BiomeGenBase> snowyBiomes = Arrays.stream(BiomeDictionary.getBiomesForType(Type.SNOWY)).filter(biome -> !BiomeDictionary.isBiomeOfType(biome, Type.FOREST)
-					&& !BiomeDictionary.isBiomeOfType(biome, Type.CONIFEROUS) && !BiomeDictionary.isBiomeOfType(biome, Type.BEACH) && !BiomeDictionary.isBiomeOfType(biome, Type.RIVER));
 			EntityRegistry.addSpawn(EntityPolarBear.class, 1, 1, 2, EnumCreatureType.creature,
-					Stream.concat(snowyBiomes, getIceSpikes()).distinct().toArray(BiomeGenBase[]::new));
+					Stream.concat(getSnowyPlains(), getIceSpikes()).distinct().toArray(BiomeGenBase[]::new));
 		}
 
 		if (ConfigEntities.enablePandas) {
@@ -943,6 +936,7 @@ public class CommonProxy implements IGuiHandler {
 			ModEntityList.registerEntity(EntityMannequin.class, "mannequin", 97, EtFuturum.instance, 160, 3, true);
 		}
 
+		OldBiomeSpawnLists.init();
 		NetherSpawnLists.register();
 		MinecraftForge.EVENT_BUS.register(NetherSpawnHandler.INSTANCE);
 	}
@@ -959,6 +953,15 @@ public class CommonProxy implements IGuiHandler {
 	 */
 	private static Stream<BiomeGenBase> getIceSpikes() {
 		return Stream.of(BiomeGenBase.getBiomeGenArray()).skip(BiomeGenBase.icePlains.biomeID + 128).limit(1).filter(BiomeGenSnow.class::isInstance);
+	}
+
+	private static Stream<BiomeGenBase> getSnowyPlains() {
+		return Arrays.stream(BiomeDictionary.getBiomesForType(Type.SNOWY)).filter(biome -> !BiomeDictionary.isBiomeOfType(biome, Type.FOREST)
+				&& !BiomeDictionary.isBiomeOfType(biome, Type.CONIFEROUS) && !BiomeDictionary.isBiomeOfType(biome, Type.BEACH) && !BiomeDictionary.isBiomeOfType(biome, Type.RIVER));
+	}
+
+	private static BiomeGenBase[] withoutDivineRPG(Stream<BiomeGenBase> biomes) {
+		return biomes.filter(biome -> !biome.getClass().getName().toLowerCase(Locale.ROOT).contains("divinerpg")).toArray(BiomeGenBase[]::new);
 	}
 
 	private static BiomeGenBase[] withMutations(BiomeGenBase... biomes) {

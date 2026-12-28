@@ -681,7 +681,7 @@ public class EntityLlama extends EntityAnimal implements IRangedAttackMob {
 	private class AttackWolfTask extends EntityAICustomNearestAttackableTarget {
 
 		private AttackWolfTask() {
-			super(EntityLlama.this, EntityWolf.class, 16, false, true, wolf -> !((EntityWolf) wolf).isTamed());
+			super(EntityLlama.this, EntityWolf.class, 5, false, true, wolf -> !((EntityWolf) wolf).isTamed());
 		}
 
 		@Override

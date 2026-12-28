@@ -2,6 +2,7 @@ package ganymedes01.etfuturum.entities;
 
 import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.ModItems;
+import ganymedes01.etfuturum.api.OverworldAPI;
 import ganymedes01.etfuturum.blocks.BaseLog;
 import ganymedes01.etfuturum.blocks.BlockBambooBlock;
 import ganymedes01.etfuturum.blocks.BlockNetherStem;
@@ -191,7 +192,14 @@ public class EntityGoat extends EntityAnimal implements EntityAILongJump.Jumper 
 		Block ground = worldObj.getBlock(x, y - 1, z);
 		return (ground == Blocks.grass || ground == Blocks.stone || ground == Blocks.snow_layer || ground == Blocks.snow || ground == Blocks.packed_ice || ground == Blocks.gravel)
 				&& worldObj.getFullBlockLightValue(x, y, z) > 8 && worldObj.checkNoEntityCollision(boundingBox)
-				&& worldObj.getCollidingBoundingBoxes(this, boundingBox).isEmpty() && !worldObj.isAnyLiquid(boundingBox);
+				&& worldObj.getCollidingBoundingBoxes(this, boundingBox).isEmpty() && !worldObj.isAnyLiquid(boundingBox) && livesInBiome(x, z);
+	}
+
+	/**
+	 * If the peaks of newer versions generate, goats only live there. Otherwise they are in the mountains of vanilla.
+	 */
+	private boolean livesInBiome(int x, int z) {
+		return !OverworldAPI.isGenerated(worldObj) || !worldObj.getBiomeGenForCoords(x, z).getClass().getName().startsWith("net.minecraft.");
 	}
 
 	@Override

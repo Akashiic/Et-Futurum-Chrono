@@ -12,7 +12,7 @@ import net.minecraft.util.AxisAlignedBB;
  */
 public class EntityAIOfferFlower extends EntityAIBase {
 
-	private static final int CHANCE = 8000;
+	private static final int CHANCE = 5333;
 	private static final int OFFER_TICKS = 400;
 
 	private final EntityIronGolem golem;
