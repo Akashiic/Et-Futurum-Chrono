@@ -840,7 +840,7 @@ public class EntityHappyGhast extends EntityAnimal implements SeatedMount {
 
 	private class StrollTask extends BabyFlightTask {
 
-		private static final int CHANCE = 20;
+		private static final int CHANCE = 2;
 
 		@Override
 		public boolean shouldExecute() {

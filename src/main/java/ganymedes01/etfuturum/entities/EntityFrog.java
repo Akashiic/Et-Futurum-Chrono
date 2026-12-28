@@ -81,7 +81,7 @@ public class EntityFrog extends EntityAnimal implements EntityAILongJump.Jumper 
 		tasks.addTask(6, new EntityAILongJump<>(this, 100, 140, 4, 2));
 		tasks.addTask(7, new CroakTask());
 		tasks.addTask(8, new StrollTask());
-		tasks.addTask(9, new EntityAIWatchClosest(this, EntityPlayer.class, 6));
+		tasks.addTask(9, new EntityAIWatchClosest(this, EntityPlayer.class, 6, 0.045F));
 	}
 
 	@Override
