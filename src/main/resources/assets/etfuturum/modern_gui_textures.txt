@@ -58,3 +58,4 @@ gui/modern/advancements/end = gui/advancements/backgrounds/end
 gui/modern/advancements/husbandry = gui/advancements/backgrounds/husbandry
 gui/modern/advancements/nether = gui/advancements/backgrounds/nether
 gui/modern/advancements/stone = gui/advancements/backgrounds/stone
+misc/nausea = misc/nausea

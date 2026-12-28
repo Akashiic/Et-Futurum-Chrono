@@ -40,6 +40,7 @@ import ganymedes01.etfuturum.client.sound.ElytraSound;
 import ganymedes01.etfuturum.client.sound.ModSounds;
 import ganymedes01.etfuturum.client.sound.NetherSounds;
 import ganymedes01.etfuturum.client.sound.UnderwaterAmbience;
+import ganymedes01.etfuturum.client.options.ModernOption;
 import ganymedes01.etfuturum.configuration.ConfigBase;
 import ganymedes01.etfuturum.configuration.configs.ConfigBlocksItems;
 import ganymedes01.etfuturum.configuration.configs.ConfigExperiments;
@@ -130,6 +131,7 @@ public class ClientEventHandler {
 
 	public static final ClientEventHandler INSTANCE = new ClientEventHandler();
 	private final Minecraft mc = FMLClientHandler.instance().getClient();
+	private static final int CHESTPLATE = 2;
 	private static final ResourceLocation CAVE_SOUND = new ResourceLocation("ambient.cave.cave");
 	private final MoodSounds endMood = new MoodSounds(true);
 	private final EndFlashState endFlashState = new EndFlashState();
@@ -272,7 +274,7 @@ public class ClientEventHandler {
 	}
 
 	public static float getEndFlashIntensity(float partialTicks) {
-		if (!ConfigWorld.endFlashes || !INSTANCE.wasInEnd) {
+		if (!ConfigWorld.endFlashes || !INSTANCE.wasInEnd || ModernOption.HIDE_SKY_FLASHES.isOn()) {
 			return 0.0F;
 		}
 		return INSTANCE.endFlashState.getIntensity(partialTicks);
@@ -336,8 +338,9 @@ public class ClientEventHandler {
 
 	@SubscribeEvent
 	public void renderPlayerSetArmour(SetArmorModel event) {
-		if (event.entityPlayer instanceof IElytraPlayer) {
-			LayerBetterElytra.doRenderLayer(event.entityLiving, event.entityPlayer.limbSwing, event.entityPlayer.limbSwingAmount, Minecraft.getMinecraft().timer.renderPartialTicks, event.entityPlayer.getAge(), 0.0625F);
+		//This is called for each piece of armor
+		if (event.slot == CHESTPLATE && event.entityPlayer instanceof IElytraPlayer) {
+			LayerBetterElytra.render(event.entityPlayer, event.partialRenderTick);
 		}
 
 		if (isSpectator(event.entityPlayer)) {

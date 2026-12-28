@@ -7,6 +7,7 @@ import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.DamageSource;
 import net.minecraft.world.World;
+import org.spongepowered.asm.mixin.Dynamic;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
@@ -35,6 +36,13 @@ public abstract class MixinEntityPlayer extends EntityLivingBase {
 
 	@Inject(method = "damageEntity", at = @At("HEAD"))
 	public void captureLastDamageSource(DamageSource source, float amount, CallbackInfo ci) {
+		etfuturum$lastDamageSource = source;
+	}
+
+	/** Servers with Bukkit hurt players without the method above */
+	@Dynamic
+	@Inject(method = "damageEntity_CB", at = @At("HEAD"), remap = false, require = 0, expect = 0)
+	private void etfuturum$captureLastDamageSourceWithBukkit(DamageSource source, float amount, CallbackInfoReturnable<Boolean> cir) {
 		etfuturum$lastDamageSource = source;
 	}
 

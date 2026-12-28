@@ -2,6 +2,7 @@ package ganymedes01.etfuturum.client.gui.modern;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
+import ganymedes01.etfuturum.client.gui.toast.Toast;
 import ganymedes01.etfuturum.lib.Reference;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.audio.PositionedSoundRecord;
@@ -21,7 +22,6 @@ public final class SystemToast {
 	public static final SystemToast INSTANCE = new SystemToast();
 
 	private static final long SLIDE_TIME = 600L;
-	private static final long DISPLAY_TIME = 5000L;
 	private static final int MAX_LINE_WIDTH = 200;
 	private static final int LINE_HEIGHT = 12;
 	private static final int TEXT_X = 18;
@@ -76,7 +76,7 @@ public final class SystemToast {
 		}
 		Minecraft mc = Minecraft.getMinecraft();
 		long time = Minecraft.getSystemTime() - startTime;
-		long leaving = time - SLIDE_TIME - DISPLAY_TIME;
+		long leaving = time - SLIDE_TIME - Toast.getDisplayTime();
 		if (leaving > SLIDE_TIME) {
 			title = Collections.emptyList();
 			return;

@@ -2,6 +2,8 @@ package ganymedes01.etfuturum.client.gui.options;
 
 import com.google.common.primitives.Ints;
 import ganymedes01.etfuturum.client.combat.AttackIndicatorOption;
+import ganymedes01.etfuturum.client.gui.credits.GuiCredits;
+import ganymedes01.etfuturum.client.options.ModernOption;
 import net.minecraft.client.gui.GuiButton;
 import net.minecraft.client.gui.GuiControls;
 import net.minecraft.client.gui.GuiScreen;
@@ -74,6 +76,7 @@ public final class OptionsScreens {
 			place(find(buttons, id), index % 2 == 0 ? left : right, top + index / 2 * ROW_HEIGHT);
 		}
 		buttons.add(new LinkButton(right, top + 3 * ROW_HEIGHT, "options.accessibility", () -> createAccessibility(screen, settings)));
+		buttons.add(new LinkButton(right, top + 4 * ROW_HEIGHT, "options.credits_and_attribution", () -> new GuiCredits(screen)));
 		place(find(buttons, SNOOPER), left, top + 4 * ROW_HEIGHT);
 		GuiButton chat = find(buttons, CHAT);
 		if (chat != null) {
@@ -108,15 +111,24 @@ public final class OptionsScreens {
 
 	public static GuiScreen createAccessibility(GuiScreen parent, GameSettings settings) {
 		return new GuiOptionsList(parent, "options.accessibility.title", screen -> {
-			screen.addButtons(new LinkButton(0, 0, "options.controls", () -> createControls(screen, settings)));
-			screen.addSmall(Options.CHAT_OPACITY, Options.VIEW_BOBBING);
+			screen.addSmall(new LinkButton(0, 0, "options.controls", () -> createControls(screen, settings)));
+			screen.addSmall(ModernOption.SHOW_SUBTITLES, ModernOption.MENU_BLUR, ModernOption.TEXT_BACKGROUND, ModernOption.BACKGROUND_FOR_CHAT_ONLY);
+			screen.addSmall(Options.CHAT_OPACITY);
+			screen.addSmall(ModernOption.CHAT_LINE_SPACING, ModernOption.CHAT_DELAY, ModernOption.NOTIFICATION_TIME);
+			screen.addSmall(Options.VIEW_BOBBING);
+			screen.addSmall(ModernOption.DISTORTION, ModernOption.FOV_EFFECTS, ModernOption.DARKNESS_PULSING, ModernOption.DAMAGE_TILT, ModernOption.GLINT_SPEED,
+					ModernOption.GLINT_STRENGTH, ModernOption.HIDE_SKY_FLASHES, ModernOption.PANORAMA_SPEED, ModernOption.HIDE_SPLASH_TEXTS,
+					ModernOption.HIGH_CONTRAST_OUTLINE);
 		});
 	}
 
 	public static GuiScreen createControls(GuiScreen parent, GameSettings settings) {
-		return new GuiOptionsList(parent, "controls.title", screen -> screen.addButtons(
-				new LinkButton(0, 0, "options.mouse_settings", () -> createMouse(screen)),
-				new LinkButton(0, 0, "controls.keybinds", () -> new GuiControls(screen, settings))));
+		return new GuiOptionsList(parent, "controls.title", screen -> {
+			screen.addSmall(new LinkButton(0, 0, "options.mouse_settings", () -> createMouse(screen)),
+					new LinkButton(0, 0, "controls.keybinds", () -> new GuiControls(screen, settings)));
+			screen.addSmall(ModernOption.TOGGLE_SNEAK, ModernOption.TOGGLE_SPRINT, ModernOption.TOGGLE_ATTACK, ModernOption.TOGGLE_USE, ModernOption.AUTO_JUMP,
+					ModernOption.SPRINT_WINDOW);
+		});
 	}
 
 	static GuiScreen createFont(GuiScreen parent) {
@@ -124,29 +136,43 @@ public final class OptionsScreens {
 	}
 
 	private static GuiScreen createMouse(GuiScreen parent) {
-		return new GuiOptionsList(parent, "options.mouse_settings.title",
-				screen -> screen.addSmall(Options.SENSITIVITY, Options.INVERT_MOUSE, Options.TOUCHSCREEN));
+		return new GuiOptionsList(parent, "options.mouse_settings.title", screen -> {
+			screen.addSmall(Options.SENSITIVITY);
+			screen.addSmall(ModernOption.WHEEL_SENSITIVITY, ModernOption.DISCRETE_SCROLLING, ModernOption.INVERT_MOUSE_X);
+			screen.addSmall(Options.INVERT_MOUSE, Options.TOUCHSCREEN);
+		});
 	}
 
 	public static GuiScreen createChat(GuiScreen parent) {
-		return new GuiOptionsList(parent, "options.chat.title", screen -> screen.addSmall(Options.CHAT_VISIBILITY, Options.CHAT_COLOR, Options.CHAT_LINKS,
-				Options.CHAT_LINKS_PROMPT, Options.CHAT_OPACITY, Options.CHAT_SCALE, Options.CHAT_WIDTH, Options.CHAT_HEIGHT_FOCUSED, Options.CHAT_HEIGHT_UNFOCUSED));
+		return new GuiOptionsList(parent, "options.chat.title", screen -> {
+			screen.addSmall(Options.CHAT_VISIBILITY, Options.CHAT_COLOR, Options.CHAT_LINKS, Options.CHAT_LINKS_PROMPT, Options.CHAT_OPACITY);
+			screen.addSmall(ModernOption.TEXT_BACKGROUND);
+			screen.addSmall(Options.CHAT_SCALE);
+			screen.addSmall(ModernOption.CHAT_LINE_SPACING, ModernOption.CHAT_DELAY);
+			screen.addSmall(Options.CHAT_WIDTH, Options.CHAT_HEIGHT_FOCUSED, Options.CHAT_HEIGHT_UNFOCUSED);
+			screen.addSmall(ModernOption.COMMAND_SUGGESTIONS, ModernOption.REDUCED_DEBUG_INFO, ModernOption.SAVE_UNSENT_CHATS);
+		});
 	}
 
 	public static GuiScreen createVideo(GuiScreen parent) {
 		return new GuiOptionsList(parent, "options.videoTitle", screen -> {
 			screen.addHeader("options.video.display.header");
-			screen.addSmall(Options.FRAMERATE_LIMIT, Options.ENABLE_VSYNC, Options.GUI_SCALE, Options.USE_FULLSCREEN, Options.GAMMA);
+			screen.addSmall(Options.FRAMERATE_LIMIT, Options.ENABLE_VSYNC);
+			screen.addSmall(ModernOption.REDUCE_FPS);
+			screen.addSmall(Options.GUI_SCALE, Options.USE_FULLSCREEN, Options.GAMMA);
 			screen.addHeader("options.video.quality.header");
 			screen.addBig(Options.GRAPHICS);
-			screen.addSmall(Options.RENDER_DISTANCE, Options.AMBIENT_OCCLUSION, Options.RENDER_CLOUDS, Options.PARTICLES, Options.MIPMAP_LEVELS, Options.ANISOTROPIC_FILTERING);
+			screen.addSmall(Options.RENDER_DISTANCE, Options.AMBIENT_OCCLUSION, Options.RENDER_CLOUDS, Options.PARTICLES, Options.MIPMAP_LEVELS);
+			screen.addSmall(ModernOption.ENTITY_SHADOWS, ModernOption.ENTITY_DISTANCE, ModernOption.MENU_BLUR, ModernOption.WEATHER_RADIUS);
+			screen.addSmall(Options.ANISOTROPIC_FILTERING);
 			//Whether the graphics card has what it needs
 			if (OpenGlHelper.field_153197_d) {
 				screen.addSmall(Options.ADVANCED_OPENGL);
 			}
 			screen.addHeader("options.video.preferences.header");
+			screen.addSmall(ModernOption.AUTOSAVE_INDICATOR, ModernOption.VIGNETTE);
+			screen.addSmall(AttackIndicatorOption.createButton());
 			screen.addSmall(Options.VIEW_BOBBING, Options.ANAGLYPH);
-			screen.addButtons(AttackIndicatorOption.createButton());
 		});
 	}
 }

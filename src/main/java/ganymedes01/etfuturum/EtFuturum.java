@@ -92,6 +92,8 @@ import ganymedes01.etfuturum.lib.Reference;
 import ganymedes01.etfuturum.entities.villager.VillagerJob;
 import ganymedes01.etfuturum.entities.villager.VillagerTrades;
 import ganymedes01.etfuturum.lib.ModernDyeColors;
+import ganymedes01.etfuturum.network.HealthScoresHandler;
+import ganymedes01.etfuturum.network.HealthScoresMessage;
 import ganymedes01.etfuturum.network.DeathCauseHandler;
 import ganymedes01.etfuturum.network.DeathCauseMessage;
 import ganymedes01.etfuturum.network.DragonFightHandler;
@@ -346,7 +348,7 @@ public class EtFuturum {
 			config.addJar(Reference.MODERN_TEXTURES_VERSION);
 		}
 
-		if (ConfigFunctions.enableSubtitles && event.getSide().isClient()) {
+		if ((ConfigFunctions.enableSubtitles || ConfigFunctions.enableModernGuis) && event.getSide().isClient()) {
 			ModernSubtitles.addFiles(config);
 		}
 
@@ -494,6 +496,7 @@ public class EtFuturum {
 		networkWrapper.registerMessage(OffhandActionHandler.class, OffhandActionMessage.class, 55, Side.CLIENT);
 		networkWrapper.registerMessage(OffhandRulesHandler.class, OffhandRulesMessage.class, 56, Side.CLIENT);
 		networkWrapper.registerMessage(DeathCauseHandler.class, DeathCauseMessage.class, 66, Side.CLIENT);
+		networkWrapper.registerMessage(HealthScoresHandler.class, HealthScoresMessage.class, 67, Side.CLIENT);
 		networkWrapper.registerMessage(StuckStingersHandler.class, StuckStingersMessage.class, 65, Side.CLIENT);
 		networkWrapper.registerMessage(SpearHitHandler.class, SpearHitMessage.class, 42, Side.CLIENT);
 

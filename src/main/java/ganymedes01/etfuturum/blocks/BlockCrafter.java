@@ -9,6 +9,7 @@ import ganymedes01.etfuturum.lib.GUIIDs;
 import ganymedes01.etfuturum.lib.Reference;
 import ganymedes01.etfuturum.tileentities.TileEntityCrafter;
 import ganymedes01.etfuturum.world.EtFuturumWorldListener;
+import ganymedes01.etfuturum.shapes.WallAttachment;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.dispenser.BehaviorDefaultDispenseItem;
@@ -21,7 +22,6 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.tileentity.TileEntityHopper;
 import net.minecraft.util.EnumFacing;
-import net.minecraft.util.Vec3;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
@@ -41,7 +41,6 @@ public class BlockCrafter extends BlockQuadModel {
 	private static final int CRAFTING_DELAY = 4;
 	private static final int DISPENSE_SPEED = 6;
 	private static final double DISPENSE_DISTANCE = 0.7D;
-	private static final double VERTICAL_LOOK = Math.sqrt(0.5D);
 
 	public BlockCrafter() {
 		super(Material.rock, "crafter", "crafter_bottom", "crafter_top", "crafter_north", "crafter_south", "crafter_west", "crafter_east",
@@ -67,15 +66,11 @@ public class BlockCrafter extends BlockQuadModel {
 	@Override
 	public void onBlockPlacedBy(World world, int x, int y, int z, EntityLivingBase placer, ItemStack stack) {
 		int facing = HorizontalFacing.getFacingTowards(placer);
-		Vec3 look = placer.getLookVec();
-		int meta;
-		if (look.yCoord > VERTICAL_LOOK) {
-			meta = FRONT_DOWN | facing;
-		} else if (look.yCoord < -VERTICAL_LOOK) {
-			meta = FRONT_UP | (facing + 2 & 3);
-		} else {
-			meta = FRONT_HORIZONTAL | facing;
-		}
+		int meta = switch (ForgeDirection.getOrientation(WallAttachment.getFacing(world, x, y, z, placer))) {
+			case DOWN -> FRONT_DOWN | facing;
+			case UP -> FRONT_UP | (facing + 2 & 3);
+			default -> FRONT_HORIZONTAL | facing;
+		};
 		world.setBlockMetadataWithNotify(x, y, z, meta, 3);
 		updatePower(world, x, y, z);
 	}

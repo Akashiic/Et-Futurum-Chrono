@@ -30,6 +30,26 @@ class OptionsList extends MenuList<MenuList.Row> {
 		rows.add(new HeaderRow(rows.isEmpty() ? 0 : HEADER_HEIGHT, EnumChatFormatting.BOLD + "" + EnumChatFormatting.UNDERLINE + I18n.format(name)));
 	}
 
+	/**
+	 * @return The one below the mouse, or null
+	 */
+	GuiButton getButton(int mouseX, int mouseY) {
+		if (!contains(mouseX, mouseY)) {
+			return null;
+		}
+		for (Row row : rows) {
+			if (row instanceof ButtonRow) {
+				for (GuiButton button : ((ButtonRow) row).buttons) {
+					//Not func_146115_a, that is only updated for the rows that are drawn
+					if (mouseX >= button.xPosition && mouseX < button.xPosition + button.width && mouseY >= getY(row) && mouseY < getY(row) + button.height) {
+						return button;
+					}
+				}
+			}
+		}
+		return null;
+	}
+
 	private class ButtonRow extends Row {
 
 		private final GuiButton[] buttons;

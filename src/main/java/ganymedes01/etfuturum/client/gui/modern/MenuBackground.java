@@ -1,15 +1,14 @@
 package ganymedes01.etfuturum.client.gui.modern;
 
+import ganymedes01.etfuturum.client.options.ModernOption;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Gui;
-import net.minecraft.client.renderer.OpenGlHelper;
 import net.minecraft.client.renderer.Tessellator;
 import net.minecraft.client.shader.Framebuffer;
 import net.minecraft.util.MathHelper;
 import net.minecraft.util.ResourceLocation;
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL12;
-import org.lwjgl.opengl.GL14;
 import org.lwjgl.util.glu.Project;
 
 /**
@@ -57,12 +56,10 @@ public final class MenuBackground {
 	private static final int SEPARATOR_HEIGHT = 2;
 	private static final int SCROLLER_WIDTH = 6;
 
-	/** Each one has half of the size of the one before. Drawing the screen on them and back is what blurs it. */
-	private static final Framebuffer[] BLUR_STEPS = new Framebuffer[3];
-
 	private static boolean drawnInThisFrame;
 	private static float spin;
 	private static long lastTime;
+	private static long lastLoadingTime;
 
 	private MenuBackground() {
 	}
@@ -75,9 +72,13 @@ public final class MenuBackground {
 		drawnInThisFrame = false;
 		long time = Minecraft.getSystemTime();
 		if (mc.theWorld == null) {
-			spin = MathHelper.wrapAngleTo180_float(spin + Math.min(time - lastTime, 1000L) / MILLISECONDS_PER_TICK * SPIN_PER_TICK);
+			turn(Math.min(time - lastTime, 1000L));
 		}
 		lastTime = time;
+	}
+
+	private static void turn(long time) {
+		spin = MathHelper.wrapAngleTo180_float(spin + time / MILLISECONDS_PER_TICK * SPIN_PER_TICK * ModernOption.PANORAMA_SPEED.getScale());
 	}
 
 	private static ResourceLocation getMenu() {
@@ -103,6 +104,34 @@ public final class MenuBackground {
 		}
 	}
 
+	/**
+	 * Draws it with the pattern of the title screen, which can be moved.
+	 */
+	public static void drawScrolled(int width, int height, float scroll) {
+		if (drawBlurred(width, height)) {
+			GuiSprites.drawPart(MENU, 0, 0, width, height, 0, scroll, width, height, PATTERN_SIZE, PATTERN_SIZE);
+		}
+	}
+
+	/**
+	 * Draws the panorama even with a world open. While something is loading there are no frames of the game, so this also moves it.
+	 *
+	 * @param screen Where everything is being drawn
+	 */
+	public static void drawForLoading(int width, int height, Framebuffer screen) {
+		long time = Minecraft.getSystemTime();
+		turn(Math.min(time - lastLoadingTime, 100L));
+		lastLoadingTime = time;
+		lastTime = time;
+		drawnInThisFrame = true;
+		GL11.glDisable(GL11.GL_LIGHTING);
+		GL11.glDisable(GL11.GL_FOG);
+		drawPanorama(width, height);
+		BlurShader.blur(screen, ModernOption.MENU_BLUR.get(), width, height);
+		GL11.glColor4f(1F, 1F, 1F, 1F);
+		drawPattern(getMenu(), 0, 0, width, height, 0);
+	}
+
 	static void drawTabBackground(int x, int y, int width, int height) {
 		GL11.glColor4f(1F, 1F, 1F, 1F);
 		GuiSprites.drawPart(MENU, x, y, width, height, 0, 0, width, height, PATTERN_SIZE, PATTERN_SIZE);
@@ -122,7 +151,7 @@ public final class MenuBackground {
 		if (mc.theWorld == null) {
 			drawPanorama(width, height);
 		}
-		blur(mc, width, height);
+		BlurShader.blur(mc.getFramebuffer(), ModernOption.MENU_BLUR.get(), width, height);
 		GL11.glColor4f(1F, 1F, 1F, 1F);
 		return true;
 	}
@@ -183,76 +212,6 @@ public final class MenuBackground {
 	private static void clampToEdge() {
 		GL11.glTexParameteri(GL11.GL_TEXTURE_2D, GL11.GL_TEXTURE_WRAP_S, GL12.GL_CLAMP_TO_EDGE);
 		GL11.glTexParameteri(GL11.GL_TEXTURE_2D, GL11.GL_TEXTURE_WRAP_T, GL12.GL_CLAMP_TO_EDGE);
-	}
-
-	/**
-	 * Blurs what is on the screen. Needs framebuffers, without them the menus are only darkened.
-	 */
-	private static void blur(Minecraft mc, int width, int height) {
-		if (!OpenGlHelper.isFramebufferEnabled()) {
-			return;
-		}
-		GL11.glDisable(GL11.GL_BLEND);
-		GL11.glDisable(GL11.GL_ALPHA_TEST);
-		GL11.glDisable(GL11.GL_DEPTH_TEST);
-		GL11.glColor4f(1F, 1F, 1F, 1F);
-		Framebuffer screen = mc.getFramebuffer();
-		int filter = screen.framebufferFilter;
-		screen.setFramebufferFilter(GL11.GL_LINEAR);
-		Framebuffer source = screen;
-		for (int i = 0; i < BLUR_STEPS.length; i++) {
-			int stepWidth = Math.max(mc.displayWidth >> i + 1, 1);
-			int stepHeight = Math.max(mc.displayHeight >> i + 1, 1);
-			if (BLUR_STEPS[i] == null) {
-				BLUR_STEPS[i] = new Framebuffer(stepWidth, stepHeight, false);
-				BLUR_STEPS[i].setFramebufferFilter(GL11.GL_LINEAR);
-			} else if (BLUR_STEPS[i].framebufferWidth != stepWidth || BLUR_STEPS[i].framebufferHeight != stepHeight) {
-				BLUR_STEPS[i].createBindFramebuffer(stepWidth, stepHeight);
-				BLUR_STEPS[i].setFramebufferFilter(GL11.GL_LINEAR);
-			}
-			copy(source, BLUR_STEPS[i], width, height);
-			source = BLUR_STEPS[i];
-		}
-		for (int i = BLUR_STEPS.length - 2; i >= 0; i--) {
-			copy(source, BLUR_STEPS[i], width, height);
-			source = BLUR_STEPS[i];
-		}
-		copy(source, screen, width, height);
-		screen.setFramebufferFilter(filter);
-		GL11.glEnable(GL11.GL_ALPHA_TEST);
-		GL11.glEnable(GL11.GL_DEPTH_TEST);
-	}
-
-	/**
-	 * Every pixel is the average of four places half a pixel away, which makes the squares of the smaller sizes disappear.
-	 */
-	private static void copy(Framebuffer source, Framebuffer target, int width, int height) {
-		target.bindFramebuffer(true);
-		source.bindFramebufferTexture();
-		clampToEdge();
-		double maxU = (double) source.framebufferWidth / source.framebufferTextureWidth;
-		double maxV = (double) source.framebufferHeight / source.framebufferTextureHeight;
-		double offsetU = 0.5D / source.framebufferTextureWidth;
-		double offsetV = 0.5D / source.framebufferTextureHeight;
-		Tessellator tessellator = Tessellator.instance;
-		GL11.glEnable(GL11.GL_BLEND);
-		//The framebuffers do not have a useful alpha, so it does not come from them
-		GL11.glBlendFunc(GL11.GL_CONSTANT_ALPHA, GL11.GL_ONE_MINUS_CONSTANT_ALPHA);
-		GL11.glColorMask(true, true, true, false);
-		for (int i = 0; i < 4; i++) {
-			double u = (i & 1) == 0 ? -offsetU : offsetU;
-			double v = (i & 2) == 0 ? -offsetV : offsetV;
-			GL14.glBlendColor(0F, 0F, 0F, 1F / (i + 1));
-			tessellator.startDrawingQuads();
-			tessellator.addVertexWithUV(0, height, 0, u, v);
-			tessellator.addVertexWithUV(width, height, 0, maxU + u, v);
-			tessellator.addVertexWithUV(width, 0, 0, maxU + u, maxV + v);
-			tessellator.addVertexWithUV(0, 0, 0, u, maxV + v);
-			tessellator.draw();
-		}
-		GL11.glColorMask(true, true, true, true);
-		GL11.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
-		source.unbindFramebufferTexture();
 	}
 
 	public static void drawList(int left, int top, int width, int height, int scroll) {

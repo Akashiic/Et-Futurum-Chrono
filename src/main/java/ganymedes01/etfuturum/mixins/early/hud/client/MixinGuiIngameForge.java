@@ -4,8 +4,12 @@ import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import ganymedes01.etfuturum.blocks.BlockPowderSnow;
+import ganymedes01.etfuturum.client.gui.modern.ModernGuis;
 import ganymedes01.etfuturum.client.hud.AirBar;
 import ganymedes01.etfuturum.client.hud.HeartBlinking;
+import ganymedes01.etfuturum.client.hud.PlayerList;
+import ganymedes01.etfuturum.client.hud.Sidebar;
+import ganymedes01.etfuturum.client.options.TextBackground;
 import net.minecraft.block.material.Material;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.entity.EntityClientPlayerMP;
@@ -15,9 +19,11 @@ import net.minecraft.client.gui.GuiIngame;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.potion.Potion;
+import net.minecraft.scoreboard.ScoreObjective;
 import net.minecraft.util.MathHelper;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.client.GuiIngameForge;
+import net.minecraftforge.client.event.RenderGameOverlayEvent.ElementType;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
@@ -133,6 +139,7 @@ public abstract class MixinGuiIngameForge extends GuiIngame {
 
 	@WrapOperation(method = "renderRecordOverlay", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/FontRenderer;drawString(Ljava/lang/String;III)I", remap = true), require = 0)
 	private int etfuturum$addShadow(FontRenderer font, String text, int x, int y, int color, Operation<Integer> original) {
+		TextBackground.draw(font, text, x, y, color >>> 24);
 		return font.drawStringWithShadow(text, x, y, color);
 	}
 
@@ -142,6 +149,41 @@ public abstract class MixinGuiIngameForge extends GuiIngame {
 	private void etfuturum$hideCrosshair(int width, int height, CallbackInfo ci) {
 		if (mc.gameSettings.thirdPersonView != 0) {
 			ci.cancel();
+		}
+	}
+
+	/* Scores and players */
+
+	@Shadow
+	private boolean pre(ElementType type) {
+		return false;
+	}
+
+	@Shadow
+	private void post(ElementType type) {
+	}
+
+	@Override
+	protected void func_96136_a/*renderScoreboard*/(ScoreObjective objective, int height, int width, FontRenderer font) {
+		if (ModernGuis.areActive()) {
+			Sidebar.draw(objective, width, height, font);
+		} else {
+			super.func_96136_a(objective, height, width, font);
+		}
+	}
+
+	@Inject(method = "renderPlayerList", at = @At("HEAD"), cancellable = true, require = 0)
+	private void etfuturum$drawPlayerList(int width, int height, CallbackInfo ci) {
+		if (!ModernGuis.areActive()) {
+			return;
+		}
+		ci.cancel();
+		ScoreObjective objective = mc.theWorld.getScoreboard().func_96539_a/*getObjectiveInDisplaySlot*/(0);
+		if (!mc.gameSettings.keyBindPlayerList.getIsKeyPressed() || mc.isIntegratedServerRunning() && mc.thePlayer.sendQueue.playerInfoList.size() <= 1 && objective == null) {
+			PlayerList.hide();
+		} else if (!pre(ElementType.PLAYER_LIST)) {
+			PlayerList.draw(mc, width, objective, updateCounter);
+			post(ElementType.PLAYER_LIST);
 		}
 	}
 }

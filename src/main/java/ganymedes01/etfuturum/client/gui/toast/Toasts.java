@@ -149,7 +149,7 @@ public final class Toasts {
 		}
 
 		private long getVisibleTime(long time) {
-			return isLeaving ? Toast.DISPLAY_TIME : Math.max(0L, time - startTime - (long) SLIDE_TIME);
+			return isLeaving ? Toast.getDisplayTime() : Math.max(0L, time - startTime - (long) SLIDE_TIME);
 		}
 
 		private float getVisiblePart(long time) {

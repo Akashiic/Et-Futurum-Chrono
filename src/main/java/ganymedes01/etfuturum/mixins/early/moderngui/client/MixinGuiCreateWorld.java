@@ -201,6 +201,13 @@ public abstract class MixinGuiCreateWorld extends GuiScreen implements WorldCrea
 		button.width = width;
 	}
 
+	@Unique
+	private void etfuturum$setGameRules(Map<String, String> rules) {
+		etfuturum$gameRules.clear();
+		etfuturum$gameRules.putAll(rules);
+		etfuturum$gameRules.entrySet().removeAll(GameRuleInfo.getDefaults().entrySet());
+	}
+
 	@Inject(method = "actionPerformed", at = @At("HEAD"), cancellable = true)
 	private void etfuturum$press(GuiButton button, CallbackInfo ci) {
 		if (!ModernGuis.areActive() || !button.enabled) {
@@ -214,7 +221,7 @@ public abstract class MixinGuiCreateWorld extends GuiScreen implements WorldCrea
 			etfuturum$arrange();
 			ci.cancel();
 		} else if (button == etfuturum$rules) {
-			mc.displayGuiScreen(new GuiGameRules(this, etfuturum$gameRules));
+			mc.displayGuiScreen(new GuiGameRules(this, etfuturum$gameRules, this::etfuturum$setGameRules));
 			ci.cancel();
 		}
 	}
