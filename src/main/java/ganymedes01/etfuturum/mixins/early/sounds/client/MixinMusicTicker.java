@@ -28,6 +28,9 @@ public class MixinMusicTicker {
 	private void waitInSilence(CallbackInfo ci) {
 		if (BiomeMusic.isPlayerInSilence()) {
 			field_147676_d = Math.max(field_147676_d, 100);
+		} else if (field_147678_c == null) {
+			//The option can change while it waits
+			field_147676_d = Math.min(field_147676_d, BiomeMusic.limitDelay(field_147676_d));
 		}
 	}
 

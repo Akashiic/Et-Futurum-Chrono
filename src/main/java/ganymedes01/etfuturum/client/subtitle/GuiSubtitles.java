@@ -1,6 +1,8 @@
 package ganymedes01.etfuturum.client.subtitle;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
+import ganymedes01.etfuturum.client.options.ModernOption;
+import ganymedes01.etfuturum.client.options.TextBackground;
 import ganymedes01.etfuturum.compat.CompatDashboard;
 import ganymedes01.etfuturum.compat.ModsList;
 import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
@@ -94,12 +96,16 @@ public class GuiSubtitles extends Gui {
 
 	@SubscribeEvent(receiveCanceled = true)
 	public void onRender(RenderGameOverlayEvent.Pre e) {
-		if (e.type == RenderGameOverlayEvent.ElementType.CHAT)
+		if (e.type == RenderGameOverlayEvent.ElementType.CHAT && ModernOption.SHOW_SUBTITLES.isOn())
 			renderSubtitles(new ScaledResolution(mc, mc.displayWidth, mc.displayHeight));
 	}
 
 	@SubscribeEvent
 	public void onPlaySound(SoundEvent.SoundSourceEvent e) {
+		if (!ModernOption.SHOW_SUBTITLES.isOn()) {
+			subtitles.clear();
+			return;
+		}
 		String s = getSubtitleText(e.sound, e.name.toLowerCase());
 		if (s == null || e.sound.getAttenuationType() == ISound.AttenuationType.NONE)
 			return;
@@ -117,12 +123,16 @@ public class GuiSubtitles extends Gui {
 		this.subtitles.add(new Subtitle(s, soundVec));
 	}
 
+	private static long getDisplayTime() {
+		return (long) (3000 * ModernOption.NOTIFICATION_TIME.getFactor());
+	}
+
 	public void renderSubtitles(ScaledResolution resolution) {
 		if (!subtitles.isEmpty()) {
 			boolean dashboard = ModsList.DASHBOARD.isLoaded();
 			if (dashboard && !CompatDashboard.beginSubtitles()) {
 				// Hidden, so only remove the subtitles that ran out
-				subtitles.removeIf(sub -> sub.getStartTime() + 3000L <= Minecraft.getSystemTime());
+				subtitles.removeIf(sub -> sub.getStartTime() + getDisplayTime() <= Minecraft.getSystemTime());
 				return;
 			}
 			GL11.glPushMatrix();
@@ -144,7 +154,7 @@ public class GuiSubtitles extends Gui {
 			while (iterator.hasNext()) {
 				Subtitle sub = iterator.next();
 
-				if (sub.getStartTime() + 3000L <= Minecraft.getSystemTime()) {
+				if (sub.getStartTime() + getDisplayTime() <= Minecraft.getSystemTime()) {
 					iterator.remove();
 				} else {
 					j = Math.max(j, mc.fontRenderer.getStringWidth(sub.getString()));
@@ -164,7 +174,7 @@ public class GuiSubtitles extends Gui {
 				int i1 = mc.fontRenderer.FONT_HEIGHT;
 				int j1 = i1 / 2;
 				int k1 = mc.fontRenderer.getStringWidth(s);
-				double timeFactorSlide = ((float) (Minecraft.getSystemTime() - sub.getStartTime()) / 3000.0F);
+				double timeFactorSlide = ((float) (Minecraft.getSystemTime() - sub.getStartTime()) / (float) getDisplayTime());
 				if (timeFactorSlide < 0)
 					timeFactorSlide = 0;
 				else if (timeFactorSlide > 1)
@@ -175,7 +185,7 @@ public class GuiSubtitles extends Gui {
 				GL11.glPushMatrix();
 				GL11.glTranslatef((float) resolution.getScaledWidth() - (float) l - 2.0F, (float) (resolution.getScaledHeight() - 30) - (float) (i * (i1 + 1)), 0.0F);
 				GL11.glScalef(1.0F, 1.0F, 1.0F);
-				drawRect(-l - 1, -j1 - 1, l + 1, j1 + 1, -872415232);
+				drawRect(-l - 1, -j1 - 1, l + 1, j1 + 1, TextBackground.getColor(0xCC000000));
 				GL11.glEnable(GL11.GL_BLEND);
 
 				if (!flag) {

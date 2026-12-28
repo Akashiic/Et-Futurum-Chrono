@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.client.gui.toast;
 
+import ganymedes01.etfuturum.client.options.ModernOption;
 import net.minecraft.client.Minecraft;
 
 /**
@@ -9,7 +10,13 @@ public interface Toast {
 
 	int WIDTH = 160;
 	int HEIGHT = 32;
-	long DISPLAY_TIME = 5000L;
+
+	/**
+	 * How long most of them stay, in milliseconds.
+	 */
+	static long getDisplayTime() {
+		return (long) (5000 * ModernOption.NOTIFICATION_TIME.getFactor());
+	}
 
 	/**
 	 * @param visibleTime How long it is completely on the screen, in milliseconds

@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.client.renderer.boundingbox;
 
+import ganymedes01.etfuturum.client.options.ModernOption;
 import ganymedes01.etfuturum.shapes.IBlockShape;
 import ganymedes01.etfuturum.shapes.IShapedBlock;
 import net.minecraft.block.Block;
@@ -21,12 +22,25 @@ public final class BlockOutlineRenderer {
 	private static final float EPSILON = 0.001F;
 	private static final float MIN_WIDTH = 2.5F;
 	private static final float REFERENCE_WIDTH = 1920.0F;
+	private static final float HIGH_CONTRAST_WIDTH = 7.0F;
+	private static final float HIGH_CONTRAST_RED = 0x57 / 255.0F;
+	private static final float HIGH_CONTRAST_BLUE = 0xE1 / 255.0F;
 
 	private BlockOutlineRenderer() {
 	}
 
-	public static void setLineWidth() {
+	/**
+	 * @param drawing Has to draw the same lines each time, with the color and the width that are set
+	 */
+	public static void renderLines(Runnable drawing) {
+		if (ModernOption.HIGH_CONTRAST_OUTLINE.isOn()) {
+			GL11.glColor4f(0, 0, 0, 1);
+			GL11.glLineWidth(HIGH_CONTRAST_WIDTH);
+			drawing.run();
+			GL11.glColor4f(HIGH_CONTRAST_RED, 1, HIGH_CONTRAST_BLUE, 1);
+		}
 		GL11.glLineWidth(Math.max(MIN_WIDTH, Minecraft.getMinecraft().displayWidth / REFERENCE_WIDTH * MIN_WIDTH));
+		drawing.run();
 	}
 
 	/**

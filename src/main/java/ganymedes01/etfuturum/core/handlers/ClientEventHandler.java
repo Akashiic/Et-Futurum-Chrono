@@ -40,6 +40,7 @@ import ganymedes01.etfuturum.client.sound.ElytraSound;
 import ganymedes01.etfuturum.client.sound.ModSounds;
 import ganymedes01.etfuturum.client.sound.NetherSounds;
 import ganymedes01.etfuturum.client.sound.UnderwaterAmbience;
+import ganymedes01.etfuturum.client.options.ModernOption;
 import ganymedes01.etfuturum.configuration.ConfigBase;
 import ganymedes01.etfuturum.configuration.configs.ConfigBlocksItems;
 import ganymedes01.etfuturum.configuration.configs.ConfigExperiments;
@@ -273,7 +274,7 @@ public class ClientEventHandler {
 	}
 
 	public static float getEndFlashIntensity(float partialTicks) {
-		if (!ConfigWorld.endFlashes || !INSTANCE.wasInEnd) {
+		if (!ConfigWorld.endFlashes || !INSTANCE.wasInEnd || ModernOption.HIDE_SKY_FLASHES.isOn()) {
 			return 0.0F;
 		}
 		return INSTANCE.endFlashState.getIntensity(partialTicks);

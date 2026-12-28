@@ -5,6 +5,8 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import ganymedes01.etfuturum.client.gui.modern.MenuBackground;
 import ganymedes01.etfuturum.client.gui.modern.ModernGuis;
 import ganymedes01.etfuturum.client.gui.modern.TitleLogo;
+import ganymedes01.etfuturum.client.options.ModernOption;
+import net.minecraft.client.gui.FontRenderer;
 import net.minecraft.client.gui.GuiMainMenu;
 import net.minecraft.client.gui.GuiScreen;
 import org.spongepowered.asm.mixin.Mixin;
@@ -54,5 +56,12 @@ public class MixinGuiMainMenu extends GuiScreen {
 	@ModifyConstant(method = "drawScreen", constant = @Constant(floatValue = 70F), require = 0)
 	private float raiseSplash(float y) {
 		return ModernGuis.areActive() ? 69F : y;
+	}
+
+	@WrapOperation(method = "drawScreen", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiMainMenu;drawCenteredString(Lnet/minecraft/client/gui/FontRenderer;Ljava/lang/String;III)V", ordinal = 0), require = 0)
+	private void drawSplash(GuiMainMenu screen, FontRenderer font, String text, int x, int y, int color, Operation<Void> original) {
+		if (!ModernOption.HIDE_SPLASH_TEXTS.isOn()) {
+			original.call(screen, font, text, x, y, color);
+		}
 	}
 }

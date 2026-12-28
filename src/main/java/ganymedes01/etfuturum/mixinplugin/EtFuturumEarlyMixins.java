@@ -151,6 +151,8 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("fencewallconnect.MixinBlockFence");
 		}
 
+		mixins.add("scoreboard.MixinServerScoreboard");
+
 		if (ConfigMixins.stepHeightFix) {
 			mixins.add("stepfix.MixinEntity");
 		}
@@ -1192,6 +1194,19 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("containernames.client.MixinNetHandlerPlayClient");
 
 			if (ConfigFunctions.enableModernGuis) {
+				mixins.add("modernoptions.client.MixinEntity");
+				mixins.add("modernoptions.client.MixinEntityLightningBolt");
+				mixins.add("modernoptions.client.MixinEntityPlayerSP");
+				mixins.add("modernoptions.client.MixinEntityRenderer");
+				mixins.add("modernoptions.client.MixinGuiIngame");
+				mixins.add("modernoptions.client.MixinGuiIngameForge");
+				mixins.add("modernoptions.client.MixinGuiScreen");
+				mixins.add("modernoptions.client.MixinKeyBinding");
+				mixins.add("modernoptions.client.MixinMinecraft");
+				mixins.add("modernoptions.client.MixinMinecraftServer");
+				mixins.add("modernoptions.client.MixinRender");
+				mixins.add("modernoptions.client.MixinRendererLivingEntity");
+				mixins.add("modernoptions.client.MixinSoundManager");
 				mixins.add("moderngui.client.MixinGuiButton");
 				mixins.add("moderngui.client.MixinGuiSliders");
 				mixins.add("moderngui.client.MixinGuiTextField");

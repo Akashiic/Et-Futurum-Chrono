@@ -16,9 +16,10 @@ public class MixinRenderGlobal {
 
 	@WrapOperation(method = "drawSelectionBox", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/RenderGlobal;drawOutlinedBoundingBox(Lnet/minecraft/util/AxisAlignedBB;I)V"))
 	private void etfuturum$drawShape(AxisAlignedBB box, int color, Operation<Void> original, @Local(argsOnly = true) EntityPlayer player, @Local(argsOnly = true) MovingObjectPosition target, @Local(argsOnly = true) float partialTicks) {
-		BlockOutlineRenderer.setLineWidth();
-		if (!BlockOutlineRenderer.render(player, target, partialTicks)) {
-			original.call(box, color);
-		}
+		BlockOutlineRenderer.renderLines(() -> {
+			if (!BlockOutlineRenderer.render(player, target, partialTicks)) {
+				original.call(box, color);
+			}
+		});
 	}
 }

@@ -2,6 +2,7 @@ package ganymedes01.etfuturum.client.renderer;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
+import ganymedes01.etfuturum.client.options.ModernOption;
 import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.OpenGlHelper;
@@ -28,9 +29,7 @@ public enum ModernGlint {
 	MODEL("item", 0.5F, 0.5F),
 	ARMOR("armor", 0.16F, 0.16F);
 
-	/** The defaults of the options of newer versions. */
-	private static final float STRENGTH = 0.75F;
-	private static final double SPEED = 0.5D * 8;
+	private static final double MAX_SPEED = 8;
 	private static final long PERIOD_X = 110000;
 	private static final long PERIOD_Y = 30000;
 	private static final float ANGLE = 10;
@@ -86,14 +85,15 @@ public enum ModernGlint {
 		Minecraft.getMinecraft().getTextureManager().bindTexture(texture);
 		GL11.glTexParameteri(GL11.GL_TEXTURE_2D, GL11.GL_TEXTURE_MIN_FILTER, GL11.GL_LINEAR);
 		GL11.glTexParameteri(GL11.GL_TEXTURE_2D, GL11.GL_TEXTURE_MAG_FILTER, GL11.GL_LINEAR);
-		GL11.glColor4f(STRENGTH, STRENGTH, STRENGTH, 1);
+		float strength = ModernOption.GLINT_STRENGTH.getScale();
+		GL11.glColor4f(strength, strength, strength, 1);
 	}
 
 	/**
 	 * Moves the texture, use it while the texture matrix is active.
 	 */
 	public void move() {
-		long time = (long) (Minecraft.getSystemTime() * SPEED);
+		long time = (long) (Minecraft.getSystemTime() * MAX_SPEED * ModernOption.GLINT_SPEED.getScale());
 		GL11.glTranslatef(-(time % PERIOD_X) / (float) PERIOD_X, time % PERIOD_Y / (float) PERIOD_Y, 0);
 		GL11.glRotatef(ANGLE, 0, 0, 1);
 		GL11.glScalef(scaleX, scaleY, 1);
