@@ -37,6 +37,14 @@ public final class DismountPosition {
 	}
 
 	/**
+	 * @return The given position on the client and if the vehicle isn't one of the game
+	 */
+	public static Vec3 findForMob(Entity rider, Entity vehicle, double x, double y, double z) {
+		Vec3 position = rider instanceof EntityLivingBase living && !rider.worldObj.isRemote ? find(living, vehicle) : null;
+		return position == null ? Vec3.createVectorHelper(x, y, z) : position;
+	}
+
+	/**
 	 * @return null if the vehicle isn't one of the game
 	 */
 	public static Vec3 find(EntityLivingBase rider, Entity vehicle) {

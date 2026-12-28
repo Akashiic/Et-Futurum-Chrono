@@ -120,7 +120,7 @@ public abstract class MixinEntitySlime extends EntityLiving {
 	}
 
 	@Dynamic("Used by servers with Bukkit")
-	@ModifyArg(method = "setDead", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/World;addEntity(Lnet/minecraft/entity/Entity;Lorg/bukkit/event/entity/CreatureSpawnEvent$SpawnReason;)Z", remap = false), index = 0, require = 0)
+	@ModifyArg(method = "setDead", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/World;addEntity(Lnet/minecraft/entity/Entity;Lorg/bukkit/event/entity/CreatureSpawnEvent$SpawnReason;)Z", remap = false), index = 0, require = 0, expect = 0)
 	private Entity keepNameWithBukkit(Entity small) {
 		return etfuturum$inheritName(small);
 	}

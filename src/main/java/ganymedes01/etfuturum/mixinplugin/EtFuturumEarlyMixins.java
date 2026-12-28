@@ -436,7 +436,7 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 		}
 
 		if (ConfigEntities.enableModernDismounting) {
-			mixins.add("dismounting.MixinEntity");
+			mixins.add(isCraftBukkit() ? "dismounting.MixinEntity_CraftBukkit" : "dismounting.MixinEntity");
 			mixins.add("dismounting.MixinEntityLivingBase");
 		}
 

@@ -325,7 +325,7 @@ public class EntityParrot extends EntityTameable implements INoGravityEntity {
 		double x = posX - prevPosX;
 		double y = posY - prevPosY;
 		double z = posZ - prevPosZ;
-		flownDistance += Math.sqrt(x * x + y * y + z * z);
+		flownDistance += Math.sqrt(x * x + y * y + z * z) * 0.6D;
 		if (!onGround && !isInWater() && flownDistance > nextFlapSound) {
 			playSound(getSound("fly"), 0.15F, 1);
 			nextFlapSound = flownDistance + 0.5D;

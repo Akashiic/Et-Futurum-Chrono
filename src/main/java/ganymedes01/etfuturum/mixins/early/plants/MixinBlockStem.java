@@ -28,7 +28,7 @@ public class MixinBlockStem extends BlockBush {
 	}
 
 	@Dynamic("Servers with Bukkit grow both the stem and the fruit with it")
-	@ModifyArg(method = "updateTick", at = @At(value = "INVOKE", target = "Lorg/bukkit/craftbukkit/v1_7_R4/event/CraftEventFactory;handleBlockGrowEvent(Lnet/minecraft/world/World;IIILnet/minecraft/block/Block;I)V", remap = false), index = 4, require = 0)
+	@ModifyArg(method = "updateTick", at = @At(value = "INVOKE", target = "Lorg/bukkit/craftbukkit/v1_7_R4/event/CraftEventFactory;handleBlockGrowEvent(Lnet/minecraft/world/World;IIILnet/minecraft/block/Block;I)V", remap = false), index = 4, require = 0, expect = 0)
 	private Block growPumpkinWithoutFaceWithBukkit(Block grown) {
 		return PlantRules.getFruit(grown);
 	}
