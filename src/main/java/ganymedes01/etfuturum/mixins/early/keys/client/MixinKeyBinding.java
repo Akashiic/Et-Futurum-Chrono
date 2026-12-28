@@ -28,7 +28,8 @@ public class MixinKeyBinding {
 	@Inject(method = "resetKeyBindingArrayAndHash", at = @At("RETURN"))
 	private static void letOthersHaveTheKey(CallbackInfo ci) {
 		for (KeyBinding key : keybindArray) {
-			if (!(key instanceof YieldingKey) && hash.lookup(key.getKeyCode()) instanceof YieldingKey) {
+			Object current = hash.lookup(key.getKeyCode());
+			if (current instanceof YieldingKey && ((YieldingKey) current).yieldsTo(key)) {
 				hash.addKey(key.getKeyCode(), key);
 			}
 		}
