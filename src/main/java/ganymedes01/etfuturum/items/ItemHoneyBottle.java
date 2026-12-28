@@ -1,6 +1,5 @@
 package ganymedes01.etfuturum.items;
 
-import net.minecraft.entity.item.EntityXPOrb;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Items;
 import net.minecraft.item.EnumAction;
@@ -9,11 +8,14 @@ import net.minecraft.potion.Potion;
 import net.minecraft.world.World;
 
 public class ItemHoneyBottle extends BaseItem {
+	private static final int HEAL_AMOUNT = 6;
+	private static final float SATURATION = 0.1F;
+	private static final int USE_DURATION = 40;
+
 	public ItemHoneyBottle() {
 		setNames("honey_bottle");
 		setContainerItem(Items.glass_bottle);
 		setMaxStackSize(16);
-		EntityXPOrb.getXPSplit(1);
 	}
 
 	@Override
@@ -23,6 +25,7 @@ public class ItemHoneyBottle extends BaseItem {
 		}
 
 		if (!p_77654_2_.isRemote) {
+			p_77654_3_.getFoodStats().addStats(HEAL_AMOUNT, SATURATION);
 			p_77654_3_.removePotionEffect(Potion.poison.id);
 		}
 
@@ -39,7 +42,7 @@ public class ItemHoneyBottle extends BaseItem {
 
 	@Override
 	public int getMaxItemUseDuration(ItemStack p_77626_1_) {
-		return 32;
+		return USE_DURATION;
 	}
 
 	@Override

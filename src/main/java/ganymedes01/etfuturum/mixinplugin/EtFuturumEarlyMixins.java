@@ -339,6 +339,16 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("modernpotions.MixinEntityPotion");
 		}
 
+		if (ConfigEnchantsPotions.modernEnchantmentRules) {
+			mixins.add("enchantments.MixinEnchantmentHelper");
+			mixins.add("enchantments.MixinEnchantmentLootBonus");
+			mixins.add("enchantments.MixinEnchantmentUntouching");
+			mixins.add("enchantments.MixinEnumEnchantmentType");
+			mixins.add("enchantments.MixinItemHoe");
+			mixins.add("enchantments.MixinItemSword");
+			mixins.add("enchantments.MixinItemTool");
+		}
+
 		if (ConfigEnchantsPotions.modernEffectColors) {
 			mixins.add("effectparticles.MixinEntityLivingBase");
 		}

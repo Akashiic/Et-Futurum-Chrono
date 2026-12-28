@@ -44,6 +44,7 @@ public class ConfigEnchantsPotions extends ConfigBase {
 	public static int bindingCurseID;
 	public static int vanishingCurseID;
 	public static int sweepingEdgeID;
+	public static boolean modernEnchantmentRules;
 	public static boolean modernBrewing;
 	public static boolean modernEffectColors;
 	public static int levitationID;
@@ -84,6 +85,7 @@ public class ConfigEnchantsPotions extends ConfigBase {
 	@Override
 	protected void syncConfigOptions() {
 		//enchants
+		modernEnchantmentRules = getBoolean("modernEnchantmentRules", catEnchants, true, "Enchanting tables and anvils follow the rules of newer versions: hoes can be enchanted and repaired like other tools, axes get sharpness and leggings get thorns only from books, the levels at which each enchantment appears, silk touch goes together with looting, and wooden and stone tools can be repaired with all kinds of planks and stones they are made of.");
 		enableFrostWalker = getBoolean("frostWalker", catEnchants, true, "");
 		frostWalkerID = getInt("frostWalkerID", catEnchants, 200, 0, Short.MAX_VALUE, "");
 		enableMending = getBoolean("mending", catEnchants, true, "");

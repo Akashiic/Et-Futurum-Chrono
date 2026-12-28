@@ -48,7 +48,7 @@ public class ItemArmorElytra extends BaseItem implements IBaubleExpanded {
 	 */
 	@Override
 	public boolean getIsRepairable(ItemStack toRepair, ItemStack repair) {
-		return repair.getItem() == Items.leather || ModItems.PHANTOM_MEMBRANE.isEnabled() && repair.getItem() == ModItems.PHANTOM_MEMBRANE.get();
+		return repair.getItem() == (ModItems.PHANTOM_MEMBRANE.isEnabled() ? ModItems.PHANTOM_MEMBRANE.get() : Items.leather);
 	}
 
 	@Override
