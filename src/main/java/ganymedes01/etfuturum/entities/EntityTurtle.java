@@ -44,6 +44,9 @@ public class EntityTurtle extends EntityAnimal {
 	private static final float STEP_SOUND_DISTANCE = 0.15F;
 	private static final int LAY_EGG_TICKS = 200;
 	private static final int BEACH_HEIGHT = 4;
+	/** Turtles don't swim to where the world ends for now. */
+	private static final int LOADED_RANGE = 34;
+	private static final float SWIM_VOLUME = 1.5F;
 
 	private final SlowMotion slowMotion = new SlowMotion();
 	private BlockPos homePos = BlockPos.ORIGIN;
@@ -313,6 +316,11 @@ public class EntityTurtle extends EntityAnimal {
 	}
 
 	@Override
+	public void playSound(String sound, float volume, float pitch) {
+		super.playSound(sound, sound.equals(getSwimSound()) ? volume * SWIM_VOLUME : volume, pitch);
+	}
+
+	@Override
 	protected String getSwimSound() {
 		return getSound("swim");
 	}
@@ -345,11 +353,17 @@ public class EntityTurtle extends EntityAnimal {
 		if (next != null && onlyWater && !AquaticMovement.isWater(worldObj, next)) {
 			next = AquaticMovement.findTarget(this, 16, 5, towards, Math.PI / 2, this::isStable);
 		}
-		if (next == null) {
+		if (next == null || travelPos != null && !isLoadedAround(next)) {
 			return false;
 		}
 		getNavigator().tryMoveToXYZ(next.xCoord, next.yCoord, next.zCoord, 1);
 		return true;
+	}
+
+	private boolean isLoadedAround(Vec3 position) {
+		int x = MathHelper.floor_double(position.xCoord);
+		int z = MathHelper.floor_double(position.zCoord);
+		return worldObj.checkChunksExist(x - LOADED_RANGE, 0, z - LOADED_RANGE, x + LOADED_RANGE, 0, z + LOADED_RANGE);
 	}
 
 	private boolean isStable(Vec3 position) {
@@ -464,12 +478,12 @@ public class EntityTurtle extends EntityAnimal {
 			return !isInWater() && super.continueExecuting();
 		}
 
+		/**
+		 * Newer versions only look two blocks below it too. It finds other water when it wanders.
+		 */
 		@Override
-		public void startExecuting() {
-			super.startExecuting();
-			if (isChild()) {
-				getNavigator().setSpeed(2);
-			}
+		protected int getSearchStart() {
+			return -1;
 		}
 
 		@Override
@@ -568,14 +582,7 @@ public class EntityTurtle extends EntityAnimal {
 
 		@Override
 		public boolean continueExecuting() {
-			return !stuck && isInWater() && !goingHome && !isInLove() && !hasEgg();
-		}
-
-		@Override
-		public void updateTask() {
-			if (getNavigator().noPath()) {
-				stuck = !moveTowards(travelPos, false);
-			}
+			return !stuck && !getNavigator().noPath() && !goingHome && !isInLove() && !hasEgg();
 		}
 
 		@Override

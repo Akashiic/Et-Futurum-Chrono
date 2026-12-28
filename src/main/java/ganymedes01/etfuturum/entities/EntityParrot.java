@@ -561,9 +561,7 @@ public class EntityParrot extends EntityTameable implements INoGravityEntity {
 
 		private static final double START_DISTANCE = 5;
 		private static final double STOP_DISTANCE = 1;
-		private static final double TELEPORT_DISTANCE = 12;
 		private static final int PATH_INTERVAL = 10;
-		private static final int TELEPORT_TRIES = 10;
 		private static final double SHOULDER_DISTANCE = 1.5D;
 		private static final int MAX_SHOULDER_TICKS = 40;
 
@@ -577,11 +575,11 @@ public class EntityParrot extends EntityTameable implements INoGravityEntity {
 
 		@Override
 		public boolean shouldExecute() {
-			if (!isTamed() || isSitting() || getLeashed() || isRiding()) {
+			if (!isTamed()) {
 				return false;
 			}
 			owner = getOwner();
-			return owner != null && owner.worldObj == worldObj && getDistanceSqToEntity(owner) >= START_DISTANCE * START_DISTANCE && !(owner instanceof EntityPlayer player && ParrotShoulderHandler.isSpectating(player));
+			return owner != null && OwnerTeleport.canMoveTo(EntityParrot.this, owner) && getDistanceSqToEntity(owner) >= START_DISTANCE * START_DISTANCE;
 		}
 
 		@Override
@@ -593,7 +591,7 @@ public class EntityParrot extends EntityTameable implements INoGravityEntity {
 
 		@Override
 		public boolean continueExecuting() {
-			if (isSitting() || getLeashed() || !owner.isEntityAlive() || owner.worldObj != worldObj) {
+			if (!owner.isEntityAlive() || !OwnerTeleport.canMoveTo(EntityParrot.this, owner)) {
 				return false;
 			}
 			return canReachShoulder() || !getNavigator().noPath() && getDistanceSqToEntity(owner) > STOP_DISTANCE * STOP_DISTANCE;
@@ -620,39 +618,11 @@ public class EntityParrot extends EntityTameable implements INoGravityEntity {
 				return;
 			}
 			nextPath = PATH_INTERVAL;
-			if (getDistanceSqToEntity(owner) >= TELEPORT_DISTANCE * TELEPORT_DISTANCE) {
-				teleport();
+			if (OwnerTeleport.isFarAway(EntityParrot.this, owner)) {
+				OwnerTeleport.teleport(EntityParrot.this, owner);
 			} else {
 				getNavigator().tryMoveToEntityLiving(owner, 1);
 			}
-		}
-
-		private void teleport() {
-			for (int i = 0; i < TELEPORT_TRIES; i++) {
-				int offsetX = rand.nextInt(7) - 3;
-				int offsetZ = rand.nextInt(7) - 3;
-				if (Math.abs(offsetX) < 2 && Math.abs(offsetZ) < 2) {
-					continue;
-				}
-				int x = MathHelper.floor_double(owner.posX) + offsetX;
-				int y = MathHelper.floor_double(owner.boundingBox.minY) + rand.nextInt(3) - 1;
-				int z = MathHelper.floor_double(owner.posZ) + offsetZ;
-				if (canStandAt(x, y, z)) {
-					setLocationAndAngles(x + 0.5D, y, z + 0.5D, rotationYaw, rotationPitch);
-					getNavigator().clearPathEntity();
-					return;
-				}
-			}
-		}
-
-		private boolean canStandAt(int x, int y, int z) {
-			Block ground = worldObj.getBlock(x, y - 1, z);
-			if (!isTree(ground) && !World.doesBlockHaveSolidTopSurface(worldObj, x, y - 1, z)) {
-				return false;
-			}
-			double size = width / 2;
-			AxisAlignedBB box = AxisAlignedBB.getBoundingBox(x + 0.5D - size, y, z + 0.5D - size, x + 0.5D + size, y + height, z + 0.5D + size);
-			return worldObj.getCollidingBoundingBoxes(EntityParrot.this, box).isEmpty() && !worldObj.isAnyLiquid(box);
 		}
 
 		@Override

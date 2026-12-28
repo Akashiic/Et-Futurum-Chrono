@@ -3,6 +3,7 @@ package ganymedes01.etfuturum.entities;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import ganymedes01.etfuturum.ModItems;
+import ganymedes01.etfuturum.blocks.BlockHoney;
 import ganymedes01.etfuturum.core.utils.helpers.BlockPos;
 import ganymedes01.etfuturum.entities.ai.EntityAILongJump;
 import ganymedes01.etfuturum.lib.Reference;
@@ -111,7 +112,12 @@ public class EntityBreeze extends EntityMob implements IHeadTurnLimit {
 		setSize(0.6F, 1.77F);
 		experienceValue = 10;
 		getNavigator().setCanSwim(true);
-		tasks.addTask(0, new EntityAISwimming(this));
+		tasks.addTask(0, new EntityAISwimming(this) {
+			@Override
+			public boolean shouldExecute() {
+				return isSwimming() || handleLavaMovement();
+			}
+		});
 	}
 
 	@Override
@@ -350,13 +356,20 @@ public class EntityBreeze extends EntityMob implements IHeadTurnLimit {
 	}
 
 	/**
+	 * It stands in water until that reaches its eyes.
+	 */
+	private boolean isSwimming() {
+		return worldObj.getBlock(MathHelper.floor_double(posX), MathHelper.floor_double(boundingBox.minY + getEyeHeight()), MathHelper.floor_double(posZ)).getMaterial() == Material.water;
+	}
+
+	/**
 	 * It can start in shallow water, but not while it swims.
 	 */
 	private boolean hasRoomToJump() {
 		int x = MathHelper.floor_double(posX);
 		int y = MathHelper.floor_double(boundingBox.minY);
 		int z = MathHelper.floor_double(posZ);
-		if (worldObj.getBlock(x, MathHelper.floor_double(boundingBox.minY + 0.4D), z).getMaterial() == Material.water) {
+		if (isSwimming() || worldObj.getBlock(x, y, z) instanceof BlockHoney) {
 			return false;
 		}
 		for (int i = 1; i <= FREE_BLOCKS_ABOVE; i++) {

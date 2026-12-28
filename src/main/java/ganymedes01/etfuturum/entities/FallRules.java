@@ -8,7 +8,10 @@ import net.minecraft.block.BlockWeb;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.init.Blocks;
+import net.minecraft.potion.Potion;
+import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.AxisAlignedBB;
+import net.minecraft.util.DamageSource;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
 
@@ -36,6 +39,23 @@ public final class FallRules {
 	 */
 	public static int getDamage(EntityLivingBase entity, float distance) {
 		return MathHelper.floor_float((distance + ROUNDING) * getDamageMultiplier(getBlockBelow(entity)));
+	}
+
+	/**
+	 * Riders fall as far as their mounts, but without strong legs like theirs.
+	 */
+	public static void hurtRider(Entity rider, float distance) {
+		if (rider instanceof EntityLivingBase) {
+			int damage = getRiderDamage((EntityLivingBase) rider, distance);
+			if (damage > 0) {
+				rider.attackEntityFrom(DamageSource.fall, damage);
+			}
+		}
+	}
+
+	public static int getRiderDamage(EntityLivingBase rider, float distance) {
+		PotionEffect boost = rider.getActivePotionEffect(Potion.jump);
+		return getDamage(rider, distance - SAFE_DISTANCE - (boost == null ? 0 : boost.getAmplifier() + 1));
 	}
 
 	public static int getDamage(float distance, float multiplier) {

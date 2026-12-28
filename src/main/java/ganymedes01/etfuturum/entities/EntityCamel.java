@@ -395,10 +395,7 @@ public class EntityCamel extends EntityHorse implements SeatedMount, IHeadTurnLi
 	protected void fall(float distance) {
 		Entity second = getSecondRider();
 		super.fall(distance);
-		int damage = MathHelper.ceiling_float_int(distance * 0.5F - 3);
-		if (second != null && damage > 0) {
-			second.attackEntityFrom(DamageSource.fall, damage);
-		}
+		FallRules.hurtRider(second, distance);
 	}
 
 	/* Riders */

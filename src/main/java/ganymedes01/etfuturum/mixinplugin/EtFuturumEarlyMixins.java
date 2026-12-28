@@ -492,6 +492,7 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 		}
 
 		if (ConfigEntities.enableModernAnimals) {
+			mixins.add("animals.MixinEntityAIFollowOwner");
 			mixins.add("animals.MixinEntityAIPanic");
 			mixins.add("animals.MixinEntityAgeable");
 			mixins.add("animals.MixinEntityAITempt");
@@ -1371,6 +1372,9 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
         if (ConfigEntities.enableModernWither) {
             mixins.add("wither.MixinBlockSkull_OnPlacingWitherSkull");
             mixins.add("wither.MixinEntityWither");
+			if (side == MixinEnvironment.Side.CLIENT) {
+				mixins.add("wither.client.MixinRenderWither");
+			}
         }
 
 		return mixins;
