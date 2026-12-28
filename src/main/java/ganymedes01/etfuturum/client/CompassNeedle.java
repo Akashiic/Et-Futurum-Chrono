@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.client;
 
+import ganymedes01.etfuturum.entities.ItemFrames;
 import net.minecraft.client.Minecraft;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.item.EntityItemFrame;
@@ -39,7 +40,7 @@ public final class CompassNeedle {
 		Entity viewer = itemFrame == null ? mc.renderViewEntity : itemFrame;
 		float angle = (float) (Math.atan2(target.posZ + 0.5D - viewer.posZ, target.posX + 0.5D - viewer.posX) / (Math.PI * 2));
 		if (itemFrame != null) {
-			return toFrame(0.75F - (180 + itemFrame.hangingDirection * 90) / 360F + angle);
+			return toFrame(0.75F - ItemFrames.getVisualRotation(itemFrame) / 360F + angle);
 		}
 		PLAYER.update(time, 0.75F - viewer.rotationYaw / 360F);
 		return toFrame(PLAYER.rotation + angle);

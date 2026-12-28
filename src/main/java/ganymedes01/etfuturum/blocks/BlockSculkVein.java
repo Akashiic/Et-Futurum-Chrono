@@ -23,6 +23,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.stats.StatList;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.AxisAlignedBB;
+import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
 import net.minecraftforge.event.ForgeEventFactory;
@@ -108,14 +109,19 @@ public class BlockSculkVein extends BlockMultiface implements ISculkSpreadable {
 	public static boolean hasReplaceableSupport(World world, int x, int y, int z) {
 		int faces = getVeinFaces(world, x, y, z);
 		for (ForgeDirection face : ForgeDirection.VALID_DIRECTIONS) {
-			if (hasFace(faces, face) && isReplaceable(world, x + face.offsetX, y + face.offsetY, z + face.offsetZ)) {
+			if (hasFace(faces, face) && canConvert(world, x + face.offsetX, y + face.offsetY, z + face.offsetZ)) {
 				return true;
 			}
 		}
 		return false;
 	}
 
-	private static boolean isReplaceable(World world, int x, int y, int z) {
+	@Override
+	public boolean isReplaceable(IBlockAccess world, int x, int y, int z) {
+		return true;
+	}
+
+	private static boolean canConvert(World world, int x, int y, int z) {
 		return world.blockExists(x, y, z) && SculkSpreader.isReplaceable(world.getBlock(x, y, z), world.getBlockMetadata(x, y, z));
 	}
 
@@ -138,7 +144,7 @@ public class BlockSculkVein extends BlockMultiface implements ISculkSpreadable {
 			int blockX = x + side.offsetX;
 			int blockY = y + side.offsetY;
 			int blockZ = z + side.offsetZ;
-			if (!hasFace(faces, side) || !isReplaceable(world, blockX, blockY, blockZ)) {
+			if (!hasFace(faces, side) || !canConvert(world, blockX, blockY, blockZ)) {
 				continue;
 			}
 			AxisAlignedBB oldBounds = world.getBlock(blockX, blockY, blockZ).getCollisionBoundingBoxFromPool(world, blockX, blockY, blockZ);

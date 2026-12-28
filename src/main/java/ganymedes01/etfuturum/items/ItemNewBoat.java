@@ -2,6 +2,7 @@ package ganymedes01.etfuturum.items;
 
 import com.google.common.collect.Maps;
 import ganymedes01.etfuturum.configuration.configs.ConfigBlocksItems;
+import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
 import ganymedes01.etfuturum.dispenser.DispenserBehaviourNewBoat;
 import ganymedes01.etfuturum.entities.EntityNewBoat;
 import ganymedes01.etfuturum.entities.EntityNewBoatWithChest;
@@ -126,7 +127,8 @@ public class ItemNewBoat extends BaseItem {
 			entityboat.setPositionAndRotation(movingobjectposition.hitVec.xCoord, movingobjectposition.hitVec.yCoord + (isWater ? -0.12 : 0), movingobjectposition.hitVec.zCoord, player.rotationYaw, 0);
 			entityboat.motionX = entityboat.motionY = entityboat.motionZ = 0;
 
-			if (!worldIn.getCollidingBoundingBoxes(entityboat, entityboat.boundingBox.expand(-0.1D, -0.1D, -0.1D)).isEmpty()) {
+			double margin = ConfigFunctions.enableModernItemUse ? 1.0E-5 : 0.1; //The newest version doesn't place boats that are partly in a block
+			if (!worldIn.getCollidingBoundingBoxes(entityboat, entityboat.boundingBox.expand(-margin, -margin, -margin)).isEmpty()) {
 				return itemStackIn;
 			}
 

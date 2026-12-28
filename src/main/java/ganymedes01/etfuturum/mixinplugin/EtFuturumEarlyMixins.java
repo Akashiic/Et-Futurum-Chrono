@@ -251,6 +251,25 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("bounce.MixinEntity");
 		}
 
+		if (ConfigFunctions.enableModernItemUse) {
+			mixins.add("blockuse.MixinItem");
+			mixins.add("blockuse.MixinBlockCake");
+			mixins.add("blockuse.MixinBlockFlowerPot");
+			mixins.add("blockuse.MixinBlockNote");
+			mixins.add("blockuse.MixinBlockTNT");
+			mixins.add("blockuse.MixinFireItems");
+		}
+
+		if (ConfigFunctions.enableModernItemFrames) {
+			mixins.add("itemframes.MixinBlockRedstoneComparator");
+			mixins.add("itemframes.MixinEntityItemFrame");
+			mixins.add("itemframes.MixinItemHangingEntity");
+			mixins.add("itemframes.MixinMapData");
+			if (side == MixinEnvironment.Side.CLIENT) {
+				mixins.add("itemframes.client.MixinRenderItemFrame");
+			}
+		}
+
 		if (ConfigFunctions.enableModernToolUse) {
 			mixins.add("tooluse.MixinBlockDragonEgg");
 			mixins.add("tooluse.MixinItemEnderPearl");
@@ -405,10 +424,12 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("placement.MixinBlock");
 			mixins.add("placement.MixinBlockBasePressurePlate");
 			mixins.add("placement.MixinBlockDeadBush");
+			mixins.add("placement.MixinBlockDoublePlant");
 			mixins.add("placement.MixinBlockDynamicLiquid");
 			mixins.add("placement.MixinBlockFence");
 			mixins.add("placement.MixinBlockFenceGate");
 			mixins.add("placement.MixinBlockFlowerPot");
+			mixins.add("placement.MixinBlockLilyPad");
 			mixins.add("placement.MixinBlockPane");
 			mixins.add("placement.MixinBlockPumpkin");
 			mixins.add("placement.MixinBlockRailBase");
@@ -424,6 +445,9 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("placement.MixinItemBed");
 			mixins.add("placement.MixinItemBlock");
 			mixins.add("placement.MixinItemDoor");
+			mixins.add("placement.MixinItemLilyPad");
+			mixins.add("placement.MixinItemRedstone");
+			mixins.add("placement.MixinItemReed");
 			mixins.add("placement.MixinItemSign");
 			mixins.add("placement.MixinItemSkull");
 			mixins.add("placement.MixinRail");

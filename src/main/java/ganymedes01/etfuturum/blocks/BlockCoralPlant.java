@@ -20,7 +20,7 @@ public abstract class BlockCoralPlant extends BlockQuadModel {
 	protected final boolean dead;
 
 	protected BlockCoralPlant(boolean dead, String name, String... textures) {
-		super(Material.coral, name, textures);
+		super(dead ? Material.coral : MaterialNotSolid.CORAL, name, textures);
 		this.dead = dead;
 		setHardness(0);
 		setHarvestLevel("pickaxe", 0);
