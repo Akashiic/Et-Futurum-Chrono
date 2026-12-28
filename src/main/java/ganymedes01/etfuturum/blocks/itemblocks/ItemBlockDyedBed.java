@@ -1,16 +1,24 @@
 package ganymedes01.etfuturum.blocks.itemblocks;
 
-import ganymedes01.etfuturum.configuration.configs.ConfigSounds;
 import ganymedes01.etfuturum.blocks.BlockStrawBed;
+import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
+import ganymedes01.etfuturum.configuration.configs.ConfigSounds;
 import net.minecraft.block.Block;
-import net.minecraft.block.BlockBed;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.init.Blocks;
 import net.minecraft.item.ItemBlock;
 import net.minecraft.item.ItemStack;
+import net.minecraft.util.AxisAlignedBB;
+import net.minecraft.util.Direction;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
+import net.minecraftforge.common.util.ForgeDirection;
 
 public class ItemBlockDyedBed extends ItemBlock {
+
+	/** Added to the metadata of the half with the pillow */
+	private static final int HEAD = 8;
+	private static final double HEIGHT = 0.5625D;
 
 	public ItemBlockDyedBed(Block p_i45328_1_) {
 		super(p_i45328_1_);
@@ -18,52 +26,43 @@ public class ItemBlockDyedBed extends ItemBlock {
 	}
 
 	@Override
-	public boolean onItemUse(ItemStack p_77648_1_, EntityPlayer p_77648_2_, World p_77648_3_, int p_77648_4_, int p_77648_5_, int p_77648_6_, int p_77648_7_, float p_77648_8_, float p_77648_9_, float p_77648_10_) {
-		if (p_77648_3_.isRemote) {
-			return true;
-		} else if (p_77648_7_ != 1) {
-			return false;
-		} else {
-			++p_77648_5_;
-			BlockBed blockbed = (BlockBed) field_150939_a; // blockInstance
-			int i1 = MathHelper.floor_double((double) (p_77648_2_.rotationYaw * 4.0F / 360.0F) + 0.5D) & 3;
-			byte b0 = 0;
-			byte b1 = 0;
-
-			if (i1 == 0) {
-				b1 = 1;
-			}
-
-			if (i1 == 1) {
-				b0 = -1;
-			}
-
-			if (i1 == 2) {
-				b1 = -1;
-			}
-
-			if (i1 == 3) {
-				b0 = 1;
-			}
-
-			if (p_77648_2_.canPlayerEdit(p_77648_4_, p_77648_5_, p_77648_6_, p_77648_7_, p_77648_1_) && p_77648_2_.canPlayerEdit(p_77648_4_ + b0, p_77648_5_, p_77648_6_ + b1, p_77648_7_, p_77648_1_)) {
-				if (p_77648_3_.getBlock(p_77648_4_, p_77648_5_, p_77648_6_).isReplaceable(p_77648_3_, p_77648_4_, p_77648_5_, p_77648_6_) && p_77648_3_.getBlock(p_77648_4_ + b0, p_77648_5_, p_77648_6_ + b1).isReplaceable(p_77648_3_, p_77648_4_ + b0, p_77648_5_, p_77648_6_ + b1) && World.doesBlockHaveSolidTopSurface(p_77648_3_, p_77648_4_, p_77648_5_ - 1, p_77648_6_) && World.doesBlockHaveSolidTopSurface(p_77648_3_, p_77648_4_ + b0, p_77648_5_ - 1, p_77648_6_ + b1)) {
-					p_77648_3_.setBlock(p_77648_4_, p_77648_5_, p_77648_6_, blockbed, i1, 3);
-
-					if (p_77648_3_.getBlock(p_77648_4_, p_77648_5_, p_77648_6_) == blockbed) {
-						p_77648_3_.setBlock(p_77648_4_ + b0, p_77648_5_, p_77648_6_ + b1, blockbed, i1 + 8, 3);
-					}
-
-					//Disable the sound for continuity, so it doesn't play when the event-based player would not
-					if (ConfigSounds.fixSilentPlacing)
-						p_77648_3_.playSoundEffect((float) p_77648_4_ + 0.5F, (float) p_77648_5_ + 0.5F, (float) p_77648_6_ + 0.5F, this.field_150939_a/*blockInstance*/.stepSound.func_150496_b()/*getPlaceSound*/, (this.field_150939_a/*blockInstance*/.stepSound.getVolume() + 1.0F) / 2.0F, this.field_150939_a/*blockInstance*/.stepSound.getPitch() * 0.8F);
-					--p_77648_1_.stackSize;
-					return true;
-				}
-				return false;
-			}
-			return false;
-		}
+	public boolean onItemUse(ItemStack stack, EntityPlayer player, World world, int x, int y, int z, int side, float hitX, float hitY, float hitZ) {
+		return placeBed(field_150939_a/*blockInstance*/, stack, player, world, x, y, z, side);
 	}
 
+	public static boolean placeBed(Block bed, ItemStack stack, EntityPlayer player, World world, int x, int y, int z, int side) {
+		if (world.isRemote) {
+			return true;
+		}
+		if (side != 1 && !ConfigFunctions.enableModernBlockPlacement) {
+			return false;
+		}
+		if (!ConfigFunctions.enableModernBlockPlacement || !world.getBlock(x, y, z).isReplaceable(world, x, y, z)) {
+			ForgeDirection direction = ForgeDirection.getOrientation(side);
+			x += direction.offsetX;
+			y += direction.offsetY;
+			z += direction.offsetZ;
+		}
+		int facing = MathHelper.floor_double(player.rotationYaw * 4.0F / 360.0F + 0.5D) & 3;
+		int headX = x + Direction.offsetX[facing];
+		int headZ = z + Direction.offsetZ[facing];
+		if (!player.canPlayerEdit(x, y, z, side, stack) || !player.canPlayerEdit(headX, y, headZ, side, stack) || !canPlaceAt(world, x, y, z) || !canPlaceAt(world, headX, y, headZ)
+				|| ConfigFunctions.enableModernBlockPlacement && !world.checkNoEntityCollision(AxisAlignedBB.getBoundingBox(x, y, z, x + 1, y + HEIGHT, z + 1))) {
+			return false;
+		}
+		world.setBlock(x, y, z, bed, facing, 3);
+		if (world.getBlock(x, y, z) == bed) {
+			world.setBlock(headX, y, headZ, bed, facing + HEAD, 3);
+		}
+		//Disable the sound for continuity, so it doesn't play when the event-based player would not
+		if (bed != Blocks.bed && ConfigSounds.fixSilentPlacing) {
+			world.playSoundEffect(x + 0.5D, y + 0.5D, z + 0.5D, bed.stepSound.func_150496_b()/*getPlaceSound*/, (bed.stepSound.getVolume() + 1.0F) / 2.0F, bed.stepSound.getPitch() * 0.8F);
+		}
+		stack.stackSize--;
+		return true;
+	}
+
+	private static boolean canPlaceAt(World world, int x, int y, int z) {
+		return world.getBlock(x, y, z).isReplaceable(world, x, y, z) && (ConfigFunctions.enableModernBlockPlacement || World.doesBlockHaveSolidTopSurface(world, x, y - 1, z));
+	}
 }

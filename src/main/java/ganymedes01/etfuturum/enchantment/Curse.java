@@ -1,6 +1,7 @@
 package ganymedes01.etfuturum.enchantment;
 
 import ganymedes01.etfuturum.ModEnchantments;
+import ganymedes01.etfuturum.items.equipment.ItemArmorElytra;
 import net.minecraft.enchantment.Enchantment;
 import net.minecraft.enchantment.EnchantmentData;
 import net.minecraft.enchantment.EnchantmentHelper;
@@ -68,7 +69,7 @@ public class Curse extends Enchantment {
 	@Override
 	public boolean canApply(ItemStack stack) {
 		Item item = stack.getItem();
-		if (item instanceof ItemArmor || item == Items.skull || item == Item.getItemFromBlock(Blocks.pumpkin)) {
+		if (item instanceof ItemArmor || item instanceof ItemArmorElytra || item == Items.skull || item == Item.getItemFromBlock(Blocks.pumpkin)) {
 			return true;
 		}
 		for (int slot = 0; slot < 4; slot++) {

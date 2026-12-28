@@ -40,7 +40,7 @@ import java.util.Locale;
 /**
  * Rolls up when it is scared, and loses scutes.
  */
-public class EntityArmadillo extends EntityAnimal {
+public class EntityArmadillo extends EntityAnimal implements IHeadTurnLimit {
 
 	private static final int STATE = 16;
 	private static final byte PEEK_EVENT = 64;
@@ -83,6 +83,11 @@ public class EntityArmadillo extends EntityAnimal {
 		tasks.addTask(6, new EntityAIIdleWalk(this, 1, 1, 1, 1, EntityPlayer.class, 6));
 		tasks.addTask(7, new EntityAIWatchClosest(this, EntityPlayer.class, 6, 0.045F));
 		tasks.addTask(8, new EntityAILookIdle(this));
+	}
+
+	@Override
+	public float getMaxHeadTurn() {
+		return isScared() ? 0 : 32;
 	}
 
 	@Override
@@ -219,12 +224,14 @@ public class EntityArmadillo extends EntityAnimal {
 			resetInLove();
 			playSound(getSound("roll"), getSoundVolume(), getSoundPitch());
 			setState(State.ROLLING);
+			VibrationManager.emit(VibrationEvent.ENTITY_ACTION, this);
 		}
 	}
 
 	private void rollOut() {
 		if (isScared()) {
 			playSound(getSound("unroll_finish"), getSoundVolume(), getSoundPitch());
+			VibrationManager.emit(VibrationEvent.ENTITY_ACTION, this);
 			setState(State.IDLE);
 		}
 	}

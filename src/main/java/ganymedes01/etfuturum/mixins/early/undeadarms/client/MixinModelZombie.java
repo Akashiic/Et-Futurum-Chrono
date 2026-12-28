@@ -44,7 +44,11 @@ public abstract class MixinModelZombie extends ModelBiped {
 			bipedRightArm.rotateAngleX = bipedLeftArm.rotateAngleX = height + swing * 1.2F - swingEnd * 0.4F;
 			bipedLeftArm.rotateAngleY = side * (0.1F - swing * 0.6F);
 			bipedRightArm.rotateAngleY = -bipedLeftArm.rotateAngleY;
-			bipedRightArm.rotateAngleZ = bipedLeftArm.rotateAngleZ = 0;
+			bipedRightArm.rotateAngleZ = MathHelper.cos(age * 0.09F) * 0.05F + 0.05F;
+			bipedLeftArm.rotateAngleZ = -bipedRightArm.rotateAngleZ;
+			float bob = MathHelper.sin(age * 0.067F) * 0.05F;
+			bipedRightArm.rotateAngleX += bob;
+			bipedLeftArm.rotateAngleX -= bob;
 			ci.cancel();
 		}
 	}

@@ -2,11 +2,14 @@ package ganymedes01.etfuturum.entities;
 
 import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.ModItems;
+import ganymedes01.etfuturum.compat.CompatBelowCore;
 import ganymedes01.etfuturum.core.utils.helpers.BlockPos;
 import ganymedes01.etfuturum.entities.ai.EntityAIBreed;
 import ganymedes01.etfuturum.entities.ai.EntityAIIdleWalk;
 import ganymedes01.etfuturum.entities.ai.EntityAITemptWith;
 import ganymedes01.etfuturum.lib.Reference;
+import ganymedes01.etfuturum.vibration.VibrationEvent;
+import ganymedes01.etfuturum.vibration.VibrationManager;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.EntityAgeable;
@@ -36,7 +39,7 @@ import java.util.EnumSet;
 import java.util.List;
 import java.util.Set;
 
-public class EntitySniffer extends EntityAnimal {
+public class EntitySniffer extends EntityAnimal implements IHeadTurnLimit {
 
 	/** Sniffers take twice as long as other animals to grow up. */
 	public static final int BABY_AGE = -48000;
@@ -75,6 +78,11 @@ public class EntitySniffer extends EntityAnimal {
 		tasks.addTask(6, new EntityAIIdleWalk(this, 1, 1, 2, 2, EntityPlayer.class, 6));
 		tasks.addTask(7, new EntityAIWatchClosest(this, EntityPlayer.class, 6));
 		tasks.addTask(8, new EntityAILookIdle(this));
+	}
+
+	@Override
+	public float getMaxHeadTurn() {
+		return 50;
 	}
 
 	@Override
@@ -143,6 +151,9 @@ public class EntitySniffer extends EntityAnimal {
 				spawnDigParticles();
 			}
 			return;
+		}
+		if (state == State.DIGGING && ticksExisted % 10 == 0) {
+			VibrationManager.emit(VibrationEvent.ENTITY_ACTION, this);
 		}
 		if (digCooldown > 0) {
 			digCooldown--;
@@ -396,7 +407,8 @@ public class EntitySniffer extends EntityAnimal {
 				int x = MathHelper.floor_double(target.xCoord);
 				int y = MathHelper.floor_double(target.yCoord);
 				int z = MathHelper.floor_double(target.zCoord);
-				while (y > 1 && worldObj.isAirBlock(x, y - 1, z)) {
+				int minY = CompatBelowCore.getMinY(worldObj) + 1;
+				while (y > minY && worldObj.isAirBlock(x, y - 1, z)) {
 					y--;
 				}
 				if (canDig(x, y - 1, z)) {

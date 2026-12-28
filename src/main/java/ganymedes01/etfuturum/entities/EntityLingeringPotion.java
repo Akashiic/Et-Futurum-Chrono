@@ -41,6 +41,10 @@ public class EntityLingeringPotion extends EntityPotion implements IEntityAdditi
 		if (worldObj.isRemote)
 			return;
 
+		if (stack == null) { // Other mods can create one without its item
+			setDead();
+			return;
+		}
 		if (SplashWater.isWater(stack)) {
 			SplashWater.splash(this, mop);
 		} else if (!ItemLingeringPotion.getCloudEffects(stack).isEmpty()) {

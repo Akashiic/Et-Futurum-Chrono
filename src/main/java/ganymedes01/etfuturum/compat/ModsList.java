@@ -48,6 +48,7 @@ public enum ModsList {
 	LIQUIDLOGGED("liquidlogged"),
 	NEOSTATES("neostates"),
 	BELOW_CORE("akashicbellow"),
+	CHISEL("chisel"),
 	DASHBOARD("dashboard"),
 	DYNAMIC_SURROUNDINGS("dsurround"),
 

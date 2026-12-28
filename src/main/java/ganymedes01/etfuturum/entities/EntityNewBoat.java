@@ -36,6 +36,8 @@ import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
 import org.apache.commons.lang3.ArrayUtils;
 import ganymedes01.etfuturum.configuration.configs.ConfigTweaks;
+import ganymedes01.etfuturum.vibration.VibrationEvent;
+import ganymedes01.etfuturum.vibration.VibrationManager;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -186,7 +188,7 @@ public class EntityNewBoat extends Entity {
 	 */
 	@Override
 	public double getMountedYOffset() {
-		return isRaft() ? 0.3D : 0;
+		return isRaft() ? 0.5D : 0.1875D;
 	}
 
 	@Override
@@ -295,6 +297,7 @@ public class EntityNewBoat extends Entity {
 			this.setTimeSinceHit(10);
 			this.setDamageTaken(this.getDamageTaken() + amount * 10.0F);
 			this.setBeenAttacked();
+			VibrationManager.emit(worldObj, VibrationEvent.ENTITY_DAMAGE, posX, boundingBox.minY, posZ, source.getEntity(), null);
 			boolean flag = source.getEntity() instanceof EntityPlayer && ((EntityPlayer) source.getEntity()).capabilities.isCreativeMode;
 
 			if (flag || this.getDamageTaken() > 40.0F) {
@@ -908,7 +911,7 @@ public class EntityNewBoat extends Entity {
 
 	public void updatePassenger(Entity passenger) {
 		float f = this.getDefaultRiderOffset();
-		float f1 = (float) ((this.isDead ? 0.009999999776482582D : this.getMountedYOffset()) + passenger.getYOffset());
+		float f1 = (float) ((this.isDead ? 0.009999999776482582D : this.getMountedYOffset()) + RidingHeights.getRiderOffset(passenger, this));
 
 		if (this.getPassengers().size() > 1) {
 			int i = this.getPassengers().indexOf(passenger);

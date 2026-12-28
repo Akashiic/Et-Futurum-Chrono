@@ -1,6 +1,7 @@
 package ganymedes01.etfuturum.blocks.itemblocks;
 
 import ganymedes01.etfuturum.blocks.BlockScaffolding;
+import ganymedes01.etfuturum.compat.CompatBelowCore;
 import ganymedes01.etfuturum.core.utils.HorizontalFacing;
 import net.minecraft.block.Block;
 import net.minecraft.entity.player.EntityPlayer;
@@ -33,7 +34,7 @@ public class ItemBlockScaffolding extends ItemBlock {
 			x += direction.offsetX;
 			y += direction.offsetY;
 			z += direction.offsetZ;
-			if (y < 0 || y >= world.getHeight()) {
+			if (y < CompatBelowCore.getMinY(world) || y >= world.getHeight()) {
 				return false;
 			}
 			Block block = world.getBlock(x, y, z);

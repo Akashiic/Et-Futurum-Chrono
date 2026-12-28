@@ -4,7 +4,6 @@ import ganymedes01.etfuturum.EtFuturum;
 import ganymedes01.etfuturum.ModItems;
 import ganymedes01.etfuturum.core.utils.EquipmentSlots;
 import ganymedes01.etfuturum.lib.Reference;
-import ganymedes01.etfuturum.network.ArmourStandInteractMessage;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.item.EntityMinecart;
@@ -16,6 +15,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraft.util.DamageSource;
+import net.minecraft.util.MathHelper;
 import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
@@ -202,14 +202,32 @@ public class EntityArmourStand extends EntityLiving {
 
 	@Override
 	public boolean interact(EntityPlayer player) {
-		if (worldObj.isRemote) {
-			EtFuturum.networkWrapper.sendToServer(new ArmourStandInteractMessage(worldObj.provider.dimensionId, this, player));
-			return true;
-		}
-		return false;
+		return worldObj.isRemote || interact(player, getHeightLookedAt(player));
 	}
 
-	public boolean interact(EntityPlayer player, Vec3 hitPos) {
+	/**
+	 * The server works it out by itself, so that clients can't pretend to click somewhere else, or as someone else.
+	 */
+	private double getHeightLookedAt(EntityPlayer player) {
+		Vec3 eyes = Vec3.createVectorHelper(player.posX, player.posY + player.getEyeHeight(), player.posZ);
+		Vec3 look = player.getLookVec();
+		double distance = eyes.distanceTo(Vec3.createVectorHelper(posX, posY + height / 2, posZ)) + width + height;
+		Vec3 end = eyes.addVector(look.xCoord * distance, look.yCoord * distance, look.zCoord * distance);
+		float border = getCollisionBorderSize();
+		MovingObjectPosition hit = boundingBox.expand(border, border, border).calculateIntercept(eyes, end);
+		double y;
+		if (hit != null) {
+			y = hit.hitVec.yCoord;
+		} else {
+			//The player has turned since the click
+			double horizontal = Math.sqrt(look.xCoord * look.xCoord + look.zCoord * look.zCoord);
+			double away = Math.sqrt((posX - eyes.xCoord) * (posX - eyes.xCoord) + (posZ - eyes.zCoord) * (posZ - eyes.zCoord));
+			y = horizontal < 0.01D ? eyes.yCoord : eyes.yCoord + look.yCoord / horizontal * away;
+		}
+		return MathHelper.clamp_double(y - posY, 0, height);
+	}
+
+	private boolean interact(EntityPlayer player, double clickedHeight) {
 		if (!worldObj.isRemote) {
 			int b0 = EquipmentSlots.HAND;
 			ItemStack itemstack = player.getCurrentEquippedItem();
@@ -220,7 +238,7 @@ public class EntityArmourStand extends EntityLiving {
 
 			byte b1 = 0;
 			boolean isSmall = isSmall();
-			double d3 = isSmall ? hitPos.yCoord * 2.0D : hitPos.yCoord;
+			double d3 = isSmall ? clickedHeight * 2.0D : clickedHeight;
 
 			if (d3 >= 0.1D && d3 < 0.1D + (isSmall ? 0.8D : 0.45D) && getEquipmentInSlot(1) != null)
 				b1 = 1;

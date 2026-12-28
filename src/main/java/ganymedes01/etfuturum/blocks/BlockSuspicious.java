@@ -15,7 +15,10 @@ import net.minecraft.entity.item.EntityFallingBlock;
 import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.IIcon;
+import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
+import net.minecraftforge.common.IPlantable;
+import net.minecraftforge.common.util.ForgeDirection;
 
 import java.util.Random;
 
@@ -61,6 +64,11 @@ public class BlockSuspicious extends BlockFalling {
 	 */
 	public boolean brush(World world, int x, int y, int z, int side) {
 		return world.getTileEntity(x, y, z) instanceof TileEntitySuspicious tile && tile.brush(side, finished, getBrushSound());
+	}
+
+	@Override
+	public boolean canSustainPlant(IBlockAccess world, int x, int y, int z, ForgeDirection direction, IPlantable plant) {
+		return finished.canSustainPlant(world, x, y, z, direction, plant) || super.canSustainPlant(world, x, y, z, direction, plant);
 	}
 
 	@Override

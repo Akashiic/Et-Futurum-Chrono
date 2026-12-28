@@ -23,6 +23,7 @@ public class BlockMobHead extends BlockQuadModel {
 	private static final int INVISIBLE_RENDER_TYPE = -1;
 	private static final int ROTATIONS = 16;
 	private static final QuadModel NO_MODEL = new QuadModel();
+	private static final float[][] DRAGON_OUTLINE = {{4, 0, 4, 12, 8.5F, 12}};
 	private static final float[][][] WALL_BOXES = HorizontalFacing.turnBoxes(new float[]{4, 4, 8, 12, 12, 16});
 
 	private final boolean dragon;
@@ -90,6 +91,12 @@ public class BlockMobHead extends BlockQuadModel {
 	@Override
 	public TileEntity createTileEntity(World world, int meta) {
 		return new TileEntityMobHead();
+	}
+
+	@Override
+	public float[][] getOutlineBoxes(IBlockAccess world, int x, int y, int z) {
+		float[][] boxes = getBoxes(world, x, y, z);
+		return boxes == groundBoxes && boxes[0][0] == 4 ? DRAGON_OUTLINE : boxes;
 	}
 
 	@Override

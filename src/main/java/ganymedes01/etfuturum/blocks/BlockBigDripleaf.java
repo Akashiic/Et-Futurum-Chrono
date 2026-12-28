@@ -66,7 +66,7 @@ public class BlockBigDripleaf extends Block implements IQuadModelBlock, IGrowabl
 	 */
 	static boolean isSoil(Block ground) {
 		return ground == Blocks.clay || ground == Blocks.grass || ground == Blocks.dirt || ground == Blocks.mycelium || ground instanceof BlockFarmland
-				|| ground == ModBlocks.MOSS_BLOCK.get() || ground == ModBlocks.PALE_MOSS_BLOCK.get() || ground == ModBlocks.ROOTED_DIRT.get() || ground == ModBlocks.COARSE_DIRT.get()
+				|| ground == ModBlocks.MOSS_BLOCK.get() || ground == ModBlocks.ROOTED_DIRT.get() || ground == ModBlocks.COARSE_DIRT.get()
 				|| ground == ModBlocks.MUD.get() || ground == ModBlocks.MUDDY_MANGROVE_ROOTS.get();
 	}
 

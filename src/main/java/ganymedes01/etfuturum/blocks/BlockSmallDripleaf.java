@@ -42,7 +42,7 @@ public class BlockSmallDripleaf extends BlockTallPlant implements IGrowable, ISh
 	}
 
 	private static boolean growsOutOfWaterOn(Block ground) {
-		return ground == Blocks.clay || ground == ModBlocks.MOSS_BLOCK.get() || ground == ModBlocks.PALE_MOSS_BLOCK.get();
+		return ground == Blocks.clay || ground == ModBlocks.MOSS_BLOCK.get();
 	}
 
 	@Override

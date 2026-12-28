@@ -17,6 +17,8 @@ import ganymedes01.etfuturum.items.ItemNautilusArmor;
 import ganymedes01.etfuturum.lib.GUIIDs;
 import ganymedes01.etfuturum.lib.Reference;
 import ganymedes01.etfuturum.potion.ModPotions;
+import ganymedes01.etfuturum.vibration.VibrationEvent;
+import ganymedes01.etfuturum.vibration.VibrationManager;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.client.Minecraft;
@@ -487,7 +489,7 @@ public abstract class EntityAbstractNautilus extends EntityAnimal {
 
 	@Override
 	public double getMountedYOffset() {
-		return 1.0375D;
+		return isChild() ? 0.5D : 1.1375D;
 	}
 
 	@Override
@@ -566,6 +568,7 @@ public abstract class EntityAbstractNautilus extends EntityAnimal {
 		dashCooldown = DASH_COOLDOWN;
 		setMobFlag(FLAG_DASHING, true);
 		playSound(getSoundForPlace("dash"), 1, 1);
+		VibrationManager.emit(VibrationEvent.ENTITY_ACTION, this);
 	}
 
 	/* Updates */

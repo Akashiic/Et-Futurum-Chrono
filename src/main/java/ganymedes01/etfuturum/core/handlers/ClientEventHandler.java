@@ -382,6 +382,10 @@ public class ClientEventHandler {
 				float volume = obj.getVolume(world, x, y, z, event.sound.getVolume(), type);
 				float pitch = obj.getPitch(world, x, y, z, event.sound.getPitch(), type);
 				if (newSoundString != null || volume != -1 || pitch != -1) {
+					if (ModSounds.SILENT.equals(newSoundString)) {
+						event.result = null;
+						return;
+					}
 					if (newSoundString == null) newSoundString = event.name;
 					if (volume == -1) volume = event.sound.getVolume();
 					if (pitch == -1) pitch = event.sound.getPitch();
@@ -394,6 +398,10 @@ public class ClientEventHandler {
 			//Being mined plays the step sound at half of its pitch, unlike being walked on
 			if (hitSound && event.sound.getPitch() == block.stepSound.getPitch() * 0.5F) {
 				String miningSound = ModSounds.getHitSound(block.stepSound);
+				if (miningSound.equals(ModSounds.SILENT)) {
+					event.result = null;
+					return;
+				}
 				if (!miningSound.equals(block.stepSound.getStepResourcePath())) {
 					event.result = new PositionedSoundRecord(new ResourceLocation(miningSound), event.sound.getVolume(), event.sound.getPitch(), soundX, soundY, soundZ);
 					return;

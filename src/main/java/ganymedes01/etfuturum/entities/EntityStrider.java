@@ -339,7 +339,7 @@ public class EntityStrider extends EntityAnimal {
 
 	@Override
 	public double getMountedYOffset() {
-		double offset = isChild() ? 0.65D : riddenByEntity instanceof EntityPigZombie ? 1.3D : 1.6D;
+		double offset = isChild() ? 0.65625D : height;
 		if (worldObj.isRemote) {
 			offset += 0.24D * MathHelper.cos(limbSwing * 1.5F) * Math.min(0.25F, limbSwingAmount);
 		}
@@ -592,6 +592,7 @@ public class EntityStrider extends EntityAnimal {
 	 */
 	private class StrollTask extends EntityAIBase {
 
+		private static final int NO_GROUND = Integer.MIN_VALUE;
 		private static final int CHANCE = 20;
 		private static final int TRIES = 10;
 		private static final int RANGE = 10;
@@ -611,7 +612,7 @@ public class EntityStrider extends EntityAnimal {
 				int x = MathHelper.floor_double(posX) + rand.nextInt(2 * RANGE + 1) - RANGE;
 				int z = MathHelper.floor_double(posZ) + rand.nextInt(2 * RANGE + 1) - RANGE;
 				int y = findGround(x, MathHelper.floor_double(boundingBox.minY + 0.5D), z);
-				if (y > 0 && isWithinHomeDistance(x, y, z) && (!inLava || isLava(x, y - 1, z))) {
+				if (y > NO_GROUND && isWithinHomeDistance(x, y, z) && (!inLava || isLava(x, y - 1, z))) {
 					return getNavigator().tryMoveToXYZ(x + 0.5D, y, z + 0.5D, 1);
 				}
 			}
@@ -620,7 +621,7 @@ public class EntityStrider extends EntityAnimal {
 
 		private int findGround(int x, int y, int z) {
 			if (!worldObj.blockExists(x, y, z)) {
-				return -1;
+				return NO_GROUND;
 			}
 			for (int i = 0; i <= 2 * HEIGHT; i++) {
 				int height = (i & 1) == 0 ? y - i / 2 : y + (i + 1) / 2;
@@ -628,7 +629,7 @@ public class EntityStrider extends EntityAnimal {
 					return height;
 				}
 			}
-			return -1;
+			return NO_GROUND;
 		}
 
 		@Override

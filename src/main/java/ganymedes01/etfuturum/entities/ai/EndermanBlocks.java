@@ -1,7 +1,10 @@
 package ganymedes01.etfuturum.entities.ai;
 
 import ganymedes01.etfuturum.ModBlocks;
+import ganymedes01.etfuturum.compat.CompatBelowCore;
 import ganymedes01.etfuturum.compat.CompatBukkit;
+import ganymedes01.etfuturum.vibration.VibrationEvent;
+import ganymedes01.etfuturum.vibration.VibrationManager;
 import net.minecraft.block.Block;
 import net.minecraft.entity.monster.EntityEnderman;
 import net.minecraft.init.Blocks;
@@ -84,6 +87,7 @@ public final class EndermanBlocks {
 		// not how it was turned, but which one it was
 		int meta = block.getDamageValue(world, x, y, z);
 		world.setBlockToAir(x, y, z);
+		VibrationManager.emit(world, VibrationEvent.BLOCK_DESTROY, x, y, z, enderman, block);
 		enderman.func_146081_a/*setCarriedBlock*/(block);
 		enderman.setCarryingData(meta);
 	}
@@ -106,6 +110,7 @@ public final class EndermanBlocks {
 		if (block.canBlockStay(world, x, y, z) && world.getEntitiesWithinAABBExcludingEntity(enderman, box).isEmpty()
 				&& CompatBukkit.canChangeBlock(enderman, x, y, z, block, enderman.getCarryingData())) {
 			world.setBlock(x, y, z, block, enderman.getCarryingData(), 3);
+			VibrationManager.emit(world, VibrationEvent.BLOCK_PLACE, x, y, z, enderman, block);
 			enderman.func_146081_a/*setCarriedBlock*/(Blocks.air);
 			enderman.setCarryingData(0);
 		}
@@ -130,7 +135,8 @@ public final class EndermanBlocks {
 		if (!world.blockExists(blockX, blockY, blockZ)) {
 			return true;
 		}
-		while (blockY > 0 && !world.getBlock(blockX, blockY - 1, blockZ).getMaterial().blocksMovement()) {
+		int minY = CompatBelowCore.getMinY(world);
+		while (blockY > minY && !world.getBlock(blockX, blockY - 1, blockZ).getMaterial().blocksMovement()) {
 			blockY--;
 		}
 		Block ground = world.getBlock(blockX, blockY - 1, blockZ);

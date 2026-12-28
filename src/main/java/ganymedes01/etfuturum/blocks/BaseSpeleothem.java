@@ -3,6 +3,7 @@ package ganymedes01.etfuturum.blocks;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import ganymedes01.etfuturum.EtFuturum;
+import ganymedes01.etfuturum.compat.CompatBelowCore;
 import ganymedes01.etfuturum.compat.CompatWater;
 import ganymedes01.etfuturum.core.utils.Utils;
 import ganymedes01.etfuturum.entities.EntityFallingDripstone;
@@ -34,6 +35,8 @@ public abstract class BaseSpeleothem extends Block {
 	private static final int MIDDLE = 2;
 	private static final int BASE = 3;
 	protected static final int TIP_MERGE = 4;
+	/** Every other number can be a height. */
+	protected static final int NO_TIP = Integer.MIN_VALUE;
 
 	private static final float[] WIDTHS = {6 / 16F, 8 / 16F, 10 / 16F, 12 / 16F, 6 / 16F};
 
@@ -233,7 +236,7 @@ public abstract class BaseSpeleothem extends Block {
 	}
 
 	/**
-	 * @return The Y coordinate of the unmerged tip of a stalactite, or -1 if there is none
+	 * @return The Y coordinate of the unmerged tip of a stalactite, or {@link #NO_TIP}
 	 */
 	protected final int findTip(World world, int x, int y, int z, int maxLength) {
 		for (int i = 0; i < maxLength && isSpeleothem(world, x, y - i, z, true); i++) {
@@ -241,7 +244,7 @@ public abstract class BaseSpeleothem extends Block {
 				return y - i;
 			}
 		}
-		return -1;
+		return NO_TIP;
 	}
 
 	/**
@@ -254,7 +257,7 @@ public abstract class BaseSpeleothem extends Block {
 			return false;
 		}
 		int tipY = findTip(world, x, y, z, getMaxGrowthLength());
-		if (tipY == -1 || !(world.isAirBlock(x, tipY - 1, z) || isUnmergedTip(world, x, tipY - 1, z, false))) {
+		if (tipY == NO_TIP || !(world.isAirBlock(x, tipY - 1, z) || isUnmergedTip(world, x, tipY - 1, z, false))) {
 			return false;
 		}
 		if (!growsStalagmites() || random.nextBoolean()) {
@@ -264,7 +267,7 @@ public abstract class BaseSpeleothem extends Block {
 	}
 
 	private boolean growStalagmite(World world, int x, int tipY, int z) {
-		for (int y = tipY - 1; y >= tipY - MAX_STALAGMITE_DISTANCE && y > 0; y--) {
+		for (int y = tipY - 1, minY = Math.max(tipY - MAX_STALAGMITE_DISTANCE, CompatBelowCore.getMinY(world) + 1); y >= minY; y--) {
 			if (world.getBlock(x, y, z).getMaterial().isLiquid()) {
 				return false;
 			}

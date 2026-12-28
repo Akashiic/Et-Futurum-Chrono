@@ -54,6 +54,7 @@ import ganymedes01.etfuturum.command.ModernCommands;
 
 import ganymedes01.etfuturum.combat.WeaponDamage;
 import ganymedes01.etfuturum.compat.CompatBaublesExpanded;
+import ganymedes01.etfuturum.compat.CompatChisel;
 import ganymedes01.etfuturum.compat.CompatMisc;
 import ganymedes01.etfuturum.compat.CompatRPLEEventHandler;
 import ganymedes01.etfuturum.compat.CompatTinkersConstruct;
@@ -116,8 +117,6 @@ import ganymedes01.etfuturum.network.StopSoundHandler;
 import ganymedes01.etfuturum.network.StopSoundMessage;
 import ganymedes01.etfuturum.network.AnimalVariantHandler;
 import ganymedes01.etfuturum.network.AnimalVariantMessage;
-import ganymedes01.etfuturum.network.ArmourStandInteractHandler;
-import ganymedes01.etfuturum.network.ArmourStandInteractMessage;
 import ganymedes01.etfuturum.network.AttackYawHandler;
 import ganymedes01.etfuturum.network.AttackYawMessage;
 import ganymedes01.etfuturum.network.BlackHeartParticlesHandler;
@@ -182,6 +181,7 @@ import ganymedes01.etfuturum.recipes.ModRecipes;
 import ganymedes01.etfuturum.recipes.SmithingTableRecipes;
 import ganymedes01.etfuturum.recipes.StonecutterRecipes;
 import ganymedes01.etfuturum.shapes.BlockShapes;
+import ganymedes01.etfuturum.shapes.BlockSupport;
 import ganymedes01.etfuturum.spectator.SpectatorMode;
 import ganymedes01.etfuturum.world.EtFuturumLateWorldGenerator;
 import ganymedes01.etfuturum.world.EtFuturumWorldGenerator;
@@ -448,7 +448,6 @@ public class EtFuturum {
 
 		NetworkRegistry.INSTANCE.registerGuiHandler(instance, proxy);
 		networkWrapper = NetworkRegistry.INSTANCE.newSimpleChannel(MOD_ID);
-		networkWrapper.registerMessage(ArmourStandInteractHandler.class, ArmourStandInteractMessage.class, 0, Side.SERVER);
 		networkWrapper.registerMessage(BlackHeartParticlesHandler.class, BlackHeartParticlesMessage.class, 1, Side.CLIENT);
 		networkWrapper.registerMessage(WoodSignOpenHandler.class, WoodSignOpenMessage.class, 3, Side.CLIENT);
 		networkWrapper.registerMessage(BoatMoveHandler.class, BoatMoveMessage.class, 4, Side.SERVER);
@@ -523,6 +522,9 @@ public class EtFuturum {
 		if (ModsList.WAILA.isLoaded()) {
 			CompatWaila.register();
 		}
+		if (ModsList.CHISEL.isLoaded()) {
+			CompatChisel.register();
+		}
 
 		proxy.registerEvents();
 		proxy.registerEntities();
@@ -549,6 +551,9 @@ public class EtFuturum {
 	@SuppressWarnings("unchecked")
 	public void postInit(FMLPostInitializationEvent event) {
 		BlockShapes.init();
+		if (ConfigFunctions.enableModernBlockPlacement) {
+			BlockSupport.init();
+		}
 		if (ConfigFunctions.enableUpdatedFoodValues) {
 			((ItemFood) Items.carrot).healAmount = 3;
 			((ItemFood) Items.baked_potato).healAmount = 5;
@@ -706,6 +711,7 @@ public class EtFuturum {
 			Blocks.unpowered_comparator.setStepSound(Block.soundTypeStone);
 			Blocks.sponge.setStepSound(ModSounds.soundSponge);
 			Blocks.web.setStepSound(ModSounds.soundCobweb);
+			Blocks.anvil.setStepSound(ModSounds.soundAnvil);
 			Blocks.iron_block.setStepSound(ModSounds.soundIron);
 			Blocks.iron_bars.setStepSound(ModSounds.soundIron);
 			Blocks.iron_door.setStepSound(ModSounds.soundIron);
@@ -731,6 +737,10 @@ public class EtFuturum {
 					HoeRegistry.addToHoeArray(block.get());
 				}
 			}
+		}
+
+		if (ConfigFunctions.enableHoeMining) {
+			HoeRegistry.addToHoeArray(Blocks.sponge);
 		}
 
 		//Block registry iterator
@@ -1516,9 +1526,9 @@ public class EtFuturum {
 			for (String cat : new String[]{"cat", "cat_royal", "baby_cat"}) {
 				config.addModernSoundEvents("entity." + cat + ".beg_for_food", "entity." + cat + ".eat");
 			}
-			config.addModernSoundEvents("entity.pig.eat", "entity.pig_big.eat", "entity.pig_mini.eat", "entity.baby_pig.eat", "entity.ocelot.ambient", "entity.ocelot.death",
+			config.addModernSoundEvents("entity.pig.eat", "entity.pig_big.eat", "entity.pig_mini.eat", "entity.baby_pig.eat", "entity.ocelot.ambient", "entity.ocelot.death", "entity.ocelot.hurt", "entity.cat.death",
 					"entity.iron_golem.damage", "entity.zombie_horse.angry", "entity.skeleton_horse.ambient_water", "entity.skeleton_horse.gallop_water",
-					"entity.skeleton_horse.jump_water", "entity.skeleton_horse.step_water");
+					"entity.skeleton_horse.jump_water", "entity.skeleton_horse.step_water", "entity.skeleton_horse.swim");
 		}
 		if (ConfigSounds.underwaterAmbience) {
 			config.addModernSoundEvents("ambient.underwater.enter", "ambient.underwater.exit", "ambient.underwater.loop", "ambient.underwater.loop.additions",

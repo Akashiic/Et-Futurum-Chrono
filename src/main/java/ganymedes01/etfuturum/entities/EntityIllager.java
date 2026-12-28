@@ -17,7 +17,6 @@ import net.minecraft.world.World;
 public abstract class EntityIllager extends EntityRaider {
 
 	private static final double WANDER_SPEED = 0.6D;
-	private static final double RIDING_OFFSET = -0.6D;
 
 	public enum ArmPose {
 		CROSSED,
@@ -79,10 +78,5 @@ public abstract class EntityIllager extends EntityRaider {
 		if (count > 0) {
 			dropItem(Items.emerald, count);
 		}
-	}
-
-	@Override
-	public double getYOffset() {
-		return super.getYOffset() + RIDING_OFFSET;
 	}
 }

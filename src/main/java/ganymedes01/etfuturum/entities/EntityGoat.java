@@ -52,7 +52,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Random;
 
-public class EntityGoat extends EntityAnimal implements EntityAILongJump.Jumper {
+public class EntityGoat extends EntityAnimal implements EntityAILongJump.Jumper, IHeadTurnLimit {
 
 	private static final int FLAGS = 16;
 	private static final int FLAG_SCREAMING = 1;
@@ -93,6 +93,11 @@ public class EntityGoat extends EntityAnimal implements EntityAILongJump.Jumper 
 		tasks.addTask(6, new EntityAIFollowAdult(this, 1.25D));
 		tasks.addTask(7, new EntityAIIdleWalk(this, 1, 2, 2, 1, EntityPlayer.class, 6));
 		tasks.addTask(8, new EntityAIWatchClosest(this, EntityPlayer.class, 6, 0.045F));
+	}
+
+	@Override
+	public float getMaxHeadTurn() {
+		return MAX_HEAD_TURN;
 	}
 
 	@Override
@@ -217,8 +222,6 @@ public class EntityGoat extends EntityAnimal implements EntityAILongJump.Jumper 
 			if (ramCooldown > 0) {
 				ramCooldown--;
 			}
-			float turn = MathHelper.wrapAngleTo180_float(rotationYawHead - renderYawOffset);
-			rotationYawHead = renderYawOffset + MathHelper.clamp_float(turn, -MAX_HEAD_TURN, MAX_HEAD_TURN);
 		}
 	}
 

@@ -1,6 +1,7 @@
 package ganymedes01.etfuturum.mixins.early.floorceilbutton;
 
 import com.llamalad7.mixinextras.sugar.Local;
+import ganymedes01.etfuturum.shapes.WallAttachment;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockButton;
 import net.minecraft.block.material.Material;
@@ -20,7 +21,7 @@ import static net.minecraftforge.common.util.ForgeDirection.DOWN;
 import static net.minecraftforge.common.util.ForgeDirection.UP;
 
 /**
- * Basically we just add a few extra checks for up buttons (meta 0/8) and down buttons (meta 5/13)
+ * Basically we just add a few extra checks for up buttons (meta 0/8) and down buttons (meta 5/13), and the same turned by a quarter (meta 6/14 and 7/15)
  * Should affect most modded buttons. This could possibly be done with less overrides but I didn't know the mixin context to splice my new code in the manner needed...
  *
  * @author roadhog360
@@ -92,8 +93,8 @@ public class MixinBlockButton extends Block {
 			at = @At(value = "INVOKE", target = "Lnet/minecraft/world/World;isSideSolid(IIILnet/minecraftforge/common/util/ForgeDirection;)Z", remap = false, shift = At.Shift.BEFORE, ordinal = 0))
 	public boolean modifyFlag(boolean flag, @Local(argsOnly = true) World world,
 	    @Local(ordinal = 0, argsOnly = true) int x, @Local(ordinal = 1, argsOnly = true) int y, @Local(ordinal = 2, argsOnly = true) int z, @Local(ordinal = 3) int meta) {
-		return flag || (meta == 5 && !world.isSideSolid(x, y - 1, z, ForgeDirection.UP)) ||
-				(meta == 0 && !world.isSideSolid(x, y + 1, z, ForgeDirection.DOWN));
+		return flag || ((meta == 5 || meta == WallAttachment.TURNED_FLOOR_BUTTON) && !world.isSideSolid(x, y - 1, z, ForgeDirection.UP)) ||
+				((meta == 0 || meta == WallAttachment.TURNED_CEILING_BUTTON) && !world.isSideSolid(x, y + 1, z, ForgeDirection.DOWN));
 	}
 
 	@Inject(method = "func_150043_b", at = @At(value = "TAIL"), locals = LocalCapture.CAPTURE_FAILHARD)
@@ -102,12 +103,16 @@ public class MixinBlockButton extends Block {
 			this.setBlockBounds(0.5F - f2, 0.0F, f, 0.5F + f2, f3, f1);
 		} else if (j == 0) {
 			this.setBlockBounds(0.5F - f2, 1.0F - f3, f, 0.5F + f2, 1.0F, f1);
+		} else if (j == WallAttachment.TURNED_FLOOR_BUTTON) {
+			this.setBlockBounds(f, 0.0F, 0.5F - f2, f1, f3, 0.5F + f2);
+		} else if (j == WallAttachment.TURNED_CEILING_BUTTON) {
+			this.setBlockBounds(f, 1.0F - f3, 0.5F - f2, f1, 1.0F, 0.5F + f2);
 		}
 	}
 
 	@Inject(method = "func_150042_a", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/World;notifyBlocksOfNeighborChange(IIILnet/minecraft/block/Block;)V", ordinal = 5), cancellable = true)
 	private void updateNeighbor(World world, int x, int y, int z, int buttonMeta, CallbackInfo ci) {
-		if (buttonMeta == 0) {
+		if (buttonMeta == 0 || buttonMeta == WallAttachment.TURNED_CEILING_BUTTON) {
 			//Default is already to do a redstone update below, so we only need to add a check for up.
 			//This is also injected into the final "else" in the if chain
 			world.notifyBlocksOfNeighborChange(x, y + 1, z, this);

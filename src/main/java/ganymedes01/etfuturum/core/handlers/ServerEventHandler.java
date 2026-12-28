@@ -54,6 +54,8 @@ import ganymedes01.etfuturum.core.utils.helpers.OperatorBlocks;
 import ganymedes01.etfuturum.elytra.IElytraEntityTrackerEntry;
 import ganymedes01.etfuturum.elytra.IElytraPlayer;
 
+import ganymedes01.etfuturum.entities.EntityAbstractNautilus;
+import ganymedes01.etfuturum.entities.EntityAxolotl;
 import ganymedes01.etfuturum.entities.EntityBoostingFireworkRocket;
 import ganymedes01.etfuturum.entities.EntityBrownMooshroom;
 import ganymedes01.etfuturum.entities.EntityCamelHusk;
@@ -117,6 +119,7 @@ import net.minecraft.block.BlockEndPortalFrame;
 import net.minecraft.block.BlockFarmland;
 import net.minecraft.block.BlockLilyPad;
 import net.minecraft.block.BlockSoulSand;
+import net.minecraft.block.BlockFenceGate;
 import net.minecraft.block.BlockTrapDoor;
 import net.minecraft.block.IGrowable;
 import net.minecraft.block.material.Material;
@@ -152,6 +155,7 @@ import net.minecraft.entity.monster.EntityZombie;
 import net.minecraft.entity.passive.EntityAnimal;
 import net.minecraft.entity.passive.EntityChicken;
 import net.minecraft.entity.passive.EntityCow;
+import net.minecraft.entity.passive.EntityHorse;
 import net.minecraft.entity.passive.EntityMooshroom;
 import net.minecraft.entity.passive.EntityPig;
 import net.minecraft.entity.passive.EntitySheep;
@@ -260,6 +264,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 public class ServerEventHandler {
 
 	private static final float SHEARS_SPEED_ON_VINES = 2.0F;
+	private static final float SHEARS_SPEED_ON_WOOL = 5.0F;
 
 	public static final ServerEventHandler INSTANCE = new ServerEventHandler();
 
@@ -840,10 +845,36 @@ public class ServerEventHandler {
 			toolSpeed = getHoeSpeed(stack.getItem());
 		} else if (stack.getItem() instanceof ItemShears && (event.block == Blocks.vine || event.block == ModBlocks.GLOW_LICHEN.get())) {
 			toolSpeed = SHEARS_SPEED_ON_VINES;
+		} else if (stack.getItem() instanceof ItemShears && isWool(event.block)) {
+			toolSpeed = SHEARS_SPEED_ON_WOOL;
 		}
 		if (toolSpeed > 1.0F) {
 			int efficiency = EnchantmentHelper.getEfficiencyModifier(event.entityPlayer);
 			event.newSpeed *= toolSpeed + (efficiency > 0 ? efficiency * efficiency + 1 : 0);
+		}
+	}
+
+	private static boolean isWool(Block block) {
+		for (ModBlocks stairs : ModBlocks.WOOL_STAIRS) {
+			if (block == stairs.get()) {
+				return true;
+			}
+		}
+		return block == ModBlocks.WOOL_SLAB.get() || block == ModBlocks.WOOL_SLAB_2.get() || block == ModBlocks.DOUBLE_WOOL_SLAB.get() || block == ModBlocks.DOUBLE_WOOL_SLAB_2.get();
+	}
+
+	/**
+	 * Each level of mining fatigue leaves 30% of the speed instead of taking 20% of the full one away.
+	 */
+	@SubscribeEvent
+	public void onBreakSpeedWithFatigue(PlayerEvent.BreakSpeed event) {
+		PotionEffect fatigue = event.entityPlayer.getActivePotionEffect(Potion.digSlowdown);
+		if (!ConfigEnchantsPotions.modernMiningFatigue || fatigue == null) {
+			return;
+		}
+		float vanillaScale = 1 - (fatigue.getAmplifier() + 1) * 0.2F;
+		if (vanillaScale > 0.01F) {
+			event.newSpeed *= (float) Math.pow(0.3D, fatigue.getAmplifier() + 1) / vanillaScale;
 		}
 	}
 
@@ -891,11 +922,13 @@ public class ServerEventHandler {
 		}
 	}
 
+	/** The metadata of open fence gates and trapdoors */
+	private static final int OPEN = 4;
 	private final ThreadLocal<Integer> sideHit = new ThreadLocal<>();
 
 	@SubscribeEvent
 	public void onPlaceBlock(BlockEvent.PlaceEvent event) {
-		if (ConfigFunctions.enableFloatingTrapDoors && event.placedBlock instanceof BlockTrapDoor && (sideHit.get() == 0 || sideHit.get() == 1)) {
+		if (ConfigFunctions.enableFloatingTrapDoors && event.placedBlock instanceof BlockTrapDoor && sideHit.get() != null && sideHit.get() <= 1) {
 			int l = (MathHelper.floor_double(event.player.rotationYaw * 4.0F / 360.0F + 0.5D) + 1) & 3;
 			if (l == 0) {
 				l = 2;
@@ -910,6 +943,10 @@ public class ServerEventHandler {
 				l += 8;
 			}
 			event.world.setBlockMetadataWithNotify(event.x, event.y, event.z, l, 2);
+		}
+		if (ConfigFunctions.enableModernBlockPlacement && (event.placedBlock instanceof BlockTrapDoor || event.placedBlock instanceof BlockFenceGate)
+				&& event.world.isBlockIndirectlyGettingPowered(event.x, event.y, event.z)) {
+			event.world.setBlockMetadataWithNotify(event.x, event.y, event.z, event.world.getBlockMetadata(event.x, event.y, event.z) | OPEN, 2);
 		}
 	}
 
@@ -942,7 +979,7 @@ public class ServerEventHandler {
 	@SubscribeEvent
 	public void onSneakingClickOnCopperChest(PlayerInteractEvent event) {
 		EntityPlayer player = event.entityPlayer;
-		if (event.action == Action.RIGHT_CLICK_BLOCK && player.isSneaking() && !SpectatorMode.isSpectator(player) && player.canPlayerEdit(event.x, event.y, event.z, event.face, player.getHeldItem())
+		if (!ConfigFunctions.enableModernToolUse && event.action == Action.RIGHT_CLICK_BLOCK && player.isSneaking() && !SpectatorMode.isSpectator(player) && player.canPlayerEdit(event.x, event.y, event.z, event.face, player.getHeldItem())
 				&& event.world.getBlock(event.x, event.y, event.z) instanceof BlockCopperChest chest && chest.tryWaxOnWaxOff(event.world, event.x, event.y, event.z, player)
 				&& !event.world.isRemote) { //The server isn't told about the click if it is canceled for the client
 			event.setCanceled(true);
@@ -1323,7 +1360,7 @@ public class ServerEventHandler {
 									//TODO dirty solution, make this a list, maybe a HogUtils tag `#etfuturum:no_till_shovels`?
 									&& heldStack.getItem() != ExternalContent.Items.BOTANIA_MANASTEEL_SHOVEL.get()
 									&& heldStack.getItem() != ExternalContent.Items.THAUMCRAFT_EARTHMOVER_SHOVEL.get()) {
-								if (ConfigBlocksItems.enableGrassPath && toolClasses.contains("shovel") && !world.getBlock(x, y + 1, z).getMaterial().isSolid() && (oldBlock == Blocks.grass || oldBlock == Blocks.dirt || oldBlock == Blocks.mycelium)) {
+								if (ConfigBlocksItems.enableGrassPath && toolClasses.contains("shovel") && canFlatten(world, x, y, z, side, oldBlock)) {
 									player.swingItem();
 									if (!world.isRemote) {
 										world.setBlock(x, y, z, ModBlocks.GRASS_PATH.get());
@@ -1347,6 +1384,15 @@ public class ServerEventHandler {
 				}
 			}
 		}
+	}
+
+	private static boolean canFlatten(World world, int x, int y, int z, int side, Block block) {
+		boolean soil = block == Blocks.grass || block == Blocks.dirt || block == Blocks.mycelium;
+		Material above = world.getBlock(x, y + 1, z).getMaterial();
+		if (!ConfigFunctions.enableModernToolUse) {
+			return soil && !above.isSolid();
+		}
+		return side != 0 && above == Material.air && (soil || block == ModBlocks.COARSE_DIRT.get() || block == ModBlocks.ROOTED_DIRT.get());
 	}
 
 	private boolean doMudConversion(World world, int x, int y, int z, EntityPlayer player, Block oldBlock, int meta, ItemStack heldStack) {
@@ -1769,7 +1815,7 @@ public class ServerEventHandler {
 			if (!animal.isChild()) {
 				if (isNewFood(animal, stack) && animal.getGrowingAge() == 0)
 					setAnimalInLove(animal, event.entityPlayer, stack);
-			} else if (ConfigEntities.enableBabyGrowthBoost && isFoodItem(animal, stack) && !(animal instanceof EntityWolf wolf && wolf.isTamed() && wolf.getHealth() < wolf.getMaxHealth())) {
+			} else if (ConfigEntities.enableBabyGrowthBoost && isFoodItem(animal, stack) && !feedsOwnBabies(animal) && !(animal instanceof EntityWolf wolf && wolf.isTamed() && wolf.getHealth() < wolf.getMaxHealth())) {
 				feedBaby(animal, event.entityPlayer, stack);
 			}
 
@@ -1829,7 +1875,7 @@ public class ServerEventHandler {
 
 	private void feedBaby(EntityAnimal animal, EntityPlayer player, ItemStack stack) {
 		int currentAge = animal.getGrowingAge();
-		int age = (int) (-currentAge * 0.1F);
+		int age = (int) (-currentAge / 20 * 0.1F) * 20;
 		animal.setGrowingAge(currentAge + age);
 		player.swingItem();
 		MobSoundHandler.playEatSound(animal);
@@ -1845,6 +1891,13 @@ public class ServerEventHandler {
 		if (!player.capabilities.isCreativeMode)
 			if (--stack.stackSize <= 0)
 				player.inventory.setInventorySlotContents(player.inventory.currentItem, null);
+	}
+
+	/**
+	 * These already grow when they are clicked with food.
+	 */
+	private static boolean feedsOwnBabies(EntityAnimal animal) {
+		return animal instanceof EntityHorse || animal instanceof EntityAxolotl || animal instanceof EntityAbstractNautilus;
 	}
 
 	private boolean isFoodItem(EntityAnimal animal, ItemStack food) {

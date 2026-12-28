@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.blocks;
 
+import ganymedes01.etfuturum.EtFuturum;
 import ganymedes01.etfuturum.client.model.quad.FurnitureModels;
 import ganymedes01.etfuturum.client.model.quad.QuadModel;
 import ganymedes01.etfuturum.client.sound.ModSounds;
@@ -27,6 +28,7 @@ public class BlockScaffolding extends BlockQuadModel {
 	private static final double MAX_FALL_SPEED = 0.15D;
 	private static final float[][] STABLE_BOXES = {{0, 14, 0, 16, 16, 16}, {0, 0, 0, 2, 16, 2}, {14, 0, 0, 16, 16, 2}, {0, 0, 14, 2, 16, 16}, {14, 0, 14, 16, 16, 16}};
 	private static final float[][] BOTTOM_BOXES = {{0, 0, 0, 16, 2, 16}};
+	private static final float[][] UNSTABLE_BOXES = {{0, 14, 0, 16, 16, 16}, {0, 0, 0, 16, 2, 16}, {0, 2, 0, 2, 14, 2}, {14, 2, 0, 16, 14, 2}, {0, 2, 14, 2, 14, 16}, {14, 2, 14, 16, 14, 16}};
 
 	public BlockScaffolding() {
 		super(Material.circuits, "scaffolding", "scaffolding_top", "scaffolding_side", "scaffolding_bottom");
@@ -161,6 +163,17 @@ public class BlockScaffolding extends BlockQuadModel {
 	@Override
 	protected float[][] getBoxes(IBlockAccess world, int x, int y, int z) {
 		return FULL_CUBE;
+	}
+
+	/**
+	 * It is only easy to click on for someone who builds with it.
+	 */
+	@Override
+	public float[][] getOutlineBoxes(IBlockAccess world, int x, int y, int z) {
+		if (EtFuturum.proxy.isClientHolding(this)) {
+			return FULL_CUBE;
+		}
+		return (world.getBlockMetadata(x, y, z) & BOTTOM) != 0 ? UNSTABLE_BOXES : STABLE_BOXES;
 	}
 
 	@Override

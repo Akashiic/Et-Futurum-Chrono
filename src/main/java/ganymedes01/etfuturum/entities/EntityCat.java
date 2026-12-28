@@ -1,6 +1,7 @@
 package ganymedes01.etfuturum.entities;
 
 import ganymedes01.etfuturum.ModItems;
+import ganymedes01.etfuturum.compat.CompatBelowCore;
 import ganymedes01.etfuturum.core.handlers.MobSoundHandler;
 import ganymedes01.etfuturum.core.handlers.ParrotShoulderHandler;
 import ganymedes01.etfuturum.core.utils.helpers.BlockPos;
@@ -841,7 +842,8 @@ public class EntityCat extends EntityOcelot {
 			if (!worldObj.blockExists(x, y, z)) {
 				return;
 			}
-			while (y > 0 && !worldObj.getBlock(x, y - 1, z).getMaterial().blocksMovement()) {
+			int minY = CompatBelowCore.getMinY(worldObj);
+			while (y > minY && !worldObj.getBlock(x, y - 1, z).getMaterial().blocksMovement()) {
 				y--;
 			}
 			double offsetX = x + 0.5D - posX;
@@ -849,7 +851,7 @@ public class EntityCat extends EntityOcelot {
 			double offsetZ = z + 0.5D - posZ;
 			AxisAlignedBB target = boundingBox.getOffsetBoundingBox(offsetX, offsetY, offsetZ);
 			Block ground = worldObj.getBlock(x, y - 1, z);
-			if (y > 0 && ground != Blocks.cactus && worldObj.getCollidingBoundingBoxes(EntityCat.this, target).isEmpty() && !worldObj.isAnyLiquid(target)
+			if (y > minY && ground != Blocks.cactus && worldObj.getCollidingBoundingBoxes(EntityCat.this, target).isEmpty() && !worldObj.isAnyLiquid(target)
 					&& !worldObj.func_147470_e/*isBurning*/(target)) {
 				setPositionAndUpdate(x + 0.5D, y, z + 0.5D);
 			}

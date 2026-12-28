@@ -57,7 +57,7 @@ public class TridentEnchantment extends Enchantment {
 		if (this == ModEnchantments.riptide && isExclusiveToRiptide(other) || other == ModEnchantments.riptide && isExclusiveToRiptide(this)) {
 			return false;
 		}
-		return !(this == ModEnchantments.impaling && other instanceof EnchantmentDamage) && super.canApplyTogether(other);
+		return !(this == ModEnchantments.impaling && (other instanceof EnchantmentDamage || MaceEnchantment.changesDamage(other))) && super.canApplyTogether(other);
 	}
 
 	private static boolean isExclusiveToRiptide(Enchantment enchantment) {

@@ -72,6 +72,7 @@ public class EntityDrowned extends EntityZombie implements IRangedAttackMob, ITr
 	private static final int RIVER_SPAWN_CHANCE = 15;
 	private static final int OCEAN_SPAWN_CHANCE = 40;
 	private static final int OCEAN_SPAWN_DEPTH = 5;
+	private static final double NO_REINFORCEMENTS = -1;
 
 	private final SlowMotion slowMotion = new SlowMotion();
 	private boolean searchingForLand;
@@ -130,8 +131,10 @@ public class EntityDrowned extends EntityZombie implements IRangedAttackMob, ITr
 	protected void applyEntityAttributes() {
 		super.applyEntityAttributes();
 		getEntityAttribute(SharedMonsterAttributes.followRange).setBaseValue(35);
-		// The ones that EntityZombie calls for help are always normal zombies, so it never does, also with the bonus of leaders
-		getEntityAttribute(field_110186_bp).setBaseValue(-1);
+		if (!ConfigEntities.enableModernZombies) {
+			// The ones that EntityZombie calls for help are always normal zombies then, so it never does, also with the bonus of leaders
+			getEntityAttribute(field_110186_bp).setBaseValue(NO_REINFORCEMENTS);
+		}
 	}
 
 	@Override
@@ -274,11 +277,6 @@ public class EntityDrowned extends EntityZombie implements IRangedAttackMob, ITr
 	@Override
 	public boolean canBreatheUnderwater() {
 		return true;
-	}
-
-	@Override
-	public double getYOffset() {
-		return super.getYOffset() - (isChild() ? 0 : 0.6D);
 	}
 
 	@Override

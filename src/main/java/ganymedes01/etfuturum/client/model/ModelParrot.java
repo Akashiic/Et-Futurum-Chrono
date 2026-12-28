@@ -8,6 +8,7 @@ public class ModelParrot extends AnimatedModel<EntityParrot> {
 
 	private static final float WING_ANGLE = 0.0873F;
 	private static final float PI = (float) Math.PI;
+	private static final float SITTING_HEIGHT = 1.9F;
 
 	private final AnimatedPart head, body, tail, leftWing, rightWing, leftLeg, rightLeg;
 
@@ -85,12 +86,12 @@ public class ModelParrot extends AnimatedModel<EntityParrot> {
 	}
 
 	private void sit() {
-		moveUpperBody(0, 1);
+		moveUpperBody(0, SITTING_HEIGHT);
 		spreadWings(0);
 		tail.rotateAngleX += PI / 6;
 		for (AnimatedPart leg : new AnimatedPart[]{leftLeg, rightLeg}) {
-			leg.rotationPointY++;
-			leg.rotateAngleX++;
+			leg.rotationPointY += SITTING_HEIGHT;
+			leg.rotateAngleX += PI / 2;
 		}
 	}
 

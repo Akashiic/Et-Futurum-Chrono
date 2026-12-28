@@ -273,6 +273,14 @@ public class EntityZombieVillager extends EntityZombie {
 	}
 
 	/**
+	 * Babies have a higher voice than the other ones.
+	 */
+	@Override
+	protected float getSoundPitch() {
+		return (rand.nextFloat() - rand.nextFloat()) * 0.2F + (isChild() ? 2 : 1);
+	}
+
+	/**
 	 * MCP name: {@code playStepSound}
 	 */
 	@Override

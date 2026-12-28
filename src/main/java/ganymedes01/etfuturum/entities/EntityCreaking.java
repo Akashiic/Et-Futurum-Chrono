@@ -3,8 +3,11 @@ package ganymedes01.etfuturum.entities;
 import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.core.utils.helpers.BlockPos;
 import ganymedes01.etfuturum.entities.ai.EntityAIIdleWalk;
+import ganymedes01.etfuturum.entities.ai.EntityAIMeleeAttack;
 import ganymedes01.etfuturum.lib.Reference;
 import ganymedes01.etfuturum.tileentities.TileEntityCreakingHeart;
+import ganymedes01.etfuturum.vibration.VibrationEvent;
+import ganymedes01.etfuturum.vibration.VibrationManager;
 import net.minecraft.block.Block;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
@@ -186,6 +189,7 @@ public class EntityCreaking extends EntityMob {
 			if (canMove != couldMove) {
 				setState(FROZEN, !canMove);
 				playSound(getSound(canMove ? "unfreeze" : "freeze"), 1, 1);
+				VibrationManager.emit(VibrationEvent.ENTITY_ACTION, this);
 				if (!canMove) {
 					getNavigator().clearPathEntity();
 					motionX = motionY = motionZ = 0;
@@ -221,6 +225,7 @@ public class EntityCreaking extends EntityMob {
 				setState(ACTIVE, true);
 				setAttackTarget(player);
 				playSound(getSound("activate"), 1, 1);
+				VibrationManager.emit(VibrationEvent.ENTITY_ACTION, this);
 				return false;
 			}
 		}
@@ -228,6 +233,7 @@ public class EntityCreaking extends EntityMob {
 			setState(ACTIVE, false);
 			setAttackTarget(null);
 			playSound(getSound("deactivate"), 1, 1);
+			VibrationManager.emit(VibrationEvent.ENTITY_ACTION, this);
 		}
 		return true;
 	}
@@ -362,6 +368,7 @@ public class EntityCreaking extends EntityMob {
 		}
 		invulnerableTicks = INVULNERABLE_ANIMATION_TIME;
 		worldObj.setEntityState(this, INVULNERABLE_EVENT);
+		VibrationManager.emit(VibrationEvent.ENTITY_ACTION, this);
 		TileEntityCreakingHeart tile = getHeart();
 		if (tile != null) {
 			playSound(getHurtSound(), getSoundVolume(), getSoundPitch());
@@ -488,9 +495,7 @@ public class EntityCreaking extends EntityMob {
 		public void updateTask() {
 			EntityLivingBase target = getAttackTarget();
 			getLookHelper().setLookPositionWithEntity(target, 45, 90);
-			double reach = width * 2 * width * 2 + target.width;
-			double distance = getDistanceSq(target.posX, target.boundingBox.minY, target.posZ);
-			if (distance <= reach) {
+			if (EntityAIMeleeAttack.isInReach(EntityCreaking.this, target)) {
 				getNavigator().clearPathEntity();
 				if (ticksExisted >= attackDelay && canEntityBeSeen(target)) {
 					attackDelay = ticksExisted + ATTACK_INTERVAL;

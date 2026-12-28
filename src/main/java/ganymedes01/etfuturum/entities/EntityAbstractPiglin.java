@@ -198,11 +198,6 @@ public abstract class EntityAbstractPiglin extends EntityMob implements IHoglinH
 	}
 
 	@Override
-	public double getYOffset() {
-		return super.getYOffset() - (isChild() ? 0.1D : 0.5D);
-	}
-
-	@Override
 	public float getBlockPathWeight(int x, int y, int z) {
 		return 0;
 	}

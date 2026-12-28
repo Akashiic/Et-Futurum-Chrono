@@ -32,7 +32,7 @@ public class BlockWitherRose extends BaseFlower {
 
 	@Override
 	protected boolean canPlaceBlockOn(Block ground) {
-		return ground == Blocks.grass || ground == Blocks.dirt || ground == Blocks.farmland || ground == Blocks.soul_sand || ground == Blocks.netherrack;
+		return ground == Blocks.grass || ground == Blocks.dirt || ground == Blocks.mycelium || ground == Blocks.farmland || ground == Blocks.soul_sand || ground == Blocks.netherrack;
 	}
 
 	@Override

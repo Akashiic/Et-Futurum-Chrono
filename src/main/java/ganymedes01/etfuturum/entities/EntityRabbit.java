@@ -7,6 +7,8 @@ import ganymedes01.etfuturum.entities.ai.EntityAIMoveToBlock;
 import ganymedes01.etfuturum.entities.ai.EntityAITemptWith;
 import ganymedes01.etfuturum.entities.ai.ExtendedEntityMoveHelper;
 import ganymedes01.etfuturum.lib.Reference;
+import ganymedes01.etfuturum.vibration.VibrationEvent;
+import ganymedes01.etfuturum.vibration.VibrationManager;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockCarrot;
 import net.minecraft.block.material.Material;
@@ -609,7 +611,8 @@ public class EntityRabbit extends EntityAnimal {
 				worldObj.func_147480_a/*breakBlock*/(x, y, z, true);
 			} else {
 				worldObj.setBlockMetadataWithNotify(x, y, z, age - 1, 2);
-				worldObj.playAuxSFX(2001, x, y, z, Block.getIdFromBlock(block) + (age << 12));
+				VibrationManager.runMuted(() -> worldObj.playAuxSFX(2001, x, y, z, Block.getIdFromBlock(block) + (age << 12)));
+				VibrationManager.emit(worldObj, VibrationEvent.BLOCK_CHANGE, x, y, z, EntityRabbit.this, null);
 			}
 			carrotTicks = CARROT_DELAY;
 		}
