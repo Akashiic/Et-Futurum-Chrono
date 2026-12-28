@@ -10,6 +10,8 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.IIcon;
+import net.minecraft.util.MovingObjectPosition;
+import net.minecraft.util.Vec3;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 
@@ -41,6 +43,14 @@ public class BlockLight extends BlockBarrier implements ISubBlocksBlock {
 			int hitBoxUpperBounds = stack != null && stack.getItem() == Item.getItemFromBlock(this) ? 1 : 0;
 			this.setBlockBounds(0.0F, 0.0F, 0.0F, hitBoxUpperBounds, hitBoxUpperBounds, hitBoxUpperBounds);
 		}
+	}
+
+	/**
+	 * Only a player who holds it can touch it, nothing on the server.
+	 */
+	@Override
+	public MovingObjectPosition collisionRayTrace(World world, int x, int y, int z, Vec3 start, Vec3 end) {
+		return world.isRemote ? super.collisionRayTrace(world, x, y, z, start, end) : null;
 	}
 
 	@Override

@@ -945,6 +945,21 @@ public class ServerEventHandler {
 		}
 	}
 
+	/**
+	 * What was replaced is already gone when the blocks themselves are told that they were placed.
+	 */
+	@SubscribeEvent
+	public void onPlaceBlockInWater(BlockEvent.PlaceEvent event) {
+		if (event.world.isRemote || event.blockSnapshot == null || event.blockSnapshot.getReplacedBlock().getMaterial() != Material.water) {
+			return;
+		}
+		if (event.placedBlock == ModBlocks.CONCRETE_POWDER.get() && ModBlocks.CONCRETE.isEnabled()) {
+			event.world.setBlock(event.x, event.y, event.z, ModBlocks.CONCRETE.get(), event.world.getBlockMetadata(event.x, event.y, event.z), 3);
+		} else if (event.placedBlock == ModBlocks.LIGHT.get()) {
+			CompatWater.removeWater(event.world, event.x, event.y, event.z);
+		}
+	}
+
 	@SubscribeEvent
 	public void onPlayerInteractNonVanilla(PlayerInteractEvent event) {
 		if (event.action == Action.RIGHT_CLICK_AIR) {

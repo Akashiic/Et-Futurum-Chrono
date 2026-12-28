@@ -262,6 +262,16 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("blockuse.MixinBlockNote");
 			mixins.add("blockuse.MixinBlockTNT");
 			mixins.add("blockuse.MixinFireItems");
+			if (ConfigBlocksItems.enableNewBoats && ConfigBlocksItems.replaceOldBoats) {
+				mixins.add("blockuse.MixinItemBoat");
+			}
+		}
+
+		if (ConfigFunctions.enableModernPickBlock) {
+			mixins.add("pickblock.MixinBlock");
+			if (side == MixinEnvironment.Side.CLIENT) {
+				mixins.add("pickblock.client.MixinForgeHooks");
+			}
 		}
 
 		if (ConfigFunctions.enableModernItemFrames) {
