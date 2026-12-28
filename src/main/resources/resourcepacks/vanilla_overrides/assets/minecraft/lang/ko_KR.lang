@@ -1138,5 +1138,5 @@ stat.leaveGame=종료 횟수
 stat.playOneMinute=플레이 시간
 stat.diveOneCm=물속을 걸어간 거리
 
-options.invertMouse=마우스 반전
+options.invertMouse=마우스 Y 반전
 options.showCape=망토

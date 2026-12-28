@@ -1125,5 +1125,5 @@ stat.leaveGame=Spil afsluttet
 stat.playOneMinute=Spilletid
 stat.diveOneCm=Afstand gået under vand
 
-options.invertMouse=Spejlvend mus
+options.invertMouse=Inverter musens Y-akse
 options.showCape=Kappe

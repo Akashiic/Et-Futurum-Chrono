@@ -1138,5 +1138,5 @@ stat.leaveGame=ゲームを終了した回数
 stat.playOneMinute=プレイした時間
 stat.diveOneCm=水中を歩いた距離
 
-options.invertMouse=マウス操作の反転
+options.invertMouse=縦方向のマウス操作の反転
 options.showCape=マント

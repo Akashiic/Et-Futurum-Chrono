@@ -1132,4 +1132,4 @@ stat.leaveGame=Parties quittées
 stat.playOneMinute=Temps de jeu
 stat.diveOneCm=Distance parcourue sous l'eau
 
-options.invertMouse=Inverser la souris
+options.invertMouse=Inverser l'axe Y

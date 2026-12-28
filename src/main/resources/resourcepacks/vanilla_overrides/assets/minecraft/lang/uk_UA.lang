@@ -1138,5 +1138,5 @@ stat.leaveGame=Виходів із гри
 stat.playOneMinute=Часу зіграно
 stat.diveOneCm=Відстань ходьби під водою
 
-options.invertMouse=Інвертувати мишу
+options.invertMouse=Інвертувати Y миші
 options.showCape=Плащ

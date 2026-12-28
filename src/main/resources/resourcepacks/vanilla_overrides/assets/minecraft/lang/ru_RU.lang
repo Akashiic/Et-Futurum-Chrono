@@ -1148,5 +1148,5 @@ stat.leaveGame=Выходов из игры
 stat.playOneMinute=Проведено в игре
 stat.diveOneCm=Преодолено пешком под водой
 
-options.invertMouse=Инверсия мыши
+options.invertMouse=Инверсия оси мыши Y
 options.showCape=Плащ
