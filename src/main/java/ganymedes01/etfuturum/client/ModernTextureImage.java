@@ -302,17 +302,6 @@ final class ModernTextureImage {
 	}
 
 	/**
-	 * The patterns of banners were white on black, and now they are transparent and have the shades of the cloth.
-	 */
-	static void toOldBannerMask(BufferedImage image) {
-		for (int y = 0; y < image.getHeight(); y++) {
-			for (int x = 0; x < image.getWidth(); x++) {
-				image.setRGB(x, y, 0xFF000000 | (image.getRGB(x, y) >>> 24) * 0x10101);
-			}
-		}
-	}
-
-	/**
 	 * Copies a part of an image upside down, and also mirrored if asked.
 	 */
 	private static void copyFlipped(BufferedImage from, int fromX, int fromY, BufferedImage to, int toX, int toY, int width, int height, boolean mirror,

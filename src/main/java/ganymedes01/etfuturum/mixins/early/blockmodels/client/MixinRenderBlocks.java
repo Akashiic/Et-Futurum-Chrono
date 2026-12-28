@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.mixins.early.blockmodels.client;
 
+import ganymedes01.etfuturum.client.renderer.block.ModernBeds;
 import ganymedes01.etfuturum.client.renderer.block.ModernModelRenderer;
 import ganymedes01.etfuturum.compat.ModsList;
 import net.minecraft.block.Block;
@@ -55,6 +56,13 @@ public class MixinRenderBlocks {
 	@Inject(method = "renderBlockMinecartTrack", at = @At("HEAD"), cancellable = true)
 	private void renderModernRail(BlockRailBase block, int x, int y, int z, CallbackInfoReturnable<Boolean> cir) {
 		if (ModernModelRenderer.renderRail((RenderBlocks) (Object) this, block, x, y, z)) {
+			cir.setReturnValue(true);
+		}
+	}
+
+	@Inject(method = "renderBlockBed", at = @At("HEAD"), cancellable = true)
+	private void renderModernBed(Block block, int x, int y, int z, CallbackInfoReturnable<Boolean> cir) {
+		if (ModernBeds.renderInWorld((RenderBlocks) (Object) this, block, x, y, z)) {
 			cir.setReturnValue(true);
 		}
 	}

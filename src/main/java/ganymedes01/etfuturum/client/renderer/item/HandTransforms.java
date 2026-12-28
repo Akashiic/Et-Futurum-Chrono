@@ -47,6 +47,13 @@ public final class HandTransforms {
 	 */
 	static void moveBlockToHand() {
 		GL11.glTranslatef(0.5F, 0.5F, 0.5F);
+		moveCenteredBlockToHand();
+	}
+
+	/**
+	 * The same for blocks that are drawn around the origin.
+	 */
+	static void moveCenteredBlockToHand() {
 		GL11.glScalef(-1 / 0.375F, -1 / 0.375F, 1 / 0.375F);
 		GL11.glRotatef(-45, 0, 1, 0);
 		GL11.glRotatef(-20, 1, 0, 0);
@@ -134,6 +141,22 @@ public final class HandTransforms {
 	}
 
 	/**
+	 * Starts to draw a model in a slot, for a renderer that does not ask Forge to turn it.
+	 */
+	public static void startSlot(float rotationX, float rotationY, float rotationZ, float x, float y, float z, float scale) {
+		moveToSlot();
+		display(rotationX, rotationY, rotationZ, x, y, z, scale);
+		GL11.glEnable(GL11.GL_LIGHTING);
+		GL11.glEnable(GL11.GL_DEPTH_TEST);
+		GL11.glEnable(GL11.GL_ALPHA_TEST);
+	}
+
+	public static void endSlot() {
+		GL11.glDisable(GL11.GL_ALPHA_TEST);
+		GL11.glDisable(GL11.GL_LIGHTING);
+	}
+
+	/**
 	 * Undoes what ForgeHooksClient.renderEntityItem does. The rotation and the height of the item are left to it.
 	 *
 	 * @param minY the lowest part of the model after its transform, which floats one pixel above the ground
@@ -151,6 +174,19 @@ public final class HandTransforms {
 		GL11.glTranslatef(0, 0.09F, 0);
 		GL11.glScalef(0.5F, 0.5F, 0.5F);
 		//Frames look the other way in newer versions
+		GL11.glRotatef(180, 0, 1, 0);
+	}
+
+	/**
+	 * Undoes what RenderItem does to a block in a frame.
+	 */
+	static void moveBlockToFrame(float scale) {
+		GL11.glScalef(1 / scale, 1 / scale, 1 / scale);
+		GL11.glRotatef(90, 0, 1, 0);
+		GL11.glTranslatef(0, -0.05F, 0);
+		GL11.glScalef(0.8F, 0.8F, 0.8F);
+		GL11.glTranslatef(0, 0.09F, 0);
+		GL11.glScalef(0.5F, 0.5F, 0.5F);
 		GL11.glRotatef(180, 0, 1, 0);
 	}
 

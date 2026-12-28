@@ -88,7 +88,7 @@ public class TileEntityCopperChestRenderer extends TileEntitySpecialRenderer imp
 		if (type == ItemRenderType.ENTITY || type == ItemRenderType.INVENTORY) {
 			GL11.glTranslatef(-0.5F, -0.5F, -0.5F);
 		}
-		int facing = SOUTH;
+		int facing = type == ItemRenderType.INVENTORY ? EAST : SOUTH;
 		if (type == ItemRenderType.EQUIPPED || type == ItemRenderType.EQUIPPED_FIRST_PERSON) {
 			facing = type == ItemRenderType.EQUIPPED_FIRST_PERSON && ConfigFunctions.enableModernFirstPersonHand ? WEST : EAST;
 		}
