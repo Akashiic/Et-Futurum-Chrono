@@ -11,6 +11,8 @@ import ganymedes01.etfuturum.blocks.BlockStrippedNewWood;
 import ganymedes01.etfuturum.blocks.BlockStrippedOldLog;
 import ganymedes01.etfuturum.blocks.BlockStrippedOldWood;
 import ganymedes01.etfuturum.core.utils.helpers.BlockPos;
+import ganymedes01.etfuturum.entities.ai.EntityAIFollowAdult;
+import ganymedes01.etfuturum.entities.ai.EntityAIIdleWalk;
 import ganymedes01.etfuturum.entities.ai.EntityAILongJump;
 import ganymedes01.etfuturum.entities.ai.EntityAITemptWith;
 import ganymedes01.etfuturum.entities.ai.PowderSnowAvoidingPathNavigator;
@@ -23,12 +25,9 @@ import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.IEntityLivingData;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.EntityAIBase;
-import net.minecraft.entity.ai.EntityAIFollowParent;
-import net.minecraft.entity.ai.EntityAILookIdle;
 import net.minecraft.entity.ai.EntityAIMate;
 import net.minecraft.entity.ai.EntityAIPanic;
 import net.minecraft.entity.ai.EntityAISwimming;
-import net.minecraft.entity.ai.EntityAIWander;
 import net.minecraft.entity.ai.EntityAIWatchClosest;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.passive.EntityAnimal;
@@ -90,10 +89,9 @@ public class EntityGoat extends EntityAnimal implements EntityAILongJump.Jumper 
 		tasks.addTask(3, new EntityAITemptWith(this, 1.25D, this::isBreedingItem));
 		tasks.addTask(4, new RamTask());
 		tasks.addTask(5, new EntityAILongJump<>(this, 600, 1200, 5, 5));
-		tasks.addTask(6, new EntityAIFollowParent(this, 1.25D));
-		tasks.addTask(7, new EntityAIWander(this, 1));
-		tasks.addTask(8, new EntityAIWatchClosest(this, EntityPlayer.class, 6));
-		tasks.addTask(9, new EntityAILookIdle(this));
+		tasks.addTask(6, new EntityAIFollowAdult(this, 1.25D));
+		tasks.addTask(7, new EntityAIIdleWalk(this, 1, 2, 2, 1, EntityPlayer.class, 6));
+		tasks.addTask(8, new EntityAIWatchClosest(this, EntityPlayer.class, 6, 0.045F));
 	}
 
 	@Override
@@ -385,7 +383,6 @@ public class EntityGoat extends EntityAnimal implements EntityAILongJump.Jumper 
 	 */
 	private class RamTask extends EntityAIBase {
 
-		private static final int SEARCH_CHANCE = 20;
 		private static final double RANGE = 16;
 		private static final int MIN_DISTANCE = 4;
 		private static final int MAX_DISTANCE = 7;
@@ -412,12 +409,12 @@ public class EntityGoat extends EntityAnimal implements EntityAILongJump.Jumper 
 
 		@Override
 		public boolean shouldExecute() {
-			if (ramCooldown > 0 || rand.nextInt(SEARCH_CHANCE) != 0 || !onGround || isInWater() || isRiding() || getLeashed()) {
+			if (ramCooldown > 0 || !onGround || isInWater() || isRiding() || getLeashed()) {
 				return false;
 			}
 			target = findTarget();
 			if (target == null || !chooseStart()) {
-				ramCooldown = target == null ? 0 : getFailCooldown();
+				ramCooldown = getFailCooldown();
 				return false;
 			}
 			return true;
@@ -555,7 +552,6 @@ public class EntityGoat extends EntityAnimal implements EntityAILongJump.Jumper 
 					ticks = 0;
 					getNavigator().clearPathEntity();
 					setMobFlag(FLAG_LOWERING_HEAD, true);
-					playSound(getSound("prepare_ram"), 1, 1);
 				} else if (getDistanceSq(start.getX() + 0.5D, start.getY(), start.getZ() + 0.5D) < 2) {
 					//The navigator already stops next to its goal
 					getNavigator().clearPathEntity();
@@ -579,6 +575,7 @@ public class EntityGoat extends EntityAnimal implements EntityAILongJump.Jumper 
 
 		private void startRamming() {
 			phase = RamPhase.RAM;
+			playSound(getSound("prepare_ram"), 1, 1);
 			ticks = 0;
 			stuckTicks = 0;
 			endX = targetBlock.getX() + 0.5D + 0.5D * Integer.signum(targetBlock.getX() - start.getX());

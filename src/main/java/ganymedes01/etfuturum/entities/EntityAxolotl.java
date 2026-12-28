@@ -6,6 +6,8 @@ import ganymedes01.etfuturum.core.utils.helpers.BlockPos;
 import ganymedes01.etfuturum.entities.ai.AquaticMovement;
 import ganymedes01.etfuturum.entities.ai.AquaticPathNavigator;
 import ganymedes01.etfuturum.entities.ai.EntityAIBreed;
+import ganymedes01.etfuturum.entities.ai.EntityAIFollowAdult;
+import ganymedes01.etfuturum.entities.ai.EntityAIIdleWalk;
 import ganymedes01.etfuturum.entities.ai.EntityAIMeleeAttack;
 import ganymedes01.etfuturum.entities.ai.EntityAIMoveToBlock;
 import ganymedes01.etfuturum.entities.ai.EntityAISwim;
@@ -26,8 +28,6 @@ import net.minecraft.entity.EnumCreatureType;
 import net.minecraft.entity.IEntityLivingData;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.EntityAIBase;
-import net.minecraft.entity.ai.EntityAIFollowParent;
-import net.minecraft.entity.ai.EntityAIWander;
 import net.minecraft.entity.ai.EntityAIWatchClosest;
 import net.minecraft.entity.passive.EntityAnimal;
 import net.minecraft.entity.passive.EntitySquid;
@@ -104,21 +104,16 @@ public class EntityAxolotl extends EntityAnimal implements IBucketable {
 		tasks.addTask(1, new EntityAIBreed(this, BREED_SPEED, mate -> spawnChild((EntityAxolotl) mate)));
 		tasks.addTask(2, new FightTask());
 		tasks.addTask(3, new EntityAITemptWith(this, SWIM_SPEED, this::isBreedingItem));
-		tasks.addTask(3, new EntityAIFollowParent(this, CHASE_SPEED));
+		tasks.addTask(3, new EntityAIFollowAdult(this, CHASE_SPEED));
 		tasks.addTask(4, new FindWaterTask());
-		tasks.addTask(5, new EntityAISwim(this, SWIM_SPEED) {
-			@Override
-			public boolean shouldExecute() {
-				return rand.nextInt(10) == 0 && super.shouldExecute();
-			}
-		});
-		tasks.addTask(5, new EntityAIWander(this, LAND_SPEED) {
+		tasks.addTask(5, new EntityAISwim(this, SWIM_SPEED));
+		tasks.addTask(5, new EntityAIIdleWalk(this, LAND_SPEED, 1, 0, 0, EntityPlayer.class, 0) {
 			@Override
 			public boolean shouldExecute() {
 				return !isInWater() && super.shouldExecute();
 			}
 		});
-		tasks.addTask(6, new EntityAIWatchClosest(this, EntityPlayer.class, 6));
+		tasks.addTask(6, new EntityAIWatchClosest(this, EntityPlayer.class, 6, 0.045F));
 		targetTasks.addTask(0, new HuntTask());
 	}
 
@@ -672,8 +667,12 @@ public class EntityAxolotl extends EntityAnimal implements IBucketable {
 			if (isInWater()) {
 				return false;
 			}
-			runDelay = Math.min(runDelay, INTERVAL / 3);
 			return super.shouldExecute();
+		}
+
+		@Override
+		protected int getSearchDelay() {
+			return INTERVAL;
 		}
 
 		@Override

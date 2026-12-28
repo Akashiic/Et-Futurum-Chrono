@@ -662,7 +662,7 @@ public class EntityShulker extends EntityGolem implements IMob {
 	private class WatchPlayer extends EntityAIWatchClosest {
 
 		private WatchPlayer() {
-			super(EntityShulker.this, EntityPlayer.class, 8, 0.03F);
+			super(EntityShulker.this, EntityPlayer.class, 8);
 		}
 
 		@Override

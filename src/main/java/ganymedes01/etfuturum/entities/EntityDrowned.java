@@ -564,9 +564,8 @@ public class EntityDrowned extends EntityZombie implements IRangedAttackMob, ITr
 
 		@Override
 		public boolean shouldExecute() {
-			// The shore is out of its reach from further down. Counts three at a time because this is only asked in every third tick.
-			runDelay = Math.max(runDelay - 3, 0);
-			return runDelay == 0 && !worldObj.isDaytime() && isInWater() && boundingBox.minY >= getSeaLevel(worldObj) - 2 && super.shouldExecute();
+			// The shore is out of its reach from further down
+			return !worldObj.isDaytime() && isInWater() && boundingBox.minY >= getSeaLevel(worldObj) - 2 && super.shouldExecute();
 		}
 
 		@Override

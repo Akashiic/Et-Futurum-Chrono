@@ -572,9 +572,6 @@ public class EntityRabbit extends EntityAnimal {
 				}
 				canRaid = false;
 				wantsToRaid = carrotTicks <= 0;
-			} else {
-				// This is only called every third tick
-				runDelay = Math.max(1, runDelay - 2);
 			}
 			return super.shouldExecute();
 		}
@@ -598,7 +595,7 @@ public class EntityRabbit extends EntityAnimal {
 					eatCarrot(destinationBlock.getX(), destinationBlock.getY() + 1, destinationBlock.getZ());
 				}
 				canRaid = false;
-				runDelay = 10;
+				runDelay = 20;
 			}
 		}
 

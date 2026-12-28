@@ -199,6 +199,11 @@ public class EntityTurtle extends EntityAnimal {
 	}
 
 	@Override
+	public boolean interact(EntityPlayer player) {
+		return (player.getHeldItem() == null || !hasEgg() || isChild() || !isBreedingItem(player.getHeldItem())) && super.interact(player);
+	}
+
+	@Override
 	public boolean canMateWith(EntityAnimal other) {
 		return super.canMateWith(other) && !hasEgg() && !((EntityTurtle) other).hasEgg();
 	}
@@ -405,8 +410,6 @@ public class EntityTurtle extends EntityAnimal {
 		@Override
 		public void resetTask() {
 			setLayingEgg(false);
-			// The task that looks for a place is only asked every few ticks
-			runDelay /= 3;
 		}
 
 		@Override
@@ -431,6 +434,7 @@ public class EntityTurtle extends EntityAnimal {
 			VibrationManager.emit(worldObj, VibrationEvent.BLOCK_PLACE, x + 0.5D, y + 0.5D, z + 0.5D, null, ModBlocks.TURTLE_EGG.get());
 			setHasEgg(false);
 			setLayingEgg(false);
+			func_146082_f/*setInLove*/(null);
 		}
 
 		@Override
@@ -450,7 +454,6 @@ public class EntityTurtle extends EntityAnimal {
 			if (isInWater() || !isChild() && (goingHome || hasEgg())) {
 				return false;
 			}
-			runDelay = Math.min(runDelay, 100);
 			return super.shouldExecute();
 		}
 
