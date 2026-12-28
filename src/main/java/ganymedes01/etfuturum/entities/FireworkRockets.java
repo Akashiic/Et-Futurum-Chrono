@@ -31,7 +31,7 @@ public final class FireworkRockets {
 	 * @return The first entity in its way in this tick, or null
 	 */
 	public static Entity findEntity(EntityFireworkRocket rocket, Predicate<Entity> canHit) {
-		List<Entity> targets = Utils.getEntitiesInPath(rocket, ProjectileMotion.getMargin(rocket, MAX_HIT_MARGIN), canHit);
+		List<Entity> targets = Utils.getEntitiesInPath(rocket, ProjectileMotion.getMargin(rocket, MAX_HIT_MARGIN), true, canHit);
 		return targets.isEmpty() ? null : targets.get(0);
 	}
 
