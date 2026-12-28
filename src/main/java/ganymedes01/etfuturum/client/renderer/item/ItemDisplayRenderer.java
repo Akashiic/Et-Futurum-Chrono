@@ -1,8 +1,11 @@
 package ganymedes01.etfuturum.client.renderer.item;
 
+import ganymedes01.etfuturum.client.hand.HandMirror;
 import ganymedes01.etfuturum.client.offhand.OffhandRenderer;
+import ganymedes01.etfuturum.compat.CompatFutura3D;
 import net.minecraft.client.renderer.entity.RenderItem;
 import net.minecraft.entity.item.EntityItem;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.client.IItemRenderer;
 import org.lwjgl.opengl.GL11;
@@ -99,7 +102,14 @@ public abstract class ItemDisplayRenderer implements IItemRenderer {
 			}
 			case EQUIPPED -> {
 				moveToHand();
+				boolean isLeft = !HandMirror.isMirrored() && data[1] instanceof EntityPlayer player && CompatFutura3D.isInUnmirroredLeftHand(player, stack);
+				if (isLeft) {
+					HandMirror.mirror();
+				}
 				render(getThirdPerson(stack, data), stack);
+				if (isLeft) {
+					HandMirror.setMirrored(false);
+				}
 			}
 			default -> {
 				if (RenderItem.renderInFrame) {

@@ -52,6 +52,7 @@ public enum ModsList {
 	CHISEL("chisel"),
 	DASHBOARD("dashboard"),
 	DYNAMIC_SURROUNDINGS("dsurround"),
+	FUTURA_3D("futura3d"),
 
 	NOTFINE("notfine"),
 	NOT_ENOUGH_IDS("neid"),
