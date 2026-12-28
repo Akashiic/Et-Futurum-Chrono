@@ -262,6 +262,30 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("zombies.MixinEntityZombie");
 		}
 
+		if (ConfigEntities.enableModernCreepers) {
+			mixins.add("creepers.MixinEntityCreeper");
+		}
+
+		if (ConfigEntities.enableModernSpiders) {
+			mixins.add("spiders.MixinEntitySpider");
+		}
+
+		if (ConfigEntities.enableModernSilverfish) {
+			mixins.add("silverfish.MixinEntitySilverfish");
+		}
+
+		if (ConfigEntities.enableModernWitches) {
+			mixins.add("witches.MixinEntityWitch");
+		}
+
+		if (ConfigEntities.enableModernIronGolems) {
+			mixins.add("irongolems.MixinEntityIronGolem");
+		}
+
+		if (ConfigEntities.enableWaterAvoidingMobs) {
+			mixins.add("wandering.MixinEntityAIWander");
+		}
+
 		if (ConfigEntities.enableModernSkeletonAI) {
 			mixins.add("skeletons.MixinEntitySkeleton");
 		}
@@ -282,6 +306,10 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 
 		if (ConfigEntities.enableModernBlazes) {
 			mixins.add("blazes.MixinEntityBlaze");
+		}
+
+		if (ConfigEntities.enableModernSlimes || ConfigEntities.enableModernMagmaCubes) {
+			mixins.add("slimes.MixinEntitySlime");
 		}
 
 		if (ConfigEntities.enableModernMagmaCubes) {

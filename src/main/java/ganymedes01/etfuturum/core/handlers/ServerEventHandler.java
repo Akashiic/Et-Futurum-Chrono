@@ -2198,7 +2198,7 @@ public class ServerEventHandler {
 	}
 
 	@SubscribeEvent
-	public void onExplosion(ExplosionEvent kaboom) {
+	public void onExplosion(ExplosionEvent.Detonate kaboom) {
 		if (ConfigBlocksItems.enableLingeringPotions && !kaboom.world.isRemote && kaboom.explosion.exploder instanceof EntityCreeper creeper) {
 			Collection<PotionEffect> collection = creeper.getActivePotionEffects();
 			if (!collection.isEmpty()) {
@@ -2208,7 +2208,7 @@ public class ServerEventHandler {
 
 				for (PotionEffect potioneffect : collection) {
 					NBTTagCompound compound2 = new NBTTagCompound();
-					potioneffect.writeCustomPotionEffectToNBT(compound2);
+					new PotionEffect(potioneffect.getPotionID(), Math.max(1, potioneffect.getDuration() / 4), potioneffect.getAmplifier(), potioneffect.getIsAmbient()).writeCustomPotionEffectToNBT(compound2);
 					potionList.appendTag(compound2);
 				}
 
@@ -2218,12 +2218,7 @@ public class ServerEventHandler {
 				EntityLingeringEffect entityareaeffectcloud = new EntityLingeringEffect(kaboom.world, potion, creeper);
 				entityareaeffectcloud.setPosition(creeper.posX, creeper.posY, creeper.posZ);
 				entityareaeffectcloud.setColorOverride(PotionHelper.calcPotionLiquidColor(collection));
-//              entityareaeffectcloud.setRadius(2.5F);
-//              entityareaeffectcloud.setRadiusOnUse(-0.5F);
-//              entityareaeffectcloud.setWaitTime(10);
-//              entityareaeffectcloud.setDuration(entityareaeffectcloud.getDuration() / 2);
-//              entityareaeffectcloud.setRadiusPerTick(-entityareaeffectcloud.getRadius() / (float)entityareaeffectcloud.getDuration());
-
+				entityareaeffectcloud.setSize(2.5F, 300);
 				kaboom.world.spawnEntityInWorld(entityareaeffectcloud);
 			}
 		}

@@ -6,7 +6,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import ganymedes01.etfuturum.entities.ModernMobs;
 import ganymedes01.etfuturum.entities.ai.EntityAIBreakCustomDoor;
 import ganymedes01.etfuturum.entities.ai.ZombieTasks;
-import ganymedes01.etfuturum.world.LocalDifficulty;
+import ganymedes01.etfuturum.world.RegionalDifficulty;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.IEntityLivingData;
 import net.minecraft.entity.SharedMonsterAttributes;
@@ -19,6 +19,7 @@ import net.minecraft.item.Item;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.EnumDifficulty;
@@ -35,6 +36,8 @@ public abstract class MixinEntityZombie extends EntityMob {
 
 	@Unique
 	private static final double etfuturum$FOLLOW_RANGE = 35;
+	@Unique
+	private static final double etfuturum$OLD_FOLLOW_RANGE = 40;
 	@Unique
 	private static final double etfuturum$REINFORCEMENT_DISTANCE = 7;
 
@@ -61,6 +64,13 @@ public abstract class MixinEntityZombie extends EntityMob {
 	private void changeAttributes(CallbackInfo ci) {
 		if (etfuturum$isModern()) {
 			getEntityAttribute(SharedMonsterAttributes.followRange).setBaseValue(etfuturum$FOLLOW_RANGE);
+		}
+	}
+
+	@Inject(method = "readEntityFromNBT", at = @At("RETURN"))
+	private void updateAttributes(NBTTagCompound nbt, CallbackInfo ci) {
+		if (etfuturum$isModern()) {
+			ModernMobs.updateSavedAttribute(this, SharedMonsterAttributes.followRange, etfuturum$OLD_FOLLOW_RANGE, etfuturum$FOLLOW_RANGE);
 		}
 	}
 
@@ -129,7 +139,7 @@ public abstract class MixinEntityZombie extends EntityMob {
 		}
 		boolean hurt = super.attackEntityAsMob(target);
 		if (hurt && getHeldItem() == null && isBurning()) {
-			float difficulty = LocalDifficulty.getEffective(worldObj, MathHelper.floor_double(posX), MathHelper.floor_double(posY), MathHelper.floor_double(posZ));
+			float difficulty = RegionalDifficulty.get(worldObj, MathHelper.floor_double(posX), MathHelper.floor_double(posZ));
 			if (rand.nextFloat() < difficulty * 0.3F) {
 				target.setFire(2 * (int) difficulty);
 			}
