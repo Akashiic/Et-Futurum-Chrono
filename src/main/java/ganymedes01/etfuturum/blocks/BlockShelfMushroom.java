@@ -7,6 +7,7 @@ import ganymedes01.etfuturum.client.model.quad.PlantModels;
 import ganymedes01.etfuturum.client.model.quad.QuadModel;
 import ganymedes01.etfuturum.client.sound.ModSounds;
 import ganymedes01.etfuturum.core.utils.HorizontalFacing;
+import ganymedes01.etfuturum.core.utils.LandingSpeeds;
 import ganymedes01.etfuturum.core.utils.Utils;
 import ganymedes01.etfuturum.lib.Reference;
 import ganymedes01.etfuturum.lib.RenderIDs;
@@ -23,11 +24,8 @@ import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
 
-import java.util.Collections;
 import java.util.List;
-import java.util.Map;
 import java.util.Random;
-import java.util.WeakHashMap;
 
 /**
  * Grows on the side of a block and makes entities bounce. The metadata is the direction it grows to, plus 4 if it is fully grown.
@@ -42,8 +40,8 @@ public class BlockShelfMushroom extends Block implements IQuadModelBlock, IGrowa
 	/** The boxes for the direction north: the cap and the stem of the small one, then of the big one. */
 	private static final float[][][] BOXES = {{{3, 9, 9, 13, 11, 16}, {5, 8, 12, 11, 9, 16}}, {{1, 8, 6, 15, 11, 16}, {4, 6, 10, 12, 8, 16}}};
 
-	/** The speed of entities that have just landed. Used by both the client and the server thread. */
-	private static final Map<Entity, Double> LANDED = Collections.synchronizedMap(new WeakHashMap<>());
+	/** The speed of entities that have just landed. */
+	private static final LandingSpeeds LANDED = new LandingSpeeds();
 
 	@SideOnly(Side.CLIENT)
 	private IIcon[] stages;

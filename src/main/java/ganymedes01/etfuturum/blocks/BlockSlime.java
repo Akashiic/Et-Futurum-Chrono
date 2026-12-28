@@ -1,19 +1,17 @@
 package ganymedes01.etfuturum.blocks;
 
 import ganymedes01.etfuturum.client.sound.ModSounds;
+import ganymedes01.etfuturum.core.utils.LandingSpeeds;
 import ganymedes01.etfuturum.lib.RenderIDs;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.Entity;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.world.World;
 
-import java.util.Map;
-import java.util.WeakHashMap;
 
 public class BlockSlime extends BaseBlock {
 
-	private static final Map<Entity, Double> SLIME_BOUNCE_CACHE = new WeakHashMap<>();
-	private long lastBounceTick;
+	private static final LandingSpeeds LANDED = new LandingSpeeds();
 
 	public BlockSlime() {
 		super(Material.clay);
@@ -33,8 +31,7 @@ public class BlockSlime extends BaseBlock {
 		if (!entity.isSneaking()) {
 			entity.fallDistance = 0;
 			if (entity.motionY < 0.1) {
-				SLIME_BOUNCE_CACHE.put(entity, -entity.motionY);
-				lastBounceTick = world.getTotalWorldTime();
+				LANDED.put(entity, -entity.motionY);
 			}
 		}
 		super.onFallenUpon(world, x, y, z, entity, fallDistance);
@@ -42,13 +39,9 @@ public class BlockSlime extends BaseBlock {
 
 	@Override
 	public void onEntityCollidedWithBlock(World world, int x, int y, int z, Entity entity) {
-		if (lastBounceTick == world.getTotalWorldTime()) {
-			Double bounce = SLIME_BOUNCE_CACHE.remove(entity);
-			if (bounce != null) {
-				entity.motionY = bounce;
-			}
-		} else {
-			SLIME_BOUNCE_CACHE.clear();
+		Double bounce = LANDED.remove(entity);
+		if (bounce != null) {
+			entity.motionY = bounce;
 		}
 		double d = 0.4 + Math.abs(entity.motionY) * 0.2;
 		entity.motionX *= d;
