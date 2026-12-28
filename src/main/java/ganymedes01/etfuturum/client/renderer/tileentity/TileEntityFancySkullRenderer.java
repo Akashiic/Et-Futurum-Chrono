@@ -3,6 +3,8 @@ package ganymedes01.etfuturum.client.renderer.tileentity;
 import com.mojang.authlib.GameProfile;
 import com.mojang.authlib.minecraft.MinecraftProfileTexture;
 import com.mojang.authlib.minecraft.MinecraftProfileTexture.Type;
+import ganymedes01.etfuturum.client.skins.DefaultSkins;
+import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
 import ganymedes01.etfuturum.client.OpenGLHelper;
 import ganymedes01.etfuturum.client.model.ModelHead;
 import ganymedes01.etfuturum.core.utils.Utils;
@@ -54,6 +56,8 @@ public class TileEntityFancySkullRenderer extends TileEntitySpecialRenderer {
 			case 3:
 				ResourceLocation texture = AbstractClientPlayer.locationStevePng;
 				if (profile != null) {
+					if (ConfigFunctions.enableModernDefaultSkins)
+						texture = DefaultSkins.getClassic(DefaultSkins.getId(profile));
 					Minecraft minecraft = Minecraft.getMinecraft();
 					Map<Type, MinecraftProfileTexture> map = minecraft.func_152342_ad/*getSkinManager*/().func_152788_a/*loadSkinFromCache*/(profile);
 					if (map.containsKey(Type.SKIN))

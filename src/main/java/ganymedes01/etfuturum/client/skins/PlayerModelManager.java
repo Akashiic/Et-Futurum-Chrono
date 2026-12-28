@@ -1,34 +1,37 @@
 package ganymedes01.etfuturum.client.skins;
 
-import ganymedes01.etfuturum.lib.Reference;
+import com.mojang.authlib.minecraft.MinecraftProfileTexture;
+import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
+import net.minecraft.client.entity.AbstractClientPlayer;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.nbt.NBTTagCompound;
-import net.minecraftforge.common.util.Constants;
 
-import java.util.Map;
-import java.util.UUID;
-import java.util.WeakHashMap;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.Set;
 
+/**
+ * Knows which skins are for the model with slim arms.
+ */
 public class PlayerModelManager {
 
-	public static final String MODEL_KEY = Reference.MOD_ID + "_model";
+	private static final Set<String> SLIM_SKINS = Collections.synchronizedSet(new HashSet<>());
 
-	public static Map<UUID, Boolean> alexCache = new WeakHashMap<>();
+	/**
+	 * @param path The path of the resource location of the skin
+	 */
+	static void addSkin(String path, MinecraftProfileTexture texture) {
+		if ("slim".equals(texture.getMetadata("model"))) {
+			SLIM_SKINS.add(path);
+		}
+	}
 
 	public static boolean isPlayerModelAlex(EntityPlayer player) {
-		if (player == null || player.getUniqueID() == null)
+		if (!(player instanceof AbstractClientPlayer))
 			return false;
 
-		Boolean isAlex = alexCache.get(player.getUniqueID());
-		if (isAlex == null) {
-			NBTTagCompound nbt = player.getEntityData();
-			if (nbt.hasKey(MODEL_KEY, Constants.NBT.TAG_BYTE)) {
-				nbt.removeTag(MODEL_KEY);
-			}
-			ThreadCheckAlex skinthread = new ThreadCheckAlex();
-			skinthread.startWithArgs(player.getUniqueID());
-			return false;
-		}
-		return isAlex;
+		AbstractClientPlayer clientPlayer = (AbstractClientPlayer) player;
+		if (!clientPlayer.func_152123_o/*hasSkin*/())
+			return ConfigFunctions.enableModernDefaultSkins && DefaultSkins.isSlim(player.getUniqueID());
+		return SLIM_SKINS.contains(clientPlayer.getLocationSkin().getResourcePath());
 	}
 }

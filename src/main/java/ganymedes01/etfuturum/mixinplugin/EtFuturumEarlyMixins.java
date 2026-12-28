@@ -521,6 +521,12 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("cartography.MixinItemMap");
 		}
 
+		mixins.add("containernames.MixinEntityMinecartContainer");
+
+		if (ConfigFunctions.enableShiftClickIntoCraftingTable) {
+			mixins.add("craftingtable.MixinContainerWorkbench");
+		}
+
 		if (ConfigFunctions.enableModernMapColors) {
 			mixins.add("maps.MixinEntityPlayerMPColumns");
 			mixins.add("maps.MixinItemMapColors");
@@ -1009,6 +1015,10 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 				mixins.add("undeadarms.client.MixinModelZombie");
 			}
 
+			if (ConfigFunctions.enableModernDefaultSkins) {
+				mixins.add("skins.client.MixinAbstractClientPlayer");
+			}
+
 			if (ConfigFunctions.enableModernHeldItemPose) {
 				mixins.add("itempose.client.MixinRenderBiped");
 				mixins.add("itempose.client.MixinRenderPlayer");
@@ -1080,6 +1090,10 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 				mixins.add("savedhotbars.client.MixinKeyBinding");
 			}
 
+			mixins.add("containernames.client.MixinNetHandlerPlayClient");
+
+			mixins.add("containernames.client.MixinNetHandlerPlayClient");
+
 			if (ConfigFunctions.enableModernGuis) {
 				mixins.add("moderngui.client.MixinGuiButton");
 				mixins.add("moderngui.client.MixinGuiSliders");
@@ -1097,6 +1111,11 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 				mixins.add("moderngui.client.MixinGuiContainerCreative");
 				mixins.add("moderngui.client.MixinGuiAchievement");
 				mixins.add("moderngui.client.MixinGuiRepair");
+				mixins.add("moderngui.client.MixinGuiCrafting");
+				mixins.add("moderngui.client.MixinCenteredTitle");
+				mixins.add("moderngui.client.MixinGuiBeacon");
+				mixins.add("moderngui.client.MixinGuiBeacon_Button");
+				mixins.add("moderngui.client.MixinRenderItem_DurabilityBar");
 				mixins.add("moderngui.client.MixinGuiIngameMenu");
 				if (ConfigFunctions.enableModernCreativeTabs) {
 					mixins.add("moderngui.client.MixinGuiContainerCreative_Tabs");

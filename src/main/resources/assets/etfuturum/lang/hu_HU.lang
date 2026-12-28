@@ -1786,7 +1786,6 @@ item.etfuturum.snort_pottery_sherd.name=Szimat cseréptöredék
 item.etfuturum.powder_snow_bucket.name=Porhavas vödör
 container.etfuturum.grindstone=Javítás és varázstalanítás
 container.etfuturum.crafter=Barkácsoló
-container.etfuturum.copper_chest=Rézláda
 gui.etfuturum.togglable_slot=Kattints a rekesz lezárásához
 lectern.take_book=Könyv elrakása
 hanging_sign.edit=Függőtábla üzenetének módosítása

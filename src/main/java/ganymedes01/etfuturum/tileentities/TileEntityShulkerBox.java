@@ -577,7 +577,7 @@ public class TileEntityShulkerBox extends TileEntity implements IInventory {
 	}
 
 	public enum ShulkerBoxType {
-		VANILLA(27, 9, false, 184, 168, null),
+		VANILLA(27, 9, false, 176, 167, null),
 		IRON(54, 9, false, 184, 202, "ironcontainer"),
 		GOLD(81, 9, false, 184, 256, "goldcontainer"),
 		DIAMOND(108, 12, false, 238, 256, "diamondcontainer"),

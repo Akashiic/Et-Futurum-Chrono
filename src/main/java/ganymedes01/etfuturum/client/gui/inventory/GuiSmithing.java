@@ -1,5 +1,8 @@
 package ganymedes01.etfuturum.client.gui.inventory;
 
+import ganymedes01.etfuturum.client.gui.modern.EntityPortrait;
+import ganymedes01.etfuturum.client.gui.modern.ModernGuis;
+import ganymedes01.etfuturum.client.gui.modern.WidgetTooltip;
 import ganymedes01.etfuturum.configuration.configs.ConfigBlocksItems;
 import ganymedes01.etfuturum.entities.EntityArmourStand;
 import ganymedes01.etfuturum.inventory.ContainerSmithing;
@@ -17,6 +20,8 @@ import net.minecraft.util.ResourceLocation;
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL12;
 
+import java.util.List;
+
 public class GuiSmithing extends GuiContainer {
 
 	private static final ResourceLocation TEXTURE = getTexture("smithing");
@@ -28,7 +33,9 @@ public class GuiSmithing extends GuiContainer {
 	private static final ResourceLocation[] INGOT_ICONS = getSlotTextures("ingot");
 	private static final int TEXT_COLOR = 0x404040;
 	private static final int ICON_TICKS = 30;
-	private static final int TOOLTIP_WIDTH = 115;
+	private static final int[] INPUTS = {ContainerSmithing.TEMPLATE, ContainerSmithing.BASE, ContainerSmithing.ADDITION};
+	private static final int ERROR_WIDTH = 115;
+	private static final int SLOT_TOOLTIP_WIDTH = 170;
 
 	private final ContainerSmithing container;
 	private EntityArmourStand preview;
@@ -116,10 +123,13 @@ public class GuiSmithing extends GuiContainer {
 		GL11.glEnable(GL11.GL_COLOR_MATERIAL);
 		GL11.glPushMatrix();
 		GL11.glTranslatef(x, y, 50);
-		GL11.glScalef(-scale, scale, scale);
+		GL11.glScalef(scale, scale, -scale);
 		GL11.glRotatef(180, 0, 0, 1);
 		GL11.glRotatef(135, 0, 1, 0);
 		RenderHelper.enableStandardItemLighting();
+		if (ModernGuis.areActive()) {
+			EntityPortrait.moveLights();
+		}
 		GL11.glRotatef(-135, 0, 1, 0);
 		GL11.glRotatef(-25, 1, 0, 0);
 		float viewY = RenderManager.instance.playerViewY;
@@ -146,7 +156,12 @@ public class GuiSmithing extends GuiContainer {
 		if (mc.thePlayer.inventory.getItemStack() == null) {
 			String text = getTooltip(mouseX, mouseY);
 			if (text != null) {
-				drawHoveringText(fontRendererObj.listFormattedStringToWidth(I18n.format(text), TOOLTIP_WIDTH), mouseX, mouseY, fontRendererObj);
+				Slot slot = getEmptySlotAt(mouseX, mouseY);
+				List<String> lines = fontRendererObj.listFormattedStringToWidth(I18n.format(text), slot == null ? ERROR_WIDTH : SLOT_TOOLTIP_WIDTH);
+				int y = slot == null ? mouseY : WidgetTooltip.getMouseY(mouseY, guiTop + slot.yDisplayPosition - 1, 18, lines.size(), height);
+				WidgetTooltip.setPlain(true);
+				drawHoveringText(lines, mouseX, y, fontRendererObj);
+				WidgetTooltip.setPlain(false);
 			}
 		}
 	}
@@ -164,6 +179,15 @@ public class GuiSmithing extends GuiContainer {
 		}
 		if (template != null && isOverEmptySlot(ContainerSmithing.ADDITION, mouseX, mouseY)) {
 			return ItemSmithingTemplate.getTextKey(template) + "additions_slot";
+		}
+		return null;
+	}
+
+	private Slot getEmptySlotAt(int mouseX, int mouseY) {
+		for (int index : INPUTS) {
+			if (isOverEmptySlot(index, mouseX, mouseY)) {
+				return container.getSlot(index);
+			}
 		}
 		return null;
 	}
