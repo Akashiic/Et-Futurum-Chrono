@@ -180,6 +180,7 @@ public class ConfigFunctions extends ConfigBase {
 	public static boolean enableModernExplosions;
 	public static boolean enableModernFalls;
 	public static boolean enableModernFishing;
+	public static boolean enableModernBeacons;
 	public static boolean enableModernFurnaces;
 	public static boolean enableModernChests;
 	public static boolean enableModernHoppers;
@@ -285,6 +286,7 @@ public class ConfigFunctions extends ConfigBase {
 		enableModernKnockback = getBoolean("enableModernKnockback", catChanges, true, "Knockback resistance makes knockback weaker instead of sometimes stopping it, netherite armor has some of it, and hits do not throw someone in the air higher. Sprinting and the knockback enchantment push like another hit, a bit less far than before.");
 		enableModernExplosions = getBoolean("enableModernExplosions", catChanges, true, "Explosions work like in the newest version: they hurt a bit less, plants don't protect from them, TNT explodes at its bottom and digs deeper, each piece of armor with Blast Protection weakens the push, and flying in creative there is none. Without the mobGriefing game rule they also spare items, item frames and armor stands, and ghasts set no fire. The smoke fills the hole evenly and there is less of it in big explosions.");
 		enableModernFishing = getBoolean("enableModernFishing", catChanges, true, "Fishing works like in the newest version: fish come sooner and can be caught for longer, treasure is only found in open water, luck changes the chances like there, lily pads are junk, jungles have bamboo, the bobber flies and floats like there, and it hooks lying items too and doesn't hurt or push what it hooks.");
+		enableModernBeacons = getBoolean("enableModernBeacons", catChanges, true, "The beam of a beacon passes water, ice, leaves, slabs, stairs and bedrock, and its effects last longer the bigger the pyramid is.");
 		enableModernFurnaces = getBoolean("enableModernFurnaces", catChanges, true, "Furnaces, blast furnaces and smokers work like in the newest version: they remember the experience of everything they cooked, even if hoppers take it out, and give all of it to the first player who takes something, the progress goes back slowly without fuel and starts again with another ingredient, wet sponges fill a bucket in the slot for fuel, and that slot only takes fuel. Furnaces of other mods stay as they are.");
 		enableModernChests = getBoolean("enableModernChests", catChanges, true, "Chests can be opened below slabs, stairs and other blocks that are not full, like in the newest version.");
 		enableModernHoppers = getBoolean("enableModernHoppers", catChanges, true, "Hoppers work like in the newest version: they take items that lie inside them, try all items above and not only one, and can't reach through full blocks. They also reach into chests that a block or a cat keeps closed. Only empty hoppers wait after they were given something, which makes chains of hoppers even, and hoppers in minecarts take something on every tick and look at the middle of their block.");

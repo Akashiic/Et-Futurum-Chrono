@@ -2,6 +2,7 @@ package ganymedes01.etfuturum.tileentities;
 
 import com.google.common.collect.Lists;
 import ganymedes01.etfuturum.EtFuturum;
+import ganymedes01.etfuturum.core.utils.BeaconBeam;
 import ganymedes01.etfuturum.recipes.ModRecipes;
 import net.minecraft.block.Block;
 import net.minecraft.entity.passive.EntitySheep;
@@ -63,7 +64,7 @@ public class TileEntityNewBeacon extends TileEntityBeacon {
 			}
 
 			if (colors == null) {
-				if (iblockstate.getLightOpacity() >= 15) {
+				if (!BeaconBeam.canPass(worldObj, x, i, z)) {
 					segments.clear();
 					break;
 				}
