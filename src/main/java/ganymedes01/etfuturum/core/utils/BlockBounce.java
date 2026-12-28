@@ -3,6 +3,8 @@ package ganymedes01.etfuturum.core.utils;
 import ganymedes01.etfuturum.blocks.BlockSlime;
 import ganymedes01.etfuturum.blocks.IBouncyBlock;
 import ganymedes01.etfuturum.potion.ModPotions;
+import ganymedes01.etfuturum.vibration.VibrationEvent;
+import ganymedes01.etfuturum.vibration.VibrationManager;
 import net.minecraft.block.Block;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
@@ -47,6 +49,7 @@ public final class BlockBounce {
 			return 0;
 		}
 		bouncy.onBounce(entity.worldObj, x, y, z, entity);
+		VibrationManager.emit(VibrationEvent.BOUNCE, entity);
 		//Without this it would lose or win height, because it usually doesn't hit the ground at the end of a tick
 		double part = Math.max(0, Math.min(1, movedY / entity.motionY));
 		double drag = 1 + part * (AIR_DRAG - 1);

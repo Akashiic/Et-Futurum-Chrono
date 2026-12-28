@@ -32,7 +32,28 @@ public final class VibrationManager {
 	 */
 	private static final Map<World, Set<VibrationListener>> LISTENERS = new IdentityHashMap<>();
 
+	private static boolean isMuted;
+
 	private VibrationManager() {
+	}
+
+	/**
+	 * For changes that would be heard by their effects, such as the particles of a block that isn't really broken.
+	 */
+	public static void runMuted(Runnable action) {
+		isMuted = true;
+		try {
+			action.run();
+		} finally {
+			isMuted = false;
+		}
+	}
+
+	/**
+	 * @return If anything in the world could hear something
+	 */
+	public static boolean hasListeners(World world) {
+		return LISTENERS.containsKey(world);
 	}
 
 	public static void addListener(World world, VibrationListener listener) {
@@ -69,7 +90,7 @@ public final class VibrationManager {
 	 * @param affectedBlock The block that was stepped on, placed, broken and so on, can be null. Wool dampens the vibration.
 	 */
 	public static void emit(World world, VibrationEvent event, double x, double y, double z, Entity source, Block affectedBlock) {
-		if (world.isRemote) {
+		if (world.isRemote || isMuted) {
 			return;
 		}
 		VibrationEventHandler.INSTANCE.onVibration(world, x, y, z);

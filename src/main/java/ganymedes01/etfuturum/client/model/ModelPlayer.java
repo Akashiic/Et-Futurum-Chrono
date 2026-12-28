@@ -31,11 +31,11 @@ public class ModelPlayer extends ModelBiped {
 		if (smallArms) {
 			bipedLeftArm = new ModelRenderer(this, 32, 48);
 			bipedLeftArm.addBox(-1.0F, -2.0F, -2.0F, 3, 12, 4, z);
-			bipedLeftArm.setRotationPoint(5.0F, 2.5F, 0.0F);
+			bipedLeftArm.setRotationPoint(5.0F, 2.0F, 0.0F);
 
 			bipedRightArm = new ModelRenderer(this, 40, 16);
 			bipedRightArm.addBox(-2.0F, -2.0F, -2.0F, 3, 12, 4, z);
-			bipedRightArm.setRotationPoint(-5.0F, 2.5F, 0.0F);
+			bipedRightArm.setRotationPoint(-5.0F, 2.0F, 0.0F);
 
 			bipedLeftArmwear = new ModelRenderer(this, 48, 48);
 			bipedLeftArmwear.addBox(-1.0F, -2.0F, -2.0F, 3, 12, 4, z + 0.25F);

@@ -123,12 +123,20 @@ public class AnimalVariantEvents {
 		return child.posX == other.posX && child.posY == other.posY && child.posZ == other.posZ;
 	}
 
+	private static BiomeGenBase getBiome(Entity animal) {
+		return animal.worldObj.getBiomeGenForCoords((int) Math.floor(animal.posX), (int) Math.floor(animal.posZ));
+	}
+
 	private static String getForBiome(Entity animal) {
+		return animal instanceof EntityWolf ? getWolfForBiome(getBiome(animal)) : getClimate(animal);
+	}
+
+	/**
+	 * @return The variant that farm animals have where it is
+	 */
+	public static String getClimate(Entity animal) {
 		World world = animal.worldObj;
-		BiomeGenBase biome = world.getBiomeGenForCoords((int) Math.floor(animal.posX), (int) Math.floor(animal.posZ));
-		if (animal instanceof EntityWolf) {
-			return getWolfForBiome(biome);
-		}
+		BiomeGenBase biome = getBiome(animal);
 		if (biome instanceof OverworldBiome own) {
 			return own.getAnimalClimate() == Climate.COLD ? AnimalVariant.COLD : own.getAnimalClimate() == Climate.WARM ? AnimalVariant.WARM : AnimalVariant.DEFAULT;
 		}

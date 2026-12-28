@@ -170,7 +170,7 @@ public class BlockShulkerBox extends BlockContainer {
 			}
 
 			if (flag) {
-				player.openGui(EtFuturum.instance, GUIIDs.SHULKER_BOX, world, x, y, z);
+				player.openGui(EtFuturum.instance, GUIIDs.withType(GUIIDs.SHULKER_BOX, shulker.type), world, x, y, z);
 			}
 
 			return true;

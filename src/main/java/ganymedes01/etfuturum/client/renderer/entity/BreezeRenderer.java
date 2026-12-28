@@ -36,7 +36,6 @@ public class BreezeRenderer extends AnimatedMobRenderer<EntityBreeze> {
 				setRenderPassModel(eyes);
 				OpenGLHelper.enableBlend();
 				OpenGLHelper.blendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
-				OpenGLHelper.disableLighting();
 				OpenGlHelper.setLightmapTextureCoords(OpenGlHelper.lightmapTexUnit, 0xF0, 0xF0);
 				OpenGLHelper.colour(1, 1, 1);
 				return 1;

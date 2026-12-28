@@ -1,6 +1,7 @@
 package ganymedes01.etfuturum.entities.villager.routine;
 
 import com.github.bsideup.jabel.Desugar;
+import ganymedes01.etfuturum.compat.CompatBelowCore;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockDoor;
 import net.minecraft.block.BlockFence;
@@ -116,10 +117,11 @@ public final class VillagerPathFinder {
 		int y = target.posY;
 		Material material = world.getBlock(target.posX, y, target.posZ).getMaterial();
 		if (material == Material.air) {
-			while (y > 0 && world.getBlock(target.posX, y - 1, target.posZ).getMaterial() == Material.air) {
+			int minY = CompatBelowCore.getMinY(world);
+			while (y > minY && world.getBlock(target.posX, y - 1, target.posZ).getMaterial() == Material.air) {
 				y--;
 			}
-			if (y == 0) {
+			if (y == minY) {
 				y = target.posY;
 			}
 		} else if (material.isSolid()) {
@@ -202,7 +204,8 @@ public final class VillagerPathFinder {
 			}
 			return getNode(x, y, z);
 		}
-		while (y > 0 && isPassable(getType(x, y - 1, z)) && !entity.onGround) {
+		int minY = CompatBelowCore.getMinY(world);
+		while (y > minY && isPassable(getType(x, y - 1, z)) && !entity.onGround) {
 			y--;
 		}
 		Node node = findStartAt(x, y, z);

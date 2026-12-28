@@ -18,9 +18,9 @@ public class MixinEntityWitch extends EntityMob {
 		super(p_i1738_1_);
 	}
 
-	@Inject(method = "onLivingUpdate", at = @At(value = "INVOKE", target = "Lnet/minecraft/item/ItemPotion;getEffects(Lnet/minecraft/item/ItemStack;)Ljava/util/List;"))
+	@Inject(method = "onLivingUpdate", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/monster/EntityWitch;setAggressive(Z)V", ordinal = 1))
 	public void playDrinkSound(CallbackInfo ci) {
-		this.playSound(Reference.MCAssetVer + ":entity.witch.drink", getSoundVolume(), getSoundPitch());
+		this.playSound(Reference.MCAssetVer + ":entity.witch.drink", 1.0F, 0.8F + this.rand.nextFloat() * 0.4F);
 	}
 
 	@Inject(method = "attackEntityWithRangedAttack", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/World;spawnEntityInWorld(Lnet/minecraft/entity/Entity;)Z"))

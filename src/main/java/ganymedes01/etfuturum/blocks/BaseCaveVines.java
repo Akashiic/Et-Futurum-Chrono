@@ -46,7 +46,7 @@ public class BaseCaveVines extends Block implements IGrowable
     @Override
     public IIcon getIcon(int side, int meta)
     {
-        return iicons[meta];
+        return iicons[meta & 1];
     }
 
     @Override
@@ -95,6 +95,13 @@ public class BaseCaveVines extends Block implements IGrowable
     }
     
     protected boolean onBlockActivatedShared(World world, int x, int y, int z, EntityPlayer player, int side, float hitX, float hitY, float hitZ) {
+        return pickBerries(world, x, y, z);
+    }
+
+    /**
+     * @return Whether there were berries to pick
+     */
+    public boolean pickBerries(World world, int x, int y, int z) {
         if (world.getBlockMetadata(x, y, z) == 1)
         {
             world.setBlockMetadataWithNotify(x, y, z, 0, 3);

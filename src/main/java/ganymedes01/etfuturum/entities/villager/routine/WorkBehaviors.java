@@ -5,6 +5,8 @@ import ganymedes01.etfuturum.blocks.BlockComposter;
 import ganymedes01.etfuturum.entities.villager.VillagerData;
 import ganymedes01.etfuturum.entities.villager.VillagerJob;
 import ganymedes01.etfuturum.lib.Reference;
+import ganymedes01.etfuturum.vibration.VibrationEvent;
+import ganymedes01.etfuturum.vibration.VibrationManager;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockCrops;
 import net.minecraft.block.material.Material;
@@ -227,6 +229,7 @@ final class WorkBehaviors {
 				World world = mind.villager.worldObj;
 				IPlantable plant = (IPlantable) seed.getItem();
 				world.setBlock(x, y, z, plant.getPlant(world, x, y, z), plant.getPlantMetadata(world, x, y, z), 3);
+				VibrationManager.emit(world, VibrationEvent.BLOCK_PLACE, x, y, z, mind.villager, plant.getPlant(world, x, y, z));
 				world.playSoundEffect(x + 0.5D, y + 0.5D, z + 0.5D, Reference.MCAssetVer + ":item.crop.plant", 1, 1);
 			}
 		}

@@ -4,6 +4,7 @@ import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.api.DeepslateOreRegistry;
 import ganymedes01.etfuturum.api.mappings.RegistryMapping;
 import ganymedes01.etfuturum.configuration.configs.ConfigWorld;
+import ganymedes01.etfuturum.core.utils.helpers.BlockPos;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.init.Blocks;
@@ -11,6 +12,8 @@ import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
 import net.minecraft.world.gen.feature.WorldGenMinable;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Random;
 
 public class WorldGenDeepslateLayerBlob extends WorldGenMinable {
@@ -36,6 +39,9 @@ public class WorldGenDeepslateLayerBlob extends WorldGenMinable {
 
 		RegistryMapping<Block> mapping;
 		Block block;
+		boolean placed = false;
+		//The ores inside the blob. In a dimension without stone, such as the Nether, no blob comes and they have to stay as they are
+		List<BlockPos> ores = new ArrayList<>();
 
 		for (int l = 0; l <= numberOfBlocks; ++l) {
 			double d6 = d0 + (d1 - d0) * l / numberOfBlocks;
@@ -68,17 +74,24 @@ public class WorldGenDeepslateLayerBlob extends WorldGenMinable {
 									if ((ConfigWorld.deepslateReplacesStones || block != ModBlocks.STONE.get()) && block.getMaterial() != Material.air && block != ModBlocks.TUFF.get()) {
 										if (block.isReplaceableOreGen(world, x, y, z, Blocks.stone)) {
 											world.setBlock(x, y, z, field_150519_a);
-											continue;
-										}
-										mapping = DeepslateOreRegistry.getOre(block, world.getBlockMetadata(x, y, z));
-										if (mapping != null) {
-											world.setBlock(x, y, z, mapping.getObject(), mapping.getMeta(), 2);
+											placed = true;
+										} else if (DeepslateOreRegistry.getOre(block, world.getBlockMetadata(x, y, z)) != null) {
+											ores.add(new BlockPos(x, y, z));
 										}
 									}
 								}
 							}
 						}
 					}
+				}
+			}
+		}
+
+		if (placed) {
+			for (BlockPos pos : ores) {
+				mapping = DeepslateOreRegistry.getOre(world.getBlock(pos.getX(), pos.getY(), pos.getZ()), world.getBlockMetadata(pos.getX(), pos.getY(), pos.getZ()));
+				if (mapping != null) {
+					world.setBlock(pos.getX(), pos.getY(), pos.getZ(), mapping.getObject(), mapping.getMeta(), 2);
 				}
 			}
 		}

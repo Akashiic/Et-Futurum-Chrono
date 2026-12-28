@@ -4,6 +4,8 @@ import ganymedes01.etfuturum.ModItems;
 import ganymedes01.etfuturum.core.utils.helpers.BlockPos;
 import ganymedes01.etfuturum.entities.ai.EntityAICustomAvoidEntity;
 import ganymedes01.etfuturum.lib.Reference;
+import ganymedes01.etfuturum.vibration.VibrationEvent;
+import ganymedes01.etfuturum.vibration.VibrationManager;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.SharedMonsterAttributes;
@@ -132,6 +134,7 @@ public class EntityEvoker extends EntitySpellcasterIllager {
 					worldObj.getScoreboard().func_151392_a/*addPlayerToTeam*/(vex.getUniqueID().toString(), team.getRegisteredName());
 				}
 				worldObj.spawnEntityInWorld(vex);
+				VibrationManager.emit(worldObj, VibrationEvent.ENTITY_PLACE, pos.getX(), pos.getY(), pos.getZ(), EntityEvoker.this, null);
 			}
 		}
 	}
@@ -181,6 +184,7 @@ public class EntityEvoker extends EntitySpellcasterIllager {
 				if (World.doesBlockHaveSolidTopSurface(worldObj, blockX, y - 1, blockZ)) {
 					AxisAlignedBB box = worldObj.getBlock(blockX, y, blockZ).getCollisionBoundingBoxFromPool(worldObj, blockX, y, blockZ);
 					worldObj.spawnEntityInWorld(new EntityEvokerFangs(worldObj, x, box == null ? y : box.maxY, z, (float) Math.toDegrees(angle), delay, EntityEvoker.this));
+					VibrationManager.emit(worldObj, VibrationEvent.ENTITY_PLACE, x, y, z, EntityEvoker.this, null);
 					return;
 				}
 			}

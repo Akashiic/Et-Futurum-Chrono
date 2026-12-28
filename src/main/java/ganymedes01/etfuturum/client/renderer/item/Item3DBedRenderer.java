@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.client.renderer.item;
 
+import ganymedes01.etfuturum.client.renderer.block.ModernBeds;
 import net.minecraft.block.BlockBed;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.Tessellator;
@@ -37,6 +38,9 @@ public class Item3DBedRenderer extends ItemDisplayRenderer {
 	@Override
 	protected void renderModel(ItemStack stack) {
 		Minecraft.getMinecraft().getTextureManager().bindTexture(TextureMap.locationBlocksTexture);
+		if (ModernBeds.renderItem(bed)) {
+			return;
+		}
 		Tessellator tessellator = Tessellator.instance;
 		tessellator.startDrawingQuads();
 		addHalf(tessellator, HEAD);

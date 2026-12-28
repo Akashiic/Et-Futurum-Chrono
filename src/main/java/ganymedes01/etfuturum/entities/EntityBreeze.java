@@ -35,7 +35,7 @@ import java.util.List;
 /**
  * Jumps from place to place around its enemies and shoots wind at them. Projectiles bounce off it.
  */
-public class EntityBreeze extends EntityMob {
+public class EntityBreeze extends EntityMob implements IHeadTurnLimit {
 
 	public enum Pose {
 		STANDING, SLIDING, INHALING, LONG_JUMPING, SHOOTING;
@@ -112,6 +112,11 @@ public class EntityBreeze extends EntityMob {
 		experienceValue = 10;
 		getNavigator().setCanSwim(true);
 		tasks.addTask(0, new EntityAISwimming(this));
+	}
+
+	@Override
+	public float getMaxHeadTurn() {
+		return 30;
 	}
 
 	@Override

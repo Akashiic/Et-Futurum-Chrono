@@ -2,6 +2,7 @@ package ganymedes01.etfuturum.entities;
 
 import cpw.mods.fml.common.registry.IEntityAdditionalSpawnData;
 import ganymedes01.etfuturum.blocks.BaseSpeleothem;
+import ganymedes01.etfuturum.compat.CompatBelowCore;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.block.Block;
 import net.minecraft.entity.Entity;
@@ -54,15 +55,15 @@ public class EntityFallingDripstone extends EntityFallingBlock implements IEntit
 					this.playSound(((BaseSpeleothem) this.func_145805_f()).getLandingSound(), 1.0F, 1.0F);
 				}
 				dropAndDie();
-			} else if ((this.field_145812_b > 100 && (y < 1 || y > 256)) || this.field_145812_b > 600) {
+			} else if ((this.field_145812_b > 100 && (y <= CompatBelowCore.getMinY(this.worldObj) || y > this.worldObj.getHeight())) || this.field_145812_b > 600) {
 				dropAndDie();
 			}
 		}
 	}
 
 	private void dropAndDie() {
-		if (this.field_145813_c) { // shouldDropItem
-			Block block = this.func_145805_f()/*getBlock*/;
+		Block block = this.func_145805_f()/*getBlock*/;
+		if (this.field_145813_c/*shouldDropItem*/ && block != null) { // Other mods can create one without a block
 			this.entityDropItem(new ItemStack(block, 1, block.damageDropped(this.field_145814_a/*metadata*/)), 0.0F);
 		}
 		this.setDead();

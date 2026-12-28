@@ -372,7 +372,7 @@ public class EntityWarden extends EntityMob implements VibrationListener {
 
 	@Override
 	public boolean canReceiveVibration(VibrationEvent event, int x, int y, int z, Entity source) {
-		return isEntityAlive() && vibrationCooldown == 0 && !isInGround() && (!(source instanceof EntityLivingBase) || canTarget(source));
+		return event != VibrationEvent.FLAP && isEntityAlive() && vibrationCooldown == 0 && !isInGround() && (!(source instanceof EntityLivingBase) || canTarget(source));
 	}
 
 	@Override
@@ -644,7 +644,10 @@ public class EntityWarden extends EntityMob implements VibrationListener {
 			return false;
 		}
 		float yaw = rotationYaw * (float) Math.PI / 180F;
-		target.addVelocity(-MathHelper.sin(yaw) * KNOCKBACK * 0.5F, 0.1D, MathHelper.cos(yaw) * KNOCKBACK * 0.5F);
+		double strength = KNOCKBACK * 0.5D * (target instanceof EntityLivingBase living ? 1 - living.getEntityAttribute(SharedMonsterAttributes.knockbackResistance).getAttributeValue() : 1);
+		if (strength > 0) {
+			target.addVelocity(-MathHelper.sin(yaw) * strength, 0.1D, MathHelper.cos(yaw) * strength);
+		}
 		return true;
 	}
 

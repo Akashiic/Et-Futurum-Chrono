@@ -3,6 +3,8 @@ package ganymedes01.etfuturum.entities;
 import ganymedes01.etfuturum.entities.ai.EntityAIMeleeAttack;
 import ganymedes01.etfuturum.entities.ai.LeafBreakingPathNavigator;
 import ganymedes01.etfuturum.lib.Reference;
+import ganymedes01.etfuturum.vibration.VibrationEvent;
+import ganymedes01.etfuturum.vibration.VibrationManager;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockCrops;
 import net.minecraft.entity.Entity;
@@ -29,7 +31,7 @@ import java.util.function.BiPredicate;
 /**
  * A beast that illagers ride. It breaks leaves and crops in its way. Who blocks its attack can stun it, after that it roars.
  */
-public class EntityRavager extends EntityRaider implements IBlockedByShield {
+public class EntityRavager extends EntityRaider implements IBlockedByShield, IHeadTurnLimit {
 
 	public static final int ATTACK_TIME = 10;
 	public static final int STUN_TIME = 40;
@@ -70,6 +72,11 @@ public class EntityRavager extends EntityRaider implements IBlockedByShield {
 		addTarget(3, EntityPlayer.class, true);
 		addVillagerTargets(4, true);
 		addTarget(4, EntityIronGolem.class, true);
+	}
+
+	@Override
+	public float getMaxHeadTurn() {
+		return 45;
 	}
 
 	@Override
@@ -266,6 +273,7 @@ public class EntityRavager extends EntityRaider implements IBlockedByShield {
 			throwBack(target);
 		}
 		worldObj.setEntityState(this, ROAR_EVENT);
+		VibrationManager.emit(VibrationEvent.ENTITY_ACTION, this);
 	}
 
 	private void throwBack(Entity target) {

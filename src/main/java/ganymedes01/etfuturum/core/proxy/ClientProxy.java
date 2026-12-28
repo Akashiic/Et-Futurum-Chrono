@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.core.proxy;
 
+import ganymedes01.etfuturum.client.ModernBlockTexturesResourcePack;
 import ganymedes01.etfuturum.client.PlayerPushing;
 import ganymedes01.etfuturum.api.OffhandAPI;
 import ganymedes01.etfuturum.client.offhand.OffhandClient;
@@ -7,7 +8,9 @@ import ganymedes01.etfuturum.client.offhand.OffhandGui;
 import ganymedes01.etfuturum.client.offhand.OffhandHud;
 import ganymedes01.etfuturum.client.offhand.OffhandKey;
 import ganymedes01.etfuturum.client.offhand.OffhandRefill;
+import ganymedes01.etfuturum.client.renderer.entity.BeeStingerRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.ModernHorseRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.ModernPaintingRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.ModernSheepRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.ModernOcelotRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.MooshroomRenderer;
@@ -58,6 +61,10 @@ import ganymedes01.etfuturum.client.gui.RaidBars;
 import ganymedes01.etfuturum.client.model.ModelShulker;
 
 import ganymedes01.etfuturum.client.renderer.ArmorTrimRenderer;
+import ganymedes01.etfuturum.client.renderer.ModernGlint;
+import ganymedes01.etfuturum.client.renderer.TintedTextures;
+import ganymedes01.etfuturum.client.renderer.entity.ModernShadows;
+import ganymedes01.etfuturum.client.renderer.block.ModernBeds;
 import ganymedes01.etfuturum.client.renderer.block.BlockAmethystClusterRenderer;
 import ganymedes01.etfuturum.client.renderer.block.BlockAzaleaRenderer;
 import ganymedes01.etfuturum.client.renderer.block.BlockBambooRenderer;
@@ -400,6 +407,9 @@ public class ClientProxy extends CommonProxy {
 		if (ModBlocks.POWDER_SNOW.isEnabled()) {
 			MinecraftForge.EVENT_BUS.register(new PowderSnowParticles());
 		}
+		if (ConfigEntities.enableBees) {
+			MinecraftForge.EVENT_BUS.register(new BeeStingerRenderer());
+		}
 		if (ConfigEntities.enableParrots) {
 			MinecraftForge.EVENT_BUS.register(new ShoulderParrotRenderer());
 		}
@@ -415,6 +425,9 @@ public class ClientProxy extends CommonProxy {
 		}
 		IReloadableResourceManager resourceManager = (IReloadableResourceManager) Minecraft.getMinecraft().getResourceManager();
 		resourceManager.registerReloadListener(new DryFoliageColors());
+		resourceManager.registerReloadListener(TintedTextures.INSTANCE);
+		resourceManager.registerReloadListener(new ModernGlint.Loader());
+		resourceManager.registerReloadListener(ModernPaintingRenderer.INSTANCE);
 		if (ConfigFunctions.enableModernGuis) {
 			resourceManager.registerReloadListener(ModernGuis.INSTANCE);
 			FMLCommonHandler.instance().bus().register(ModernGuis.INSTANCE);
@@ -460,6 +473,10 @@ public class ClientProxy extends CommonProxy {
 			MinecraftForge.EVENT_BUS.register(SpinAttackRenderer.INSTANCE);
 		}
 		MinecraftForgeClient.registerItemRenderer(Item.getItemFromBlock(ModBlocks.SHULKER_BOX.get()), new ItemShulkerBoxRenderer());
+		if (ConfigFunctions.enableNewTextures) {
+			ModernBeds.load();
+			MinecraftForge.EVENT_BUS.register(new ModernBeds.Textures());
+		}
 		if (ConfigFunctions.inventoryBedModels) {
 			MinecraftForgeClient.registerItemRenderer(Items.bed, new Item3DBedRenderer((BlockBed) Blocks.bed));
 			for (ModBlocks bed : ModBlocks.BEDS) {
@@ -532,6 +549,7 @@ public class ClientProxy extends CommonProxy {
 
 	@Override
 	public void loadComplete() {
+		ModernBlockTexturesResourcePack.loadComplete();
 		if (ConfigFunctions.enableSavedHotbars) {
 			KeyBinding.resetKeyBindingArrayAndHash();
 			if (ConfigFunctions.enableModernGuis && ConfigFunctions.enableModernCreativeTabs) {
@@ -564,6 +582,9 @@ public class ClientProxy extends CommonProxy {
 	}
 
 	private void registerEntityRenderers() {
+		if (ConfigFunctions.enableNewTextures) {
+			ModernShadows.apply();
+		}
 		RenderingRegistry.registerEntityRenderingHandler(EntityArmourStand.class, new ArmourStandRenderer());
 		if (ConfigBlocksItems.enableGlowItemFrames) {
 			GlowItemFrameRenderer frameRenderer = new GlowItemFrameRenderer();

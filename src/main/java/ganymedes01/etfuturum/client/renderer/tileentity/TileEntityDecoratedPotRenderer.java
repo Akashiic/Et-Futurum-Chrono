@@ -4,6 +4,8 @@ import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.blocks.BlockDecoratedPot;
 import ganymedes01.etfuturum.client.model.quad.FurnitureModels;
 import ganymedes01.etfuturum.client.renderer.block.BlockQuadModelRenderer;
+import ganymedes01.etfuturum.client.renderer.item.HandTransforms;
+import ganymedes01.etfuturum.client.renderer.item.ItemLight;
 import ganymedes01.etfuturum.tileentities.TileEntityDecoratedPot;
 import net.minecraft.client.renderer.texture.TextureMap;
 import net.minecraft.client.renderer.tileentity.TileEntitySpecialRenderer;
@@ -63,16 +65,23 @@ public class TileEntityDecoratedPotRenderer extends TileEntitySpecialRenderer im
 
 	@Override
 	public boolean shouldUseRenderHelper(ItemRenderType type, ItemStack stack, ItemRendererHelper helper) {
-		return true;
+		return type != ItemRenderType.INVENTORY;
 	}
 
 	@Override
 	public void renderItem(ItemRenderType type, ItemStack stack, Object... data) {
 		GL11.glPushMatrix();
-		if (type == ItemRenderType.ENTITY || type == ItemRenderType.INVENTORY) {
+		if (type == ItemRenderType.ENTITY) {
 			GL11.glTranslatef(-0.5F, -0.5F, -0.5F);
+		} else if (type == ItemRenderType.INVENTORY) {
+			ItemLight.FRONT.moveLights();
+			HandTransforms.startSlot(30, 45, 0, 0, 0, 0, 0.6F);
 		}
 		render(TileEntityDecoratedPot.readSherds(stack.getTagCompound()));
 		GL11.glPopMatrix();
+		if (type == ItemRenderType.INVENTORY) {
+			HandTransforms.endSlot();
+			ItemLight.BLOCK.moveLights();
+		}
 	}
 }

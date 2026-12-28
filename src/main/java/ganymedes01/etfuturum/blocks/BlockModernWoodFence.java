@@ -2,8 +2,12 @@ package ganymedes01.etfuturum.blocks;
 
 import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import ganymedes01.etfuturum.EtFuturum;
 import ganymedes01.etfuturum.ModBlocks;
+import ganymedes01.etfuturum.client.model.quad.BambooFenceModels;
+import ganymedes01.etfuturum.client.model.quad.QuadModel;
+import ganymedes01.etfuturum.configuration.configs.ConfigBlocksItems;
 import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
 import ganymedes01.etfuturum.lib.RenderIDs;
 import net.minecraft.block.Block;
@@ -21,7 +25,14 @@ import org.apache.commons.lang3.ArrayUtils;
 
 import java.util.List;
 
-public class BlockModernWoodFence extends BlockFence implements ISubBlocksBlock {
+public class BlockModernWoodFence extends BlockFence implements ISubBlocksBlock, IQuadModelBlock {
+
+	private static final int BAMBOO = 4;
+
+	@SideOnly(Side.CLIENT)
+	private IIcon bambooIcon;
+	@SideOnly(Side.CLIENT)
+	private IIcon bambooParticleIcon;
 
 	final BlockModernWoodPlanks basePlanks;
 	final String[] types;
@@ -46,11 +57,52 @@ public class BlockModernWoodFence extends BlockFence implements ISubBlocksBlock 
 
 	@Override
 	public IIcon getIcon(int side, int meta) {
-		return basePlanks.getIcon(side, meta);
+		return isBamboo(meta) ? bambooParticleIcon : basePlanks.getIcon(side, meta);
 	}
 
 	@Override
-	public void registerBlockIcons(IIconRegister ignored) {
+	@SideOnly(Side.CLIENT)
+	public void registerBlockIcons(IIconRegister reg) {
+		if (ConfigBlocksItems.enableBambooBlocks) {
+			bambooIcon = reg.registerIcon("bamboo_fence");
+			bambooParticleIcon = reg.registerIcon("bamboo_fence_particle");
+		}
+	}
+
+	/**
+	 * It has its own texture and shape.
+	 */
+	public boolean isBamboo(int meta) {
+		return ConfigBlocksItems.enableBambooBlocks && meta % types.length == BAMBOO;
+	}
+
+	@Override
+	public QuadModel getModel(IBlockAccess world, int x, int y, int z) {
+		int sides = 0;
+		if (canConnectFenceTo(world, x, y, z - 1)) {
+			sides |= 1;
+		}
+		if (canConnectFenceTo(world, x + 1, y, z)) {
+			sides |= 2;
+		}
+		if (canConnectFenceTo(world, x, y, z + 1)) {
+			sides |= 4;
+		}
+		if (canConnectFenceTo(world, x - 1, y, z)) {
+			sides |= 8;
+		}
+		return BambooFenceModels.FENCE[sides];
+	}
+
+	@Override
+	public QuadModel getItemModel() {
+		return BambooFenceModels.FENCE_ITEM;
+	}
+
+	@Override
+	@SideOnly(Side.CLIENT)
+	public IIcon getModelIcon(int icon, int meta) {
+		return bambooIcon;
 	}
 
 	@Override

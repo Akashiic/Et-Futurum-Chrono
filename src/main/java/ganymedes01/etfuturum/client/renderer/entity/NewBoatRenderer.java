@@ -18,7 +18,7 @@ public class NewBoatRenderer extends Render {
 
 	public NewBoatRenderer() {
 		super();
-		this.shadowSize = 0.5F;
+		this.shadowSize = 0.8F;
 	}
 
 	protected ModelNewBoat modelBoat = new ModelNewBoat();

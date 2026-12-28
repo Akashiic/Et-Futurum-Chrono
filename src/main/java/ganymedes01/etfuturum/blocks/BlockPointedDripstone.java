@@ -5,6 +5,7 @@ import cpw.mods.fml.relauncher.SideOnly;
 import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.client.particle.CustomParticles;
 import ganymedes01.etfuturum.client.sound.ModSounds;
+import ganymedes01.etfuturum.compat.CompatBelowCore;
 import ganymedes01.etfuturum.lib.Reference;
 import ganymedes01.etfuturum.shapes.PlantOffset;
 import net.minecraft.block.Block;
@@ -81,14 +82,14 @@ public class BlockPointedDripstone extends BaseSpeleothem {
 			return;
 		}
 		int tipY = findTip(world, x, y, z, MAX_DRIP_LENGTH);
-		if (tipY == -1) {
+		if (tipY == NO_TIP) {
 			return;
 		}
 		if (world.getBlock(x, y + 2, z) == ModBlocks.MUD.get()) {
 			world.setBlock(x, y + 2, z, Blocks.clay);
 			return;
 		}
-		for (int cauldronY = tipY - 1; cauldronY > tipY - MAX_DRIP_LENGTH && cauldronY >= 0; cauldronY--) {
+		for (int cauldronY = tipY - 1; cauldronY > tipY - MAX_DRIP_LENGTH && cauldronY >= CompatBelowCore.getMinY(world); cauldronY--) {
 			if (world.getBlock(x, cauldronY, z) == Blocks.cauldron) {
 				fillCauldron(world, x, cauldronY, z, fluid);
 				return;

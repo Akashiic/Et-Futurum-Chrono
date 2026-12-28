@@ -39,9 +39,16 @@ public class BlockObserver extends Block implements IBlockObserver {
 		this.setCreativeTab(EtFuturum.creativeTabBlocks);
 	}
 
+	/**
+	 * Commands and old worlds can hold the two values that are no side, which vanilla uses as an index.
+	 */
+	public static int getFacing(int meta) {
+		return BlockPistonBase.getPistonOrientation(meta) % 6;
+	}
+
 	@Override
 	public IIcon getIcon(int side, int meta) {
-		int k = BlockPistonBase.getPistonOrientation(meta);
+		int k = getFacing(meta);
 		boolean powered = (meta & 0x8) != 0;
 		if (side == k)
 			return this.observerFront;
@@ -92,7 +99,7 @@ public class BlockObserver extends Block implements IBlockObserver {
 		if (world.isRemote)
 			return;
 		int myMeta = world.getBlockMetadata(observerX, observerY, observerZ);
-		int facing = BlockPistonBase.getPistonOrientation(myMeta);
+		int facing = getFacing(myMeta);
 		int observedX = observerX + Facing.offsetsXForSide[facing];
 		int observedY = observerY + Facing.offsetsYForSide[facing];
 		int observedZ = observerZ + Facing.offsetsZForSide[facing];
@@ -104,7 +111,7 @@ public class BlockObserver extends Block implements IBlockObserver {
 	}
 
 	protected void updateNeighborsInFront(World worldIn, int x, int y, int z) {
-		int facing = BlockPistonBase.getPistonOrientation(worldIn.getBlockMetadata(x, y, z));
+		int facing = getFacing(worldIn.getBlockMetadata(x, y, z));
 		int opposite = Facing.oppositeSide[facing];
 		int newX = x + Facing.offsetsXForSide[opposite];
 		int newY = y + Facing.offsetsYForSide[opposite];
@@ -148,7 +155,7 @@ public class BlockObserver extends Block implements IBlockObserver {
 		int metadata = worldIn.getBlockMetadata(x, y, z);
 		if ((metadata & 8) == 0)
 			return 0;
-		return (BlockPistonBase.getPistonOrientation(metadata) == side) ? 15 : 0;
+		return (getFacing(metadata) == side) ? 15 : 0;
 	}
 
 	@Override

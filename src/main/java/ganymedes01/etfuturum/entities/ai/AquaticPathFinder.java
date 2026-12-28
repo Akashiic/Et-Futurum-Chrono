@@ -15,7 +15,7 @@ import net.minecraft.world.World;
  */
 public class AquaticPathFinder extends PathFinder {
 
-	private static final int MAX_VISITED_POINTS = 512;
+	private static final int NORMAL_VISITED_POINTS = 512;
 	private static final int MAX_FALL = 3;
 	private static final int[][] SIDES = {{0, 1}, {-1, 0}, {1, 0}, {0, -1}};
 	private static final int[][] CORNERS = {{0, 1}, {0, 2}, {3, 1}, {3, 2}};
@@ -24,6 +24,8 @@ public class AquaticPathFinder extends PathFinder {
 	private final int minY;
 	private final boolean canWalk;
 	private final boolean canFly;
+	private final boolean avoidsWater;
+	private int maxVisitedPoints = NORMAL_VISITED_POINTS;
 	private int visitedPoints;
 
 	public AquaticPathFinder(World world, AquaticPathNavigator.Movement movement) {
@@ -31,7 +33,12 @@ public class AquaticPathFinder extends PathFinder {
 		this.world = world;
 		minY = CompatBelowCore.getMinY(world);
 		canWalk = movement == AquaticPathNavigator.Movement.WALK;
-		canFly = movement == AquaticPathNavigator.Movement.FLY;
+		avoidsWater = movement == AquaticPathNavigator.Movement.FLY_DRY;
+		canFly = avoidsWater || movement == AquaticPathNavigator.Movement.FLY;
+	}
+
+	public void setMaxVisitedPoints(int points) {
+		maxVisitedPoints = points;
 	}
 
 	@Override
@@ -42,7 +49,7 @@ public class AquaticPathFinder extends PathFinder {
 
 	@Override
 	protected int findPathOptions(Entity entity, PathPoint point, PathPoint size, PathPoint target, float maxDistance) {
-		if (++visitedPoints > MAX_VISITED_POINTS) {
+		if (++visitedPoints > maxVisitedPoints) {
 			return 0;
 		}
 		int count = 0;
@@ -137,7 +144,7 @@ public class AquaticPathFinder extends PathFinder {
 						if (!canFly) {
 							space = Space.AIR;
 						}
-					} else if (isHarmful(block) || !block.getBlocksMovement(world, i, j, k)) {
+					} else if (isHarmful(block) || avoidsWater && block.getMaterial() == Material.water || !block.getBlocksMovement(world, i, j, k)) {
 						return Space.BLOCKED;
 					} else if (!canFly && !CompatWater.isWater(world, i, j, k)) {
 						space = Space.AIR;

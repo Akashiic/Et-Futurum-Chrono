@@ -11,6 +11,7 @@
 package ganymedes01.etfuturum.client.renderer.entity.elytra;
 
 import ganymedes01.etfuturum.items.equipment.ItemArmorElytra;
+import ganymedes01.etfuturum.client.renderer.ModernGlint;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.entity.AbstractClientPlayer;
 import net.minecraft.entity.EntityLivingBase;
@@ -65,6 +66,10 @@ public class LayerBetterElytra {
 	}
 
 	private static void renderGlint(EntityLivingBase entitylivingbaseIn, ModelElytra modelbaseIn, float p_177183_3_, float p_177183_4_, float partialTicks, float p_177183_6_, float p_177183_7_, float p_177183_8_, float scale) {
+		if (ModernGlint.isEnabled()) {
+			ModernGlint.ARMOR.render(() -> modelbaseIn.render(entitylivingbaseIn, p_177183_3_, p_177183_4_, p_177183_6_, p_177183_7_, p_177183_8_, scale));
+			return;
+		}
 		float f = entitylivingbaseIn.ticksExisted + partialTicks;
 		Minecraft.getMinecraft().renderEngine.bindTexture(ENCHANTED_ITEM_GLINT_RES);
 		GL11.glEnable(GL11.GL_BLEND);

@@ -1,6 +1,6 @@
 package ganymedes01.etfuturum.entities;
 
-import ganymedes01.etfuturum.entities.ai.EndermanAnger;
+import ganymedes01.etfuturum.entities.ai.NeutralAnger;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
 
@@ -20,5 +20,5 @@ public interface IModernEnderman {
 	 */
 	void etfuturum$onStaredAt();
 
-	EndermanAnger etfuturum$getAnger();
+	NeutralAnger etfuturum$getAnger();
 }

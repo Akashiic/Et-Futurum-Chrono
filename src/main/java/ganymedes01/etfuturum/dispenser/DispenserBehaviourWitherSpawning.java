@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.dispenser;
 
+import ganymedes01.etfuturum.compat.CompatBelowCore;
 import ganymedes01.etfuturum.wither.WitherSpawnHelper;
 import net.minecraft.block.BlockDispenser;
 import net.minecraft.block.BlockSkull;
@@ -39,7 +40,7 @@ public class DispenserBehaviourWitherSpawning extends BehaviorDefaultDispenseIte
 	 * @return If there is the body of a wither, and the skull is on it now. The last one brings the wither to life.
 	 */
 	static boolean placeSkull(World world, int x, int y, int z, EnumFacing facing) {
-		if (world.difficultySetting == EnumDifficulty.PEACEFUL || y < 2 || !world.isAirBlock(x, y, z) || !WitherSpawnHelper.checkWitherSpawnPotential(world, x, y, z)) {
+		if (world.difficultySetting == EnumDifficulty.PEACEFUL || y < CompatBelowCore.getMinY(world) + 2 || !world.isAirBlock(x, y, z) || !WitherSpawnHelper.checkWitherSpawnPotential(world, x, y, z)) {
 			return false;
 		}
 		world.setBlock(x, y, z, Blocks.skull, ON_FLOOR, 3);

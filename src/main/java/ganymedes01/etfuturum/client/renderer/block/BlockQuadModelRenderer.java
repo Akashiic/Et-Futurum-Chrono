@@ -86,9 +86,19 @@ public class BlockQuadModelRenderer extends BlockModelBase {
 		if (block.isOpaqueCube()) {
 			return renderCube(world, x, y, z, block, modelBlock, model, meta, renderer);
 		}
-		int brightness = block.getMixedBrightnessForBlock(world, x, y, z);
+		addModel(tessellator, model, renderer.hasOverrideBlockTexture() ? icon -> renderer.overrideBlockTexture : icon -> modelBlock.getModelIcon(icon, meta),
+				block.getMixedBrightnessForBlock(world, x, y, z), red, green, blue, posX, posY, posZ);
+		return true;
+	}
+
+	/**
+	 * Adds a model to a chunk, with the same light for all of it.
+	 *
+	 * @param icons Gets the icon for the number of an icon in the model
+	 * @param red   The color is only used for tinted quads
+	 */
+	public static void addModel(Tessellator tessellator, QuadModel model, IntFunction<IIcon> icons, int brightness, float red, float green, float blue, double x, double y, double z) {
 		for (QuadModel.Quad quad : model.getQuads()) {
-			IIcon icon = renderer.hasOverrideBlockTexture() ? renderer.overrideBlockTexture : modelBlock.getModelIcon(quad.getIcon(), meta);
 			float shade = quad.getShade();
 			tessellator.setBrightness(quad.isEmissive() ? FULL_BRIGHTNESS : brightness);
 			if (quad.isTinted()) {
@@ -96,9 +106,8 @@ public class BlockQuadModelRenderer extends BlockModelBase {
 			} else {
 				tessellator.setColorOpaque_F(shade, shade, shade);
 			}
-			addVertices(tessellator, quad, icon, posX, posY, posZ);
+			addVertices(tessellator, quad, icons.apply(quad.getIcon()), x, y, z);
 		}
-		return true;
 	}
 
 	/**
@@ -180,7 +189,10 @@ public class BlockQuadModelRenderer extends BlockModelBase {
 		}
 	}
 
-	private static void addVertices(Tessellator tessellator, QuadModel.Quad quad, IIcon icon, double x, double y, double z) {
+	/**
+	 * Adds a side of a model without any color or light.
+	 */
+	public static void addVertices(Tessellator tessellator, QuadModel.Quad quad, IIcon icon, double x, double y, double z) {
 		for (int i = 0; i < 4; i++) {
 			addVertex(tessellator, quad, i, icon, x, y, z);
 		}

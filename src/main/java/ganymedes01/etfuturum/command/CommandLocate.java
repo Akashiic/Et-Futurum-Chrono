@@ -35,6 +35,31 @@ public class CommandLocate extends CommandBase {
         return !TARGETS.isEmpty();
     }
 
+    /**
+     * @param id What was registered with {@link #register}
+     * @return The x and z of the nearest one, or null if there is none or if the world has none
+     */
+    public static int[] findNearest(String id, World world, int x, int z) {
+        LocateTarget target = TARGETS.get(id);
+        return target != null && target.isEnabled() && target.isValidWorld(world) ? findNearest(target, world, x, z) : null;
+    }
+
+    /** Searches one ring of chunks after the other. */
+    private static int[] findNearest(LocateTarget target, World world, int x, int z) {
+        for (int radius = 0; radius <= MAX_SEARCH_RADIUS; radius++) {
+            for (int dx = -radius; dx <= radius; dx++) {
+                int step = Math.abs(dx) == radius ? 1 : 2 * radius;
+                for (int dz = -radius; dz <= radius; dz += step) {
+                    int[] place = target.findInChunk(world, (x >> 4) + dx, (z >> 4) + dz);
+                    if (place != null) {
+                        return place;
+                    }
+                }
+            }
+        }
+        return null;
+    }
+
     private static IChatComponent message(EnumChatFormatting color, String key, Object... args) {
         IChatComponent component = new ChatComponentTranslation(LANG_PREFIX + key, args);
         component.getChatStyle().setColor(color);
@@ -90,48 +115,18 @@ public class CommandLocate extends CommandBase {
 
         int playerX = (int) sender.getPlayerCoordinates().posX;
         int playerZ = (int) sender.getPlayerCoordinates().posZ;
-        int centerChunkX = playerX >> 4;
-        int centerChunkZ = playerZ >> 4;
 
         sender.addChatMessage(message(EnumChatFormatting.YELLOW, id + ".searching"));
 
-        int foundX = Integer.MIN_VALUE;
-        int foundZ = Integer.MIN_VALUE;
-        double bestDistSq = Double.MAX_VALUE;
-
-        // Spiral search outward from player chunk
-        outer:
-        for (int radius = 0; radius <= MAX_SEARCH_RADIUS; radius++) {
-            for (int dx = -radius; dx <= radius; dx++) {
-                for (int dz = -radius; dz <= radius; dz++) {
-                    if (Math.abs(dx) != radius && Math.abs(dz) != radius) continue; // only check ring
-                    int chunkX = centerChunkX + dx;
-                    int chunkZ = centerChunkZ + dz;
-
-                    int[] pos = target.findInChunk(world, chunkX, chunkZ);
-                    if (pos == null) continue;
-
-                    int candidateX = pos[0];
-                    int candidateZ = pos[1];
-
-                    double distSq = (double)(candidateX - playerX) * (candidateX - playerX)
-                                  + (double)(candidateZ - playerZ) * (candidateZ - playerZ);
-                    if (distSq < bestDistSq) {
-                        bestDistSq = distSq;
-                        foundX = candidateX;
-                        foundZ = candidateZ;
-                    }
-                    // Once we've found something on this ring, keep checking the ring then stop
-                    if (radius > 0 && bestDistSq < Double.MAX_VALUE) break outer;
-                }
-            }
-            if (bestDistSq < Double.MAX_VALUE) break;
-        }
-
-        if (foundX == Integer.MIN_VALUE) {
+        int[] place = findNearest(target, world, playerX, playerZ);
+        if (place == null) {
             sender.addChatMessage(message(EnumChatFormatting.RED, id + ".notFound", MAX_SEARCH_RADIUS * 16));
         } else {
-            int distance = (int) Math.sqrt(bestDistSq);
+            int foundX = place[0];
+            int foundZ = place[1];
+            double distanceX = foundX - playerX;
+            double distanceZ = foundZ - playerZ;
+            int distance = (int) Math.sqrt(distanceX * distanceX + distanceZ * distanceZ);
             String teleport = "/tp " + foundX + " ~ " + foundZ;
             IChatComponent coords = new ChatComponentText(foundX + ", ~, " + foundZ);
             coords.getChatStyle()

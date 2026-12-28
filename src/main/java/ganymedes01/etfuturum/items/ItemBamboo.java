@@ -52,7 +52,7 @@ public class ItemBamboo extends BaseItem {
 			return false;
 		} else if (!player.canPlayerEdit(x, y, z, side, stack)) {
 			return false;
-		} else if (y == 255) {
+		} else if (y >= world.getHeight() - 1) {
 			return false;
 		} else if (world.canPlaceEntityOnSide(bamboo, x, y, z, false, side, player, stack)) {
 			int i1 = this.getMetadata(stack.getItemDamage());

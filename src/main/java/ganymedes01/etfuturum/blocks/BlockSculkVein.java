@@ -4,6 +4,7 @@ import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.blocks.sculk.ISculkSpreadable;
 import ganymedes01.etfuturum.blocks.sculk.SculkSpreader;
 import ganymedes01.etfuturum.client.sound.ModSounds;
+import ganymedes01.etfuturum.compat.CompatBelowCore;
 import ganymedes01.etfuturum.compat.CompatMisc;
 import ganymedes01.etfuturum.core.utils.Utils;
 import ganymedes01.etfuturum.tileentities.TileEntityGlowLichen;
@@ -262,7 +263,7 @@ public class BlockSculkVein extends BlockMultiface implements ISculkSpreadable {
 		int supportX = x + face.offsetX;
 		int supportY = y + face.offsetY;
 		int supportZ = z + face.offsetZ;
-		if (y < 0 || y >= world.getHeight() || !world.blockExists(x, y, z) || !world.blockExists(supportX, supportY, supportZ)) {
+		if (y < CompatBelowCore.getMinY(world) || y >= world.getHeight() || !world.blockExists(x, y, z) || !world.blockExists(supportX, supportY, supportZ)) {
 			return false;
 		}
 		Block support = world.getBlock(supportX, supportY, supportZ);

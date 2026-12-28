@@ -11,6 +11,8 @@ import ganymedes01.etfuturum.client.hand.HandMirror;
 import ganymedes01.etfuturum.client.hand.HandPlacer;
 import ganymedes01.etfuturum.client.hand.HandTransform;
 import ganymedes01.etfuturum.client.hand.MapBackground;
+import ganymedes01.etfuturum.client.renderer.item.HeldItemPose;
+import ganymedes01.etfuturum.client.renderer.item.ModernItemModels;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.entity.EntityClientPlayerMP;
 import net.minecraft.client.renderer.ItemRenderer;
@@ -50,7 +52,11 @@ public class MixinItemRenderer {
 		boolean leftHand = HandMirror.isMirrored();
 		boolean isPlaced = HandPlacer.begin(mc.thePlayer, stack, partialTicks);
 		try {
-			original.call(renderer, holder, stack, pass, type);
+			if (isPlaced) {
+				HeldItemPose.drawBlock(ModernItemModels.Place.FIRST_PERSON, () -> original.call(renderer, holder, stack, pass, type));
+			} else {
+				original.call(renderer, holder, stack, pass, type);
+			}
 		} finally {
 			if (isPlaced) {
 				HandPlacer.end(leftHand);

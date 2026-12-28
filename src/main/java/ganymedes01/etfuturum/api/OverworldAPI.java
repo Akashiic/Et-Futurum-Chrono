@@ -1,12 +1,16 @@
 package ganymedes01.etfuturum.api;
 
+import ganymedes01.etfuturum.core.utils.helpers.BlockPos;
 import ganymedes01.etfuturum.world.overworld.biome.OverworldBiome;
 import ganymedes01.etfuturum.world.overworld.biome.OverworldBiomeManager;
+import ganymedes01.etfuturum.world.structure.OceanMonumentData;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeGenBase;
 
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.WeakHashMap;
 
 /**
@@ -18,12 +22,16 @@ public final class OverworldAPI {
 	/**
 	 * Goes up when something is added.
 	 */
-	public static final int VERSION = 2;
+	public static final int VERSION = 3;
 
 	/**
 	 * The worlds with a generator of another mod, and if it makes the ores of vanilla too.
 	 */
 	private static final Map<World, Boolean> GENERATED = new WeakHashMap<>();
+	/**
+	 * What the generators of other mods build in their worlds instead of this one.
+	 */
+	private static final Map<World, Set<String>> STRUCTURES = new WeakHashMap<>();
 
 	private OverworldAPI() {
 	}
@@ -55,6 +63,37 @@ public final class OverworldAPI {
 	 */
 	public static synchronized boolean hasOres(World world) {
 		return GENERATED.getOrDefault(world, false);
+	}
+
+	/**
+	 * Tells this mod which of its structures the generator of a world builds itself, at the places of 26.4.1. This mod builds none of those there and
+	 * does not locate them. Has to be called at the same time as {@link #setGenerated}.
+	 *
+	 * @param structures The names for the locate command: {@code shipwreck}, {@code ruined_portal} and {@code monument}. Others do nothing.
+	 * @since 3
+	 */
+	public static synchronized void setStructures(World world, Set<String> structures) {
+		STRUCTURES.put(world, new HashSet<>(structures));
+	}
+
+	/**
+	 * @return If the generator of this world builds a structure in place of this mod. Always false for the worlds of clients.
+	 * @since 3
+	 */
+	public static synchronized boolean hasStructure(World world, String structure) {
+		Set<String> structures = STRUCTURES.get(world);
+		return structures != null && structures.contains(structure);
+	}
+
+	/**
+	 * Guardians spawn in an ocean monument that another mod has built.
+	 *
+	 * @param chunkX The chunk that the monument belongs to, one in each square of 32 chunks
+	 * @param x      The lowest corner of the building, which is 58 blocks wide and 23 high
+	 * @since 3
+	 */
+	public static void addMonument(World world, int chunkX, int chunkZ, int x, int y, int z) {
+		OceanMonumentData.get(world).add(chunkX, chunkZ, new BlockPos(x, y, z));
 	}
 
 	/**

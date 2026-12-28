@@ -10,6 +10,8 @@ import ganymedes01.etfuturum.core.utils.Utils;
 import ganymedes01.etfuturum.entities.EntityBee;
 import ganymedes01.etfuturum.lib.Reference;
 import ganymedes01.etfuturum.tileentities.TileEntityBeeHive;
+import ganymedes01.etfuturum.vibration.VibrationEvent;
+import ganymedes01.etfuturum.vibration.VibrationManager;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockContainer;
 import net.minecraft.block.material.Material;
@@ -26,6 +28,7 @@ import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.IIcon;
 import net.minecraft.util.MathHelper;
+import net.minecraft.world.Explosion;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
@@ -165,19 +168,21 @@ public class BlockBeeHive extends BlockContainer {
 		}
 	}
 
-	private void angerNearbyBees(World p_226881_1_, int x, int y, int z) {
-		AxisAlignedBB box = AxisAlignedBB.getBoundingBox(x, y, z, x + 1, y + 1, z + 1).expand(8.0D, 6.0D, 8.0D);
-		List<EntityBee> list = p_226881_1_.getEntitiesWithinAABB(EntityBee.class, box);
-		if (!list.isEmpty()) {
-			List<EntityPlayer> list1 = p_226881_1_.getEntitiesWithinAABB(EntityPlayer.class, box);
-			int i = list1.size();
-			for (EntityBee beeentity : list) {
-				if (beeentity.getAttackTarget() == null) {
-					beeentity.setBeeAttacker(list1.get(p_226881_1_.rand.nextInt(i)));
-				}
+	@SuppressWarnings("unchecked")
+	private void angerNearbyBees(World world, int x, int y, int z) {
+		if (world.isRemote) {
+			return;
+		}
+		AxisAlignedBB box = AxisAlignedBB.getBoundingBox(x, y, z, x + 1, y + 1, z + 1).expand(8, 6, 8);
+		List<EntityPlayer> players = world.getEntitiesWithinAABB(EntityPlayer.class, box);
+		if (players.isEmpty()) {
+			return;
+		}
+		for (EntityBee bee : (List<EntityBee>) world.getEntitiesWithinAABB(EntityBee.class, box)) {
+			if (bee.getAttackTarget() == null) {
+				bee.setAttackTarget(players.get(world.rand.nextInt(players.size())));
 			}
 		}
-
 	}
 
 	private void dropHoneyComb(World worldIn, int x, int y, int z) {
@@ -195,9 +200,12 @@ public class BlockBeeHive extends BlockContainer {
 				world.playSoundAtEntity(player, Reference.MCAssetVer + ":block.beehive.shear", 1.0F, 1.0F);
 				dropHoneyComb(world, x, y, z);
 				itemstack.damageItem(1, player);
+				VibrationManager.emit(world, VibrationEvent.SHEAR, x, y, z, player, null);
 				flag = true;
 			} else if (itemstack.getItem() == Items.glass_bottle) {
-				itemstack.stackSize--;
+				if (!player.capabilities.isCreativeMode) {
+					itemstack.stackSize--;
+				}
 				world.playSoundAtEntity(player, Reference.MCAssetVer + ":item.bottle.fill", 1.0F, 1.0F);
 				ItemStack bottle = ModItems.HONEY_BOTTLE.newItemStack();
 				if (itemstack.stackSize == 0) {
@@ -241,6 +249,7 @@ public class BlockBeeHive extends BlockContainer {
 
 	public void takeHoney(TileEntityBeeHive hive) {
 		hive.setHoneyLevel(0);
+		hive.markDirty();
 	}
 
 	@Override
@@ -271,7 +280,7 @@ public class BlockBeeHive extends BlockContainer {
 					for (ItemStack stack : itemStacks) {
 						dropBlockAsItem(world, x, y, z, stack);
 					}
-				} else if (!beehivetileentity.hasNoBees()) {
+				} else if (!player.capabilities.isCreativeMode) {
 					angerNearbyBees(world, x, y, z);
 					beehivetileentity.angerBees(player, TileEntityBeeHive.State.EMERGENCY);
 				}
@@ -280,6 +289,29 @@ public class BlockBeeHive extends BlockContainer {
 		}
 
 		super.onBlockHarvested(world, x, y, z, meta, player);
+	}
+
+	@Override
+	public void onBlockExploded(World world, int x, int y, int z, Explosion explosion) {
+		super.onBlockExploded(world, x, y, z, explosion);
+		angerNearbyBees(world, x, y, z);
+	}
+
+	/**
+	 * The bees leave when there is fire next to their hive.
+	 */
+	@Override
+	public void onNeighborBlockChange(World world, int x, int y, int z, Block neighbor) {
+		super.onNeighborBlockChange(world, x, y, z, neighbor);
+		if (world.isRemote || !(world.getTileEntity(x, y, z) instanceof TileEntityBeeHive hive) || hive.hasNoBees()) {
+			return;
+		}
+		for (ForgeDirection side : ForgeDirection.VALID_DIRECTIONS) {
+			if (world.getBlock(x + side.offsetX, y + side.offsetY, z + side.offsetZ).getMaterial() == Material.fire) {
+				hive.angerBees(null, TileEntityBeeHive.State.EMERGENCY);
+				return;
+			}
+		}
 	}
 
 	@Override

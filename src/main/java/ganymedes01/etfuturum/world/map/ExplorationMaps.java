@@ -1,6 +1,7 @@
 package ganymedes01.etfuturum.world.map;
 
 import com.google.common.collect.ImmutableList;
+import ganymedes01.etfuturum.api.OverworldAPI;
 import ganymedes01.etfuturum.ducks.IExplorationMap;
 import ganymedes01.etfuturum.world.EtFuturumWorldGenerator;
 import ganymedes01.etfuturum.world.overworld.biome.OverworldBiomeManager;
@@ -192,21 +193,33 @@ public final class ExplorationMaps {
 		return Math.floorDiv(coordinate + half, size) * size + size / 2 - half;
 	}
 
-	private static int[] find(World world, NBTTagCompound search, int x, int y, int z) {
-		if (locator != null) {
-			NBTTagCompound wanted = new NBTTagCompound();
-			wanted.setString(DESTINATION, search.getString(DESTINATION));
-			wanted.setInteger("X", x);
-			wanted.setInteger("Y", y);
-			wanted.setInteger("Z", z);
-			wanted.setInteger(RADIUS, search.getInteger(RADIUS));
-			wanted.setBoolean(SKIP_EXISTING, search.getBoolean(SKIP_EXISTING));
-			int[] found = locator.apply(world, wanted);
-			if (found != null) {
-				return found;
-			}
+	/**
+	 * Asks the mod that generates structures.
+	 *
+	 * @param destination A structure of 26.4
+	 * @param radius      In cells of the grid of the structure
+	 * @return The x and the z of the nearest one, or null if there is none or no such mod
+	 */
+	public static int[] findStructure(World world, String destination, int x, int y, int z, int radius, boolean skipExisting) {
+		if (locator == null) {
+			return null;
 		}
-		return MapTarget.MONUMENT.name.equals(search.getString(DECORATION)) && world.provider.dimensionId == 0 && EtFuturumWorldGenerator.isMonumentGenerationEnabled()
+		NBTTagCompound wanted = new NBTTagCompound();
+		wanted.setString(DESTINATION, destination);
+		wanted.setInteger("X", x);
+		wanted.setInteger("Y", y);
+		wanted.setInteger("Z", z);
+		wanted.setInteger(RADIUS, radius);
+		wanted.setBoolean(SKIP_EXISTING, skipExisting);
+		return locator.apply(world, wanted);
+	}
+
+	private static int[] find(World world, NBTTagCompound search, int x, int y, int z) {
+		int[] found = findStructure(world, search.getString(DESTINATION), x, y, z, search.getInteger(RADIUS), search.getBoolean(SKIP_EXISTING));
+		if (found != null) {
+			return found;
+		}
+		return MapTarget.MONUMENT.name.equals(search.getString(DECORATION)) && world.provider.dimensionId == 0 && !OverworldAPI.hasStructure(world, "monument") && EtFuturumWorldGenerator.isMonumentGenerationEnabled()
 				? findMonument(world, x >> 4, z >> 4, search.getInteger(RADIUS)) : null;
 	}
 

@@ -14,6 +14,8 @@ import org.lwjgl.opengl.GL11;
  */
 public final class HeldItemPose {
 
+	private static ModernItemModels.Place blockPlace;
+
 	private HeldItemPose() {
 	}
 
@@ -21,14 +23,38 @@ public final class HeldItemPose {
 	 * @param draw calls ItemRenderer, at the place where RenderPlayer and RenderBiped do it
 	 */
 	public static void draw(ItemStack stack, Runnable draw) {
-		if (!ConfigFunctions.enableModernHeldItemPose || !isSprite(stack)) {
+		if (!ConfigFunctions.enableModernHeldItemPose) {
 			draw.run();
+			return;
+		}
+		if (!isSprite(stack)) {
+			drawBlock(ModernItemModels.Place.THIRD_PERSON, draw);
 			return;
 		}
 		GL11.glPushMatrix();
 		HandTransforms.correctSpriteInHand(stack);
 		draw.run();
 		GL11.glPopMatrix();
+	}
+
+	/**
+	 * @param draw calls ItemRenderer for something that may be a block
+	 */
+	public static void drawBlock(ModernItemModels.Place place, Runnable draw) {
+		ModernItemModels.Place previous = blockPlace;
+		blockPlace = place;
+		try {
+			draw.run();
+		} finally {
+			blockPlace = previous;
+		}
+	}
+
+	/**
+	 * @return Where the block is that ItemRenderer is asked to draw, or null if it isn't known
+	 */
+	public static ModernItemModels.Place getBlockPlace() {
+		return blockPlace;
 	}
 
 	/**

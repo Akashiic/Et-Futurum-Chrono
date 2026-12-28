@@ -151,7 +151,7 @@ public class ItemBlockBanner extends ItemBlock {
 			return 0xFFFFFF;
 		}
 		EnumColor EnumColour = getBaseColor(stack);
-		return EnumColour.getRGB();
+		return EnumColour.getColor();
 	}
 
 	@Override
