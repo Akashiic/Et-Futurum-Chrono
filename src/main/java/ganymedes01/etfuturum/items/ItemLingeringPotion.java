@@ -5,7 +5,9 @@ import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import ganymedes01.etfuturum.EtFuturum;
 import ganymedes01.etfuturum.ModItems;
+import ganymedes01.etfuturum.client.tooltip.PotionTooltip;
 import ganymedes01.etfuturum.configuration.configs.ConfigBlocksItems;
+import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
 import ganymedes01.etfuturum.core.utils.Utils;
 import ganymedes01.etfuturum.dispenser.DispenserBehaviourLingeringPotion;
 import ganymedes01.etfuturum.entities.EntityLingeringPotion;
@@ -157,6 +159,10 @@ public class ItemLingeringPotion extends ItemPotion {
 
 	@Override
 	public void addInformation(ItemStack stack, EntityPlayer player, List<String> list, boolean isComplex) {
+		if (ConfigFunctions.enableModernTooltips) {
+			PotionTooltip.add(getEffects(stack), list);
+			return;
+		}
 		if (stack.getItemDamage() == 0)
 			return;
 

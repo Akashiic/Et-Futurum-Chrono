@@ -20,6 +20,7 @@ import ganymedes01.etfuturum.blocks.BlockShelfMushroom;
 import ganymedes01.etfuturum.blocks.BlockStrawBed;
 import ganymedes01.etfuturum.configuration.configs.ConfigMixins;
 import ganymedes01.etfuturum.core.utils.HorizontalFacing;
+import ganymedes01.etfuturum.core.utils.PlantRules;
 import ganymedes01.etfuturum.tileentities.TileEntityGlowLichen;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockAnvil;
@@ -430,7 +431,7 @@ public final class BlockShapes {
 			Block fruit = stem == Blocks.melon_stem ? Blocks.melon_block : stem == Blocks.pumpkin_stem ? Blocks.pumpkin : null;
 			for (int side = 2; side < 6 && fruit != null; side++) {
 				ForgeDirection direction = ForgeDirection.getOrientation(side);
-				if (world.getBlock(x + direction.offsetX, y, z + direction.offsetZ) == fruit) {
+				if (PlantRules.getFruitForStem(world.getBlock(x + direction.offsetX, y, z + direction.offsetZ)) == fruit) {
 					return direction;
 				}
 			}

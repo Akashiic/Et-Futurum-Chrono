@@ -4,6 +4,7 @@ import ganymedes01.etfuturum.client.model.quad.MobBlockModels;
 import ganymedes01.etfuturum.client.model.quad.QuadModel;
 import ganymedes01.etfuturum.client.sound.ModSounds;
 import ganymedes01.etfuturum.core.utils.helpers.BlockEntityData;
+import ganymedes01.etfuturum.items.ItemMobSpawnEgg;
 import ganymedes01.etfuturum.tileentities.TileEntityTrialSpawner;
 import net.minecraft.block.material.Material;
 import net.minecraft.creativetab.CreativeTabs;
@@ -64,10 +65,10 @@ public class BlockTrialSpawner extends BlockQuadModel {
 	public boolean onBlockActivated(World world, int x, int y, int z, EntityPlayer player, int side, float hitX, float hitY, float hitZ) {
 		ItemStack stack = player.getHeldItem();
 		TileEntityTrialSpawner spawner = getTile(world, x, y, z);
-		if (spawner == null || stack == null || stack.getItem() != Items.spawn_egg || !player.canPlayerEdit(x, y, z, side, stack)) {
+		if (spawner == null || stack == null || stack.getItem() != Items.spawn_egg && !(stack.getItem() instanceof ItemMobSpawnEgg) || !player.canPlayerEdit(x, y, z, side, stack)) {
 			return false;
 		}
-		String entity = EntityList.getStringFromID(stack.getItemDamage());
+		String entity = stack.getItem() == Items.spawn_egg ? EntityList.getStringFromID(stack.getItemDamage()) : ItemMobSpawnEgg.getEntityName(stack);
 		if (entity == null) {
 			return false;
 		}

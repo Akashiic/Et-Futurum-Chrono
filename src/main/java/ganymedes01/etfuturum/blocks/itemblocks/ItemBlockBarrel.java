@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.blocks.itemblocks;
 
+import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.blocks.BlockBarrel;
 import ganymedes01.etfuturum.core.utils.Utils;
 import net.minecraft.block.Block;
@@ -18,7 +19,7 @@ public class ItemBlockBarrel extends ItemBlock {
 
 	@Override
 	public void addInformation(ItemStack stack, EntityPlayer player, List lore, boolean f3h) {
-		if (field_150939_a instanceof BlockBarrel barrel) {
+		if (field_150939_a instanceof BlockBarrel barrel && field_150939_a != ModBlocks.BARREL.get()) {
 			lore.add(StatCollector.translateToLocalFormatted(Utils.getUnlocalisedName("barrel.tooltip.slots"), barrel.getType().getSize()));
 		}
 	}

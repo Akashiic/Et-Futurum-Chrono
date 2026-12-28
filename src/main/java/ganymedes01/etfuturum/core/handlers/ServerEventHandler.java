@@ -35,6 +35,7 @@ import ganymedes01.etfuturum.blocks.IOperatorBlock;
 import ganymedes01.etfuturum.client.sound.ModSounds;
 import ganymedes01.etfuturum.combat.AttackCharge;
 import ganymedes01.etfuturum.combat.AttackCooldown;
+import ganymedes01.etfuturum.combat.ModernArmor;
 import ganymedes01.etfuturum.compat.CompatWater;
 import ganymedes01.etfuturum.compat.ExternalContent;
 import ganymedes01.etfuturum.compat.ModsList;
@@ -97,6 +98,7 @@ import ganymedes01.etfuturum.gamerule.DoWeatherCycle;
 import ganymedes01.etfuturum.gamerule.PlayersSleepingPercentage;
 import ganymedes01.etfuturum.gamerule.RandomTickSpeed;
 import ganymedes01.etfuturum.items.ItemArrowTipped;
+import ganymedes01.etfuturum.items.ItemMobSpawnEgg;
 import ganymedes01.etfuturum.lib.Reference;
 import ganymedes01.etfuturum.network.AttackYawMessage;
 import ganymedes01.etfuturum.network.BlackHeartParticlesMessage;
@@ -1319,6 +1321,21 @@ public class ServerEventHandler {
 							}
 						}
 
+						if (ConfigFunctions.mobSpawnerEgging && oldBlock == Blocks.mob_spawner && heldStack != null && heldStack.getItem() instanceof ItemMobSpawnEgg
+								&& world.getTileEntity(x, y, z) instanceof TileEntityMobSpawner spawner && ItemMobSpawnEgg.setSpawner(heldStack, spawner.func_145881_a())) {
+							player.swingItem();
+							if (!world.isRemote) {
+								event.setResult(Result.ALLOW);
+								event.setCanceled(true);
+							}
+							spawner.markDirty();
+							world.markBlockForUpdate(x, y, z);
+							if (!player.capabilities.isCreativeMode) {
+								heldStack.stackSize--;
+							}
+							return;
+						}
+
 						//Grass pathing/Log Stripping
 						//This is nested into the same function since they use similar checks
 						if (heldStack != null) {
@@ -1777,6 +1794,10 @@ public class ServerEventHandler {
 		World world = event.entityPlayer.worldObj;
 
 		Entity target = event.target;
+		if (stack != null && stack.getItem() instanceof ItemMobSpawnEgg && ItemMobSpawnEgg.spawnBaby(stack, event.entityPlayer, target)) {
+			event.setCanceled(true);
+			return;
+		}
 		if (target instanceof EntityAnimal && stack != null) {
 			EntityAnimal animal = (EntityAnimal) event.target;
 			if (!animal.isChild()) {
@@ -1887,6 +1908,9 @@ public class ServerEventHandler {
 	}
 
 	private float applyArmorCalculations(EntityLivingBase entity, DamageSource p_70655_1_, float p_70655_2_) {
+		if (ModernArmor.appliesTo(entity)) {
+			return ModernArmor.absorb(entity, p_70655_1_, p_70655_2_);
+		}
 		if (!p_70655_1_.isUnblockable()) {
 			int i = 25 - entity.getTotalArmorValue();
 			float f1 = p_70655_2_ * i;
@@ -2106,10 +2130,8 @@ public class ServerEventHandler {
 		// If the attacker is a player spawn the hearts aligned and facing it
 		if (event.source instanceof EntityDamageSource) {
 			if (ConfigWorld.enableDmgIndicator) {
-				int amount = MathHelper.floor_float(Math.min(event.entityLiving.getHealth(), event.ammount) / 2F);
-				amount = (int) applyArmorCalculations(event.entityLiving, event.source, amount);
-				amount = (int) applyPotionDamageCalculations(event.entityLiving, event.source, amount);
-				amount = Math.min(amount, 25);
+				float damage = applyPotionDamageCalculations(event.entityLiving, event.source, applyArmorCalculations(event.entityLiving, event.source, event.ammount));
+				int amount = Math.min((int) (Math.min(event.entityLiving.getHealth(), damage) / 2F), 25);
 				if (amount > 0) {
 					EntityDamageSource src = (EntityDamageSource) event.source;
 					Entity attacker = src.getSourceOfDamage();

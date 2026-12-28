@@ -56,6 +56,7 @@ import ganymedes01.etfuturum.items.ItemSmithingTemplate;
 import ganymedes01.etfuturum.items.ItemSpear;
 import ganymedes01.etfuturum.items.ItemSpyglass;
 import ganymedes01.etfuturum.items.ItemSulfurCubeBucket;
+import ganymedes01.etfuturum.items.ItemMobSpawnEgg;
 import ganymedes01.etfuturum.items.ItemNautilusArmor;
 import ganymedes01.etfuturum.items.ItemNetheriteIngot;
 import ganymedes01.etfuturum.items.ItemNewBoat;
@@ -289,6 +290,7 @@ public enum ModItems {
 	COPPER_AXE(ConfigBlocksItems.enableCopperEquipment, new ItemEFRAxe(ModMaterials.COPPER_TOOL, -1, "copper_axe", "copper_axe", "ingotCopper")),
 	COPPER_HOE(ConfigBlocksItems.enableCopperEquipment, new ItemEFRHoe(ModMaterials.COPPER_TOOL, -1, "copper_hoe", "copper_hoe", "ingotCopper")),
 	COPPER_SWORD(ConfigBlocksItems.enableCopperEquipment, new ItemEFRSword(ModMaterials.COPPER_TOOL, -1, "copper_sword", "copper_sword", "ingotCopper")),
+	MOB_SPAWN_EGG(ConfigBlocksItems.enableMissingSpawnEggs, new ItemMobSpawnEgg()),
 	LEATHER_HORSE_ARMOR(ConfigBlocksItems.enableHorseArmors, new ItemHorseArmor(ItemHorseArmor.Type.LEATHER)),
 	COPPER_HORSE_ARMOR(ConfigBlocksItems.enableHorseArmors, new ItemHorseArmor(ItemHorseArmor.Type.COPPER)),
 	NETHERITE_HORSE_ARMOR(ConfigBlocksItems.enableHorseArmors && ConfigBlocksItems.enableNetherite, new ItemHorseArmor(ItemHorseArmor.Type.NETHERITE)),

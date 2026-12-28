@@ -6,6 +6,7 @@ import cpw.mods.fml.common.network.IGuiHandler;
 import cpw.mods.fml.common.registry.EntityRegistry;
 import cpw.mods.fml.common.registry.GameRegistry;
 import cpw.mods.fml.relauncher.Side;
+import ganymedes01.etfuturum.items.BookCopies;
 import ganymedes01.etfuturum.EtFuturum;
 import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.ModItems;
@@ -291,6 +292,9 @@ public class CommonProxy implements IGuiHandler {
 		MinecraftForge.EVENT_BUS.register(NetherMobHandler.INSTANCE);
 
 		FMLCommonHandler.instance().bus().register(WorldEventHandler.INSTANCE);
+		if (ConfigFunctions.enableBookGenerations) {
+			FMLCommonHandler.instance().bus().register(BookCopies.INSTANCE);
+		}
 		MinecraftForge.TERRAIN_GEN_BUS.register(WorldEventHandler.INSTANCE);
 
 		if (ConfigMixins.enableSpectatorMode) {

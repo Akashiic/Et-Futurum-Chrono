@@ -1,5 +1,12 @@
 package ganymedes01.etfuturum.client.gui.inventory;
 
+import org.lwjgl.opengl.GL12;
+import org.lwjgl.opengl.GL11;
+import ganymedes01.etfuturum.client.gui.modern.ModernGuis;
+import ganymedes01.etfuturum.client.gui.modern.WidgetTooltip;
+import ganymedes01.etfuturum.client.gui.modern.MenuBackground;
+import ganymedes01.etfuturum.client.gui.modern.GuiSprites;
+import ganymedes01.etfuturum.client.gui.modern.EntityPortrait;
 import com.google.common.collect.Lists;
 import ganymedes01.etfuturum.api.EnchantingFuelRegistry;
 import ganymedes01.etfuturum.client.OpenGLHelper;
@@ -31,6 +38,13 @@ import java.util.Random;
 public class GuiEnchantment extends GuiContainer {
 
 	private final ResourceLocation TEXTURE;
+	private static final int OPTION_HEIGHT = 19;
+	private static final ResourceLocation MODERN_TEXTURE = new ResourceLocation("textures/gui/container/enchanting_table.png");
+	private static final String[] NAMES = ("the elder scrolls klaatu berata niktu xyzzy bless curse light darkness fire air earth water hot dry cold wet ignite " +
+			"snuff embiggen twist shorten stretch fiddle destroy imbue galvanize enchant free limited range of towards inside sphere cube self other ball " +
+			"mental physical grow shrink demon elemental spirit animal creature beast humanoid undead fresh stale phnglui mglwnafh cthulhu rlyeh wgahnagl " +
+			"fhtagn baguette").split(" ");
+	private final Random nameRandom = new Random();
 	/**
 	 * The ResourceLocation containing the texture for the Book rendered above the enchantment table
 	 */
@@ -99,7 +113,8 @@ public class GuiEnchantment extends GuiContainer {
 	 */
 	@Override
 	protected void drawGuiContainerForegroundLayer(int mouseX, int mouseY) {
-		fontRendererObj.drawString(nameable == null ? I18n.format("container.enchant") : nameable, 12, 5, 4210752);
+		boolean modern = ModernGuis.areActive();
+		fontRendererObj.drawString(nameable == null ? I18n.format("container.enchant") : nameable, modern ? 8 : 12, modern ? 6 : 5, 4210752);
 		fontRendererObj.drawString(I18n.format(playerInventory.getInventoryName()), 8, ySize - 96 + 2, 4210752);
 	}
 
@@ -139,6 +154,10 @@ public class GuiEnchantment extends GuiContainer {
 	@Override
 	protected void drawGuiContainerBackgroundLayer(float partialTicks, int mouseX, int mouseY) {
 		OpenGLHelper.colour(1, 1, 1);
+		if (ModernGuis.areActive()) {
+			drawModernBackground(partialTicks, mouseX, mouseY);
+			return;
+		}
 		mc.getTextureManager().bindTexture(TEXTURE);
 		int k = (width - xSize) / 2;
 		int l = (height - ySize) / 2;
@@ -241,6 +260,83 @@ public class GuiEnchantment extends GuiContainer {
 		}
 	}
 
+	private void drawModernBackground(float partialTicks, int mouseX, int mouseY) {
+		mc.getTextureManager().bindTexture(MODERN_TEXTURE);
+		drawTexturedModalRect(guiLeft, guiTop, 0, 0, xSize, ySize);
+		if (container.noFuel) {
+			drawRect(guiLeft + 14, guiTop + 46, guiLeft + 52, guiTop + 64, 0xFFC6C6C6);
+			OpenGLHelper.colour(1, 1, 1);
+			GuiSprites.draw("container/slot", guiLeft + 24, guiTop + 46, 18, 18);
+		} else if (!container.getSlot(1).getHasStack()) {
+			GuiSprites.draw("container/slot/lapis_lazuli", guiLeft + 35, guiTop + 47, 16, 16);
+		}
+		drawModernBook(partialTicks);
+		nameRandom.setSeed(container.enchantmentSeed);
+		for (int option = 0; option < 3; option++) {
+			drawModernOption(option, mouseX, mouseY);
+		}
+		OpenGLHelper.colour(1, 1, 1);
+	}
+
+	private void drawModernBook(float partialTicks) {
+		float openness = oOpen + (open - oOpen) * partialTicks;
+		float page = oFlip + (flip - oFlip) * partialTicks;
+		MenuBackground.startClipping(guiLeft + 14, guiTop + 14, 38, 31, height);
+		GL11.glPushMatrix();
+		GL11.glTranslatef(guiLeft + 33, guiTop + 31, 50);
+		GL11.glScalef(40, 40, -40);
+		RenderHelper.enableStandardItemLighting();
+		EntityPortrait.moveLights();
+		GL11.glRotatef(180, 0, 1, 0);
+		GL11.glRotatef(25, 1, 0, 0);
+		GL11.glTranslatef((1 - openness) * 0.2F, (1 - openness) * 0.1F, (1 - openness) * 0.25F);
+		GL11.glRotatef(-(1 - openness) * 90 - 90, 0, 1, 0);
+		GL11.glRotatef(180, 1, 0, 0);
+		GL11.glEnable(GL12.GL_RESCALE_NORMAL);
+		GL11.glEnable(GL11.GL_DEPTH_TEST);
+		mc.getTextureManager().bindTexture(ENCHANTMENT_TABLE_BOOK_TEXTURE);
+		MODEL_BOOK.render(null, 0, getPageAngle(page + 0.25F), getPageAngle(page + 0.75F), openness, 0, 0.0625F);
+		GL11.glDisable(GL12.GL_RESCALE_NORMAL);
+		RenderHelper.disableStandardItemLighting();
+		GL11.glPopMatrix();
+		MenuBackground.stopClipping();
+	}
+
+	private static float getPageAngle(float flip) {
+		return MathHelper.clamp_float((flip - MathHelper.floor_float(flip)) * 1.6F - 0.3F, 0, 1);
+	}
+
+	private void drawModernOption(int option, int mouseX, int mouseY) {
+		int left = guiLeft + 60;
+		int top = guiTop + 14 + 19 * option;
+		int cost = container.enchantLevels[option];
+		boolean active = cost > 0 && (container.getLapisAmount() > option && mc.thePlayer.experienceLevel >= cost || mc.thePlayer.capabilities.isCreativeMode);
+		boolean highlighted = active && mouseX >= left && mouseY >= top && mouseX < left + 108 && mouseY < top + 19;
+		OpenGLHelper.colour(1, 1, 1);
+		GuiSprites.draw("container/enchanting_table/enchantment_slot" + (highlighted ? "_highlighted" : active ? "" : "_disabled"), left, top, 108, 19);
+		if (cost == 0) {
+			return;
+		}
+		String costText = String.valueOf(cost);
+		int nameWidth = 86 - fontRendererObj.getStringWidth(costText);
+		String name = mc.standardGalacticFontRenderer.trimStringToWidth(getRandomName(), nameWidth);
+		GuiSprites.draw("container/enchanting_table/level_" + (option + 1) + (active ? "" : "_disabled"), left + 1, top, 16, 16);
+		mc.standardGalacticFontRenderer.drawString(name, left + 20, top + 2, highlighted ? 0xFFFF80 : active ? 0x685E4A : 0x342F25);
+		fontRendererObj.drawStringWithShadow(costText, left + 20 + nameWidth, top + 9, active ? 0x80FF20 : 0x407F10);
+	}
+
+	private String getRandomName() {
+		StringBuilder name = new StringBuilder();
+		int count = nameRandom.nextInt(2) + 3;
+		for (int i = 0; i < count; i++) {
+			if (i > 0) {
+				name.append(' ');
+			}
+			name.append(NAMES[nameRandom.nextInt(NAMES.length)]);
+		}
+		return name.toString();
+	}
+
 	/**
 	 * Draws the screen and all the components in it. Args : mouseX, mouseY, renderPartialTicks
 	 */
@@ -255,13 +351,17 @@ public class GuiEnchantment extends GuiContainer {
 			int var8 = container.enchantmentIds[var6];
 			int var9 = var6 + 1;
 
-			if (func_146978_c/*isPointInRegion*/(60, 14 + 19 * var6, 108, 17, mouseX, mouseY) && var7 > 0 && var8 >= 0) {
+			if (func_146978_c/*isPointInRegion*/(60, 14 + 19 * var6, 108, OPTION_HEIGHT - 2, mouseX, mouseY) && var7 > 0 && var8 >= 0) {
 				ArrayList<String> var10 = Lists.newArrayList();
 				String var11;
 				Enchantment ench = var8 < Enchantment.enchantmentsList.length ? Enchantment.enchantmentsList[var8] : null;
 				if (ench != null) {
 					var11 = ench.getTranslatedName(container.enchantmentClueLevels[var6]);
-					var10.add(EnumChatFormatting.WHITE.toString() + EnumChatFormatting.ITALIC + I18n.format("container.enchant.clue", var11));
+					if (ModernGuis.areActive()) {
+						var10.add(EnumChatFormatting.WHITE + I18n.format("container.enchant.clue", EnumChatFormatting.GRAY + var11 + EnumChatFormatting.WHITE));
+					} else {
+						var10.add(EnumChatFormatting.WHITE.toString() + EnumChatFormatting.ITALIC + I18n.format("container.enchant.clue", var11));
+					}
 				}
 
 				if (!var4) {
@@ -300,7 +400,9 @@ public class GuiEnchantment extends GuiContainer {
 					}
 				}
 
-				drawHoveringText(var10, mouseX, mouseY, fontRendererObj);
+				WidgetTooltip.setPlain(true);
+				drawHoveringText(var10, mouseX, WidgetTooltip.getMouseY(mouseY, guiTop + 14 + OPTION_HEIGHT * var6, OPTION_HEIGHT, var10.size(), height), fontRendererObj);
+				WidgetTooltip.setPlain(false);
 				break;
 			}
 		}

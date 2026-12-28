@@ -1140,3 +1140,7 @@ mount.onboard=Нажмите %1$s, чтобы спешиться
 build.tooHigh=Максимальная высота строительства: %s
 screenshot.success=Снимок экрана сохранён как %s
 screenshot.failure=Не удалось сохранить снимок экрана: %s
+disconnect.loginFailedInfo.serversUnavailable=Серверы аутентификации недоступны. Попробуйте снова.
+selectWorld.allowCommands.info=Такие команды, как /gamemode, /experience
+soundCategory.hostile=Враждебные мобы
+soundCategory.neutral=Мирные мобы

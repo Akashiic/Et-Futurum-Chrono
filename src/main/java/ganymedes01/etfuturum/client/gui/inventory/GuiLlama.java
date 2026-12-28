@@ -1,5 +1,7 @@
 package ganymedes01.etfuturum.client.gui.inventory;
 
+import ganymedes01.etfuturum.client.gui.modern.EntityPortrait;
+import ganymedes01.etfuturum.client.gui.modern.ModernGuis;
 import ganymedes01.etfuturum.entities.EntityLlama;
 import ganymedes01.etfuturum.inventory.ContainerLlama;
 import net.minecraft.client.gui.inventory.GuiContainer;
@@ -50,6 +52,10 @@ public class GuiLlama extends GuiContainer {
 			func_146110_a/*drawModalRectWithCustomSizedTexture*/(guiLeft + 8, guiTop + 36, 0, 0, 16, 16, 16, 16);
 			GL11.glDisable(GL11.GL_BLEND);
 		}
-		GuiInventory.func_147046_a/*drawEntityOnScreen*/(guiLeft + 51, guiTop + 60, 17, guiLeft + 51 - mouseX, guiTop + 25 - mouseY, container.llama);
+		if (ModernGuis.areActive()) {
+			EntityPortrait.draw(guiLeft + 26, guiTop + 18, guiLeft + 78, guiTop + 70, 17, 0.25F, mouseX, mouseY, height, container.llama);
+		} else {
+			GuiInventory.func_147046_a/*drawEntityOnScreen*/(guiLeft + 51, guiTop + 60, 17, guiLeft + 51 - mouseX, guiTop + 25 - mouseY, container.llama);
+		}
 	}
 }

@@ -36,6 +36,9 @@ public class GuiEditWoodSign extends GuiScreen {
 		this.tileSign = p_i1097_1_;
 	}
 
+	public TileEntitySign getSign() {
+		return tileSign;
+	}
 
 	/**
 	 * Adds the buttons (and other controls) to the screen in question.

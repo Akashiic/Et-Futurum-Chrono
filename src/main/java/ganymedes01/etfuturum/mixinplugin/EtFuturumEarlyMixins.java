@@ -252,6 +252,41 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("cauldrons.MixinWorldServer");
 		}
 
+		if (ConfigFunctions.enableModernTooltips && side == MixinEnvironment.Side.CLIENT) {
+			mixins.add("tooltips.client.MixinItemEnchantedBook");
+			mixins.add("tooltips.client.MixinItemPotion");
+			mixins.add("tooltips.client.MixinItemStack");
+		}
+
+		if (ConfigFunctions.enableModernArmor) {
+			mixins.add("modernarmor.MixinArmorProperties");
+			mixins.add("modernarmor.MixinEnchantmentHelper");
+			mixins.add("modernarmor.MixinEntityLivingBase");
+		}
+
+		if (ConfigFunctions.enableModernKnockback) {
+			mixins.add("knockback.MixinEntityLivingBase");
+		}
+
+		if (ConfigFunctions.enableBookGenerations) {
+			mixins.add("bookcopies.MixinRecipeBookCloning");
+		}
+
+		if (ConfigFunctions.enableModernPlants) {
+			mixins.add("plants.MixinBlockCactus");
+			mixins.add("plants.MixinBlockCrops");
+			mixins.add("plants.MixinBlockGrass");
+			mixins.add("plants.MixinBlockMushroom");
+			mixins.add("plants.MixinBlockSapling");
+			mixins.add("plants.MixinBlockStem");
+			mixins.add("plants.MixinBlocksWithGrass");
+			mixins.add("plants.MixinItemSeeds");
+			mixins.add("plants.MixinWorldGenBigMushroom");
+			if (side == MixinEnvironment.Side.CLIENT) {
+				mixins.add("plants.client.MixinBlockStem");
+			}
+		}
+
 		if (ConfigFunctions.enableModernJukebox) {
 			mixins.add("jukebox.MixinBlockJukebox");
 			mixins.add("jukebox.MixinContainerChest");
@@ -500,6 +535,22 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 		if (ConfigBlocksItems.enableCartographyTable) {
 			mixins.add("cartography.MixinMapData");
 			mixins.add("cartography.MixinItemMap");
+		}
+
+		mixins.add("containernames.MixinEntityMinecartContainer");
+
+		if (ConfigFunctions.enableShiftClickIntoCraftingTable) {
+			mixins.add("craftingtable.MixinContainerWorkbench");
+		}
+
+		if (ConfigFunctions.enableModernMapColors) {
+			mixins.add("maps.MixinEntityPlayerMPColumns");
+			mixins.add("maps.MixinItemMapColors");
+			mixins.add("maps.MixinMapInfo");
+			if (side == MixinEnvironment.Side.CLIENT) {
+				mixins.add("maps.client.MixinMapItemRendererLight");
+				mixins.add("maps.client.MixinMapItemRendererInstance");
+			}
 		}
 
 		if (ConfigBlocksItems.enableExplorationMaps) {
@@ -980,6 +1031,10 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 				mixins.add("undeadarms.client.MixinModelZombie");
 			}
 
+			if (ConfigFunctions.enableModernDefaultSkins) {
+				mixins.add("skins.client.MixinAbstractClientPlayer");
+			}
+
 			if (ConfigFunctions.enableModernHeldItemPose) {
 				mixins.add("itempose.client.MixinRenderBiped");
 				mixins.add("itempose.client.MixinRenderPlayer");
@@ -1051,6 +1106,10 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 				mixins.add("savedhotbars.client.MixinKeyBinding");
 			}
 
+			mixins.add("containernames.client.MixinNetHandlerPlayClient");
+
+			mixins.add("containernames.client.MixinNetHandlerPlayClient");
+
 			if (ConfigFunctions.enableModernGuis) {
 				mixins.add("moderngui.client.MixinGuiButton");
 				mixins.add("moderngui.client.MixinGuiSliders");
@@ -1068,6 +1127,11 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 				mixins.add("moderngui.client.MixinGuiContainerCreative");
 				mixins.add("moderngui.client.MixinGuiAchievement");
 				mixins.add("moderngui.client.MixinGuiRepair");
+				mixins.add("moderngui.client.MixinGuiCrafting");
+				mixins.add("moderngui.client.MixinCenteredTitle");
+				mixins.add("moderngui.client.MixinGuiBeacon");
+				mixins.add("moderngui.client.MixinGuiBeacon_Button");
+				mixins.add("moderngui.client.MixinRenderItem_DurabilityBar");
 				mixins.add("moderngui.client.MixinGuiIngameMenu");
 				if (ConfigFunctions.enableModernCreativeTabs) {
 					mixins.add("moderngui.client.MixinGuiContainerCreative_Tabs");
@@ -1078,6 +1142,7 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 				mixins.add("moderngui.client.MixinGuiKeyBindingList");
 				mixins.add("moderngui.client.MixinGuiKeyBindingList_KeyEntry");
 				mixins.add("moderngui.client.MixinGuiKeyBindingList_CategoryEntry");
+				mixins.add("moderngui.client.GuiEditSignAccessor");
 				mixins.add("moderngui.client.GuiLanguageListAccessor");
 				mixins.add("moderngui.client.MixinGuiLanguage");
 				if (ConfigFunctions.enableRecipeBook) {
@@ -1118,6 +1183,7 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 				mixins.add("moblayers.client.MixinRenderMinecart");
 				mixins.add("moblayers.client.RenderAccessor");
 				mixins.add("dripparticles.client.MixinEntityDropParticleFX");
+				mixins.add("font.client.MixinFontRenderer");
 				mixins.add("glint.client.MixinItemPotion");
 				mixins.add("glint.client.MixinItemRenderer");
 				mixins.add("glint.client.MixinRenderItem");

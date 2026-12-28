@@ -4,8 +4,10 @@ import com.google.common.collect.HashMultimap;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import ganymedes01.etfuturum.EtFuturum;
+import ganymedes01.etfuturum.client.tooltip.PotionTooltip;
 import ganymedes01.etfuturum.configuration.configs.ConfigBlocksItems;
 import ganymedes01.etfuturum.configuration.configs.ConfigEnchantsPotions;
+import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
 import ganymedes01.etfuturum.core.utils.Utils;
 import ganymedes01.etfuturum.dispenser.DispenserBehaviourTippedArrow;
 import ganymedes01.etfuturum.potion.ModernBrewing;
@@ -219,6 +221,10 @@ public class ItemArrowTipped extends Item {
 	@Override
 	public void addInformation(ItemStack stack, EntityPlayer p_77624_2_, List<String> list, boolean p_77624_4_) {
 		List<PotionEffect> list1 = getEffects(stack);
+		if (ConfigFunctions.enableModernTooltips) {
+			PotionTooltip.add(list1, list);
+			return;
+		}
 		HashMultimap<String, AttributeModifier> hashmultimap = HashMultimap.create();
 		Iterator<PotionEffect> iterator1;
 

@@ -1,6 +1,7 @@
 package ganymedes01.etfuturum.inventory;
 
 import ganymedes01.etfuturum.spectator.SpectatorMode;
+import ganymedes01.etfuturum.tileentities.TileEntityShulkerBox;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.inventory.Container;
@@ -35,7 +36,7 @@ public class ContainerChestGeneric extends Container {
 
 		int padL = slim ? 12 : 8; // padding on left and right
 		int padT = slim ? 8 : 18; // padding on top
-		int sep1H = slim ? 4 : 13; // height of separator
+		int sep1H = slim ? 4 : p_i1806_2_ instanceof TileEntityShulkerBox ? 12 : 13; // height of separator
 		int sep2H = 4; // height of separator
 
 		int slotStartXOff = 0;

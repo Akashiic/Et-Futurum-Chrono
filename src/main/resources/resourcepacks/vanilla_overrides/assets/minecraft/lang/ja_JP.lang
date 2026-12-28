@@ -1130,3 +1130,7 @@ mount.onboard=%1$sで降りる
 build.tooHigh=建築高度上限は%sです
 screenshot.success=スクリーンショットを%sとして保存しました
 screenshot.failure=スクリーンショットを保存できませんでした：%s
+disconnect.loginFailedInfo.serversUnavailable=認証サーバーに接続できませんでした。もう一度お試しください。
+selectWorld.allowCommands.info=/gamemode、/experience等のコマンド
+soundCategory.hostile=敵対的Mob
+soundCategory.neutral=友好的Mob
