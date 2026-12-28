@@ -621,6 +621,20 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("effectparticles.MixinEntityLivingBase");
 		}
 
+		if (ConfigEnchantsPotions.modernEffectStacking) {
+			mixins.add("effectstacking.MixinPotionEffect");
+			mixins.add("effectstacking.PotionEffectAccessor");
+			mixins.add("effectstacking.MixinEntityLivingBase");
+			mixins.add("effectstacking.EntityLivingBaseAccessor");
+			if (side == MixinEnvironment.Side.CLIENT) {
+				mixins.add("effectstacking.client.MixinNetHandlerPlayClient");
+			}
+		}
+
+		if (ConfigFunctions.enableModernAirSupply) {
+			mixins.add("airsupply.MixinEntityLivingBase");
+		}
+
 		if (ConfigEntities.enableModernMobSwimming) {
 			mixins.add("mobswimming.MixinEntityLivingBase");
 		}
@@ -1099,6 +1113,10 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 				mixins.add("moderngui.client.MixinGuiScrollingList");
 				mixins.add("moderngui.client.MixinGuiMainMenu");
 				mixins.add("moderngui.client.MixinGuiIngameForge");
+				if (ConfigFunctions.enableModernHud) {
+					mixins.add("hud.client.MixinGuiIngameForge");
+					mixins.add("hud.client.MixinGuiIngame");
+				}
 				mixins.add("moderngui.client.MixinGuiContainer_Highlight");
 				mixins.add("moderngui.client.MixinGuiContainer_Effects");
 				mixins.add("moderngui.client.MixinInventoryEffectRenderer");

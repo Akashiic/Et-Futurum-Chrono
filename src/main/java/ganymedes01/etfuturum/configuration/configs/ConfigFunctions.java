@@ -185,6 +185,8 @@ public class ConfigFunctions extends ConfigBase {
 	public static boolean enableModernDyeColors;
 	public static boolean enableModernUndeadArms;
 	public static boolean enableModernGuis;
+	public static boolean enableModernHud;
+	public static boolean enableModernAirSupply;
 	public static boolean enableModernCreativeTabs;
 	public static boolean enableSavedHotbars;
 	public static boolean enableRecipeBook;
@@ -279,6 +281,7 @@ public class ConfigFunctions extends ConfigBase {
 		enableFloatingTrapDoors = getBoolean("enableFloatingTrapDoors", catChanges, true, "");
 		enableHayBaleFalls = getBoolean("enableHayBaleFalls", catChanges, true, "If true, fall damage on a hay bale will be reduced");
 		enableModernHunger = getBoolean("enableModernHunger", catChanges, true, "Hunger works like in newer versions: whoever isn't hungry heals fast as long as there is saturation, healing costs more, and jumping, fighting, mining and being hurt make less hungry. Fast healing is left out if AppleCore is installed.");
+		enableModernAirSupply = getBoolean("enableModernAirSupply", catChanges, true, "Air comes back bit by bit after leaving the water, like in newer versions, instead of all at once.");
 		enableModernFoodEffects = getBoolean("enableModernFoodEffects", catChanges, true, "Enchanted golden apples give less regeneration but four times the absorption, and pufferfish are less poisonous, like in newer versions.");
 		enableHoeMining = getBoolean("enableHoeMining", catChanges, true, "Allows blocks like hay bales, leaves etc to mine faster with hoes");
 		hayBaleReducePercent = getInt("hayBaleReducePercent", catChanges, 20, 0, 99, "If enableHayBaleFalls is true, what percent should we keep for the fall damage?");
@@ -345,6 +348,7 @@ public class ConfigFunctions extends ConfigBase {
 		enableNewTextures = getBoolean("enableNewTextures", catClient, true, "Replace the old textures of blocks, items, mobs and effect icons with the ones of a modern version. They are downloaded from Mojang the first time the game is opened (about 42 MB).");
 		enableNewTexturesInMods = getBoolean("enableNewTexturesInMods", catClient, true, "The blocks of other mods that are drawn over the old stone, netherrack, end stone, gravel, planks, etc., such as their ores, get the new ones behind them. Needs enableNewTextures.");
 		enableModernGuis = getBoolean("enableModernGuis", catClient, true, "The screens look and work like in newer versions: the inventory, the menus, the buttons and the title screen. Their textures are downloaded from Mojang the first time the game is opened, with the ones of enableNewTextures (and 3 MB more for the title screen).");
+		enableModernHud = getBoolean("enableModernHud", catClient, true, "The bars above the hotbar look like in newer versions: bubbles that are gone leave an empty one, hearts freeze in powder snow and blink when they come back, the hunger bar and the level stay while riding, messages are above the bars instead of over them, and there is no crosshair in third person. Needs enableModernGuis.");
 		enableModernCreativeTabs = getBoolean("enableModernCreativeTabs", catClient, true, "The creative inventory has the tabs of newer versions, with the items in their places and in their order. The tabs of other mods stay, and what they have in the old tabs goes to the new tab that is most like it. Needs enableModernGuis.");
 		enableSavedHotbars = getBoolean("enableSavedHotbars", catClient, true, "In creative mode, holding C with the key of a hotbar slot saves the hotbar, and X brings it back. The creative inventory has a tab with the saved hotbars, which needs enableModernCreativeTabs. They are kept in hotbar.nbt, in the folder of the game.");
 		enableModernDyeColors = getBoolean("enableModernDyeColors", catSettings, true, "Sheep, collars, banners, shields, beacon beams and leather armor have the dye colors of newer versions. Use the same setting on the server and the client.");

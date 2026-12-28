@@ -90,8 +90,8 @@ public class UnderwaterAmbience {
 		int bubbles = underwater ? MathHelper.clamp_int(MathHelper.ceiling_double_int((player.getAir() - 2) * (double) BUBBLES / MAX_AIR), 0, BUBBLES) : BUBBLES;
 		if (bubbles < lastBubbles && !player.capabilities.disableDamage) {
 			int popped = BUBBLES - bubbles;
-			float volume = 0.5F + 0.1F * Math.max(0, popped - 2);
-			float pitch = 1.0F + 0.1F * Math.max(0, popped - 4);
+			float volume = 0.5F + 0.1F * Math.max(0, popped - 3);
+			float pitch = 1.0F + 0.1F * Math.max(0, popped - 5);
 			player.worldObj.playSound(player.posX, player.posY, player.posZ, Reference.MCAssetVer + ":ui.hud.bubble_pop", volume, pitch, false);
 		}
 		lastBubbles = bubbles;
