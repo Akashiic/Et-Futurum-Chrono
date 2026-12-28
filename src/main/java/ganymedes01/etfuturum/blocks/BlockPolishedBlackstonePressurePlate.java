@@ -7,7 +7,7 @@ import net.minecraft.block.material.Material;
 
 public class BlockPolishedBlackstonePressurePlate extends BlockPressurePlate {
 	public BlockPolishedBlackstonePressurePlate() {
-		super("polished_blackstone", Material.rock, Sensitivity.everything);
+		super("polished_blackstone", Material.rock, Sensitivity.mobs);
 		setHardness(0.5F);
 		setBlockName(Utils.getUnlocalisedName("polished_blackstone_pressure_plate"));
 		setCreativeTab(EtFuturum.creativeTabBlocks);
