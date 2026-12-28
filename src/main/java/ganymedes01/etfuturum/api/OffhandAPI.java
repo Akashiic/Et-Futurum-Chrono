@@ -5,6 +5,8 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 
+import java.util.function.Predicate;
+
 /**
  * The off hand that this mod gives to players. While an item in it is used, it is swapped with the main hand, so
  * EntityPlayer.getHeldItem returns that item and most items work without knowing about it.
@@ -61,5 +63,28 @@ public final class OffhandAPI {
 	 */
 	public static void addItemUsedFirst(Class<? extends Item> itemClass) {
 		Offhand.addItemUsedFirst(itemClass);
+	}
+
+	/**
+	 * With a sword in the main hand a right click uses the off hand first, because blocking would never let it do anything. Every item with
+	 * EnumAction.block is taken for a sword, except for shields and these, which are used from the main hand first.
+	 */
+	public static void addItemNotSword(Class<? extends Item> itemClass) {
+		Offhand.addItemNotSword(itemClass);
+	}
+
+	/**
+	 * A right click uses the second hand only if the first one has done nothing, which is told by the item stack, a new entity and so on. An
+	 * item that does something else calls this, on the side or sides where it does.
+	 */
+	public static void markHandActed(EntityPlayer player) {
+		Offhand.markActed(player);
+	}
+
+	/**
+	 * The key that swaps the hands does nothing if the condition is false for the player. It is tested on the server.
+	 */
+	public static void addSwapCondition(Predicate<EntityPlayer> condition) {
+		Offhand.addSwapCondition(condition);
 	}
 }

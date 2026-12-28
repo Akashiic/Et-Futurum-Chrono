@@ -62,9 +62,9 @@ The first pull request was merged on December 23, 2026. Five days and 51 merged 
 | 🌍 Overworld | ✅ | Relief, caves, biomes, oceans, structures ([with VitaGenesis](#-the-family)) |
 | 🖥️ Screens and recipe book | ✅ | Menus, inventory, creative tabs, advancements, options and the recipe book |
 | ✋ Off hand | ✅ | Its own slot, swapped with F, for shields, torches, food, maps, totems and more |
-| 🌌 The End | 🔜 | Started: the dragon fight, gateways, fog, music and advancements are in. Terrain and biomes of the outer islands ([with VitaGenesis](#-the-family)) are off by default |
+| 🌌 The End | ✅ | Dragon fight, gateways, fog, music and advancements; terrain, biomes, chorus plants and end cities ([with VitaGenesis](#-the-family), and `endDimensionProvider` on) |
 
-✅ playable, with small gaps listed in [Coming next](#-coming-next) · 🔜 planned
+✅ playable, with small gaps listed in [Coming next](#-coming-next)
 
 ## 🧱 Blocks and textures
 
@@ -123,6 +123,7 @@ From the axolotl to the Warden, with their own behavior, sounds and animations.
 - 🔮 **Magic:** Soul Speed, Depth Strider, the curses, the trial potions, Luck and the Turtle Master.
 - 🔨 **Workstations:** smithing table with templates, loom, stonecutter and cartography table.
 - 🧭 **Tools:** bundles, spyglass, recovery compass, copper gear and horse armor.
+- 🗺️ **Exploration maps:** in chests and from cartographers, to villages, temples, treasure and more ([with VitaGenesis](#-the-family)).
 - 📜 **Commands and rules:** modern selectors, game rules and commands, two-sided signs with glowing text, leads that tie boats and mobs together.
 - 🏘️ **World life:** villagers that work, farm, meet at the bell, sleep in beds and hide from danger, raids and the full dragon fight.
 
@@ -179,8 +180,7 @@ Five biomes with their own fog, sounds and mobs, bastions and fortresses, and pi
 
 ## 🔭 Coming next
 
-- 🌌 **The End**, icebergs and the new desert temples and wells.
-- 🧩 **Small gaps:** structure maps, commands such as `/worldborder` and `/bossbar`,
+- 🧩 **Small gaps:** commands such as `/worldborder` and `/bossbar`,
   and recipes with a type of their own from other mods in the recipe book.
 
 ## 👪 The family

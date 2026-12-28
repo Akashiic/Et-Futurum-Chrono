@@ -278,6 +278,20 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("cartography.MixinItemMap");
 		}
 
+		if (ConfigBlocksItems.enableExplorationMaps) {
+			mixins.add("maps.MixinEntityPlayerMP");
+			mixins.add("maps.MixinItemEmptyMap");
+			mixins.add("maps.MixinItemMapBase");
+			mixins.add("maps.MixinMapData");
+			mixins.add("maps.MixinRecipesMapCloning");
+			mixins.add("maps.MixinRecipesMapExtending");
+			if (side == MixinEnvironment.Side.CLIENT) {
+				mixins.add("maps.client.MixinItemMapBase");
+				mixins.add("maps.client.MixinMapData");
+				mixins.add("maps.client.MixinMapItemRenderer");
+			}
+		}
+
 		if (ConfigEnchantsPotions.enableDepthStrider) {
 			mixins.add("depthstrider.MixinEntityLivingBase");
 		}

@@ -1020,4 +1020,10 @@ public class CommonProxy implements IGuiHandler {
 	 */
 	public void loadComplete() {
 	}
+
+	/**
+	 * A hand of the player of this client has done something for sure.
+	 */
+	public void markHandActed(EntityPlayer player) {
+	}
 }

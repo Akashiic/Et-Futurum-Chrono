@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.offhand;
 
+import ganymedes01.etfuturum.EtFuturum;
 import ganymedes01.etfuturum.configuration.configs.ConfigMechanics;
 import ganymedes01.etfuturum.ducks.IOffhandInventory;
 import ganymedes01.etfuturum.ducks.IOffhandUser;
@@ -7,12 +8,16 @@ import ganymedes01.etfuturum.items.ItemShield;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.entity.player.InventoryPlayer;
+import net.minecraft.item.EnumAction;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 
+import java.util.List;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.function.BooleanSupplier;
+import java.util.function.Predicate;
 
 /**
  * The second hand of players. Its stack isn't in the main inventory, whose size mods rely on. To use it, the two hands are swapped for as
@@ -31,6 +36,8 @@ public final class Offhand {
 
 	private static final Set<Class<? extends Item>> USED_FIRST = ConcurrentHashMap.newKeySet();
 	private static final Set<Class<? extends Item>> USED_LAST = ConcurrentHashMap.newKeySet();
+	private static final Set<Class<? extends Item>> NOT_SWORDS = ConcurrentHashMap.newKeySet();
+	private static final List<Predicate<EntityPlayer>> SWAP_CONDITIONS = new CopyOnWriteArrayList<>();
 
 	private static volatile boolean enabledOnServer;
 
@@ -120,6 +127,47 @@ public final class Offhand {
 	}
 
 	/**
+	 * These are held up like a sword or a shield, but aren't swords.
+	 */
+	public static void addItemNotSword(Class<? extends Item> itemClass) {
+		NOT_SWORDS.add(itemClass);
+	}
+
+	/**
+	 * @return If using it would never let the other hand do anything, while swords do nothing at all in newer versions
+	 */
+	public static boolean isSword(ItemStack stack) {
+		return stack != null && stack.getItemUseAction() == EnumAction.block && !ItemShield.isShield(stack) && !isOneOf(stack, NOT_SWORDS);
+	}
+
+	/**
+	 * The key that swaps the hands only does it if all of these are true.
+	 */
+	public static void addSwapCondition(Predicate<EntityPlayer> condition) {
+		SWAP_CONDITIONS.add(condition);
+	}
+
+	private static boolean canSwapHands(EntityPlayer player) {
+		for (Predicate<EntityPlayer> condition : SWAP_CONDITIONS) {
+			if (!condition.test(player)) {
+				return false;
+			}
+		}
+		return true;
+	}
+
+	/**
+	 * The hand that is used now has done something for sure.
+	 */
+	public static void markActed(EntityPlayer player) {
+		if (player.worldObj.isRemote) {
+			EtFuturum.proxy.markHandActed(player);
+		} else {
+			OffhandServer.onHandActed(player);
+		}
+	}
+
+	/**
 	 * @return If a mod wants the off hand to be used before the main hand
 	 */
 	public static boolean isUsedFirst(ItemStack main, ItemStack offhand) {
@@ -182,7 +230,8 @@ public final class Offhand {
 	 */
 	static void swapHands(EntityPlayer player) {
 		InventoryPlayer inventory = player.inventory;
-		if (!isAvailable(player) || isSwapped(player) || inventory.currentItem < 0 || inventory.currentItem >= InventoryPlayer.getHotbarSize()) {
+		if (!isAvailable(player) || isSwapped(player) || inventory.currentItem < 0 || inventory.currentItem >= InventoryPlayer.getHotbarSize()
+				|| !canSwapHands(player)) {
 			return;
 		}
 		ItemStack held = inventory.getCurrentItem();
