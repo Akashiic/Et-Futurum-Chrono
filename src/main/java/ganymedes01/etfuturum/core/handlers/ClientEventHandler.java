@@ -38,6 +38,7 @@ import ganymedes01.etfuturum.client.sound.EndFlashSound;
 import ganymedes01.etfuturum.client.sound.MoodSounds;
 import ganymedes01.etfuturum.client.sound.ElytraSound;
 import ganymedes01.etfuturum.client.sound.ModSounds;
+import ganymedes01.etfuturum.client.sound.NoteBlockInstruments;
 import ganymedes01.etfuturum.client.sound.NetherSounds;
 import ganymedes01.etfuturum.client.sound.UnderwaterAmbience;
 import ganymedes01.etfuturum.configuration.ConfigBase;
@@ -485,59 +486,18 @@ public class ClientEventHandler {
 			}
 
 			// --- Note Blocks --- //
-			if (ConfigSounds.noteBlockNotes && world.getBlock(MathHelper.floor_float(soundX), MathHelper.floor_float(soundY), MathHelper.floor_float(soundZ)) instanceof BlockNote &&
-					(event.name.equals("note.harp") || event.name.equals("note.snare") || event.name.equals("note.hat") || event.name.equals("note.bd"))) {
-				String instrumentToPlay = event.name;
-				String blockName = "";
-
-				Block blockBeneath = world.getBlock(
-						MathHelper.floor_float(soundX),
-						MathHelper.floor_float(soundY) - 1,
-						MathHelper.floor_float(soundZ));
-				Item item = Item.getItemFromBlock(blockBeneath);
-				if (item != null && item.getHasSubtypes()) {
-					try {
-						STORAGE_STACK.func_150996_a(item); // setItem
-						STORAGE_STACK.setItemDamage(world.getBlockMetadata(MathHelper.floor_float(soundX), MathHelper.floor_float(soundY) - 1, MathHelper.floor_float(soundZ)));
-						blockName = item.getUnlocalizedName(STORAGE_STACK).toLowerCase();
-					} catch (
-							Exception e) {/*In case a mod doesn't have a catch for invalid meta states and throws an error, just ignore it and proceed*/}
+			if (ConfigSounds.noteBlockNotes && event.name.startsWith("note.")) {
+				int noteX = MathHelper.floor_float(soundX);
+				int noteY = MathHelper.floor_float(soundY);
+				int noteZ = MathHelper.floor_float(soundZ);
+				if (world.getBlock(noteX, noteY, noteZ) instanceof BlockNote) {
+					String instrument = NoteBlockInstruments.getSound(world, noteX, noteY - 1, noteZ);
+					if (instrument != null && !instrument.equals(event.name)) {
+						event.result = new PositionedSoundRecord(new ResourceLocation(instrument), event.sound.getVolume(), event.sound.getPitch(), soundX, soundY, soundZ);
+					}
+					return;
 				}
-
-				if (blockName.equals("")) {
-					blockName = blockBeneath.getUnlocalizedName().toLowerCase();
-				}
-
-				// Specific blocks
-				if (blockBeneath == Blocks.soul_sand) {
-					instrumentToPlay = Reference.MCAssetVer + ":block.note_block.cow_bell";
-				} else if (blockName.contains("hay")) {
-					instrumentToPlay = Reference.MCAssetVer + ":block.note_block.banjo";
-				} else if (EtFuturum.hasDictTag(blockBeneath, "blockGold")) {
-					instrumentToPlay = Reference.MCAssetVer + ":block.note_block.bell";
-				} else if (EtFuturum.hasDictTag(blockBeneath, "blockEmerald")) {
-					instrumentToPlay = Reference.MCAssetVer + ":block.note_block.bit";
-				} else if (blockName.contains("packed") && blockName.contains("ice")) {
-					instrumentToPlay = Reference.MCAssetVer + ":block.note_block.chime";
-				} else if (blockName.contains("pumpkin")) {
-					instrumentToPlay = Reference.MCAssetVer + ":block.note_block.didgeridoo";
-				} else if (blockBeneath.getMaterial() == Material.clay) {
-					instrumentToPlay = Reference.MCAssetVer + ":block.note_block.flute";
-				} else if (EtFuturum.hasDictTag(blockBeneath, "blockIron")) {
-					instrumentToPlay = Reference.MCAssetVer + ":block.note_block.iron_xylophone";
-				} else if (blockBeneath.getMaterial() == Material.cloth) {
-					instrumentToPlay = Reference.MCAssetVer + ":block.note_block.guitar";
-				} else if (blockBeneath == ModBlocks.COPPER_BLOCK.get()) {
-					instrumentToPlay = Reference.MCAssetVer + ":block.note_block." + getTrumpet(blockBeneath, world.getBlockMetadata(x, y - 1, z));
-				} else if (blockName.contains("bone") || blockName.contains("ivory")) {
-					instrumentToPlay = Reference.MCAssetVer + ":block.note_block.xylophone";
-				}
-				if (event.name.equals(instrumentToPlay)) return;
-
-				event.result = new PositionedSoundRecord(new ResourceLocation(instrumentToPlay), instrumentToPlay.equals(Reference.MCAssetVer + ":block.note_block.iron_xylophone") ? 1F : event.sound.getVolume(), event.sound.getPitch(), soundX, soundY, soundZ);
-				return;
 			}
-
 
 			// --- Book page turn --- //
 			if (mc.currentScreen instanceof GuiScreenBook gui && event.name.equals("gui.button.press")) {
@@ -581,15 +541,6 @@ public class ClientEventHandler {
 	/**
 	 * Copper sounds different the more oxidized it is. Waxed copper has the same stages.
 	 */
-	private static String getTrumpet(Block block, int meta) {
-		return switch (((IDegradable) block).getCopperMeta(meta) & 3) {
-			case 1 -> "trumpet_exposed";
-			case 2 -> "trumpet_weathered";
-			case 3 -> "trumpet_oxidized";
-			default -> "trumpet";
-		};
-	}
-
 	private String getReplacementDoorSound(Block block, String string) {
 		Random random = new Random();
 		String closeOrOpen = random.nextBoolean() ? "open" : "close";

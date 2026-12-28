@@ -2,6 +2,8 @@ package ganymedes01.etfuturum.mixins.early.sounds;
 
 import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.lib.Reference;
+import ganymedes01.etfuturum.vibration.VibrationEvent;
+import ganymedes01.etfuturum.vibration.VibrationManager;
 import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
 import net.minecraft.tileentity.TileEntityNote;
@@ -27,6 +29,7 @@ public class MixinTileEntityNote {
 		String mob = etfuturum$getMobOfHead(world, x, y + 1, z);
 		if (mob != null) {
 			world.playSoundEffect(x + 0.5D, y + 0.5D, z + 0.5D, Reference.MCAssetVer + ":block.note_block.imitate." + mob, 3.0F, 1.0F);
+			VibrationManager.emit(world, VibrationEvent.NOTE_BLOCK_PLAY, x, y, z, null, null);
 			ci.cancel();
 		}
 	}
