@@ -344,6 +344,10 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("squidink.MixinEntitySquid");
 		}
 
+		if ((ConfigEntities.enableSquidInk || ConfigEntities.enableModernAnimals) && side == MixinEnvironment.Side.CLIENT) {
+			mixins.add("squidink.client.MixinEntitySquid");
+		}
+
 		if (ConfigEntities.enableModernZombifiedPiglins) {
 			mixins.add("zombifiedpiglins.MixinEntityPigZombie");
 			mixins.add("zombifiedpiglins.MixinBlockPortal");
