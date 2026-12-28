@@ -1119,3 +1119,5 @@ screenshot.failure=Kunne ikke gemme skærmbilledet: %s
 disconnect.loginFailedInfo.serversUnavailable=Godkendelsesserverne kan i øjeblikket ikke nås. Prøv venligst igen.
 menu.online=Minecraft Realms
 selectWorld.allowCommands.info=Kommandoer som /gamemode, /experience
+soundCategory.hostile=Fjendtlige væsener
+soundCategory.neutral=Venlige væsener

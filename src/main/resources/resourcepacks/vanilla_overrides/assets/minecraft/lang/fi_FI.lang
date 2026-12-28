@@ -1134,3 +1134,4 @@ disconnect.loginFailedInfo.serversUnavailable=Todentamispalvelimet eivät ole ju
 menu.online=Minecraft Realms
 selectWorld.allowCommands.info=Komennot kuten /gamemode, /experience
 soundCategory.neutral=Ystävälliset olennot
+soundCategory.hostile=Vihamieliset olennot

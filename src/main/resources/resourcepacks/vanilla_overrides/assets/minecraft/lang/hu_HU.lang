@@ -1127,3 +1127,5 @@ screenshot.failure=Képernyőkép mentése sikertelen: %s
 disconnect.loginFailedInfo.serversUnavailable=A hitelesítő szerverek jelenleg nem elérhetőek. Próbálkozz újra később.
 menu.online=Minecraft Realms
 selectWorld.allowCommands.info=Olyan parancsok, mint /gamemode, /experience
+soundCategory.hostile=Ellenséges lények
+soundCategory.neutral=Barátságos lények

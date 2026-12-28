@@ -1130,3 +1130,4 @@ screenshot.failure=Impossibile salvare la schermata: %s
 disconnect.loginFailedInfo.serversUnavailable=I server di autenticazione non sono al momento raggiungibili. Riprova più tardi.
 selectWorld.allowCommands.info=Comandi come «/gamemode», «/experience» ecc.
 soundCategory.neutral=Creature pacifiche
+soundCategory.hostile=Creature ostili

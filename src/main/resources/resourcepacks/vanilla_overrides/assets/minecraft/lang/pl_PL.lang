@@ -1133,3 +1133,5 @@ disconnect.loginFailedInfo.serversUnavailable=Serwery uwierzytelniające są obe
 options.ao.min=Minimum
 options.guiScale.auto=Auto
 selectWorld.allowCommands.info=Polecenia typu /gamemode, /experience
+soundCategory.hostile=Wrogie stworzenia
+soundCategory.neutral=Przyjazne stworzenia

@@ -1146,3 +1146,5 @@ screenshot.failure=无法保存截图：%s
 disconnect.loginFailedInfo.serversUnavailable=暂时无法连接到身份验证服务器，请稍后再试。
 menu.online=Minecraft Realms
 selectWorld.allowCommands.info=例如/gamemode、/experience等命令
+soundCategory.hostile=敌对生物
+soundCategory.neutral=友好生物

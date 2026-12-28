@@ -1129,3 +1129,5 @@ attribute.modifier.take.1=-%s %% %s
 attribute.modifier.take.2=-%s %% %s
 disconnect.loginFailedInfo.serversUnavailable=Autentiseringsservrarna kan för tillfället inte nås. Försök igen senare.
 selectWorld.allowCommands.info=Kommandon som /gamemode, /experience
+soundCategory.hostile=Fientliga varelser
+soundCategory.neutral=Fredliga varelser

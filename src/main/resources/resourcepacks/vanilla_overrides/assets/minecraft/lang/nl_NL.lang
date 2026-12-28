@@ -1128,3 +1128,5 @@ screenshot.success=Schermafbeelding opgeslagen als %s
 screenshot.failure=Schermafbeelding opslaan mislukt: %s
 disconnect.loginFailedInfo.serversUnavailable=De verificatieservers zijn momenteel niet bereikbaar. Probeer het later opnieuw.
 selectWorld.allowCommands.info=Opdrachten zoals /gamemode en /experience
+soundCategory.hostile=Vijandige wezens
+soundCategory.neutral=Vriendelijke wezens
