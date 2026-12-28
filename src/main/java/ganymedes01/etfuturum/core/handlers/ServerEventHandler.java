@@ -35,6 +35,7 @@ import ganymedes01.etfuturum.blocks.IOperatorBlock;
 import ganymedes01.etfuturum.client.sound.ModSounds;
 import ganymedes01.etfuturum.combat.AttackCharge;
 import ganymedes01.etfuturum.combat.AttackCooldown;
+import ganymedes01.etfuturum.combat.ModernArmor;
 import ganymedes01.etfuturum.compat.CompatWater;
 import ganymedes01.etfuturum.compat.ExternalContent;
 import ganymedes01.etfuturum.compat.ModsList;
@@ -1920,6 +1921,9 @@ public class ServerEventHandler {
 	}
 
 	private float applyArmorCalculations(EntityLivingBase entity, DamageSource p_70655_1_, float p_70655_2_) {
+		if (ModernArmor.appliesTo(entity)) {
+			return ModernArmor.absorb(entity, p_70655_1_, p_70655_2_);
+		}
 		if (!p_70655_1_.isUnblockable()) {
 			int i = 25 - entity.getTotalArmorValue();
 			float f1 = p_70655_2_ * i;
@@ -2139,10 +2143,8 @@ public class ServerEventHandler {
 		// If the attacker is a player spawn the hearts aligned and facing it
 		if (event.source instanceof EntityDamageSource) {
 			if (ConfigWorld.enableDmgIndicator) {
-				int amount = MathHelper.floor_float(Math.min(event.entityLiving.getHealth(), event.ammount) / 2F);
-				amount = (int) applyArmorCalculations(event.entityLiving, event.source, amount);
-				amount = (int) applyPotionDamageCalculations(event.entityLiving, event.source, amount);
-				amount = Math.min(amount, 25);
+				float damage = applyPotionDamageCalculations(event.entityLiving, event.source, applyArmorCalculations(event.entityLiving, event.source, event.ammount));
+				int amount = Math.min((int) (Math.min(event.entityLiving.getHealth(), damage) / 2F), 25);
 				if (amount > 0) {
 					EntityDamageSource src = (EntityDamageSource) event.source;
 					Entity attacker = src.getSourceOfDamage();

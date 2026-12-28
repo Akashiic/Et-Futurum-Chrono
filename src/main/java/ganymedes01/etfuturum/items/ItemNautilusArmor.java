@@ -2,6 +2,7 @@ package ganymedes01.etfuturum.items;
 
 import com.google.common.collect.Lists;
 import ganymedes01.etfuturum.configuration.configs.ConfigEntities;
+import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
 import ganymedes01.etfuturum.dispenser.DispenserBehaviourNautilusEquipment;
 import net.minecraft.block.BlockDispenser;
 import net.minecraft.entity.player.EntityPlayer;
@@ -28,6 +29,9 @@ public class ItemNautilusArmor extends BaseSubtypesItem {
 
 	@Override
 	public void addInformation(ItemStack stack, EntityPlayer player, List<String> tooltip, boolean advanced) {
+		if (ConfigFunctions.enableModernTooltips) {
+			return;
+		}
 		tooltip.add(EnumChatFormatting.BLUE + StatCollector.translateToLocalFormatted("item.etfuturum.nautilus_armor.protection", Tier.byId(stack.getItemDamage()).protection));
 	}
 

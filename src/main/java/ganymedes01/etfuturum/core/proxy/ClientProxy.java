@@ -57,6 +57,7 @@ import ganymedes01.etfuturum.client.combat.AttackIndicator;
 import ganymedes01.etfuturum.client.combat.AttackIndicatorOption;
 import ganymedes01.etfuturum.client.combat.CombatRules;
 import ganymedes01.etfuturum.client.combat.WeaponTooltip;
+import ganymedes01.etfuturum.client.tooltip.ModernTooltip;
 import ganymedes01.etfuturum.client.gui.RaidBars;
 import ganymedes01.etfuturum.client.model.ModelShulker;
 
@@ -552,6 +553,9 @@ public class ClientProxy extends CommonProxy {
 	@Override
 	public void loadComplete() {
 		ModernBlockTexturesResourcePack.loadComplete();
+		if (ConfigFunctions.enableModernTooltips) {
+			MinecraftForge.EVENT_BUS.register(ModernTooltip.INSTANCE);
+		}
 		if (ConfigFunctions.enableSavedHotbars) {
 			KeyBinding.resetKeyBindingArrayAndHash();
 			if (ConfigFunctions.enableModernGuis && ConfigFunctions.enableModernCreativeTabs) {
