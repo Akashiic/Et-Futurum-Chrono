@@ -4,6 +4,7 @@ import com.gtnewhorizon.gtnhlib.util.font.FontRendering;
 import cpw.mods.fml.common.Loader;
 import ganymedes01.etfuturum.blocks.BlockWoodSign;
 import ganymedes01.etfuturum.client.gui.modern.ModernGuis;
+import ganymedes01.etfuturum.client.gui.modern.TextFields;
 import ganymedes01.etfuturum.client.renderer.tileentity.SignTextRenderer;
 import ganymedes01.etfuturum.client.renderer.tileentity.TileEntityHangingSignRenderer;
 import ganymedes01.etfuturum.tileentities.SignContents;
@@ -14,7 +15,6 @@ import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.GuiButton;
 import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.client.gui.GuiTextField;
-import net.minecraft.client.renderer.Tessellator;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.init.Blocks;
 import net.minecraft.util.ResourceLocation;
@@ -260,7 +260,7 @@ public class SignEditor {
 		}
 		int selection = Math.min(field.getSelectionEnd(), line.length());
 		if (selection != cursor) {
-			drawSelection(cursorX, y - 1, x + font.getStringWidth(line.substring(0, selection)) - 1, y + 10);
+			TextFields.drawSelection(cursorX, y - 1, x + font.getStringWidth(line.substring(0, selection)) - 1, y + 10);
 		}
 		if ((Minecraft.getSystemTime() - focusTime) / CURSOR_BLINK % 2 == 0) {
 			if (isInside) {
@@ -269,24 +269,5 @@ public class SignEditor {
 				font.drawString("_", cursorX, y, color);
 			}
 		}
-	}
-
-	private static void drawSelection(int x0, int y0, int x1, int y1) {
-		Tessellator tessellator = Tessellator.instance;
-		int left = Math.min(x0, x1);
-		int right = Math.max(x0, x1);
-		GL11.glColor4f(0, 0, 1, 1);
-		GL11.glDisable(GL11.GL_TEXTURE_2D);
-		GL11.glEnable(GL11.GL_COLOR_LOGIC_OP);
-		GL11.glLogicOp(GL11.GL_OR_REVERSE);
-		tessellator.startDrawingQuads();
-		tessellator.addVertex(left, y1, 0);
-		tessellator.addVertex(right, y1, 0);
-		tessellator.addVertex(right, y0, 0);
-		tessellator.addVertex(left, y0, 0);
-		tessellator.draw();
-		GL11.glDisable(GL11.GL_COLOR_LOGIC_OP);
-		GL11.glEnable(GL11.GL_TEXTURE_2D);
-		GL11.glColor4f(1, 1, 1, 1);
 	}
 }

@@ -128,6 +128,8 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 
 		if (ConfigBlocksItems.enableNewCommandBlocks) {
 			mixins.add("commandblock.MixinBlockCommandBlock");
+			mixins.add("commandblock.MixinEntityMinecartCommandBlock");
+			mixins.add("commandblock.MixinTileEntityCommandBlock");
 		}
 
 		if (ConfigMixins.flowerPotFixes) {
@@ -829,6 +831,11 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("leads.MixinItemLead");
 		}
 
+		mixins.add("books.MixinItemWritableBook");
+		if (isCraftBukkit()) {
+			mixins.add("books.MixinCraftMetaBook");
+		}
+
 		if (ConfigFunctions.enableModernSigns) {
 			mixins.add("signs.MixinTileEntitySign");
 			mixins.add("signs.MixinBlockSign");
@@ -948,6 +955,9 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 		}
 
 		if (side == MixinEnvironment.Side.CLIENT) {
+			mixins.add("moderngui.client.GuiTextFieldAccessor");
+			mixins.add("books.client.MixinGuiScreenBook_NextPageButton");
+
 			if (ConfigMixins.dustUnderFallingBlocks) {
 				mixins.add("blockfallingparticles.client.MixinBlockFalling");
 			}
@@ -1092,12 +1102,14 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 
 			mixins.add("containernames.client.MixinNetHandlerPlayClient");
 
-			mixins.add("containernames.client.MixinNetHandlerPlayClient");
-
 			if (ConfigFunctions.enableModernGuis) {
 				mixins.add("moderngui.client.MixinGuiButton");
 				mixins.add("moderngui.client.MixinGuiSliders");
 				mixins.add("moderngui.client.MixinGuiTextField");
+				mixins.add("moderngui.client.MixinGuiChat");
+				mixins.add("moderngui.client.MixinEntityRenderer_HiddenHud");
+				mixins.add("moderngui.client.MixinGuiScreenBook");
+				mixins.add("moderngui.client.MixinNetHandlerPlayClient");
 				mixins.add("moderngui.client.MixinGuiScreen");
 				mixins.add("moderngui.client.MixinGuiSlot");
 				mixins.add("moderngui.client.MixinGuiScrollingList");

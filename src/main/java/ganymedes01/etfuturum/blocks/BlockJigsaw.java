@@ -32,6 +32,10 @@ public class BlockJigsaw extends BlockOperator implements IQuadModelBlock {
 		super("jigsaw");
 	}
 
+	public static boolean isVertical(int meta) {
+		return meta < FRONT_HORIZONTAL;
+	}
+
 	@Override
 	public int onBlockPlaced(World world, int x, int y, int z, int side, float hitX, float hitY, float hitZ, int meta) {
 		return switch (side) {

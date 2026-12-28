@@ -17,7 +17,8 @@ gui/container/enchanting_table += gui/container/enchanting_table crop=176,166 at
 gui/container/horse += gui/container/horse crop=176,166 at=0,0 + gui/sprites/container/slot at=7,17 + gui/sprites/container/slot at=0,220
 gui/container/nautilus = gui/container/nautilus
 
-gui/book += gui/book crop=192,192 at=0,0
+gui/book += gui/book crop=192,192 at=0,0 + gui/sprites/widget/page_forward at=0,192 + gui/sprites/widget/page_forward_highlighted at=23,192
+gui/book += gui/sprites/widget/page_backward at=0,205 + gui/sprites/widget/page_backward_highlighted at=23,205
 
 gui/icons += gui/sprites/hud/armor_empty at=16,9 + gui/sprites/hud/armor_half at=25,9 + gui/sprites/hud/armor_full at=34,9
 

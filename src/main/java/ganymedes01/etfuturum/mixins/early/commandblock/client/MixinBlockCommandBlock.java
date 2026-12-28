@@ -5,6 +5,7 @@ import ganymedes01.etfuturum.blocks.IQuadModelBlock;
 import ganymedes01.etfuturum.client.model.quad.QuadModel;
 import ganymedes01.etfuturum.client.model.quad.TechnicalBlockModels;
 import ganymedes01.etfuturum.lib.RenderIDs;
+import ganymedes01.etfuturum.tileentities.ICommandBlockTile;
 import net.minecraft.block.BlockCommandBlock;
 import net.minecraft.block.BlockContainer;
 import net.minecraft.block.material.Material;
@@ -36,7 +37,8 @@ public abstract class MixinBlockCommandBlock extends BlockContainer implements I
 	@Override
 	public QuadModel getModel(IBlockAccess world, int x, int y, int z) {
 		ForgeDirection front = BlockDirectionalCommandBlock.getImpulseFront(world.getBlockMetadata(x, y, z));
-		return TechnicalBlockModels.COMMAND_BLOCK[front == ForgeDirection.UNKNOWN ? ForgeDirection.NORTH.ordinal() : front.ordinal()];
+		int conditional = world.getTileEntity(x, y, z) instanceof ICommandBlockTile tile && tile.isConditional() ? TechnicalBlockModels.CONDITIONAL : 0;
+		return TechnicalBlockModels.COMMAND_BLOCK[conditional + (front == ForgeDirection.UNKNOWN ? ForgeDirection.NORTH.ordinal() : front.ordinal())];
 	}
 
 	@Override
@@ -52,6 +54,6 @@ public abstract class MixinBlockCommandBlock extends BlockContainer implements I
 	@Override
 	public void registerBlockIcons(IIconRegister reg) {
 		super.registerBlockIcons(reg); //The front
-		etfuturum$icons = new IIcon[]{reg.registerIcon(getTextureName() + "_side"), blockIcon, reg.registerIcon(getTextureName() + "_back")};
+		etfuturum$icons = new IIcon[]{reg.registerIcon(getTextureName() + "_side"), blockIcon, reg.registerIcon(getTextureName() + "_back"), reg.registerIcon(getTextureName() + "_conditional")};
 	}
 }

@@ -7,7 +7,8 @@ import static ganymedes01.etfuturum.client.model.quad.QuadModel.uv;
  */
 public final class TechnicalBlockModels {
 
-	private static final int CONDITIONAL = 8;
+	/** Has to be added for conditional command blocks. */
+	public static final int CONDITIONAL = 8;
 	private static final int SIDES = 6;
 	private static final int JIGSAW_ORIENTATIONS = 12;
 
