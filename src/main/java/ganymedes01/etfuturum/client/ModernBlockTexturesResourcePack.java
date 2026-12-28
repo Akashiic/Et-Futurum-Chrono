@@ -40,8 +40,8 @@ import java.util.Set;
 
 /**
  * Takes textures from a newer Minecraft version, for two uses: to replace the old textures of blocks, items, mobs and effect icons, as
- * listed in assets/etfuturum/modern_block_textures.txt, modern_item_textures.txt, modern_mob_textures.txt, modern_effect_icons.txt, modern_other_textures.txt and
- * modern_gui_textures.txt, and for the blocks and mobs that were added by that version, as listed in assets/etfuturum/new_block_textures.txt and mob_textures.txt.
+ * listed in assets/etfuturum/modern_block_textures.txt, modern_item_textures.txt, modern_mob_textures.txt, modern_effect_icons.txt, modern_other_textures.txt,
+ * modern_repo_textures.txt and modern_gui_textures.txt, and for the blocks and mobs that were added by that version, as listed in assets/etfuturum/new_block_textures.txt and mob_textures.txt.
  * The particles that are shared by blocks, mobs and effects, and the frames of the effect icons, are in effect_textures.txt.
  *
  * <p>The new textures are not in the mod: AssetDirector downloads the game jar from Mojang, and they are read from it. To get them from
@@ -56,6 +56,7 @@ public class ModernBlockTexturesResourcePack implements IResourcePack {
 	private static final String ITEM_OVERRIDES_FILE = "/assets/etfuturum/modern_item_textures.txt";
 	private static final String MOB_OVERRIDES_FILE = "/assets/etfuturum/modern_mob_textures.txt";
 	private static final String OTHER_OVERRIDES_FILE = "/assets/etfuturum/modern_other_textures.txt";
+	private static final String REPO_OVERRIDES_FILE = "/assets/etfuturum/modern_repo_textures.txt";
 	private static final String EFFECT_ICONS_FILE = "/assets/etfuturum/modern_effect_icons.txt";
 	private static final String GUI_OVERRIDES_FILE = "/assets/etfuturum/modern_gui_textures.txt";
 	private static final String NEW_BLOCKS_FILE = "/assets/etfuturum/new_block_textures.txt";
@@ -210,8 +211,20 @@ public class ModernBlockTexturesResourcePack implements IResourcePack {
 				case "magma_cube_layout":
 					image = ModernTextureImage.toOldMagmaCubeLayout(image);
 					break;
+				case "chest_layout":
+					image = ModernTextureImage.toOldChestLayout(image);
+					break;
+				case "chest_right_half":
+					image = ModernTextureImage.toOldDoubleChestLayout(image, true);
+					break;
+				case "chest_left_half":
+					image = ModernTextureImage.toOldDoubleChestLayout(image, false);
+					break;
+				case "banner_mask":
+					ModernTextureImage.toOldBannerMask(image);
+					break;
 				case "vanilla_shape":
-					ModernTextureImage.clearOutside(image, readVanilla(resLoc));
+					ModernTextureImage.clearOutside(image, readOld(resLoc));
 					break;
 				default:
 					if (adaptation.startsWith(Layer.TINT_PREFIX)) {
@@ -302,6 +315,18 @@ public class ModernBlockTexturesResourcePack implements IResourcePack {
 	}
 
 	/**
+	 * Reads the texture that is replaced: the one in this mod, or the one of 1.7.10 if there is none.
+	 */
+	private static BufferedImage readOld(ResourceLocation resLoc) throws IOException {
+		try (InputStream stream = ModernBlockTexturesResourcePack.class.getResourceAsStream("/assets/minecraft/" + resLoc.getResourcePath())) {
+			if (stream != null) {
+				return ModernTextureImage.read(IOUtils.toByteArray(stream));
+			}
+		}
+		return readVanilla(resLoc);
+	}
+
+	/**
 	 * Opens a resource of 1.7.10 itself, even if a resource pack replaces it.
 	 */
 	static InputStream openVanilla(ResourceLocation resLoc) throws IOException {
@@ -377,6 +402,7 @@ public class ModernBlockTexturesResourcePack implements IResourcePack {
 					readOverrides(ITEM_OVERRIDES_FILE, VANILLA_ITEM_FOLDER, MODERN_ITEM_FOLDER, overrides);
 					readOverrides(MOB_OVERRIDES_FILE, ENTITY_FOLDER, ENTITY_FOLDER, overrides);
 					readOverrides(OTHER_OVERRIDES_FILE, "", "", overrides);
+					readOverrides(REPO_OVERRIDES_FILE, VANILLA_FOLDER, MODERN_FOLDER, overrides);
 					readOverrides(EFFECT_ICONS_FILE, EFFECT_FOLDER, EFFECT_FOLDER, overrides);
 				}
 				if (ConfigFunctions.enableModernGuis) {
@@ -478,5 +504,5 @@ public class ModernBlockTexturesResourcePack implements IResourcePack {
 	}
 
 	private static final Set<String> KNOWN_ADAPTATIONS = ImmutableSet.of("animated", "rotate_cw", "rotate_ccw", "fill_gaps", "sign_layout", "mooshroom_layout",
-			"magma_cube_layout", "vanilla_shape");
+			"magma_cube_layout", "chest_layout", "chest_right_half", "chest_left_half", "banner_mask", "vanilla_shape");
 }
