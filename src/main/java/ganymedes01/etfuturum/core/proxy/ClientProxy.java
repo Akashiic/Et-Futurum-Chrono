@@ -230,6 +230,7 @@ import ganymedes01.etfuturum.client.skins.NewRenderPlayer;
 import ganymedes01.etfuturum.client.skins.NewSkinManager;
 import ganymedes01.etfuturum.client.subtitle.GuiSubtitles;
 import ganymedes01.etfuturum.compat.CompatDashboard;
+import ganymedes01.etfuturum.compat.CompatFutura3D;
 import ganymedes01.etfuturum.compat.CompatConnectedTextures;
 import ganymedes01.etfuturum.compat.CompatKunftig;
 import ganymedes01.etfuturum.compat.ModsList;
@@ -417,6 +418,9 @@ public class ClientProxy extends CommonProxy {
 		}
 		if (ConfigFunctions.enableModernHud) {
 			MinecraftForge.EVENT_BUS.register(new ActionBarMessages());
+		}
+		if (ModItems.SHIELD.isEnabled() && ModsList.FUTURA_3D.isLoaded()) {
+			CompatFutura3D.register();
 		}
 		MinecraftForge.EVENT_BUS.register(new GlowLichenHighlightEvent());
 		MinecraftForge.EVENT_BUS.register(DimensionFog.INSTANCE);
