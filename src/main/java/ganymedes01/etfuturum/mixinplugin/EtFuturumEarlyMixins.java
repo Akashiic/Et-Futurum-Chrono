@@ -373,6 +373,12 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("idling.MixinEntityAILookAtVillager");
 		}
 
+		if (ConfigEntities.enableModernWalking) {
+			mixins.add("walking.MixinPathFinder");
+			mixins.add("walking.MixinPathNavigate");
+			mixins.add("walking.MixinEntityMoveHelper");
+		}
+
 		if (ConfigEntities.enableModernSkeletonAI) {
 			mixins.add("skeletons.MixinEntitySkeleton");
 		}

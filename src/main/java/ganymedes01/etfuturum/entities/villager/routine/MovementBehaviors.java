@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.entities.villager.routine;
 
+import ganymedes01.etfuturum.entities.ai.walking.WalkingPathFinder;
 import ganymedes01.etfuturum.entities.villager.VillagePlaces;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockDoor;
@@ -44,7 +45,7 @@ final class MovementBehaviors {
 		private static final int REST = 40;
 		private static final double MOVED_SQ = 4;
 
-		private VillagerPathFinder.Result way;
+		private WalkingPathFinder.Result way;
 		private ChunkCoordinates lastTarget;
 		private int cooldown;
 
@@ -73,7 +74,7 @@ final class MovementBehaviors {
 
 		private boolean findWay(VillagerMind mind, long time) {
 			lastTarget = mind.walkTarget.target().getBlock();
-			way = VillagerPathFinder.find(mind.villager, lastTarget);
+			way = VillagerWays.find(mind.villager, lastTarget);
 			if (mind.walkTarget.isReached(mind) || way != null && way.isReached()) {
 				mind.unreachableSince = VillagerMind.NEVER;
 			} else if (mind.unreachableSince == VillagerMind.NEVER) {
@@ -81,7 +82,7 @@ final class MovementBehaviors {
 			}
 			if (way == null) {
 				ChunkCoordinates place = RandomPlaces.findTowards(mind, STROLL_RANGE, STROLL_HEIGHT, lastTarget);
-				way = place == null ? null : VillagerPathFinder.find(mind.villager, place);
+				way = place == null ? null : VillagerWays.find(mind.villager, place);
 			}
 			return way != null;
 		}

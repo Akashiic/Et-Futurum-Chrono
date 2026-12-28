@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.entities.villager.routine;
 
+import ganymedes01.etfuturum.entities.ai.walking.WalkingPathFinder;
 import ganymedes01.etfuturum.entities.villager.VillagePlaces;
 import ganymedes01.etfuturum.entities.villager.VillagerAccess;
 import ganymedes01.etfuturum.entities.villager.VillagerData;
@@ -244,7 +245,7 @@ final class SocialBehaviors {
 		private static void giveBirth(VillagerMind mind, VillagerMind partner) {
 			World world = mind.villager.worldObj;
 			List<ChunkCoordinates> beds = PlaceBehaviors.findClosest(mind, VillagePlaces.Kind.HOME, pos -> !pos.equals(mind.home) && !VillagerMind.isBedOccupied(world, pos), MAX_BEDS);
-			VillagerPathFinder.Result way = VillagerPathFinder.find(mind.villager, beds, 1);
+			WalkingPathFinder.Result way = VillagerWays.find(mind.villager, beds, 1);
 			if (way == null || !way.isReached()) {
 				showBoth(mind, partner, (byte) 13);
 				return;

@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.entities.villager.routine;
 
+import ganymedes01.etfuturum.entities.ai.walking.WalkingPathFinder;
 import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.configuration.configs.ConfigMechanics;
 import ganymedes01.etfuturum.entities.EntityDrowned;
@@ -344,7 +345,7 @@ public final class VillagerMind implements IExtendedEntityProperties {
 		ChunkCoordinates pos = getBlock();
 		List<ChunkCoordinates> beds = getPlaces().find(villager.worldObj, VillagePlaces.Kind.HOME, pos.posX, pos.posY, pos.posZ, BED_RANGE);
 		beds.sort(Comparator.comparingDouble(bed -> bed.getDistanceSquaredToChunkCoordinates(pos)));
-		VillagerPathFinder.Result way = VillagerPathFinder.find(villager, beds.subList(0, Math.min(beds.size(), MAX_BEDS_TRIED)), 1);
+		WalkingPathFinder.Result way = VillagerWays.find(villager, beds.subList(0, Math.min(beds.size(), MAX_BEDS_TRIED)), 1);
 		jumpableBed = way != null && way.isReached() ? way.target() : null;
 	}
 
