@@ -1,12 +1,15 @@
 package ganymedes01.etfuturum.client.renderer.block;
 
 import ganymedes01.etfuturum.ModBlocks;
+import ganymedes01.etfuturum.lib.Reference;
 import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
 
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.IdentityHashMap;
 import java.util.Map;
+import java.util.Set;
 
 /**
  * In the newest version some blocks have several models, and the position of the block picks one of them. This breaks up the pattern of large
@@ -36,6 +39,7 @@ public final class BlockVariants {
 	private static final long MASK = (1L << 48) - 1;
 
 	private static volatile Map<Block, int[][]> variants;
+	private static volatile Set<Block> modernBlocks;
 
 	private BlockVariants() {
 	}
@@ -50,6 +54,24 @@ public final class BlockVariants {
 		}
 		int[][] entry = map.get(block);
 		return entry != null ? entry[meta & 15] : null;
+	}
+
+	/**
+	 * @return If this is a block of the newest version, and not one of another mod that was made for the way this version puts on textures
+	 */
+	public static boolean isModern(Block block) {
+		Set<Block> blocks = modernBlocks;
+		if (blocks == null) {
+			blocks = Collections.newSetFromMap(new IdentityHashMap<>());
+			for (Object other : Block.blockRegistry) {
+				String name = Block.blockRegistry.getNameForObject(other);
+				if (name != null && (name.startsWith("minecraft:") || name.startsWith(Reference.MOD_ID + ":"))) {
+					blocks.add((Block) other);
+				}
+			}
+			modernBlocks = blocks;
+		}
+		return blocks.contains(block);
 	}
 
 	public static int getRotation(int faces, int side) {

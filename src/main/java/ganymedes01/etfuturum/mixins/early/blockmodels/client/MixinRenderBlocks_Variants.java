@@ -1,13 +1,16 @@
 package ganymedes01.etfuturum.mixins.early.blockmodels.client;
 
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import ganymedes01.etfuturum.client.renderer.block.BlockVariants;
+import ganymedes01.etfuturum.client.renderer.block.UpsideDownIcon;
 import net.minecraft.block.Block;
 import net.minecraft.client.renderer.IconFlipped;
 import net.minecraft.client.renderer.RenderBlocks;
 import net.minecraft.util.IIcon;
 import net.minecraft.world.IBlockAccess;
+import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
@@ -15,7 +18,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
 /**
- * Turns or mirrors the blocks that have several models in the newest version.
+ * Puts the textures on the sides of the blocks like the newest version, and turns or mirrors the blocks that have several models there.
  */
 @Mixin(value = RenderBlocks.class, priority = 900)
 public abstract class MixinRenderBlocks_Variants {
@@ -83,8 +86,19 @@ public abstract class MixinRenderBlocks_Variants {
 	}
 
 	@ModifyVariable(method = "renderFaceYNeg", at = @At("HEAD"), argsOnly = true)
-	private IIcon etfuturum$mirrorBottom(IIcon icon) {
+	private IIcon etfuturum$mirrorBottom(IIcon icon, Block block) {
+		if (etfuturum$faces == 0 && uvRotateBottom == 0 && icon != null && !hasOverrideBlockTexture() && BlockVariants.isModern(block)) {
+			return new UpsideDownIcon(icon); //The bottom is upside down in this version
+		}
 		return etfuturum$mirror(icon, 0);
+	}
+
+	/**
+	 * This version starts from the wrong end of the texture at two sides of blocks that are not full, except for the ones that set this field.
+	 */
+	@ModifyExpressionValue(method = {"renderFaceZNeg", "renderFaceXPos"}, at = @At(value = "FIELD", target = "Lnet/minecraft/client/renderer/RenderBlocks;field_152631_f:Z", opcode = Opcodes.GETFIELD))
+	private boolean etfuturum$startAtRightEnd(boolean original, Block block) {
+		return original || !hasOverrideBlockTexture() && BlockVariants.isModern(block);
 	}
 
 	@ModifyVariable(method = "renderFaceYPos", at = @At("HEAD"), argsOnly = true)
