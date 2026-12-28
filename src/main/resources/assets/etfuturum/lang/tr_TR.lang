@@ -3509,3 +3509,9 @@ options.modelPart.right_sleeve=Sağ Kol
 options.mainHand=Ana El
 options.mainHand.left=Sol
 options.mainHand.right=Sağ
+
+tile.etfuturum.mushroom_stem.name=Mantar Sapı
+
+attribute.name.safe_fall_distance=Güvenli Düşüş Mesafesi
+attribute.name.waypoint_transmit_range=Yol Noktası İletme Mesafesi
+attribute.name.luck=Şans

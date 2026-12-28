@@ -77,6 +77,13 @@ public class ItemMobSpawnEgg extends BaseSubtypesItem {
 		return textures;
 	}
 
+	/**
+	 * @return The name that the mob has in newer versions
+	 */
+	public static String getMob(ItemStack stack) {
+		return getType(stack).name().toLowerCase();
+	}
+
 	private static Type getType(ItemStack stack) {
 		return TYPES[stack.getItemDamage() % TYPES.length];
 	}

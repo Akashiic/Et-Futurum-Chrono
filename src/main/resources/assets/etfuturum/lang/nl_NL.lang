@@ -3545,3 +3545,9 @@ options.modelPart.right_sleeve=Rechtermouw
 options.mainHand=Hoofdhand
 options.mainHand.left=links
 options.mainHand.right=rechts
+
+tile.etfuturum.mushroom_stem.name=Paddenstoelenstam
+
+attribute.name.safe_fall_distance=veilige valafstand
+attribute.name.waypoint_transmit_range=wegwijzeruitzendbereik
+attribute.name.luck=geluk

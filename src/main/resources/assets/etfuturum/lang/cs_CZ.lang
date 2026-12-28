@@ -3619,3 +3619,9 @@ options.modelPart.right_sleeve=Pravý rukáv
 options.mainHand=Dominantní ruka
 options.mainHand.left=Levá
 options.mainHand.right=Pravá
+
+tile.etfuturum.mushroom_stem.name=Třeň
+
+attribute.name.safe_fall_distance=Bezpečná hloubka pádu
+attribute.name.waypoint_transmit_range=dosahu šíření značky polohy
+attribute.name.luck=Štěstí

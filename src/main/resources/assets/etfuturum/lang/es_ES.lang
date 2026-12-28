@@ -3552,3 +3552,9 @@ options.modelPart.right_sleeve=Manga derecha
 options.mainHand=Mano principal
 options.mainHand.left=Izquierda
 options.mainHand.right=Derecha
+
+tile.etfuturum.mushroom_stem.name=Tallo de champiñón
+
+attribute.name.safe_fall_distance=Distancia de caída segura
+attribute.name.waypoint_transmit_range=Rango de transmisión del punto de referencia
+attribute.name.luck=Suerte

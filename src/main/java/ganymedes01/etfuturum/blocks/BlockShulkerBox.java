@@ -48,6 +48,10 @@ import java.util.List;
 
 public class BlockShulkerBox extends BlockContainer {
 
+	/** The metadata of the dyes in the order that newer versions show the boxes in, plus one, because 0 is the box without a dye */
+	private static final byte[] COLORS_IN_TAB = {0, 1, 9, 8, 16, 13, 15, 2, 5, 6, 14, 10, 4, 12, 11, 3, 7};
+	private static final byte[] NO_COLORS = {0};
+
 	public IIcon[] colorIcons = new IIcon[17];
 
 	public BlockShulkerBox() {
@@ -388,7 +392,7 @@ public class BlockShulkerBox extends BlockContainer {
 	@Override
 	public void getSubBlocks(Item item, CreativeTabs tab, List<ItemStack> subItems) {
 		for (byte i = 0; i <= (ModsList.IRON_CHEST.isLoaded() && ConfigModCompat.shulkerBoxesIronChest ? 7 : 0); i++) {
-			for (byte j = 0; j <= (ConfigBlocksItems.enableDyedShulkerBoxes ? 16 : 0); j++) {
+			for (byte j : ConfigBlocksItems.enableDyedShulkerBoxes ? COLORS_IN_TAB : NO_COLORS) {
 
 				NBTTagCompound tag = new NBTTagCompound();
 				ItemStack stack = new ItemStack(item, 1);

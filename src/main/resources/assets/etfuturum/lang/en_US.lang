@@ -4598,3 +4598,9 @@ options.modelPart.right_sleeve=Right Sleeve
 options.mainHand=Main Hand
 options.mainHand.left=Left
 options.mainHand.right=Right
+
+tile.etfuturum.mushroom_stem.name=Mushroom Stem
+
+attribute.name.safe_fall_distance=Safe Fall Distance
+attribute.name.waypoint_transmit_range=Waypoint Transmit Range
+attribute.name.luck=Luck

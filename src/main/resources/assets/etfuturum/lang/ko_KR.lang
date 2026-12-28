@@ -3498,3 +3498,9 @@ options.modelPart.right_sleeve=오른쪽 소매
 options.mainHand=주로 사용하는 손
 options.mainHand.left=왼손
 options.mainHand.right=오른손
+
+tile.etfuturum.mushroom_stem.name=버섯 자루
+
+attribute.name.safe_fall_distance=안전 낙하 거리
+attribute.name.waypoint_transmit_range=경로점 발신 범위
+attribute.name.luck=행운

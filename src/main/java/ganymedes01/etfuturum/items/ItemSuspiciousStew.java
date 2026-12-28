@@ -1,5 +1,9 @@
 package ganymedes01.etfuturum.items;
 
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
+import ganymedes01.etfuturum.client.tooltip.PotionTooltip;
+import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
 import ganymedes01.etfuturum.core.utils.Utils;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
@@ -11,12 +15,16 @@ import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
 import net.minecraft.world.World;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class ItemSuspiciousStew extends ItemSoup {
 
 	public static final String effectsList = "Effects";
 	public static final String stewEffect = "EffectId";
 	public static final String stewEffectDuration = "EffectDuration";
 	public static final String stewEffectLevel = "EffectLevel";
+	private static final int DEFAULT_DURATION = 160;
 	//The potion ID should be set as a byte
 	//The potion duration should be set as an int
 	//The potion level should be set as a byte
@@ -44,7 +52,7 @@ public class ItemSuspiciousStew extends ItemSoup {
 					NBTTagCompound nbt = list.getCompoundTagAt(i);
 					if (!nbt.hasKey(stewEffect) || nbt.getInteger(stewEffect) <= 0 || nbt.getInteger(stewEffect) >= Potion.potionTypes.length || Potion.potionTypes[nbt.getInteger(stewEffect)] == null)
 						continue;
-					int effectDuration = 160;
+					int effectDuration = DEFAULT_DURATION;
 					if (nbt.hasKey(stewEffectDuration)) {
 						effectDuration = nbt.getInteger(stewEffectDuration);
 					}
@@ -52,6 +60,29 @@ public class ItemSuspiciousStew extends ItemSoup {
 					eater.addPotionEffect(new PotionEffect(nbt.getInteger(stewEffect), effectDuration, nbt.getByte(stewEffectLevel)));
 				}
 			}
+		}
+	}
+
+	/**
+	 * What is in it can only be read in creative mode.
+	 */
+	@Override
+	@SideOnly(Side.CLIENT)
+	public void addInformation(ItemStack stack, EntityPlayer player, List lines, boolean advanced) {
+		if (!ConfigFunctions.enableModernTooltips || player == null || !player.capabilities.isCreativeMode || !hasPotion(stack)) {
+			return;
+		}
+		NBTTagList list = stack.getTagCompound().getTagList(effectsList, 10);
+		List<PotionEffect> effects = new ArrayList<>();
+		for (int i = 0; i < list.tagCount(); i++) {
+			NBTTagCompound nbt = list.getCompoundTagAt(i);
+			int id = nbt.getInteger(stewEffect);
+			if (id > 0 && id < Potion.potionTypes.length && Potion.potionTypes[id] != null) {
+				effects.add(new PotionEffect(id, nbt.hasKey(stewEffectDuration) ? nbt.getInteger(stewEffectDuration) : DEFAULT_DURATION, nbt.getByte(stewEffectLevel)));
+			}
+		}
+		if (!effects.isEmpty()) {
+			PotionTooltip.add(effects, lines);
 		}
 	}
 

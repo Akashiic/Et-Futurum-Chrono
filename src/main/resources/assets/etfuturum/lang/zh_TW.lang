@@ -3694,3 +3694,9 @@ options.modelPart.right_sleeve=右衣袖
 options.mainHand=慣用手
 options.mainHand.left=左
 options.mainHand.right=右
+
+tile.etfuturum.mushroom_stem.name=蘑菇柄
+
+attribute.name.safe_fall_distance=安全摔落高度
+attribute.name.waypoint_transmit_range=路徑點傳輸距離
+attribute.name.luck=幸運

@@ -3541,3 +3541,9 @@ options.modelPart.right_sleeve=Jobb ingujj
 options.mainHand=Domináns kéz
 options.mainHand.left=Bal
 options.mainHand.right=Jobb
+
+tile.etfuturum.mushroom_stem.name=Gombatönk
+
+attribute.name.safe_fall_distance=biztonságos esési magasság
+attribute.name.waypoint_transmit_range=Irányjelző közvetítési távolsága
+attribute.name.luck=szerencse

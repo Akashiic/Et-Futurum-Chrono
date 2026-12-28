@@ -3555,3 +3555,9 @@ options.modelPart.right_sleeve=Manche droite
 options.mainHand=Main principale
 options.mainHand.left=Gauche
 options.mainHand.right=Droite
+
+tile.etfuturum.mushroom_stem.name=Tige de champignon
+
+attribute.name.safe_fall_distance=distance de chute sûre
+attribute.name.waypoint_transmit_range=portée de transmission du point de repère
+attribute.name.luck=chance

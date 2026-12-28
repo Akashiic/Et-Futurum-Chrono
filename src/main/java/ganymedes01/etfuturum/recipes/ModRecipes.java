@@ -1577,19 +1577,8 @@ public class ModRecipes {
 
 		addShapedRecipe(ModBlocks.DRIPSTONE_BLOCK.newItemStack(), "xx", "xx", 'x', ModBlocks.POINTED_DRIPSTONE.newItemStack());
 
-		for (int i = 0; i < getStewFlowers().size(); i++) {
-			ItemStack stew = ModItems.SUSPICIOUS_STEW.newItemStack();
-
-			PotionEffect effect = EtFuturum.getSuspiciousStewEffect(getStewFlowers().get(i));
-
-			stew.stackTagCompound = new NBTTagCompound();
-			NBTTagList effectsList = new NBTTagList();
-			stew.stackTagCompound.setTag(ItemSuspiciousStew.effectsList, effectsList);
-			NBTTagCompound potionEffect = new NBTTagCompound();
-			potionEffect.setByte(ItemSuspiciousStew.stewEffect, (byte) effect.getPotionID());
-			potionEffect.setInteger(ItemSuspiciousStew.stewEffectDuration, effect.getDuration());
-			effectsList.appendTag(potionEffect);
-			addShapelessRecipe(stew, getMushrooms(), getMushrooms(), "bowlWood", getStewFlowers().get(i));
+		for (ItemStack flower : getStewFlowers()) {
+			addShapelessRecipe(createStew(flower), getMushrooms(), getMushrooms(), "bowlWood", flower);
 		}
 
 		if (!ModsList.GTNH.isLoaded()) {
@@ -1958,27 +1947,51 @@ public class ModRecipes {
 		registerOre("raw" + StringUtils.capitalize(tagNoPrefix), stack);
 	}
 
+	private static ItemStack createStew(ItemStack flower) {
+		PotionEffect effect = EtFuturum.getSuspiciousStewEffect(flower);
+		NBTTagCompound nbt = new NBTTagCompound();
+		nbt.setByte(ItemSuspiciousStew.stewEffect, (byte) effect.getPotionID());
+		nbt.setInteger(ItemSuspiciousStew.stewEffectDuration, effect.getDuration());
+		NBTTagList effects = new NBTTagList();
+		effects.appendTag(nbt);
+		ItemStack stew = ModItems.SUSPICIOUS_STEW.newItemStack();
+		stew.setTagInfo(ItemSuspiciousStew.effectsList, effects);
+		return stew;
+	}
+
+	/**
+	 * One of each effect, in the order of the flowers, or none if they are turned off.
+	 */
+	public static List<ItemStack> getSuspiciousStews() {
+		List<ItemStack> stews = new ArrayList<>();
+		if (ModItems.SUSPICIOUS_STEW.isEnabled()) {
+			for (ItemStack flower : getStewFlowers()) {
+				ItemStack stew = createStew(flower);
+				if (stews.stream().noneMatch(other -> ItemStack.areItemStackTagsEqual(other, stew))) {
+					stews.add(stew);
+				}
+			}
+		}
+		return stews;
+	}
+
+	/**
+	 * In the order that their items have in newer versions.
+	 */
 	private static List<ItemStack> getStewFlowers() {
 		List<ItemStack> list = new ArrayList<>();
 
-		list.add(new ItemStack(Blocks.red_flower, 1, 2));
-		list.add(new ItemStack(Blocks.red_flower, 1, 3));
-		list.add(new ItemStack(Blocks.red_flower, 1, 1));
 		list.add(new ItemStack(Blocks.yellow_flower, 1));
-		list.add(new ItemStack(Blocks.red_flower, 1, 8));
-		list.add(new ItemStack(Blocks.red_flower, 1, 0));
-		list.add(new ItemStack(Blocks.red_flower, 1, 4));
-		list.add(new ItemStack(Blocks.red_flower, 1, 5));
-		list.add(new ItemStack(Blocks.red_flower, 1, 6));
-		list.add(new ItemStack(Blocks.red_flower, 1, 7));
-
-		list.add(ModBlocks.LILY_OF_THE_VALLEY.newItemStack());
-		list.add(ModBlocks.CORNFLOWER.newItemStack());
-		list.add(ModBlocks.WITHER_ROSE.newItemStack());
 		list.add(ModBlocks.GOLDEN_DANDELION.newItemStack());
-		list.add(ModBlocks.TORCHFLOWER.newItemStack());
-		list.add(ModBlocks.CLOSED_EYEBLOSSOM.newItemStack());
 		list.add(ModBlocks.OPEN_EYEBLOSSOM.newItemStack());
+		list.add(ModBlocks.CLOSED_EYEBLOSSOM.newItemStack());
+		for (int i = 0; i <= 8; i++) {
+			list.add(new ItemStack(Blocks.red_flower, 1, i));
+		}
+		list.add(ModBlocks.CORNFLOWER.newItemStack());
+		list.add(ModBlocks.LILY_OF_THE_VALLEY.newItemStack());
+		list.add(ModBlocks.WITHER_ROSE.newItemStack());
+		list.add(ModBlocks.TORCHFLOWER.newItemStack());
 
 		return list;
 	}

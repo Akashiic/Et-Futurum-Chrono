@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.client.tooltip;
 
+import ganymedes01.etfuturum.potion.ModPotions;
 import net.minecraft.entity.ai.attributes.AttributeModifier;
 import net.minecraft.entity.ai.attributes.IAttribute;
 import net.minecraft.item.ItemStack;
@@ -60,9 +61,20 @@ public final class PotionTooltip {
 		return hours > 0 ? String.format("%02d:%02d:%02d", hours, minutes % 60, seconds % 60) : String.format("%02d:%02d", minutes, seconds % 60);
 	}
 
+	/**
+	 * Some effects of newer versions change attributes that 1.7.10 doesn't have, although what they do is the same.
+	 */
 	@SuppressWarnings("unchecked")
 	private static void addModifiers(PotionEffect effect, List<String> lines) {
 		Potion potion = Potion.potionTypes[effect.getPotionID()];
+		int level = effect.getAmplifier() + 1;
+		if (potion == Potion.jump) {
+			lines.add(getModifierLine("safe_fall_distance", level, 0));
+		} else if (potion == Potion.invisibility) {
+			lines.add(getModifierLine("waypoint_transmit_range", -1, 2));
+		} else if (potion == ModPotions.luck || potion == ModPotions.unluck) {
+			lines.add(getModifierLine("luck", potion == ModPotions.luck ? level : -level, 0));
+		}
 		Map<IAttribute, AttributeModifier> modifiers = potion.func_111186_k();
 		if (modifiers == null) {
 			return;
@@ -70,11 +82,14 @@ public final class PotionTooltip {
 		for (Map.Entry<IAttribute, AttributeModifier> entry : modifiers.entrySet()) {
 			double amount = potion.func_111183_a(effect.getAmplifier(), entry.getValue());
 			if (amount != 0) {
-				int operation = entry.getValue().getOperation();
-				String value = ItemStack.field_111284_a/*DECIMALFORMAT*/.format(Math.abs(operation == 0 ? amount : amount * 100));
-				String name = StatCollector.translateToLocal("attribute.name." + entry.getKey().getAttributeUnlocalizedName());
-				lines.add((amount > 0 ? EnumChatFormatting.BLUE : EnumChatFormatting.RED) + StatCollector.translateToLocalFormatted("attribute.modifier." + (amount > 0 ? "plus." : "take.") + operation, value, name));
+				lines.add(getModifierLine(entry.getKey().getAttributeUnlocalizedName(), amount, entry.getValue().getOperation()));
 			}
 		}
+	}
+
+	private static String getModifierLine(String attribute, double amount, int operation) {
+		String value = ItemStack.field_111284_a/*DECIMALFORMAT*/.format(Math.abs(operation == 0 ? amount : amount * 100));
+		String name = StatCollector.translateToLocal("attribute.name." + attribute);
+		return (amount > 0 ? EnumChatFormatting.BLUE : EnumChatFormatting.RED) + StatCollector.translateToLocalFormatted("attribute.modifier." + (amount > 0 ? "plus." : "take.") + operation, value, name);
 	}
 }

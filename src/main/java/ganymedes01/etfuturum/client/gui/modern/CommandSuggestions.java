@@ -68,6 +68,10 @@ public class CommandSuggestions {
 	private int wordStart;
 	private List<String> candidates = Collections.emptyList();
 	private String error;
+	/** Of each word, see {@link CommandUsage#getArguments} */
+	private int[] arguments = {};
+	/** What the command still needs, or null while the server was not asked for suggestions yet */
+	private CommandUsage usage;
 
 	private boolean isVisible;
 	private String originalText;
@@ -143,6 +147,7 @@ public class CommandSuggestions {
 	public void update() {
 		text = input.getText();
 		cursor = input.getCursorPosition();
+		arguments = getCommandStart() < 0 ? new int[0] : CommandUsage.getArguments(text, getCommandStart());
 		if (isUsingSuggestion) {
 			return;
 		}
@@ -151,6 +156,7 @@ public class CommandSuggestions {
 		wantedRequest = null;
 		candidates = Collections.emptyList();
 		error = null;
+		usage = null;
 		int commandStart = getCommandStart();
 		String before = text.substring(0, cursor);
 		wordStart = findWord(before);
@@ -164,7 +170,7 @@ public class CommandSuggestions {
 			wantedRequest = COMMAND_LIST + before.substring(commandStart);
 		}
 		if (candidates.isEmpty() && cursor == text.length() && !isKnown(commandStart) && !text.substring(commandStart).trim().isEmpty()) {
-			error = I18n.format("command.context.parse_error", I18n.format("command.unknown.command"), 0, I18n.format("command.context.here"));
+			error = I18n.format("command.context.parse_error", I18n.format("command.unknown.command"), commandStart, text.substring(0, commandStart) + I18n.format("command.context.here"));
 		}
 	}
 
@@ -206,6 +212,10 @@ public class CommandSuggestions {
 			if (candidate.toLowerCase(Locale.ROOT).startsWith(prefix) && !candidate.equals(word)) {
 				candidates.add(candidate);
 			}
+		}
+		int commandStart = getCommandStart();
+		if (commandStart >= 0 && cursor == text.length()) {
+			usage = CommandUsage.find(text, commandStart);
 		}
 		if (allowed && ModernOption.COMMAND_SUGGESTIONS.isOn() || showWhenReady) {
 			show();
@@ -339,13 +349,14 @@ public class CommandSuggestions {
 		if (!isKnown(commandStart)) {
 			return ERROR_COLOR;
 		}
-		int argument = -1;
-		for (int i = commandStart + 1; i <= position && i < text.length(); i++) {
-			if (Character.isWhitespace(text.charAt(i - 1)) && !Character.isWhitespace(text.charAt(i))) {
-				argument++;
+		int word = 0;
+		for (int i = commandStart; i < position && i < text.length(); i++) {
+			if (text.charAt(i) == ' ') {
+				word++;
 			}
 		}
-		return argument < 0 ? LITERAL_COLOR : ARGUMENT_COLORS[argument % ARGUMENT_COLORS.length];
+		int argument = word < arguments.length ? arguments[word] : CommandUsage.WORD;
+		return argument == CommandUsage.WORD ? LITERAL_COLOR : ARGUMENT_COLORS[argument % ARGUMENT_COLORS.length];
 	}
 
 	private int getScreenX(int position, int width) {
@@ -383,6 +394,8 @@ public class CommandSuggestions {
 				int y = screenHeight > 0 ? screenHeight - 27 : 72;
 				Gui.drawRect(x - 1, y, x + width + 1, y + LINE_HEIGHT, background);
 				font.drawStringWithShadow(error, x, y + 2, 0xFFFFFF);
+			} else if (usage != null) {
+				drawUsage();
 			}
 			return;
 		}
@@ -413,6 +426,19 @@ public class CommandSuggestions {
 				current = offset + i;
 			}
 			font.drawStringWithShadow(candidates.get(offset + i), left + 1, y + 2, offset + i == current ? SELECTED_COLOR : OTHER_COLOR);
+		}
+	}
+
+	private void drawUsage() {
+		int width = 0;
+		for (String line : usage.lines) {
+			width = Math.max(width, font.getStringWidth(line));
+		}
+		int x = getScreenX(usage.position, width);
+		for (int i = 0; i < usage.lines.size(); i++) {
+			int y = screenHeight > 0 ? screenHeight - 27 - i * LINE_HEIGHT : 72 + i * LINE_HEIGHT;
+			Gui.drawRect(x - 1, y, x + width + 1, y + LINE_HEIGHT, background);
+			font.drawStringWithShadow(usage.lines.get(i), x, y + 2, OTHER_COLOR);
 		}
 	}
 
