@@ -196,6 +196,30 @@ public class EntityLlama extends EntityAnimal implements IRangedAttackMob {
 		return stack != null && stack.getItem() == Item.getItemFromBlock(Blocks.carpet);
 	}
 
+	/**
+	 * @return If it is a chest or a carpet and there is place for it
+	 */
+	public boolean canWear(ItemStack stack) {
+		if (!isTamed() || isChild()) {
+			return false;
+		}
+		return isCarpet(stack) ? getCarpetColor() == NO_CARPET : !hasChest() && stack.getItem() == Item.getItemFromBlock(Blocks.chest);
+	}
+
+	/**
+	 * Does not take the item.
+	 */
+	public void putOn(ItemStack stack) {
+		if (isCarpet(stack)) {
+			ItemStack carpet = stack.copy();
+			carpet.stackSize = 1;
+			inventory.setInventorySlotContents(CARPET_SLOT, carpet);
+		} else {
+			setChest(true);
+			playSound(getSound("chest"), 1, (rand.nextFloat() - rand.nextFloat()) * 0.2F + 1);
+		}
+	}
+
 	private static boolean isFood(ItemStack stack) {
 		return stack != null && (stack.getItem() == Items.wheat || stack.getItem() == Item.getItemFromBlock(Blocks.hay_block));
 	}
@@ -333,19 +357,9 @@ public class EntityLlama extends EntityAnimal implements IRangedAttackMob {
 				playSound(getSound("angry"), getSoundVolume(), getSoundPitch());
 				return true;
 			}
-			if (!isChild() && !hasChest() && held.getItem() == Item.getItemFromBlock(Blocks.chest)) {
+			if (canWear(held)) {
 				if (!worldObj.isRemote) {
-					setChest(true);
-					playSound(getSound("chest"), 1, (rand.nextFloat() - rand.nextFloat()) * 0.2F + 1);
-					consume(player, held);
-				}
-				return true;
-			}
-			if (!isChild() && isCarpet(held) && getCarpetColor() == NO_CARPET) {
-				if (!worldObj.isRemote) {
-					ItemStack carpet = held.copy();
-					carpet.stackSize = 1;
-					inventory.setInventorySlotContents(CARPET_SLOT, carpet);
+					putOn(held);
 					consume(player, held);
 				}
 				return true;

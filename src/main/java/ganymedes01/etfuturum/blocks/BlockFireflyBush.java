@@ -25,7 +25,7 @@ public class BlockFireflyBush extends BlockSpreadingPlant {
 	private IIcon emissiveIcon;
 
 	public BlockFireflyBush() {
-		super("firefly_bush", ModSounds.soundBerryBush, false, 16, 13);
+		super("firefly_bush", ModSounds.soundBerryBush, false, 16, 16);
 		Utils.setLightLevel(this, 2);
 		setHasItemTexture();
 	}

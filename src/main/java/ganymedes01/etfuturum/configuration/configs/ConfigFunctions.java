@@ -162,11 +162,14 @@ public class ConfigFunctions extends ConfigBase {
 	public static boolean enableExtraBurnableBlocks;
 	public static boolean enableModernBlockProperties;
 	public static boolean enableModernItemProperties;
+	public static boolean enableModernBlockShapes;
 	public static boolean enableUpdatedHarvestLevels;
 	public static boolean dropVehiclesTogether;
 	public static boolean enableNewF3Behavior;
 	public static boolean enableNewTextures;
 	public static boolean enableNewTexturesInMods;
+	public static boolean enableModernDyeColors;
+	public static boolean enableModernUndeadArms;
 	public static boolean enableModernGuis;
 	public static boolean enableModernCreativeTabs;
 	public static boolean enableSavedHotbars;
@@ -201,6 +204,7 @@ public class ConfigFunctions extends ConfigBase {
 	public static boolean enableGlowingOutline;
 	public static boolean useStoneHardnessForDeepslate;
 	public static boolean enableDoorRecipeBuffs;
+	public static boolean enableModernRecipes;
 	public static boolean inventoryBedModels;
 	public static boolean enableModernHeldItemPose;
 	public static boolean mobSpawnerEgging;
@@ -236,6 +240,7 @@ public class ConfigFunctions extends ConfigBase {
 		//changes
 		enableExtraBurnableBlocks = getBoolean("enableExtraBurnableBlocks", catChanges, true, "Fences, gates and dead bushes burn");
 		enableModernBlockProperties = getBoolean("enableModernBlockProperties", catChanges, true, "Vanilla blocks whose hardness, blast resistance or preferred tool has changed since 1.7.10, such as pistons, buttons and pressure plates, get the new values. Values that another mod has changed are kept.");
+		enableModernBlockShapes = getBoolean("enableModernBlockShapes", catChanges, true, "Anvils, hoppers, beds, cauldrons, plants, redstone, torches and other blocks have the outline, the clickable area and the collision box of the newest version, and plants are moved away from the center of their block the same way. Has to be the same on the server and the clients.");
 		enableModernItemProperties = getBoolean("enableModernItemProperties", catChanges, true, "Items burn as long as in the newest version, such as boats, wool, bows and buttons, and have the name color of their new rarity. Burn times that another mod has added are kept.");
 		enableUpdatedHarvestLevels = getBoolean("enableUpdatedHarvestLevels", catChanges, true, "Packed Ice, ladders and melons have preferred tools");
 		enableSilkTouchingMushrooms = getBoolean("enableSilkMushroom", catChanges, true, "Mushroom blocks can be silk-touched");
@@ -249,6 +254,7 @@ public class ConfigFunctions extends ConfigBase {
 		enableHayBaleFalls = getBoolean("enableHayBaleFalls", catChanges, true, "If true, fall damage on a hay bale will be reduced");
 		enableHoeMining = getBoolean("enableHoeMining", catChanges, true, "Allows blocks like hay bales, leaves etc to mine faster with hoes");
 		hayBaleReducePercent = getInt("hayBaleReducePercent", catChanges, 20, 0, 99, "If enableHayBaleFalls is true, what percent should we keep for the fall damage?");
+		enableModernRecipes = getBoolean("enableModernRecipes", catChanges, true, "Recipes of newer versions for what 1.7.10 already has: saddles, name tags, packed ice, stained glass panes from panes, any two mushrooms for stew, and wool and carpets of any colour can be dyed. Enchanted golden apples can't be crafted.");
 		enableDoorRecipeBuffs = getBoolean("enableDoorRecipeBuffs", catChanges, true, "Backports recipe buffs to doors (from 1 to 3)");
 		mobSpawnerEgging = getBoolean("mobSpawnerEgging", catChanges, true, "Click a mob spawner with a vanilla or EFR egg, and it'll change the mob inside. Doesn't support modded eggs.");
 		fireworkRecipeFixes = getBoolean("fireworkRecipeFixes", catChanges, true, "Fixes fireworks not being able to have an extra duration without a star, and they'll output 3 instead of 1. Note: This currently does NOT update NEI, it'll still show the old recipe outputs.");
@@ -257,7 +263,7 @@ public class ConfigFunctions extends ConfigBase {
 		enableModernSigns = getBoolean("enableModernSigns", catChanges, true, "Signs have text on both sides, which can be dyed, made to glow with a glow ink sac, and protected from changes with wax.");
 		enableSignEditing = getBoolean("enableSignEditing", catChanges, true, "Signs can be edited again by clicking on them. Needs enableModernSigns. Turn it off if clicks on signs do something else on your server and open the text as well.");
 		enableModernLeads = getBoolean("enableModernLeads", catChanges, true, "Leads can be used on boats (the ones of this mod), tie mobs to each other when sneaking, are cut by shears, are taken off a fence together, and break after 12 blocks instead of 10. Two leads are made of 5 string.");
-		enableModernDispensers = getBoolean("enableModernDispensers", catChanges, true, "Dispensers use shears, glass bottles, honeycomb, glowstone and water bottles on what is in front of them, put saddles, armor and chests on horses, and place carved pumpkins that complete a golem.");
+		enableModernDispensers = getBoolean("enableModernDispensers", catChanges, true, "Dispensers use shears, glass bottles, honeycomb, glowstone and water bottles on what is in front of them, put saddles, armor and chests on horses, place carved pumpkins that complete a golem, put up armor stands, dress who stands in front of them and shoot firework rockets forward.");
 		enableModernGameRules = getBoolean("enableModernGameRules", catChanges, true, "Adds game rules of newer versions, for example doImmediateRespawn, fallDamage, pvp, tntExplodes and maxEntityCramming. Like in the newer versions more than 24 mobs in one place hurt each other (maxEntityCramming, 0 turns it off), and TNT destroys no drops (tntExplosionDropDecay, true is how it was).");
 		enableNetherAdvancements = getBoolean("enableNetherAdvancements", catChanges, true, "Adds the advancements of the Nether page of newer versions as achievements, on their own page. Set it the same on the server and the clients.");
 		enableEndAdvancements = getBoolean("enableEndAdvancements", catChanges, true, "Adds the advancements of the End page of newer versions as achievements, on their own page. Set it the same on the server and the clients.");
@@ -311,6 +317,8 @@ public class ConfigFunctions extends ConfigBase {
 		enableModernGuis = getBoolean("enableModernGuis", catClient, true, "The screens look and work like in newer versions: the inventory, the menus, the buttons and the title screen. Their textures are downloaded from Mojang the first time the game is opened, with the ones of enableNewTextures (and 3 MB more for the title screen).");
 		enableModernCreativeTabs = getBoolean("enableModernCreativeTabs", catClient, true, "The creative inventory has the tabs of newer versions, with the items in their places and in their order. The tabs of other mods stay, and what they have in the old tabs goes to the new tab that is most like it. Needs enableModernGuis.");
 		enableSavedHotbars = getBoolean("enableSavedHotbars", catClient, true, "In creative mode, holding C with the key of a hotbar slot saves the hotbar, and X brings it back. The creative inventory has a tab with the saved hotbars, which needs enableModernCreativeTabs. They are kept in hotbar.nbt, in the folder of the game.");
+		enableModernDyeColors = getBoolean("enableModernDyeColors", catSettings, true, "Sheep, collars, banners, shields, beacon beams and leather armor have the dye colors of newer versions. Use the same setting on the server and the client.");
+		enableModernUndeadArms = getBoolean("enableModernUndeadArms", catSettings, true, "Skeletons let their arms hang until they see a target, and zombies lift theirs before they hit. The server tells the clients when, so both need it.");
 		enableRecipeBook = getBoolean("enableRecipeBook", catSettings, true, "The inventory, the crafting table and the furnaces have the recipe book of newer versions, which shows the known recipes and puts their ingredients in place. A recipe is known after having one of its ingredients. Both the server and the client need it, and the client needs enableModernGuis too. Recipes that other mods make in their own way are not in the book.");
 		recipeBookShowsEverything = getBoolean("recipeBookShowsEverything", catSettings, false, "Every recipe is in the recipe book from the start. The server decides it.");
 		enableLangReplacements = getBoolean("enableLangReplacements", catClient, true, "Replaces some lang keys with a more modern version, such as calling some old wood items \"oak\", calling beds \"Red Bed\", and so on. Full list of replaced keys can be seen in the mod jar at resources/resourcepacks/vanilla_overrides/assets/minecraft/lang");

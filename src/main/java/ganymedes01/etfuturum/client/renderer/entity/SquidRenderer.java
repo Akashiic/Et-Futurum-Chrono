@@ -17,7 +17,7 @@ public class SquidRenderer extends RenderSquid {
 	private final ModelBase babyModel = new ModelSquid<EntitySquid>(true);
 
 	public SquidRenderer() {
-		super(new net.minecraft.client.model.ModelSquid(), 0.7F);
+		super(new ModelSquid<EntitySquid>(false), 0.7F);
 		adultModel = mainModel;
 	}
 

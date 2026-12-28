@@ -1,7 +1,6 @@
 package ganymedes01.etfuturum.client;
 
 import ganymedes01.etfuturum.lib.EnumColor;
-import net.minecraft.block.material.MapColor;
 import net.minecraft.client.renderer.texture.AbstractTexture;
 import net.minecraft.client.renderer.texture.TextureUtil;
 import net.minecraft.client.resources.IResourceManager;
@@ -76,7 +75,7 @@ public class LayeredColorMaskTexture extends AbstractTexture {
 				BufferedImage layer = layerImages.get(j);
 
 				if (layer != null) {
-					MapColor mapcolor = listDyeColors.get(j).getMapColour();
+					int dyeColor = listDyeColors.get(j).getColor();
 
 					// Resource packs may ship masks with a different size or colour type than the base image,
 					// so normalize them instead of dropping the layer
@@ -90,7 +89,7 @@ public class LayeredColorMaskTexture extends AbstractTexture {
 							if ((i1 & -16777216) != 0) {
 								int j1 = (i1 & 16711680) << 8 & -16777216;
 								int k1 = base.getRGB(l, k);
-								int l1 = multiplyColor(k1, mapcolor.colorValue) & 16777215;
+								int l1 = multiplyColor(k1, dyeColor) & 16777215;
 								mask.setRGB(l, k, j1 | l1);
 							}
 						}

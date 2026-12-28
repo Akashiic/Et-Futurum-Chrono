@@ -108,6 +108,7 @@ public class ConfigBlocksItems extends ConfigBase {
 	public static boolean enableTotemUndying;
 	public static boolean enableRawOres;
 	public static boolean enableNewDyes;
+	public static boolean enableNewPaintings;
 	public static boolean enableVanillaWoodRedstone;
 	public static boolean enableNewWoodRedstone;
 	public static boolean enableStrippedLogs;
@@ -526,6 +527,7 @@ public class ConfigBlocksItems extends ConfigBase {
 		enableTotemUndying = getBoolean("enableTotemUndying", catItemMisc, true, "");
 		enableSuspiciousStew = getBoolean("enableSuspiciousStew", catItemMisc, true, "");
 		enableNewDyes = getBoolean("enableNewDyes", catItemMisc, true, "");
+		enableNewPaintings = getBoolean("enableNewPaintings", catItemMisc, true, "Adds the paintings of newer versions, and items for the creative inventory that always place the same one. When a painting is placed, only the biggest ones that fit can be chosen, like in newer versions.");
 
 		enablePigstep = getBoolean("enablePigstep", catItemMisc, true, "Appears in Nether fortress chest loot.");
 		enableOtherside = getBoolean("enableOtherside", catItemMisc, true, "Appears in stronghold corridor and dungeon chests.");

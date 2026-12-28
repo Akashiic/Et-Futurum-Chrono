@@ -5,6 +5,7 @@ import ganymedes01.etfuturum.entities.ai.AquaticMovement;
 import ganymedes01.etfuturum.entities.ai.AquaticPathNavigator;
 import ganymedes01.etfuturum.entities.ai.EntityAITemptWith;
 import ganymedes01.etfuturum.entities.ai.SlowMotion;
+import ganymedes01.etfuturum.leash.Leashes;
 import ganymedes01.etfuturum.lib.Reference;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
@@ -70,7 +71,10 @@ public class EntityHappyGhast extends EntityAnimal implements SeatedMount {
 	private static final int CLOUD_THICKNESS = 4;
 	private static final float FEED_FACTOR = 0.1F;
 	private static final int TICKS_PER_SECOND = 20;
+	private static final int LEASH_CHECK_TIME = 10;
 
+	/** If something is tied to it, only on the client. */
+	private boolean holdingLeash;
 	/** The riders behind the first one, a mob can only have one. */
 	private final EntityMobSeat[] seats = new EntityMobSeat[MAX_RIDERS];
 	private final FlightHelper flight;
@@ -438,7 +442,11 @@ public class EntityHappyGhast extends EntityAnimal implements SeatedMount {
 
 	@Override
 	public void onLivingUpdate() {
-		if (!worldObj.isRemote) {
+		if (worldObj.isRemote) {
+			if (ticksExisted % LEASH_CHECK_TIME == 0) {
+				holdingLeash = hasHarness() && !Leashes.getTiedTo(this).isEmpty();
+			}
+		} else {
 			if (isChild()) {
 				setStillTimeout(0);
 			} else {
@@ -453,6 +461,13 @@ public class EntityHappyGhast extends EntityAnimal implements SeatedMount {
 			heal();
 		}
 		super.onLivingUpdate();
+	}
+
+	/**
+	 * @return If something is tied to it, only on the client
+	 */
+	public boolean isHoldingLeash() {
+		return holdingLeash;
 	}
 
 	private void heal() {

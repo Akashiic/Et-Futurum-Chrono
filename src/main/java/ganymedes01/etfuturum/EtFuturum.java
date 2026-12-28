@@ -84,10 +84,12 @@ import ganymedes01.etfuturum.entities.ModEntityList;
 import ganymedes01.etfuturum.entities.PiglinItems;
 import ganymedes01.etfuturum.items.ModernItemProperties;
 import ganymedes01.etfuturum.items.ItemWoodSign;
+import ganymedes01.etfuturum.items.ModernPaintings;
 import ganymedes01.etfuturum.lib.Reference;
 
 import ganymedes01.etfuturum.entities.villager.VillagerJob;
 import ganymedes01.etfuturum.entities.villager.VillagerTrades;
+import ganymedes01.etfuturum.lib.ModernDyeColors;
 import ganymedes01.etfuturum.network.DragonFightHandler;
 import ganymedes01.etfuturum.network.DragonFightMessage;
 import ganymedes01.etfuturum.network.GhostRecipeHandler;
@@ -162,6 +164,8 @@ import ganymedes01.etfuturum.network.StartElytraFlyingHandler;
 import ganymedes01.etfuturum.network.StartElytraFlyingMessage;
 import ganymedes01.etfuturum.network.SpinAttackHandler;
 import ganymedes01.etfuturum.network.SpinAttackMessage;
+import ganymedes01.etfuturum.network.StuckStingersHandler;
+import ganymedes01.etfuturum.network.StuckStingersMessage;
 import ganymedes01.etfuturum.network.TotemHandler;
 import ganymedes01.etfuturum.network.TotemMessage;
 import ganymedes01.etfuturum.network.VibrationParticleHandler;
@@ -177,6 +181,7 @@ import ganymedes01.etfuturum.potion.ModernPotion;
 import ganymedes01.etfuturum.recipes.ModRecipes;
 import ganymedes01.etfuturum.recipes.SmithingTableRecipes;
 import ganymedes01.etfuturum.recipes.StonecutterRecipes;
+import ganymedes01.etfuturum.shapes.BlockShapes;
 import ganymedes01.etfuturum.spectator.SpectatorMode;
 import ganymedes01.etfuturum.world.EtFuturumLateWorldGenerator;
 import ganymedes01.etfuturum.world.EtFuturumWorldGenerator;
@@ -406,6 +411,9 @@ public class EtFuturum {
 			ModernItemProperties.init();
 		}
 		NetherliciousMigration.preInit();
+		if (ConfigBlocksItems.enableNewPaintings) {
+			ModernPaintings.register();
+		}
 		ModEnchantments.init();
 		ModPotions.init();
 		ModernPotion.initIngredients();
@@ -427,6 +435,10 @@ public class EtFuturum {
 		NetherBiomeManager.init();
 		OverworldBiomeManager.init();
 		EndBiomeManager.init();
+
+		if (ConfigFunctions.enableModernDyeColors) {
+			ModernDyeColors.replaceVanillaColors();
+		}
 
 		GameRegistry.registerWorldGenerator(EtFuturumWorldGenerator.INSTANCE, 0);
 		GameRegistry.registerWorldGenerator(EtFuturumLateWorldGenerator.INSTANCE, Integer.MAX_VALUE);
@@ -477,6 +489,7 @@ public class EtFuturum {
 		networkWrapper.registerMessage(OffhandStackHandler.class, OffhandStackMessage.class, 54, Side.CLIENT);
 		networkWrapper.registerMessage(OffhandActionHandler.class, OffhandActionMessage.class, 55, Side.CLIENT);
 		networkWrapper.registerMessage(OffhandRulesHandler.class, OffhandRulesMessage.class, 56, Side.CLIENT);
+		networkWrapper.registerMessage(StuckStingersHandler.class, StuckStingersMessage.class, 65, Side.CLIENT);
 		networkWrapper.registerMessage(SpearHitHandler.class, SpearHitMessage.class, 42, Side.CLIENT);
 
 		if (!Reference.SNAPSHOT_BUILD && !Reference.DEV_ENVIRONMENT) {
@@ -535,6 +548,7 @@ public class EtFuturum {
 	@EventHandler
 	@SuppressWarnings("unchecked")
 	public void postInit(FMLPostInitializationEvent event) {
+		BlockShapes.init();
 		if (ConfigFunctions.enableUpdatedFoodValues) {
 			((ItemFood) Items.carrot).healAmount = 3;
 			((ItemFood) Items.baked_potato).healAmount = 5;
@@ -1420,7 +1434,9 @@ public class EtFuturum {
 		if (ConfigEnchantsPotions.enableSoulSpeed) {
 			config.addModernSoundEvents("particle.soul_escape");
 		}
-		if (ModBlocks.END_GATEWAY.isEnabled()) {
+		// Not ModBlocks.END_GATEWAY.isEnabled(): this runs in construction, and ModBlocks looks up the blocks of
+		// other mods (Witchery, Biomes O' Plenty) when it loads, before those mods have registered any.
+		if (ConfigExperiments.endDimensionProvider) {
 			config.addModernSoundEvents("block.end_gateway.spawn");
 		}
 		if (ConfigEnchantsPotions.enableTrialEffects) {

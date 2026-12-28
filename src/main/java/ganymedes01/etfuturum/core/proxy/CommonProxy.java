@@ -49,6 +49,7 @@ import ganymedes01.etfuturum.core.handlers.FishSpawnHandler;
 import ganymedes01.etfuturum.core.handlers.GoldenDandelionHandler;
 import ganymedes01.etfuturum.core.handlers.MobSoundHandler;
 import ganymedes01.etfuturum.core.handlers.NetherMobHandler;
+import ganymedes01.etfuturum.core.handlers.BeeStingerHandler;
 import ganymedes01.etfuturum.core.handlers.ParrotShoulderHandler;
 import ganymedes01.etfuturum.core.handlers.PiglinEventHandler;
 import ganymedes01.etfuturum.core.handlers.RaidEventHandler;
@@ -387,6 +388,11 @@ public class CommonProxy implements IGuiHandler {
 		FMLCommonHandler.instance().bus().register(RaidEventHandler.INSTANCE);
 		if (ConfigEntities.enableDragonFireball) {
 			MinecraftForge.EVENT_BUS.register(DragonFireballHandler.INSTANCE);
+		}
+
+		if (ConfigEntities.enableBees) {
+			FMLCommonHandler.instance().bus().register(BeeStingerHandler.INSTANCE);
+			MinecraftForge.EVENT_BUS.register(BeeStingerHandler.INSTANCE);
 		}
 
 		if (ConfigEntities.enableParrots) {

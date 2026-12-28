@@ -2,6 +2,7 @@ package ganymedes01.etfuturum.recipes.crafting;
 
 import ganymedes01.etfuturum.ModItems;
 import ganymedes01.etfuturum.items.ItemLingeringPotion;
+import ganymedes01.etfuturum.potion.ModernBrewing;
 import net.minecraft.inventory.InventoryCrafting;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
@@ -24,7 +25,7 @@ public class RecipeTippedArrow extends ShapedOreRecipe {
 		if (potion.getItemDamage() == 0 && effects.isEmpty())
 			return null;
 
-		ItemStack stack = ModItems.TIPPED_ARROW.newItemStack(8, potion.getItemDamage());
+		ItemStack stack = ModItems.TIPPED_ARROW.newItemStack(8, ModernBrewing.getArrowMetadata(potion.getItemDamage()));
 		if (!effects.isEmpty() && potion.hasTagCompound() && potion.getTagCompound().hasKey("CustomPotionEffects", 9)) {
 			NBTTagCompound tag = new NBTTagCompound();
 			tag.setTag("CustomPotionEffects", potion.getTagCompound().getTagList("CustomPotionEffects", 10).copy());

@@ -3,6 +3,7 @@ package ganymedes01.etfuturum.blocks;
 import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.client.model.quad.QuadModel;
 import ganymedes01.etfuturum.client.model.quad.SeaModels;
+import ganymedes01.etfuturum.shapes.PlantOffset;
 import net.minecraft.block.Block;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
@@ -68,6 +69,11 @@ public class BlockTallSeagrass extends BlockSeagrass {
 	@Override
 	protected float[][] getBoxes(IBlockAccess world, int x, int y, int z) {
 		return isUpper(world, x, y, z) ? UPPER_BOX : LOWER_BOX;
+	}
+
+	@Override
+	public PlantOffset getModelOffset() {
+		return PlantOffset.HORIZONTAL;
 	}
 
 	@Override

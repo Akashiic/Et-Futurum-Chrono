@@ -221,5 +221,4 @@ minecraft:snow hardness=0.2>0.1 resistance=0.2>0.1
 minecraft:sticky_piston hardness=0.5>1.5 resistance=0.5>1.5 tool=pickaxe:0
 minecraft:stone_button tool=pickaxe:0
 minecraft:stone_pressure_plate hand=true
-minecraft:stone_stairs hardness=2>1.5
 minecraft:wooden_button tool=axe:0

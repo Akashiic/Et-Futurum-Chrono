@@ -3,6 +3,7 @@ package ganymedes01.etfuturum;
 import cpw.mods.fml.common.registry.GameRegistry;
 
 
+import ganymedes01.etfuturum.blocks.BlockBambooFenceGate;
 import ganymedes01.etfuturum.blocks.BlockCryingObsidian;
 import ganymedes01.etfuturum.blocks.BaseBlock;
 import ganymedes01.etfuturum.blocks.BaseColumnBlock;
@@ -296,6 +297,7 @@ import ganymedes01.etfuturum.core.utils.Utils;
 import ganymedes01.etfuturum.core.utils.WoodVariant;
 import ganymedes01.etfuturum.tileentities.TileEntityBarrel;
 import ganymedes01.etfuturum.tileentities.TileEntityWoodSign;
+import ganymedes01.etfuturum.shapes.PlantOffset;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.init.Blocks;
@@ -837,7 +839,6 @@ public enum ModBlocks {
 	FENCE_DARK_OAK(ConfigBlocksItems.enableVanillaFences, new BlockWoodFence(5)),
 
 	//new fence, this can just be one block, meta states are fine, the fences above were made by ganymedes01 and not me hence the lack of meta usage
-	// TODO: Fix Bamboo Fence Rendering
 	WOOD_FENCE(ConfigBlocksItems.woodVariants && ConfigBlocksItems.enableNewFences, new BlockModernWoodFence()),
 
 	//MODDED FENCES
@@ -932,7 +933,7 @@ public enum ModBlocks {
 	WARPED_FENCE_GATE(ConfigExperiments.enableWarpedBlocks && ConfigBlocksItems.enableNewGates, new BlockWoodFenceGate("warped", WOOD_PLANKS.get(), 1, false)),
 	MANGROVE_FENCE_GATE(ConfigExperiments.enableMangroveBlocks && ConfigBlocksItems.enableNewGates, new BlockWoodFenceGate("mangrove", WOOD_PLANKS.get(), 2, true)),
 	CHERRY_FENCE_GATE(ConfigBlocksItems.enableCherryBlocks && ConfigBlocksItems.enableNewGates, new BlockWoodFenceGate("cherry", WOOD_PLANKS.get(), 3, true)),
-	BAMBOO_FENCE_GATE(ConfigBlocksItems.enableBambooBlocks && ConfigBlocksItems.enableNewGates, new BlockWoodFenceGate("bamboo", WOOD_PLANKS.get(), 4, true)),
+	BAMBOO_FENCE_GATE(ConfigBlocksItems.enableBambooBlocks && ConfigBlocksItems.enableNewGates, new BlockBambooFenceGate(WOOD_PLANKS.get(), 4)),
 	PALE_OAK_FENCE_GATE(ConfigBlocksItems.enablePaleOakBlocks && ConfigBlocksItems.enableNewGates, new BlockWoodFenceGate("pale_oak", WOOD_PLANKS.get(), 5, true)),
 	POPLAR_FENCE_GATE(ConfigBlocksItems.enablePoplarBlocks && ConfigBlocksItems.enableNewGates, new BlockWoodFenceGate("poplar", WOOD_PLANKS.get(), 6, true)),
 
@@ -1179,13 +1180,13 @@ public enum ModBlocks {
 	TORCHFLOWER_CROP(ConfigBlocksItems.enableTorchflower, new BlockTorchflowerCrop(), null),
 	PITCHER_PLANT(ConfigBlocksItems.enablePitcherPlant, new BlockPitcherPlant()),
 	PITCHER_CROP(ConfigBlocksItems.enablePitcherPlant, new BlockPitcherCrop(), null),
-	RED_SHRUB(ConfigBlocksItems.enableRedShrub, new BlockSmallPlant("red_shrub", ModSounds.soundRedShrub, true, 12, 13)),
+	RED_SHRUB(ConfigBlocksItems.enableRedShrub, new BlockSmallPlant("red_shrub", ModSounds.soundRedShrub, true, 16, 13)),
 	SHELF_MUSHROOM(ConfigBlocksItems.enableShelfMushroom, new BlockShelfMushroom()),
 	SMALL_DRIPLEAF(ConfigBlocksItems.enableDripleaf, new BlockSmallDripleaf()),
 	BIG_DRIPLEAF(ConfigBlocksItems.enableDripleaf, new BlockBigDripleaf()),
 	BIG_DRIPLEAF_STEM(ConfigBlocksItems.enableDripleaf, new BlockBigDripleafStem(), null),
 	SPORE_BLOSSOM(ConfigBlocksItems.enableSporeBlossom, new BlockSporeBlossom()),
-	HANGING_ROOTS(ConfigBlocksItems.enableHangingRoots, new BlockHangingPlant("hanging_roots", ModSounds.soundHangingRoots, true, 12, 10).setNeedsShearsOnly()),
+	HANGING_ROOTS(ConfigBlocksItems.enableHangingRoots, new BlockHangingPlant("hanging_roots", ModSounds.soundHangingRoots, true, 12, 10).setNeedsShearsOnly().setOffset(PlantOffset.HORIZONTAL)),
 	PALE_HANGING_MOSS(ConfigBlocksItems.enablePaleMoss, new BlockPaleHangingMoss()),
 	PALE_MOSS_CARPET(ConfigBlocksItems.enablePaleMoss, new BlockPaleMossCarpet()),
 	RESIN_CLUMP(ConfigBlocksItems.enableResin, new BlockResinClump(), ItemBlockGlowLichen.class),

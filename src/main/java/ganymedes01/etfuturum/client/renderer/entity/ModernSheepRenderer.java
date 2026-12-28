@@ -2,6 +2,7 @@ package ganymedes01.etfuturum.client.renderer.entity;
 
 import ganymedes01.etfuturum.client.model.ModelLamb;
 import net.minecraft.client.model.ModelBase;
+import net.minecraft.client.model.ModelRenderer;
 import net.minecraft.client.model.ModelSheep1;
 import net.minecraft.client.model.ModelSheep2;
 import net.minecraft.client.renderer.entity.RenderSheep;
@@ -22,7 +23,20 @@ public class ModernSheepRenderer extends RenderSheep {
 	private final ModelBase babyModel = new ModelLamb();
 
 	public ModernSheepRenderer() {
-		super(new ModelSheep2(), new ModelSheep1(), 0.7F);
+		super(createAdult(), new ModelSheep1(), 0.7F);
+	}
+
+	/**
+	 * The right legs are mirrored in newer versions.
+	 */
+	private static ModelBase createAdult() {
+		ModelSheep2 model = new ModelSheep2();
+		for (ModelRenderer leg : new ModelRenderer[]{model.leg1, model.leg3}) {
+			leg.cubeList.clear();
+			leg.mirror = true;
+			leg.addBox(-2, 0, -2, 4, 12, 4, 0);
+		}
+		return model;
 	}
 
 	@Override

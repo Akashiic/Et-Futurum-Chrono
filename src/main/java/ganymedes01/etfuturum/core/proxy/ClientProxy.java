@@ -7,7 +7,9 @@ import ganymedes01.etfuturum.client.offhand.OffhandGui;
 import ganymedes01.etfuturum.client.offhand.OffhandHud;
 import ganymedes01.etfuturum.client.offhand.OffhandKey;
 import ganymedes01.etfuturum.client.offhand.OffhandRefill;
+import ganymedes01.etfuturum.client.renderer.entity.BeeStingerRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.ModernHorseRenderer;
+import ganymedes01.etfuturum.client.renderer.entity.ModernPaintingRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.ModernSheepRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.ModernOcelotRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.MooshroomRenderer;
@@ -84,7 +86,6 @@ import ganymedes01.etfuturum.client.renderer.block.BlockLoomRenderer;
 import ganymedes01.etfuturum.client.renderer.block.BlockMangroveRootsRenderer;
 import ganymedes01.etfuturum.client.renderer.block.BlockNewFenceRenderer;
 import ganymedes01.etfuturum.client.renderer.block.BlockObserverRenderer;
-import ganymedes01.etfuturum.client.renderer.block.BlockPinkPetalsRenderer;
 import ganymedes01.etfuturum.client.renderer.block.BlockPointedDripstoneRenderer;
 import ganymedes01.etfuturum.client.renderer.block.BlockQuadModelRenderer;
 import ganymedes01.etfuturum.client.renderer.block.BlockSculkSensorRenderer;
@@ -399,6 +400,9 @@ public class ClientProxy extends CommonProxy {
 		if (ModBlocks.POWDER_SNOW.isEnabled()) {
 			MinecraftForge.EVENT_BUS.register(new PowderSnowParticles());
 		}
+		if (ConfigEntities.enableBees) {
+			MinecraftForge.EVENT_BUS.register(new BeeStingerRenderer());
+		}
 		if (ConfigEntities.enableParrots) {
 			MinecraftForge.EVENT_BUS.register(new ShoulderParrotRenderer());
 		}
@@ -414,6 +418,7 @@ public class ClientProxy extends CommonProxy {
 		}
 		IReloadableResourceManager resourceManager = (IReloadableResourceManager) Minecraft.getMinecraft().getResourceManager();
 		resourceManager.registerReloadListener(new DryFoliageColors());
+		resourceManager.registerReloadListener(ModernPaintingRenderer.INSTANCE);
 		if (ConfigFunctions.enableModernGuis) {
 			resourceManager.registerReloadListener(ModernGuis.INSTANCE);
 			FMLCommonHandler.instance().bus().register(ModernGuis.INSTANCE);
@@ -516,7 +521,6 @@ public class ClientProxy extends CommonProxy {
 		RenderingRegistry.registerBlockHandler(new BlockChainRenderer(RenderIDs.CHAIN));
 		RenderingRegistry.registerBlockHandler(new BlockAzaleaRenderer(RenderIDs.AZALEA));
 		RenderingRegistry.registerBlockHandler(new BlockMangroveRootsRenderer(RenderIDs.MANGROVE_ROOTS));
-		RenderingRegistry.registerBlockHandler(new BlockPinkPetalsRenderer(RenderIDs.PINK_PETALS));
 		RenderingRegistry.registerBlockHandler(new BlockBambooRenderer(RenderIDs.BAMBOO));
 		RenderingRegistry.registerBlockHandler(new BlockBubbleColumnRenderer(RenderIDs.BUBBLE_COLUMN));
 		RenderingRegistry.registerBlockHandler(new BlockGlowLichenRenderer(RenderIDs.GLOW_LICHEN).set2DInventory());

@@ -86,6 +86,7 @@ import ganymedes01.etfuturum.items.equipment.ItemTurtleHelmet;
 import ganymedes01.etfuturum.items.rawore.modded.BaseRawOre;
 import ganymedes01.etfuturum.items.rawore.modded.ItemGeneralModdedRawOre;
 import ganymedes01.etfuturum.lib.Reference;
+import ganymedes01.etfuturum.potion.ModernBrewing;
 import ganymedes01.etfuturum.potion.PotionSlowFalling;
 import ganymedes01.etfuturum.spear.SpearType;
 import net.minecraft.init.Blocks;
@@ -101,7 +102,7 @@ public enum ModItems {
 	WOODEN_ARMORSTAND(ConfigBlocksItems.enableArmourStand, new ItemArmorStand()),
 	RABBIT_RAW(ConfigEntities.enableRabbit, new BaseFood(3, 0.3F, true).setNames("rabbit")),
 	RABBIT_COOKED(ConfigEntities.enableRabbit, new BaseFood(5, 0.6F, true).setNames("cooked_rabbit")),
-	RABBIT_FOOT(ConfigEntities.enableRabbit, new BaseItem("rabbit_foot").setPotionEffect("+0+1-2+3&4-4+13")),
+	RABBIT_FOOT(ConfigEntities.enableRabbit, new BaseItem("rabbit_foot").setPotionEffect(ModernBrewing.LEAPING_INGREDIENT)),
 	RABBIT_HIDE(ConfigEntities.enableRabbit, new BaseItem("rabbit_hide")),
 	RABBIT_STEW(ConfigEntities.enableRabbit, new ItemRabbitStew()),
 	BEETROOT(ConfigBlocksItems.enableBeetroot, new BaseFood(1, 0.6F, false).setNames("beetroot")),

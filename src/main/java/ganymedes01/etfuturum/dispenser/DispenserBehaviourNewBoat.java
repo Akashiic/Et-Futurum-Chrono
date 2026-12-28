@@ -29,7 +29,7 @@ public class DispenserBehaviourNewBoat extends BehaviorDefaultDispenseItem {
 		if (!isInWater && (material != Material.air || world.getBlock(x, y - 1, z).getMaterial() != Material.water)) {
 			return super.dispenseStack(source, stack);
 		}
-		EntityNewBoat boat = ((ItemNewBoat) stack.getItem()).createBoat(world, stack);
+		EntityNewBoat boat = stack.getItem() instanceof ItemNewBoat item ? item.createBoat(world, stack) : new EntityNewBoat(world);
 		double distance = 0.5D + WIDTH / 2;
 		float yaw = facing.getFrontOffsetX() != 0 ? -90 * facing.getFrontOffsetX() : facing.getFrontOffsetZ() < 0 ? 180 : 0;
 		boat.setPositionAndRotation(source.getX() + facing.getFrontOffsetX() * distance, y + (isInWater ? 1 : 0), source.getZ() + facing.getFrontOffsetZ() * distance, yaw, 0);

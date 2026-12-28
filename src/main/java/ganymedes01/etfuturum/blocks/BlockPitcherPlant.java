@@ -5,6 +5,7 @@ import cpw.mods.fml.relauncher.SideOnly;
 import ganymedes01.etfuturum.client.model.quad.PlantModels;
 import ganymedes01.etfuturum.client.model.quad.QuadModel;
 import ganymedes01.etfuturum.client.sound.ModSounds;
+import ganymedes01.etfuturum.shapes.PlantOffset;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.util.IIcon;
 import net.minecraft.world.IBlockAccess;
@@ -16,6 +17,11 @@ public class BlockPitcherPlant extends BlockTallPlant {
 
 	public BlockPitcherPlant() {
 		super("pitcher_plant", ModSounds.soundCrops);
+	}
+
+	@Override
+	public PlantOffset getModelOffset() {
+		return PlantOffset.HORIZONTAL;
 	}
 
 	@Override

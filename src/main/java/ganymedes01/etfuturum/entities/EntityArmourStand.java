@@ -2,6 +2,7 @@ package ganymedes01.etfuturum.entities;
 
 import ganymedes01.etfuturum.EtFuturum;
 import ganymedes01.etfuturum.ModItems;
+import ganymedes01.etfuturum.core.utils.EquipmentSlots;
 import ganymedes01.etfuturum.lib.Reference;
 import ganymedes01.etfuturum.network.ArmourStandInteractMessage;
 import net.minecraft.entity.Entity;
@@ -10,9 +11,7 @@ import net.minecraft.entity.item.EntityMinecart;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.projectile.EntityArrow;
 import net.minecraft.init.Blocks;
-import net.minecraft.init.Items;
 import net.minecraft.item.Item;
-import net.minecraft.item.ItemArmor;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
@@ -212,22 +211,10 @@ public class EntityArmourStand extends EntityLiving {
 
 	public boolean interact(EntityPlayer player, Vec3 hitPos) {
 		if (!worldObj.isRemote) {
-			byte b0 = 0;
+			int b0 = EquipmentSlots.HAND;
 			ItemStack itemstack = player.getCurrentEquippedItem();
 			if (itemstack != null) {
-				if (itemstack.getItem() instanceof ItemArmor itemarmor) {
-
-					if (itemarmor.armorType == 3)
-						b0 = 1;
-					else if (itemarmor.armorType == 2)
-						b0 = 2;
-					else if (itemarmor.armorType == 1)
-						b0 = 3;
-					else if (itemarmor.armorType == 0)
-						b0 = 4;
-				}
-				if (itemstack.getItem() == Items.skull || itemstack.getItem() == Item.getItemFromBlock(Blocks.pumpkin))
-					b0 = 4;
+				b0 = Math.max(EquipmentSlots.getArmorSlot(itemstack, this), EquipmentSlots.HAND);
 			}
 
 

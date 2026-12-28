@@ -175,7 +175,7 @@ public class BlockPitcherCrop extends BlockTallPlant implements IGrowable {
 		int meta = world.getBlockMetadata(x, y, z);
 		int age = getAge(meta);
 		float min = age == 0 ? 0.3125F : 0.1875F;
-		float height = age == 0 ? 0.1875F : isUpper(meta) ? age == MAX_AGE ? 1 : 0.6875F : age == 1 ? 0.875F : 1;
+		float height = age == 0 ? 0.1875F : isUpper(meta) ? age == MAX_AGE ? 0.9375F : 0.6875F : age == 1 ? 0.875F : 1;
 		setBlockBounds(min, isUpper(meta) ? 0 : -0.0625F, min, 1 - min, height, 1 - min);
 	}
 

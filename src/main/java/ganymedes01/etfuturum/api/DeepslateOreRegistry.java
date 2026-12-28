@@ -215,8 +215,9 @@ public class DeepslateOreRegistry {
 //					OreDictionary.registerOre(oreName.replace("Vanillastone", "Deepslate"), stackDeep.copy()); // Yes the .copy() is required!
 //				}
 
-				if (FurnaceRecipes.smelting().getSmeltingResult(stackNorm) != null) {
-					GameRegistry.addSmelting(stackDeep, FurnaceRecipes.smelting().getSmeltingResult(stackNorm), FurnaceRecipes.smelting().func_151398_b/*getSmeltingExperience*/(stackNorm));
+				ItemStack result = FurnaceRecipes.smelting().getSmeltingResult(stackNorm);
+				if (result != null) {
+					GameRegistry.addSmelting(stackDeep, result, FurnaceRecipes.smelting().func_151398_b/*getSmeltingExperience*/(result));
 				}
 			}
 		}
