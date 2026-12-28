@@ -1,13 +1,18 @@
 package ganymedes01.etfuturum.mixins.early.knockback;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.llamalad7.mixinextras.sugar.Local;
 import com.llamalad7.mixinextras.sugar.Share;
 import com.llamalad7.mixinextras.sugar.ref.LocalDoubleRef;
 import com.llamalad7.mixinextras.sugar.ref.LocalFloatRef;
 import ganymedes01.etfuturum.combat.ArmorRules;
+import ganymedes01.etfuturum.combat.ExtraKnockback;
 import ganymedes01.etfuturum.ducks.IKnockbackTarget;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.util.DamageSource;
 import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -16,7 +21,9 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Constant;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyConstant;
+import org.spongepowered.asm.mixin.injection.Slice;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
  * Resistance makes knockback weaker instead of sometimes stopping it, and who is in the air is not thrown higher.
@@ -69,5 +76,17 @@ public abstract class MixinEntityLivingBase extends Entity implements IKnockback
 		if (!onGround) {
 			motionY = oldMotionY.get();
 		}
+	}
+
+	@WrapOperation(method = "attackEntityFrom", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/EntityLivingBase;knockBack(Lnet/minecraft/entity/Entity;FDD)V"))
+	private void pushAwayFromProjectile(EntityLivingBase hurt, Entity attacker, float damage, double x, double z, Operation<Void> original, @Local(argsOnly = true) DamageSource source) {
+		double[] from = ExtraKnockback.getSource(hurt, source);
+		original.call(hurt, attacker, damage, from == null ? x : from[0], from == null ? z : from[1]);
+	}
+
+	@Inject(method = "attackEntityFrom", at = @At(value = "INVOKE", target = "Ljava/lang/Math;random()D"),
+			slice = @Slice(from = @At(value = "INVOKE", target = "Lnet/minecraft/entity/EntityLivingBase;knockBack(Lnet/minecraft/entity/Entity;FDD)V")))
+	private void pushWithoutAttacker(DamageSource source, float damage, CallbackInfoReturnable<Boolean> cir) {
+		ExtraKnockback.pushWithoutAttacker((EntityLivingBase) (Object) this, source, damage);
 	}
 }

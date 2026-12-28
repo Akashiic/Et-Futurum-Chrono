@@ -2,6 +2,7 @@ package ganymedes01.etfuturum.entities;
 
 import cpw.mods.fml.common.registry.IEntityAdditionalSpawnData;
 import ganymedes01.etfuturum.blocks.BaseSpeleothem;
+import ganymedes01.etfuturum.combat.ModernArmor;
 import ganymedes01.etfuturum.compat.CompatBelowCore;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.block.Block;
@@ -20,6 +21,8 @@ import java.util.List;
  */
 public class EntityFallingDripstone extends EntityFallingBlock implements IEntityAdditionalSpawnData {
 
+	private static final int HELMET_SLOT = 4;
+	private static final float HELMET_DAMAGE_FACTOR = 0.75F;
 	private static final int MAX_DAMAGE = 40;
 
 	private float damagePerBlock;
@@ -78,8 +81,13 @@ public class EntityFallingDripstone extends EntityFallingBlock implements IEntit
 		float damage = Math.min(MathHelper.floor_float(blocks * this.damagePerBlock), MAX_DAMAGE);
 		List<Entity> entities = this.worldObj.getEntitiesWithinAABBExcludingEntity(this, this.boundingBox);
 		for (Entity entity : entities) {
-			if (entity instanceof EntityLivingBase) {
-				entity.attackEntityFrom(BaseSpeleothem.STALACTITE_DAMAGE, damage);
+			if (entity instanceof EntityLivingBase living) {
+				ItemStack helmet = living.getEquipmentInSlot(HELMET_SLOT);
+				if (helmet == null) {
+					living.attackEntityFrom(BaseSpeleothem.STALACTITE_DAMAGE, damage);
+				} else if (living.attackEntityFrom(BaseSpeleothem.STALACTITE_DAMAGE, damage * HELMET_DAMAGE_FACTOR)) {
+					helmet.damageItem(ModernArmor.getHelmetLoss(living, damage), living);
+				}
 			}
 		}
 	}

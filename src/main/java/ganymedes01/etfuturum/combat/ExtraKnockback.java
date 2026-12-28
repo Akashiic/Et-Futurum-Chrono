@@ -1,9 +1,15 @@
 package ganymedes01.etfuturum.combat;
 
+import ganymedes01.etfuturum.blocks.BaseSpeleothem;
 import ganymedes01.etfuturum.ducks.IKnockbackTarget;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.IProjectile;
 import net.minecraft.entity.SharedMonsterAttributes;
+import net.minecraft.entity.item.EntityFireworkRocket;
+import net.minecraft.entity.projectile.EntityFireball;
+import net.minecraft.entity.projectile.EntityPotion;
+import net.minecraft.util.DamageSource;
 import net.minecraft.util.MathHelper;
 
 /**
@@ -31,5 +37,42 @@ public final class ExtraKnockback {
 				target.addVelocity(x * left, y, z * left);
 			}
 		}
+	}
+
+	/**
+	 * @return Where a hit comes from, seen from the target: flying things push along their way, everything else pushes away from itself. Null
+	 * if nothing flew or fell between the attacker and the target, or if it already stopped.
+	 */
+	public static double[] getSource(EntityLivingBase target, DamageSource source) {
+		Entity direct = source.getSourceOfDamage();
+		if (direct == null || direct == source.getEntity()) {
+			return null;
+		}
+		boolean isThrown = direct instanceof IProjectile || direct instanceof EntityFireball;
+		boolean pushesAlongPath = isThrown && !(direct instanceof EntityPotion) && !(direct instanceof EntityFireworkRocket);
+		double x = pushesAlongPath ? -direct.motionX : direct.posX - target.posX;
+		double z = pushesAlongPath ? -direct.motionZ : direct.posZ - target.posZ;
+		return x * x + z * z < 1.0E-5D ? null : new double[] { x, z };
+	}
+
+	/**
+	 * Hits that nobody caused push as well, those of falling blocks to any side.
+	 */
+	public static void pushWithoutAttacker(EntityLivingBase target, DamageSource source, float damage) {
+		boolean isFallingBlock = isFallingBlock(source);
+		if (source.isExplosion() || !isFallingBlock && source.getSourceOfDamage() == null) {
+			return;
+		}
+		double[] from = isFallingBlock ? null : getSource(target, source);
+		if (from == null) {
+			double angle = target.getRNG().nextDouble() * Math.PI * 2;
+			from = new double[] { Math.cos(angle), Math.sin(angle) };
+		}
+		Entity pusher = source.getSourceOfDamage();
+		target.knockBack(pusher == null ? target : pusher, damage, from[0], from[1]);
+	}
+
+	private static boolean isFallingBlock(DamageSource source) {
+		return source == DamageSource.anvil || source == DamageSource.fallingBlock || source == BaseSpeleothem.STALACTITE_DAMAGE;
 	}
 }

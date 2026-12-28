@@ -17,6 +17,7 @@ public class ConfigMechanics extends ConfigBase {
 	public static boolean enableSweepAttack;
 	public static boolean enableAttackCooldown;
 	public static boolean enableModernThorns;
+	public static boolean enableModernDifficultyDamage;
 	public static boolean enableModernWeaponDamage;
 	public static AttackIndicatorPosition attackIndicator = AttackIndicatorPosition.CROSSHAIR;
 	public static boolean enableVillagerJobs;
@@ -81,6 +82,7 @@ public class ConfigMechanics extends ConfigBase {
 		enableSweepAttack = getBoolean("enableSweepAttack", catCombat, true, "Swords also hit what stands next to the target, if the one who attacks stands on the ground, doesn't sprint and the attack has recharged. Without enableAttackCooldown, that takes half a second.");
 		enableAttackCooldown = getBoolean("enableAttackCooldown", catCombat, true, "An attack that comes before the last one has recharged does less damage, down to 20%, and can't be critical, sweep, or knock back because of sprinting. How long that takes depends on the weapon, an item can have its own attack speed as a \"generic.attackSpeed\" attribute modifier. The server decides about it, clients only show it if the server has it.");
 		enableModernThorns = getBoolean("enableModernThorns", catCombat, true, "Thorns does up to 5 damage instead of 4, and the armor only wears off when it does.");
+		enableModernDifficultyDamage = getBoolean("enableModernDifficultyDamage", catCombat, true, "What mobs shoot and throw at players, like the arrows of skeletons, does less damage on easy and 50% more on hard, like their other attacks. The easy difficulty doesn't make weak hits stronger anymore.");
 		enableModernWeaponDamage = getBoolean("enableModernWeaponDamage", catCombat, true, "The swords, axes, pickaxes and shovels of the game and of this mod do the damage of newer versions, for example 6 instead of 7 for an iron sword and 9 instead of 6 for an iron axe. Sharpness adds 1 and then 0.5 for each further level, instead of 1.25 for each. Those of other mods are not changed. The server decides about it.");
 		attackIndicator = AttackIndicatorPosition.byName(getAttackIndicator().getString());
 		enableVillagerJobs = getBoolean("enableVillagerJobs", catVillagers, true, "Villagers have the 13 jobs, 5 levels, trades and prices of newer versions, take a job from a block like a lectern, work there to restock, and remember what players did. Trades that villagers already have are kept, and so are the villagers with professions from other mods.");
