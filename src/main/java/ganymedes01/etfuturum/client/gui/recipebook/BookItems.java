@@ -14,14 +14,14 @@ import java.util.List;
 /**
  * Draws items on screens and leaves the state of GL ready for flat textures.
  */
-final class BookItems {
+public final class BookItems {
 
 	private static final RenderItem RENDERER = new RenderItem();
 
 	private BookItems() {
 	}
 
-	static void draw(ItemStack stack, int x, int y) {
+	public static void draw(ItemStack stack, int x, int y) {
 		draw(stack, x, y, false);
 	}
 

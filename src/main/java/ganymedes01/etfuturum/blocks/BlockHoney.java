@@ -3,6 +3,7 @@ package ganymedes01.etfuturum.blocks;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import ganymedes01.etfuturum.ModBlocks;
+import ganymedes01.etfuturum.advancement.OverworldAdvancement;
 import ganymedes01.etfuturum.client.sound.ModSounds;
 import ganymedes01.etfuturum.entities.EntityNewBoat;
 import ganymedes01.etfuturum.lib.Reference;
@@ -15,6 +16,7 @@ import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.item.EntityBoat;
 import net.minecraft.entity.item.EntityMinecart;
 import net.minecraft.entity.item.EntityTNTPrimed;
+import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.IIcon;
 import net.minecraft.world.World;
@@ -47,10 +49,13 @@ public class BlockHoney extends BaseBlock {
 
 	@Override
 	public void onEntityCollidedWithBlock(World world, int x, int y, int z, Entity entity) {
-		if (this.isSlidingDown(entity, x, y, z)) {
-//          this.maybeDoSlideAchievement(entity, x, y, z);
+		if (isSlidingDown(entity, x, y, z, entity.motionY)) {
 			this.doSlideMovement(entity);
 			this.maybeDoSlideEffects(world, entity);
+		}
+		//The server doesn't know the motion of players, only where they are
+		if (entity instanceof EntityPlayerMP player && !player.capabilities.isFlying && isSlidingDown(player, x, y, z, player.posY - player.prevPosY - 0.08D)) {
+			OverworldAdvancement.HONEY_BLOCK_SLIDE.award(player);
 		}
 		if (entity.onGround) {
 			entity.motionX *= 0.4D;
@@ -59,8 +64,8 @@ public class BlockHoney extends BaseBlock {
 		super.onEntityCollidedWithBlock(world, x, y, z, entity);
 	}
 
-	private boolean isSlidingDown(Entity p_54009_, int x, int y, int z) {
-		if (p_54009_.onGround || p_54009_.posY > (double) y + 0.9375D - 1.0E-7D || p_54009_.motionY >= -0.08D) {
+	private static boolean isSlidingDown(Entity p_54009_, int x, int y, int z, double motionY) {
+		if (p_54009_.onGround || p_54009_.posY > (double) y + 0.9375D - 1.0E-7D || motionY >= -0.08D) {
 			return false;
 		} else {
 			double d0 = Math.abs(x + 0.5D - p_54009_.posX);

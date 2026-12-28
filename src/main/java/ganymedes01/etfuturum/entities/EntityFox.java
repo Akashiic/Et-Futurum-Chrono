@@ -3,6 +3,7 @@ package ganymedes01.etfuturum.entities;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import ganymedes01.etfuturum.ModItems;
+import ganymedes01.etfuturum.advancement.OverworldAdvancementHandler;
 import ganymedes01.etfuturum.blocks.BaseCaveVines;
 import ganymedes01.etfuturum.blocks.BlockBerryBush;
 import ganymedes01.etfuturum.configuration.configs.ConfigBlocksItems;
@@ -1719,6 +1720,7 @@ public class EntityFox extends EntityAnimal {
                 }
 
                 if (serverPlayerEntity3 != null) {
+                    OverworldAdvancementHandler.onBred(serverPlayerEntity3, EntityFox.this, babyFox);
                     serverPlayerEntity3.triggerAchievement(StatList.field_151186_x);
                 }
 

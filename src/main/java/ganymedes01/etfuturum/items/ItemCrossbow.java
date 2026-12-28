@@ -4,6 +4,7 @@ import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import ganymedes01.etfuturum.ModEnchantments;
 import ganymedes01.etfuturum.ModItems;
+import ganymedes01.etfuturum.advancement.OverworldAdvancement;
 import ganymedes01.etfuturum.entities.EntityCrossbowArrow;
 import ganymedes01.etfuturum.entities.EntityCrossbowFirework;
 import ganymedes01.etfuturum.lib.Reference;
@@ -164,6 +165,7 @@ public class ItemCrossbow extends BaseItem {
 			} else {
 				boolean firework = hasFirework(getProjectiles(stack));
 				shoot(player, stack, player.getLook(1), firework ? FIREWORK_SPEED : ARROW_SPEED, 1);
+				OverworldAdvancement.OL_BETSY.award(player);
 			}
 		} else if (getAmmo(player, findAmmo(player)) != null) {
 			player.setItemInUse(stack, getMaxItemUseDuration(stack));

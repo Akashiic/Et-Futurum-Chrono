@@ -14,6 +14,7 @@ import ganymedes01.etfuturum.EtFuturum;
 import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.ModEnchantments;
 import ganymedes01.etfuturum.ModItems;
+import ganymedes01.etfuturum.advancement.OverworldAdvancement;
 import ganymedes01.etfuturum.api.HoeRegistry;
 import ganymedes01.etfuturum.api.RawOreRegistry;
 import ganymedes01.etfuturum.api.StrippedLogRegistry;
@@ -74,6 +75,7 @@ import ganymedes01.etfuturum.entities.EntityRabbit;
 import ganymedes01.etfuturum.entities.EntityShulker;
 import ganymedes01.etfuturum.entities.EntityStray;
 import ganymedes01.etfuturum.entities.EntityGlowItemFrame;
+import ganymedes01.etfuturum.entities.EntitySniffer;
 import ganymedes01.etfuturum.entities.EntitySpectralArrow;
 import ganymedes01.etfuturum.entities.EntityTippedArrow;
 import ganymedes01.etfuturum.entities.EntityTippedArrowSkeleton;
@@ -1880,6 +1882,9 @@ public class ServerEventHandler {
 		animal.setGrowingAge(currentAge + age);
 		player.swingItem();
 		MobSoundHandler.playEatSound(animal);
+		if (animal instanceof EntitySniffer) {
+			OverworldAdvancement.FEED_SNIFFLET.award(player);
+		}
 
 		Random itemRand = animal.worldObj.rand;
 		for (int i = 0; i < 3; i++) {

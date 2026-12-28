@@ -2,6 +2,7 @@ package ganymedes01.etfuturum.world.raid;
 
 import cpw.mods.fml.common.eventhandler.Event;
 import ganymedes01.etfuturum.EtFuturum;
+import ganymedes01.etfuturum.advancement.OverworldAdvancement;
 import ganymedes01.etfuturum.entities.EntityRaider;
 import ganymedes01.etfuturum.lib.Reference;
 import ganymedes01.etfuturum.network.RaidBarMessage;
@@ -425,6 +426,9 @@ public class Raid {
 		status = Status.VICTORY;
 		for (UUID hero : heroes) {
 			EntityPlayer player = world.func_152378_a(hero);
+			if (player != null) {
+				OverworldAdvancement.HERO_OF_THE_VILLAGE.award(player);
+			}
 			if (player != null && !SpectatorMode.isSpectator(player) && ModPotions.heroOfTheVillage != null) {
 				player.addPotionEffect(new PotionEffect(ModPotions.heroOfTheVillage.id, HERO_TIME, Math.max(omenLevel - 1, 0), true));
 			}

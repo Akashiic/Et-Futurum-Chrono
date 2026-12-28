@@ -105,6 +105,16 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 		if (ConfigFunctions.enableNetherAdvancements) {
 			mixins.add("advancements.MixinTileEntityBeacon");
 		}
+		if (ConfigFunctions.enableNetherAdvancements || ConfigFunctions.enableEndAdvancements || ConfigFunctions.enableModernAdvancements) {
+			mixins.add("advancements.MixinStatisticsFile");
+		}
+		if (ConfigFunctions.enableModernAdvancements) {
+			mixins.add("advancements.MixinEntityAIMate");
+			mixins.add("advancements.MixinEntityFishHook");
+			if (side == MixinEnvironment.Side.CLIENT) {
+				mixins.add("advancements.client.MixinGuiAchievement");
+			}
+		}
 
 		if (ConfigMixins.endPortalFix) {
 			mixins.add("endportal.MixinBlockEndPortal");

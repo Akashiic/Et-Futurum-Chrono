@@ -1,6 +1,8 @@
 package ganymedes01.etfuturum.blocks;
 
 import ganymedes01.etfuturum.EtFuturum;
+import ganymedes01.etfuturum.ModBlocks;
+import ganymedes01.etfuturum.advancement.OverworldAdvancement;
 import ganymedes01.etfuturum.client.particle.CustomParticles;
 import ganymedes01.etfuturum.lib.Reference;
 import net.minecraft.block.Block;
@@ -208,10 +210,14 @@ public interface IDegradable {
 				block = getCopperBlockFromMeta(waxMeta);
 				setCopperBlock(block, getFinalCopperMeta(world, x, y, z, waxMeta, world.getBlockMetadata(x, y, z)), world, x, y, z);
 				spawnParticles(world, x, y, z, meta < 8 ? 0 : 1);
+				(meta < 8 ? OverworldAdvancement.WAX_ON : OverworldAdvancement.WAX_OFF).award(entityPlayer);
 			} else if (!flag && flag2) {
 				block = getCopperBlockFromMeta(meta - 1);
 				setCopperBlock(block, getFinalCopperMeta(world, x, y, z, meta - 1, world.getBlockMetadata(x, y, z)), world, x, y, z);
 				spawnParticles(world, x, y, z, 2);
+				if (block == ModBlocks.POWERED_COPPER_BULB.get()) {
+					OverworldAdvancement.LIGHTEN_UP.award(entityPlayer);
+				}
 			}
 		}
 		return flag || flag2;

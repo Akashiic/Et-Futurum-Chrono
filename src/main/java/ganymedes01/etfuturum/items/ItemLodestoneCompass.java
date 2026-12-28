@@ -4,6 +4,7 @@ import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.ModItems;
+import ganymedes01.etfuturum.advancement.OverworldAdvancement;
 import ganymedes01.etfuturum.client.CompassNeedle;
 import ganymedes01.etfuturum.lib.Reference;
 import net.minecraft.client.Minecraft;
@@ -60,6 +61,7 @@ public class ItemLodestoneCompass extends BaseItem {
 			}
 		}
 		player.inventoryContainer.detectAndSendChanges();
+		OverworldAdvancement.USE_LODESTONE.award(player);
 		world.playSoundEffect(x + 0.5D, y + 0.5D, z + 0.5D, Reference.MCAssetVer + ":item.lodestone_compass.lock", 1, 1);
 		return true;
 	}

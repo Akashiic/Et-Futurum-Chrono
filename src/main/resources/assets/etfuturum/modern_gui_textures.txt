@@ -49,5 +49,6 @@ gui/modern/recipe_book = gui/recipe_book
 gui/modern/advancements/window = gui/advancements/window
 gui/modern/advancements/adventure = gui/advancements/backgrounds/adventure
 gui/modern/advancements/end = gui/advancements/backgrounds/end
+gui/modern/advancements/husbandry = gui/advancements/backgrounds/husbandry
 gui/modern/advancements/nether = gui/advancements/backgrounds/nether
 gui/modern/advancements/stone = gui/advancements/backgrounds/stone

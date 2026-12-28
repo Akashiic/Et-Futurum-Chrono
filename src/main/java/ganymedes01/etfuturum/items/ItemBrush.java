@@ -1,10 +1,12 @@
 package ganymedes01.etfuturum.items;
 
+import ganymedes01.etfuturum.advancement.OverworldAdvancement;
 import ganymedes01.etfuturum.blocks.BlockSuspicious;
 import ganymedes01.etfuturum.configuration.configs.ConfigBlocksItems;
 import ganymedes01.etfuturum.configuration.configs.ConfigEntities;
 import ganymedes01.etfuturum.dispenser.DispenserBehaviourBrush;
 import ganymedes01.etfuturum.lib.Reference;
+import ganymedes01.etfuturum.tileentities.TileEntitySuspicious;
 import ganymedes01.etfuturum.vibration.VibrationEvent;
 import ganymedes01.etfuturum.vibration.VibrationManager;
 import net.minecraft.block.Block;
@@ -79,7 +81,11 @@ public class ItemBrush extends BaseItem {
 		world.playSoundEffect(target.hitVec.xCoord, target.hitVec.yCoord, target.hitVec.zCoord, Reference.MCAssetVer + ":" + getSound(block), 1, 1);
 		if (block instanceof BlockSuspicious suspicious && player.canPlayerEdit(x, y, z, target.sideHit, stack) && world.canMineBlock(player, x, y, z)) {
 			VibrationManager.emit(world, VibrationEvent.BLOCK_CHANGE, x + 0.5D, y + 0.5D, z + 0.5D, player, block);
+			boolean hasSherd = world.getTileEntity(x, y, z) instanceof TileEntitySuspicious tile && tile.hasSherd();
 			if (suspicious.brush(world, x, y, z, target.sideHit)) {
+				if (hasSherd) {
+					OverworldAdvancement.SALVAGE_SHERD.award(player);
+				}
 				stack.damageItem(1, player);
 				if (stack.stackSize <= 0) {
 					player.destroyCurrentEquippedItem();

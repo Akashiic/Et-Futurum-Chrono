@@ -4,6 +4,7 @@ import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 import ganymedes01.etfuturum.EtFuturum;
+import ganymedes01.etfuturum.advancement.OverworldAdvancement;
 import ganymedes01.etfuturum.elytra.IElytraPlayer;
 import ganymedes01.etfuturum.entities.EntityDrowned;
 import ganymedes01.etfuturum.entities.ai.EntityAISpearAttack;
@@ -57,6 +58,7 @@ public final class SpearCombat {
 	private static final int LUNGE_FOOD = 7;
 	private static final int LUNGE_SOUNDS = 3;
 	private static final int TICKS_PER_SECOND = 20;
+	private static final int KEBAB_MOBS = 5;
 
 	private SpearCombat() {
 	}
@@ -195,6 +197,9 @@ public final class SpearCombat {
 			}
 		}
 		if (hit) {
+			if (attacker instanceof EntityPlayer player && state.countStabbedMobs() >= KEBAB_MOBS) {
+				OverworldAdvancement.SPEAR_MANY_MOBS.award(player);
+			}
 			((WorldServer) attacker.worldObj).getEntityTracker().func_151248_b/*sendToTrackingAndSelf*/(attacker, EtFuturum.networkWrapper.getPacketFrom(new SpearHitMessage(attacker.getEntityId())));
 		}
 		if (attacker instanceof EntityPlayer player) {

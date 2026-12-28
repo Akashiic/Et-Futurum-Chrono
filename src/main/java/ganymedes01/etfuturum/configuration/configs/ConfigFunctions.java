@@ -197,6 +197,7 @@ public class ConfigFunctions extends ConfigBase {
 	public static boolean enableModernGameRules;
 	public static boolean enableNetherAdvancements;
 	public static boolean enableEndAdvancements;
+	public static boolean enableModernAdvancements;
 	public static boolean enableModernCommands;
 	public static boolean enableSwimming;
 	public static boolean enableCrawling;
@@ -292,6 +293,7 @@ public class ConfigFunctions extends ConfigBase {
 		enableModernGameRules = getBoolean("enableModernGameRules", catChanges, true, "Adds game rules of newer versions, for example doImmediateRespawn, fallDamage, pvp, tntExplodes and maxEntityCramming. Like in the newer versions more than 24 mobs in one place hurt each other (maxEntityCramming, 0 turns it off), and TNT destroys no drops (tntExplosionDropDecay, true is how it was).");
 		enableNetherAdvancements = getBoolean("enableNetherAdvancements", catChanges, true, "Adds the advancements of the Nether page of newer versions as achievements, on their own page. Set it the same on the server and the clients.");
 		enableEndAdvancements = getBoolean("enableEndAdvancements", catChanges, true, "Adds the advancements of the End page of newer versions as achievements, on their own page. Set it the same on the server and the clients.");
+		enableModernAdvancements = getBoolean("enableModernAdvancements", catChanges, true, "Adds the pages Minecraft, Adventure and Husbandry of the advancements in newer versions as achievements. The achievements of vanilla are hidden and have no messages, but players still get them for mods that need them. Set it the same on the server and the clients.");
 		enableSwimming = getBoolean("enableSwimming", catChanges, true, "Players that sprint under water swim: they lie, go to where they look, are faster and fit through holes of one block. Sneaking makes them sink. Set it the same on the server and the clients.");
 		enableCrawling = getBoolean("enableCrawling", catChanges, true, "Players crawl where there is no room to stand, for example after closing a trapdoor above them. Set it the same on the server and the clients.");
 		enableLowerSneaking = getBoolean("enableLowerSneaking", catChanges, true, "Players that sneak are 1.5 blocks high instead of 1.8 and fit under slabs. Set it the same on the server and the clients.");

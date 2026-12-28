@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.client.gui.advancements;
 
+import ganymedes01.etfuturum.advancement.Advancements;
 import ganymedes01.etfuturum.client.gui.modern.GuiSprites;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiButton;
@@ -60,7 +61,7 @@ public class GuiAdvancements extends GuiScreen implements IProgressMeter {
 		this.stats = stats;
 		List<Achievement> withoutPage = new ArrayList<>();
 		for (Object achievement : AchievementList.achievementList) {
-			if (!AchievementPage.isAchievementInPages((Achievement) achievement)) {
+			if (!AchievementPage.isAchievementInPages((Achievement) achievement) && !Advancements.isReplaced((Achievement) achievement)) {
 				withoutPage.add((Achievement) achievement);
 			}
 		}
@@ -71,9 +72,11 @@ public class GuiAdvancements extends GuiScreen implements IProgressMeter {
 			String background = switch (achievementPage.getName()) {
 				case "Nether" -> "nether";
 				case "The End" -> "end";
+				case "Story" -> "stone";
+				case "Husbandry" -> "husbandry";
 				default -> "adventure";
 			};
-			addTab(achievementPage.getName(), background, achievementPage.getAchievements());
+			addTab(getTitle(achievementPage), background, achievementPage.getAchievements());
 		}
 		if (!tabs.isEmpty()) {
 			selectedTab = tabs.get(0);
@@ -84,6 +87,18 @@ public class GuiAdvancements extends GuiScreen implements IProgressMeter {
 			}
 			page = tabs.indexOf(selectedTab) / AdvancementTabSide.TABS;
 		}
+	}
+
+	/**
+	 * Names of pages can't be translated, but advancements have the name of the first one.
+	 */
+	private static String getTitle(AchievementPage page) {
+		for (Achievement achievement : page.getAchievements()) {
+			if (Advancements.isModern(achievement)) {
+				return achievement.func_150951_e().getUnformattedText();
+			}
+		}
+		return page.getName();
 	}
 
 	private void addTab(String title, String background, Collection<Achievement> achievements) {
