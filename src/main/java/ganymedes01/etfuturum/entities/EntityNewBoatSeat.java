@@ -144,8 +144,11 @@ public class EntityNewBoatSeat extends Entity {
 
 	@Override
 	protected void writeEntityToNBT(NBTTagCompound nbt) {
-		nbt.setLong("boatUUIDLeast", boatUUID.getLeastSignificantBits());
-		nbt.setLong("boatUUIDMost", boatUUID.getMostSignificantBits());
+		//A seat made by a command has no boat
+		if (boatUUID != null) {
+			nbt.setLong("boatUUIDLeast", boatUUID.getLeastSignificantBits());
+			nbt.setLong("boatUUIDMost", boatUUID.getMostSignificantBits());
+		}
 	}
 
 	/**

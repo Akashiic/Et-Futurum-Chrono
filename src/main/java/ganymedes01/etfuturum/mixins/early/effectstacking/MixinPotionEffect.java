@@ -18,7 +18,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 /**
  * A weaker effect that lasts longer waits until the stronger one ends.
  */
-@Mixin(PotionEffect.class)
+@Mixin(value = PotionEffect.class, priority = 1100)
 public abstract class MixinPotionEffect implements ILayeredEffect {
 
 	@Unique

@@ -9,12 +9,13 @@ import ganymedes01.etfuturum.core.utils.helpers.LootCategory;
 import ganymedes01.etfuturum.items.ItemBannerPattern;
 import ganymedes01.etfuturum.items.ItemPotterySherd;
 import ganymedes01.etfuturum.items.ItemSmithingTemplate;
+import ganymedes01.etfuturum.items.ItemSuspiciousStew;
 import ganymedes01.etfuturum.potion.ModPotions;
+import ganymedes01.etfuturum.potion.ModernPotion;
 import ganymedes01.etfuturum.trim.TrimPattern;
 import ganymedes01.etfuturum.world.generate.structure.WorldGenShipwreck;
 import net.minecraft.enchantment.Enchantment;
 import net.minecraft.enchantment.EnchantmentData;
-import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.inventory.IInventory;
@@ -29,12 +30,12 @@ import net.minecraft.util.WeightedRandomChestContent;
 import net.minecraftforge.common.ChestGenHooks;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Random;
 
 /**
- * The loot of suspicious blocks, trial spawners and vaults. All of it is in categories of {@link ChestGenHooks}. Crossbows and shields are left
- * out.
+ * The loot of suspicious blocks, trial spawners and vaults. All of it is in categories of {@link ChestGenHooks}.
  */
 public final class StructureLoot {
 
@@ -65,6 +66,8 @@ public final class StructureLoot {
 	private static final int RARE_CHANCE = 8;
 	private static final int FIRST_ROLL_WEIGHT = 10;
 	private static final int MAX_COMMON_ROLLS = 3;
+	private static final float UNIQUE_CHANCE = 0.25F;
+	private static final float OMINOUS_UNIQUE_CHANCE = 0.75F;
 	private static final int SHIPWRECK_WEIGHT = 5;
 
 	private StructureLoot() {
@@ -121,7 +124,9 @@ public final class StructureLoot {
 
 		addSherds(DESERT_WELL, "arms_up", "arms_up", "brewer", "brewer");
 		add(DESERT_WELL, 1, Items.brick, Items.emerald, Items.stick);
-		add(DESERT_WELL, 1, ModItems.SUSPICIOUS_STEW);
+		if (ModItems.SUSPICIOUS_STEW.isEnabled()) {
+			addContent(DESERT_WELL, new StewContent(1));
+		}
 
 		addSherds(OCEAN_RUIN_COLD, "blade", "explorer", "mourner", "plenty");
 		addSherds(OCEAN_RUIN_WARM, "angler", "shelter", "snort");
@@ -135,10 +140,14 @@ public final class StructureLoot {
 
 		addSherds(TRAIL_RUINS_RARE, "burn", "danger", "friend", "heart", "heartbreak", "howl", "sheaf");
 		addTemplates(TRAIL_RUINS_RARE, 1, TrimPattern.WAYFINDER, TrimPattern.RAISER, TrimPattern.SHAPER, TrimPattern.HOST);
+		add(TRAIL_RUINS_RARE, 1, ModItems.RELIC_RECORD);
 		add(TRAIL_RUINS_COMMON, 2, Items.emerald, Items.wheat, Items.wooden_hoe, Item.getItemFromBlock(Blocks.clay), Items.brick);
-		for (int dye : new int[]{11, 4, 12, 15, 14}) {
+		for (int dye : new int[]{11, 12, 14}) {
 			add(TRAIL_RUINS_COMMON, new ItemStack(Items.dye, 1, dye), 1, 1, 2);
 		}
+		boolean newDyes = ModItems.DYE.isEnabled();
+		add(TRAIL_RUINS_COMMON, newDyes ? ModItems.DYE.newItemStack(1, 0) : new ItemStack(Items.dye, 1, 15), 1, 1, 2); //White
+		add(TRAIL_RUINS_COMMON, newDyes ? ModItems.DYE.newItemStack(1, 1) : new ItemStack(Items.dye, 1, 4), 1, 1, 2); //Blue
 		if (ModBlocks.CANDLE.isEnabled()) {
 			for (ModBlocks candle : new ModBlocks[]{ModBlocks.RED_CANDLE, ModBlocks.GREEN_CANDLE, ModBlocks.PURPLE_CANDLE, ModBlocks.BROWN_CANDLE}) {
 				add(TRAIL_RUINS_COMMON, candle.newItemStack(), 1, 1, 2);
@@ -175,6 +184,11 @@ public final class StructureLoot {
 			add(OMINOUS_TRIAL_POTIONS, ModItems.LINGERING_POTION.newItemStack(1, 8194), 1, 1, 1); //Swiftness
 			if (ModPotions.slowFalling != null) {
 				add(OMINOUS_TRIAL_POTIONS, ModItems.LINGERING_POTION.newItemStack(1, 8199), 1, 1, 1); //Slow falling
+			}
+			for (ModernPotion potion : new ModernPotion[]{ModernPotion.WIND_CHARGED, ModernPotion.OOZING, ModernPotion.WEAVING, ModernPotion.INFESTED}) {
+				if (potion.isEnabled()) {
+					add(OMINOUS_TRIAL_POTIONS, ModItems.LINGERING_POTION.newItemStack(1, potion.getMetadata(false)), 1, 1, 1);
+				}
 			}
 		}
 		add(OMINOUS_TRIAL_PROJECTILES, new ItemStack(Items.arrow), 1, 1, 1);
@@ -221,11 +235,18 @@ public final class StructureLoot {
 
 		String rare = VAULT + RARE;
 		add(rare, new ItemStack(Items.emerald), 2, 4, 3);
+		if (ModItems.SHIELD.isEnabled()) {
+			addContent(rare, new DamagedContent(ModItems.SHIELD.get(), 0.5F, 1.0F, 3));
+		}
 		addEnchanted(rare, Items.bow, 5, 15, 3);
+		if (ModItems.CROSSBOW.isEnabled()) {
+			addEnchanted(rare, ModItems.CROSSBOW.get(), 5, 20, 2);
+		}
 		addEnchanted(rare, Items.iron_axe, 0, 10, 2);
 		addEnchanted(rare, Items.iron_chestplate, 0, 10, 2);
 		add(rare, new ItemStack(Items.golden_carrot), 1, 2, 2);
-		addEnchanted(rare, Items.book, 5, 15, 4);
+		addBook(rare, 2, Enchantment.sharpness, Enchantment.baneOfArthropods, Enchantment.efficiency, Enchantment.fortune, Enchantment.silkTouch, Enchantment.featherFalling);
+		addBook(rare, 2, ModEnchantments.riptide, ModEnchantments.loyalty, ModEnchantments.channeling, ModEnchantments.impaling, ModEnchantments.mending);
 		addEnchanted(rare, Items.diamond_chestplate, 5, 15, 1);
 		addEnchanted(rare, Items.diamond_axe, 5, 15, 1);
 
@@ -234,6 +255,7 @@ public final class StructureLoot {
 		add(unique, 2, ModItems.PRECIPICE_RECORD);
 		addTemplates(unique, 3, TrimPattern.BOLT);
 		addBannerPattern(unique, 2, ItemBannerPattern.Type.GUSTER);
+		add(unique, 1, ModItems.TRIDENT);
 	}
 
 	private static void initOminousVault() {
@@ -243,7 +265,7 @@ public final class StructureLoot {
 			add(common, ModItems.WIND_CHARGE.newItemStack(), 8, 12, 12);
 		}
 		if (ModItems.TIPPED_ARROW.isEnabled()) {
-			add(common, ModItems.TIPPED_ARROW.newItemStack(1, 8234), 4, 12, 9); //Slowness
+			add(common, getStrongSlownessArrow(), 4, 12, 9);
 		}
 		add(common, new ItemStack(Items.diamond), 2, 3, 6);
 		for (int level = 2; level < 5; level++) {
@@ -253,18 +275,16 @@ public final class StructureLoot {
 		String rare = VAULT_OMINOUS + RARE;
 		add(rare, new ItemStack(Blocks.emerald_block), 1, 1, 5);
 		add(rare, new ItemStack(Blocks.iron_block), 1, 1, 4);
+		if (ModItems.CROSSBOW.isEnabled()) {
+			addEnchanted(rare, ModItems.CROSSBOW.get(), 5, 20, 4);
+		}
 		add(rare, new ItemStack(Items.golden_apple), 1, 1, 3);
 		addEnchanted(rare, Items.diamond_axe, 10, 20, 3);
 		addEnchanted(rare, Items.diamond_chestplate, 10, 20, 3);
-		addEnchanted(rare, Items.book, 10, 20, ModItems.MACE.isEnabled() ? 2 : 6);
-		if (ModEnchantments.density != null) {
-			addContent(rare, new BookContent(ModEnchantments.density, ModEnchantments.density.getMaxLevel(), 1));
-		}
-		if (ModEnchantments.breach != null) {
-			addContent(rare, new BookContent(ModEnchantments.breach, ModEnchantments.breach.getMaxLevel(), 1));
-		}
+		addBook(rare, 2, Enchantment.knockback, Enchantment.punch, Enchantment.smite, Enchantment.looting, ModEnchantments.multishot);
+		addBook(rare, 2, ModEnchantments.breach, ModEnchantments.density);
 		if (ModEnchantments.windBurst != null) {
-			addContent(rare, new BookContent(ModEnchantments.windBurst, 1, 2));
+			addContent(rare, new BookContent(Collections.singletonList(ModEnchantments.windBurst), 1, 2));
 		}
 		add(rare, new ItemStack(Blocks.diamond_block), 1, 1, 1);
 
@@ -291,7 +311,9 @@ public final class StructureLoot {
 		for (int i = random.nextInt(MAX_COMMON_ROLLS); i >= 0; i--) {
 			result.addAll(LootCategory.roll(vault + COMMON, random));
 		}
-		result.addAll(LootCategory.roll(vault + UNIQUE, random));
+		if (random.nextFloat() < (ominous ? OMINOUS_UNIQUE_CHANCE : UNIQUE_CHANCE)) {
+			result.addAll(LootCategory.roll(vault + UNIQUE, random));
+		}
 		return result;
 	}
 
@@ -317,6 +339,21 @@ public final class StructureLoot {
 
 	private static void addEnchanted(String category, Item item, int minLevel, int maxLevel, int weight) {
 		addContent(category, new EnchantedContent(item, minLevel, maxLevel, weight));
+	}
+
+	/**
+	 * @param enchantments Of which the book has one, null for those that are disabled
+	 */
+	private static void addBook(String category, int weight, Enchantment... enchantments) {
+		List<Enchantment> enabled = new ArrayList<>();
+		for (Enchantment enchantment : enchantments) {
+			if (enchantment != null) {
+				enabled.add(enchantment);
+			}
+		}
+		if (!enabled.isEmpty()) {
+			addContent(category, new BookContent(enabled, Integer.MAX_VALUE, weight));
+		}
 	}
 
 	private static void add(String category, ItemStack stack, int min, int max, int weight) {
@@ -348,30 +385,86 @@ public final class StructureLoot {
 		protected ItemStack[] generateChestContent(Random random, IInventory inventory) {
 			ItemStack[] stacks = super.generateChestContent(random, inventory);
 			for (int i = 0; i < stacks.length; i++) {
-				stacks[i] = EnchantmentHelper.addRandomEnchantment(random, stacks[i], MathHelper.getRandomIntegerInRange(random, minLevel, maxLevel));
+				stacks[i] = LootEnchanter.enchant(stacks[i], MathHelper.getRandomIntegerInRange(random, minLevel, maxLevel), random);
 			}
 			return stacks;
 		}
 	}
 
 	/**
-	 * A book with a random level of one enchantment.
+	 * A book with a random level of one of some enchantments.
 	 */
 	private static class BookContent extends WeightedRandomChestContent {
 
-		private final Enchantment enchantment;
+		private final List<Enchantment> enchantments;
 		private final int maxLevel;
 
-		private BookContent(Enchantment enchantment, int maxLevel, int weight) {
+		private BookContent(List<Enchantment> enchantments, int maxLevel, int weight) {
 			//Forge gives entries for enchanted books a random enchantment
 			super(new ItemStack(Items.book), 1, 1, weight);
-			this.enchantment = enchantment;
+			this.enchantments = enchantments;
 			this.maxLevel = maxLevel;
 		}
 
 		@Override
 		protected ItemStack[] generateChestContent(Random random, IInventory inventory) {
-			return new ItemStack[]{Items.enchanted_book.getEnchantedItemStack(new EnchantmentData(enchantment, 1 + random.nextInt(maxLevel)))};
+			Enchantment enchantment = enchantments.get(random.nextInt(enchantments.size()));
+			int level = 1 + random.nextInt(Math.min(maxLevel, enchantment.getMaxLevel()));
+			return new ItemStack[]{Items.enchanted_book.getEnchantedItemStack(new EnchantmentData(enchantment, level))};
+		}
+	}
+
+	/**
+	 * An item that was used before.
+	 */
+	private static class DamagedContent extends WeightedRandomChestContent {
+
+		private final float minLeft;
+		private final float maxLeft;
+
+		private DamagedContent(Item item, float minLeft, float maxLeft, int weight) {
+			super(new ItemStack(item), 1, 1, weight);
+			this.minLeft = minLeft;
+			this.maxLeft = maxLeft;
+		}
+
+		@Override
+		protected ItemStack[] generateChestContent(Random random, IInventory inventory) {
+			ItemStack[] stacks = super.generateChestContent(random, inventory);
+			for (ItemStack stack : stacks) {
+				float left = minLeft + random.nextFloat() * (maxLeft - minLeft);
+				stack.setItemDamage((int) ((1.0F - left) * stack.getMaxDamage()));
+			}
+			return stacks;
+		}
+	}
+
+	/**
+	 * A suspicious stew with one of the effects that archaeologists find.
+	 */
+	private static class StewContent extends WeightedRandomChestContent {
+
+		private static final Potion[] EFFECTS = {Potion.nightVision, Potion.jump, Potion.weakness, Potion.blindness, Potion.poison, Potion.field_76443_y/*saturation*/};
+		/** The shortest and the longest time of each in seconds. */
+		private static final int[][] SECONDS = {{7, 10}, {7, 10}, {6, 8}, {5, 7}, {10, 20}, {7, 10}};
+
+		private StewContent(int weight) {
+			super(ModItems.SUSPICIOUS_STEW.newItemStack(), 1, 1, weight);
+		}
+
+		@Override
+		protected ItemStack[] generateChestContent(Random random, IInventory inventory) {
+			ItemStack[] stacks = super.generateChestContent(random, inventory);
+			for (ItemStack stack : stacks) {
+				int i = random.nextInt(EFFECTS.length);
+				NBTTagCompound effect = new NBTTagCompound();
+				effect.setByte(ItemSuspiciousStew.stewEffect, (byte) EFFECTS[i].id);
+				effect.setInteger(ItemSuspiciousStew.stewEffectDuration, 20 * MathHelper.getRandomIntegerInRange(random, SECONDS[i][0], SECONDS[i][1]));
+				NBTTagList effects = new NBTTagList();
+				effects.appendTag(effect);
+				stack.setTagInfo(ItemSuspiciousStew.effectsList, effects);
+			}
+			return stacks;
 		}
 	}
 }

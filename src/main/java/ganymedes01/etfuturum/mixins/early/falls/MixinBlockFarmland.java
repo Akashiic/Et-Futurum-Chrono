@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(BlockFarmland.class)
+@Mixin(value = BlockFarmland.class, priority = 1100)
 public class MixinBlockFarmland {
 
 	@Inject(method = "onFallenUpon", at = @At("HEAD"), cancellable = true)
