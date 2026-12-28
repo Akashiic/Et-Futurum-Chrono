@@ -184,6 +184,8 @@ public class ConfigFunctions extends ConfigBase {
 	public static boolean enableModernHoppers;
 	public static boolean modernExperienceLevels;
 	public static boolean enableModernSleeping;
+	public static boolean enableModernLightning;
+	public static boolean enableModernDeathMessages;
 	public static boolean enableModernEntityPhysics;
 	public static boolean enableBookGenerations;
 	public static boolean stemsGrowUncarvedPumpkins;
@@ -285,6 +287,8 @@ public class ConfigFunctions extends ConfigBase {
 		enableModernHoppers = getBoolean("enableModernHoppers", catChanges, true, "Hoppers work like in the newest version: they take items that lie inside them, try all items above and not only one, and can't reach through full blocks. Only empty hoppers wait after they were given something, which makes chains of hoppers even, and hoppers in minecarts take something on every tick and look at the middle of their block.");
 		modernExperienceLevels = getBoolean("modernExperienceLevels", catChanges, true, "Each level needs as much experience as in the newest version: the first levels less, and the ones above 5 more than in 1.7.10. Left out if EnderIO or OpenBlocks is installed, because their tanks for experience only know the old levels and would make experience out of nothing.");
 		enableModernSleeping = getBoolean("enableModernSleeping", catChanges, true, "Beds work like in the newest version: clicking on one sets the respawn point, also at day, and says so. Players can also use a bed from its foot, but not if there are full blocks above it, monsters nearby don't matter in creative mode, and zombified piglins only if they are angry at the player.");
+		enableModernLightning = getBoolean("enableModernLightning", catChanges, true, "Lightning works like in the newest version: it hits players and mobs under the sky near the place where it would hit, being safe from fire doesn't help against its damage, and it removes the oxidation of copper.");
+		enableModernDeathMessages = getBoolean("enableModernDeathMessages", catChanges, true, "Those who die by the explosion of a bed or a respawn anchor, by the skull of a wither or by falling from scaffolding, vines of the Nether and other things to climb have the messages of the newest version. The skulls count as projectiles.");
 		enableModernFalls = getBoolean("enableModernFalls", catChanges, true, "Falls hurt like in the newest version: the whole way counts, cobwebs, berry bushes, vines and ladders stop even the fastest fall, hay and honey keep a fifth of the damage, small animals don't trample farmland, and nobody sinks into farmland or a path that becomes dirt.");
 		enableModernEntityPhysics = getBoolean("enableModernEntityPhysics", catChanges, true, "Things move like in the newest version: items and experience rise in water, snowballs, pearls, potions and arrows in water don't fly as far, what players throw and shoot starts in their middle and moves with them, experience flies to the middle of players and bounces, currents of water and lava move everything with the same speed, honey and soul sand slow down as much no matter how many of their blocks are touched, powder snow and berry bushes slow down more evenly, minecarts are slower in water and break in lava, those with a furnace have half the speed but climb better, and lava doesn't also hurt with the fire it causes.");
 		enableBookGenerations = getBoolean("enableBookGenerations", catChanges, true, "Copies of written books say how far they are from the original, and copies of copies can not be copied again.");

@@ -113,7 +113,7 @@ public interface IDegradable {
 					for (int z1 = -CHECK_RANGE; z1 <= CHECK_RANGE; z1++) {
 						Block block = world.getBlock(x1 + x, y1 + y, z1 + z);
 						if (block instanceof IDegradable && (x1 != 0 || y1 != 0 || z1 != 0) && Math.abs(x1) + Math.abs(y1) + Math.abs(z1) <= CHECK_RANGE) {
-							int m = ((IDegradable) block).getCopperMeta(world, x, y, z, world.getBlockMetadata(x1 + x, y1 + y, z1 + z));
+							int m = ((IDegradable) block).getCopperMeta(world, x1 + x, y1 + y, z1 + z, world.getBlockMetadata(x1 + x, y1 + y, z1 + z));
 
 							if (!countTowardsDegredation(m, world, x + x1, y + y1, z + z1)) {
 								continue;

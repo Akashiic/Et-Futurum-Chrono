@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.blocks;
 
+import ganymedes01.etfuturum.combat.BadRespawnPoint;
 import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.advancement.NetherAdvancement;
 import ganymedes01.etfuturum.client.particle.CustomParticles;
@@ -167,7 +168,7 @@ public class BlockRespawnAnchor extends BaseBlock {
 		if (!canUseIn(world)) {
 			world.setBlockToAir(x, y, z);
 			boolean inWater = isInWater(world, x, y, z);
-			world.newExplosion(null, x + 0.5D, y + 0.5D, z + 0.5D, 5, !inWater, !inWater);
+			BadRespawnPoint.explode(() -> world.newExplosion(null, x + 0.5D, y + 0.5D, z + 0.5D, 5, !inWater, !inWater));
 		} else if (player instanceof EntityPlayerMP && RespawnEventHandler.INSTANCE.setAnchor((EntityPlayerMP) player, x, y, z)) {
 			world.playSoundEffect(x + 0.5D, y + 0.5D, z + 0.5D, Reference.MCAssetVer + ":block.respawn_anchor.set_spawn", 1, 1);
 			player.addChatComponentMessage(new ChatComponentTranslation("message.etfuturum.spawn_set"));
