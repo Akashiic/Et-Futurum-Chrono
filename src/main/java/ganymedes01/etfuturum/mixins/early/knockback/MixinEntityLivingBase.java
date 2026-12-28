@@ -1,14 +1,24 @@
 package ganymedes01.etfuturum.mixins.early.knockback;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.llamalad7.mixinextras.sugar.Local;
 import com.llamalad7.mixinextras.sugar.Share;
 import com.llamalad7.mixinextras.sugar.ref.LocalDoubleRef;
 import com.llamalad7.mixinextras.sugar.ref.LocalFloatRef;
 import ganymedes01.etfuturum.combat.ArmorRules;
+import ganymedes01.etfuturum.entities.EntityAbstractWindCharge;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.IProjectile;
+import net.minecraft.entity.item.EntityFireworkRocket;
+import net.minecraft.entity.projectile.EntityFireball;
+import net.minecraft.entity.projectile.EntityPotion;
+import net.minecraft.util.DamageSource;
 import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Constant;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -21,8 +31,31 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(EntityLivingBase.class)
 public abstract class MixinEntityLivingBase extends Entity {
 
+	@Unique
+	private static final double etfuturum$MIN_DISTANCE = 1.0E-5D;
+
 	private MixinEntityLivingBase(World world) {
 		super(world);
+	}
+
+	/**
+	 * Projectiles push the way they fly, wherever the shooter is, and potions, fireworks and wind charges away from where they burst.
+	 */
+	@WrapOperation(method = "attackEntityFrom", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/EntityLivingBase;knockBack(Lnet/minecraft/entity/Entity;FDD)V"))
+	private void pushAlongFlight(EntityLivingBase hurt, Entity attacker, float damage, double x, double z, Operation<Void> original, @Local(argsOnly = true) DamageSource source) {
+		Entity projectile = source.getSourceOfDamage();
+		if (projectile instanceof EntityPotion || projectile instanceof EntityFireworkRocket || projectile instanceof EntityAbstractWindCharge) {
+			x = projectile.posX - posX;
+			z = projectile.posZ - posZ;
+		} else if (projectile instanceof IProjectile || projectile instanceof EntityFireball) {
+			x = -projectile.motionX;
+			z = -projectile.motionZ;
+		}
+		while (x * x + z * z < etfuturum$MIN_DISTANCE) {
+			x = (rand.nextDouble() - rand.nextDouble()) * 0.01D;
+			z = (rand.nextDouble() - rand.nextDouble()) * 0.01D;
+		}
+		original.call(hurt, attacker, damage, x, z);
 	}
 
 	@Inject(method = "knockBack", at = @At("HEAD"))
