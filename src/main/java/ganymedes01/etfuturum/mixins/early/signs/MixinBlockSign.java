@@ -47,7 +47,7 @@ public abstract class MixinBlockSign extends BlockContainer {
 			double angle = Math.toRadians(meta * 22.5D);
 			return x * -Math.sin(angle) + z * Math.cos(angle) >= 0;
 		}
-		int direction = Direction.facingToDirection[(meta & 7) % 6];
+		int direction = Math.max(0, Direction.facingToDirection[(meta & 7) % 6]);
 		return x * Direction.offsetX[direction] + z * Direction.offsetZ[direction] >= -etfuturum$WALL_OFFSET;
 	}
 }
