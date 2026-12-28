@@ -61,6 +61,7 @@ public class ConfigEntities extends ConfigBase {
 	public static boolean enableModernDismounting;
 	public static boolean enableModernLooting;
 	public static boolean enableModernMeleeAttacks;
+	public static boolean enableModernMobEquipment;
 	public static boolean enableModernSight;
 	public static boolean enableModernSpawnLists;
 	public static boolean enableModernLocalDifficulty;
@@ -272,6 +273,7 @@ public class ConfigEntities extends ConfigBase {
 		enableModernBabies = getBoolean("enableModernBabies", catMisc, true, "Small sheep, mooshrooms, ocelots, bees, villagers, zombies, husks and zombie villagers have their own models like in newer versions. Only for their looks.");
 		enableModernMobSizes = getBoolean("enableModernMobSizes", catMisc, true, "Zombies, skeletons, creepers, villagers, cows, golems, slimes and other mobs of this version have the size and eye height that they have in newer versions. For example, a cow is a bit taller and an iron golem fits under a ceiling of 3 blocks more easily. Those of other mods don't change.");
 		enableModernMeleeAttacks = getBoolean("enableModernMeleeAttacks", catMisc, true, "Monsters, wolves and golems that fight with their body hit once per second and need to see their target. Before, they hit again as soon as the target could be hurt, twice per second. Mobs of other mods don't change.\nModified Classes: net.minecraft.entity.ai.EntityAIAttackOnCollide");
+		enableModernMobEquipment = getBoolean("enableModernMobEquipment", catMisc, true, "Monsters can spawn with copper armor, compare all weapons and armor before they take one from the ground, like less damaged and enchanted ones more, and leave items that were just thrown for a moment. Mobs of other mods don't change.\nModified Classes: net.minecraft.entity.EntityLiving");
 		enableModernLocalDifficulty = getBoolean("enableModernLocalDifficulty", catMisc, true, "The chance of monsters to have armor, enchantments and other abilities depends on the difficulty, the age of the world, the time that players spent in the area and the moon in the same way as in newer versions. There are none in easy difficulty.\nModified Classes: net.minecraft.world.World");
 		enableModernIronGolems = getBoolean("enableModernIronGolems", catMisc, true, "Iron golems can't be pushed back, climb full blocks, stay angry at players for a while and are repaired with iron ingots. Those of other mods don't change.\nModified Classes: net.minecraft.entity.monster.EntityIronGolem");
 		enableModernWolves = getBoolean("enableModernWolves", catMisc, true, "Tamed wolves have 40 health and take full damage, wild ones hit as hard as tamed ones, stay angry for a while and hunt rabbits, foxes, baby turtles and skeletons more often. They eat fish, and their food heals twice as much. Those of other mods don't change.\nModified Classes: net.minecraft.entity.passive.EntityWolf");
