@@ -6,6 +6,7 @@ import net.minecraft.client.model.ModelBase;
 import net.minecraft.client.model.ModelEnderCrystal;
 import net.minecraft.client.renderer.RenderHelper;
 import net.minecraft.client.renderer.Tessellator;
+import net.minecraft.client.renderer.entity.RenderManager;
 import net.minecraft.client.renderer.tileentity.RenderEnderCrystal;
 import net.minecraft.entity.item.EntityEnderCrystal;
 import net.minecraft.util.ChunkCoordinates;
@@ -55,15 +56,17 @@ public class PlacedEndCrystalRenderer extends RenderEnderCrystal {
 
 	/**
 	 * Like the one from a crystal to the dragon.
+	 *
+	 * @param x Where the crystal is, seen from the start of the beam
 	 */
-	private void renderBeam(float x, float y, float z, float age) {
+	public static void renderBeam(float x, float y, float z, float age) {
 		float distance = MathHelper.sqrt_float(x * x + z * z);
 		float length = MathHelper.sqrt_float(x * x + y * y + z * z);
 		OpenGLHelper.rotate((float) Math.toDegrees(-Math.atan2(z, x)) - 90, 0, 1, 0);
 		OpenGLHelper.rotate((float) Math.toDegrees(-Math.atan2(distance, y)) - 90, 1, 0, 0);
 		RenderHelper.disableStandardItemLighting();
 		OpenGLHelper.disableCull();
-		bindTexture(BEAM_TEXTURE);
+		RenderManager.instance.renderEngine.bindTexture(BEAM_TEXTURE);
 		GL11.glShadeModel(GL11.GL_SMOOTH);
 		float startV = -age * 0.01F;
 		float endV = length / 32 - age * 0.01F;

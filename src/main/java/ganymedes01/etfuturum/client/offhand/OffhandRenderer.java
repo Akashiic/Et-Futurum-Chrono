@@ -2,6 +2,7 @@ package ganymedes01.etfuturum.client.offhand;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
+import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
 import ganymedes01.etfuturum.client.hand.HandMirror;
 import ganymedes01.etfuturum.client.renderer.entity.MobEquipmentRenderer;
 import ganymedes01.etfuturum.client.skins.ClientSkinOptions;
@@ -190,7 +191,7 @@ public final class OffhandRenderer {
 		if (stack == null) {
 			return;
 		}
-		ItemStack drawn = player.fishEntity != null && Offhand.isOnlyInOffhand(player, Items.fishing_rod) ? new ItemStack(Items.stick) : stack;
+		ItemStack drawn = !ConfigFunctions.enableModernHeldItemPose && player.fishEntity != null && Offhand.isOnlyInOffhand(player, Items.fishing_rod) ? new ItemStack(Items.stick) : stack;
 		GL11.glPushMatrix();
 		if (ClientSkinOptions.isLeftHanded(player)) {
 			renderPlayer.modelBipedMain.bipedRightArm.postRender(PIXEL);

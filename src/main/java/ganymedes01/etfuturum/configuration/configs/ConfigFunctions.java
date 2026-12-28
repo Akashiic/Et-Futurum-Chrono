@@ -230,6 +230,7 @@ public class ConfigFunctions extends ConfigBase {
 	public static boolean enableItemCooldowns;
 	public static boolean enableArmorSwap;
 	public static boolean enableUpdateChecker;
+	public static boolean enableModernCamera;
 	public static boolean enableModernFirstPersonHand;
 	/** Names of classes. */
 	public static Set<String> flatItemRenderers = Collections.emptySet();
@@ -364,6 +365,7 @@ public class ConfigFunctions extends ConfigBase {
 
 		//client
 		enableTransparentAmour = getBoolean("enableTransparentAmour", catClient, true, "Allow non-opaque armour");
+		enableModernCamera = getBoolean("enableModernCamera", catClient, true, "The camera is in the eyes of the player and doesn't nod in jumps, the third person view goes through plants and glass, and the cinematic camera follows the mouse like in newer versions. If Kunftig is installed, its option for the camera is not used then.");
 		enableModernFirstPersonHand = getBoolean("enableModernFirstPersonHand", catClient, true, "Items, blocks, maps and the arms are held and moved like in newer versions in the first person view. The arm also swings after an item has been used. If Kunftig is installed, its option for the hand is not used then.");
 		flatItemRenderers = new HashSet<>(Arrays.asList(getStringList("flatItemRenderers", catClient, new String[]{"tconstruct.client.FlexibleToolRenderer"}, "Classes with which mods draw their items as a flat icon, like the game would. These are held like in newer versions too, while other items with a renderer of their own stay where their mod puts them.")));
 		enableBowRendering = getBoolean("enableBowRendering", catClient, true, "Bows render pulling animation in inventory");

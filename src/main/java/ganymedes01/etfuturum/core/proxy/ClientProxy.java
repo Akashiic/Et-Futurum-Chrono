@@ -446,6 +446,9 @@ public class ClientProxy extends CommonProxy {
 		registerItemRenderers();
 		registerBlockRenderers();
 		registerEntityRenderers();
+		if (ConfigFunctions.enableModernCamera) {
+			CompatKunftig.disableCamera();
+		}
 		if (ConfigFunctions.enableModernFirstPersonHand) {
 			CompatKunftig.disableHand();
 		}
