@@ -565,6 +565,12 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("itemrarity.MixinItemStack");
 		}
 
+		if (ConfigFunctions.enableLangReplacements) {
+			mixins.add("spawneggs.MixinItemMonsterPlacer_Name");
+			mixins.add("modernpotions.MixinItemPotion_Name");
+			mixins.add("goldenapple.MixinItemAppleGold");
+		}
+
 		if (ConfigFunctions.enableItemCooldowns) {
 			mixins.add("itemcooldown.MixinItemEnderPearl");
 		}

@@ -232,6 +232,11 @@ public class ModRecipes {
 		if (ConfigFunctions.enableLangReplacements) {
 			Blocks.wooden_button.setBlockName(Utils.getUnlocalisedName("oak_button"));
 			Blocks.wooden_pressure_plate.setBlockName(Utils.getUnlocalisedName("oak_pressure_plate"));
+			//The plants and the blocks of a mushroom share one name in 1.7.10
+			Blocks.brown_mushroom.setBlockName(Utils.getUnlocalisedName("brown_mushroom_plant"));
+			Blocks.red_mushroom.setBlockName(Utils.getUnlocalisedName("red_mushroom_plant"));
+			Blocks.brown_mushroom_block.setBlockName(Utils.getUnlocalisedName("brown_mushroom"));
+			Blocks.red_mushroom_block.setBlockName(Utils.getUnlocalisedName("red_mushroom"));
 		}
 
 		if (ConfigBlocksItems.replaceOldBoats) {
