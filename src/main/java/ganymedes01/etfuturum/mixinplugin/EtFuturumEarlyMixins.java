@@ -303,6 +303,10 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("fishing.MixinEntityFishHook");
 		}
 
+		if (ConfigFunctions.enableModernBeacons) {
+			mixins.add("beacon.MixinTileEntityBeacon");
+		}
+
 		if (ConfigFunctions.enableModernFurnaces) {
 			mixins.add("furnaces.MixinTileEntityFurnace");
 			mixins.add("furnaces.MixinSlotFurnace");
