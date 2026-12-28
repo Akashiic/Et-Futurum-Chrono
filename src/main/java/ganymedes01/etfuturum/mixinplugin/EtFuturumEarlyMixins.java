@@ -1181,8 +1181,8 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 				mixins.add("fallingleaves.client.MixinBlockLeaves");
 			}
 
-			if (ConfigFunctions.enableSavedHotbars) {
-				mixins.add("savedhotbars.client.MixinKeyBinding");
+			if (ConfigFunctions.enableSavedHotbars || ConfigFunctions.enableModernGuis) {
+				mixins.add("keys.client.MixinKeyBinding");
 			}
 
 			mixins.add("containernames.client.MixinNetHandlerPlayClient");
@@ -1238,6 +1238,8 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 				mixins.add("moderngui.client.MixinGuiOptions");
 				mixins.add("moderngui.client.MixinGuiScreenOptionsSounds");
 				mixins.add("moderngui.client.MixinGuiControls");
+				mixins.add("moderngui.client.MixinKeyBinding_Categories");
+				mixins.add("moderngui.client.MixinGameSettings_KeyNames");
 				mixins.add("moderngui.client.MixinGuiKeyBindingList");
 				mixins.add("moderngui.client.MixinGuiKeyBindingList_KeyEntry");
 				mixins.add("moderngui.client.MixinGuiKeyBindingList_CategoryEntry");
