@@ -925,6 +925,10 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 				mixins.add("undeadarms.client.MixinModelZombie");
 			}
 
+			if (ConfigFunctions.enableModernDefaultSkins) {
+				mixins.add("skins.client.MixinAbstractClientPlayer");
+			}
+
 			if (ConfigFunctions.enableModernHeldItemPose) {
 				mixins.add("itempose.client.MixinRenderBiped");
 				mixins.add("itempose.client.MixinRenderPlayer");

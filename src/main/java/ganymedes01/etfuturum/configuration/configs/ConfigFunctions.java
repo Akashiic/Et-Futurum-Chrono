@@ -26,6 +26,7 @@ public class ConfigFunctions extends ConfigBase {
 	public static boolean enableTransparentAmour;
 	public static boolean enableUpdatedFoodValues;
 	public static boolean enablePlayerSkinOverlay;
+	public static boolean enableModernDefaultSkins;
 	public static boolean enableAutoAddSmoker;
 	public static boolean enableAutoAddBlastFurnace;
 	public static boolean enableAutoAddComposter;
@@ -315,7 +316,8 @@ public class ConfigFunctions extends ConfigBase {
 		enableBowRendering = getBoolean("enableBowRendering", catClient, true, "Bows render pulling animation in inventory");
 		enableFancySkulls = getBoolean("enableFancySkulls", catClient, true, "Skulls render 3D in inventory");
 		enableGlowingOutline = getBoolean("enableGlowingOutline", catClient, true, "Shows the outline of mobs and players with the glowing effect. It needs framebuffers (FBOs) to be enabled in the video settings, and is not shown while a shader pack is in use.");
-		enablePlayerSkinOverlay = getBoolean("enablePlayerSkinOverlay", catClient, false, "Allows use of 1.8 skin format, and Alex skins. Also includes some fixes from SkinPort. (Per SkinPort author's permission) Disable if skin is displaying oddly. Not compatible with OptiFine, use FastCraft instead.");
+		enablePlayerSkinOverlay = getBoolean("enablePlayerSkinOverlay", catClient, true, "Players are shown with all layers of their skin, their own texture for each arm and leg, and slim arms if the skin has them. Also includes some fixes from SkinPort. (Per SkinPort author's permission) Disable if skin is displaying oddly. Not compatible with OptiFine, use FastCraft instead.");
+		enableModernDefaultSkins = getBoolean("enableModernDefaultSkins", catClient, true, "Players without a skin look like one of the nine default players of newer versions, always the same one for each player. Without enablePlayerSkinOverlay all of them have wide arms.");
 		enableEffectIcons = getBoolean("enableEffectIcons", catClient, true, "Shows the icons of the potion effects of the player in the corner of the screen. Turn it off if another mod does that too.");
 		effectIconsX = getInt("effectIconsX", catClient, 0, 0, Short.MAX_VALUE, "Distance of the effect icons from the right side of the screen, for example to make room for a minimap.");
 		effectIconsY = getInt("effectIconsY", catClient, 0, 0, Short.MAX_VALUE, "Distance of the effect icons from the top of the screen, for example to put them below a minimap.");
@@ -387,7 +389,7 @@ public class ConfigFunctions extends ConfigBase {
 	}
 
 	public static boolean needsModernTextures() {
-		return enableEffectIcons || enableModernGuis || enableFallingLeaves || ConfigEnchantsPotions.modernEffectColors
+		return enableEffectIcons || enableModernGuis || enableModernDefaultSkins || enableFallingLeaves || ConfigEnchantsPotions.modernEffectColors
 				|| ConfigEnchantsPotions.enableTrialEffects || ConfigEnchantsPotions.enableLuck || ConfigEnchantsPotions.enableSoulSpeed
 				|| ConfigMechanics.enableOffhand;
 	}
