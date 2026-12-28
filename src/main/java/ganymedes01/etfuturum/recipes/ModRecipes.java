@@ -151,7 +151,8 @@ public class ModRecipes {
 	 */
 	private static void registerModernVanillaRecipes() {
 		addShapelessRecipe(new ItemStack(Items.mushroom_stew), getMushrooms(), getMushrooms(), "bowlWood");
-		addShapelessRecipe(new ItemStack(Blocks.packed_ice), Blocks.ice, Blocks.ice, Blocks.ice, Blocks.ice, Blocks.ice, Blocks.ice, Blocks.ice, Blocks.ice, Blocks.ice);
+		// Shaped, because shapeless recipes come after those of other mods, and ExtraPlanets has two for nine blocks of ice
+		addShapedRecipe(new ItemStack(Blocks.packed_ice), "xxx", "xxx", "xxx", 'x', Blocks.ice);
 		addShapedRecipe(new ItemStack(Items.saddle), " x ", "xix", 'x', Items.leather, 'i', "ingotIron");
 		for (Object nugget : new Object[]{"nuggetIron", "nuggetGold", "nuggetCopper"}) {
 			addShapedRecipe(new ItemStack(Items.name_tag), " n", "p ", 'n', nugget, 'p', Items.paper);
