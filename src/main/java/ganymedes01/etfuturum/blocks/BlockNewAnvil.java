@@ -2,7 +2,9 @@ package ganymedes01.etfuturum.blocks;
 
 import ganymedes01.etfuturum.EtFuturum;
 import ganymedes01.etfuturum.ModBlocks;
+import ganymedes01.etfuturum.client.sound.ModSounds;
 import ganymedes01.etfuturum.configuration.configs.ConfigWorld;
+import ganymedes01.etfuturum.core.utils.Utils;
 import ganymedes01.etfuturum.lib.GUIIDs;
 import net.minecraft.block.BlockAnvil;
 import net.minecraft.entity.player.EntityPlayer;
@@ -17,7 +19,7 @@ public class BlockNewAnvil extends BlockAnvil {
 	public BlockNewAnvil() {
 		setHardness(5.0F);
 		setResistance(2000.0F);
-		setStepSound(soundTypeAnvil);
+		Utils.setBlockSound(this, ModSounds.soundAnvil);
 		setBlockName("anvil");
 		setCreativeTab(ConfigWorld.tileReplacementMode == -1 ? EtFuturum.creativeTabBlocks : null);
 	}

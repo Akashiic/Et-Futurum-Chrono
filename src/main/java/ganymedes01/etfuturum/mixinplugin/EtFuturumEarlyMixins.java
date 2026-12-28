@@ -450,6 +450,31 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("modernpotions.MixinEntityPotion");
 		}
 
+		if (ConfigFunctions.enableModernHunger) {
+			mixins.add("hunger.MixinDamageSource");
+			mixins.add("hunger.MixinEntityPlayer");
+			mixins.add("hunger.MixinPotion");
+			//AppleCore replaces that code, for mods that change how hunger works
+			if (loadedCoreMods.stream().noneMatch(name -> name.contains("applecore"))) {
+				mixins.add("hunger.MixinFoodStats");
+			}
+		}
+
+		if (ConfigFunctions.enableModernFoodEffects) {
+			mixins.add("foodeffects.MixinItemAppleGold");
+			mixins.add("foodeffects.MixinItemFishFood");
+		}
+
+		if (ConfigEnchantsPotions.modernEnchantmentRules) {
+			mixins.add("enchantments.MixinEnchantmentHelper");
+			mixins.add("enchantments.MixinEnchantmentLootBonus");
+			mixins.add("enchantments.MixinEnchantmentUntouching");
+			mixins.add("enchantments.MixinEnumEnchantmentType");
+			mixins.add("enchantments.MixinItemHoe");
+			mixins.add("enchantments.MixinItemSword");
+			mixins.add("enchantments.MixinItemTool");
+		}
+
 		if (ConfigEnchantsPotions.modernEffectColors) {
 			mixins.add("effectparticles.MixinEntityLivingBase");
 		}

@@ -24,7 +24,7 @@ public class FrostWalker extends Enchantment {
 	private static final Map<EntityLivingBase, ChunkCoordinates> LAST_BLOCKS = new WeakHashMap<>();
 
 	public FrostWalker() {
-		super(ConfigEnchantsPotions.frostWalkerID, 1, EnumEnchantmentType.armor_feet);
+		super(ConfigEnchantsPotions.frostWalkerID, 2, EnumEnchantmentType.armor_feet);
 		Enchantment.addToBookList(this);
 		setName("frost_walker");
 	}

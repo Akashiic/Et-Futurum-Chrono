@@ -706,6 +706,7 @@ public class EtFuturum {
 			Blocks.unpowered_comparator.setStepSound(Block.soundTypeStone);
 			Blocks.sponge.setStepSound(ModSounds.soundSponge);
 			Blocks.web.setStepSound(ModSounds.soundCobweb);
+			Blocks.anvil.setStepSound(ModSounds.soundAnvil);
 			Blocks.iron_block.setStepSound(ModSounds.soundIron);
 			Blocks.iron_bars.setStepSound(ModSounds.soundIron);
 			Blocks.iron_door.setStepSound(ModSounds.soundIron);
@@ -731,6 +732,10 @@ public class EtFuturum {
 					HoeRegistry.addToHoeArray(block.get());
 				}
 			}
+		}
+
+		if (ConfigFunctions.enableHoeMining) {
+			HoeRegistry.addToHoeArray(Blocks.sponge);
 		}
 
 		//Block registry iterator

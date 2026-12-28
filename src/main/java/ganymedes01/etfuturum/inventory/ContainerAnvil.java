@@ -16,6 +16,8 @@ import java.util.Map;
 
 public class ContainerAnvil extends ContainerRepair {
 
+	private static final int TOO_EXPENSIVE = 40;
+
 	private final EntityPlayer player;
 	private String repairedItemName;
 	private final int x, y, z;
@@ -102,6 +104,8 @@ public class ContainerAnvil extends ContainerRepair {
 						}
 					}
 
+					boolean isAnyCompatible = false;
+					boolean isAnyNotCompatible = false;
 					Map<Integer, Integer> map1 = EnchantmentHelper.getEnchantments(itemstack2);
 					Iterator<Integer> iterator1 = map1.keySet().iterator();
 
@@ -139,7 +143,10 @@ public class ContainerAnvil extends ContainerRepair {
 								}
 							}
 
-							if (flag8) {
+							if (!flag8) {
+								isAnyNotCompatible = true;
+							} else {
+								isAnyCompatible = true;
 								if (k1 > enchantment.getMaxLevel())
 									k1 = enchantment.getMaxLevel();
 
@@ -171,8 +178,17 @@ public class ContainerAnvil extends ContainerRepair {
 									j2 = Math.max(1, j2 / 2);
 
 								i += j2 * k1;
+								if (itemstack.stackSize > 1) {
+									i = TOO_EXPENSIVE;
+								}
 							}
 						}
+					}
+
+					if (isAnyNotCompatible && !isAnyCompatible) {
+						outputSlot.setInventorySlotContents(0, null);
+						maximumCost = 0;
+						return;
 					}
 				}
 			}
@@ -185,8 +201,11 @@ public class ContainerAnvil extends ContainerRepair {
 
 			if (itemstack1 != null) {
 				if (StringUtils.isBlank(repairedItemName)) {
-					if (itemstack.hasDisplayName())
-						itemstack1.func_135074_t();
+					if (itemstack.hasDisplayName()) {
+						itemstack1.func_135074_t()/*clearCustomName*/;
+						i++;
+						wasRenamed = true;
+					}
 				} else if (!repairedItemName.equals(itemstack.getDisplayName())) {
 					itemstack1.setStackDisplayName(repairedItemName);
 					i++;
@@ -194,12 +213,12 @@ public class ContainerAnvil extends ContainerRepair {
 				}
 			}
 
-			maximumCost = wasRenamed && !wasFixed ? 1 : cost + i;
+			maximumCost = wasRenamed && !wasFixed ? Math.min(cost + i, TOO_EXPENSIVE - 1) : cost + i;
 
 			if (i <= 0)
 				itemstack1 = null;
 
-			if (maximumCost >= 40 && !player.capabilities.isCreativeMode)
+			if (maximumCost >= TOO_EXPENSIVE && !player.capabilities.isCreativeMode)
 				itemstack1 = null;
 
 			if (itemstack1 != null && wasFixed) {
