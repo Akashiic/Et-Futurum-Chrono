@@ -567,7 +567,8 @@ public abstract class EntityAbstractPiglin extends EntityMob implements IHoglinH
 				y++;
 			}
 			Material material = worldObj.getBlock(x, y, z).getMaterial();
-			if (worldObj.getBlock(x, y - 1, z).isOpaqueCube() && !material.isLiquid() && material != Material.fire) {
+			Block ground = worldObj.getBlock(x, y - 1, z);
+			if (ground.isOpaqueCube() && ground.getMaterial() != Material.leaves && !material.isLiquid() && material != Material.fire) {
 				return Vec3.createVectorHelper(x + 0.5D, y, z + 0.5D);
 			}
 		}
