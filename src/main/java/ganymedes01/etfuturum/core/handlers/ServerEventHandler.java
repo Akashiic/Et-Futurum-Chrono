@@ -81,6 +81,7 @@ import ganymedes01.etfuturum.entities.WaterSpawner;
 import ganymedes01.etfuturum.entities.ZombieDrowning;
 import ganymedes01.etfuturum.entities.MobConversion;
 import ganymedes01.etfuturum.entities.SeatedMount;
+import ganymedes01.etfuturum.entities.ModernMobs;
 import ganymedes01.etfuturum.entities.ai.EntityAIAvoidLlama;
 import ganymedes01.etfuturum.entities.villager.EntityAIFearRaiders;
 import ganymedes01.etfuturum.entities.villager.VillagerData;
@@ -1754,7 +1755,7 @@ public class ServerEventHandler {
 			pig.tasks.addTask(4, new EntityAITemptWith(pig, 1.2D, stack -> isNewFood(pig, stack)));
 		} else if (event.entity instanceof EntityChicken chicken) {
 			chicken.tasks.addTask(3, new EntityAITemptWith(chicken, 1.0D, stack -> isNewFood(chicken, stack)));
-		} else if (ConfigEntities.enableRabbit && event.entity instanceof EntityWolf wolf) {
+		} else if (ConfigEntities.enableRabbit && event.entity instanceof EntityWolf wolf && !(ConfigEntities.enableModernWolves && ModernMobs.isKnown(wolf))) {
 			wolf.targetTasks.addTask(4, new EntityAITargetNonTamed(wolf, EntityRabbit.class, 200, false));
 		} else if (event.entity instanceof EntityVillager villager) {
 			for (Object obj : villager.tasks.taskEntries) {
@@ -1785,7 +1786,7 @@ public class ServerEventHandler {
 			if (!animal.isChild()) {
 				if (isNewFood(animal, stack) && animal.getGrowingAge() == 0)
 					setAnimalInLove(animal, event.entityPlayer, stack);
-			} else if (ConfigEntities.enableBabyGrowthBoost && isFoodItem(animal, stack)) {
+			} else if (ConfigEntities.enableBabyGrowthBoost && isFoodItem(animal, stack) && !(animal instanceof EntityWolf wolf && wolf.isTamed() && wolf.getHealth() < wolf.getMaxHealth())) {
 				feedBaby(animal, event.entityPlayer, stack);
 			}
 
@@ -1808,7 +1809,7 @@ public class ServerEventHandler {
 		if (target instanceof EntityCow && stack != null && ConfigSounds.horseEatCowMilk) {
 			if (target instanceof EntityMooshroom && stack.getItem() == Items.bowl) {
 				world.playSoundEffect(target.posX, target.posY, target.posZ, Reference.MCAssetVer + ":entity.mooshroom.milk", 1.0F, 0.9F + (world.rand.nextInt(3) - 1) * 0.1F);
-			} else if (stack.getItem() == Items.bucket) {
+			} else if (stack.getItem() == Items.bucket && !((EntityCow) target).isChild()) {
 				world.playSoundEffect(target.posX, target.posY, target.posZ, Reference.MCAssetVer + ":entity.cow.milk", 1.0F, 1.0F);
 			}
 			return;

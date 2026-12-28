@@ -282,6 +282,31 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("irongolems.MixinEntityIronGolem");
 		}
 
+		if (ConfigEntities.enableModernWolves) {
+			mixins.add("wolves.MixinEntityWolf");
+			if (side == MixinEnvironment.Side.CLIENT) {
+				mixins.add("wolves.client.MixinEntityWolf");
+			}
+		}
+
+		if (ConfigEntities.enableModernAnimals) {
+			mixins.add("animals.MixinEntityAIPanic");
+			mixins.add("animals.MixinEntityCow");
+			mixins.add("animals.MixinEntityHorse");
+			mixins.add("animals.MixinEntityOcelot");
+			mixins.add("animals.MixinEntityPig");
+			mixins.add("animals.MixinEntitySheep");
+			mixins.add("animals.MixinEntitySquid");
+		}
+
+		if (ConfigEntities.enableModernSnowGolems) {
+			mixins.add("snowgolems.MixinEntitySnowman");
+		}
+
+		if (ConfigEntities.enableModernBatSpawns) {
+			mixins.add("bats.MixinEntityBat");
+		}
+
 		if (ConfigEntities.enableWaterAvoidingMobs) {
 			mixins.add("wandering.MixinEntityAIWander");
 		}
@@ -891,11 +916,14 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 
 		if (ConfigEntities.enableFoxes) {
 			mixins.add("foxes.MixinEntityLivingBase");
-			mixins.add("foxes.MixinEntityWolf");
+			if (!ConfigEntities.enableModernWolves) {
+				mixins.add("foxes.MixinEntityWolf");
+			}
 		}
 
         if (ConfigEntities.enableModernWither) {
             mixins.add("wither.MixinBlockSkull_OnPlacingWitherSkull");
+            mixins.add("wither.MixinEntityWither");
         }
 
 		return mixins;
