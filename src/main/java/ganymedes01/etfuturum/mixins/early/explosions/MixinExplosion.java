@@ -37,7 +37,10 @@ public class MixinExplosion {
 	@Unique
 	private float etfuturum$exposure;
 
-	@ModifyExpressionValue(method = "doExplosionA", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/World;getEntitiesWithinAABBExcludingEntity(Lnet/minecraft/entity/Entity;Lnet/minecraft/util/AxisAlignedBB;)Ljava/util/List;"), require = 0)
+	/** The second one is of servers with Bukkit. */
+	@ModifyExpressionValue(method = "doExplosionA", at = {
+			@At(value = "INVOKE", target = "Lnet/minecraft/world/World;getEntitiesWithinAABBExcludingEntity(Lnet/minecraft/entity/Entity;Lnet/minecraft/util/AxisAlignedBB;)Ljava/util/List;"),
+			@At(value = "INVOKE", target = "Lnet/minecraft/world/World;getEntitiesWithinAABBExcludingEntity(Lnet/minecraft/entity/Entity;Lnet/minecraft/util/AxisAlignedBB;Lnet/minecraft/command/IEntitySelector;)Ljava/util/List;")}, require = 0)
 	private List<Entity> etfuturum$leaveOut(List<Entity> entities) {
 		List<Entity> hit = new ArrayList<>(entities);
 		hit.removeIf(entity -> ExplosionRules.isIgnoredBy(entity, (Explosion) (Object) this, worldObj));
