@@ -347,6 +347,7 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 		if (ConfigFunctions.enableModernRedstone) {
 			mixins.add("redstone.MixinBlock");
 			mixins.add("redstone.MixinBlockCake");
+			mixins.add("redstone.MixinBlockDoor");
 			mixins.add("redstone.MixinBlockRedstoneComparator");
 			mixins.add("redstone.MixinBlockRedstoneWire");
 			mixins.add("redstone.MixinWorld");
@@ -1238,6 +1239,9 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 				mixins.add("moderngui.client.MixinGuiKeyBindingList_KeyEntry");
 				mixins.add("moderngui.client.MixinGuiKeyBindingList_CategoryEntry");
 				mixins.add("moderngui.client.GuiEditSignAccessor");
+				mixins.add("moderngui.client.MixinChatLine");
+				mixins.add("moderngui.client.MixinGuiNewChat");
+				mixins.add("moderngui.client.MixinGuiGameOver");
 				if (ConfigFunctions.enableRecipeBook) {
 					mixins.add("recipebook.client.GuiContainerAccessor");
 					mixins.add("recipebook.client.GuiScreenAccessor");
