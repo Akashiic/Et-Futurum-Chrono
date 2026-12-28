@@ -3,7 +3,6 @@ package ganymedes01.etfuturum.enchantment;
 import ganymedes01.etfuturum.configuration.configs.ConfigEnchantsPotions;
 import net.minecraft.enchantment.Enchantment;
 import net.minecraft.enchantment.EnumEnchantmentType;
-import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
 
 public class Mending extends Enchantment {
@@ -29,8 +28,16 @@ public class Mending extends Enchantment {
 		return other != Enchantment.infinity && super.canApplyTogether(other);
 	}
 
+	/**
+	 * No enchanting table gives it, not even to books.
+	 */
 	@Override
 	public boolean canApplyAtEnchantingTable(ItemStack stack) {
-		return stack != null && stack.getItem() == Items.book;
+		return false;
+	}
+
+	@Override
+	public boolean isAllowedOnBooks() {
+		return false;
 	}
 }

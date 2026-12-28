@@ -673,6 +673,10 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("foodeffects.MixinItemFishFood");
 		}
 
+		if (ConfigEnchantsPotions.enableMending || ConfigEnchantsPotions.enableFrostWalker || ConfigEnchantsPotions.enableBindingCurse || ConfigEnchantsPotions.enableVanishingCurse) {
+			mixins.add("enchantments.MixinWeightedRandomFishable");
+		}
+
 		if (ConfigEnchantsPotions.modernEnchantmentRules) {
 			mixins.add("enchantments.MixinEnchantmentHelper");
 			mixins.add("enchantments.MixinEnchantmentLootBonus");
