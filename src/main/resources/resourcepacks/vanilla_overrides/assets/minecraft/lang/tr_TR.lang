@@ -1136,3 +1136,7 @@ menu.online=Minecraft Realms
 selectWorld.allowCommands.info=/gamemode, /experience gibi komutlar
 soundCategory.hostile=Saldırgan Canlılar
 soundCategory.neutral=Dost Canlılar
+
+stat.leaveGame=Çıkılan Oyunlar
+stat.playOneMinute=Oynanan Süre
+stat.diveOneCm=Su Altında Yürünen Mesafe

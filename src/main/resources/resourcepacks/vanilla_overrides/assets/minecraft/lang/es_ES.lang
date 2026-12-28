@@ -1129,3 +1129,7 @@ disconnect.loginFailedInfo.serversUnavailable=No se tiene acceso a los servidore
 selectWorld.allowCommands.info=Usar /gamemode, /experience...
 soundCategory.neutral=Criaturas pacíficas
 soundCategory.hostile=Criaturas hostiles
+
+stat.leaveGame=Veces que has salido
+stat.playOneMinute=Tiempo jugado
+stat.diveOneCm=Distancia caminada bajo agua

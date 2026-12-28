@@ -10,6 +10,8 @@ import net.minecraft.nbt.NBTTagCompound;
  */
 public class BlockEditorUpdateMessage implements IMessage {
 
+	public boolean isEntity;
+	/** The ID of the entity if it is one. */
 	public int x;
 	public int y;
 	public int z;
@@ -27,8 +29,14 @@ public class BlockEditorUpdateMessage implements IMessage {
 		this.data = data;
 	}
 
+	public BlockEditorUpdateMessage(int entity, String action, NBTTagCompound data) {
+		this(entity, 0, 0, action, data);
+		isEntity = true;
+	}
+
 	@Override
 	public void fromBytes(ByteBuf buf) {
+		isEntity = buf.readBoolean();
 		x = buf.readInt();
 		y = buf.readInt();
 		z = buf.readInt();
@@ -38,6 +46,7 @@ public class BlockEditorUpdateMessage implements IMessage {
 
 	@Override
 	public void toBytes(ByteBuf buf) {
+		buf.writeBoolean(isEntity);
 		buf.writeInt(x);
 		buf.writeInt(y);
 		buf.writeInt(z);

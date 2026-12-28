@@ -54,7 +54,7 @@ public final class OptionsScreens {
 		int top = Math.min(MENU_HEADER_HEIGHT + MENU_MARGIN, screen.height - GuiOptionsList.HEADER_HEIGHT - (places + 1) / 2 * ROW_HEIGHT);
 		place(find(buttons, Options.FOV.returnEnumOrdinal()), left, FIRST_ROW);
 		place(find(buttons, Options.DIFFICULTY.returnEnumOrdinal()), right, FIRST_ROW);
-		place(find(buttons, DONE), screen.width / 2 - 100, screen.height - 27);
+		place(find(buttons, DONE), screen.width / 2 - 100, screen.height - 26);
 		int place = MENU_PLACES;
 		for (GuiButton button : buttons) {
 			if (isKnown(button)) {
@@ -106,7 +106,7 @@ public final class OptionsScreens {
 		return new GuiOptionsList(parent, "options.skinCustomisation.title", screen -> screen.addSmall(Options.SHOW_CAPE));
 	}
 
-	private static GuiScreen createAccessibility(GuiScreen parent, GameSettings settings) {
+	public static GuiScreen createAccessibility(GuiScreen parent, GameSettings settings) {
 		return new GuiOptionsList(parent, "options.accessibility.title", screen -> {
 			screen.addButtons(new LinkButton(0, 0, "options.controls", () -> createControls(screen, settings)));
 			screen.addSmall(Options.CHAT_OPACITY, Options.VIEW_BOBBING);

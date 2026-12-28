@@ -1128,3 +1128,7 @@ menu.online=Minecraft Realms
 selectWorld.allowCommands.info=/gamemode, /experience, etc.
 soundCategory.hostile=Criaturas hostiles
 soundCategory.neutral=Criaturas pacíficas
+
+stat.leaveGame=Veces que saliste de la partida
+stat.playOneMinute=Tiempo jugado
+stat.diveOneCm=Distancia caminada bajo agua

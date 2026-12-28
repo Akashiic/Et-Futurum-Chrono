@@ -73,6 +73,7 @@ import ganymedes01.etfuturum.configuration.configs.ConfigMechanics;
 import ganymedes01.etfuturum.configuration.configs.ConfigModCompat;
 import ganymedes01.etfuturum.configuration.configs.ConfigSounds;
 import ganymedes01.etfuturum.core.handlers.ServerEventHandler;
+import ganymedes01.etfuturum.core.handlers.StatsHandler;
 import ganymedes01.etfuturum.core.handlers.WorldEventHandler;
 import ganymedes01.etfuturum.core.proxy.CommonProxy;
 import ganymedes01.etfuturum.core.utils.IInitAction;
@@ -695,6 +696,7 @@ public class EtFuturum {
 		}
 
 		ConfigBase.postInit();
+		StatsHandler.INSTANCE.register();
 
 		OverworldBiomeManager.loadComplete();
 		EtFuturumWorldGenerator.INSTANCE.postInit();
@@ -1228,6 +1230,7 @@ public class EtFuturum {
 		config.addSoundEvent(ver, "entity.ender_eye.launch", "neutral");
 		config.addSoundEvent(ver, "entity.fishing_bobber.retrieve", "neutral");
 		config.addSoundEvent(ver, "entity.fishing_bobber.throw", "neutral");
+		config.addSoundEvent(ver, "entity.fishing_bobber.splash", "neutral");
 		config.addSoundEvent(ver, "entity.horse.eat", "neutral");
 		config.addSoundEvent(ver, "entity.cow.milk", "neutral");
 		config.addSoundEvent(ver, "entity.mooshroom.milk", "neutral");

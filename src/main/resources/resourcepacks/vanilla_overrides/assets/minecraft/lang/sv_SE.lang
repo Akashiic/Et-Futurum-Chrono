@@ -1131,3 +1131,7 @@ disconnect.loginFailedInfo.serversUnavailable=Autentiseringsservrarna kan för t
 selectWorld.allowCommands.info=Kommandon som /gamemode, /experience
 soundCategory.hostile=Fientliga varelser
 soundCategory.neutral=Fredliga varelser
+
+stat.leaveGame=Avslutade speltillfällen
+stat.playOneMinute=Tid spelad
+stat.diveOneCm=Vandrad distans under vatten

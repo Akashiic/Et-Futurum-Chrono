@@ -138,6 +138,8 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 
 		if (ConfigBlocksItems.enableNewCommandBlocks) {
 			mixins.add("commandblock.MixinBlockCommandBlock");
+			mixins.add("commandblock.MixinEntityMinecartCommandBlock");
+			mixins.add("commandblock.MixinTileEntityCommandBlock");
 		}
 
 		if (ConfigMixins.flowerPotFixes) {
@@ -190,6 +192,8 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("vibrations.MixinProjectile");
 			mixins.add("vibrations.MixinVehicle");
 		}
+
+		mixins.add("effectmotion.MixinEntityLivingBase");
 
 		if (ConfigMixins.enableElytra) {
 			mixins.add("backlytra.MixinEntityPlayer");
@@ -289,6 +293,10 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			}
 		}
 
+		if (ConfigFunctions.enableModernFishing) {
+			mixins.add("fishing.MixinEntityFishHook");
+		}
+
 		if (ConfigFunctions.enableModernFalls) {
 			mixins.add("falls.MixinEntityLivingBase");
 			mixins.add("falls.MixinBlockFarmland");
@@ -305,6 +313,8 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("entityphysics.MixinEntityXPOrb");
 			mixins.add("entityphysics.MixinEntityItem");
 			mixins.add("entityphysics.MixinEntityTNTPrimed");
+			mixins.add("entityphysics.MixinEntityMinecart");
+			mixins.add("entityphysics.MixinEntityMinecartFurnace");
 			mixins.add("entityphysics.MixinBlockSoulSand");
 		}
 
@@ -628,7 +638,7 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("weaving.MixinEntityCreeper");
 		}
 
-		if (ConfigEnchantsPotions.enableLuck) {
+		if (ConfigEnchantsPotions.enableLuck && !ConfigFunctions.enableModernFishing) {
 			mixins.add("luck.MixinEntityFishHook");
 		}
 
@@ -807,6 +817,9 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("singlelevel.MixinEnchantment");
 		}
 
+		mixins.add("stats.MixinEntityItem");
+		mixins.add("stats.MixinStatisticsFile");
+
 		if (ConfigMixins.fireproofItems) {
 			mixins.add("uninflammableitem.MixinEntityItem");
 		}
@@ -897,6 +910,11 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("leads.MixinEntityLiving");
 			mixins.add("leads.MixinEntityCreature");
 			mixins.add("leads.MixinItemLead");
+		}
+
+		mixins.add("books.MixinItemWritableBook");
+		if (isCraftBukkit()) {
+			mixins.add("books.MixinCraftMetaBook");
 		}
 
 		if (ConfigFunctions.enableModernSigns) {
@@ -1018,6 +1036,9 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 		}
 
 		if (side == MixinEnvironment.Side.CLIENT) {
+			mixins.add("moderngui.client.GuiTextFieldAccessor");
+			mixins.add("books.client.MixinGuiScreenBook_NextPageButton");
+
 			if (ConfigMixins.dustUnderFallingBlocks) {
 				mixins.add("blockfallingparticles.client.MixinBlockFalling");
 			}
@@ -1162,12 +1183,14 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 
 			mixins.add("containernames.client.MixinNetHandlerPlayClient");
 
-			mixins.add("containernames.client.MixinNetHandlerPlayClient");
-
 			if (ConfigFunctions.enableModernGuis) {
 				mixins.add("moderngui.client.MixinGuiButton");
 				mixins.add("moderngui.client.MixinGuiSliders");
 				mixins.add("moderngui.client.MixinGuiTextField");
+				mixins.add("moderngui.client.MixinGuiChat");
+				mixins.add("moderngui.client.MixinEntityRenderer_HiddenHud");
+				mixins.add("moderngui.client.MixinGuiScreenBook");
+				mixins.add("moderngui.client.MixinNetHandlerPlayClient");
 				mixins.add("moderngui.client.MixinGuiScreen");
 				mixins.add("moderngui.client.MixinGuiSlot");
 				mixins.add("moderngui.client.MixinGuiScrollingList");
@@ -1191,6 +1214,11 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 				mixins.add("moderngui.client.MixinGuiBeacon_Button");
 				mixins.add("moderngui.client.MixinRenderItem_DurabilityBar");
 				mixins.add("moderngui.client.MixinGuiIngameMenu");
+				mixins.add("moderngui.client.GuiScreenButtonsAccessor");
+				mixins.add("moderngui.client.MixinGuiYesNo");
+				mixins.add("moderngui.client.MixinGuiConfirmOpenLink");
+				mixins.add("moderngui.client.MixinGuiDisconnected");
+				mixins.add("moderngui.client.MixinGuiConnecting");
 				if (ConfigFunctions.enableModernCreativeTabs) {
 					mixins.add("moderngui.client.MixinGuiContainerCreative_Tabs");
 				}

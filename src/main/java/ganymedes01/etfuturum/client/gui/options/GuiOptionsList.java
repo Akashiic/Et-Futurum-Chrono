@@ -9,6 +9,7 @@ import net.minecraft.client.resources.I18n;
 import net.minecraft.client.settings.GameSettings;
 import org.apache.commons.lang3.StringUtils;
 import org.lwjgl.input.Keyboard;
+import org.lwjgl.input.Mouse;
 
 import java.util.function.Consumer;
 
@@ -40,9 +41,11 @@ public class GuiOptionsList extends GuiScreen {
 	@SuppressWarnings("unchecked")
 	public void initGui() {
 		buttonList.clear();
-		buttonList.add(new GuiButton(0, width / 2 - 100, height - 27, 200, 20, I18n.format("gui.done")));
+		buttonList.add(new GuiButton(0, width / 2 - 100, height - 26, 200, 20, I18n.format("gui.done")));
+		double scroll = list == null ? 0 : list.getScroll();
 		list = new OptionsList(mc, width, height);
 		options.accept(this);
+		list.setScroll(scroll);
 	}
 
 	void addHeader(String name) {
@@ -108,7 +111,9 @@ public class GuiOptionsList extends GuiScreen {
 		int scale = mc.gameSettings.guiScale;
 		super.mouseClicked(mouseX, mouseY, button);
 		if (mc.currentScreen == this) {
-			list.func_148179_a(mouseX, mouseY, button);
+			if (button == 0) {
+				list.press(mouseX, mouseY);
+			}
 			updateScale(scale);
 		}
 	}
@@ -117,8 +122,14 @@ public class GuiOptionsList extends GuiScreen {
 	protected void mouseMovedOrUp(int mouseX, int mouseY, int button) {
 		int scale = mc.gameSettings.guiScale;
 		super.mouseMovedOrUp(mouseX, mouseY, button);
-		list.func_148181_b(mouseX, mouseY, button);
+		list.release(mouseX, mouseY);
 		updateScale(scale);
+	}
+
+	@Override
+	public void handleMouseInput() {
+		super.handleMouseInput();
+		list.scrollWheel(Mouse.getEventDWheel());
 	}
 
 	private void updateScale(int oldScale) {
@@ -131,7 +142,7 @@ public class GuiOptionsList extends GuiScreen {
 	@Override
 	public void drawScreen(int mouseX, int mouseY, float partialTicks) {
 		drawDefaultBackground();
-		list.drawScreen(mouseX, mouseY, partialTicks);
+		list.draw(this, mouseX, mouseY);
 		drawCenteredString(fontRendererObj, StringUtils.removeEnd(I18n.format(title), "..."), width / 2, 12, 0xFFFFFF);
 		super.drawScreen(mouseX, mouseY, partialTicks);
 	}
