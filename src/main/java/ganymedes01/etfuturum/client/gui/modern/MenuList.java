@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.client.gui.modern;
 
+import ganymedes01.etfuturum.client.options.ScrollWheel;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.GuiScreen;
@@ -96,6 +97,13 @@ public abstract class MenuList<T extends MenuList.Row> {
 
 	protected boolean canScroll() {
 		return getMaxScroll() > 0;
+	}
+
+	/**
+	 * @return Where the inside of the row starts, on the screen
+	 */
+	protected static int getY(Row row) {
+		return row.y;
 	}
 
 	public boolean contains(int mouseX, int mouseY) {
@@ -211,7 +219,7 @@ public abstract class MenuList<T extends MenuList.Row> {
 
 	public void scrollWheel(int wheel) {
 		if (wheel != 0) {
-			setScroll(scroll - Integer.signum(wheel) * scrollRate);
+			setScroll(scroll - ScrollWheel.scale(wheel) * scrollRate);
 		}
 	}
 

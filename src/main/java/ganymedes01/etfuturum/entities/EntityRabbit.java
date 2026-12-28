@@ -394,8 +394,8 @@ public class EntityRabbit extends EntityAnimal {
 			hasKillerTasks = true;
 			tasks.addTask(4, new AIEvilAttack());
 			targetTasks.addTask(1, new EntityAIHurtByTarget(this, true));
-			targetTasks.addTask(2, new EntityAINearestAttackableTarget(this, EntityPlayer.class, 0, true));
-			targetTasks.addTask(2, new EntityAINearestAttackableTarget(this, EntityWolf.class, 0, true));
+			targetTasks.addTask(2, new EntityAINearestAttackableTarget(this, EntityPlayer.class, 3, true));
+			targetTasks.addTask(2, new EntityAINearestAttackableTarget(this, EntityWolf.class, 3, true));
 		}
 		if (isKiller() && !hasCustomNameTag()) {
 			setCustomNameTag(StatCollector.translateToLocal("entity.etfuturum.killer_bunny.name"));

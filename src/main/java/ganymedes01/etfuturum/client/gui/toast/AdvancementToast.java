@@ -37,7 +37,7 @@ public final class AdvancementToast implements Toast {
 
 	@Override
 	public boolean isDone(long visibleTime) {
-		return visibleTime >= DISPLAY_TIME;
+		return visibleTime >= Toast.getDisplayTime();
 	}
 
 	@Override

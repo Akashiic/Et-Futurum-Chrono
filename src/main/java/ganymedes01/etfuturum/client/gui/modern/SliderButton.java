@@ -12,6 +12,7 @@ public abstract class SliderButton extends GuiButton {
 
 	private static final int HANDLE_WIDTH = 8;
 	private static final int TEXTURE_HEIGHT = 20;
+	private static final int TEXT_MARGIN = 2;
 
 	private float value;
 	private boolean isDragged;
@@ -55,7 +56,14 @@ public abstract class SliderButton extends GuiButton {
 			drawTexturedModalRect(handleX, yPosition, 0, 66, HANDLE_WIDTH / 2, height);
 			drawTexturedModalRect(handleX + HANDLE_WIDTH / 2, yPosition, 196, 66, HANDLE_WIDTH / 2, height);
 		}
-		drawCenteredString(mc.fontRenderer, displayString, xPosition + width / 2, yPosition + (height - 8) / 2, 0xFFFFFF);
+		int textY = yPosition + (height - 8) / 2;
+		if (!ScrollingText.draw(mc.fontRenderer, displayString, xPosition + TEXT_MARGIN, xPosition + width - TEXT_MARGIN, textY, 0xFFFFFF)) {
+			drawCenteredString(mc.fontRenderer, displayString, xPosition + width / 2, textY, 0xFFFFFF);
+		}
+	}
+
+	protected final void setValue(float value) {
+		this.value = value;
 	}
 
 	private void setFromMouse(int mouseX) {
@@ -83,6 +91,15 @@ public abstract class SliderButton extends GuiButton {
 
 	@Override
 	public void mouseReleased(int mouseX, int mouseY) {
-		isDragged = false;
+		if (isDragged) {
+			isDragged = false;
+			onReleased();
+		}
+	}
+
+	/**
+	 * After the value was chosen.
+	 */
+	protected void onReleased() {
 	}
 }

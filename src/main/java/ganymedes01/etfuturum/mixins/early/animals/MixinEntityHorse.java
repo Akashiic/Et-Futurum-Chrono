@@ -24,8 +24,6 @@ import net.minecraft.init.Items;
 import net.minecraft.inventory.AnimalChest;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
-import net.minecraft.potion.Potion;
-import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
@@ -61,8 +59,6 @@ public abstract class MixinEntityHorse extends EntityAnimal {
 	private static final int etfuturum$ARMOR_SLOT = 1;
 	@Unique
 	private static final float etfuturum$SAFE_FALL = 6;
-	@Unique
-	private static final float etfuturum$RIDER_SAFE_FALL = 3;
 	@Unique
 	private static final float etfuturum$FALL_DAMAGE = 0.5F;
 	/** Out of the weights of both in newer versions. */
@@ -295,9 +291,7 @@ public abstract class MixinEntityHorse extends EntityAnimal {
 		if (!ModernMobs.isKnown(this) || !(rider instanceof EntityLivingBase)) {
 			return original.call(rider, source, damage);
 		}
-		EntityLivingBase living = (EntityLivingBase) rider;
-		PotionEffect boost = living.getActivePotionEffect(Potion.jump);
-		return original.call(rider, source, (float) FallRules.getDamage(living, distance - etfuturum$RIDER_SAFE_FALL - (boost == null ? 0 : boost.getAmplifier() + 1)));
+		return original.call(rider, source, (float) FallRules.getRiderDamage((EntityLivingBase) rider, distance));
 	}
 
 	/**

@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.client.sound;
 
+import ganymedes01.etfuturum.client.options.ModernOption;
 import ganymedes01.etfuturum.client.DragonFightStatus;
 import ganymedes01.etfuturum.client.EndAmbience;
 import ganymedes01.etfuturum.client.NetherAmbience;
@@ -27,6 +28,8 @@ public class BiomeMusic {
 
 	private static final int MIN_DELAY = 12000;
 	private static final int MAX_DELAY = 24000;
+	private static final int FREQUENT_DELAY = 12000;
+	private static final int CONSTANT_DELAY = 100;
 
 	private static final ResourceLocation UNDERWATER = overworld("music.under_water");
 	/**
@@ -167,11 +170,22 @@ public class BiomeMusic {
 	 * Vanilla never plays the credits if there was other music before.
 	 */
 	public static int getMinDelay(MusicType type, int original) {
-		return type == MusicType.CREDITS ? 0 : isWorldMusic(type) ? MIN_DELAY : original;
+		return type == MusicType.CREDITS ? 0 : limitDelay(isWorldMusic(type) ? MIN_DELAY : original);
 	}
 
 	public static int getMaxDelay(MusicType type, int original) {
-		return type == MusicType.CREDITS ? 0 : isWorldMusic(type) ? MAX_DELAY : original;
+		return type == MusicType.CREDITS ? 0 : limitDelay(isWorldMusic(type) ? MAX_DELAY : original);
+	}
+
+	/**
+	 * How long the wait for new music can be, depending on how often the player wants it.
+	 */
+	public static int limitDelay(int delay) {
+		return switch (ModernOption.MUSIC_FREQUENCY.get()) {
+			case 1 -> Math.min(delay, FREQUENT_DELAY);
+			case 2 -> CONSTANT_DELAY;
+			default -> delay;
+		};
 	}
 
 	/**

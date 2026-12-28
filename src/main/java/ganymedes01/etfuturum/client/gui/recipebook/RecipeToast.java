@@ -44,7 +44,7 @@ public final class RecipeToast implements Toast {
 			hasChanged = false;
 			lastChange = visibleTime;
 		}
-		return visibleTime - lastChange >= DISPLAY_TIME;
+		return visibleTime - lastChange >= Toast.getDisplayTime();
 	}
 
 	@Override
@@ -52,7 +52,7 @@ public final class RecipeToast implements Toast {
 		GuiSprites.draw("toast/recipe", 0, 0, WIDTH, HEIGHT);
 		mc.fontRenderer.drawString(I18n.format("recipe.toast.title"), 30, 7, 0xFF500050);
 		mc.fontRenderer.drawString(I18n.format("recipe.toast.description"), 30, 18, 0xFF000000);
-		double timeForEach = Math.max(1D, (double) DISPLAY_TIME / recipes.size());
+		double timeForEach = Math.max(1D, (double) Toast.getDisplayTime() / recipes.size());
 		BookRecipe recipe = recipes.get((int) (visibleTime / timeForEach % recipes.size()));
 		GL11.glPushMatrix();
 		GL11.glScalef(0.6F, 0.6F, 1F);

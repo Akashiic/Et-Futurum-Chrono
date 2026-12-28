@@ -70,6 +70,8 @@ public class EntityLlama extends EntityAnimal implements IRangedAttackMob {
 	private static final float STRONGER_CHILD_CHANCE = 0.03F;
 	private static final int REGENERATION_CHANCE = 900;
 	private static final int SOUND_INTERVAL = 400;
+	private static final float SAFE_FALL = 6;
+	private static final float FALL_DAMAGE = 0.5F;
 	private static final double LEASH_SPEED = 2;
 
 	private static final double MIN_HEALTH = 15;
@@ -486,14 +488,12 @@ public class EntityLlama extends EntityAnimal implements IRangedAttackMob {
 
 	@Override
 	protected void fall(float distance) {
-		int damage = MathHelper.ceiling_float_int(distance * 0.5F - 3);
+		int damage = FallRules.getDamage(this, (distance - SAFE_FALL) * FALL_DAMAGE);
 		if (damage <= 0) {
 			return;
 		}
 		attackEntityFrom(DamageSource.fall, damage);
-		if (riddenByEntity != null) {
-			riddenByEntity.attackEntityFrom(DamageSource.fall, damage);
-		}
+		FallRules.hurtRider(riddenByEntity, distance);
 		Block ground = worldObj.getBlock(MathHelper.floor_double(posX), MathHelper.floor_double(posY - 0.2D), MathHelper.floor_double(posZ));
 		playSound(ground.stepSound.getStepResourcePath(), ground.stepSound.getVolume() * 0.5F, ground.stepSound.getPitch() * 0.75F);
 	}

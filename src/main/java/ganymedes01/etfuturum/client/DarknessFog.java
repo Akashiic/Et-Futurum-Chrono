@@ -3,6 +3,7 @@ package ganymedes01.etfuturum.client;
 import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
+import ganymedes01.etfuturum.client.options.ModernOption;
 import ganymedes01.etfuturum.potion.ModPotions;
 import net.minecraft.block.material.Material;
 import net.minecraft.client.Minecraft;
@@ -57,7 +58,7 @@ public class DarknessFog {
 			return;
 		}
 		float far = Minecraft.getMinecraft().gameSettings.renderDistanceChunks * 16;
-		double pulse = Math.max(0, Math.cos((event.entity.ticksExisted + event.renderPartialTicks) * Math.PI * 0.025D)) * PULSE_STRENGTH;
+		double pulse = Math.max(0, Math.cos((event.entity.ticksExisted + event.renderPartialTicks) * Math.PI * 0.025D)) * PULSE_STRENGTH * ModernOption.DARKNESS_PULSING.getScale();
 		float distance = far + ((float) (DISTANCE * (1 - pulse)) - far) * current;
 		GL11.glFogi(GL11.GL_FOG_MODE, GL11.GL_LINEAR);
 		GL11.glFogf(GL11.GL_FOG_START, distance * 0.75F * (1 - (float) pulse * current));

@@ -3,6 +3,8 @@ package ganymedes01.etfuturum.client.gui.creative;
 import cpw.mods.fml.client.registry.ClientRegistry;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.InputEvent;
+import ganymedes01.etfuturum.client.gui.modern.KeyCategories;
+import ganymedes01.etfuturum.client.gui.modern.YieldingKey;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.settings.GameSettings;
 import net.minecraft.client.settings.KeyBinding;
@@ -15,10 +17,9 @@ public final class SavedHotbarKeys {
 
 	public static final SavedHotbarKeys INSTANCE = new SavedHotbarKeys();
 
-	private static final String CATEGORY = "key.categories.etfuturum.creative";
-
-	private final KeyBinding save = new Activator("key.etfuturum.saveHotbar", Keyboard.KEY_C);
-	private final KeyBinding load = new Activator("key.etfuturum.loadHotbar", Keyboard.KEY_X);
+	/** They ask the keyboard, so that another key binding with the same key still works. */
+	private final KeyBinding save = new YieldingKey("key.etfuturum.saveHotbar", Keyboard.KEY_C, KeyCategories.CREATIVE);
+	private final KeyBinding load = new YieldingKey("key.etfuturum.loadHotbar", Keyboard.KEY_X, KeyCategories.CREATIVE);
 
 	private SavedHotbarKeys() {
 	}
@@ -72,16 +73,6 @@ public final class SavedHotbarKeys {
 			} else {
 				SavedHotbars.INSTANCE.save(mc, index);
 			}
-		}
-	}
-
-	/**
-	 * The game gives each key to only one key binding. This one asks the keyboard, so that another one with the same key still works.
-	 */
-	public static final class Activator extends KeyBinding {
-
-		private Activator(String name, int key) {
-			super(name, key, CATEGORY);
 		}
 	}
 }

@@ -1759,7 +1759,7 @@ public class ServerEventHandler {
 	public void spawnEvent(EntityJoinWorldEvent event) {
 		if (ConfigEntities.enableWanderingTraders && event.entity instanceof EntityZombie zombie && !(zombie instanceof EntityPigZombie)) {
 			zombie.tasks.addTask(4, new EntityAIAttackOnCollide(zombie, EntityWanderingTrader.class, 1, true));
-			zombie.targetTasks.addTask(2, new EntityAINearestAttackableTarget(zombie, EntityWanderingTrader.class, 0, false));
+			zombie.targetTasks.addTask(2, new EntityAINearestAttackableTarget(zombie, EntityWanderingTrader.class, 3, false));
 		}
 		if (ConfigEntities.hasLlamas && event.entity instanceof EntityWolf wolf) {
 			wolf.tasks.addTask(3, new EntityAIAvoidLlama(wolf));

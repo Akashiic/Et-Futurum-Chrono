@@ -3,12 +3,14 @@ package ganymedes01.etfuturum.mixins.early.animals;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import ganymedes01.etfuturum.entities.ModernMobs;
+import ganymedes01.etfuturum.entities.OwnerTeleport;
 import ganymedes01.etfuturum.entities.PanicCauses;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.EntityCreature;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.ai.EntityAIBase;
 import net.minecraft.entity.ai.EntityAIPanic;
+import net.minecraft.entity.passive.EntityTameable;
 import net.minecraft.util.MathHelper;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -92,6 +94,20 @@ public abstract class MixinEntityAIPanic extends EntityAIBase {
 		}
 		theEntityCreature.getMoveHelper().setMoveTo(randPosX + 0.5D, randPosY, randPosZ + 0.5D, speed);
 		return true;
+	}
+
+	/**
+	 * Pets don't get lost while they run.
+	 */
+	@Override
+	public void updateTask() {
+		if (theEntityCreature instanceof EntityTameable && ModernMobs.isKnown(theEntityCreature)) {
+			EntityTameable pet = (EntityTameable) theEntityCreature;
+			EntityLivingBase owner = pet.isTamed() ? pet.getOwner() : null;
+			if (owner != null && OwnerTeleport.isFarAway(pet, owner) && OwnerTeleport.canMoveTo(pet, owner)) {
+				OwnerTeleport.teleport(pet, owner);
+			}
+		}
 	}
 
 	@Override

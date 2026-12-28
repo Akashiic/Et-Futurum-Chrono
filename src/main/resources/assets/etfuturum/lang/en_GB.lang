@@ -629,3 +629,13 @@ selectWorld.gameMode.creative.info=Create, build and explore without limits. You
 selectWorld.resource_load=Preparing resources...
 
 credits_and_attribution.button.licenses=Licences
+
+key.keyboard.right.alt=Alt Gr
+
+options.inactivityFpsLimit.afk.tooltip=Limits the framerate to 30 when the game is not getting any player input for more than a minute. Further limits it to 10 after 9 more minutes.
+options.inactivityFpsLimit.minimized=Minimised
+options.inactivityFpsLimit.minimized.tooltip=Limits framerate only when the game window is minimised.
+options.musicToast.pauseMenu.tooltip=A music toast is constantly displayed in the in-game pause menu whilst a song is playing.
+options.musicToast.pauseMenuAndToast.tooltip=Displays a toast when a song starts playing. The same toast is constantly displayed in the in-game pause menu whilst a song is playing.
+options.music_frequency.tooltip=Changes how frequently music plays whilst in a game world.
+options.vignette.tooltip=This is a subtle texture over the game screen used for reducing brightness towards the edges of the screen and warning about the world border.

@@ -9,9 +9,9 @@ import ganymedes01.etfuturum.core.utils.Utils;
 import ganymedes01.etfuturum.core.utils.helpers.BlockEntityData;
 import ganymedes01.etfuturum.lib.RenderIDs;
 import ganymedes01.etfuturum.tileentities.TileEntityDirectionalCommandBlock;
+import ganymedes01.etfuturum.shapes.WallAttachment;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockCommandBlock;
-import net.minecraft.block.BlockPistonBase;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
@@ -141,7 +141,7 @@ public class BlockDirectionalCommandBlock extends BlockCommandBlock implements I
 	@Override
 	public void onBlockPlacedBy(World world, int x, int y, int z, EntityLivingBase placer, ItemStack stack) {
 		super.onBlockPlacedBy(world, x, y, z, placer, stack);
-		world.setBlockMetadataWithNotify(x, y, z, BlockPistonBase.determineOrientation(world, x, y, z, placer), 3);
+		world.setBlockMetadataWithNotify(x, y, z, WallAttachment.getFacing(world, x, y, z, placer), 3);
 		BlockEntityData.apply(world, x, y, z, placer, stack);
 		onNeighborBlockChange(world, x, y, z, this);
 	}
