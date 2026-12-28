@@ -230,6 +230,7 @@ import ganymedes01.etfuturum.client.skins.NewRenderPlayer;
 import ganymedes01.etfuturum.client.skins.NewSkinManager;
 import ganymedes01.etfuturum.client.subtitle.GuiSubtitles;
 import ganymedes01.etfuturum.compat.CompatDashboard;
+import ganymedes01.etfuturum.compat.CompatConnectedTextures;
 import ganymedes01.etfuturum.compat.CompatKunftig;
 import ganymedes01.etfuturum.compat.ModsList;
 import ganymedes01.etfuturum.configuration.configs.ConfigBlocksItems;
@@ -446,6 +447,7 @@ public class ClientProxy extends CommonProxy {
 		registerItemRenderers();
 		registerBlockRenderers();
 		registerEntityRenderers();
+		CompatConnectedTextures.register();
 		if (ConfigFunctions.enableModernCamera) {
 			CompatKunftig.disableCamera();
 		}
