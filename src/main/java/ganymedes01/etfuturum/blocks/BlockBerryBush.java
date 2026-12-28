@@ -5,6 +5,7 @@ import cpw.mods.fml.relauncher.SideOnly;
 import ganymedes01.etfuturum.ModItems;
 import ganymedes01.etfuturum.client.sound.ModSounds;
 import ganymedes01.etfuturum.core.utils.Utils;
+import ganymedes01.etfuturum.ducks.IMovedEntity;
 import ganymedes01.etfuturum.lib.Reference;
 import net.minecraft.block.BlockBush;
 import net.minecraft.block.IGrowable;
@@ -27,6 +28,8 @@ import java.util.ArrayList;
 import java.util.Random;
 
 public class BlockBerryBush extends BlockBush implements IGrowable {
+
+	private static final double MIN_MOVEMENT = 0.003D;
 
 	private IIcon[] icons;
 
@@ -63,14 +66,15 @@ public class BlockBerryBush extends BlockBush implements IGrowable {
 			entity.motionY *= 0.3405D;
 			entity.motionZ *= 0.3405D;
 			entity.fallDistance = 0;
-			if (!world.isRemote && world.getBlockMetadata(x, y, z) > 0 && (entity.lastTickPosX != entity.posX || entity.lastTickPosZ != entity.posZ)) {
-				double d0 = Math.abs(entity.posX - entity.lastTickPosX);
-				double d1 = Math.abs(entity.posZ - entity.lastTickPosZ);
-				if (d0 >= 0.003F || d1 >= 0.003F) {
-					entity.attackEntityFrom(SWEET_BERRY_BUSH, 1.0F);
-				}
+			if (!world.isRemote && world.getBlockMetadata(x, y, z) > 0 && getMovement(entity) >= MIN_MOVEMENT) {
+				entity.attackEntityFrom(SWEET_BERRY_BUSH, 1.0F);
 			}
 		}
+	}
+
+	private static double getMovement(Entity entity) {
+		double movement = Math.max(Math.abs(entity.posX - entity.prevPosX), Math.abs(entity.posZ - entity.prevPosZ));
+		return movement == 0 && entity instanceof IMovedEntity ? ((IMovedEntity) entity).etfuturum$getLastMovement() : movement;
 	}
 
 	@Override

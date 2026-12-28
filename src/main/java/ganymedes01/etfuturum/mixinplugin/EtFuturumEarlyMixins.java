@@ -445,6 +445,10 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("modernspawns.MixinSpawnerAnimals");
 		}
 
+		if (ConfigBlocksItems.enableSweetBerryBushes) {
+			mixins.add("berrybush.MixinEntity");
+		}
+
 		if (ConfigEntities.enableModernSpawners) {
 			mixins.add("modernspawns.MixinMobSpawnerBaseLogic");
 		}
