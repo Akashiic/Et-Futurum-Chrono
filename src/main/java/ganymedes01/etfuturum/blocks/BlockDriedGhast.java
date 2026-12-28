@@ -8,6 +8,7 @@ import ganymedes01.etfuturum.client.model.quad.QuadModel;
 import ganymedes01.etfuturum.client.sound.ModSounds;
 import ganymedes01.etfuturum.compat.CompatWater;
 import ganymedes01.etfuturum.core.utils.HorizontalFacing;
+import ganymedes01.etfuturum.core.utils.NamedParticles;
 import ganymedes01.etfuturum.entities.HatchedMob;
 import ganymedes01.etfuturum.lib.Reference;
 import net.minecraft.block.Block;
@@ -111,7 +112,7 @@ public class BlockDriedGhast extends BlockQuadModel {
 			if (water) {
 				world.spawnParticle("happyVillager", x + 0.5D + (random.nextFloat() * 2 - 1) / 3, y + 0.9D, z + 0.5D + (random.nextFloat() * 2 - 1) / 3, 0, random.nextFloat(), 0);
 			} else {
-				world.spawnParticle("smoke", x + 0.5D, y + 0.5D, z + 0.5D, 0, 0.02D, 0);
+				world.spawnParticle(NamedParticles.WHITE_SMOKE, x + 0.5D, y + 0.5D, z + 0.5D, 0, 0.02D, 0);
 			}
 		}
 	}

@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.entities;
 
+import ganymedes01.etfuturum.core.utils.NamedParticles;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.projectile.EntityThrowable;
@@ -33,7 +34,7 @@ public class EntityLlamaSpit extends EntityThrowable {
 		if (worldObj.isRemote && ticksExisted == 0) {
 			for (int i = 0; i < PARTICLES; i++) {
 				double speed = 0.4D + 0.1D * i;
-				worldObj.spawnParticle("explode", posX, posY, posZ, motionX * speed, motionY, motionZ * speed);
+				worldObj.spawnParticle(NamedParticles.SPIT, posX, posY, posZ, motionX * speed, motionY, motionZ * speed);
 			}
 		}
 		super.onUpdate();

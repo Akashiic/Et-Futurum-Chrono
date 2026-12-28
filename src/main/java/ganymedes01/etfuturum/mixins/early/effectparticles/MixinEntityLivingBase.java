@@ -80,6 +80,8 @@ public abstract class MixinEntityLivingBase extends Entity {
 		int color = dataWatcher.getWatchableObjectInt(ETFUTURUM$COLOR_WATCHER);
 		if (etfuturum$hasColor(ModPotions.trialOmen, color)) {
 			name = NamedParticles.TRIAL_OMEN;
+		} else if (etfuturum$hasColor(ModPotions.raidOmen, color)) {
+			name = NamedParticles.RAID_OMEN;
 		} else if (etfuturum$hasColor(ModPotions.freezing, color)) {
 			name = NamedParticles.FREEZING;
 		} else if (etfuturum$hasColor(ModPotions.infested, color)) {

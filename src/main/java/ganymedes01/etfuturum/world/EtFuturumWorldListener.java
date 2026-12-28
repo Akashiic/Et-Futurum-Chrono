@@ -26,8 +26,11 @@ import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
 
 import java.util.Map;
+import java.util.Random;
 
 public class EtFuturumWorldListener implements IWorldAccess {
+
+	public static final int WHITE_SMOKE_EVENT = 2010;
 
 	private final World world;
 	private static final Map<Block, Block> replacements = Maps.newHashMap();
@@ -224,7 +227,7 @@ public class EtFuturumWorldListener implements IWorldAccess {
 	@Override
 	public void spawnParticle(String name, double x, double y, double z, double motionX, double motionY, double motionZ) {
 		if (world.isRemote && name.startsWith(NamedParticles.PREFIX)) {
-			CustomParticles.spawnNamed(world, name, x, y, z);
+			CustomParticles.spawnNamed(world, name, x, y, z, motionX, motionY, motionZ);
 		}
 	}
 
@@ -252,11 +255,27 @@ public class EtFuturumWorldListener implements IWorldAccess {
 	}
 
 	@Override
-	public void playAuxSFX(EntityPlayer p_72706_1_, int p_72706_2_, int p_72706_3_, int p_72706_4_, int p_72706_5_,
-						   int p_72706_6_) {
-		// TODO Auto-generated method stub
-
+	public void playAuxSFX(EntityPlayer player, int event, int x, int y, int z, int data) {
+		if (world.isRemote && event == WHITE_SMOKE_EVENT) {
+			spawnWhiteSmoke(x, y, z, ForgeDirection.getOrientation(data));
+		}
 	}
+
+	/**
+	 * What comes out of a crafter with the item. Vanilla doesn't know this event and ignores it.
+	 */
+	private void spawnWhiteSmoke(int x, int y, int z, ForgeDirection side) {
+		Random rand = world.rand;
+		for (int i = 0; i < 10; i++) {
+			double speed = rand.nextDouble() * 0.2D + 0.01D;
+			double posX = x + 0.5D + side.offsetX * 0.61D + (rand.nextDouble() - 0.5D) * side.offsetZ * 0.5D;
+			double posY = y + 0.5D + side.offsetY * 0.61D + (rand.nextDouble() - 0.5D) * side.offsetY * 0.5D;
+			double posZ = z + 0.5D + side.offsetZ * 0.61D + (rand.nextDouble() - 0.5D) * side.offsetX * 0.5D;
+			world.spawnParticle(NamedParticles.WHITE_SMOKE, posX, posY, posZ, side.offsetX * speed + rand.nextGaussian() * 0.01D, side.offsetY * speed + rand.nextGaussian() * 0.01D,
+					side.offsetZ * speed + rand.nextGaussian() * 0.01D);
+		}
+	}
+
 
 	@Override
 	public void destroyBlockPartially(int p_147587_1_, int p_147587_2_, int p_147587_3_, int p_147587_4_,

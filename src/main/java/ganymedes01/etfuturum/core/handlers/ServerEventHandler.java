@@ -2147,13 +2147,10 @@ public class ServerEventHandler {
 					EntityDamageSource src = (EntityDamageSource) event.source;
 					Entity attacker = src.getSourceOfDamage();
 					if (attacker instanceof EntityPlayer player && !(attacker instanceof FakePlayer)) {
-						Vec3 look = player.getLookVec();
-						look.rotateAroundY((float) Math.PI / 2);
+						Entity target = event.entityLiving;
+						double y = target.boundingBox.minY + target.height * 0.5D;
 						for (int i = 0; i < amount; i++) {
-							double x = event.entityLiving.posX - (0.35D * look.xCoord / 2 * look.xCoord) + (i / 3);
-							double y = event.entityLiving.posY + (event.entityLiving.height * 0.75D);
-							double z = event.entityLiving.posZ - (0.35D * look.zCoord / 2 * look.zCoord) + (i / 3);
-							EtFuturum.networkWrapper.sendToAllAround(new BlackHeartParticlesMessage(x, y, z), new TargetPoint(player.worldObj.provider.dimensionId, x, y, z, 64));
+							EtFuturum.networkWrapper.sendToAllAround(new BlackHeartParticlesMessage(target.posX, y, target.posZ), new TargetPoint(target.worldObj.provider.dimensionId, target.posX, y, target.posZ, 64));
 						}
 					}
 				}
