@@ -253,6 +253,8 @@ import net.minecraft.entity.monster.EntityZombie;
 import net.minecraft.entity.passive.EntityWolf;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
+import net.minecraft.item.ItemStack;
+import net.minecraft.tileentity.TileEntity;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraft.world.biome.BiomeGenSnow;
@@ -266,6 +268,8 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
+import java.util.function.Predicate;
+import java.util.function.Supplier;
 import java.util.stream.Stream;
 
 public class CommonProxy implements IGuiHandler {
@@ -970,19 +974,14 @@ public class CommonProxy implements IGuiHandler {
 
 	@Override
 	public Object getServerGuiElement(int ID, EntityPlayer player, World world, int x, int y, int z) {
-		return switch (ID) {
+		return switch (GUIIDs.getId(ID)) {
 			case GUIIDs.ENCHANTING_TABLE -> new ContainerEnchantment(player.inventory, world, x, y, z);
 			case GUIIDs.ANVIL -> new ContainerAnvil(player, world, x, y, z);
-			case GUIIDs.BREWING_STAND ->
-					new ContainerNewBrewingStand(player.inventory, (TileEntityNewBrewingStand) world.getTileEntity(x, y, z));
-			case GUIIDs.BARREL ->
-					new ContainerChestGeneric(player.inventory, (TileEntityBarrel) world.getTileEntity(x, y, z), ((TileEntityBarrel) world.getTileEntity(x, y, z)).getRowSize(), ((TileEntityBarrel) world.getTileEntity(x, y, z)).getSizeInventory() != 27);
-			case GUIIDs.SMOKER ->
-					new ContainerSmoker(player.inventory, (TileEntitySmoker) world.getTileEntity(x, y, z));
-			case GUIIDs.BLAST_FURNACE ->
-					new ContainerBlastFurnace(player.inventory, (TileEntityBlastFurnace) world.getTileEntity(x, y, z));
-			case GUIIDs.SHULKER_BOX ->
-					new ContainerChestGeneric(player.inventory, (TileEntityShulkerBox) world.getTileEntity(x, y, z), ((TileEntityShulkerBox) world.getTileEntity(x, y, z)).getRowSize(), ((TileEntityShulkerBox) world.getTileEntity(x, y, z)).getSizeInventory() != 27);
+			case GUIIDs.BREWING_STAND -> world.getTileEntity(x, y, z) instanceof TileEntityNewBrewingStand stand ? new ContainerNewBrewingStand(player.inventory, stand) : null;
+			case GUIIDs.BARREL -> world.getTileEntity(x, y, z) instanceof TileEntityBarrel barrel ? new ContainerChestGeneric(player.inventory, barrel, barrel.getRowSize(), barrel.getSizeInventory() != 27) : null;
+			case GUIIDs.SMOKER -> world.getTileEntity(x, y, z) instanceof TileEntitySmoker smoker ? new ContainerSmoker(player.inventory, smoker) : null;
+			case GUIIDs.BLAST_FURNACE -> world.getTileEntity(x, y, z) instanceof TileEntityBlastFurnace furnace ? new ContainerBlastFurnace(player.inventory, furnace) : null;
+			case GUIIDs.SHULKER_BOX -> world.getTileEntity(x, y, z) instanceof TileEntityShulkerBox box ? new ContainerChestGeneric(player.inventory, box, box.getRowSize(), box.getSizeInventory() != 27) : null;
 			case GUIIDs.SMITHING_TABLE -> ModItems.SMITHING_TEMPLATE.isEnabled() ? new ContainerSmithing(player.inventory, world, x, y, z) : new ContainerSmithingTable(player.inventory, world);
 			case GUIIDs.GRINDSTONE -> new ContainerGrindstone(player.inventory, world, x, y, z);
 			case GUIIDs.STONECUTTER -> new ContainerStonecutter(player.inventory, world, x, y, z);
@@ -990,35 +989,68 @@ public class CommonProxy implements IGuiHandler {
 			case GUIIDs.LOOM -> new ContainerLoom(player.inventory, world, x, y, z);
 			case GUIIDs.LLAMA -> world.getEntityByID(x) instanceof EntityLlama llama ? new ContainerLlama(player.inventory, llama, y) : null;
 			case GUIIDs.NAUTILUS -> world.getEntityByID(x) instanceof EntityAbstractNautilus nautilus ? new ContainerNautilus(player.inventory, nautilus) : null;
-			case GUIIDs.CRAFTER -> new ContainerCrafter(player.inventory, (TileEntityCrafter) world.getTileEntity(x, y, z));
+			case GUIIDs.CRAFTER -> world.getTileEntity(x, y, z) instanceof TileEntityCrafter crafter ? new ContainerCrafter(player.inventory, crafter) : null;
 			default -> null;
 		};
 	}
 
 	@Override
 	public Object getClientGuiElement(int ID, EntityPlayer player, World world, int x, int y, int z) {
-		return switch (ID) {
+		return switch (GUIIDs.getId(ID)) {
 			case GUIIDs.ENCHANTING_TABLE -> new GuiEnchantment(player.inventory, world, null);
 			case GUIIDs.ANVIL -> new GuiAnvil(player, world, x, y, z);
-			case GUIIDs.BREWING_STAND ->
-					new GuiNewBrewingStand(player.inventory, (TileEntityNewBrewingStand) world.getTileEntity(x, y, z));
-			case GUIIDs.BARREL -> new GuiBarrel(player.inventory, (TileEntityBarrel) world.getTileEntity(x, y, z));
-			case GUIIDs.SMOKER -> new GuiSmoker(player.inventory, (TileEntitySmoker) world.getTileEntity(x, y, z));
-			case GUIIDs.BLAST_FURNACE ->
-					new GuiBlastFurnace(player.inventory, (TileEntityBlastFurnace) world.getTileEntity(x, y, z));
-			case GUIIDs.SHULKER_BOX ->
-					new GuiShulkerBox(player.inventory, (TileEntityShulkerBox) world.getTileEntity(x, y, z));
+			case GUIIDs.BREWING_STAND -> new GuiNewBrewingStand(player.inventory, getTileForGui(TileEntityNewBrewingStand.class, TileEntityNewBrewingStand::new, world, x, y, z));
+			case GUIIDs.BARREL -> new GuiBarrel(player.inventory, getBarrelForGui(ID, world, x, y, z));
+			case GUIIDs.SMOKER -> new GuiSmoker(player.inventory, getTileForGui(TileEntitySmoker.class, TileEntitySmoker::new, world, x, y, z));
+			case GUIIDs.BLAST_FURNACE -> new GuiBlastFurnace(player.inventory, getTileForGui(TileEntityBlastFurnace.class, TileEntityBlastFurnace::new, world, x, y, z));
+			case GUIIDs.SHULKER_BOX -> new GuiShulkerBox(player.inventory, getShulkerBoxForGui(ID, world, x, y, z));
 			case GUIIDs.SMITHING_TABLE -> ModItems.SMITHING_TEMPLATE.isEnabled() ? new GuiSmithing(new ContainerSmithing(player.inventory, world, x, y, z)) : new GuiSmithingTable(new ContainerSmithingTable(player.inventory, world));
 			case GUIIDs.GRINDSTONE -> new GuiGrindstone(new ContainerGrindstone(player.inventory, world, x, y, z));
 			case GUIIDs.STONECUTTER -> new GuiStonecutter(new ContainerStonecutter(player.inventory, world, x, y, z));
 			case GUIIDs.CARTOGRAPHY_TABLE -> new GuiCartographyTable(new ContainerCartographyTable(player.inventory, world, x, y, z));
 			case GUIIDs.LOOM -> new GuiLoom(new ContainerLoom(player.inventory, world, x, y, z));
-			case GUIIDs.LECTERN -> new GuiLectern(player, (TileEntityLectern) world.getTileEntity(x, y, z));
-			case GUIIDs.LLAMA -> world.getEntityByID(x) instanceof EntityLlama llama ? new GuiLlama(new ContainerLlama(player.inventory, llama, y)) : null;
-			case GUIIDs.NAUTILUS -> world.getEntityByID(x) instanceof EntityAbstractNautilus nautilus ? new GuiNautilus(new ContainerNautilus(player.inventory, nautilus)) : null;
-			case GUIIDs.CRAFTER -> new GuiCrafter(new ContainerCrafter(player.inventory, (TileEntityCrafter) world.getTileEntity(x, y, z)));
+			case GUIIDs.LECTERN -> new GuiLectern(player, getTileForGui(TileEntityLectern.class, TileEntityLectern::new, world, x, y, z));
+			case GUIIDs.LLAMA -> world.getEntityByID(x) instanceof EntityLlama llama ? new GuiLlama(new ContainerLlama(player.inventory, llama, y)) : new GuiLlama(new ContainerLlama(player.inventory, new EntityLlama(world), y));
+			case GUIIDs.NAUTILUS -> world.getEntityByID(x) instanceof EntityAbstractNautilus nautilus ? new GuiNautilus(new ContainerNautilus(player.inventory, nautilus)) : new GuiNautilus(new ContainerNautilus(player.inventory, new EntityNautilus(world)));
+			case GUIIDs.CRAFTER -> new GuiCrafter(new ContainerCrafter(player.inventory, getTileForGui(TileEntityCrafter.class, TileEntityCrafter::new, world, x, y, z)));
 			default -> null;
 		};
+	}
+
+	/**
+	 * The server can open a block that the client doesn't have, when it changed in the same tick or its chunk isn't there
+	 * yet. As vanilla does for its own blocks, the screen then shows one that is nowhere, since the server sends what is in it.
+	 */
+	private static <T extends TileEntity> T getTileForGui(Class<T> type, Supplier<T> fallback, World world, int x, int y, int z) {
+		return getTileForGui(type, tile -> true, fallback, world, x, y, z);
+	}
+
+	private static TileEntityBarrel getBarrelForGui(int id, World world, int x, int y, int z) {
+		TileEntityBarrel.BarrelType type = TileEntityBarrel.BarrelType.VALUES[GUIIDs.getType(id)];
+		return getTileForGui(TileEntityBarrel.class, barrel -> barrel.type == type, () -> new TileEntityBarrel(type), world, x, y, z);
+	}
+
+	private static TileEntityShulkerBox getShulkerBoxForGui(int id, World world, int x, int y, int z) {
+		TileEntityShulkerBox.ShulkerBoxType type = TileEntityShulkerBox.ShulkerBoxType.VALUES[GUIIDs.getType(id)];
+		return getTileForGui(TileEntityShulkerBox.class, box -> box.type == type && box.chestContents != null, () -> {
+			TileEntityShulkerBox box = new TileEntityShulkerBox();
+			box.type = type;
+			box.chestContents = new ItemStack[type.getSize()];
+			return box;
+		}, world, x, y, z);
+	}
+
+	private static <T extends TileEntity> T getTileForGui(Class<T> type, Predicate<T> isKnown, Supplier<T> fallback, World world, int x, int y, int z) {
+		TileEntity tile = world.getTileEntity(x, y, z);
+		if (type.isInstance(tile) && isKnown.test(type.cast(tile))) {
+			return type.cast(tile);
+		}
+		T other = fallback.get();
+		other.setWorldObj(world);
+		other.xCoord = x;
+		other.yCoord = y;
+		other.zCoord = z;
+		return other;
 	}
 
 	public void registerRenderers() {

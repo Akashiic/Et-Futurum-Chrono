@@ -1,5 +1,8 @@
 package ganymedes01.etfuturum.mixins.early.moblayers.client;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import ganymedes01.etfuturum.client.renderer.TintedTextures;
 import ganymedes01.etfuturum.lib.ModernDyeColors;
 import net.minecraft.client.model.ModelBase;
 import net.minecraft.client.renderer.entity.RenderLiving;
@@ -61,11 +64,16 @@ public abstract class MixinRenderSheep extends RenderLiving {
 			color = colors[step % colors.length];
 			float[] next = colors[(step + 1) % colors.length];
 			float progress = (sheep.ticksExisted % etfuturum$RAINBOW_TICKS + partialTicks) / etfuturum$RAINBOW_TICKS;
-			GL11.glColor3f(color[0] + (next[0] - color[0]) * progress, color[1] + (next[1] - color[1]) * progress, color[2] + (next[2] - color[2]) * progress);
+			TintedTextures.dye(color[0] + (next[0] - color[0]) * progress, color[1] + (next[1] - color[1]) * progress, color[2] + (next[2] - color[2]) * progress);
 		} else {
-			GL11.glColor3f(color[0], color[1], color[2]);
+			TintedTextures.dye(color[0], color[1], color[2]);
 		}
 		cir.setReturnValue(1);
+	}
+
+	@WrapOperation(method = "shouldRenderPass(Lnet/minecraft/entity/passive/EntitySheep;IF)I", at = @At(value = "INVOKE", target = "Lorg/lwjgl/opengl/GL11;glColor3f(FFF)V", remap = false))
+	private void etfuturum$dyeWool(float red, float green, float blue, Operation<Void> original) {
+		TintedTextures.dye(red, green, blue);
 	}
 
 	/**

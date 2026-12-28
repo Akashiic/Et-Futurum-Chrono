@@ -2,6 +2,7 @@ package ganymedes01.etfuturum.client.renderer.entity;
 
 import ganymedes01.etfuturum.client.model.AnimatedModel;
 import ganymedes01.etfuturum.client.model.ModelTropicalFish;
+import ganymedes01.etfuturum.client.renderer.TintedTextures;
 import ganymedes01.etfuturum.entities.EntityTropicalFish;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
@@ -38,7 +39,7 @@ public class TropicalFishRenderer extends FishRenderer<EntityTropicalFish> {
 	}
 
 	private static void setColor(int color) {
-		GL11.glColor3ub((byte) (COLORS[color] >> 16), (byte) (COLORS[color] >> 8), (byte) COLORS[color]);
+		TintedTextures.dye(COLORS[color]);
 	}
 
 	@Override

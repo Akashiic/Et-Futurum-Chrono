@@ -1,6 +1,7 @@
 package ganymedes01.etfuturum.client.renderer.entity;
 
 import ganymedes01.etfuturum.client.OpenGLHelper;
+import ganymedes01.etfuturum.client.renderer.TintedTextures;
 import ganymedes01.etfuturum.core.handlers.WolfArmorHandler;
 import ganymedes01.etfuturum.items.ItemWolfArmor;
 import net.minecraft.client.Minecraft;
@@ -22,6 +23,7 @@ public final class WolfArmorRenderer {
 	private static final ResourceLocation[] CRACKS = {AnimatedMobRenderer.getTexture("wolf_armor_crackiness_low"),
 			AnimatedMobRenderer.getTexture("wolf_armor_crackiness_medium"), AnimatedMobRenderer.getTexture("wolf_armor_crackiness_high")};
 	private static final float SCALE = 0.0625F;
+	private static final int WHITE = 0xFFFFFF;
 	private static final ModelWolf MODEL = createModel();
 
 	private WolfArmorRenderer() {
@@ -62,13 +64,10 @@ public final class WolfArmorRenderer {
 		if (armor == null || wolf.isChild() || wolf.isInvisible()) {
 			return;
 		}
-		// The collar was drawn in its color
-		GL11.glColor3f(1, 1, 1);
 		draw(wolf, partialTicks, TEXTURE);
 		int color = ItemWolfArmor.getColor(armor);
 		if (color != ItemWolfArmor.NO_COLOR) {
-			GL11.glColor3f((color >> 16 & 255) / 255F, (color >> 8 & 255) / 255F, (color & 255) / 255F);
-			draw(wolf, partialTicks, DYED_TEXTURE);
+			draw(wolf, partialTicks, DYED_TEXTURE, color);
 			GL11.glColor3f(1, 1, 1);
 		}
 		int cracks = WolfArmorHandler.getCracks(armor);
@@ -83,7 +82,12 @@ public final class WolfArmorRenderer {
 	}
 
 	private static void draw(EntityWolf wolf, float partialTicks, ResourceLocation texture) {
+		draw(wolf, partialTicks, texture, WHITE);
+	}
+
+	private static void draw(EntityWolf wolf, float partialTicks, ResourceLocation texture, int color) {
 		Minecraft.getMinecraft().getTextureManager().bindTexture(texture);
+		TintedTextures.dye(color);
 		float amount = Math.min(1, wolf.prevLimbSwingAmount + (wolf.limbSwingAmount - wolf.prevLimbSwingAmount) * partialTicks);
 		float swing = wolf.limbSwing - wolf.limbSwingAmount * (1 - partialTicks);
 		float headYaw = interpolate(wolf.prevRotationYawHead, wolf.rotationYawHead, partialTicks) - interpolate(wolf.prevRenderYawOffset, wolf.renderYawOffset, partialTicks);

@@ -28,6 +28,9 @@ entity/sign = block/oak_sign sign_layout
 # The old glint is gray, and the game (and many mods) draw it in this purple. 1.7.10 has only one glint for items and armor, so it is darkened
 # to be as bright as the old one: the new one is too bright for armor. It is not animated, but its .mcmeta makes it smooth
 misc/enchanted_item_glint = misc/enchanted_glint_item animated untint=8040CC tint=BABABA
+# These are drawn as they are, only mods that draw their own glint still use the one above
+misc/enchanted_glint_item = misc/enchanted_glint_item animated
+misc/enchanted_glint_armor = misc/enchanted_glint_armor animated
 # Drawn with an opacity of 50% in 1.7.10 and of 10% in newer versions
 misc/underwater = misc/underwater opacity=20
 misc/unknown_pack = misc/unknown_pack
