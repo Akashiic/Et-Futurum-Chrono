@@ -271,7 +271,7 @@ public class TileEntityBarrel extends TileEntity implements IInventory {
 	}
 
 	public enum BarrelType {
-		VANILLA(27, 9,  184, 168, null),
+		VANILLA(27, 9,  176, 168, null),
 		IRON(54, 9,  184, 202, "ironcontainer"),
 		GOLD(81, 9,  184, 256, "goldcontainer"),
 		DIAMOND(108, 12,  238, 256, "diamondcontainer"),

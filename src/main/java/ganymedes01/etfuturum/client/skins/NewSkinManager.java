@@ -42,11 +42,12 @@ public class NewSkinManager extends SkinManager {
 		final boolean isSpecialCallBack = callBack instanceof ISkinDownloadCallback;
 		final ResourceLocation resLocationOld = new ResourceLocation("skins/" + texture.getHash());
 		final ResourceLocation resLocation = new ResourceLocation(Reference.MOD_ID, resLocationOld.getResourcePath());
+		PlayerModelManager.addSkin(resLocation.getResourcePath(), texture);
 		ITextureObject itextureobject = textureManager.getTexture(resLocation);
 
 		if (itextureobject != null) {
 			if (callBack != null)
-				callBack.func_152121_a/*onSkinAvailable*/(type, resLocation);
+				callBack.func_152121_a/*onSkinAvailable*/(type, isSpecialCallBack ? resLocation : resLocationOld);
 		} else {
 			File file1 = new File(skinFolder, texture.getHash().substring(0, 2));
 			File file2 = new File(file1, texture.getHash());
@@ -55,8 +56,6 @@ public class NewSkinManager extends SkinManager {
 
 				@Override
 				public BufferedImage parseUserSkin(BufferedImage buffImg) {
-//                    if (buffImg != null)
-//                        PlayerModelManager.analyseTexture(buffImg, resLocation);
 					return imgDownload.parseUserSkin(buffImg);
 				}
 

@@ -411,6 +411,15 @@ entity/mannequin_wide_noor = entity/player/wide/noor
 entity/mannequin_wide_steve = entity/player/wide/steve
 entity/mannequin_wide_sunny = entity/player/wide/sunny
 entity/mannequin_wide_zuri = entity/player/wide/zuri
+entity/player_alex = entity/player/wide/alex crop=64,32
+entity/player_ari = entity/player/wide/ari crop=64,32
+entity/player_efe = entity/player/wide/efe crop=64,32
+entity/player_kai = entity/player/wide/kai crop=64,32
+entity/player_makena = entity/player/wide/makena crop=64,32
+entity/player_noor = entity/player/wide/noor crop=64,32
+entity/player_steve = entity/player/wide/steve crop=64,32
+entity/player_sunny = entity/player/wide/sunny crop=64,32
+entity/player_zuri = entity/player/wide/zuri crop=64,32
 entity/rabbit_brown = entity/rabbit/rabbit_brown
 entity/rabbit_brown_baby = entity/rabbit/rabbit_brown_baby
 entity/rabbit_white = entity/rabbit/rabbit_white

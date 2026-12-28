@@ -2,6 +2,7 @@ package ganymedes01.etfuturum.client.gui.recipebook;
 
 import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
+import ganymedes01.etfuturum.client.gui.modern.WidgetTooltip;
 import ganymedes01.etfuturum.EtFuturum;
 import ganymedes01.etfuturum.client.gui.inventory.GuiBlastFurnace;
 import ganymedes01.etfuturum.client.gui.inventory.GuiSmoker;
@@ -73,12 +74,6 @@ public final class RecipeBookGui {
 	private static final int PAGE_WIDTH = 12;
 	private static final int PAGE_HEIGHT = 17;
 	private static final int MAX_SEARCH = 50;
-	private static final int TOOLTIP_MARGIN = 3;
-	private static final int MAX_TOOLTIP_DISTANCE = 5;
-	/** Of one line, with its margins */
-	private static final int TOOLTIP_HEIGHT = 14;
-	/** How much above the mouse tooltips are in 1.7.10 */
-	private static final int TOOLTIP_OFFSET = 12;
 	private static final long MILLISECONDS_PER_ITEM = 1500L;
 	private static final long HIGHLIGHT_TIME = 750L;
 	/** Buttons of other mods that are farther than this from the window do not belong to it. */
@@ -572,8 +567,6 @@ public final class RecipeBookGui {
 	}
 
 	/**
-	 * The tooltips of buttons are below them, or above where there is no space, so that they don't cover the button.
-	 *
 	 * @return Where the mouse has to be for the tooltip to be there.
 	 */
 	private int getTooltipY(int mouseX, int mouseY) {
@@ -594,19 +587,7 @@ public final class RecipeBookGui {
 		} else {
 			return mouseY;
 		}
-		int y = mouseY + TOOLTIP_MARGIN;
-		if (buttonTop + buttonHeight * 2 + TOOLTIP_HEIGHT <= gui.height - MAX_TOOLTIP_DISTANCE) {
-			y += getTooltipDistance(y, buttonTop, buttonHeight);
-		} else {
-			y -= TOOLTIP_HEIGHT + getTooltipDistance(y, buttonTop + buttonHeight, buttonHeight);
-		}
-		return y + TOOLTIP_OFFSET;
-	}
-
-	private static int getTooltipDistance(int y, int buttonY, int buttonHeight) {
-		float distance = Math.min(Math.abs(y - buttonY), buttonHeight) / (float) buttonHeight;
-		int farthest = buttonHeight - TOOLTIP_MARGIN;
-		return Math.round(farthest + distance * (MAX_TOOLTIP_DISTANCE - farthest));
+		return WidgetTooltip.getMouseY(mouseY, buttonTop, buttonHeight, 1, gui.height);
 	}
 
 	private List<String> getTooltip(int mouseX, int mouseY) {

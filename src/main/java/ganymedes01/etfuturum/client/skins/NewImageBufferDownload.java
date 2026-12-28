@@ -48,14 +48,11 @@ public class NewImageBufferDownload extends ImageBufferDownload {
 		graphics.dispose();
 		imageData = ((DataBufferInt) buffImg2.getRaster().getDataBuffer()).getData();
 		setAreaOpaque(0, 0, 32, 16);
-		setAreaTransparent(32, 0, 64, 32);
+		if (buffImg.getHeight() == 32) {
+			setAreaTransparent(32, 0, 64, 32);
+		}
 		setAreaOpaque(0, 16, 64, 32);
-		setAreaTransparent(0, 32, 16, 48);
-		setAreaTransparent(16, 32, 40, 48);
-		setAreaTransparent(40, 32, 56, 48);
-		setAreaTransparent(0, 48, 16, 64);
 		setAreaOpaque(16, 48, 48, 64);
-		setAreaTransparent(48, 48, 64, 64);
 		return buffImg2;
 	}
 

@@ -40,13 +40,11 @@ import java.util.regex.Pattern;
 @SideOnly(Side.CLIENT)
 public final class MannequinSkins {
 
-	private static final String[] DEFAULT_NAMES = {"alex", "ari", "efe", "kai", "makena", "noor", "steve", "sunny", "zuri"};
-	private static final Pattern DEFAULT_SKIN = Pattern.compile("(?:minecraft:)?entity/player/(slim|wide)/(" + String.join("|", DEFAULT_NAMES) + ")");
+	private static final Pattern DEFAULT_SKIN = Pattern.compile("(?:minecraft:)?entity/player/(slim|wide)/(" + String.join("|", DefaultSkins.NAMES) + ")");
 	/** The profiles come from commands and servers, so nothing else is downloaded. */
 	private static final Pattern URL = Pattern.compile("https?://textures\\.minecraft\\.net/texture/[0-9a-fA-F]{16,128}");
 	private static final int MAX_SKINS = 256;
 	private static final int MAX_REQUESTS = 256;
-	private static final UUID NOBODY = new UUID(0, 0);
 
 	private static final Map<String, Skin> SKINS = new LinkedHashMap<String, Skin>(64, 0.75F, true) {
 		@Override
@@ -115,10 +113,9 @@ public final class MannequinSkins {
 		Skin skin = new Skin();
 		String name = profile.getName();
 		UUID id = profile.getId();
-		UUID look = id != null ? id : name != null ? UUID.nameUUIDFromBytes(("OfflinePlayer:" + name).getBytes(StandardCharsets.UTF_8)) : NOBODY;
-		int index = Math.floorMod(look.hashCode(), DEFAULT_NAMES.length * 2);
-		skin.slim = index < DEFAULT_NAMES.length;
-		skin.body = getTexture("entity/player/" + (skin.slim ? "slim/" : "wide/") + DEFAULT_NAMES[index % DEFAULT_NAMES.length]);
+		UUID look = DefaultSkins.getId(id, name);
+		skin.slim = DefaultSkins.isSlim(look);
+		skin.body = DefaultSkins.getFull(look);
 		apply(profile, skin);
 
 		if (profile.getTextures() != null) {
@@ -156,7 +153,7 @@ public final class MannequinSkins {
 		Matcher defaultSkin = DEFAULT_SKIN.matcher(name);
 		if (defaultSkin.matches()) {
 			//Only these are downloaded, see mob_textures.txt
-			return new ResourceLocation("textures/entity/mannequin_" + defaultSkin.group(1) + "_" + defaultSkin.group(2) + ".png");
+			return DefaultSkins.getFull(defaultSkin.group(1).equals("slim"), defaultSkin.group(2));
 		}
 		int colon = name.indexOf(':');
 		return new ResourceLocation(colon < 0 ? "minecraft" : name.substring(0, colon), "textures/" + name.substring(colon + 1) + ".png");
