@@ -3371,3 +3371,9 @@ options.worldOptions.title=세계 설정
 selectWorld.resource_load=리소스 준비 중...
 
 menu.savingLevel=세계 저장 중
+
+options.credits_and_attribution=제작진 및 이용 저작물...
+credits_and_attribution.screen.title=제작진 및 이용 저작물
+credits_and_attribution.button.credits=제작진
+credits_and_attribution.button.attribution=이용 저작물
+credits_and_attribution.button.licenses=허가서 목록

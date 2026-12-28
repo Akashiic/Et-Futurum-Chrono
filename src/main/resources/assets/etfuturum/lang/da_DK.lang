@@ -3398,3 +3398,9 @@ options.worldOptions.title=Verdensindstillinger
 selectWorld.resource_load=Forbereder ressourcer...
 
 menu.savingLevel=Gemmer verden
+
+options.credits_and_attribution=Medvirkende og tilskrivning...
+credits_and_attribution.screen.title=Medvirkende og tilskrivning
+credits_and_attribution.button.credits=Medvirkende
+credits_and_attribution.button.attribution=Tilskrivning
+credits_and_attribution.button.licenses=Licenser

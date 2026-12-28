@@ -3413,3 +3413,8 @@ options.worldOptions.title=Världsalternativ
 selectWorld.resource_load=Förbereder resurser...
 
 menu.savingLevel=Sparar världen
+
+options.credits_and_attribution=Tillskrivningar...
+credits_and_attribution.screen.title=Tillskrivningar
+credits_and_attribution.button.credits=Medverkande
+credits_and_attribution.button.licenses=Licenser

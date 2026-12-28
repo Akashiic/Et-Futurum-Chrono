@@ -2,6 +2,7 @@ package ganymedes01.etfuturum.client.gui.options;
 
 import com.google.common.primitives.Ints;
 import ganymedes01.etfuturum.client.combat.AttackIndicatorOption;
+import ganymedes01.etfuturum.client.gui.credits.GuiCredits;
 import net.minecraft.client.gui.GuiButton;
 import net.minecraft.client.gui.GuiControls;
 import net.minecraft.client.gui.GuiScreen;
@@ -74,6 +75,7 @@ public final class OptionsScreens {
 			place(find(buttons, id), index % 2 == 0 ? left : right, top + index / 2 * ROW_HEIGHT);
 		}
 		buttons.add(new LinkButton(right, top + 3 * ROW_HEIGHT, "options.accessibility", () -> createAccessibility(screen, settings)));
+		buttons.add(new LinkButton(right, top + 4 * ROW_HEIGHT, "options.credits_and_attribution", () -> new GuiCredits(screen)));
 		place(find(buttons, SNOOPER), left, top + 4 * ROW_HEIGHT);
 		GuiButton chat = find(buttons, CHAT);
 		if (chat != null) {

@@ -4,6 +4,7 @@ import cpw.mods.fml.client.FMLClientHandler;
 import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import ganymedes01.etfuturum.client.gui.advancements.GuiAdvancements;
+import ganymedes01.etfuturum.client.gui.credits.GuiCreditsRoll;
 import ganymedes01.etfuturum.client.gui.inventory.GuiEditPlacedSign;
 import ganymedes01.etfuturum.client.gui.inventory.GuiEditWoodSign;
 import ganymedes01.etfuturum.client.gui.inventory.SignEditor;
@@ -32,6 +33,7 @@ import net.minecraft.client.gui.GuiScreenResourcePacks;
 import net.minecraft.client.gui.GuiSelectWorld;
 import net.minecraft.client.gui.GuiShareToLan;
 import net.minecraft.client.gui.GuiSleepMP;
+import net.minecraft.client.gui.GuiWinGame;
 import net.minecraft.client.gui.GuiVideoSettings;
 import net.minecraft.client.gui.ScreenChatOptions;
 import net.minecraft.client.gui.achievement.GuiAchievements;
@@ -97,6 +99,8 @@ public class ScreenReplacer {
 			event.gui = new GuiAdvancements(current, mc.thePlayer.getStatFileWriter());
 		} else if (type == GuiStats.class && mc.thePlayer != null) {
 			event.gui = new GuiStatistics(current, mc.thePlayer.getStatFileWriter());
+		} else if (type == GuiWinGame.class && mc.thePlayer != null) {
+			event.gui = new GuiCreditsRoll();
 		} else if (type == GuiSelectWorld.class) {
 			event.gui = new GuiWorlds(((GuiSelectWorldAccessor) event.gui).getParent());
 		} else if (type == GuiLanguage.class) {

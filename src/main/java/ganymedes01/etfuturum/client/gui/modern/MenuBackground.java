@@ -105,6 +105,15 @@ public final class MenuBackground {
 	}
 
 	/**
+	 * Draws it with the pattern of the title screen, which can be moved.
+	 */
+	public static void drawScrolled(int width, int height, float scroll) {
+		if (drawBlurred(width, height)) {
+			GuiSprites.drawPart(MENU, 0, 0, width, height, 0, scroll, width, height, PATTERN_SIZE, PATTERN_SIZE);
+		}
+	}
+
+	/**
 	 * Draws the panorama even with a world open. While something is loading there are no frames of the game, so this also moves it.
 	 *
 	 * @param screen Where everything is being drawn

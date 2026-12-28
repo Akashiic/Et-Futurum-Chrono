@@ -3414,3 +3414,9 @@ options.worldOptions.title=Opzioni del mondo
 selectWorld.resource_load=Preparazione delle risorse...
 
 menu.savingLevel=Salvataggio del mondo...
+
+options.credits_and_attribution=Riconoscimenti...
+credits_and_attribution.screen.title=Riconoscimenti e attribuzioni
+credits_and_attribution.button.credits=Riconoscimenti
+credits_and_attribution.button.attribution=Attribuzioni
+credits_and_attribution.button.licenses=Licenze

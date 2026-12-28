@@ -3553,3 +3553,9 @@ options.worldOptions.title=Opções do mundo
 selectWorld.resource_load=A preparar recursos...
 
 menu.savingLevel=A guardar o mundo
+
+options.credits_and_attribution=Créditos e atribuições...
+credits_and_attribution.screen.title=Créditos e atribuições
+credits_and_attribution.button.credits=Créditos
+credits_and_attribution.button.attribution=Atribuições
+credits_and_attribution.button.licenses=Licenças

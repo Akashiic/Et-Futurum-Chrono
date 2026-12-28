@@ -3557,3 +3557,9 @@ options.worldOptions.title=世界選項
 selectWorld.resource_load=正在準備資源...
 
 menu.savingLevel=正在儲存世界
+
+options.credits_and_attribution=鳴謝...
+credits_and_attribution.screen.title=鳴謝
+credits_and_attribution.button.credits=製作人員名單
+credits_and_attribution.button.attribution=著作權
+credits_and_attribution.button.licenses=授權條款

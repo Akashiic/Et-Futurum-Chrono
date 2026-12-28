@@ -3937,3 +3937,9 @@ options.worldOptions.title=Weltoptionen
 selectWorld.resource_load=Ressourcen werden vorbereitet …
 
 menu.savingLevel=Welt wird gespeichert
+
+options.credits_and_attribution=Mitwirkende & Namensnennung …
+credits_and_attribution.screen.title=Mitwirkende und Namensnennung
+credits_and_attribution.button.credits=Mitwirkende
+credits_and_attribution.button.attribution=Namensnennung
+credits_and_attribution.button.licenses=Lizenzen

@@ -3409,3 +3409,9 @@ options.worldOptions.title=Wereldinstellingen
 selectWorld.resource_load=Bronnen voorbereiden...
 
 menu.savingLevel=Wereld opslaan
+
+options.credits_and_attribution=Vermeldingen en attributie
+credits_and_attribution.screen.title=Vermeldingen en attributie
+credits_and_attribution.button.credits=Vermeldingen
+credits_and_attribution.button.attribution=Attributie
+credits_and_attribution.button.licenses=Licenties

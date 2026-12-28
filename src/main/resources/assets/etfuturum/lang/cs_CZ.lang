@@ -3419,3 +3419,9 @@ options.worldOptions.title=Možnosti světa
 selectWorld.resource_load=Příprava zdrojů…
 
 menu.savingLevel=Ukládání světa
+
+options.credits_and_attribution=Autoři a licence…
+credits_and_attribution.screen.title=Autoři a licence
+credits_and_attribution.button.credits=Autoři
+credits_and_attribution.button.attribution=Použité zdroje
+credits_and_attribution.button.licenses=Licence
