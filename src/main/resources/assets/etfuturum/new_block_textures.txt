@@ -85,6 +85,7 @@ stripped_pale_oak_log_top = stripped_pale_oak_log_top
 entity/signs/pale_oak = block/pale_oak_sign sign_layout
 items/pale_oak_door = item/pale_oak_door
 items/pale_oak_sign = item/pale_oak_sign
+entity/new_boat/chest = entity/chest_boat/oak
 entity/new_boat/pale_oak = entity/boat/pale_oak
 items/pale_oak_boat = item/pale_oak_boat
 items/pale_oak_chest_boat = item/pale_oak_chest_boat

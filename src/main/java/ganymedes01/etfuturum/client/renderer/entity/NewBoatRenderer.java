@@ -42,7 +42,6 @@ public class NewBoatRenderer extends Render {
 //        }
 
 		(entity.isRaft() ? modelRaft : modelBoat).render(entity, partialTicks, 0.0F, -0.1F, 0.0F, 0.0F, 0.0625F);
-		GL11.glScalef(-1.0F, -1.0F, 1.0F);
 		this.renderExtraBoatContents(entity, partialTicks);
 
 //        if (this.renderOutlines)
@@ -59,6 +58,9 @@ public class NewBoatRenderer extends Render {
 		}
 	}
 
+	/**
+	 * Renders everything that is in the boat, in the place and with the scale of its model.
+	 */
 	protected void renderExtraBoatContents(EntityNewBoat boat, float partialTicks) {
 
 	}
@@ -105,8 +107,6 @@ public class NewBoatRenderer extends Render {
 		if (!p_188300_1_.isRaft()) {
 			modelBoat.renderMultipass(p_188300_1_, p_188300_9_, 0.0F, -0.1F, 0.0F, 0.0F, 0.0625F);
 		}
-		GL11.glScalef(-1.0F, -1.0F, 1.0F);
-		this.renderExtraBoatContents(p_188300_1_, p_188300_9_);
 		GL11.glPopMatrix();
 	}
 }
