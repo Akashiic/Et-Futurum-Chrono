@@ -428,4 +428,7 @@ block.minecraft.spawner.desc2=Sets Mob Type
 container.shulkerBox.itemCount=%s x %s
 container.shulkerBox.more=and %s more...
 
+selectWorld.gameMode.survival.info=Explore a mysterious world where you build, collect, craft and fight monsters.
+selectWorld.gameMode.creative.info=Create, build and explore without limits. You can fly, have endless materials and can't be hurt by monsters.
+
 

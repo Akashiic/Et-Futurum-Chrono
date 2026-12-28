@@ -119,6 +119,10 @@ public final class OptionsScreens {
 				new LinkButton(0, 0, "controls.keybinds", () -> new GuiControls(screen, settings))));
 	}
 
+	static GuiScreen createFont(GuiScreen parent) {
+		return new GuiOptionsList(parent, "options.font.title", screen -> screen.addSmall(Options.FORCE_UNICODE_FONT));
+	}
+
 	private static GuiScreen createMouse(GuiScreen parent) {
 		return new GuiOptionsList(parent, "options.mouse_settings.title",
 				screen -> screen.addSmall(Options.SENSITIVITY, Options.INVERT_MOUSE, Options.TOUCHSCREEN));

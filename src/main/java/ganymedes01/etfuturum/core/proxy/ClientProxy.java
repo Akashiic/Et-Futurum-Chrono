@@ -31,6 +31,7 @@ import net.minecraft.entity.monster.EntityZombie;
 import ganymedes01.etfuturum.client.gui.EffectIcons;
 import ganymedes01.etfuturum.client.gui.modern.ModernGuis;
 import ganymedes01.etfuturum.client.gui.modern.ScreenReplacer;
+import ganymedes01.etfuturum.client.gui.modern.SystemToast;
 import ganymedes01.etfuturum.client.gui.recipebook.RecipeBookGui;
 import ganymedes01.etfuturum.client.gui.recipebook.RecipeToast;
 import ganymedes01.etfuturum.client.particle.PowderSnowParticles;
@@ -314,6 +315,7 @@ import ganymedes01.etfuturum.entities.EntityVindicator;
 import ganymedes01.etfuturum.entities.EntityWindCharge;
 import ganymedes01.etfuturum.entities.EntityZombieNautilus;
 import ganymedes01.etfuturum.entities.EntityZombieVillager;
+import ganymedes01.etfuturum.gamerule.NewWorldRules;
 import ganymedes01.etfuturum.items.ItemSpear;
 import ganymedes01.etfuturum.lib.RenderIDs;
 import ganymedes01.etfuturum.spectator.SpectatorModeClient;
@@ -435,6 +437,8 @@ public class ClientProxy extends CommonProxy {
 			resourceManager.registerReloadListener(ModernGuis.INSTANCE);
 			FMLCommonHandler.instance().bus().register(ModernGuis.INSTANCE);
 			MinecraftForge.EVENT_BUS.register(new ScreenReplacer());
+			MinecraftForge.EVENT_BUS.register(new NewWorldRules());
+			FMLCommonHandler.instance().bus().register(SystemToast.INSTANCE);
 			if (ConfigFunctions.enableRecipeBook) {
 				MinecraftForge.EVENT_BUS.register(RecipeBookGui.EVENTS);
 				FMLCommonHandler.instance().bus().register(RecipeToast.INSTANCE);
