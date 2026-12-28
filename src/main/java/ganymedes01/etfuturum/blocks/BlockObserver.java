@@ -36,6 +36,13 @@ public class BlockObserver extends Block implements IBlockObserver {
 		this.setCreativeTab(EtFuturum.creativeTabBlocks);
 	}
 
+	/**
+	 * Commands and old worlds can hold the two values that are no side, which vanilla uses as an index.
+	 */
+	public static int getFacing(int meta) {
+		return BlockPistonBase.getPistonOrientation(meta) % 6;
+	}
+
 	@Override
 	public IIcon getIcon(int side, int meta) {
 		int k = getFacing(meta);
@@ -98,13 +105,6 @@ public class BlockObserver extends Block implements IBlockObserver {
 				world.scheduleBlockUpdate(observerX, observerY, observerZ, this, 2);
 			}
 		}
-	}
-
-	/**
-	 * Commands and world editors can set metadata that has no direction, which would stop the game.
-	 */
-	private static int getFacing(int meta) {
-		return BlockPistonBase.getPistonOrientation(meta) % Facing.oppositeSide.length;
 	}
 
 	protected void updateNeighborsInFront(World worldIn, int x, int y, int z) {
