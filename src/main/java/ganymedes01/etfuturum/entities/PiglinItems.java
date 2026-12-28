@@ -45,6 +45,8 @@ public final class PiglinItems {
 	private static final double OLD_AXE_DAMAGE = 3;
 	private static final double SWORD_DAMAGE = 3;
 	private static final double AXE_DAMAGE = 6;
+	private static final double OLD_IRON_AXE_DAMAGE = 5;
+	private static final double IRON_AXE_DAMAGE = 8;
 
 	private static final Set<Item> LOVED = new HashSet<>();
 	private static final Set<Item> REPELLENTS = new HashSet<>();
@@ -158,11 +160,14 @@ public final class PiglinItems {
 	}
 
 	/**
-	 * @return How much more attack damage a golden sword or axe has in newer versions. 0 if it already has that or if another mod has changed it.
+	 * @return How much more attack damage a golden sword or axe, or an iron axe, has in newer versions. 0 if it already has that or if another mod has changed it.
 	 */
 	private static double getMissingDamage(ItemStack stack) {
 		if (stack.getItem() == Items.golden_sword && getAttackDamage(stack) == OLD_SWORD_DAMAGE) {
 			return SWORD_DAMAGE - OLD_SWORD_DAMAGE;
+		}
+		if (stack.getItem() == Items.iron_axe && getAttackDamage(stack) == OLD_IRON_AXE_DAMAGE) {
+			return IRON_AXE_DAMAGE - OLD_IRON_AXE_DAMAGE;
 		}
 		return stack.getItem() == Items.golden_axe && getAttackDamage(stack) == OLD_AXE_DAMAGE ? AXE_DAMAGE - OLD_AXE_DAMAGE : 0;
 	}
@@ -183,7 +188,7 @@ public final class PiglinItems {
 	}
 
 	/**
-	 * Lets it hit with the damage that its golden weapon has in newer versions, no matter what it is for players.
+	 * Lets it hit with the damage that its weapon has in newer versions, no matter what it is for players.
 	 */
 	public static boolean hitWithWeapon(EntityLivingBase mob, BooleanSupplier hit) {
 		double missing = mob.getHeldItem() == null ? 0 : getMissingDamage(mob.getHeldItem());
@@ -191,7 +196,7 @@ public final class PiglinItems {
 			return hit.getAsBoolean();
 		}
 		IAttributeInstance damage = mob.getEntityAttribute(SharedMonsterAttributes.attackDamage);
-		AttributeModifier modifier = new AttributeModifier("Golden weapon damage", missing, 0).setSaved(false);
+		AttributeModifier modifier = new AttributeModifier("Modern weapon damage", missing, 0).setSaved(false);
 		damage.applyModifier(modifier);
 		try {
 			return hit.getAsBoolean();

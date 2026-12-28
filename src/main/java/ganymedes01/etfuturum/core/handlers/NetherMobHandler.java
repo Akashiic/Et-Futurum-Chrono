@@ -4,8 +4,10 @@ import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import ganymedes01.etfuturum.configuration.configs.ConfigEntities;
 import ganymedes01.etfuturum.entities.EntityAbstractPiglin;
 import ganymedes01.etfuturum.entities.EntityTippedArrowSkeleton;
+import ganymedes01.etfuturum.entities.ModernMobs;
 import ganymedes01.etfuturum.entities.ai.EntityAITargetAround;
 import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.EntityAIAttackOnCollide;
 import net.minecraft.entity.ai.EntityAIAvoidEntity;
 import net.minecraft.entity.item.EntityItem;
@@ -27,6 +29,8 @@ public final class NetherMobHandler {
 	public static final NetherMobHandler INSTANCE = new NetherMobHandler();
 
 	private static final int WITHER = 1;
+	private static final double SKELETON_DAMAGE = 2;
+	private static final double WITHER_DAMAGE = 4;
 	private static final int TARGET_CHANCE = 3;
 	private static final int SKULL_META = 1;
 	private static final float SKULL_CHANCE = 0.025F;
@@ -41,10 +45,15 @@ public final class NetherMobHandler {
 		if (event.world.isRemote || !(event.entity instanceof EntitySkeleton skeleton)) {
 			return;
 		}
-		boolean isNormal = skeleton.getClass() == EntitySkeleton.class;
+		boolean isNormal = ModernMobs.getType(skeleton) == EntitySkeleton.class;
 		if (ConfigEntities.enableModernSkeletonAI && (isNormal || skeleton instanceof EntityTippedArrowSkeleton)) {
 			skeleton.tasks.addTask(3, new EntityAIAvoidEntity(skeleton, EntityWolf.class, 6, 1, 1.2D));
 			skeleton.targetTasks.addTask(3, new EntityAITargetAround(skeleton, EntityIronGolem.class, TARGET_CHANCE, true, entity -> true));
+		}
+		if (ConfigEntities.enableModernWitherSkeletons && ModernMobs.isStandIn(skeleton)) {
+			//EnderIO only copies the equipment, so they would be as small and weak as normal skeletons, and could burn
+			skeleton.setSkeletonType(WITHER);
+			ModernMobs.updateSavedAttribute(skeleton, SharedMonsterAttributes.attackDamage, SKELETON_DAMAGE, WITHER_DAMAGE);
 		}
 		if (ConfigEntities.enableModernWitherSkeletons && ConfigEntities.enablePiglins && isNormal) {
 			skeleton.targetTasks.addTask(3, new TargetPiglins(skeleton));
@@ -74,7 +83,7 @@ public final class NetherMobHandler {
 	}
 
 	private static boolean isWitherSkeleton(EntityLivingBase entity) {
-		return entity.getClass() == EntitySkeleton.class && ((EntitySkeleton) entity).getSkeletonType() == WITHER;
+		return ModernMobs.getType(entity) == EntitySkeleton.class && ((EntitySkeleton) entity).getSkeletonType() == WITHER;
 	}
 
 	/**

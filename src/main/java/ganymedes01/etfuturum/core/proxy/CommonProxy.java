@@ -556,7 +556,7 @@ public class CommonProxy implements IGuiHandler {
 		}
 
 		if (ConfigBlocksItems.enableArmourStand) {
-			ModEntityList.registerEntity(EntityArmourStand.class, "wooden_armorstand", 0, EtFuturum.instance, 64, 1, true);
+			ModEntityList.registerEntity(EntityArmourStand.class, "wooden_armorstand", 0, EtFuturum.instance, 160, 1, true);
 		}
 
 		if (ConfigBlocksItems.enableGlowItemFrames) {

@@ -371,6 +371,11 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("mobsight.MixinEntityLivingBase");
 		}
 
+		if (ConfigEntities.enableModernDismounting) {
+			mixins.add("dismounting.MixinEntity");
+			mixins.add("dismounting.MixinEntityLivingBase");
+		}
+
 		if (ConfigEntities.enableModernMeleeAttacks) {
 			mixins.add("melee.MixinEntityAIAttackOnCollide");
 		}
@@ -613,6 +618,10 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 		if (ConfigSounds.mobInteractionSounds) {
 			mixins.add("sounds.MixinEntityAnimal");
 			mixins.add("sounds.MixinEntityHorse");
+		}
+
+		if (ConfigSounds.armorEquip) {
+			mixins.add("sounds.MixinEntityLivingBase");
 		}
 
 		if (ConfigSounds.leashSounds) {

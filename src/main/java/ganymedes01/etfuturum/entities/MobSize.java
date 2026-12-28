@@ -135,7 +135,7 @@ public final class MobSize {
 	 * @return The size of a mob that never sets it, or null if it does or keeps the old one
 	 */
 	public static Box getDefault(Entity mob) {
-		MobSize size = SIZES.get(mob.getClass());
+		MobSize size = SIZES.get(ModernMobs.getType(mob));
 		return size != null && size.oldWidth == mob.width && size.oldHeight == mob.height ? size.adult : null;
 	}
 
@@ -143,7 +143,7 @@ public final class MobSize {
 	 * @return What to use in place of this size, or null to keep it, like that of a villager that sleeps
 	 */
 	public static Box get(Entity mob, float width, float height) {
-		MobSize size = SIZES.get(mob.getClass());
+		MobSize size = SIZES.get(ModernMobs.getType(mob));
 		if (size == null) {
 			return null;
 		}

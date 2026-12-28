@@ -45,6 +45,7 @@ public abstract class EntityRaider extends EntityMob {
 	private boolean isPatrolling;
 	private ChunkCoordinates patrolTarget;
 	private boolean isRaiding;
+	private boolean cantBecomeCaptain;
 
 	public EntityRaider(World world) {
 		super(world);
@@ -182,6 +183,13 @@ public abstract class EntityRaider extends EntityMob {
 		return true;
 	}
 
+	/**
+	 * Only those that spawn alone can turn out to be captains. Call it before {@link #onSpawnWithEgg}.
+	 */
+	public final void spawnAsMember() {
+		cantBecomeCaptain = true;
+	}
+
 	public final boolean isPatrolLeader() {
 		return isPatrolLeader;
 	}
@@ -238,7 +246,7 @@ public abstract class EntityRaider extends EntityMob {
 		data = super.onSpawnWithEgg(data);
 		addEquipment();
 		enchantEquipment();
-		if (!isPatrolling && canBeLeader() && rand.nextFloat() < CAPTAIN_CHANCE) {
+		if (!isPatrolling && !cantBecomeCaptain && canBeLeader() && rand.nextFloat() < CAPTAIN_CHANCE) {
 			isPatrolLeader = true;
 		}
 		if (isPatrolLeader) {
@@ -249,6 +257,18 @@ public abstract class EntityRaider extends EntityMob {
 			}
 		}
 		return data;
+	}
+
+	/**
+	 * They get bored faster, also in the dark.
+	 */
+	@Override
+	public void onLivingUpdate() {
+		int age = entityAge;
+		super.onLivingUpdate();
+		if (entityAge == age + 1) {
+			entityAge += 2;
+		}
 	}
 
 	@Override

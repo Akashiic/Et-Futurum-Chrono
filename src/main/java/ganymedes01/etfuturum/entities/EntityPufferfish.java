@@ -1,6 +1,7 @@
 package ganymedes01.etfuturum.entities;
 
 import ganymedes01.etfuturum.ModItems;
+import ganymedes01.etfuturum.spectator.SpectatorMode;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.ai.EntityAIBase;
@@ -116,7 +117,7 @@ public class EntityPufferfish extends EntityFish {
 	private static boolean isScary(EntityLivingBase entity) {
 		return entity.isEntityAlive() && !(entity instanceof EntityFish) && !(entity instanceof EntityWaterMob) && !(entity instanceof EntityTurtle)
 				&& !(entity instanceof EntityDolphin) && !(entity instanceof EntityGuardian) && !(entity instanceof EntityAbstractNautilus)
-				&& !(entity instanceof EntityPlayer player && player.capabilities.isCreativeMode);
+				&& !(entity instanceof EntityPlayer player && (player.capabilities.isCreativeMode || SpectatorMode.isSpectator(player)));
 	}
 
 	@SuppressWarnings("unchecked")
