@@ -116,9 +116,10 @@ public final class VibrationManager {
 				iterator.remove();
 				continue;
 			}
-			int distanceX = MathHelper.floor_double(listener.getListenerX()) - blockX;
-			int distanceY = MathHelper.floor_double(listener.getListenerY()) - blockY;
-			int distanceZ = MathHelper.floor_double(listener.getListenerZ()) - blockZ;
+			//The squares of far listeners don't fit in an int, they would seem to be in range
+			long distanceX = MathHelper.floor_double(listener.getListenerX()) - blockX;
+			long distanceY = MathHelper.floor_double(listener.getListenerY()) - blockY;
+			long distanceZ = MathHelper.floor_double(listener.getListenerZ()) - blockZ;
 			int radius = listener.getListenerRadius();
 			if (distanceX * distanceX + distanceY * distanceY + distanceZ * distanceZ <= radius * radius) {
 				if (inRange == null) {
