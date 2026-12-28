@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.mixins.early.itemcooldown;
 
+import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
 import ganymedes01.etfuturum.storage.ItemCooldowns;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemEnderPearl;
@@ -19,8 +20,8 @@ public class MixinItemEnderPearl {
 
 	@Inject(method = "onItemRightClick", at = @At("HEAD"), cancellable = true)
 	private void waitForNextPearl(ItemStack stack, World world, EntityPlayer player, CallbackInfoReturnable<ItemStack> cir) {
-		//Pearls can't be thrown in creative mode
-		if (player.capabilities.isCreativeMode) {
+		//Without that, pearls can't be thrown in creative mode
+		if (player.capabilities.isCreativeMode && !ConfigFunctions.enableModernToolUse) {
 			return;
 		}
 		if (ItemCooldowns.isActive(player, stack.getItem())) {

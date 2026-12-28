@@ -253,6 +253,7 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 
 		if (ConfigFunctions.enableModernToolUse) {
 			mixins.add("tooluse.MixinBlockDragonEgg");
+			mixins.add("tooluse.MixinItemEnderPearl");
 			mixins.add("tooluse.MixinBlockRedstoneOre");
 		}
 
@@ -327,6 +328,8 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("entityphysics.MixinEntity");
 			mixins.add("entityphysics.MixinEntityLivingBase");
 			mixins.add("entityphysics.MixinEntityThrowable");
+			mixins.add("entityphysics.MixinEntityPlayerMP");
+			mixins.add("entityphysics.MixinNetHandlerPlayServer");
 			mixins.add("entityphysics.MixinEntityArrow");
 			mixins.add("entityphysics.MixinEntityXPOrb");
 			mixins.add("entityphysics.MixinEntityItem");
@@ -338,6 +341,10 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 
 		if (ConfigFunctions.enableBookGenerations) {
 			mixins.add("bookcopies.MixinRecipeBookCloning");
+		}
+
+		if (ConfigFunctions.enableModernSleeping) {
+			mixins.add("sleeping.MixinEntityPlayer");
 		}
 
 		if (ConfigFunctions.modernExperienceLevels) {
