@@ -28,6 +28,7 @@ import net.minecraft.util.MathHelper;
 public final class ZombieTasks {
 
 	private static final int ZOMBIE_HORSE = 3;
+	private static final int TARGET_CHANCE = 3;
 
 	private ZombieTasks() {
 	}
@@ -51,10 +52,10 @@ public final class ZombieTasks {
 
 		zombie.targetTasks.taskEntries.clear();
 		zombie.targetTasks.addTask(1, new EntityAIHurtByTarget(zombie, true));
-		zombie.targetTasks.addTask(2, new EntityAINearestAttackableTarget(zombie, EntityPlayer.class, 0, true));
-		zombie.targetTasks.addTask(3, new EntityAINearestAttackableTarget(zombie, EntityVillager.class, 0, false));
-		zombie.targetTasks.addTask(3, new EntityAINearestAttackableTarget(zombie, EntityIronGolem.class, 0, true));
-		zombie.targetTasks.addTask(5, new EntityAITargetAround(zombie, EntityTurtle.class, 3, true, target -> ((EntityTurtle) target).isChild() && !target.isInWater()));
+		zombie.targetTasks.addTask(2, new EntityAINearestAttackableTarget(zombie, EntityPlayer.class, TARGET_CHANCE, true));
+		zombie.targetTasks.addTask(3, new EntityAINearestAttackableTarget(zombie, EntityVillager.class, TARGET_CHANCE, false));
+		zombie.targetTasks.addTask(3, new EntityAINearestAttackableTarget(zombie, EntityIronGolem.class, TARGET_CHANCE, true));
+		zombie.targetTasks.addTask(5, new EntityAITargetAround(zombie, EntityTurtle.class, TARGET_CHANCE, true, target -> ((EntityTurtle) target).isChild() && !target.isInWater()));
 	}
 
 	/**

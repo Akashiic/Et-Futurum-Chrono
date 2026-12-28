@@ -303,6 +303,18 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("fishing.MixinEntityFishHook");
 		}
 
+		if (ConfigFunctions.enableModernFurnaces) {
+			mixins.add("furnaces.MixinTileEntityFurnace");
+			mixins.add("furnaces.MixinSlotFurnace");
+			mixins.add("furnaces.MixinContainerFurnace");
+			mixins.add("furnaces.MixinBlockFurnace");
+		}
+
+		if (ConfigFunctions.enableModernHoppers) {
+			mixins.add("hoppers.MixinTileEntityHopper");
+			mixins.add("hoppers.MixinEntityMinecartHopper");
+		}
+
 		if (ConfigFunctions.enableModernFalls) {
 			mixins.add("falls.MixinEntityLivingBase");
 			mixins.add("falls.MixinBlockFarmland");
@@ -457,6 +469,16 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("dismounting.MixinEntityLivingBase");
 		}
 
+		if (ConfigEntities.enableModernMobEquipment) {
+			mixins.add("mobequipment.MixinEntityLiving");
+		}
+
+		if (ConfigEntities.enableModernTargeting) {
+			mixins.add("targeting.MixinEntityAIAvoidEntity");
+			mixins.add("targeting.MixinEntityAIHurtByTarget");
+			mixins.add("targeting.MixinEntityAINearestAttackableTarget");
+		}
+
 		if (ConfigEntities.enableModernMeleeAttacks) {
 			mixins.add("melee.MixinEntityAIAttackOnCollide");
 		}
@@ -526,6 +548,7 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 
 		if (ConfigEntities.enableModernLooting) {
 			mixins.add("loot.MixinEntityLivingBase");
+			mixins.add(isCraftBukkit() ? "loot.MixinEntityLivingBase_ExperienceWithBukkit" : "loot.MixinEntityLivingBase_Experience");
 			mixins.add("loot.MixinLootingDrops");
 			mixins.add("loot.MixinEntityChicken");
 			mixins.add("loot.MixinEntitySpider");

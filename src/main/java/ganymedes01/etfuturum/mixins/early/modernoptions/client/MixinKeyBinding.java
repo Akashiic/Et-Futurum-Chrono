@@ -10,7 +10,8 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(KeyBinding.class)
+/** After the one of Hodgepodge, which replaces the whole method of the state of the keys. */
+@Mixin(value = KeyBinding.class, priority = 1100)
 public class MixinKeyBinding {
 
 	@WrapOperation(method = "setKeyBindState", at = @At(value = "FIELD", target = "Lnet/minecraft/client/settings/KeyBinding;pressed:Z", opcode = Opcodes.PUTFIELD))
