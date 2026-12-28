@@ -13,15 +13,19 @@ import net.minecraft.util.EnumFacing;
 
 public class DispenserBehaviourShulkerBox extends BehaviorDefaultDispenseItem {
 
+	/** If the last one was. */
+	private boolean isPlaced;
+
 	@Override
 	protected ItemStack dispenseStack(IBlockSource coords, ItemStack stack) {
+		isPlaced = true;
 		EnumFacing enumfacing = BlockDispenser.func_149937_b(coords.getBlockMetadata()); // getFacingDirection
 		int x = coords.getXInt() + enumfacing.getFrontOffsetX();
 		int y = coords.getYInt() + enumfacing.getFrontOffsetY();
 		int z = coords.getZInt() + enumfacing.getFrontOffsetZ();
 		if (coords.getWorld().getBlock(x, y, z).isReplaceable(coords.getWorld(), x, y, z)) {
 			boolean successful = coords.getWorld().setBlock(x, y, z, ModBlocks.SHULKER_BOX.get());
-			if (!successful) return super.dispenseStack(coords, stack);
+			if (!successful) return fail(stack);
 			stack.stackSize--;
 			TileEntityShulkerBox box = (TileEntityShulkerBox) coords.getWorld().getTileEntity(x, y, z);
 			box.facing = enumfacing != EnumFacing.UP && coords.getWorld().getBlock(x, y - 1, z) == Blocks.air ? (byte) enumfacing.ordinal() : 1;
@@ -40,6 +44,16 @@ public class DispenserBehaviourShulkerBox extends BehaviorDefaultDispenseItem {
 			}
 			return stack;
 		}
-		return super.dispenseStack(coords, stack);
+		return fail(stack);
+	}
+
+	private ItemStack fail(ItemStack stack) {
+		isPlaced = false;
+		return stack;
+	}
+
+	@Override
+	protected void playDispenseSound(IBlockSource source) {
+		source.getWorld().playAuxSFX(isPlaced ? 1000 : 1001, source.getXInt(), source.getYInt(), source.getZInt(), 0);
 	}
 }

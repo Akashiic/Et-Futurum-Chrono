@@ -2,29 +2,48 @@ package ganymedes01.etfuturum.dispenser;
 
 import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.ModItems;
+import ganymedes01.etfuturum.api.OffhandAPI;
 import ganymedes01.etfuturum.blocks.BlockBeeHive;
+import ganymedes01.etfuturum.blocks.BlockCampfire;
+import ganymedes01.etfuturum.blocks.BlockCandleBase;
 import ganymedes01.etfuturum.blocks.BlockRespawnAnchor;
 import ganymedes01.etfuturum.blocks.IDegradable;
+import ganymedes01.etfuturum.blocks.itemblocks.ItemBlockMobHead;
+import ganymedes01.etfuturum.configuration.configs.ConfigBlocksItems;
 import ganymedes01.etfuturum.configuration.configs.ConfigEntities;
 import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
+import ganymedes01.etfuturum.core.utils.EquipmentSlots;
 import ganymedes01.etfuturum.ducks.IModernSign;
+import ganymedes01.etfuturum.entities.EntityArmourStand;
+import ganymedes01.etfuturum.entities.EntityCrossbowFirework;
 import ganymedes01.etfuturum.entities.EntityStrider;
+import ganymedes01.etfuturum.items.ItemArmorStand;
+import ganymedes01.etfuturum.items.ItemShield;
+import ganymedes01.etfuturum.items.equipment.ItemArmorElytra;
 import ganymedes01.etfuturum.leash.LeashEventHandler;
 import ganymedes01.etfuturum.lib.Reference;
 import ganymedes01.etfuturum.tileentities.TileEntityBeeHive;
 import net.minecraft.block.Block;
+import net.minecraft.block.BlockDispenser;
+import net.minecraft.block.BlockTNT;
 import net.minecraft.block.material.Material;
 import net.minecraft.dispenser.IBlockSource;
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityLiving;
+import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.passive.EntityHorse;
 import net.minecraft.entity.passive.EntityPig;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.Item;
+import net.minecraft.item.ItemArmor;
 import net.minecraft.item.ItemShears;
 import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
+import net.minecraft.util.EnumFacing;
+import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
 import net.minecraftforge.common.IShearable;
 
@@ -45,6 +64,7 @@ public class ModernDispenserUses {
 
 	public static void registerAll() {
 		List<Item> waxes = new ArrayList<>();
+		List<Item> worn = new ArrayList<>();
 		for (Object object : Item.itemRegistry) {
 			Item item = (Item) object;
 			if (item instanceof ItemShears) {
@@ -53,7 +73,12 @@ public class ModernDispenserUses {
 				new HorseArmor().register(item);
 			} else if (item == ModItems.HONEYCOMB.get()) {
 				waxes.add(item);
+			} else if (item instanceof ItemArmor || item instanceof ItemArmorElytra || item instanceof ItemBlockMobHead || item instanceof ItemShield) {
+				worn.add(item);
 			}
+		}
+		for (Item item : worn) {
+			new Equipment().register(item);
 		}
 		for (Item wax : waxes) {
 			new Wax().register(wax);
@@ -63,6 +88,17 @@ public class ModernDispenserUses {
 		new Bottle().register(Items.glass_bottle);
 		new WaterBottle().register(Items.potionitem);
 		new GolemHead().register(Item.getItemFromBlock(Blocks.pumpkin));
+		new Skull().register(Items.skull);
+		new Lighter().register(Items.flint_and_steel);
+		if (ModItems.WOODEN_ARMORSTAND.isEnabled()) {
+			new ArmorStand().register(ModItems.WOODEN_ARMORSTAND.get());
+		}
+		if (ConfigBlocksItems.enableCrossbow) {
+			new Firework().register(Items.fireworks);
+		}
+		if (ConfigBlocksItems.enableNewBoats && ConfigBlocksItems.replaceOldBoats) {
+			BlockDispenser.dispenseBehaviorRegistry.putObject(Items.boat, new DispenserBehaviourNewBoat());
+		}
 		if (ModBlocks.RESPAWN_ANCHOR.isEnabled()) {
 			new AnchorCharge().register(Item.getItemFromBlock(Blocks.glowstone));
 		}
@@ -71,7 +107,7 @@ public class ModernDispenserUses {
 	private static class Shears extends DispenserUse {
 
 		@Override
-		protected boolean isKept(World world, int x, int y, int z) {
+		protected boolean isKept(World world, int x, int y, int z, ItemStack stack) {
 			return hasDefaultFallback();
 		}
 
@@ -173,8 +209,12 @@ public class ModernDispenserUses {
 			} else {
 				return null;
 			}
-			world.playSoundEffect(x + 0.5D, y + 0.5D, z + 0.5D, Reference.MCAssetVer + ":item.bottle.fill", 1, 1);
 			return replaceOne(source, stack, filled);
+		}
+
+		@Override
+		protected void playSuccessSound(World world, int x, int y, int z, IBlockSource source) {
+			world.playSoundEffect(x + 0.5D, y + 0.5D, z + 0.5D, Reference.MCAssetVer + ":item.bottle.fill", 1, 1);
 		}
 	}
 
@@ -210,7 +250,7 @@ public class ModernDispenserUses {
 	private static class AnchorCharge extends DispenserUse {
 
 		@Override
-		protected boolean isKept(World world, int x, int y, int z) {
+		protected boolean isKept(World world, int x, int y, int z, ItemStack stack) {
 			return world.getBlock(x, y, z) instanceof BlockRespawnAnchor;
 		}
 
@@ -220,12 +260,158 @@ public class ModernDispenserUses {
 		}
 	}
 
-	private static class GolemHead extends DispenserUse {
+	/**
+	 * Puts what can be worn on who stands in front, also on armor stands.
+	 */
+	private static class Equipment extends DispenserUse {
+
+		private static final float ALWAYS_DROPPED = 2;
+
+		@Override
+		protected ItemStack use(World world, int x, int y, int z, IBlockSource source, ItemStack stack) {
+			for (EntityLivingBase wearer : getEntities(world, x, y, z, EntityLivingBase.class)) {
+				if (wearer.isEntityAlive() && equip(wearer, stack)) {
+					return takeOne(stack);
+				}
+			}
+			return null;
+		}
+
+		private static boolean equip(EntityLivingBase wearer, ItemStack stack) {
+			ItemStack equipment = stack.copy();
+			equipment.stackSize = 1;
+			if (stack.getItem() instanceof ItemShield) {
+				if (!(wearer instanceof EntityPlayer player) || !OffhandAPI.hasOffhand(player) || OffhandAPI.getOffhandItem(player) != null) {
+					return false;
+				}
+				OffhandAPI.setOffhandItem(player, equipment);
+				return true;
+			}
+			int slot = EquipmentSlots.getArmorSlot(stack, wearer);
+			if (slot == EquipmentSlots.NONE || wearer.getEquipmentInSlot(slot) != null) {
+				return false;
+			}
+			if (wearer instanceof EntityLiving mob) {
+				if (!(mob instanceof EntityArmourStand)) {
+					if (!mob.canPickUpLoot()) {
+						return false;
+					}
+					mob.setEquipmentDropChance(slot, ALWAYS_DROPPED);
+					mob.func_110163_bv/*enablePersistence*/();
+				}
+			} else if (!(wearer instanceof EntityPlayer)) {
+				return false;
+			}
+			wearer.setCurrentItemOrArmor(slot, equipment);
+			return true;
+		}
+	}
+
+	private static class Skull extends Equipment {
+
+		private static final int WITHER_SKELETON = 1;
+
+		@Override
+		protected boolean isKept(World world, int x, int y, int z, ItemStack stack) {
+			return stack.getItemDamage() == WITHER_SKELETON;
+		}
+
+		@Override
+		protected ItemStack use(World world, int x, int y, int z, IBlockSource source, ItemStack stack) {
+			if (stack.getItemDamage() == WITHER_SKELETON && ConfigEntities.enableModernWither
+					&& DispenserBehaviourWitherSpawning.placeSkull(world, x, y, z, BlockDispenser.func_149937_b/*getFacingDirection*/(source.getBlockMetadata()))) {
+				return takeOne(stack);
+			}
+			return super.use(world, x, y, z, source, stack);
+		}
+	}
+
+	private static class Lighter extends DispenserUse {
+
+		@Override
+		protected boolean isKept(World world, int x, int y, int z, ItemStack stack) {
+			return true;
+		}
+
+		@Override
+		protected ItemStack use(World world, int x, int y, int z, IBlockSource source, ItemStack stack) {
+			return light(world, x, y, z) ? damage(world, stack) : null;
+		}
+
+		private static boolean light(World world, int x, int y, int z) {
+			Block block = world.getBlock(x, y, z);
+			if (block.isAir(world, x, y, z)) {
+				//The fire goes out at once if it can't stay there, unless it has become a portal
+				return world.setBlock(x, y, z, Blocks.fire) && !world.isAirBlock(x, y, z);
+			}
+			if (block instanceof BlockCampfire campfire) {
+				return campfire.light(world, x, y, z);
+			}
+			if (block instanceof BlockCandleBase candle) {
+				return candle.light(world, x, y, z);
+			}
+			if (block instanceof BlockTNT) {
+				block.onBlockDestroyedByPlayer(world, x, y, z, 1);
+				world.setBlockToAir(x, y, z);
+				return true;
+			}
+			return false;
+		}
+
+		@Override
+		protected void playSuccessSound(World world, int x, int y, int z, IBlockSource source) {
+			world.playSoundEffect(x + 0.5D, y + 0.5D, z + 0.5D, "fire.ignite", 1, world.rand.nextFloat() * 0.4F + 0.8F);
+		}
+	}
+
+	private static class ArmorStand extends DispenserUse {
+
+		private static final float[] YAW = {0, 0, 180, 0, 90, -90};
+
+		@Override
+		protected ItemStack use(World world, int x, int y, int z, IBlockSource source, ItemStack stack) {
+			ItemArmorStand.place(world, x, y, z, YAW[BlockDispenser.func_149937_b/*getFacingDirection*/(source.getBlockMetadata()).ordinal()], stack);
+			return takeOne(stack);
+		}
+	}
+
+	/**
+	 * The rocket flies where the dispenser points to.
+	 */
+	private static class Firework extends DispenserUse {
+
+		//Outside of the block of the dispenser
+		private static final double DISTANCE = 0.50001D;
+		private static final float SPEED = 0.5F;
+		private static final float INACCURACY = 1;
+
+		@Override
+		protected ItemStack use(World world, int x, int y, int z, IBlockSource source, ItemStack stack) {
+			EnumFacing facing = BlockDispenser.func_149937_b/*getFacingDirection*/(source.getBlockMetadata());
+			Vec3 direction = Vec3.createVectorHelper(facing.getFrontOffsetX(), facing.getFrontOffsetY(), facing.getFrontOffsetZ());
+			EntityCrossbowFirework rocket = new EntityCrossbowFirework(world, stack, source.getX() + direction.xCoord * DISTANCE, source.getY() + direction.yCoord * DISTANCE, source.getZ() + direction.zCoord * DISTANCE);
+			rocket.setHeading(direction, SPEED, INACCURACY);
+			world.spawnEntityInWorld(rocket);
+			return takeOne(stack);
+		}
+
+		@Override
+		protected void playSuccessSound(World world, int x, int y, int z, IBlockSource source) {
+			world.playSoundEffect(source.getX(), source.getY(), source.getZ(), "fireworks.launch", 1, 1.2F);
+		}
+	}
+
+	private static class GolemHead extends Equipment {
+
+		@Override
+		protected boolean isKept(World world, int x, int y, int z, ItemStack stack) {
+			return true;
+		}
 
 		@Override
 		protected ItemStack use(World world, int x, int y, int z, IBlockSource source, ItemStack stack) {
 			if (!world.isAirBlock(x, y, z) || !isGolemBody(world, x, y - 1, z)) {
-				return null;
+				return super.use(world, x, y, z, source, stack);
 			}
 			//The pumpkin builds the golem once it is there
 			world.setBlock(x, y, z, Blocks.pumpkin, source.getBlockMetadata() & 3, 3);

@@ -170,6 +170,19 @@ public class BlockCampfire extends BlockQuadModel {
 		return true;
 	}
 
+	/**
+	 * @return If it was out and burns now
+	 */
+	public boolean light(World world, int x, int y, int z) {
+		int meta = world.getBlockMetadata(x, y, z);
+		if (isLit(meta) || isInWater(world, x, y, z)) {
+			return false;
+		}
+		setMetadataAndLight(world, x, y, z, meta | LIT);
+		VibrationManager.emit(world, VibrationEvent.BLOCK_CHANGE, x + 0.5D, y + 0.5D, z + 0.5D, null, this);
+		return true;
+	}
+
 	@Override
 	public void onEntityCollidedWithBlock(World world, int x, int y, int z, Entity entity) {
 		if (world.isRemote) {
