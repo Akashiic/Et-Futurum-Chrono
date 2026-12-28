@@ -258,6 +258,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 public class ServerEventHandler {
 
 	private static final float SHEARS_SPEED_ON_VINES = 2.0F;
+	private static final float SHEARS_SPEED_ON_WOOL = 5.0F;
 
 	public static final ServerEventHandler INSTANCE = new ServerEventHandler();
 
@@ -836,10 +837,36 @@ public class ServerEventHandler {
 			toolSpeed = getHoeSpeed(stack.getItem());
 		} else if (stack.getItem() instanceof ItemShears && (event.block == Blocks.vine || event.block == ModBlocks.GLOW_LICHEN.get())) {
 			toolSpeed = SHEARS_SPEED_ON_VINES;
+		} else if (stack.getItem() instanceof ItemShears && isWool(event.block)) {
+			toolSpeed = SHEARS_SPEED_ON_WOOL;
 		}
 		if (toolSpeed > 1.0F) {
 			int efficiency = EnchantmentHelper.getEfficiencyModifier(event.entityPlayer);
 			event.newSpeed *= toolSpeed + (efficiency > 0 ? efficiency * efficiency + 1 : 0);
+		}
+	}
+
+	private static boolean isWool(Block block) {
+		for (ModBlocks stairs : ModBlocks.WOOL_STAIRS) {
+			if (block == stairs.get()) {
+				return true;
+			}
+		}
+		return block == ModBlocks.WOOL_SLAB.get() || block == ModBlocks.WOOL_SLAB_2.get() || block == ModBlocks.DOUBLE_WOOL_SLAB.get() || block == ModBlocks.DOUBLE_WOOL_SLAB_2.get();
+	}
+
+	/**
+	 * Each level of mining fatigue leaves 30% of the speed instead of taking 20% of the full one away.
+	 */
+	@SubscribeEvent
+	public void onBreakSpeedWithFatigue(PlayerEvent.BreakSpeed event) {
+		PotionEffect fatigue = event.entityPlayer.getActivePotionEffect(Potion.digSlowdown);
+		if (!ConfigEnchantsPotions.modernMiningFatigue || fatigue == null) {
+			return;
+		}
+		float vanillaScale = 1 - (fatigue.getAmplifier() + 1) * 0.2F;
+		if (vanillaScale > 0.01F) {
+			event.newSpeed *= (float) Math.pow(0.3D, fatigue.getAmplifier() + 1) / vanillaScale;
 		}
 	}
 

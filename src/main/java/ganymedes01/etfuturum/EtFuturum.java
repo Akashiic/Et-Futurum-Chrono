@@ -721,6 +721,10 @@ public class EtFuturum {
 			}
 		}
 
+		if (ConfigFunctions.enableHoeMining) {
+			HoeRegistry.addToHoeArray(Blocks.sponge);
+		}
+
 		//Block registry iterator
 		for (Block block : (Iterable<Block>) Block.blockRegistry) {
 			if (ConfigFunctions.enableHoeMining) {

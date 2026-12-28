@@ -5,6 +5,7 @@ import ganymedes01.etfuturum.client.sound.ModSounds;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.world.World;
+import net.minecraftforge.common.ForgeHooks;
 
 public class BlockPackedMud extends BaseSubtypesBlock {
 
@@ -15,6 +16,16 @@ public class BlockPackedMud extends BaseSubtypesBlock {
 		setHarvestLevel("pickaxe", 0);
 		setCreativeTab(EtFuturum.creativeTabBlocks);
 		setBlockSound(ModSounds.soundPackedMud);
+	}
+
+	/**
+	 * The hand is not slowed down because of the material. Only the bricks need a tool.
+	 */
+	@Override
+	public float getPlayerRelativeBlockHardness(EntityPlayer player, World world, int x, int y, int z) {
+		float speed = super.getPlayerRelativeBlockHardness(player, world, x, y, z);
+		int meta = world.getBlockMetadata(x, y, z);
+		return meta == 0 && !ForgeHooks.canHarvestBlock(this, player, meta) ? speed * 100 / 30 : speed;
 	}
 
 	@Override

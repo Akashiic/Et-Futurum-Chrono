@@ -1,6 +1,6 @@
 # Block properties of Minecraft 26.4.1 that a block does not get from its class. Made by comparing the values of both games for every block.
 # hardness and resistance: with "old>new" the value is only changed if it is still the old one. resistance is the final value, as in the newest version.
-# tool: the preferred tool and the level it needs. hand: drops without a tool. notool: no tool is faster. friction: the slipperiness.
+# tool: the preferred tool and the level it needs. hand: drops without a tool. notool: no tool is faster. nosword: swords are not faster. friction: the slipperiness.
 etfuturum:amethyst_block resistance=1.5
 etfuturum:amethyst_cluster_1 resistance=1.5
 etfuturum:amethyst_cluster_2 resistance=1.5
@@ -40,7 +40,7 @@ etfuturum:cobbled_deepslate_stairs resistance=6
 etfuturum:composter resistance=0.6
 etfuturum:concrete resistance=1.8
 etfuturum:concrete_powder resistance=0.5
-etfuturum:conduit tool=pickaxe:0
+etfuturum:conduit tool=pickaxe:0 nosword=true
 etfuturum:copper_block resistance=6
 etfuturum:copper_bulb resistance=6
 etfuturum:copper_door resistance=6 hand=true
@@ -159,6 +159,7 @@ etfuturum:sculk hardness=0.2 resistance=0.2
 etfuturum:sculk_catalyst resistance=3
 etfuturum:seagrass resistance=100
 etfuturum:shelf_mushroom hardness=0 resistance=0
+etfuturum:shroomlight nosword=true
 etfuturum:shulker_box hardness=2 resistance=2 hand=true
 etfuturum:slime friction=0.8
 etfuturum:smithing_table resistance=2.5
@@ -217,7 +218,6 @@ minecraft:light_weighted_pressure_plate hand=true
 minecraft:monster_egg tool=pickaxe:0
 minecraft:piston hardness=0.5>1.5 resistance=0.5>1.5 tool=pickaxe:0
 minecraft:piston_head hardness=0.5>1.5 resistance=0.5>1.5 tool=pickaxe:0
-minecraft:snow hardness=0.2>0.1 resistance=0.2>0.1
 minecraft:sticky_piston hardness=0.5>1.5 resistance=0.5>1.5 tool=pickaxe:0
 minecraft:stone_button tool=pickaxe:0
 minecraft:stone_pressure_plate hand=true
