@@ -57,7 +57,7 @@ The first pull request was merged on December 23, 2026. Five days and 51 merged 
 | 🎵 Sounds | ✅ | Modern sounds, music for each biome and subtitles |
 | 🗡️ Items and combat | ✅ | Spears, maces, tridents, shields, attack cooldown, enchantments, potions |
 | 🏊 Movement | ✅ | Swimming, crawling, lower sneaking |
-| 🏘️ Villagers, raids and the dragon | ✅ | Jobs and trades, raids, the phases of the dragon fight |
+| 🏘️ Villagers, raids and the dragon | ✅ | Jobs and trades, the daily routine of villagers, raids, the phases of the dragon fight |
 | 🔥 Nether | ✅ | Terrain, biomes, structures, piglins, fog, portals ([with VitaGenesis](#-the-family)) |
 | 🌍 Overworld | ✅ | Relief, caves, biomes, oceans, structures ([with VitaGenesis](#-the-family)) |
 | 🖥️ Screens and recipe book | ✅ | Menus, inventory, creative tabs, advancements, options and the recipe book |
@@ -124,7 +124,7 @@ From the axolotl to the Warden, with their own behavior, sounds and animations.
 - 🔨 **Workstations:** smithing table with templates, loom, stonecutter and cartography table.
 - 🧭 **Tools:** bundles, spyglass, recovery compass, copper gear and horse armor.
 - 📜 **Commands and rules:** modern selectors, game rules and commands, two-sided signs with glowing text, leads that tie boats and mobs together.
-- 🏘️ **World life:** villagers that work and trade by profession, raids and the full dragon fight.
+- 🏘️ **World life:** villagers that work, farm, meet at the bell, sleep in beds and hide from danger, raids and the full dragon fight.
 
 ## 🎮 Screens and off hand
 
@@ -180,7 +180,7 @@ Five biomes with their own fog, sounds and mobs, bastions and fortresses, and pi
 ## 🔭 Coming next
 
 - 🌌 **The End**, icebergs and the new desert temples and wells.
-- 🧩 **Small gaps:** structure maps, commands such as `/worldborder` and `/bossbar`, villagers that farm, sleep and hide,
+- 🧩 **Small gaps:** structure maps, commands such as `/worldborder` and `/bossbar`,
   and recipes with a type of their own from other mods in the recipe book.
 
 ## 👪 The family

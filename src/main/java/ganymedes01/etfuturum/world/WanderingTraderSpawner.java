@@ -3,9 +3,11 @@ package ganymedes01.etfuturum.world;
 import cpw.mods.fml.common.eventhandler.Event;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
+import ganymedes01.etfuturum.configuration.configs.ConfigMechanics;
 import ganymedes01.etfuturum.core.utils.helpers.BlockPos;
 import ganymedes01.etfuturum.entities.EntityTraderLlama;
 import ganymedes01.etfuturum.entities.EntityWanderingTrader;
+import ganymedes01.etfuturum.entities.villager.VillagePlaces;
 import ganymedes01.etfuturum.gamerule.DoTraderSpawning;
 import net.minecraft.block.Block;
 import net.minecraft.entity.EntityLiving;
@@ -17,6 +19,8 @@ import net.minecraft.world.World;
 import net.minecraftforge.common.util.FakePlayer;
 import net.minecraftforge.event.ForgeEventFactory;
 import net.minecraftforge.event.world.WorldEvent;
+
+import java.util.List;
 
 /**
  * Once a day there is a chance that a wandering trader comes to a player. It grows until one came.
@@ -101,7 +105,10 @@ public class WanderingTraderSpawner {
 		}
 		BlockPos center = new BlockPos(MathHelper.floor_double(player.posX), MathHelper.floor_double(player.boundingBox.minY), MathHelper.floor_double(player.posZ));
 		Village village = world.villageCollectionObj.findNearestVillage(center.getX(), center.getY(), center.getZ(), DISTANCE);
-		if (village != null) {
+		ChunkCoordinates bell = findBell(world, center);
+		if (bell != null) {
+			center = new BlockPos(bell.posX, bell.posY, bell.posZ);
+		} else if (village != null) {
 			ChunkCoordinates villageCenter = village.getCenter();
 			center = new BlockPos(villageCenter.posX, villageCenter.posY, villageCenter.posZ);
 		}
@@ -124,6 +131,14 @@ public class WanderingTraderSpawner {
 		trader.setWanderTarget(center);
 		trader.setHomeArea(center.getX(), center.getY(), center.getZ(), HOME_RADIUS);
 		return trader;
+	}
+
+	private static ChunkCoordinates findBell(World world, BlockPos center) {
+		if (!ConfigMechanics.enableVillagerRoutine) {
+			return null;
+		}
+		List<ChunkCoordinates> bells = VillagePlaces.get(world).find(world, VillagePlaces.Kind.MEETING, center.getX(), center.getY(), center.getZ(), DISTANCE);
+		return bells.isEmpty() ? null : bells.get(0);
 	}
 
 	private static boolean spawnAt(World world, EntityLiving mob, BlockPos place) {

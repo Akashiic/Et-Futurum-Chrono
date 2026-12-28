@@ -19,6 +19,7 @@ public class ConfigMechanics extends ConfigBase {
 	public static boolean enableModernWeaponDamage;
 	public static AttackIndicatorPosition attackIndicator = AttackIndicatorPosition.CROSSHAIR;
 	public static boolean enableVillagerJobs;
+	public static boolean enableVillagerRoutine;
 	public static boolean enableDragonPhases;
 	public static boolean enableDragonFight;
 	public static boolean showCreditsOnce;
@@ -81,6 +82,7 @@ public class ConfigMechanics extends ConfigBase {
 		enableModernWeaponDamage = getBoolean("enableModernWeaponDamage", catCombat, true, "The swords, axes, pickaxes and shovels of the game and of this mod do the damage of newer versions, for example 6 instead of 7 for an iron sword and 9 instead of 6 for an iron axe. Those of other mods are not changed. The server decides about it.");
 		attackIndicator = AttackIndicatorPosition.byName(getAttackIndicator().getString());
 		enableVillagerJobs = getBoolean("enableVillagerJobs", catVillagers, true, "Villagers have the 13 jobs, 5 levels, trades and prices of newer versions, take a job from a block like a lectern, work there to restock, and remember what players did. Trades that villagers already have are kept, and so are the villagers with professions from other mods.");
+		enableVillagerRoutine = getBoolean("enableVillagerRoutine", catVillagers, true, "Villagers live like in newer versions: they work, meet at a bell and sleep in beds, farmers harvest, plant and share food, they have children if they have enough food and a free bed, and they hide when a bell rings or during a raid. A village is where they use beds, bells and blocks to work at, instead of where doors are, also for iron golems, cats, wandering traders and sieges. Needs enableVillagerJobs.") && enableVillagerJobs;
 		enableDragonPhases = getBoolean("enableDragonPhases", catDragon, true, "The Ender dragon circles around the middle of the End, shoots fireballs at players (if enableDragonFireball in entities.cfg is on), lands there to breathe, takes off and flies back there to die, like in newer versions. The exit portal is there from the start, but inactive. Only in the End, and only for dragons that aren't from other mods.");
 		enableDragonFight = getBoolean("enableDragonFight", catDragon, true, "The End remembers the fight against the Ender dragon, like in newer versions. Its podium is in the middle, where it also becomes the way home, only the first dragon leaves an egg and 12000 experience (others 500), and each one opens the next of 20 gateways if there are any. Four End crystals on the podium summon it again in 30 seconds, while the 10 pillars are built again with new crystals. Destroying one of the four stops that. Worlds where the fight has already started or ended go on from there. Needs enableDragonPhases, and for the summoning enableDragonRespawn in entities.cfg.") && enableDragonPhases;
 		showCreditsOnce = getBoolean("showCreditsOnce", catDragon, true, "Players only see the credits the first time they leave the End. Afterwards they go home at once.");

@@ -41,13 +41,13 @@ public class EntityAIFindWork extends EntityAIBase {
 		if (data == null || !data.needsWorkSite() || villager.isTrading()) {
 			return false;
 		}
-		site = WorkSites.get(villager.worldObj).findFree(villager, data::canWorkAs);
+		site = VillagePlaces.get(villager.worldObj).findFreeWork(villager, data::canWorkAs);
 		if (site == null) {
 			return false;
 		}
 		if (hasArrived()) {
 			//There is no path if it already stands there
-			WorkSites.get(villager.worldObj).claim(site, villager);
+			VillagePlaces.get(villager.worldObj).claim(VillagePlaces.Kind.WORK, site, villager);
 			startWork();
 			return false;
 		}
@@ -69,7 +69,7 @@ public class EntityAIFindWork extends EntityAIBase {
 	@Override
 	public void startExecuting() {
 		time = 0;
-		WorkSites.get(villager.worldObj).claim(site, villager);
+		VillagePlaces.get(villager.worldObj).claim(VillagePlaces.Kind.WORK, site, villager);
 		villager.getNavigator().setPath(path, SPEED);
 	}
 
@@ -102,7 +102,7 @@ public class EntityAIFindWork extends EntityAIBase {
 	@Override
 	public void resetTask() {
 		if (site != null) {
-			WorkSites.get(villager.worldObj).release(site, villager);
+			VillagePlaces.get(villager.worldObj).release(site, villager);
 			site = null;
 		}
 		path = null;

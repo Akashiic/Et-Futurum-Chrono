@@ -3,7 +3,9 @@ package ganymedes01.etfuturum.world;
 import cpw.mods.fml.common.eventhandler.Event;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
+import ganymedes01.etfuturum.configuration.configs.ConfigMechanics;
 import ganymedes01.etfuturum.entities.EntityCat;
+import ganymedes01.etfuturum.entities.villager.VillagePlaces;
 import net.minecraft.block.Block;
 import net.minecraft.entity.EnumCreatureType;
 import net.minecraft.entity.monster.EntityWitch;
@@ -74,6 +76,10 @@ public class CatSpawner {
 		int y = findGround(world, x, MathHelper.floor_double(player.boundingBox.minY), z);
 		if (y <= 0) {
 			return null;
+		}
+		if (ConfigMechanics.enableVillagerRoutine && VillagePlaces.get(world).isVillage(x, y, z)) {
+			int homes = VillagePlaces.get(world).getUsed(VillagePlaces.Kind.HOME, x, y, z, VILLAGE_RADIUS).size();
+			return homes >= MIN_HOUSES && countCats(world, x, y, z, VILLAGE_RADIUS) < MAX_CATS ? spawnAt(world, x, y, z) : null;
 		}
 		Village village = world.villageCollectionObj.findNearestVillage(x, y, z, VILLAGE_DISTANCE);
 		if (village != null) {

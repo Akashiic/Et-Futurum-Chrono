@@ -14,6 +14,7 @@ import net.minecraft.village.MerchantRecipeList;
 import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
@@ -21,6 +22,13 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(EntityVillager.class)
 public abstract class MixinEntityVillager extends EntityAgeable implements VillagerAccess {
+
+	/** The entity tells clients about it. The one before is for glowing, and only players fly with elytra. */
+	@Unique
+	private static final int SLEEPING_FLAG = 7;
+
+	@Unique
+	private boolean etfuturum$isLying;
 
 	@Shadow
 	private EntityPlayer buyingPlayer;
@@ -92,11 +100,70 @@ public abstract class MixinEntityVillager extends EntityAgeable implements Villa
 		}
 	}
 
-	@Inject(method = "interact", at = @At("HEAD"))
-	private void refuseAsBaby(EntityPlayer player, CallbackInfoReturnable<Boolean> cir) {
+	@Inject(method = "interact", at = @At("HEAD"), cancellable = true)
+	private void refuse(EntityPlayer player, CallbackInfoReturnable<Boolean> cir) {
+		if (etfuturum$isSleeping()) {
+			cir.setReturnValue(false);
+			return;
+		}
 		VillagerData data = isChild() && !worldObj.isRemote && player.getCurrentEquippedItem() == null ? VillagerData.get(this) : null;
 		if (data != null) {
 			data.refuse();
+		}
+	}
+
+	@Override
+	public boolean etfuturum$isSleeping() {
+		return getFlag(SLEEPING_FLAG);
+	}
+
+	@Override
+	public void etfuturum$setSleeping(boolean isSleeping) {
+		setFlag(SLEEPING_FLAG, isSleeping);
+		etfuturum$updateSize();
+	}
+
+	@Unique
+	private void etfuturum$updateSize() {
+		if (etfuturum$isSleeping() != etfuturum$isLying) {
+			etfuturum$isLying = !etfuturum$isLying;
+			//Otherwise it would be stuck in the wall behind the bed
+			setSize(etfuturum$isLying ? 0.2F : 0.6F, etfuturum$isLying ? 0.2F : 1.8F);
+			setScaleForAge(isChild());
+		}
+	}
+
+	@Override
+	public void onLivingUpdate() {
+		etfuturum$updateSize();
+		super.onLivingUpdate();
+		if (etfuturum$isLying) {
+			rotationPitch = 0;
+			rotationYawHead = renderYawOffset;
+		}
+	}
+
+	@Override
+	public boolean isPlayerSleeping() {
+		return etfuturum$isSleeping();
+	}
+
+	@Override
+	public boolean canBePushed() {
+		return !etfuturum$isSleeping() && super.canBePushed();
+	}
+
+	@Override
+	protected void collideWithNearbyEntities() {
+		if (!etfuturum$isSleeping()) {
+			super.collideWithNearbyEntities();
+		}
+	}
+
+	@Override
+	public void playLivingSound() {
+		if (!etfuturum$isSleeping()) {
+			super.playLivingSound();
 		}
 	}
 }
