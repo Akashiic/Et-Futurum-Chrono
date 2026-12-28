@@ -61,6 +61,12 @@ public abstract class MixinEntity implements IStuckEntity {
 		etfuturum$currentHorizontalSpeed = etfuturum$horizontalSpeed;
 		etfuturum$currentVerticalSpeed = etfuturum$verticalSpeed;
 		etfuturum$horizontalSpeed = 0;
+		if (etfuturum$isSlowed()) {
+			//Before servers with Bukkit let the blocks change its motion
+			motionX = 0;
+			motionY = 0;
+			motionZ = 0;
+		}
 		return etfuturum$isSlowed() ? x * etfuturum$currentHorizontalSpeed : x;
 	}
 
@@ -72,15 +78,6 @@ public abstract class MixinEntity implements IStuckEntity {
 	@ModifyVariable(method = "moveEntity", at = @At("HEAD"), argsOnly = true, ordinal = 2)
 	private double etfuturum$slowZ(double z) {
 		return etfuturum$isSlowed() ? z * etfuturum$currentHorizontalSpeed : z;
-	}
-
-	@Inject(method = "moveEntity", at = @At(value = "FIELD", target = "Lnet/minecraft/entity/Entity;isInWeb:Z", ordinal = 0))
-	private void etfuturum$stop(double x, double y, double z, CallbackInfo ci) {
-		if (etfuturum$currentHorizontalSpeed != 0) {
-			motionX = 0;
-			motionY = 0;
-			motionZ = 0;
-		}
 	}
 
 	/** The lava hurts enough, being on fire doesn't add to it. */
