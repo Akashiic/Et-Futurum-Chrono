@@ -278,7 +278,7 @@ public class ConfigFunctions extends ConfigBase {
 
 		//changes
 		enableExtraBurnableBlocks = getBoolean("enableExtraBurnableBlocks", catChanges, true, "Fences, gates and dead bushes burn");
-		enableModernBlockProperties = getBoolean("enableModernBlockProperties", catChanges, true, "Vanilla blocks whose hardness, blast resistance or preferred tool has changed since 1.7.10, such as pistons, buttons and pressure plates, get the new values. Values that another mod has changed are kept. Entities also suffocate in ice, glowstone, slime blocks, pistons, TNT and similar blocks.");
+		enableModernBlockProperties = getBoolean("enableModernBlockProperties", catChanges, true, "Vanilla blocks whose hardness, blast resistance or preferred tool has changed since 1.7.10, such as pistons, buttons and pressure plates, get the new values, and lapis lazuli ore drops up to 9. Values that another mod has changed are kept. Entities also suffocate in ice, glowstone, slime blocks, pistons, TNT and similar blocks.");
 		enableShiftClickIntoCraftingTable = getBoolean("enableShiftClickIntoCraftingTable", catChanges, true, "Shift-clicking an item of the inventory in the screen of the crafting table puts it in the grid, like in newer versions.");
 		enableModernMapColors = getBoolean("enableModernMapColors", catChanges, true, "Maps show blocks with the colors of newer versions, which have 26 more colors, find the highest block like them, and are drawn faster.");
 		enableModernBlockShapes = getBoolean("enableModernBlockShapes", catChanges, true, "Anvils, hoppers, beds, cauldrons, plants, redstone, torches and other blocks have the outline, the clickable area and the collision box of the newest version, and plants are moved away from the center of their block the same way. Has to be the same on the server and the clients.");
@@ -316,7 +316,7 @@ public class ConfigFunctions extends ConfigBase {
 		enableSticksFromDeadBushes = getBoolean("enableBushSticks", catChanges, true, "Dead Bushes drop sticks");
 		enableSkullDrop = getBoolean("enableSkullDrop", catChanges, true, "Skulls drop from charged creeper kills");
 		enableUpdatedFoodValues = getBoolean("enableUpdatedFood", catChanges, true, "Use updated food values");
-		enableModernPlantDrops = getBoolean("enableModernPlantDrops", catChanges, true, "Leaves sometimes drop sticks and tall grass drops seeds, silk touch gets snow layers, and leaves and grass that are cut with shears only drop themselves.");
+		enableModernPlantDrops = getBoolean("enableModernPlantDrops", catChanges, true, "Leaves sometimes drop sticks and tall grass drops seeds, silk touch gets snow layers, wheat, carrots, potatoes and beetroots give one more seed and work with fortune, and leaves and grass that are cut with shears only drop themselves.");
 		enableShearableCobwebs = getBoolean("enableShearableCobwebs", catChanges, true, "");
 		enableStoneBrickRecipes = getBoolean("enableStoneBrickRecipes", catChanges, true, "Makes mossy, cracked and chiseled stone brick craftable");
 		enableFloatingTrapDoors = getBoolean("enableFloatingTrapDoors", catChanges, true, "");

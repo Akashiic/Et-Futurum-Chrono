@@ -299,6 +299,7 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 		}
 
 		if (ConfigFunctions.enableModernBlockProperties) {
+			mixins.add("blockuse.MixinBlockOre");
 			mixins.add("suffocation.MixinEntity");
 			if (side == MixinEnvironment.Side.CLIENT) {
 				mixins.add("suffocation.client.MixinEntityPlayerSP");
@@ -411,6 +412,10 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 
 		if (ConfigFunctions.modernExperienceLevels) {
 			mixins.add("experience.MixinEntityPlayer");
+		}
+
+		if (ConfigFunctions.enableModernPlantDrops) {
+			mixins.add("plants.MixinBlockCrops_Drops");
 		}
 
 		if (ConfigFunctions.enableModernPlants) {

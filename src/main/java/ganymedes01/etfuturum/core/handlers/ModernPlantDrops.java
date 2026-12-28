@@ -1,6 +1,7 @@
 package ganymedes01.etfuturum.core.handlers;
 
 import ganymedes01.etfuturum.blocks.BaseLeaves;
+import ganymedes01.etfuturum.core.utils.LootBonus;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockDoublePlant;
 import net.minecraft.enchantment.EnchantmentHelper;
@@ -23,6 +24,8 @@ final class ModernPlantDrops {
 	private static final int[] STICK_CHANCES = {50, 45, 40, 30, 10};
 	private static final int MAX_STICKS = 2;
 	private static final int SEED_CHANCE = 8;
+	private static final int SEEDS_PER_FORTUNE = 2;
+	private static final int FULL_LAYERS = 8;
 	private static final int TALL_GRASS = 2;
 	private static final int LARGE_FERN = 3;
 
@@ -38,6 +41,10 @@ final class ModernPlantDrops {
 				event.drops.clear(); //The shears have already dropped the block itself
 			} else if (leaves && !event.isSilkTouching && world.rand.nextInt(STICK_CHANCES[Math.max(0, Math.min(event.fortuneLevel, STICK_CHANCES.length - 1))]) == 0) {
 				event.drops.add(new ItemStack(Items.stick, 1 + world.rand.nextInt(MAX_STICKS)));
+			} else if (!leaves) {
+				for (ItemStack seed : event.drops) {
+					seed.stackSize = LootBonus.uniform(world.rand, seed.stackSize, event.fortuneLevel, SEEDS_PER_FORTUNE);
+				}
 			}
 		} else if (block == Blocks.double_plant) {
 			if (isGrass(event.blockMetadata) && !hasShears(event.harvester)) {
@@ -45,7 +52,8 @@ final class ModernPlantDrops {
 			}
 		} else if (block == Blocks.snow_layer && event.harvester != null && EnchantmentHelper.getSilkTouchModifier(event.harvester)) {
 			event.drops.clear();
-			event.drops.add(new ItemStack(Blocks.snow_layer, (event.blockMetadata & 7) + 1));
+			int layers = (event.blockMetadata & 7) + 1;
+			event.drops.add(layers == FULL_LAYERS ? new ItemStack(Blocks.snow) : new ItemStack(Blocks.snow_layer, layers));
 		}
 	}
 
