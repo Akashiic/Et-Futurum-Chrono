@@ -890,6 +890,7 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 
 		mixins.add("stats.MixinEntityItem");
 		mixins.add("stats.MixinStatisticsFile");
+		mixins.add("stats.MixinStatList");
 
 		if (ConfigMixins.fireproofItems) {
 			mixins.add("uninflammableitem.MixinEntityItem");
