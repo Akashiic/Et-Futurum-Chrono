@@ -12,7 +12,7 @@ import java.util.Random;
 public class BlockSoulTorch extends BlockTorch {
 
 	public BlockSoulTorch() {
-		this("soul_torch", 0.666F);
+		this("soul_torch", 0.7F);
 	}
 
 	protected BlockSoulTorch(String name, float lightLevel) {

@@ -1227,7 +1227,7 @@ public class ServerEventHandler {
 						}
 
 						//Lava cauldron filling and cauldron filling noises
-						if (heldStack != null && canUse(player, world, x, y, z) && oldBlock == Blocks.cauldron) {
+						if (!ConfigFunctions.enableModernCauldrons && heldStack != null && canUse(player, world, x, y, z) && oldBlock == Blocks.cauldron) {
 							Item item = heldStack.getItem();
 							if (ConfigBlocksItems.enableLavaCauldrons && item instanceof ItemBucket && ((ItemBucket) item).isFull == Blocks.flowing_lava && meta == 0) {
 								event.setResult(Result.DENY);

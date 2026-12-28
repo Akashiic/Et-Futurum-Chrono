@@ -30,7 +30,7 @@ public enum VillagerJob {
 	TOOLSMITH(3, ModBlocks.SMITHING_TABLE),
 	MASON(3, ModBlocks.STONECUTTER),
 	BUTCHER(4, ModBlocks.SMOKER, ModBlocks.LIT_SMOKER),
-	LEATHERWORKER(4, ModBlocks.LAVA_CAULDRON, ModBlocks.POTION_CAULDRON);
+	LEATHERWORKER(4, ModBlocks.LAVA_CAULDRON, ModBlocks.POWDER_SNOW_CAULDRON, ModBlocks.POTION_CAULDRON);
 
 	/** The professions from here on belong to other mods, which decide what those villagers do. */
 	public static final int PROFESSIONS = 5;

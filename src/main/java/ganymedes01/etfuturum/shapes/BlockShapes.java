@@ -483,23 +483,8 @@ public final class BlockShapes {
 	}
 
 	private static float[][] getWireBoxes(IBlockAccess world, int x, int y, int z) {
-		boolean canClimb = !world.getBlock(x, y + 1, z).isNormalCube();
-		boolean[] connected = new boolean[4];
-		boolean[] climbs = new boolean[4];
-		int connections = 0;
-		for (int facing = 0; facing < 4; facing++) {
-			ForgeDirection direction = HorizontalFacing.getDirection(facing);
-			int sideX = x + direction.offsetX;
-			int sideZ = z + direction.offsetZ;
-			boolean solid = world.getBlock(sideX, y, sideZ).isNormalCube();
-			climbs[facing] = solid && canClimb && BlockRedstoneWire.isPowerProviderOrWire(world, sideX, y + 1, sideZ, -1);
-			//The last number is the direction in the way repeaters have it, clockwise from south, seen from the neighbour
-			connected[facing] = climbs[facing] || BlockRedstoneWire.isPowerProviderOrWire(world, sideX, y, sideZ, facing + 2 & 3)
-					|| !solid && BlockRedstoneWire.isPowerProviderOrWire(world, sideX, y - 1, sideZ, -1);
-			if (connected[facing]) {
-				connections++;
-			}
-		}
+		int sides = WireConnections.get(world, x, y, z);
+		int connections = Integer.bitCount(sides & 15);
 		if (connections == 0) {
 			return CROSS_WIRE;
 		}
@@ -507,10 +492,10 @@ public final class BlockShapes {
 		boxes.add(box(3, 0, 3, 13, 1, 13));
 		for (int facing = 0; facing < 4; facing++) {
 			//A line that ends here goes on to the other side of the block
-			if (connected[facing] || connections == 1 && connected[facing + 2 & 3]) {
+			if ((sides & 1 << facing) != 0 || connections == 1 && (sides & 1 << (facing + 2 & 3)) != 0) {
 				boxes.add(WIRE_SIDE[facing][0]);
 			}
-			if (climbs[facing]) {
+			if ((sides & 1 << facing + 4) != 0) {
 				boxes.add(WIRE_UP[facing][0]);
 			}
 		}
