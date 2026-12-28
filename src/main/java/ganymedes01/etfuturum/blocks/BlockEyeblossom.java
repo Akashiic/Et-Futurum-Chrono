@@ -11,6 +11,7 @@ import ganymedes01.etfuturum.lib.Reference;
 import ganymedes01.etfuturum.lib.RenderIDs;
 import ganymedes01.etfuturum.vibration.VibrationEvent;
 import ganymedes01.etfuturum.vibration.VibrationManager;
+import ganymedes01.etfuturum.shapes.PlantOffset;
 import net.minecraft.block.Block;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.entity.Entity;
@@ -124,6 +125,11 @@ public class BlockEyeblossom extends BaseFlower implements IQuadModelBlock {
 	@Override
 	public int getRenderType() {
 		return open ? RenderIDs.QUAD_MODEL_2D_ITEM : super.getRenderType();
+	}
+
+	@Override
+	public PlantOffset getModelOffset() {
+		return PlantOffset.HORIZONTAL;
 	}
 
 	@Override

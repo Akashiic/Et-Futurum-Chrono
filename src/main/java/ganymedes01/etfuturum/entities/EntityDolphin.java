@@ -4,6 +4,7 @@ import ganymedes01.etfuturum.core.utils.Utils;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import ganymedes01.etfuturum.client.particle.CustomParticles;
+import ganymedes01.etfuturum.command.CommandLocate;
 import ganymedes01.etfuturum.entities.ai.AquaticMovement;
 import ganymedes01.etfuturum.entities.ai.AquaticPathNavigator;
 import ganymedes01.etfuturum.entities.ai.EntityAIMeleeAttack;
@@ -14,6 +15,7 @@ import ganymedes01.etfuturum.entities.ai.SwimmingLookHelper;
 import ganymedes01.etfuturum.entities.ai.SwimmingMoveHelper;
 import ganymedes01.etfuturum.lib.Reference;
 import ganymedes01.etfuturum.potion.ModPotions;
+import ganymedes01.etfuturum.world.map.ExplorationMaps;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.enchantment.EnchantmentHelper;
@@ -45,9 +47,6 @@ import net.minecraftforge.common.BiomeDictionary.Type;
 
 import java.util.List;
 
-/**
- * Dolphins would lead players to shipwrecks and ocean ruins after they were fed, but there are none in 1.7.10.
- */
 public class EntityDolphin extends EntityAgeable implements IAnimals {
 
 	private static final DamageSource DRY_OUT = new DamageSource("dryout").setDamageBypassesArmor();
@@ -70,6 +69,7 @@ public class EntityDolphin extends EntityAgeable implements IAnimals {
 	private int moistness = FULL_MOISTNESS;
 	private boolean dropsCooked;
 	private boolean fetchingItem;
+	private boolean gotFish;
 
 	public EntityDolphin(World world) {
 		super(world);
@@ -78,6 +78,7 @@ public class EntityDolphin extends EntityAgeable implements IAnimals {
 		lookHelper = new SwimmingLookHelper(this, 10);
 		navigator = new AquaticPathNavigator(this, world, AquaticPathNavigator.Movement.SWIM);
 		tasks.addTask(0, new BreatheTask());
+		tasks.addTask(1, new SwimToStructureTask());
 		tasks.addTask(2, new SwimWithPlayerTask());
 		tasks.addTask(4, new EntityAISwim(this, 1) {
 			@Override
@@ -125,12 +126,14 @@ public class EntityDolphin extends EntityAgeable implements IAnimals {
 	public void writeEntityToNBT(NBTTagCompound nbt) {
 		super.writeEntityToNBT(nbt);
 		nbt.setInteger("Moistness", moistness);
+		nbt.setBoolean("GotFish", gotFish);
 	}
 
 	@Override
 	public void readEntityFromNBT(NBTTagCompound nbt) {
 		super.readEntityFromNBT(nbt);
 		moistness = nbt.hasKey("Moistness") ? nbt.getInteger("Moistness") : FULL_MOISTNESS;
+		gotFish = nbt.getBoolean("GotFish");
 	}
 
 	@Override
@@ -177,7 +180,7 @@ public class EntityDolphin extends EntityAgeable implements IAnimals {
 
 	@Override
 	public float getEyeHeight() {
-		return height * 0.5F;
+		return isChild() ? 0.09375F : height * 0.5F;
 	}
 
 	@Override
@@ -348,8 +351,10 @@ public class EntityDolphin extends EntityAgeable implements IAnimals {
 			playSound(getSound("eat"), 1, 1);
 			if (isChild()) {
 				addGrowth(-getGrowingAge() / 20 / 10);
+				Utils.spawnHappyParticles(this, 7, 0.2D, 0.01D);
+			} else {
+				gotFish = true;
 			}
-			Utils.spawnHappyParticles(this, 7, 0.2D, 0.01D);
 			if (!player.capabilities.isCreativeMode && --stack.stackSize <= 0) {
 				player.inventory.setInventorySlotContents(player.inventory.currentItem, null);
 			}
@@ -529,6 +534,117 @@ public class EntityDolphin extends EntityAgeable implements IAnimals {
 		private boolean givesAir(int x, int y, int z) {
 			Block block = worldObj.getBlock(x, y, z);
 			return !block.getMaterial().isLiquid() && block.getBlocksMovement(worldObj, x, y, z);
+		}
+	}
+
+	/**
+	 * Leads players to a shipwreck or to ruins in the ocean after it was fed.
+	 */
+	private class SwimToStructureTask extends EntityAIBase {
+
+		private static final int MIN_AIR = 100;
+		/** In cells of the grid of the structures. */
+		private static final int SEARCH_RADIUS = 50;
+		private static final int ARRIVED = 4;
+		private static final int NEXT_POSITION = 12;
+		private static final int PARTICLE_CHANCE = 40;
+		private static final int INTERVAL = 2;
+		private static final double SPEED = 1.3D;
+
+		private int[] structure;
+		private Vec3 position;
+		private boolean stuck;
+
+		private SwimToStructureTask() {
+			setMutexBits(3);
+		}
+
+		private int[] findStructure() {
+			int x = MathHelper.floor_double(posX);
+			int y = MathHelper.floor_double(boundingBox.minY);
+			int z = MathHelper.floor_double(posZ);
+			int[] nearest = CommandLocate.findNearest("shipwreck", worldObj, x, z);
+			for (String name : new String[]{"shipwreck", "shipwreck_beached", "ocean_ruin_cold", "ocean_ruin_warm"}) {
+				int[] found = ExplorationMaps.findStructure(worldObj, name, x, y, z, SEARCH_RADIUS, false);
+				if (found != null && (nearest == null || getDistanceSq(found[0], posY, found[1]) < getDistanceSq(nearest[0], posY, nearest[1]))) {
+					nearest = found;
+				}
+			}
+			return nearest;
+		}
+
+		private boolean hasArrived() {
+			return getDistanceSq(structure[0] + 0.5D, posY, structure[1] + 0.5D) < ARRIVED * ARRIVED;
+		}
+
+		@Override
+		public boolean shouldExecute() {
+			return gotFish && getAir() >= MIN_AIR;
+		}
+
+		@Override
+		public boolean continueExecuting() {
+			return structure != null && !stuck && getAir() >= MIN_AIR && !hasArrived();
+		}
+
+		@Override
+		public boolean isInterruptible() {
+			return false;
+		}
+
+		@Override
+		public void startExecuting() {
+			stuck = false;
+			position = null;
+			getNavigator().clearPathEntity();
+			int[] found = findStructure();
+			if (found == null) {
+				stuck = true;
+			} else {
+				structure = found;
+				Utils.spawnHappyParticles(EntityDolphin.this, 7, 0.2D, 0.01D);
+			}
+		}
+
+		@Override
+		public void resetTask() {
+			if (structure == null || stuck || hasArrived()) {
+				gotFish = false;
+			}
+		}
+
+		@Override
+		public void updateTask() {
+			if (ticksExisted % INTERVAL != 0) {
+				return;
+			}
+			boolean isNear = position != null && getDistanceSq(position.xCoord, position.yCoord, position.zCoord) < NEXT_POSITION * NEXT_POSITION;
+			if (structure == null || !isNear && !getNavigator().noPath()) {
+				return;
+			}
+			position = findPosition();
+			if (position == null) {
+				stuck = true;
+				return;
+			}
+			getLookHelper().setLookPosition(position.xCoord, position.yCoord, position.zCoord, 21, 1);
+			getNavigator().tryMoveToXYZ(position.xCoord, position.yCoord, position.zCoord, SPEED);
+			if (rand.nextInt(PARTICLE_CHANCE) == 0) {
+				Utils.spawnHappyParticles(EntityDolphin.this, 7, 0.2D, 0.01D);
+			}
+		}
+
+		private Vec3 findPosition() {
+			Vec3 towards = Vec3.createVectorHelper(structure[0] + 0.5D, posY, structure[1] + 0.5D);
+			Vec3 found = findPosition(16, 1, towards, Math.PI / 8);
+			if (found == null) {
+				found = findPosition(8, 4, towards, Math.PI / 2);
+			}
+			return found == null ? findPosition(8, 5, towards, Math.PI / 2) : found;
+		}
+
+		private Vec3 findPosition(int range, int height, Vec3 towards, double maxAngle) {
+			return AquaticMovement.findTarget(EntityDolphin.this, range, height, towards, maxAngle, place -> AquaticMovement.isWater(worldObj, place));
 		}
 	}
 

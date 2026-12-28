@@ -4,6 +4,7 @@ import ganymedes01.etfuturum.EtFuturum;
 import ganymedes01.etfuturum.client.sound.ModSounds;
 import ganymedes01.etfuturum.core.utils.Utils;
 import ganymedes01.etfuturum.lib.RenderIDs;
+import ganymedes01.etfuturum.shapes.BlockSupport;
 
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockFence;
@@ -35,6 +36,11 @@ public class BlockLantern extends Block {
 	}
 
 	@Override
+	public int getMobilityFlag() {
+		return 1;
+	}
+
+	@Override
 	public void setBlockBoundsBasedOnState(IBlockAccess worldIn, int x, int y, int z) {
 		float r = 0.0625F;
 		float f = 0.375F;
@@ -58,7 +64,7 @@ public class BlockLantern extends Block {
 	private boolean canPlaceAbove(World world, int x, int y, int z) {
 		Block above = world.getBlock(x, y + 1, z);
 		int aboveMeta = world.getBlockMetadata(x, y + 1, z);
-		return world.isSideSolid(x, y + 1, z, ForgeDirection.DOWN) || (above instanceof BlockChain && aboveMeta == 0)
+		return BlockSupport.canHangFrom(world, x, y + 1, z) || (above instanceof BlockChain && aboveMeta == 0)
 				|| above instanceof BlockFence || above instanceof BlockWall || (above instanceof BlockSlab && aboveMeta < 8) || (above instanceof BlockStairs && aboveMeta < 4);
 	}
 

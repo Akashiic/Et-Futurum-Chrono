@@ -15,7 +15,7 @@ public class AquaticPathNavigator extends ExtendedPathNavigator {
 	private static final double STUCK_DISTANCE = 1.5D;
 	private static final int MAX_SKIPPED_POINTS = 5;
 
-	private final PathFinder pathFinder;
+	private final AquaticPathFinder pathFinder;
 	private final boolean canFly;
 	private Vec3 lastPosition;
 	private int lastCheck;
@@ -23,7 +23,14 @@ public class AquaticPathNavigator extends ExtendedPathNavigator {
 	public AquaticPathNavigator(EntityLiving entity, World world, Movement movement) {
 		super(entity, world);
 		pathFinder = new AquaticPathFinder(world, movement);
-		canFly = movement == Movement.FLY;
+		canFly = movement == Movement.FLY || movement == Movement.FLY_DRY;
+	}
+
+	/**
+	 * @param points How many blocks it looks at until it takes the best path so far
+	 */
+	public void setMaxPathPoints(int points) {
+		pathFinder.setMaxVisitedPoints(points);
 	}
 
 	@Override
@@ -117,11 +124,12 @@ public class AquaticPathNavigator extends ExtendedPathNavigator {
 	}
 
 	/**
-	 * How a mob moves outside of water. All of them can swim.
+	 * How a mob moves outside of water. All of them can swim, except for the last one.
 	 */
 	public enum Movement {
 		SWIM,
 		WALK,
-		FLY
+		FLY,
+		FLY_DRY
 	}
 }

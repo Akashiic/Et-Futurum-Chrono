@@ -7,6 +7,7 @@ import ganymedes01.etfuturum.configuration.configs.ConfigBlocksItems;
 import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
 import ganymedes01.etfuturum.configuration.configs.ConfigModCompat;
 import ganymedes01.etfuturum.core.utils.Utils;
+import ganymedes01.etfuturum.entities.EntityShulker;
 import ganymedes01.etfuturum.inventory.ContainerChestGeneric;
 import ganymedes01.etfuturum.lib.Reference;
 import net.minecraft.block.Block;
@@ -36,7 +37,8 @@ public class TileEntityShulkerBox extends TileEntity implements IInventory {
 	protected boolean brokenInCreative = false;
 	public boolean destroyed = false;
 	public byte color = 0;
-	public byte facing = 0;
+	/** Up, like a shulker box that a command or a structure places. */
+	public byte facing = 1;
 	public ShulkerBoxType type;
 
 	private boolean firstTick = true;
@@ -424,7 +426,9 @@ public class TileEntityShulkerBox extends TileEntity implements IInventory {
 				for (Entity value : list) {
 					Entity entity = value;
 
-					if (entity.canBePushed()) {
+					if (entity instanceof EntityShulker shulker) {
+						shulker.teleport();
+					} else if (entity.canBePushed()) {
 						double d0 = 0.0D;
 						double d1 = 0.0D;
 						double d2 = 0.0D;

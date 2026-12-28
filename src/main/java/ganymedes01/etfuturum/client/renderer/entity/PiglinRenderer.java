@@ -26,6 +26,7 @@ public class PiglinRenderer extends RenderBiped {
 	private final ModelPiglin[] skins = {ModelPiglin.createSkin(false), ModelPiglin.createSkin(true)};
 	private final ModelPiglin[] outerArmor = {ModelPiglin.createArmor(false, 1), ModelPiglin.createArmor(true, 1)};
 	private final ModelPiglin[] innerArmor = {ModelPiglin.createArmor(false, 0.5F), ModelPiglin.createArmor(true, 0.5F)};
+	private final BabyArmorRenderer babyArmor = BabyArmorRenderer.createPiglin(outerArmor[1], innerArmor[1]);
 
 	/**
 	 * @param babyTexture Can be null if there are no babies
@@ -56,6 +57,24 @@ public class PiglinRenderer extends RenderBiped {
 			yaw += (float) (Math.cos(entity.ticksExisted * 3.25D) * Math.PI * 0.4D);
 		}
 		super.rotateCorpse(entity, age, yaw, partialTicks);
+	}
+
+	@Override
+	protected int shouldRenderPass(EntityLiving entity, int pass, float partialTicks) {
+		int result = super.shouldRenderPass(entity, pass, partialTicks);
+		if (result > 0 && entity.isChild()) {
+			setRenderPassModel(babyArmor.bind(entity, pass, renderPassModel));
+		}
+		return result;
+	}
+
+	/**
+	 * MCP name: {@code bindSecondArmorLayer}
+	 */
+	@Override
+	protected void func_82408_c(EntityLiving entity, int pass, float partialTicks) {
+		super.func_82408_c(entity, pass, partialTicks);
+		babyArmor.bindOverlay(entity, pass, renderPassModel);
 	}
 
 	@Override

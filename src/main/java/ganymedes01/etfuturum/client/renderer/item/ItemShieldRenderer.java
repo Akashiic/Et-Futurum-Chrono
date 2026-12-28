@@ -56,6 +56,7 @@ public class ItemShieldRenderer implements IItemRenderer {
 				}
 			}
 			case INVENTORY -> {
+				ItemLight.FRONT.moveLights();
 				HandTransforms.moveToSlot();
 				HandTransforms.display(15, -25, -5, 2, 3, 0, 0.65F);
 			}
@@ -75,10 +76,11 @@ public class ItemShieldRenderer implements IItemRenderer {
 			GL11.glEnable(GL11.GL_DEPTH_TEST);
 		}
 		HandMirror.drawUnmirrored(() -> renderModel(stack));
+		GL11.glPopMatrix();
 		if (type == ItemRenderType.INVENTORY) {
 			GL11.glDisable(GL11.GL_LIGHTING);
+			ItemLight.BLOCK.moveLights();
 		}
-		GL11.glPopMatrix();
 	}
 
 	private static boolean isRaised(ItemStack stack, Object[] data) {

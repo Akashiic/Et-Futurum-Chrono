@@ -4,13 +4,16 @@ import com.google.common.collect.ImmutableSet;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import ganymedes01.etfuturum.ModBlocks;
+import ganymedes01.etfuturum.blocks.BlockFrostedIce;
 import ganymedes01.etfuturum.ModItems;
 import ganymedes01.etfuturum.client.particle.CustomParticles;
+import ganymedes01.etfuturum.configuration.configs.ConfigEntities;
 import ganymedes01.etfuturum.core.handlers.EffectHandler;
 import ganymedes01.etfuturum.core.handlers.GoldenDandelionHandler;
 import ganymedes01.etfuturum.entities.ai.CubeMoveHelper;
 import ganymedes01.etfuturum.entities.ai.CubeTasks;
 import ganymedes01.etfuturum.items.ItemMobBucket;
+import ganymedes01.etfuturum.gamerule.ModernGameRule;
 import ganymedes01.etfuturum.lib.Reference;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockLiquid;
@@ -25,11 +28,9 @@ import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.projectile.EntityArrow;
-import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.EntityDamageSource;
 import net.minecraft.util.MathHelper;
@@ -253,6 +254,9 @@ public class EntitySulfurCube extends EntityAgeable implements IBucketable {
 	 * @param soon If another explosion lit it
 	 */
 	public void prime(boolean soon) {
+		if (!ModernGameRule.TNT_EXPLODES.isEnabled(worldObj)) {
+			return;
+		}
 		setFuse(soon ? rand.nextInt(FUSE / 4) + FUSE / 8 : FUSE);
 		playSound("game.tnt.primed", 1, 1);
 	}
@@ -268,6 +272,9 @@ public class EntitySulfurCube extends EntityAgeable implements IBucketable {
 			EffectHandler.onRemoved(this);
 		}
 		setDead();
+		if (!ModernGameRule.TNT_EXPLODES.isEnabled(worldObj)) {
+			return;
+		}
 		worldObj.newExplosion(this, posX, posY + height / 16, posZ, EXPLOSION_POWER, false, worldObj.getGameRules().getGameRuleBooleanValue("mobGriefing"));
 	}
 
@@ -436,21 +443,7 @@ public class EntitySulfurCube extends EntityAgeable implements IBucketable {
 		frozenX = x;
 		frozenY = y;
 		frozenZ = z;
-		for (int offX = -FREEZE_RADIUS; offX <= FREEZE_RADIUS; offX++) {
-			for (int offZ = -FREEZE_RADIUS; offZ <= FREEZE_RADIUS; offZ++) {
-				if (offX * offX + offZ * offZ <= FREEZE_RADIUS * FREEZE_RADIUS) {
-					freeze(x + offX, y - 1, z + offZ);
-				}
-			}
-		}
-	}
-
-	private void freeze(int x, int y, int z) {
-		Block block = worldObj.getBlock(x, y, z);
-		if ((block == Blocks.water || block == Blocks.flowing_water) && worldObj.getBlockMetadata(x, y, z) == 0 && worldObj.isAirBlock(x, y + 1, z)
-				&& worldObj.checkNoEntityCollision(AxisAlignedBB.getBoundingBox(x, y, z, x + 1, y + 1, z + 1))) {
-			worldObj.setBlock(x, y, z, ModBlocks.FROSTED_ICE.get());
-		}
+		BlockFrostedIce.freezeWater(this, FREEZE_RADIUS);
 	}
 
 	@Override
@@ -502,7 +495,9 @@ public class EntitySulfurCube extends EntityAgeable implements IBucketable {
 	private void moveInLiquid(SulfurCubeArchetype archetype) {
 		Material liquid = isInWater() ? Material.water : Material.lava;
 		super.moveEntityWithHeading(0, 0);
-		motionY += LESS_GRAVITY_IN_LIQUID;
+		if (liquid == Material.lava || !ConfigEntities.enableModernMobSwimming) {
+			motionY += LESS_GRAVITY_IN_LIQUID;
+		}
 		if (archetype.buoyant) {
 			double immersion = getLiquidHeight(liquid) - height * 0.2D + 0.2D * MathHelper.sin(ticksExisted * 0.4F);
 			if (immersion > 0) {
@@ -761,6 +756,9 @@ public class EntitySulfurCube extends EntityAgeable implements IBucketable {
 		}
 		if (canExplode() && (held.getItem() == Items.flint_and_steel || held.getItem() == Items.fire_charge)) {
 			if (!worldObj.isRemote) {
+				if (!ModernGameRule.TNT_EXPLODES.isEnabled(worldObj)) {
+					return false;
+				}
 				prime(false);
 				if (held.getItem() == Items.flint_and_steel) {
 					worldObj.playSoundAtEntity(this, "fire.ignite", 1, rand.nextFloat() * 0.4F + 0.8F);

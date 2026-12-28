@@ -4,10 +4,12 @@ import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import ganymedes01.etfuturum.combat.AttackCooldown;
 import ganymedes01.etfuturum.combat.AttackSpeeds;
+import ganymedes01.etfuturum.items.ItemSpear;
 import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.entity.EnumCreatureAttribute;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.attributes.AttributeModifier;
+import net.minecraft.item.ItemHoe;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.StatCollector;
@@ -58,6 +60,9 @@ public final class WeaponTooltip {
 		//Hoes, and weapons of mods that write about their damage themselves
 		lines.add("");
 		lines.add(header);
+		if (stack.getItem() instanceof ItemHoe || stack.getItem() instanceof ItemSpear) {
+			lines.add(getLine(1, DAMAGE));
+		}
 		lines.add(speedLine);
 	}
 

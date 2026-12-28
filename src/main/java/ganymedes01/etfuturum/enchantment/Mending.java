@@ -9,7 +9,7 @@ import net.minecraft.item.ItemStack;
 public class Mending extends Enchantment {
 
 	public Mending() {
-		super(ConfigEnchantsPotions.mendingID, 1, EnumEnchantmentType.breakable);
+		super(ConfigEnchantsPotions.mendingID, 2, EnumEnchantmentType.breakable);
 		Enchantment.addToBookList(this);
 		setName("mending");
 	}
@@ -22,6 +22,11 @@ public class Mending extends Enchantment {
 	@Override
 	public int getMaxEnchantability(int enchantmentLevel) {
 		return this.getMinEnchantability(enchantmentLevel) + 50;
+	}
+
+	@Override
+	public boolean canApplyTogether(Enchantment other) {
+		return other != Enchantment.infinity && super.canApplyTogether(other);
 	}
 
 	@Override

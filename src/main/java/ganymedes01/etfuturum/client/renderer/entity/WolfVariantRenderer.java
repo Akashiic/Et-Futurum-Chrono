@@ -17,15 +17,16 @@ import java.util.Map;
  */
 public class WolfVariantRenderer extends RenderWolf {
 
+	private static final ResourceLocation COLLAR = new ResourceLocation("textures/entity/wolf/wolf_collar.png");
 	private static final ResourceLocation PUP_COLLAR = new ResourceLocation("textures/entity/wolf_collar_baby.png");
 	private static final int SHAKING_PASS = 0;
-	private static final int COLLAR_PASS = 1;
 
 	private final ModelBase wolfModel;
 	private final ModelBase wolfPassModel;
 	private final ModelBase pupModel = new WolfPupModel();
 	private final ModelBase pupPassModel = new WolfPupModel();
 	private final Map<String, ResourceLocation> textures = new HashMap<>();
+	private boolean isDrawingPup;
 
 	public WolfVariantRenderer() {
 		super(new ModelWolf(), new ModelWolf(), 0.5F);
@@ -47,13 +48,21 @@ public class WolfVariantRenderer extends RenderWolf {
 
 	@Override
 	protected int shouldRenderPass(EntityWolf wolf, int pass, float partialTicks) {
+		isDrawingPup = isPup(wolf);
 		int result = super.shouldRenderPass(wolf, pass, partialTicks);
+		isDrawingPup = false;
 		if (result > 0 && pass == SHAKING_PASS) {
 			bindTexture(getEntityTexture(wolf));
-		} else if (result > 0 && pass == COLLAR_PASS && isPup(wolf)) {
-			bindTexture(PUP_COLLAR);
 		}
 		return result;
+	}
+
+	/**
+	 * The texture has to be there before it is dyed.
+	 */
+	@Override
+	protected void bindTexture(ResourceLocation texture) {
+		super.bindTexture(isDrawingPup && texture.equals(COLLAR) ? PUP_COLLAR : texture);
 	}
 
 	@Override

@@ -1,15 +1,14 @@
 package ganymedes01.etfuturum.client.renderer.entity;
 
-import ganymedes01.etfuturum.client.OpenGLHelper;
 import ganymedes01.etfuturum.client.model.ModelPhantom;
 import ganymedes01.etfuturum.entities.EntityPhantom;
-import net.minecraft.client.renderer.OpenGlHelper;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.util.ResourceLocation;
 import org.lwjgl.opengl.GL11;
 
 public class PhantomRenderer extends AnimatedMobRenderer<EntityPhantom> {
 
+	private static final int EYES_PASS = 0;
 	private static final ResourceLocation TEXTURE = getTexture("phantom");
 	private static final ResourceLocation EYES_TEXTURE = getTexture("phantom_eyes");
 
@@ -33,15 +32,14 @@ public class PhantomRenderer extends AnimatedMobRenderer<EntityPhantom> {
 
 	@Override
 	protected int shouldRenderPass(EntityLivingBase entity, int pass, float partialTicks) {
-		if (pass != 0) {
+		if (pass == EYES_PASS + 1) {
+			GlowingEyes.end(entity, partialTicks);
+		}
+		if (pass != EYES_PASS) {
 			return -1;
 		}
 		bindTexture(EYES_TEXTURE);
-		OpenGLHelper.enableBlend();
-		GL11.glBlendFunc(GL11.GL_ONE, GL11.GL_ONE);
-		GL11.glDepthMask(!entity.isInvisible());
-		OpenGlHelper.setLightmapTextureCoords(OpenGlHelper.lightmapTexUnit, 0xF0, 0);
-		GL11.glColor4f(1, 1, 1, 1);
+		GlowingEyes.begin();
 		return 1;
 	}
 

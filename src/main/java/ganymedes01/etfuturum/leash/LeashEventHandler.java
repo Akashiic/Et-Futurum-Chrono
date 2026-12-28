@@ -4,6 +4,8 @@ import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import ganymedes01.etfuturum.entities.EntityNewBoat;
 import ganymedes01.etfuturum.lib.Reference;
+import ganymedes01.etfuturum.vibration.VibrationEvent;
+import ganymedes01.etfuturum.vibration.VibrationManager;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLeashKnot;
 import net.minecraft.entity.EntityLiving;
@@ -50,11 +52,13 @@ public class LeashEventHandler {
 		boolean isKnot = target instanceof EntityLeashKnot;
 		if (!isKnot && player.isSneaking() && Leashes.isLeashable(target) && !(target instanceof EntityLivingBase living && living.isChild()) && Leashes.move(player, target)) {
 			Leashes.playSound(target, "item.lead.tied");
+			VibrationManager.emit(target.worldObj, VibrationEvent.ENTITY_ACTION, target.posX, target.boundingBox.minY, target.posZ, player, null);
 			return true;
 		}
 		if (stack != null && stack.getItem() instanceof ItemShears && cut(target)) {
 			target.worldObj.playSoundAtEntity(target, Reference.MCAssetVer + ":item.shears.snip", 1, 1);
 			stack.damageItem(1, player);
+			VibrationManager.emit(target.worldObj, VibrationEvent.SHEAR, target.posX, target.boundingBox.minY, target.posZ, player, null);
 			return true;
 		}
 		if (isKnot) {

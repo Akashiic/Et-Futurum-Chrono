@@ -35,6 +35,7 @@ import ganymedes01.etfuturum.blocks.IOperatorBlock;
 import ganymedes01.etfuturum.client.sound.ModSounds;
 import ganymedes01.etfuturum.combat.AttackCharge;
 import ganymedes01.etfuturum.combat.AttackCooldown;
+import ganymedes01.etfuturum.combat.ModernArmor;
 import ganymedes01.etfuturum.compat.CompatWater;
 import ganymedes01.etfuturum.compat.ExternalContent;
 import ganymedes01.etfuturum.compat.ModsList;
@@ -47,6 +48,7 @@ import ganymedes01.etfuturum.configuration.configs.ConfigMixins;
 import ganymedes01.etfuturum.configuration.configs.ConfigSounds;
 import ganymedes01.etfuturum.configuration.configs.ConfigTweaks;
 import ganymedes01.etfuturum.configuration.configs.ConfigWorld;
+import ganymedes01.etfuturum.core.utils.EquipSounds;
 import ganymedes01.etfuturum.core.utils.ItemStackMap;
 import ganymedes01.etfuturum.core.utils.ItemStackSet;
 import ganymedes01.etfuturum.core.utils.Utils;
@@ -54,6 +56,8 @@ import ganymedes01.etfuturum.core.utils.helpers.OperatorBlocks;
 import ganymedes01.etfuturum.elytra.IElytraEntityTrackerEntry;
 import ganymedes01.etfuturum.elytra.IElytraPlayer;
 
+import ganymedes01.etfuturum.entities.EntityAbstractNautilus;
+import ganymedes01.etfuturum.entities.EntityAxolotl;
 import ganymedes01.etfuturum.entities.EntityBoostingFireworkRocket;
 import ganymedes01.etfuturum.entities.EntityBrownMooshroom;
 import ganymedes01.etfuturum.entities.EntityCamelHusk;
@@ -80,18 +84,21 @@ import ganymedes01.etfuturum.entities.LavaSpawner;
 import ganymedes01.etfuturum.entities.WaterSpawner;
 import ganymedes01.etfuturum.entities.ZombieDrowning;
 import ganymedes01.etfuturum.entities.MobConversion;
+import ganymedes01.etfuturum.entities.Mooshrooms;
 import ganymedes01.etfuturum.entities.SeatedMount;
+import ganymedes01.etfuturum.entities.ModernMobs;
 import ganymedes01.etfuturum.entities.ai.EntityAIAvoidLlama;
 import ganymedes01.etfuturum.entities.villager.EntityAIFearRaiders;
 import ganymedes01.etfuturum.entities.villager.VillagerData;
 import ganymedes01.etfuturum.entities.villager.routine.VillagerMind;
 import ganymedes01.etfuturum.entities.ai.EntityAIOfferFlower;
 import ganymedes01.etfuturum.entities.ai.EntityAIOpenCustomDoor;
+import ganymedes01.etfuturum.entities.ai.EntityAITemptWith;
 import ganymedes01.etfuturum.gamerule.DoWeatherCycle;
 import ganymedes01.etfuturum.gamerule.PlayersSleepingPercentage;
 import ganymedes01.etfuturum.gamerule.RandomTickSpeed;
 import ganymedes01.etfuturum.items.ItemArrowTipped;
-import ganymedes01.etfuturum.items.equipment.ItemCopperArmour;
+import ganymedes01.etfuturum.items.ItemMobSpawnEgg;
 import ganymedes01.etfuturum.lib.Reference;
 import ganymedes01.etfuturum.network.AttackYawMessage;
 import ganymedes01.etfuturum.network.BlackHeartParticlesMessage;
@@ -114,6 +121,7 @@ import net.minecraft.block.BlockEndPortalFrame;
 import net.minecraft.block.BlockFarmland;
 import net.minecraft.block.BlockLilyPad;
 import net.minecraft.block.BlockSoulSand;
+import net.minecraft.block.BlockFenceGate;
 import net.minecraft.block.BlockTrapDoor;
 import net.minecraft.block.IGrowable;
 import net.minecraft.block.material.Material;
@@ -132,7 +140,6 @@ import net.minecraft.entity.ai.EntityAINearestAttackableTarget;
 import net.minecraft.entity.ai.EntityAIOpenDoor;
 import net.minecraft.entity.ai.EntityAITargetNonTamed;
 import net.minecraft.entity.ai.EntityAITasks.EntityAITaskEntry;
-import net.minecraft.entity.ai.EntityAITempt;
 import net.minecraft.entity.boss.EntityWither;
 
 import net.minecraft.entity.item.EntityBoat;
@@ -150,6 +157,7 @@ import net.minecraft.entity.monster.EntityZombie;
 import net.minecraft.entity.passive.EntityAnimal;
 import net.minecraft.entity.passive.EntityChicken;
 import net.minecraft.entity.passive.EntityCow;
+import net.minecraft.entity.passive.EntityHorse;
 import net.minecraft.entity.passive.EntityMooshroom;
 import net.minecraft.entity.passive.EntityPig;
 import net.minecraft.entity.passive.EntitySheep;
@@ -257,7 +265,12 @@ import java.util.concurrent.atomic.AtomicBoolean;
 @SuppressWarnings({"deprecation", "UnstableApiUsage"})
 public class ServerEventHandler {
 
+	private static final float SHEARS_SPEED_ON_VINES = 2.0F;
+	private static final float SHEARS_SPEED_ON_WOOL = 5.0F;
+
 	public static final ServerEventHandler INSTANCE = new ServerEventHandler();
+
+	private static final String DROPPED_HEAD = "etfuturum_droppedHead";
 
 	/** Comes before all slots of the inventory. */
 	private static final int OTHER_HAND = -1;
@@ -401,50 +414,17 @@ public class ServerEventHandler {
 				} else {
 					List<ItemStack> armorList = armorTracker.get(player);
 
-					String itemEquippedSound = "";
-					ItemStack storedArmor;
-					ItemStack currentArmor;
+					String sound = null;
 					for (int i = 0; i < 4; i++) {
-						storedArmor = armorList.get(i);
-						currentArmor = player.getEquipmentInSlot(i + 1);
-						if (currentArmor != null && (storedArmor == null || (!currentArmor.getItem().equals(storedArmor.getItem()) ||
-								!((currentArmor.stackTagCompound != null || storedArmor.stackTagCompound == null) && (currentArmor.stackTagCompound == null || currentArmor.stackTagCompound.equals(storedArmor.stackTagCompound)))))) {
-							// Equipment is in the slot and either the NBT thinks there's not an item already there, or that the item is different in some way that's not its durability.
-							if (player.inventory.isItemValidForSlot(i, currentArmor)) {
-								String armorString = currentArmor.getUnlocalizedName().toLowerCase();
-								if (EtFuturum.stringListContainsPhrase(ConfigSounds.newArmorEquipCustomRulesNone, armorString)) {
-									continue;
-								} else if (armorString.contains("chain") || EtFuturum.stringListContainsPhrase(ConfigSounds.newArmorEquipCustomRulesChain, armorString)) {
-									itemEquippedSound = "item.armor.equip_chain";
-								} else if (armorString.contains("diamond") || EtFuturum.stringListContainsPhrase(ConfigSounds.newArmorEquipCustomRulesDiamond, armorString)) {
-									itemEquippedSound = "item.armor.equip_diamond";
-								} else if (currentArmor.getItem() instanceof ItemCopperArmour || EtFuturum.stringListContainsPhrase(ConfigSounds.newArmorEquipCustomRulesCopper, armorString)) {
-									itemEquippedSound = "item.armor.equip_copper";
-								} else if (armorString.contains("gold") || EtFuturum.stringListContainsPhrase(ConfigSounds.newArmorEquipCustomRulesGold, armorString)) {
-									itemEquippedSound = "item.armor.equip_gold";
-								} else if (armorString.contains("iron") || EtFuturum.stringListContainsPhrase(ConfigSounds.newArmorEquipCustomRulesIron, armorString)) {
-									itemEquippedSound = "item.armor.equip_iron";
-								} else if (armorString.contains("leather") || EtFuturum.stringListContainsPhrase(ConfigSounds.newArmorEquipCustomRulesLeather, armorString)) {
-									itemEquippedSound = "item.armor.equip_leather";
-								} else if (armorString.contains("netherite") || EtFuturum.stringListContainsPhrase(ConfigSounds.newArmorEquipCustomRulesNetherite, armorString)) {
-									itemEquippedSound = "item.armor.equip_netherite";
-								} else if (armorString.contains("elytra") || EtFuturum.stringListContainsPhrase(ConfigSounds.newArmorEquipCustomRulesElytra, armorString)) {
-									itemEquippedSound = "item.armor.equip_elytra";
-								} else if (armorString.contains("turtle") || EtFuturum.stringListContainsPhrase(ConfigSounds.newArmorEquipCustomRulesTurtle, armorString)) {
-									itemEquippedSound = "item.armor.equip_turtle";
-								} else if (currentArmor.getItem() instanceof ItemArmor || EtFuturum.stringListContainsPhrase(ConfigSounds.newArmorEquipCustomRulesGeneric, armorString)) {
-									itemEquippedSound = "item.armor.equip_generic";//Something not assigned a sound should be silent if it's not gear, and the user didn't specify that sound.
-								}
-							}
+						ItemStack currentArmor = player.getEquipmentInSlot(i + 1);
+						if (currentArmor != null && player.inventory.isItemValidForSlot(i, currentArmor)) {
+							sound = EquipSounds.getSound(armorList.get(i), currentArmor);
 						}
 						armorList.set(i, currentArmor);
-						if (!itemEquippedSound.equals("")) { //We picked a sound, stop iterating.
+						if (sound != null) {
+							player.worldObj.playSoundAtEntity(player, sound, 1, 1);
 							break;
 						}
-					}
-					// Play a sound if one of the equipment pieces changed
-					if (!itemEquippedSound.equals("")) {
-						player.worldObj.playSoundAtEntity(player, Reference.MCAssetVer + ":" + itemEquippedSound, 1, 1);
 					}
 				}
 			} else {
@@ -610,30 +590,33 @@ public class ServerEventHandler {
 			event.setCanceled(true);
 			return;
 		}
+	}
 
-		if (event.source instanceof EntityDamageSourceIndirect dmgSrc) {
-			if (dmgSrc.getSourceOfDamage() instanceof EntityTippedArrow tippedArrow) {
-				if (!tippedArrow.worldObj.isRemote && tippedArrow.hasPotion()) {
-					//Dispensers and ominous trial spawners also shoot them
-					EntityLivingBase shooter = dmgSrc.getEntity() instanceof EntityLivingBase living ? living : null;
-
-					List<PotionEffect> list = ((ItemArrowTipped) ModItems.TIPPED_ARROW.get()).getEffects(tippedArrow.getArrow());
-					Iterator<PotionEffect> iterator1 = list.iterator();
-
-					while (iterator1.hasNext()) {
-						PotionEffect potioneffect = iterator1.next();
-						int i = potioneffect.getPotionID();
-
-						if (Potion.potionTypes[i].isInstant()) {
-							Potion.potionTypes[i].affectEntity(shooter, event.entityLiving, potioneffect.getAmplifier(), 1D);
-						} else {
-							event.entityLiving.addPotionEffect(new PotionEffect(i, potioneffect.getDuration(), potioneffect.getAmplifier()));
-						}
-					}
-				}
-			} else if (dmgSrc.getSourceOfDamage() instanceof EntityArrow && dmgSrc.getEntity() instanceof EntityTippedArrowSkeleton skeleton && !skeleton.worldObj.isRemote) {
-				skeleton.onArrowHit(event.entityLiving);
+	/**
+	 * Only arrows that hurt someone have an effect, not the ones a shield stops.
+	 */
+	@SubscribeEvent
+	public void onArrowHurt(LivingHurtEvent event) {
+		if (!(event.source instanceof EntityDamageSourceIndirect source) || event.entityLiving.worldObj.isRemote) {
+			return;
+		}
+		if (source.getSourceOfDamage() instanceof EntityTippedArrow arrow) {
+			List<PotionEffect> effects = arrow.hasPotion() ? ((ItemArrowTipped) ModItems.TIPPED_ARROW.get()).getEffects(arrow.getArrow()) : null;
+			if (effects == null) {
+				return;
 			}
+			//Dispensers and ominous trial spawners also shoot them
+			EntityLivingBase shooter = source.getEntity() instanceof EntityLivingBase living ? living : null;
+			for (PotionEffect effect : effects) {
+				Potion potion = Potion.potionTypes[effect.getPotionID()];
+				if (potion.isInstant()) {
+					potion.affectEntity(shooter, event.entityLiving, effect.getAmplifier(), 1D);
+				} else {
+					event.entityLiving.addPotionEffect(new PotionEffect(potion.id, effect.getDuration(), effect.getAmplifier()));
+				}
+			}
+		} else if (source.getSourceOfDamage() instanceof EntityArrow && source.getEntity() instanceof EntityTippedArrowSkeleton skeleton) {
+			skeleton.onArrowHit(event.entityLiving);
 		}
 	}
 
@@ -762,6 +745,10 @@ public class ServerEventHandler {
 			}
 		}
 
+		if (ConfigFunctions.enableModernPlantDrops) {
+			ModernPlantDrops.change(event);
+		}
+
 		if (ConfigBlocksItems.enableRawOres && !event.isSilkTouching) {
 			//Looks at the list of drops, and replaces all drops with its respective raw ore
 			//For example all oreIron in the drops turn into Raw Iron
@@ -781,7 +768,7 @@ public class ServerEventHandler {
 		if (ConfigFunctions.enableShearableCobwebs) {
 			if (event.block == Blocks.web && event.harvester != null) {
 				ItemStack stack = event.harvester.getCurrentEquippedItem();
-				if (stack != null && stack.getItem() instanceof ItemShears) {
+				if (stack != null && stack.getItem() instanceof ItemShears || EnchantmentHelper.getSilkTouchModifier(event.harvester)) {
 					event.drops.clear();
 					event.drops.add(new ItemStack(Blocks.web));
 				}
@@ -799,6 +786,13 @@ public class ServerEventHandler {
 		}
 	}
 
+	@SubscribeEvent(priority = EventPriority.LOWEST)
+	public void onTallGrassBroken(BlockEvent.BreakEvent event) {
+		if (ConfigFunctions.enableModernPlantDrops) {
+			ModernPlantDrops.onUpperHalfBroken(event);
+		}
+	}
+
 	@SubscribeEvent
 	public void onOperatorBlockBroken(BlockEvent.BreakEvent event) {
 		if (event.block instanceof IOperatorBlock && !OperatorBlocks.checkCanUse(event.getPlayer())) {
@@ -806,27 +800,51 @@ public class ServerEventHandler {
 		}
 	}
 
+	/**
+	 * Hoes of 1.7.10 have no speed, so what the player already gets from haste, water and so on has to be multiplied by it.
+	 */
 	@SubscribeEvent
 	public void breakSpeedEvent(PlayerEvent.BreakSpeed event) {
-		boolean flag = false;
-		float toolSpeed = 0;
-		float speedModifier = 0;
-		if (ConfigFunctions.enableHoeMining && HoeRegistry.hoeArrayHas(event.block)) {
-			ItemStack stack = event.entityPlayer.getHeldItem();
-			if (stack != null && stack.getItem() instanceof ItemHoe) {
-				try {
-					Item hoe = stack.getItem();
-					toolSpeed = getHoeSpeed(hoe);
-					speedModifier = this.speedModifier(event.entityPlayer, event.block, event.metadata, toolSpeed);
-					flag = true;
-				} catch (IllegalArgumentException e) {
-					e.printStackTrace();
-				}
-			}
-
+		ItemStack stack = event.entityPlayer.getHeldItem();
+		if (stack == null || stack.getItem().getDigSpeed(stack, event.block, event.metadata) > 1.0F) {
+			return;
 		}
-		if (flag)
-			event.newSpeed = event.originalSpeed + toolSpeed + speedModifier;
+		float toolSpeed = 1.0F;
+		if (ConfigFunctions.enableHoeMining && stack.getItem() instanceof ItemHoe && HoeRegistry.hoeArrayHas(event.block)) {
+			toolSpeed = getHoeSpeed(stack.getItem());
+		} else if (stack.getItem() instanceof ItemShears && (event.block == Blocks.vine || event.block == ModBlocks.GLOW_LICHEN.get())) {
+			toolSpeed = SHEARS_SPEED_ON_VINES;
+		} else if (stack.getItem() instanceof ItemShears && isWool(event.block)) {
+			toolSpeed = SHEARS_SPEED_ON_WOOL;
+		}
+		if (toolSpeed > 1.0F) {
+			int efficiency = EnchantmentHelper.getEfficiencyModifier(event.entityPlayer);
+			event.newSpeed *= toolSpeed + (efficiency > 0 ? efficiency * efficiency + 1 : 0);
+		}
+	}
+
+	private static boolean isWool(Block block) {
+		for (ModBlocks stairs : ModBlocks.WOOL_STAIRS) {
+			if (block == stairs.get()) {
+				return true;
+			}
+		}
+		return block == ModBlocks.WOOL_SLAB.get() || block == ModBlocks.WOOL_SLAB_2.get() || block == ModBlocks.DOUBLE_WOOL_SLAB.get() || block == ModBlocks.DOUBLE_WOOL_SLAB_2.get();
+	}
+
+	/**
+	 * Each level of mining fatigue leaves 30% of the speed instead of taking 20% of the full one away.
+	 */
+	@SubscribeEvent
+	public void onBreakSpeedWithFatigue(PlayerEvent.BreakSpeed event) {
+		PotionEffect fatigue = event.entityPlayer.getActivePotionEffect(Potion.digSlowdown);
+		if (!ConfigEnchantsPotions.modernMiningFatigue || fatigue == null) {
+			return;
+		}
+		float vanillaScale = 1 - (fatigue.getAmplifier() + 1) * 0.2F;
+		if (vanillaScale > 0.01F) {
+			event.newSpeed *= (float) Math.pow(0.3D, fatigue.getAmplifier() + 1) / vanillaScale;
+		}
 	}
 
 	/**
@@ -864,38 +882,6 @@ public class ServerEventHandler {
 		return returnValue;
 	}
 
-	public float speedModifier(EntityPlayer entity, Block block, int meta, float digSpeed) {
-		float moddedDigSpeed = 1;
-
-		int i = EnchantmentHelper.getEfficiencyModifier(entity);
-		ItemStack itemstack = entity.inventory.getCurrentItem();
-
-		if (i > 0 && itemstack != null) {
-			float f1 = i * i + 1;
-
-			//boolean canHarvest = ForgeHooks.canToolHarvestBlock(block, meta, itemstack); // TODO Do you even care if it is harvestable? Tbh not sure of what to slash the speed by if it isn't
-			moddedDigSpeed += f1;
-		}
-
-		if (entity.isPotionActive(Potion.digSpeed)) {
-			moddedDigSpeed *= 1.0F + (entity.getActivePotionEffect(Potion.digSpeed).getAmplifier() + 1) * 0.2F;
-		}
-
-		if (entity.isPotionActive(Potion.digSlowdown)) {
-			moddedDigSpeed *= 1.0F - (entity.getActivePotionEffect(Potion.digSlowdown).getAmplifier() + 1) * 0.2F;
-		}
-
-		if (entity.isInsideOfMaterial(Material.water) && !EnchantmentHelper.getAquaAffinityModifier(entity)) {
-			moddedDigSpeed /= 5.0F;
-		}
-
-		if (!entity.onGround) {
-			moddedDigSpeed /= 5.0F;
-		}
-
-		return moddedDigSpeed - 1 < 0 ? 0 : moddedDigSpeed - 1;
-	}
-
 	@SubscribeEvent(priority = EventPriority.HIGHEST)
 	public void captureLastSideHit(PlayerInteractEvent event) {
 		//I need this because onPlaceBlock doesn't tell us what side we hit.
@@ -905,11 +891,13 @@ public class ServerEventHandler {
 		}
 	}
 
+	/** The metadata of open fence gates and trapdoors */
+	private static final int OPEN = 4;
 	private final ThreadLocal<Integer> sideHit = new ThreadLocal<>();
 
 	@SubscribeEvent
 	public void onPlaceBlock(BlockEvent.PlaceEvent event) {
-		if (ConfigFunctions.enableFloatingTrapDoors && event.placedBlock instanceof BlockTrapDoor && (sideHit.get() == 0 || sideHit.get() == 1)) {
+		if (ConfigFunctions.enableFloatingTrapDoors && event.placedBlock instanceof BlockTrapDoor && sideHit.get() != null && sideHit.get() <= 1) {
 			int l = (MathHelper.floor_double(event.player.rotationYaw * 4.0F / 360.0F + 0.5D) + 1) & 3;
 			if (l == 0) {
 				l = 2;
@@ -924,6 +912,10 @@ public class ServerEventHandler {
 				l += 8;
 			}
 			event.world.setBlockMetadataWithNotify(event.x, event.y, event.z, l, 2);
+		}
+		if (ConfigFunctions.enableModernBlockPlacement && (event.placedBlock instanceof BlockTrapDoor || event.placedBlock instanceof BlockFenceGate)
+				&& event.world.isBlockIndirectlyGettingPowered(event.x, event.y, event.z)) {
+			event.world.setBlockMetadataWithNotify(event.x, event.y, event.z, event.world.getBlockMetadata(event.x, event.y, event.z) | OPEN, 2);
 		}
 	}
 
@@ -956,7 +948,7 @@ public class ServerEventHandler {
 	@SubscribeEvent
 	public void onSneakingClickOnCopperChest(PlayerInteractEvent event) {
 		EntityPlayer player = event.entityPlayer;
-		if (event.action == Action.RIGHT_CLICK_BLOCK && player.isSneaking() && !SpectatorMode.isSpectator(player) && player.canPlayerEdit(event.x, event.y, event.z, event.face, player.getHeldItem())
+		if (!ConfigFunctions.enableModernToolUse && event.action == Action.RIGHT_CLICK_BLOCK && player.isSneaking() && !SpectatorMode.isSpectator(player) && player.canPlayerEdit(event.x, event.y, event.z, event.face, player.getHeldItem())
 				&& event.world.getBlock(event.x, event.y, event.z) instanceof BlockCopperChest chest && chest.tryWaxOnWaxOff(event.world, event.x, event.y, event.z, player)
 				&& !event.world.isRemote) { //The server isn't told about the click if it is canceled for the client
 			event.setCanceled(true);
@@ -1204,7 +1196,7 @@ public class ServerEventHandler {
 						}
 
 						//Lava cauldron filling and cauldron filling noises
-						if (heldStack != null && canUse(player, world, x, y, z) && oldBlock == Blocks.cauldron) {
+						if (!ConfigFunctions.enableModernCauldrons && heldStack != null && canUse(player, world, x, y, z) && oldBlock == Blocks.cauldron) {
 							Item item = heldStack.getItem();
 							if (ConfigBlocksItems.enableLavaCauldrons && item instanceof ItemBucket && ((ItemBucket) item).isFull == Blocks.flowing_lava && meta == 0) {
 								event.setResult(Result.DENY);
@@ -1329,6 +1321,21 @@ public class ServerEventHandler {
 							}
 						}
 
+						if (ConfigFunctions.mobSpawnerEgging && oldBlock == Blocks.mob_spawner && heldStack != null && heldStack.getItem() instanceof ItemMobSpawnEgg
+								&& world.getTileEntity(x, y, z) instanceof TileEntityMobSpawner spawner && ItemMobSpawnEgg.setSpawner(heldStack, spawner.func_145881_a())) {
+							player.swingItem();
+							if (!world.isRemote) {
+								event.setResult(Result.ALLOW);
+								event.setCanceled(true);
+							}
+							spawner.markDirty();
+							world.markBlockForUpdate(x, y, z);
+							if (!player.capabilities.isCreativeMode) {
+								heldStack.stackSize--;
+							}
+							return;
+						}
+
 						//Grass pathing/Log Stripping
 						//This is nested into the same function since they use similar checks
 						if (heldStack != null) {
@@ -1337,7 +1344,7 @@ public class ServerEventHandler {
 									//TODO dirty solution, make this a list, maybe a HogUtils tag `#etfuturum:no_till_shovels`?
 									&& heldStack.getItem() != ExternalContent.Items.BOTANIA_MANASTEEL_SHOVEL.get()
 									&& heldStack.getItem() != ExternalContent.Items.THAUMCRAFT_EARTHMOVER_SHOVEL.get()) {
-								if (ConfigBlocksItems.enableGrassPath && toolClasses.contains("shovel") && !world.getBlock(x, y + 1, z).getMaterial().isSolid() && (oldBlock == Blocks.grass || oldBlock == Blocks.dirt || oldBlock == Blocks.mycelium)) {
+								if (ConfigBlocksItems.enableGrassPath && toolClasses.contains("shovel") && canFlatten(world, x, y, z, side, oldBlock)) {
 									player.swingItem();
 									if (!world.isRemote) {
 										world.setBlock(x, y, z, ModBlocks.GRASS_PATH.get());
@@ -1361,6 +1368,15 @@ public class ServerEventHandler {
 				}
 			}
 		}
+	}
+
+	private static boolean canFlatten(World world, int x, int y, int z, int side, Block block) {
+		boolean soil = block == Blocks.grass || block == Blocks.dirt || block == Blocks.mycelium;
+		Material above = world.getBlock(x, y + 1, z).getMaterial();
+		if (!ConfigFunctions.enableModernToolUse) {
+			return soil && !above.isSolid();
+		}
+		return side != 0 && above == Material.air && (soil || block == ModBlocks.COARSE_DIRT.get() || block == ModBlocks.ROOTED_DIRT.get());
 	}
 
 	private boolean doMudConversion(World world, int x, int y, int z, EntityPlayer player, Block oldBlock, int meta, ItemStack heldStack) {
@@ -1546,8 +1562,8 @@ public class ServerEventHandler {
 
 		Random rand = event.entityLiving.worldObj.rand;
 		if (ModItems.MUTTON_RAW.isEnabled() && ModItems.MUTTON_COOKED.isEnabled()
-				&& event.entityLiving.worldObj.getGameRules().getGameRuleBooleanValue("doMobLoot") && event.entityLiving instanceof EntitySheep) {
-			int amount = rand.nextInt(3) + 1 + rand.nextInt(1 + event.lootingLevel);
+				&& event.entityLiving.worldObj.getGameRules().getGameRuleBooleanValue("doMobLoot") && event.entityLiving instanceof EntitySheep && !event.entityLiving.isChild()) {
+			int amount = rand.nextInt(2) + 1 + rand.nextInt(1 + event.lootingLevel);
 			for (int i = 0; i < amount; i++)
 				if (event.entityLiving.isBurning()) {
 					addDrop(new ItemStack(ModItems.MUTTON_COOKED.get()), event.entityLiving, event.drops);
@@ -1559,8 +1575,11 @@ public class ServerEventHandler {
 		if (ModBlocks.WITHER_ROSE.isEnabled() && event.entity instanceof EntityLivingBase && event.source.getEntity() instanceof EntityWither) {
 			World world = event.entity.worldObj;
 			Entity entity = event.entity;
-			if (world.getGameRules().getGameRuleBooleanValue("mobGriefing") && ModBlocks.WITHER_ROSE.get().canPlaceBlockAt(world, (int) entity.posX, (int) entity.posY, (int) entity.posZ)) {
-				world.setBlock((int) entity.posX, (int) entity.posY, (int) entity.posZ, ModBlocks.WITHER_ROSE.get());
+			int x = MathHelper.floor_double(entity.posX);
+			int y = MathHelper.floor_double(entity.boundingBox.minY);
+			int z = MathHelper.floor_double(entity.posZ);
+			if (world.getGameRules().getGameRuleBooleanValue("mobGriefing") && world.isAirBlock(x, y, z) && ModBlocks.WITHER_ROSE.get().canPlaceBlockAt(world, x, y, z)) {
+				world.setBlock(x, y, z, ModBlocks.WITHER_ROSE.get());
 			} else {
 				addDrop(ModBlocks.WITHER_ROSE.newItemStack(1, 0), event.entityLiving, event.drops);
 			}
@@ -1582,12 +1601,16 @@ public class ServerEventHandler {
 	}
 
 	private void dropHead(EntityLivingBase entity, DamageSource source, int looting, List<EntityItem> drops) {
-		if (isPoweredCreeper(source)) {
+		if (isPoweredCreeper(source) && !source.getEntity().getEntityData().getBoolean(DROPPED_HEAD)) {
 			int meta = getHeadMetadata(entity);
 			if (meta >= 0)
 				addDrop(new ItemStack(Items.skull, 1, meta), entity, drops);
 			else if (ModBlocks.PIGLIN_HEAD.isEnabled() && dropsPiglinHead(entity))
 				addDrop(ModBlocks.PIGLIN_HEAD.newItemStack(), entity, drops);
+			else
+				return;
+			//Only one for each explosion
+			source.getEntity().getEntityData().setBoolean(DROPPED_HEAD, true);
 		}
 	}
 
@@ -1615,10 +1638,10 @@ public class ServerEventHandler {
 	}
 
 	private int getHeadMetadata(EntityLivingBase entity) {
-		if (entity.getClass() == EntityZombie.class)
+		if (entity.getClass() == EntityZombie.class && !((EntityZombie) entity).isVillager())
 			return 2;
-		else if (entity.getClass() == EntitySkeleton.class && ((EntitySkeleton) entity).getSkeletonType() == 0)
-			return 0;
+		else if (ModernMobs.getType(entity) == EntitySkeleton.class)
+			return ((EntitySkeleton) entity).getSkeletonType();
 		else if (entity.getClass() == EntityCreeper.class)
 			return 4;
 
@@ -1742,14 +1765,10 @@ public class ServerEventHandler {
 			golem.tasks.addTask(5, new EntityAIOfferFlower(golem));
 		}
 		if (event.entity instanceof EntityPig pig) {
-			if (ModItems.BEETROOT.isEnabled()) {
-				pig.tasks.addTask(4, new EntityAITempt(pig, 1.2, ModItems.BEETROOT.get(), false));
-			}
+			pig.tasks.addTask(4, new EntityAITemptWith(pig, 1.2D, stack -> isNewFood(pig, stack)));
 		} else if (event.entity instanceof EntityChicken chicken) {
-			if (ModItems.BEETROOT.isEnabled()) {
-				chicken.tasks.addTask(3, new EntityAITempt(chicken, 1.0D, ModItems.BEETROOT_SEEDS.get(), false));
-			}
-		} else if (ConfigEntities.enableRabbit && event.entity instanceof EntityWolf wolf) {
+			chicken.tasks.addTask(3, new EntityAITemptWith(chicken, 1.0D, stack -> isNewFood(chicken, stack)));
+		} else if (ConfigEntities.enableRabbit && event.entity instanceof EntityWolf wolf && !(ConfigEntities.enableModernWolves && ModernMobs.isKnown(wolf))) {
 			wolf.targetTasks.addTask(4, new EntityAITargetNonTamed(wolf, EntityRabbit.class, 200, false));
 		} else if (event.entity instanceof EntityVillager villager) {
 			for (Object obj : villager.tasks.taskEntries) {
@@ -1775,16 +1794,16 @@ public class ServerEventHandler {
 		World world = event.entityPlayer.worldObj;
 
 		Entity target = event.target;
+		if (stack != null && stack.getItem() instanceof ItemMobSpawnEgg && ItemMobSpawnEgg.spawnBaby(stack, event.entityPlayer, target)) {
+			event.setCanceled(true);
+			return;
+		}
 		if (target instanceof EntityAnimal && stack != null) {
 			EntityAnimal animal = (EntityAnimal) event.target;
 			if (!animal.isChild()) {
-				if (animal instanceof EntityPig) {
-					if (stack.getItem() == ModItems.BEETROOT.get() && ConfigBlocksItems.enableBeetroot)
-						setAnimalInLove(animal, event.entityPlayer, stack);
-				} else if (animal instanceof EntityChicken)
-					if (stack.getItem() == ModItems.BEETROOT_SEEDS.get() && ConfigBlocksItems.enableBeetroot)
-						setAnimalInLove(animal, event.entityPlayer, stack);
-			} else if (ConfigEntities.enableBabyGrowthBoost && isFoodItem(animal, stack)) {
+				if (isNewFood(animal, stack) && animal.getGrowingAge() == 0)
+					setAnimalInLove(animal, event.entityPlayer, stack);
+			} else if (ConfigEntities.enableBabyGrowthBoost && isFoodItem(animal, stack) && !feedsOwnBabies(animal) && !(animal instanceof EntityWolf wolf && wolf.isTamed() && wolf.getHealth() < wolf.getMaxHealth())) {
 				feedBaby(animal, event.entityPlayer, stack);
 			}
 
@@ -1805,9 +1824,11 @@ public class ServerEventHandler {
 
 		// --- Milk Mooshroom --- //
 		if (target instanceof EntityCow && stack != null && ConfigSounds.horseEatCowMilk) {
-			if (target instanceof EntityMooshroom && stack.getItem() == Items.bowl) {
-				world.playSoundEffect(target.posX, target.posY, target.posZ, Reference.MCAssetVer + ":entity.mooshroom.milk", 1.0F, 0.9F + (world.rand.nextInt(3) - 1) * 0.1F);
-			} else if (stack.getItem() == Items.bucket) {
+			if (target instanceof EntityMooshroom mooshroom && stack.getItem() == Items.bowl) {
+				if (!mooshroom.isChild() && !Mooshrooms.hasEffect(mooshroom)) {
+					world.playSoundEffect(target.posX, target.posY, target.posZ, Reference.MCAssetVer + ":entity.mooshroom.milk", 1.0F, 1.0F);
+				}
+			} else if (stack.getItem() == Items.bucket && !((EntityCow) target).isChild()) {
 				world.playSoundEffect(target.posX, target.posY, target.posZ, Reference.MCAssetVer + ":entity.cow.milk", 1.0F, 1.0F);
 			}
 			return;
@@ -1842,7 +1863,7 @@ public class ServerEventHandler {
 
 	private void feedBaby(EntityAnimal animal, EntityPlayer player, ItemStack stack) {
 		int currentAge = animal.getGrowingAge();
-		int age = (int) (-currentAge * 0.1F);
+		int age = (int) (-currentAge / 20 * 0.1F) * 20;
 		animal.setGrowingAge(currentAge + age);
 		player.swingItem();
 		MobSoundHandler.playEatSound(animal);
@@ -1860,15 +1881,36 @@ public class ServerEventHandler {
 				player.inventory.setInventorySlotContents(player.inventory.currentItem, null);
 	}
 
+	/**
+	 * These already grow when they are clicked with food.
+	 */
+	private static boolean feedsOwnBabies(EntityAnimal animal) {
+		return animal instanceof EntityHorse || animal instanceof EntityAxolotl || animal instanceof EntityAbstractNautilus;
+	}
+
 	private boolean isFoodItem(EntityAnimal animal, ItemStack food) {
-		if (animal.isBreedingItem(food))
-			return true;
-		if (animal instanceof EntityPig && food.getItem() == ModItems.BEETROOT.get() && ConfigBlocksItems.enableBeetroot)
-			return true;
-		return animal instanceof EntityChicken && food.getItem() == ModItems.BEETROOT_SEEDS.get() && ConfigBlocksItems.enableBeetroot;
+		return animal.isBreedingItem(food) || isNewFood(animal, food);
+	}
+
+	/**
+	 * What only newer versions feed them.
+	 */
+	private static boolean isNewFood(EntityAnimal animal, ItemStack stack) {
+		if (stack == null) {
+			return false;
+		}
+		Item item = stack.getItem();
+		if (animal instanceof EntityPig) {
+			return item == Items.potato || ModItems.BEETROOT.isEnabled() && item == ModItems.BEETROOT.get();
+		}
+		return animal instanceof EntityChicken && (ModItems.BEETROOT_SEEDS.isEnabled() && item == ModItems.BEETROOT_SEEDS.get()
+				|| ModItems.TORCHFLOWER_SEEDS.isEnabled() && item == ModItems.TORCHFLOWER_SEEDS.get() || ModItems.PITCHER_POD.isEnabled() && item == ModItems.PITCHER_POD.get());
 	}
 
 	private float applyArmorCalculations(EntityLivingBase entity, DamageSource p_70655_1_, float p_70655_2_) {
+		if (ModernArmor.appliesTo(entity)) {
+			return ModernArmor.absorb(entity, p_70655_1_, p_70655_2_);
+		}
 		if (!p_70655_1_.isUnblockable()) {
 			int i = 25 - entity.getTotalArmorValue();
 			float f1 = p_70655_2_ * i;
@@ -2088,21 +2130,16 @@ public class ServerEventHandler {
 		// If the attacker is a player spawn the hearts aligned and facing it
 		if (event.source instanceof EntityDamageSource) {
 			if (ConfigWorld.enableDmgIndicator) {
-				int amount = MathHelper.floor_float(Math.min(event.entityLiving.getHealth(), event.ammount) / 2F);
-				amount = (int) applyArmorCalculations(event.entityLiving, event.source, amount);
-				amount = (int) applyPotionDamageCalculations(event.entityLiving, event.source, amount);
-				amount = Math.min(amount, 25);
+				float damage = applyPotionDamageCalculations(event.entityLiving, event.source, applyArmorCalculations(event.entityLiving, event.source, event.ammount));
+				int amount = Math.min((int) (Math.min(event.entityLiving.getHealth(), damage) / 2F), 25);
 				if (amount > 0) {
 					EntityDamageSource src = (EntityDamageSource) event.source;
 					Entity attacker = src.getSourceOfDamage();
 					if (attacker instanceof EntityPlayer player && !(attacker instanceof FakePlayer)) {
-						Vec3 look = player.getLookVec();
-						look.rotateAroundY((float) Math.PI / 2);
+						Entity target = event.entityLiving;
+						double y = target.boundingBox.minY + target.height * 0.5D;
 						for (int i = 0; i < amount; i++) {
-							double x = event.entityLiving.posX - (0.35D * look.xCoord / 2 * look.xCoord) + (i / 3);
-							double y = event.entityLiving.posY + (event.entityLiving.height * 0.75D);
-							double z = event.entityLiving.posZ - (0.35D * look.zCoord / 2 * look.zCoord) + (i / 3);
-							EtFuturum.networkWrapper.sendToAllAround(new BlackHeartParticlesMessage(x, y, z), new TargetPoint(player.worldObj.provider.dimensionId, x, y, z, 64));
+							EtFuturum.networkWrapper.sendToAllAround(new BlackHeartParticlesMessage(target.posX, y, target.posZ), new TargetPoint(target.worldObj.provider.dimensionId, target.posX, y, target.posZ, 64));
 						}
 					}
 				}
@@ -2218,7 +2255,7 @@ public class ServerEventHandler {
 	}
 
 	@SubscribeEvent
-	public void onExplosion(ExplosionEvent kaboom) {
+	public void onExplosion(ExplosionEvent.Detonate kaboom) {
 		if (ConfigBlocksItems.enableLingeringPotions && !kaboom.world.isRemote && kaboom.explosion.exploder instanceof EntityCreeper creeper) {
 			Collection<PotionEffect> collection = creeper.getActivePotionEffects();
 			if (!collection.isEmpty()) {
@@ -2228,7 +2265,7 @@ public class ServerEventHandler {
 
 				for (PotionEffect potioneffect : collection) {
 					NBTTagCompound compound2 = new NBTTagCompound();
-					potioneffect.writeCustomPotionEffectToNBT(compound2);
+					new PotionEffect(potioneffect.getPotionID(), Math.max(1, potioneffect.getDuration() / 4), potioneffect.getAmplifier(), potioneffect.getIsAmbient()).writeCustomPotionEffectToNBT(compound2);
 					potionList.appendTag(compound2);
 				}
 
@@ -2238,12 +2275,7 @@ public class ServerEventHandler {
 				EntityLingeringEffect entityareaeffectcloud = new EntityLingeringEffect(kaboom.world, potion, creeper);
 				entityareaeffectcloud.setPosition(creeper.posX, creeper.posY, creeper.posZ);
 				entityareaeffectcloud.setColorOverride(PotionHelper.calcPotionLiquidColor(collection));
-//              entityareaeffectcloud.setRadius(2.5F);
-//              entityareaeffectcloud.setRadiusOnUse(-0.5F);
-//              entityareaeffectcloud.setWaitTime(10);
-//              entityareaeffectcloud.setDuration(entityareaeffectcloud.getDuration() / 2);
-//              entityareaeffectcloud.setRadiusPerTick(-entityareaeffectcloud.getRadius() / (float)entityareaeffectcloud.getDuration());
-
+				entityareaeffectcloud.setSize(2.5F, 300);
 				kaboom.world.spawnEntityInWorld(entityareaeffectcloud);
 			}
 		}

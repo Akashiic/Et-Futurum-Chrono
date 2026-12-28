@@ -19,4 +19,9 @@ public class BlockShroomlight extends BaseBlock {
 	public boolean isLeaves(IBlockAccess world, int x, int y, int z) {
 		return true;
 	}
+
+	@Override
+	public int getMobilityFlag() {
+		return 0; //Pistons move it
+	}
 }

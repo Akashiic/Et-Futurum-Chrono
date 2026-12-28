@@ -1,6 +1,7 @@
 package ganymedes01.etfuturum.mixins.early.skeletons;
 
 import ganymedes01.etfuturum.entities.EntityTippedArrowSkeleton;
+import ganymedes01.etfuturum.entities.ModernMobs;
 import ganymedes01.etfuturum.entities.ai.EntityAIBowAttack;
 import ganymedes01.etfuturum.entities.ai.ExtendedEntityMoveHelper;
 import net.minecraft.entity.IRangedAttackMob;
@@ -36,7 +37,7 @@ public abstract class MixinEntitySkeleton extends EntityMob implements IRangedAt
 	@Inject(method = "setCombatTask", at = @At("RETURN"))
 	private void walkWhileShooting(CallbackInfo ci) {
 		EntitySkeleton skeleton = (EntitySkeleton) (Object) this;
-		if (skeleton.getClass() != EntitySkeleton.class && !(skeleton instanceof EntityTippedArrowSkeleton)) {
+		if (ModernMobs.getType(skeleton) != EntitySkeleton.class && !(skeleton instanceof EntityTippedArrowSkeleton)) {
 			return;
 		}
 		if (etfuturum$bowAttack == null) {

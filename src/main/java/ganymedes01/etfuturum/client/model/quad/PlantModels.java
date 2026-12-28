@@ -22,6 +22,9 @@ public final class PlantModels {
 	/** The first index is the number of leaves. Icon 0 are the leaves. */
 	public static final QuadModel[][] LEAF_LITTER = leafLitter();
 
+	/** The first index is the number of flowers. Icon 0 are the petals, icon 1 is the stem and has the color of the grass. */
+	public static final QuadModel[][] FLOWER_BED = flowerBed();
+
 	/** The first index is the age. Icon 0 to 2 are the side, top and bottom of the bulb, 3 to 6 are the plant for the ages 1 to 4. */
 	public static final QuadModel[] PITCHER_CROP_LOWER = pitcherCropLower();
 	/** Icon 7 is the plant at age 3, icon 8 is the plant at age 4. */
@@ -83,6 +86,29 @@ public final class PlantModels {
 				model.face(DOWN, area[0], 0.25D, area[1], area[2], 0.25D, area[3], 0, area[0], area[3], area[2], area[1]);
 			}
 			models[i] = model.tinted().inAllDirections();
+		}
+		return models;
+	}
+
+	private static QuadModel[][] flowerBed() {
+		//X and Z of the petals, their height and the positions of the stems
+		double[][] flowers = {{0, 0, 2.99D, 1.485D, 5.445D, 4.49D, 1.52D, 6.435D, 6.505D}, {0, 8, 1, 4.525D, 11.536D},
+				{8, 8, 2, 9.475D, 9.475D, 11.99D, 13.97D, 14.496D, 10.465D}, {8, 0, 2, 11.445D, 3.505D}};
+		QuadModel[][] models = new QuadModel[flowers.length][];
+		QuadModel model = new QuadModel();
+		for (int i = 0; i < flowers.length; i++) {
+			double[] flower = flowers[i];
+			double x = flower[0];
+			double z = flower[1];
+			double height = flower[2];
+			model.face(UP, x, height, z, x + 8, height, z + 8, 0, x, z, x + 8, z + 8);
+			model.face(DOWN, x, height, z, x + 8, height, z + 8, 0, x, z + 8, x + 8, z);
+			QuadModel stems = new QuadModel();
+			for (int stem = 3; stem < flower.length; stem += 2) {
+				stems.cross(flower[stem], flower[stem + 1], 1, 0, height, 1, 0, 7 - Math.round(height), 1, 7);
+			}
+			model.add(stems.tinted());
+			models[i] = new QuadModel().add(model).inAllDirections();
 		}
 		return models;
 	}

@@ -14,9 +14,12 @@ import java.util.Random;
 
 public class BlockNewEnchantmentTable extends BlockEnchantmentTable {
 
+	private static final int LIGHT = 7;
+
 	public BlockNewEnchantmentTable() {
 		setHardness(5.0F);
 		setResistance(2000.0F);
+		setLightLevel(LIGHT / 15.0F);
 		setBlockTextureName("enchanting_table");
 		setBlockName("enchantmentTable");
 		setCreativeTab(ConfigWorld.tileReplacementMode == -1 ? EtFuturum.creativeTabBlocks : null);

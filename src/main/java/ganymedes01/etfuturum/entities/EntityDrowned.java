@@ -72,6 +72,7 @@ public class EntityDrowned extends EntityZombie implements IRangedAttackMob, ITr
 	private static final int RIVER_SPAWN_CHANCE = 15;
 	private static final int OCEAN_SPAWN_CHANCE = 40;
 	private static final int OCEAN_SPAWN_DEPTH = 5;
+	private static final double NO_REINFORCEMENTS = -1;
 
 	private final SlowMotion slowMotion = new SlowMotion();
 	private boolean searchingForLand;
@@ -106,11 +107,11 @@ public class EntityDrowned extends EntityZombie implements IRangedAttackMob, ITr
 				return !(getAITarget() instanceof EntityDrowned) && super.shouldExecute();
 			}
 		});
-		addTarget(2, EntityPlayer.class, 10, true, this::isRightTarget);
-		addTarget(3, EntityVillager.class, 10, false, target -> true);
-		addTarget(3, EntityIronGolem.class, 10, true, target -> true);
-		addTarget(3, EntityAxolotl.class, 10, true, target -> true);
-		addTarget(5, EntityTurtle.class, 10, true, target -> ((EntityTurtle) target).isChild() && !target.isInWater());
+		addTarget(2, EntityPlayer.class, 3, true, this::isRightTarget);
+		addTarget(3, EntityVillager.class, 3, false, target -> true);
+		addTarget(3, EntityIronGolem.class, 3, true, target -> true);
+		addTarget(3, EntityAxolotl.class, 3, true, target -> !((EntityAxolotl) target).isPlayingDead());
+		addTarget(5, EntityTurtle.class, 3, true, target -> ((EntityTurtle) target).isChild() && !target.isInWater());
 	}
 
 	/**
@@ -130,8 +131,10 @@ public class EntityDrowned extends EntityZombie implements IRangedAttackMob, ITr
 	protected void applyEntityAttributes() {
 		super.applyEntityAttributes();
 		getEntityAttribute(SharedMonsterAttributes.followRange).setBaseValue(35);
-		// The ones that EntityZombie calls for help are always normal zombies, so it never does, also with the bonus of leaders
-		getEntityAttribute(field_110186_bp).setBaseValue(-1);
+		if (!ConfigEntities.enableModernZombies) {
+			// The ones that EntityZombie calls for help are always normal zombies then, so it never does, also with the bonus of leaders
+			getEntityAttribute(field_110186_bp).setBaseValue(NO_REINFORCEMENTS);
+		}
 	}
 
 	@Override
@@ -274,11 +277,6 @@ public class EntityDrowned extends EntityZombie implements IRangedAttackMob, ITr
 	@Override
 	public boolean canBreatheUnderwater() {
 		return true;
-	}
-
-	@Override
-	public double getYOffset() {
-		return super.getYOffset() - (isChild() ? 0 : 0.6D);
 	}
 
 	@Override
@@ -564,9 +562,8 @@ public class EntityDrowned extends EntityZombie implements IRangedAttackMob, ITr
 
 		@Override
 		public boolean shouldExecute() {
-			// The shore is out of its reach from further down. Counts three at a time because this is only asked in every third tick.
-			runDelay = Math.max(runDelay - 3, 0);
-			return runDelay == 0 && !worldObj.isDaytime() && isInWater() && boundingBox.minY >= getSeaLevel(worldObj) - 2 && super.shouldExecute();
+			// The shore is out of its reach from further down
+			return !worldObj.isDaytime() && isInWater() && boundingBox.minY >= getSeaLevel(worldObj) - 2 && super.shouldExecute();
 		}
 
 		@Override

@@ -73,7 +73,8 @@ public class BlockDeepslate extends BlockRotatedPillar {
 	}
 
 	public static void doDeepslateRedoCheck(World world, int x, int y, int z) {
-		if (!EtFuturumLateWorldGenerator.stopRecording && !world.getChunkFromBlockCoords(x, z).sendUpdates) {
+		if (!EtFuturumLateWorldGenerator.stopRecording && EtFuturumLateWorldGenerator.doesDimensionSupportLayerDeepslate(world.provider.dimensionId)
+				&& !world.getChunkFromBlockCoords(x, z).sendUpdates) {
 			Map<Long, List<Integer>> map = EtFuturumLateWorldGenerator.deepslateRedoCache.computeIfAbsent(world.provider.dimensionId, k -> Maps.newConcurrentMap());
 			List<Integer> posSet = map.computeIfAbsent(ChunkCoordIntPair.chunkXZ2Int(x >> 4, z >> 4), k -> Lists.newLinkedList());
 			posSet.add((x & 0xF) << 12 | (y & 0xFF) << 4 | (z & 0xF));

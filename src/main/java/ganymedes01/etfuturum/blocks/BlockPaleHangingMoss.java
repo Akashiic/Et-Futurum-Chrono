@@ -106,14 +106,9 @@ public class BlockPaleHangingMoss extends BlockHangingPlant implements IGrowable
 	}
 
 	@Override
-	public double getMaxModelOffset() {
-		return 0;
-	}
-
-	@Override
 	@SideOnly(Side.CLIENT)
 	public IIcon getIcon(int side, int meta) {
-		return meta == BODY ? blockIcon : tipIcon;
+		return meta == BODY || side == 1 ? blockIcon : tipIcon; //The item asks for the upper side, and the block in the world for the lower one
 	}
 
 	@Override

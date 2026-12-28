@@ -26,6 +26,8 @@ import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
+import net.minecraft.inventory.Container;
+import net.minecraft.inventory.IInventory;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
@@ -63,6 +65,16 @@ public class BlockShulkerBox extends BlockContainer {
 	public float getExplosionResistance(Entity par1Entity, World world, int x, int y, int z, double explosionX, double explosionY, double explosionZ) {
 		if (((TileEntityShulkerBox) world.getTileEntity(x, y, z)).type.ordinal() >= 7) return 10000F;
 		return super.getExplosionResistance(par1Entity, world, x, y, z, explosionX, explosionY, explosionZ);
+	}
+
+	@Override
+	public boolean hasComparatorInputOverride() {
+		return true;
+	}
+
+	@Override
+	public int getComparatorInputOverride(World world, int x, int y, int z, int side) {
+		return world.getTileEntity(x, y, z) instanceof IInventory inventory ? Container.calcRedstoneFromInventory(inventory) : 0;
 	}
 
 	@Override
@@ -158,7 +170,7 @@ public class BlockShulkerBox extends BlockContainer {
 			}
 
 			if (flag) {
-				player.openGui(EtFuturum.instance, GUIIDs.SHULKER_BOX, world, x, y, z);
+				player.openGui(EtFuturum.instance, GUIIDs.withType(GUIIDs.SHULKER_BOX, shulker.type), world, x, y, z);
 			}
 
 			return true;

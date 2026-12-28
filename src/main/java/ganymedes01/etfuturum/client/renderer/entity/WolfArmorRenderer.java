@@ -1,10 +1,12 @@
 package ganymedes01.etfuturum.client.renderer.entity;
 
 import ganymedes01.etfuturum.client.OpenGLHelper;
+import ganymedes01.etfuturum.client.model.WolfBoxes;
+import ganymedes01.etfuturum.client.renderer.TintedTextures;
+import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
 import ganymedes01.etfuturum.core.handlers.WolfArmorHandler;
 import ganymedes01.etfuturum.items.ItemWolfArmor;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.model.ModelRenderer;
 import net.minecraft.client.model.ModelWolf;
 import net.minecraft.entity.passive.EntityWolf;
 import net.minecraft.item.ItemStack;
@@ -22,6 +24,7 @@ public final class WolfArmorRenderer {
 	private static final ResourceLocation[] CRACKS = {AnimatedMobRenderer.getTexture("wolf_armor_crackiness_low"),
 			AnimatedMobRenderer.getTexture("wolf_armor_crackiness_medium"), AnimatedMobRenderer.getTexture("wolf_armor_crackiness_high")};
 	private static final float SCALE = 0.0625F;
+	private static final int WHITE = 0xFFFFFF;
 	private static final ModelWolf MODEL = createModel();
 
 	private WolfArmorRenderer() {
@@ -32,26 +35,9 @@ public final class WolfArmorRenderer {
 	 */
 	private static ModelWolf createModel() {
 		ModelWolf model = new ModelWolf();
-		float grow = 0.2F;
-		ModelRenderer head = clear(model, 0);
-		head.setTextureOffset(0, 0).addBox(-3, -3, -2, 6, 6, 4, grow);
-		head.setTextureOffset(16, 14).addBox(-3, -5, 0, 2, 2, 1, grow);
-		head.setTextureOffset(16, 14).addBox(1, -5, 0, 2, 2, 1, grow);
-		head.setTextureOffset(0, 10).addBox(-1.5F, 0, -5, 3, 3, 4, grow);
-		clear(model, 1).setTextureOffset(18, 14).addBox(-4, -2, -3, 6, 9, 6, grow);
-		clear(model, 2).setTextureOffset(21, 0).addBox(-4, -3, -3, 8, 6, 7, grow);
-		for (int i = 3; i < 7; i++) {
-			clear(model, i).setTextureOffset(0, 18).addBox(-1, 0, -1, 2, 8, 2, grow);
-		}
-		clear(model, 7).setTextureOffset(9, 18).addBox(-1, 0, -1, 2, 8, 2, grow);
+		WolfBoxes.replace(model, 0.2F, ConfigFunctions.enableNewTextures);
 		model.isChild = false;
 		return model;
-	}
-
-	private static ModelRenderer clear(ModelWolf model, int part) {
-		ModelRenderer renderer = (ModelRenderer) model.boxList.get(part);
-		renderer.cubeList.clear();
-		return renderer;
 	}
 
 	/**
@@ -62,13 +48,10 @@ public final class WolfArmorRenderer {
 		if (armor == null || wolf.isChild() || wolf.isInvisible()) {
 			return;
 		}
-		// The collar was drawn in its color
-		GL11.glColor3f(1, 1, 1);
 		draw(wolf, partialTicks, TEXTURE);
 		int color = ItemWolfArmor.getColor(armor);
 		if (color != ItemWolfArmor.NO_COLOR) {
-			GL11.glColor3f((color >> 16 & 255) / 255F, (color >> 8 & 255) / 255F, (color & 255) / 255F);
-			draw(wolf, partialTicks, DYED_TEXTURE);
+			draw(wolf, partialTicks, DYED_TEXTURE, color);
 			GL11.glColor3f(1, 1, 1);
 		}
 		int cracks = WolfArmorHandler.getCracks(armor);
@@ -83,7 +66,12 @@ public final class WolfArmorRenderer {
 	}
 
 	private static void draw(EntityWolf wolf, float partialTicks, ResourceLocation texture) {
+		draw(wolf, partialTicks, texture, WHITE);
+	}
+
+	private static void draw(EntityWolf wolf, float partialTicks, ResourceLocation texture, int color) {
 		Minecraft.getMinecraft().getTextureManager().bindTexture(texture);
+		TintedTextures.dye(color);
 		float amount = Math.min(1, wolf.prevLimbSwingAmount + (wolf.limbSwingAmount - wolf.prevLimbSwingAmount) * partialTicks);
 		float swing = wolf.limbSwing - wolf.limbSwingAmount * (1 - partialTicks);
 		float headYaw = interpolate(wolf.prevRotationYawHead, wolf.rotationYawHead, partialTicks) - interpolate(wolf.prevRenderYawOffset, wolf.renderYawOffset, partialTicks);

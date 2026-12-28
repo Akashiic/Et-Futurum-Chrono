@@ -8,6 +8,7 @@ import ganymedes01.etfuturum.client.model.quad.QuadModel;
 import ganymedes01.etfuturum.client.sound.ModSounds;
 import ganymedes01.etfuturum.core.utils.HorizontalFacing;
 import ganymedes01.etfuturum.core.utils.WoodVariant;
+import ganymedes01.etfuturum.shapes.BlockSupport;
 import ganymedes01.etfuturum.tileentities.TileEntityHangingSign;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockFence;
@@ -96,7 +97,7 @@ public class BlockHangingSign extends BlockQuadModel {
 
 	static boolean canHangFrom(World world, int x, int y, int z) {
 		Block block = world.getBlock(x, y, z);
-		return block.isSideSolid(world, x, y, z, ForgeDirection.DOWN) || block instanceof BlockHangingSign || block instanceof BlockFence || block instanceof BlockWall
+		return BlockSupport.canHangFrom(world, x, y, z) || block instanceof BlockHangingSign || block instanceof BlockFence || block instanceof BlockWall
 				|| block instanceof BlockPane || block instanceof BlockChain && (world.getBlockMetadata(x, y, z) & 12) == 0;
 	}
 

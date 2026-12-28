@@ -34,7 +34,7 @@ public class TotemFX extends EtFuturumFXParticle {
 		motionX *= DRAG / NORMAL_DRAG;
 		motionY *= DRAG / NORMAL_DRAG;
 		motionZ *= DRAG / NORMAL_DRAG;
-		currentTexture = Math.max(TEXTURES - 1 - particleAge * TEXTURES / particleMaxAge, 0);
+		currentTexture = TEXTURES - 1 - getFrame();
 	}
 
 	@Override

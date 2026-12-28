@@ -47,7 +47,7 @@ public class WolfPupModel extends AnimatedModel<EntityWolf> {
 		if (wolf.isSitting()) {
 			body.rotationPointY += 2;
 			body.rotationPointZ--;
-			body.rotateAngleX = (float) Math.PI / 4 - 1;
+			body.rotateAngleX = (float) -Math.PI / 4;
 			tail.rotationPointY += 4.5F;
 			tail.rotationPointZ--;
 			for (AnimatedPart leg : new AnimatedPart[]{rightHindLeg, leftHindLeg}) {

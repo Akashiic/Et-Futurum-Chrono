@@ -39,8 +39,8 @@ public class BlockBigDripleaf extends Block implements IQuadModelBlock, IGrowabl
 
 	private static final int TILT_NONE = 0;
 	private static final int TILT_UNSTABLE = 1;
-	private static final int TILT_PARTIAL = 2;
-	private static final int TILT_FULL = 3;
+	public static final int TILT_PARTIAL = 2;
+	public static final int TILT_FULL = 3;
 	private static final int[] TICKS_UNTIL_NEXT_TILT = {-1, 10, 10, 100};
 
 	private static final int MIN_HEIGHT = 2;
@@ -66,7 +66,7 @@ public class BlockBigDripleaf extends Block implements IQuadModelBlock, IGrowabl
 	 */
 	static boolean isSoil(Block ground) {
 		return ground == Blocks.clay || ground == Blocks.grass || ground == Blocks.dirt || ground == Blocks.mycelium || ground instanceof BlockFarmland
-				|| ground == ModBlocks.MOSS_BLOCK.get() || ground == ModBlocks.PALE_MOSS_BLOCK.get() || ground == ModBlocks.ROOTED_DIRT.get() || ground == ModBlocks.COARSE_DIRT.get()
+				|| ground == ModBlocks.MOSS_BLOCK.get() || ground == ModBlocks.ROOTED_DIRT.get() || ground == ModBlocks.COARSE_DIRT.get()
 				|| ground == ModBlocks.MUD.get() || ground == ModBlocks.MUDDY_MANGROVE_ROOTS.get();
 	}
 
@@ -148,7 +148,7 @@ public class BlockBigDripleaf extends Block implements IQuadModelBlock, IGrowabl
 		}
 	}
 
-	private static int getTilt(int meta) {
+	public static int getTilt(int meta) {
 		return meta >> 2;
 	}
 

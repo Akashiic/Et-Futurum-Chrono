@@ -9,29 +9,33 @@ public class FallingDustFX extends EtFuturumFXParticle {
 	final float rotSpeed;
 
 	public FallingDustFX(World world, double x, double y, double z, int color) {
-		super(world, x, y, z, 0, 0, 0, 60 + CustomParticles.rand.nextInt(12), 1, color, "textures/particle/particles.png", 8);
-		this.particleScale *= 0.75F;
-		this.particleScale *= 0.9F;
-		this.oSize = this.particleScale;
-		this.particleMaxAge = (int) (32.0D / (Math.random() * 0.8D + 0.2D));
-		this.particleMaxAge = (int) ((float) this.particleMaxAge * 0.9F);
-		this.rotSpeed = ((float) Math.random() - 0.5F) * 0.1F;
-		this.particleAngle = (float) Math.random() * ((float) Math.PI * 2F);
+		super(world, x, y, z, 0, 0, 0, 1, 1, color, "textures/particle/particles.png", 8);
+		motionX = motionY = motionZ = 0;
+		oSize = (particleRand.nextFloat() + 1) * 0.675F;
+		particleMaxAge = Math.max((int) ((int) (32 / (particleRand.nextFloat() * 0.8D + 0.2D)) * 0.9F), 1);
+		rotSpeed = (particleRand.nextFloat() - 0.5F) * 0.1F;
+		particleAngle = prevParticleAngle = particleRand.nextFloat() * (float) Math.PI * 2;
 		noClip = false;
+		setParticleTextureIndex(7);
 	}
 
 	@Override
 	public void onUpdate() {
-		super.onUpdate();
-		this.setParticleTextureIndex(7 - this.particleAge * 8 / this.particleMaxAge);
-
-		this.particleAngle += (float) Math.PI * this.rotSpeed * 2.0F;
-
-		if (this.isCollided) {
-			this.prevParticleAngle = this.particleAngle = 0.0F;
+		prevPosX = posX;
+		prevPosY = posY;
+		prevPosZ = posZ;
+		if (particleAge++ >= particleMaxAge) {
+			setDead();
+			return;
 		}
-		this.motionY -= 0.003000000026077032D;
-		this.motionY = Math.max(this.motionY, -0.14000000059604645D);
+		setParticleTextureIndex(7 - getFrame());
+		prevParticleAngle = particleAngle;
+		particleAngle += (float) Math.PI * rotSpeed * 2;
+		if (onGround) {
+			prevParticleAngle = particleAngle = 0;
+		}
+		moveEntity(motionX, motionY, motionZ);
+		motionY = Math.max(motionY - 0.003D, -0.14D);
 	}
 
 	@Override

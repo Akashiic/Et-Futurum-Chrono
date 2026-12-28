@@ -1,7 +1,6 @@
 package ganymedes01.etfuturum.client;
 
 import ganymedes01.etfuturum.lib.EnumColor;
-import net.minecraft.block.material.MapColor;
 import net.minecraft.client.renderer.texture.AbstractTexture;
 import net.minecraft.client.renderer.texture.TextureUtil;
 import net.minecraft.client.resources.IResourceManager;
@@ -76,21 +75,27 @@ public class LayeredColorMaskTexture extends AbstractTexture {
 				BufferedImage layer = layerImages.get(j);
 
 				if (layer != null) {
-					MapColor mapcolor = listDyeColors.get(j).getMapColour();
+					int dyeColor = listDyeColors.get(j).getColor();
 
 					// Resource packs may ship masks with a different size or colour type than the base image,
 					// so normalize them instead of dropping the layer
 					BufferedImage mask = new BufferedImage(width, height, BufferedImage.TYPE_4BYTE_ABGR);
 					mask.getGraphics().drawImage(layer, 0, 0, width, height, null);
 
+					boolean hasShades = !hasBlackBackground(mask);
 					for (int k = 0; k < height; ++k)
 						for (int l = 0; l < width; ++l) {
 							int i1 = mask.getRGB(l, k);
 
+							if (hasShades) {
+								mask.setRGB(l, k, multiplyColor(i1, dyeColor));
+								continue;
+							}
+
 							if ((i1 & -16777216) != 0) {
 								int j1 = (i1 & 16711680) << 8 & -16777216;
 								int k1 = base.getRGB(l, k);
-								int l1 = multiplyColor(k1, mapcolor.colorValue) & 16777215;
+								int l1 = multiplyColor(k1, dyeColor) & 16777215;
 								mask.setRGB(l, k, j1 | l1);
 							}
 						}
@@ -104,6 +109,21 @@ public class LayeredColorMaskTexture extends AbstractTexture {
 		}
 
 		TextureUtil.uploadTextureImage(getGlTextureId(), bufferedimage);
+	}
+
+	/**
+	 * The patterns were white on black, and the shades came from the texture below. In newer versions they are transparent and have the shades of the cloth.
+	 */
+	private static boolean hasBlackBackground(BufferedImage mask) {
+		for (int y = 0; y < mask.getHeight(); y++) {
+			for (int x = 0; x < mask.getWidth(); x++) {
+				int color = mask.getRGB(x, y);
+				if (color >>> 24 == 255 && (color >> 16 & 255) < 128) {
+					return true;
+				}
+			}
+		}
+		return false;
 	}
 
 	private int multiplyColor(int p_180188_0_, int p_180188_1_) {

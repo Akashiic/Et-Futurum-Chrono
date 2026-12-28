@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.blocks;
 
+import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
 import ganymedes01.etfuturum.tileentities.TileEntityTestBlock;
 import net.minecraft.block.Block;
 import net.minecraft.tileentity.TileEntity;
@@ -59,6 +60,11 @@ public class BlockTestBlock extends BlockOperator {
 	}
 
 	@Override
+	public boolean canConnectRedstone(IBlockAccess world, int x, int y, int z, int side) {
+		return false;
+	}
+
+	@Override
 	public int isProvidingWeakPower(IBlockAccess world, int x, int y, int z, int side) {
 		TileEntityTestBlock tile = getTile(world, x, y, z);
 		return tile != null && tile.isTriggered() && getMode(world.getBlockMetadata(x, y, z)) == TileEntityTestBlock.Mode.START ? SIGNAL : 0;
@@ -66,7 +72,7 @@ public class BlockTestBlock extends BlockOperator {
 
 	@Override
 	public boolean shouldCheckWeakPower(IBlockAccess world, int x, int y, int z, int side) {
-		return false;
+		return ConfigFunctions.enableModernRedstone;
 	}
 
 	@Override

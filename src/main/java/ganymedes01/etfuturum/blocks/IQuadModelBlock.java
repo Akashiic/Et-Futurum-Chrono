@@ -3,6 +3,8 @@ package ganymedes01.etfuturum.blocks;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import ganymedes01.etfuturum.client.model.quad.QuadModel;
+import ganymedes01.etfuturum.shapes.PlantOffset;
+import net.minecraft.block.Block;
 import net.minecraft.util.IIcon;
 import net.minecraft.world.IBlockAccess;
 
@@ -37,9 +39,14 @@ public interface IQuadModelBlock {
 	IIcon getModelIcon(int icon, int meta);
 
 	/**
-	 * @return How far the model is moved away from the center of the block at most, in a direction that depends on its position
+	 * @return The color of the tinted parts. Unlike the color of the block it isn't used for particles.
 	 */
-	default double getMaxModelOffset() {
-		return 0;
+	@SideOnly(Side.CLIENT)
+	default int getModelColor(IBlockAccess world, int x, int y, int z) {
+		return ((Block) this).colorMultiplier(world, x, y, z);
+	}
+
+	default PlantOffset getModelOffset() {
+		return PlantOffset.NONE;
 	}
 }

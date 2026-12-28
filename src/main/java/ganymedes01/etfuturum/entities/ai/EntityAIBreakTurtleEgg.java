@@ -17,6 +17,7 @@ public class EntityAIBreakTurtleEgg extends EntityAIMoveToBlock {
 	private static final int SEARCH_LENGTH = 24;
 	private static final int SEARCH_HEIGHT = 3;
 	private static final int BREAK_TICKS = 60;
+	private static final int WAIT_AFTER_EGG_FOUND = 20;
 	private static final double REACH = 1.14D;
 	private static final double JUMP_SPEED = 0.3D;
 
@@ -30,7 +31,11 @@ public class EntityAIBreakTurtleEgg extends EntityAIMoveToBlock {
 
 	@Override
 	public boolean shouldExecute() {
-		return mob.worldObj.getGameRules().getGameRuleBooleanValue("mobGriefing") && super.shouldExecute();
+		if (!mob.worldObj.getGameRules().getGameRuleBooleanValue("mobGriefing") || !super.shouldExecute()) {
+			return false;
+		}
+		runDelay = WAIT_AFTER_EGG_FOUND;
+		return true;
 	}
 
 	@Override

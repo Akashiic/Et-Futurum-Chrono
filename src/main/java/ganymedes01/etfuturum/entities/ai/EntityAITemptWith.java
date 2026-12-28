@@ -1,11 +1,13 @@
 package ganymedes01.etfuturum.entities.ai;
 
 import ganymedes01.etfuturum.offhand.OtherHand;
+import ganymedes01.etfuturum.spectator.SpectatorMode;
 import net.minecraft.entity.EntityCreature;
 import net.minecraft.entity.ai.EntityAIBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 
+import java.util.List;
 import java.util.function.Predicate;
 
 /**
@@ -13,7 +15,8 @@ import java.util.function.Predicate;
  */
 public class EntityAITemptWith extends EntityAIBase {
 
-	private static final int COOLDOWN = 100;
+	/** About 100 ticks, because tasks that don't run are asked in every third tick. */
+	private static final int COOLDOWN = 34;
 	private static final double RANGE = 10;
 	private static final double STOP_DISTANCE = 2.5D;
 
@@ -36,13 +39,31 @@ public class EntityAITemptWith extends EntityAIBase {
 			cooldown--;
 			return false;
 		}
-		player = entity.worldObj.getClosestPlayerToEntity(entity, RANGE);
-		return isTempting();
+		player = findPlayer();
+		return player != null;
 	}
 
 	@Override
 	public boolean continueExecuting() {
-		return isTempting() && player.isEntityAlive() && entity.getDistanceSqToEntity(player) < RANGE * RANGE;
+		player = findPlayer();
+		return player != null;
+	}
+
+	/**
+	 * @return The nearest one with food, others can be closer
+	 */
+	@SuppressWarnings("unchecked")
+	private EntityPlayer findPlayer() {
+		EntityPlayer nearest = null;
+		double nearestDistance = RANGE * RANGE;
+		for (EntityPlayer candidate : (List<EntityPlayer>) entity.worldObj.playerEntities) {
+			double distance = entity.getDistanceSqToEntity(candidate);
+			if (distance < nearestDistance && candidate.isEntityAlive() && !SpectatorMode.isSpectator(candidate) && (isFood(candidate.getHeldItem()) || isFood(OtherHand.get(candidate)))) {
+				nearest = candidate;
+				nearestDistance = distance;
+			}
+		}
+		return nearest;
 	}
 
 	/**
@@ -50,10 +71,6 @@ public class EntityAITemptWith extends EntityAIBase {
 	 */
 	protected double getStopDistance() {
 		return STOP_DISTANCE;
-	}
-
-	private boolean isTempting() {
-		return player != null && (isFood(player.getHeldItem()) || isFood(OtherHand.get(player)));
 	}
 
 	private boolean isFood(ItemStack stack) {

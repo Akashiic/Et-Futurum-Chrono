@@ -204,4 +204,9 @@ public class BlockCopperGolemStatue extends BlockQuadModel implements IDegradabl
 	public QuadModel getItemModel() {
 		return FurnitureModels.COPPER_GOLEM_STATUE[0][0];
 	}
+
+	@Override
+	public int getMobilityFlag() {
+		return 1; //Pistons break it
+	}
 }

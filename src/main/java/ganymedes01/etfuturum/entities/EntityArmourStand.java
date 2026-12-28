@@ -1,25 +1,34 @@
 package ganymedes01.etfuturum.entities;
 
-import ganymedes01.etfuturum.EtFuturum;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import ganymedes01.etfuturum.ModItems;
+import ganymedes01.etfuturum.core.utils.EquipmentSlots;
+import ganymedes01.etfuturum.enchantment.Curse;
 import ganymedes01.etfuturum.lib.Reference;
-import ganymedes01.etfuturum.network.ArmourStandInteractMessage;
+import ganymedes01.etfuturum.vibration.VibrationEvent;
+import ganymedes01.etfuturum.vibration.VibrationManager;
+import net.minecraft.block.Block;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLiving;
+import net.minecraft.entity.effect.EntityLightningBolt;
 import net.minecraft.entity.item.EntityMinecart;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.projectile.EntityArrow;
+import net.minecraft.entity.projectile.EntityFireball;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.Item;
-import net.minecraft.item.ItemArmor;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
+import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.DamageSource;
+import net.minecraft.util.MathHelper;
 import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
+import net.minecraft.world.WorldServer;
 
 import java.util.List;
 
@@ -31,8 +40,24 @@ public class EntityArmourStand extends EntityLiving {
 	private static final Rotations DEFAULT_RIGHTARM_ROTATION = new Rotations(-15.0F, 0.0F, 10.0F);
 	private static final Rotations DEFAULT_LEFTLEG_ROTATION = new Rotations(-1.0F, 0.0F, -1.0F);
 	private static final Rotations DEFAULT_RIGHTLEG_ROTATION = new Rotations(1.0F, 0.0F, 1.0F);
-	private boolean canInteract;
-	private long punchCooldown;
+	private static final int WATCHER_FLAGS = 30;
+	private static final int FLAG_SMALL = 1;
+	private static final int FLAG_NO_GRAVITY = 2;
+	private static final int FLAG_ARMS = 4;
+	private static final int FLAG_NO_BASE_PLATE = 8;
+	private static final int FLAG_MARKER = 16;
+	private static final int DISABLE_TAKING_OFFSET = 8;
+	private static final int DISABLE_PUTTING_OFFSET = 16;
+	private static final byte STATE_HIT = 32;
+	private static final int MAX_HIT_INTERVAL = 5;
+	private static final float WIDTH = 0.5F;
+	private static final float HEIGHT = 1.975F;
+	private static final float SMALL_EYE_HEIGHT = 0.9875F;
+	private static final double MAX_CART_DISTANCE_SQ = 0.2D;
+	private static final double MIN_RENDER_SIZE = 4;
+
+	private int disabledSlots;
+	private long lastHit;
 	private Rotations headRotation;
 	private Rotations bodyRotation;
 	private Rotations leftArmRotation;
@@ -48,8 +73,8 @@ public class EntityArmourStand extends EntityLiving {
 		rightArmRotation = DEFAULT_RIGHTARM_ROTATION;
 		leftLegRotation = DEFAULT_LEFTLEG_ROTATION;
 		rightLegRotation = DEFAULT_RIGHTLEG_ROTATION;
-		noClip = hasNoGravity();
-		setSize(0.5F, 1.975F);
+		stepHeight = 0;
+		setSize(WIDTH, HEIGHT);
 	}
 
 	public EntityArmourStand(World world, double posX, double posY, double posZ) {
@@ -66,7 +91,7 @@ public class EntityArmourStand extends EntityLiving {
 		addRotationsToDataWatcher(21, DEFAULT_RIGHTARM_ROTATION);
 		addRotationsToDataWatcher(24, DEFAULT_LEFTLEG_ROTATION);
 		addRotationsToDataWatcher(27, DEFAULT_RIGHTLEG_ROTATION);
-		dataWatcher.addObject(30, (byte) 0);
+		dataWatcher.addObject(WATCHER_FLAGS, (byte) 0);
 		func_110163_bv(); // enablePersistence
 	}
 
@@ -98,6 +123,10 @@ public class EntityArmourStand extends EntityLiving {
 		nbt.setBoolean("ShowArms", getShowArms());
 		nbt.setBoolean("NoGravity", hasNoGravity());
 		nbt.setBoolean("NoBasePlate", hasNoBasePlate());
+		nbt.setInteger("DisabledSlots", disabledSlots);
+		if (isMarker()) {
+			nbt.setBoolean("Marker", true);
+		}
 		nbt.setTag("Pose", readPoseFromNBT());
 	}
 
@@ -110,7 +139,9 @@ public class EntityArmourStand extends EntityLiving {
 		setShowArms(nbt.getBoolean("ShowArms"));
 		setNoGravity(nbt.getBoolean("NoGravity"));
 		setNoBasePlate(nbt.getBoolean("NoBasePlate"));
-		noClip = hasNoGravity();
+		setStandFlag(FLAG_MARKER, nbt.getBoolean("Marker"));
+		disabledSlots = nbt.getInteger("DisabledSlots");
+		updateShape();
 		NBTTagCompound nbttagcompound1 = nbt.getCompoundTag("Pose");
 		writePoseToNBT(nbttagcompound1);
 	}
@@ -189,51 +220,76 @@ public class EntityArmourStand extends EntityLiving {
 
 	@Override
 	protected void collideWithNearbyEntities() {
-		List<Entity> list = worldObj.getEntitiesWithinAABBExcludingEntity(this, boundingBox.expand(0.2, 0, 0.2));
-
-		if (list != null && !list.isEmpty())
-			for (int i = 0; i < list.size(); i++) {
-				Entity entity = list.get(i);
-
-				if (entity instanceof EntityMinecart && ((EntityMinecart) entity).getMinecartType() == 0)
-					entity.applyEntityCollision(this);
+		List<Entity> list = worldObj.getEntitiesWithinAABBExcludingEntity(this, boundingBox);
+		for (Entity entity : list) {
+			if (entity instanceof EntityMinecart && ((EntityMinecart) entity).getMinecartType() == 0 && getDistanceSqToEntity(entity) <= MAX_CART_DISTANCE_SQ) {
+				entity.applyEntityCollision(this);
 			}
+		}
+	}
 
+	@Override
+	public boolean allowLeashing() {
+		return false;
+	}
+
+	@Override
+	public boolean canBeCollidedWith() {
+		return super.canBeCollidedWith() && !isMarker();
+	}
+
+	@Override
+	public void onStruckByLightning(EntityLightningBolt lightning) {
+	}
+
+	@Override
+	public boolean isPotionApplicable(PotionEffect effect) {
+		return false;
 	}
 
 	@Override
 	public boolean interact(EntityPlayer player) {
-		if (worldObj.isRemote) {
-			EtFuturum.networkWrapper.sendToServer(new ArmourStandInteractMessage(worldObj.provider.dimensionId, this, player));
-			return true;
+		ItemStack held = player.getHeldItem();
+		if (isMarker() || held != null && held.getItem() == Items.name_tag) {
+			return super.interact(player);
 		}
-		return false;
+		return worldObj.isRemote || interact(player, getHeightLookedAt(player));
 	}
 
-	public boolean interact(EntityPlayer player, Vec3 hitPos) {
+	/**
+	 * The server works it out by itself, so that clients can't pretend to click somewhere else, or as someone else.
+	 */
+	private double getHeightLookedAt(EntityPlayer player) {
+		Vec3 eyes = Vec3.createVectorHelper(player.posX, player.posY + player.getEyeHeight(), player.posZ);
+		Vec3 look = player.getLookVec();
+		double distance = eyes.distanceTo(Vec3.createVectorHelper(posX, posY + height / 2, posZ)) + width + height;
+		Vec3 end = eyes.addVector(look.xCoord * distance, look.yCoord * distance, look.zCoord * distance);
+		float border = getCollisionBorderSize();
+		MovingObjectPosition hit = boundingBox.expand(border, border, border).calculateIntercept(eyes, end);
+		double y;
+		if (hit != null) {
+			y = hit.hitVec.yCoord;
+		} else {
+			//The player has turned since the click
+			double horizontal = Math.sqrt(look.xCoord * look.xCoord + look.zCoord * look.zCoord);
+			double away = Math.sqrt((posX - eyes.xCoord) * (posX - eyes.xCoord) + (posZ - eyes.zCoord) * (posZ - eyes.zCoord));
+			y = horizontal < 0.01D ? eyes.yCoord : eyes.yCoord + look.yCoord / horizontal * away;
+		}
+		return MathHelper.clamp_double(y - posY, 0, height);
+	}
+
+	private boolean interact(EntityPlayer player, double clickedHeight) {
 		if (!worldObj.isRemote) {
-			byte b0 = 0;
+			int b0 = EquipmentSlots.HAND;
 			ItemStack itemstack = player.getCurrentEquippedItem();
 			if (itemstack != null) {
-				if (itemstack.getItem() instanceof ItemArmor itemarmor) {
-
-					if (itemarmor.armorType == 3)
-						b0 = 1;
-					else if (itemarmor.armorType == 2)
-						b0 = 2;
-					else if (itemarmor.armorType == 1)
-						b0 = 3;
-					else if (itemarmor.armorType == 0)
-						b0 = 4;
-				}
-				if (itemstack.getItem() == Items.skull || itemstack.getItem() == Item.getItemFromBlock(Blocks.pumpkin))
-					b0 = 4;
+				b0 = Math.max(EquipmentSlots.getArmorSlot(itemstack, this), EquipmentSlots.HAND);
 			}
 
 
 			byte b1 = 0;
 			boolean isSmall = isSmall();
-			double d3 = isSmall ? hitPos.yCoord * 2.0D : hitPos.yCoord;
+			double d3 = isSmall ? clickedHeight * 2.0D : clickedHeight;
 
 			if (d3 >= 0.1D && d3 < 0.1D + (isSmall ? 0.8D : 0.45D) && getEquipmentInSlot(1) != null)
 				b1 = 1;
@@ -246,7 +302,11 @@ public class EntityArmourStand extends EntityLiving {
 
 			boolean flag2 = getEquipmentInSlot(b1) != null;
 
-			if (itemstack != null && b0 == 0 && !getShowArms())
+			if (isDisabled(b1)) {
+				b1 = 0;
+				flag2 = getEquipmentInSlot(b1) != null;
+			}
+			if (itemstack != null && isDisabled(b0))
 				return true;
 			if (itemstack != null)
 				func_175422_a(player, b0);
@@ -258,8 +318,15 @@ public class EntityArmourStand extends EntityLiving {
 		return true;
 	}
 
+	private boolean isDisabled(int slot) {
+		return (disabledSlots & 1 << slot) != 0 || slot == EquipmentSlots.HAND && !getShowArms();
+	}
+
 	private void func_175422_a(EntityPlayer player, int slot) {
 		ItemStack itemstack = getEquipmentInSlot(slot);
+		if ((disabledSlots & 1 << slot + (itemstack == null ? DISABLE_PUTTING_OFFSET : DISABLE_TAKING_OFFSET)) != 0) {
+			return;
+		}
 
 		int j = player.inventory.currentItem;
 		ItemStack itemstack1 = player.inventory.getStackInSlot(j);
@@ -284,66 +351,129 @@ public class EntityArmourStand extends EntityLiving {
 
 	@Override
 	public boolean attackEntityFrom(DamageSource source, float amount) {
-		if (isDead) return false;
-		if (!worldObj.isRemote && !canInteract) {
-			if (DamageSource.outOfWorld.equals(source)) {
-				setDead();
-				return false;
-			} else if (isEntityInvulnerable())
-				return false;
-			else if (source.isExplosion()) {
-				dropequipment();
-				playStandSound("break");
-				setDead();
-				return false;
-			} else if (DamageSource.inFire.equals(source)) {
-				if (!isBurning())
-					setFire(5);
-				else
-					damageArmorStand(0.15F);
-
-				return false;
-			} else if (DamageSource.onFire.equals(source) && getHealth() > 0.5F) {
-				damageArmorStand(4.0F);
-				return false;
+		if (isDead || worldObj.isRemote) {
+			return false;
+		}
+		Entity attacker = source.getEntity();
+		if (attacker instanceof EntityLiving && !worldObj.getGameRules().getGameRuleBooleanValue("mobGriefing")) {
+			return false;
+		}
+		if (source == DamageSource.outOfWorld) {
+			destroy();
+			return false;
+		}
+		if (isEntityInvulnerable() || isInvisible() || isMarker()) {
+			return false;
+		}
+		if (source.isExplosion()) {
+			breakApart();
+			return false;
+		}
+		if (source == DamageSource.inFire) {
+			if (isBurning()) {
+				burn(0.15F);
 			} else {
-				boolean flag = "arrow".equals(source.getDamageType());
-				boolean flag1 = "player".equals(source.getDamageType());
+				setFire(5);
+			}
+			return false;
+		}
+		if (source == DamageSource.onFire && getHealth() > 0.5F) {
+			burn(4);
+			return false;
+		}
+		Entity direct = source.getSourceOfDamage();
+		boolean breaksAtOnce = direct instanceof EntityArrow || direct instanceof EntityFireball || direct instanceof EntityAbstractWindCharge;
+		EntityPlayer player = attacker instanceof EntityPlayer ? (EntityPlayer) attacker : null;
+		if (!breaksAtOnce && (player == null || direct != player) || player != null && !player.capabilities.allowEdit) {
+			return false;
+		}
+		if (player != null && player.capabilities.isCreativeMode) {
+			playStandSound("break");
+			spawnBreakParticles();
+			destroy();
+			return true;
+		}
+		long time = worldObj.getTotalWorldTime();
+		if (time - lastHit > MAX_HIT_INTERVAL && !breaksAtOnce) {
+			worldObj.setEntityState(this, STATE_HIT);
+			VibrationManager.emit(VibrationEvent.ENTITY_DAMAGE, player);
+			lastHit = time;
+		} else {
+			ItemStack stand = new ItemStack(ModItems.WOODEN_ARMORSTAND.get());
+			if (hasCustomNameTag()) {
+				stand.setStackDisplayName(getCustomNameTag());
+			}
+			entityDropItem(stand, 0);
+			spawnBreakParticles();
+			breakApart();
+		}
+		return true;
+	}
 
-				if (!flag1 && !flag)
-					return false;
-				if (source.getSourceOfDamage() instanceof EntityArrow)
-					source.getSourceOfDamage().setDead();
+	/**
+	 * What nobody may change can't be broken there either.
+	 */
+	@Override
+	public boolean hitByEntity(Entity entity) {
+		return entity instanceof EntityPlayer && !worldObj.canMineBlock((EntityPlayer) entity, MathHelper.floor_double(posX), MathHelper.floor_double(posY), MathHelper.floor_double(posZ));
+	}
 
-				if (source.getEntity() instanceof EntityPlayer && !((EntityPlayer) source.getEntity()).capabilities.allowEdit)
-					return false;
-				else if (source.getEntity() instanceof EntityPlayer && ((EntityPlayer) source.getEntity()).capabilities.isCreativeMode) {
-					playParticles();
-					playStandSound("break");
-					setDead();
-					return false;
-				} else {
-					long i = worldObj.getTotalWorldTime();
+	private void burn(float damage) {
+		float health = getHealth() - damage;
+		if (health <= 0.5F) {
+			breakApart();
+		} else {
+			setHealth(health);
+			VibrationManager.emit(VibrationEvent.ENTITY_DAMAGE, this);
+		}
+	}
 
-					if (i - punchCooldown > 5L && !flag) {
-						punchCooldown = i;
-						playStandSound("hit");
-					} else {
-						dropBlock();
-						playParticles();
-						playStandSound("break");
-						setDead();
-					}
-
-					return false;
-				}
+	private void breakApart() {
+		playStandSound("break");
+		for (int slot = 0; slot <= EquipmentSlots.HEAD; slot++) {
+			ItemStack stack = getEquipmentInSlot(slot);
+			setCurrentItemOrArmor(slot, null);
+			if (stack != null && !Curse.vanishes(stack)) {
+				entityDropItem(stack, 1);
 			}
 		}
-		return false;
+		destroy();
+	}
+
+	private void destroy() {
+		setDead();
+		VibrationManager.emit(VibrationEvent.ENTITY_DIE, this);
+	}
+
+	@Override
+	@SideOnly(Side.CLIENT)
+	public void handleHealthUpdate(byte state) {
+		if (state == STATE_HIT) {
+			worldObj.playSound(posX, posY, posZ, Reference.MCAssetVer + ":entity.armor_stand.hit", 0.3F, 1, false);
+			lastHit = worldObj.getTotalWorldTime();
+		} else {
+			super.handleHealthUpdate(state);
+		}
+	}
+
+	/**
+	 * @return The ticks since the last hit
+	 */
+	@SideOnly(Side.CLIENT)
+	public float getTimeSinceHit(float partialTicks) {
+		return worldObj.getTotalWorldTime() - lastHit + partialTicks;
+	}
+
+	@Override
+	@SideOnly(Side.CLIENT)
+	public boolean isInRangeToRenderDist(double distanceSq) {
+		double size = boundingBox.getAverageEdgeLength() * 4;
+		size = (size == 0 ? MIN_RENDER_SIZE : size) * 64;
+		return distanceSq < size * size;
 	}
 
 	private void playStandSound(String sound) {
-		worldObj.playSoundEffect(posX, posY, posZ, Reference.MCAssetVer + ":entity.armor_stand." + sound, sound.equals("hit") ? 0.3F : 1.0F, 1.0F);
+		worldObj.playSoundEffect(posX, posY, posZ, Reference.MCAssetVer + ":entity.armor_stand." + sound, 1, 1);
 	}
 
 	/**
@@ -354,35 +484,9 @@ public class EntityArmourStand extends EntityLiving {
 		return Reference.MCAssetVer + ":entity.armor_stand.fall";
 	}
 
-	private void playParticles() {
-		// if (worldObj instanceof WorldServer)
-		// ((WorldServer) worldObj).spawnParticle(EnumParticleTypes.BLOCK_DUST, posX, posY + height / 1.5D, posZ, 10, (double) (width / 4.0F), (double) (height / 4.0F), (double) (width / 4.0F), 0.05D, new int[] { Block.getStateId(Blocks.planks.getDefaultState()) });
-	}
-
-	private void damageArmorStand(float p_175406_1_) {
-		float f1 = getHealth();
-		f1 -= p_175406_1_;
-
-		if (f1 <= 0.5F) {
-			dropequipment();
-			playStandSound("break");
-			setDead();
-		} else
-			setHealth(f1);
-	}
-
-	private void dropBlock() {
-		entityDropItem(new ItemStack(ModItems.WOODEN_ARMORSTAND.get()), 0.0F);
-		dropequipment();
-	}
-
-	private void dropequipment() {
-		for (int i = 0; i < 5; i++)
-			if (getEquipmentInSlot(i) != null && getEquipmentInSlot(i).stackSize > 0)
-				if (getEquipmentInSlot(i) != null) {
-					entityDropItem(getEquipmentInSlot(i), 0.0F);
-					setCurrentItemOrArmor(i, null);
-				}
+	private void spawnBreakParticles() {
+		((WorldServer) worldObj).func_147487_a/*spawnParticle*/("blockcrack_" + Block.getIdFromBlock(Blocks.planks) + "_0", posX, posY + height * 2 / 3, posZ, 10,
+				width / 4, height / 4, width / 4, 0.05D);
 	}
 
 	@Override
@@ -394,17 +498,18 @@ public class EntityArmourStand extends EntityLiving {
 
 	@Override
 	public float getEyeHeight() {
-		return isChild() ? height * 0.5F : height * 0.9F;
+		return isMarker() ? 0 : isSmall() ? SMALL_EYE_HEIGHT : HEIGHT * 0.9F;
 	}
 
 	@Override
 	public void moveEntityWithHeading(float p_70612_1_, float p_70612_2_) {
-		if (!hasNoGravity())
+		if (hasPhysics())
 			super.moveEntityWithHeading(p_70612_1_, p_70612_2_);
 	}
 
 	@Override
 	public void onUpdate() {
+		updateShape();
 		super.onUpdate();
 		Rotations rotations = getRotations(12);
 		if (!headRotation.equals(rotations))
@@ -435,10 +540,20 @@ public class EntityArmourStand extends EntityLiving {
 		return new Rotations(dataWatcher.getWatchableObjectFloat(index), dataWatcher.getWatchableObjectFloat(index + 1), dataWatcher.getWatchableObjectFloat(index + 2));
 	}
 
-	@Override
-	public void setInvisible(boolean invisible) {
-		canInteract = invisible;
-		super.setInvisible(invisible);
+	private boolean hasPhysics() {
+		return !isMarker() && !hasNoGravity();
+	}
+
+	private void updateShape() {
+		noClip = !hasPhysics();
+		float scale = isMarker() ? 0 : isSmall() ? 0.5F : 1;
+		if (width != WIDTH * scale) {
+			double x = posX;
+			double y = posY;
+			double z = posZ;
+			setSize(WIDTH * scale, HEIGHT * scale);
+			setPosition(x, y, z);
+		}
 	}
 
 	@Override
@@ -446,64 +561,52 @@ public class EntityArmourStand extends EntityLiving {
 		return isSmall();
 	}
 
-	private void setSmall(boolean p_175420_1_) {
-		byte b0 = dataWatcher.getWatchableObjectByte(30);
+	private boolean hasFlag(int flag) {
+		return (dataWatcher.getWatchableObjectByte(WATCHER_FLAGS) & flag) != 0;
+	}
 
-		if (p_175420_1_)
-			b0 = (byte) (b0 | 1);
-		else
-			b0 &= -2;
+	private void setStandFlag(int flag, boolean value) {
+		byte flags = dataWatcher.getWatchableObjectByte(WATCHER_FLAGS);
+		dataWatcher.updateObject(WATCHER_FLAGS, (byte) (value ? flags | flag : flags & ~flag));
+	}
 
-		dataWatcher.updateObject(30, b0);
+	private void setSmall(boolean isSmall) {
+		setStandFlag(FLAG_SMALL, isSmall);
 	}
 
 	public boolean isSmall() {
-		return (dataWatcher.getWatchableObjectByte(30) & 1) != 0;
+		return hasFlag(FLAG_SMALL);
 	}
 
-	private void setNoGravity(boolean p_175425_1_) {
-		byte b0 = dataWatcher.getWatchableObjectByte(30);
-
-		if (p_175425_1_)
-			b0 = (byte) (b0 | 2);
-		else
-			b0 &= -3;
-
-		dataWatcher.updateObject(30, b0);
+	private void setNoGravity(boolean hasNoGravity) {
+		setStandFlag(FLAG_NO_GRAVITY, hasNoGravity);
 	}
 
 	public boolean hasNoGravity() {
-		return (dataWatcher.getWatchableObjectByte(30) & 2) != 0;
+		return hasFlag(FLAG_NO_GRAVITY);
 	}
 
-	public void setShowArms(boolean p_175413_1_) {
-		byte b0 = dataWatcher.getWatchableObjectByte(30);
-
-		if (p_175413_1_)
-			b0 = (byte) (b0 | 4);
-		else
-			b0 &= -5;
-
-		dataWatcher.updateObject(30, b0);
+	public void setShowArms(boolean showsArms) {
+		setStandFlag(FLAG_ARMS, showsArms);
 	}
 
 	public boolean getShowArms() {
-		return (dataWatcher.getWatchableObjectByte(30) & 4) != 0;
+		return hasFlag(FLAG_ARMS);
 	}
 
-	public void setNoBasePlate(boolean p_175426_1_) {
-		byte b0 = dataWatcher.getWatchableObjectByte(30);
-
-		if (p_175426_1_)
-			b0 = (byte) (b0 | 8);
-		else
-			b0 &= -9;
-
-		dataWatcher.updateObject(30, b0);
+	public void setNoBasePlate(boolean hasNoBasePlate) {
+		setStandFlag(FLAG_NO_BASE_PLATE, hasNoBasePlate);
 	}
 
 	public boolean hasNoBasePlate() {
-		return (dataWatcher.getWatchableObjectByte(30) & 8) != 0;
+		return hasFlag(FLAG_NO_BASE_PLATE);
+	}
+
+	/**
+	 * Markers have no size, nothing can touch them.
+	 */
+	public boolean isMarker() {
+		return hasFlag(FLAG_MARKER);
 	}
 
 	public void setHeadRotation(Rotations p_175415_1_) {

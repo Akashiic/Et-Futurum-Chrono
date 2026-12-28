@@ -83,7 +83,7 @@ public class EntityGuardian extends EntityMob {
 		tasks.addTask(8, new EntityAIWatchClosest(this, EntityPlayer.class, 8));
 		tasks.addTask(8, new EntityAIWatchClosest(this, EntityGuardian.class, 12, 0.01F));
 		tasks.addTask(9, new EntityAILookIdle(this));
-		targetTasks.addTask(1, new EntityAITargetAround(this, EntityLivingBase.class, 10, true, this::isPrey));
+		targetTasks.addTask(1, new EntityAITargetAround(this, EntityLivingBase.class, 3, true, this::isPrey));
 	}
 
 	@Override
@@ -102,7 +102,7 @@ public class EntityGuardian extends EntityMob {
 	}
 
 	private boolean isPrey(Entity entity) {
-		return (entity instanceof EntityPlayer || entity instanceof EntitySquid || entity instanceof EntityGlowSquid || entity instanceof EntityAxolotl)
+		return (entity instanceof EntityPlayer || entity instanceof EntitySquid || entity instanceof EntityGlowSquid || entity instanceof EntityAxolotl axolotl && !axolotl.isPlayingDead())
 				&& entity.getDistanceSqToEntity(this) > MIN_BEAM_DISTANCE_SQ;
 	}
 

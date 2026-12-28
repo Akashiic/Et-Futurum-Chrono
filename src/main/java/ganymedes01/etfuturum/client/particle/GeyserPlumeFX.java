@@ -62,6 +62,6 @@ public class GeyserPlumeFX extends EtFuturumFXParticle {
 			particleMaxAge = Math.min(particleMaxAge, particleAge + TICKS_AFTER_END);
 		}
 		particleScale = minScale + (float) progress * (maxScale - minScale);
-		currentTexture = Math.min(particleAge * textures / Math.max(particleMaxAge, 1), textures - 1);
+		currentTexture = getFrame();
 	}
 }

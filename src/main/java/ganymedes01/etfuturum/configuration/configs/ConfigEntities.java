@@ -41,6 +41,27 @@ public class ConfigEntities extends ConfigBase {
 	public static boolean enableModernBats;
 	public static boolean enableModernHorses;
 	public static boolean enableModernBabies;
+	public static boolean enableModernMobSizes;
+	public static boolean enableModernZombies;
+	public static boolean enableModernCreepers;
+	public static boolean enableModernSpiders;
+	public static boolean enableModernSilverfish;
+	public static boolean enableModernSlimes;
+	public static boolean enableModernWitches;
+	public static boolean enableModernIronGolems;
+	public static boolean enableModernWolves;
+	public static boolean enableModernAnimals;
+	public static boolean enableModernSnowGolems;
+	public static boolean enableModernBatSpawns;
+	public static boolean enableWaterAvoidingMobs;
+	public static boolean enableModernIdling;
+	public static boolean enableModernWalking;
+	public static boolean enableModernDismounting;
+	public static boolean enableModernLooting;
+	public static boolean enableModernMeleeAttacks;
+	public static boolean enableModernSight;
+	public static boolean enableModernSpawnLists;
+	public static boolean enableModernLocalDifficulty;
 	public static boolean enableModernVillagers;
 	public static boolean enableFoxes;
 	public static boolean enableTurtles;
@@ -82,6 +103,10 @@ public class ConfigEntities extends ConfigBase {
 	public static boolean enableModernMagmaCubes;
 	public static boolean enableSkeletonHorseTraps;
 	public static boolean enableZombieHorses;
+	public static boolean modernRidingHeights;
+	public static boolean enableModernImmunities;
+	public static boolean enableModernDespawning;
+	public static boolean enableModernMobSwimming;
 	public static boolean enableDrowned;
 	public static boolean enableFrostbites;
 	public static boolean enableSulfurCubes;
@@ -209,6 +234,12 @@ public class ConfigEntities extends ConfigBase {
 		endermenKeepBlocks = getBoolean("endermenKeepBlocks", catHostile, true, "Endermen that carry a block don't despawn, and don't count for the limit of monsters. Turn it off if too many of them gather in a world. Needs enableModernEndermen.");
 		enableModernGhasts = getBoolean("enableModernGhasts", catHostile, true, "Ghasts only notice players at about their own height, but follow them until they have lost sight of them, aim exactly and are not as loud. Ghasts of other mods don't change.\nModified Classes: net.minecraft.entity.monster.EntityGhast");
 		enableModernBlazes = getBoolean("enableModernBlazes", catHostile, true, "Blazes notice players from up to 48 blocks away, call others when they are hurt, and wander around. Blazes of other mods don't change.\nModified Classes: net.minecraft.entity.monster.EntityBlaze");
+		enableModernZombies = getBoolean("enableModernZombies", catHostile, true, "Zombies attack iron golems and small turtles, trample turtle eggs, only break doors in hard difficulty, also those of other wood, call help of their own kind and burn in the sun when they are small. Those of other mods don't change.\nModified Classes: net.minecraft.entity.monster.EntityZombie");
+		enableModernCreepers = getBoolean("enableModernCreepers", catHostile, true, "Fire charges light creepers too, and creepers don't attack goats.\nModified Classes: net.minecraft.entity.monster.EntityCreeper");
+		enableModernSpiders = getBoolean("enableModernSpiders", catHostile, true, "Spiders and cave spiders find their way around obstacles, need to see their target, attack iron golems, and fight back in daylight. Those of other mods don't change.\nModified Classes: net.minecraft.entity.monster.EntitySpider");
+		enableModernSilverfish = getBoolean("enableModernSilverfish", catHostile, true, "Silverfish find their way around obstacles, need to see their target, hide in stone less often and only if the game rule mobGriefing allows it, and also hide in deepslate. Those of other mods don't change.\nModified Classes: net.minecraft.entity.monster.EntitySilverfish");
+		enableModernSlimes = getBoolean("enableModernSlimes", catHostile, true, "Slimes hop around in the same direction for a while, get faster with their size, need to see their target, attack iron golems, and are larger more often on higher difficulties. Those of other mods don't change.\nModified Classes: net.minecraft.entity.monster.EntitySlime");
+		enableModernWitches = getBoolean("enableModernWitches", catHostile, true, "Witches always drop redstone, throw potions less far from nearby, and drink against fire after it has hurt them. Those of other mods don't change.\nModified Classes: net.minecraft.entity.monster.EntityWitch");
 		enableModernMagmaCubes = getBoolean("enableModernMagmaCubes", catHostile, true, "Magma cubes swim in lava, get faster with their size, attack iron golems, and are larger more often on higher difficulties. Those of other mods don't change.\nModified Classes: net.minecraft.entity.monster.EntityMagmaCube");
 		enableSkeletonHorseTraps = getBoolean("enableSkeletonHorseTraps", catHostile, true, "In thunderstorms, lightning rarely leaves a skeleton horse behind. When a player comes close, it turns into four of them with armed skeletons on them. Without their riders the horses are tame. Uses the skeleton horses that this version already has.");
 		enableZombieHorses = getBoolean("enableZombieHorses", catHostile, true, "Some zombies of plains and savannas ride on a zombie horse. Without its rider it can be tamed like a horse, likes red mushrooms and burns in the sun until it is tame. Uses the zombie horses that this version already has.");
@@ -223,7 +254,7 @@ public class ConfigEntities extends ConfigBase {
 		enableStray = getBoolean("enableStrays", catHostile, true, "Tundra skeleton variant");
 		enableShulker = getBoolean("enableShulker", catHostile, true, "Shell-lurking mobs from the End.");
 		enableVillagerZombies = getBoolean("enableZombieVillager", catHostile, true, "");
-        enableModernWither = getBoolean("enableModernWither", catHostile, true, "Introduces the modern behavior of the wither on spawning.");
+        enableModernWither = getBoolean("enableModernWither", catHostile, true, "Introduces the modern behavior of the wither on spawning. Its middle head also attacks players who didn't hit it, and it ignores armor stands.\nModified Classes: net.minecraft.block.BlockSkull, net.minecraft.entity.boss.EntityWither");
 
 		//function
 		maxFish = getInt("maxFish", catMisc, 20, 0, 200, "How many fish there can be around a player before no more of them spawn, they do not count for the limit of squids. 0 = Fish do not spawn on their own.");
@@ -237,6 +268,21 @@ public class ConfigEntities extends ConfigBase {
 		enableModernBats = getBoolean("enableModernBats", catMisc, true, "Bats look and move like in newer versions. Only for their looks.");
 		enableModernHorses = getBoolean("enableModernHorses", catMisc, true, "Horses, donkeys, mules and undead horses look and move like in newer versions. Only for their looks.");
 		enableModernBabies = getBoolean("enableModernBabies", catMisc, true, "Small sheep, mooshrooms, ocelots, bees, villagers, zombies, husks and zombie villagers have their own models like in newer versions. Only for their looks.");
+		enableModernMobSizes = getBoolean("enableModernMobSizes", catMisc, true, "Zombies, skeletons, creepers, villagers, cows, golems, slimes and other mobs of this version have the size and eye height that they have in newer versions. For example, a cow is a bit taller and an iron golem fits under a ceiling of 3 blocks more easily. Those of other mods don't change.");
+		enableModernMeleeAttacks = getBoolean("enableModernMeleeAttacks", catMisc, true, "Monsters, wolves and golems that fight with their body hit once per second and need to see their target. Before, they hit again as soon as the target could be hurt, twice per second. Mobs of other mods don't change.\nModified Classes: net.minecraft.entity.ai.EntityAIAttackOnCollide");
+		enableModernLocalDifficulty = getBoolean("enableModernLocalDifficulty", catMisc, true, "The chance of monsters to have armor, enchantments and other abilities depends on the difficulty, the age of the world, the time that players spent in the area and the moon in the same way as in newer versions. There are none in easy difficulty.\nModified Classes: net.minecraft.world.World");
+		enableModernIronGolems = getBoolean("enableModernIronGolems", catMisc, true, "Iron golems can't be pushed back, climb full blocks, stay angry at players for a while and are repaired with iron ingots. Those of other mods don't change.\nModified Classes: net.minecraft.entity.monster.EntityIronGolem");
+		enableModernWolves = getBoolean("enableModernWolves", catMisc, true, "Tamed wolves have 40 health and take full damage, wild ones hit as hard as tamed ones, stay angry for a while and hunt rabbits, foxes, baby turtles and skeletons more often. They eat fish, and their food heals twice as much. Those of other mods don't change.\nModified Classes: net.minecraft.entity.passive.EntityWolf");
+		enableModernSight = getBoolean("enableModernSight", catMisc, true, "Tall grass, flowers, crops and other blocks without collision no longer hide anyone from mobs.\nModified Classes: net.minecraft.entity.EntityLivingBase");
+		enableModernAnimals = getBoolean("enableModernAnimals", catMisc, true, "Sheep have the colors of their biome, foals inherit the values of their parents like in newer versions, horses eat carrots instead of bread and follow golden food, calves can't be milked, squids flee, ocelots hunt more often, and burning animals run to water. Those of other mods don't change.\nModified Classes: net.minecraft.entity.ai.EntityAIPanic, net.minecraft.entity.ai.EntityAITempt, net.minecraft.entity.passive.EntityCow, net.minecraft.entity.passive.EntityHorse, net.minecraft.entity.passive.EntityMooshroom, net.minecraft.entity.passive.EntityOcelot, net.minecraft.entity.passive.EntityPig, net.minecraft.entity.passive.EntitySheep, net.minecraft.entity.passive.EntitySquid");
+		enableModernSnowGolems = getBoolean("enableModernSnowGolems", catMisc, true, "Snow golems leave snow in all biomes where they don't melt, but not if the game rule mobGriefing is off. Those of other mods don't change.\nModified Classes: net.minecraft.entity.monster.EntitySnowman");
+		enableModernBatSpawns = getBoolean("enableModernBatSpawns", catMisc, true, "Bats spawn in dark caves at any height, also above sea level, but only on stone, granite, diorite, andesite, tuff and deepslate.\nModified Classes: net.minecraft.entity.passive.EntityBat");
+		enableWaterAvoidingMobs = getBoolean("enableWaterAvoidingMobs", catMisc, true, "Mobs that walk around without a goal stay on land. Those of other mods don't change.\nModified Classes: net.minecraft.entity.ai.EntityAIWander");
+		enableModernIdling = getBoolean("enableModernIdling", catMisc, true, "Mobs without a goal walk around three times as often as in 1.7.10, and look around more. Sheep eat grass three times as often. Those of other mods don't change.\nModified Classes: net.minecraft.entity.ai.EntityAIWander net.minecraft.entity.ai.EntityAIWatchClosest net.minecraft.entity.ai.EntityAILookIdle net.minecraft.entity.ai.EntityAIEatGrass net.minecraft.entity.ai.EntityAILookAtVillager");
+		enableModernWalking = getBoolean("enableModernWalking", catMisc, true, "Mobs find their way like in newer versions: around fire, lava, cactus, berry bushes and magma blocks, through water if it is shorter, and diagonally. They also turn faster, and only jump where they can't step up. Those of other mods don't change.\nModified Classes: net.minecraft.pathfinding.PathFinder net.minecraft.pathfinding.PathNavigate net.minecraft.entity.ai.EntityMoveHelper");
+		enableModernDismounting = getBoolean("enableModernDismounting", catMisc, true, "Who gets off a boat, minecart or mob lands beside it where there is room, on the side they look at for boats. Those of other mods don't change.\nModified Classes: net.minecraft.entity.Entity net.minecraft.entity.EntityLivingBase");
+		enableModernSpawnLists = getBoolean("enableModernSpawnLists", catMisc, true, "The biomes of vanilla have the mobs of newer versions, also their rare variants. Squids only spawn in rivers and oceans, badlands have farm animals, and rabbits live in deserts, taigas, flower forests and snowy plains. Rabbits also spawn on sand and snow, wolves and foxes on snow, podzol and coarse dirt, and mooshrooms on mycelium. Doesn't change biomes and mobs of other mods.\nModified Classes: net.minecraft.entity.passive.EntityAnimal");
+		enableModernLooting = getBoolean("enableModernLooting", catMisc, true, "Looting gives more chicken and spider eyes and makes rare drops, like wither skeleton skulls, more likely. Zombie horses always drop rotten flesh. Mobs of other mods don't change.\nModified Classes: net.minecraft.entity.EntityLivingBase net.minecraft.entity.monster.EntityBlaze net.minecraft.entity.monster.EntitySkeleton net.minecraft.entity.monster.EntitySpider net.minecraft.entity.passive.EntityChicken net.minecraft.entity.passive.EntityHorse");
 		enableModernVillagers = getBoolean("enableModernVillagers", catMisc, true, "Villagers and zombie villagers look like in newer versions, with clothes for their biome and profession. Those with a profession of another mod keep their look. Only for their looks.");
 		enableSquidInk = getBoolean("enableSquidInk", catMisc, true, "Squids squirt a cloud of black ink when they are attacked.\nModified Classes: net.minecraft.entity.passive.EntitySquid");
 
@@ -244,6 +290,10 @@ public class ConfigEntities extends ConfigBase {
 		enableInteractionEntities = getBoolean("enableInteractionEntities", catMisc, true, "Invisible boxes that remember who hit or used them, for map makers and other mods, only by commands.");
 		enableMarkers = getBoolean("enableMarkers", catMisc, true, "Places with data for map makers and other mods, only by commands. Clients never know about them.");
 		enableMannequins = getBoolean("enableMannequins", catMisc, true, "Things that look like players, for map makers and other mods, only by commands.");
+		enableModernImmunities = getBoolean("enableModernImmunities", catMisc, true, "Undead mobs don't drown, withers and wither skeletons don't wither, and nautiluses can't be poisoned. Those of other mods don't change.\nModified Classes: net.minecraft.entity.EntityLivingBase");
+		enableModernMobSwimming = getBoolean("enableModernMobSwimming", catMisc, true, "Mobs swim half as fast and sink slower in water, and skeleton horses walk on the ground of it without losing their speed. Those of other mods don't change.\nModified Classes: net.minecraft.entity.EntityLivingBase");
+		enableModernDespawning = getBoolean("enableModernDespawning", catMisc, true, "Mobs that ride something or have a lead don't despawn, and villagers can't have a lead. Those of other mods don't change.\nModified Classes: net.minecraft.entity.EntityLiving");
+		modernRidingHeights = getBoolean("modernRidingHeights", catMisc, true, "Players and mobs sit as high on animals, spiders, minecarts and other mobs as in newer versions. Those of other mods don't change.\nModified Classes: net.minecraft.entity.Entity net.minecraft.entity.passive.EntityChicken net.minecraft.entity.passive.EntityHorse");
 		hasLlamas = enableLlamas || enableWanderingTraders;
 		hasRaiders = enableVindicators || enablePillagers || enableRavagers || enableEvokers || enableIllusioners;
 		needsModernTextures = enableMannequins || enableModernBats || enableModernHorses || enableModernBabies || enableModernVillagers || enableFoxes || enableRabbit || enableCowVariants || enablePigVariants || enableChickenVariants || enableCopperGolems || enableAllays || enableArmadillos || enableCats || hasLlamas || enableParrots || enableGoats || enablePandas || enablePolarBears || enableTurtles || enableFrogs || enableFish || enableAxolotls || enableDolphins || enableNautilus || enableGlowSquids || enableBabySquids || enableSniffers || enableHappyGhasts || enableCreakings || enableStriders || enableHoglins || enablePiglins || enableZombifiedPiglinLook || enablePhantoms || enableWardens || enableBreezes || enableEndermite || enableBogged || enableDrowned || enableSulfurCubes || enableFrostbites || enableGuardians || enableStray || enableHusk || hasRaiders || enableCamels || enableParched || enableWolfVariants || enableDragonFireball;

@@ -1,6 +1,7 @@
 package ganymedes01.etfuturum.client.renderer.block;
 
 import com.gtnewhorizons.angelica.api.ThreadSafeISBRH;
+import ganymedes01.etfuturum.blocks.BlockModernWoodFence;
 import ganymedes01.etfuturum.lib.RenderIDs;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockFence;
@@ -11,8 +12,19 @@ import net.minecraft.world.IBlockAccess;
 @ThreadSafeISBRH(perThread = false)
 public class BlockNewFenceRenderer extends BlockModelBase {
 
+	private final BlockQuadModelRenderer modelRenderer = new BlockQuadModelRenderer(RenderIDs.FENCE);
+
 	public BlockNewFenceRenderer() {
 		super(RenderIDs.FENCE);
+	}
+
+	@Override
+	public void renderInventoryBlock(Block block, int meta, int modelID, RenderBlocks renderer) {
+		if (block instanceof BlockModernWoodFence fence && fence.isBamboo(meta)) {
+			modelRenderer.renderInventoryBlock(block, meta, modelID, renderer);
+		} else {
+			super.renderInventoryBlock(block, meta, modelID, renderer);
+		}
 	}
 
 	@Override
@@ -63,6 +75,9 @@ public class BlockNewFenceRenderer extends BlockModelBase {
 
 	@Override
 	public boolean renderWorldBlock(IBlockAccess world, int x, int y, int z, Block block, int modelId, RenderBlocks renderer) {
+		if (block instanceof BlockModernWoodFence fence && fence.isBamboo(world.getBlockMetadata(x, y, z))) {
+			return modelRenderer.renderWorldBlock(world, x, y, z, block, modelId, renderer);
+		}
 		return renderer.renderBlockFence((BlockFence) block, x, y, z);
 	}
 }

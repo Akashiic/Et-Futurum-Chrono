@@ -9,8 +9,6 @@ import net.minecraft.block.material.Material;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.init.Blocks;
 import net.minecraft.util.IIcon;
-import net.minecraft.world.IBlockAccess;
-import net.minecraftforge.common.util.ForgeDirection;
 
 public class BlockFletchingTable extends Block {
 
@@ -39,21 +37,6 @@ public class BlockFletchingTable extends Block {
 		this.blockIcon = reg.registerIcon(this.getTextureName() + "_side");
 		this.topIcon = reg.registerIcon(this.getTextureName() + "_top");
 		this.sideIcon = reg.registerIcon(this.getTextureName() + "_front");
-	}
-
-	@Override
-	public boolean isFlammable(IBlockAccess aWorld, int aX, int aY, int aZ, ForgeDirection aSide) {
-		return true;
-	}
-
-	@Override
-	public int getFlammability(IBlockAccess aWorld, int aX, int aY, int aZ, ForgeDirection aSide) {
-		return 5;
-	}
-
-	@Override
-	public int getFireSpreadSpeed(IBlockAccess aWorld, int aX, int aY, int aZ, ForgeDirection aSide) {
-		return 20;
 	}
 
 }

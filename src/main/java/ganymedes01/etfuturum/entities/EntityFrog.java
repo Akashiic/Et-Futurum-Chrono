@@ -49,7 +49,7 @@ import net.minecraftforge.event.entity.living.LivingDropsEvent;
 import java.util.List;
 import java.util.function.Predicate;
 
-public class EntityFrog extends EntityAnimal implements EntityAILongJump.Jumper {
+public class EntityFrog extends EntityAnimal implements EntityAILongJump.Jumper, IHeadTurnLimit {
 
 	private static final int VARIANT = 16;
 	private static final int POSE = 17;
@@ -81,7 +81,12 @@ public class EntityFrog extends EntityAnimal implements EntityAILongJump.Jumper 
 		tasks.addTask(6, new EntityAILongJump<>(this, 100, 140, 4, 2));
 		tasks.addTask(7, new CroakTask());
 		tasks.addTask(8, new StrollTask());
-		tasks.addTask(9, new EntityAIWatchClosest(this, EntityPlayer.class, 6));
+		tasks.addTask(9, new EntityAIWatchClosest(this, EntityPlayer.class, 6, 0.045F));
+	}
+
+	@Override
+	public float getMaxHeadTurn() {
+		return 5;
 	}
 
 	@Override
@@ -581,7 +586,8 @@ public class EntityFrog extends EntityAnimal implements EntityAILongJump.Jumper 
 	private class CroakTask extends EntityAIBase {
 
 		private static final int TICKS = 60;
-		private static final int CHANCE = 15;
+		/** The others are walks. */
+		private static final float CHANCE = 0.6F;
 
 		private int ticks;
 
@@ -591,7 +597,7 @@ public class EntityFrog extends EntityAnimal implements EntityAILongJump.Jumper 
 
 		@Override
 		public boolean shouldExecute() {
-			return onGround && !isInWater() && getPose() == Pose.STANDING && getNavigator().noPath() && rand.nextInt(CHANCE) == 0;
+			return onGround && !isInWater() && getPose() == Pose.STANDING && getNavigator().noPath() && rand.nextFloat() < CHANCE;
 		}
 
 		@Override
@@ -620,8 +626,6 @@ public class EntityFrog extends EntityAnimal implements EntityAILongJump.Jumper 
 
 	private class StrollTask extends EntityAIBase {
 
-		private static final int CHANCE = 20;
-
 		private Vec3 target;
 
 		private StrollTask() {
@@ -630,9 +634,6 @@ public class EntityFrog extends EntityAnimal implements EntityAILongJump.Jumper 
 
 		@Override
 		public boolean shouldExecute() {
-			if (!isInWater() && rand.nextInt(CHANCE) != 0) {
-				return false;
-			}
 			target = AquaticMovement.findTarget(EntityFrog.this, 10, 7, null, 0,
 					position -> isInWater() ? AquaticMovement.isWater(worldObj, position) : AquaticMovement.isReachable(worldObj, position));
 			return target != null;

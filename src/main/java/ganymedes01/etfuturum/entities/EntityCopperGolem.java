@@ -431,16 +431,11 @@ public class EntityCopperGolem extends EntityGolem {
 			super.handleHealthUpdate(event);
 			return;
 		}
-		for (int i = 0; i < 10; i++) {
-			double x = posX + (rand.nextFloat() - 0.5D) * 1.2D;
-			double y = posY + rand.nextFloat() * 1.2D;
-			double z = posZ + (rand.nextFloat() - 0.5D) * 1.2D;
-			switch (event) {
-				case WAX_ON_EVENT -> CustomParticles.spawnCopperWaxOnParticle(worldObj, x, y, z);
-				case WAX_OFF_EVENT -> CustomParticles.spawnCopperWaxOffParticle(worldObj, x, y, z);
-				default -> CustomParticles.spawnCopperScrapeParticle(worldObj, x, y, z);
-			}
-		}
+		CustomParticles.spawnOnBlockFaces(worldObj, MathHelper.floor_double(posX), MathHelper.floor_double(posY), MathHelper.floor_double(posZ), switch (event) {
+			case WAX_ON_EVENT -> CustomParticles.BlockParticle.WAX_ON;
+			case WAX_OFF_EVENT -> CustomParticles.BlockParticle.WAX_OFF;
+			default -> CustomParticles.BlockParticle.SCRAPE;
+		});
 	}
 
 	/* Sounds */

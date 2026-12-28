@@ -9,6 +9,7 @@ import ganymedes01.etfuturum.client.sound.ModSounds;
 import ganymedes01.etfuturum.core.utils.HorizontalFacing;
 import ganymedes01.etfuturum.core.utils.Utils;
 import ganymedes01.etfuturum.lib.RenderIDs;
+import ganymedes01.etfuturum.shapes.BlockSupport;
 import net.minecraft.block.Block;
 import net.minecraft.block.IGrowable;
 import net.minecraft.block.material.Material;
@@ -23,6 +24,7 @@ import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
 
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Random;
 import java.util.concurrent.atomic.AtomicReferenceArray;
 
@@ -33,6 +35,9 @@ import java.util.concurrent.atomic.AtomicReferenceArray;
 public class BlockPaleMossCarpet extends Block implements IQuadModelBlock, IGrowable {
 
 	private static final int ALL_SIDES = 15;
+	private static final float[] CARPET = {0, 0, 0, 16, 1, 16};
+	private static final float[][][] SHORT_SIDE = HorizontalFacing.turnBoxes(new float[]{0, 0, 0, 16, 10, 1});
+	private static final float[][][] TALL_SIDE = HorizontalFacing.turnBoxes(new float[]{0, 0, 0, 16, 16, 1});
 	private static final float THICKNESS = 0.0625F;
 
 	private static final AtomicReferenceArray<QuadModel> MODELS = new AtomicReferenceArray<>(2 << 8);
@@ -64,7 +69,7 @@ public class BlockPaleMossCarpet extends Block implements IQuadModelBlock, IGrow
 		int sides = 0;
 		for (int facing = 0; facing < 4; facing++) {
 			ForgeDirection direction = HorizontalFacing.getDirection(facing);
-			if (world.isSideSolid(x + direction.offsetX, y, z + direction.offsetZ, direction.getOpposite())) {
+			if (BlockSupport.canHoldVines(world, x + direction.offsetX, y, z + direction.offsetZ, direction.getOpposite())) {
 				sides |= 1 << facing;
 			}
 		}
@@ -191,7 +196,7 @@ public class BlockPaleMossCarpet extends Block implements IQuadModelBlock, IGrow
 
 	@Override
 	public AxisAlignedBB getCollisionBoundingBoxFromPool(World world, int x, int y, int z) {
-		return isTopper(world, x, y, z) ? null : AxisAlignedBB.getBoundingBox(x, y, z, x + 1, y, z + 1);
+		return isTopper(world, x, y, z) ? null : AxisAlignedBB.getBoundingBox(x, y, z, x + 1, y + THICKNESS, z + 1);
 	}
 
 	@Override
@@ -238,7 +243,7 @@ public class BlockPaleMossCarpet extends Block implements IQuadModelBlock, IGrow
 	@Override
 	public QuadModel getModel(IBlockAccess world, int x, int y, int z) {
 		int sides = world.getBlockMetadata(x, y, z) & ALL_SIDES;
-		int tallSides = world.getBlock(x, y + 1, z) == this ? sides & world.getBlockMetadata(x, y + 1, z) : 0;
+		int tallSides = getTallSides(world, x, y, z, sides);
 		int index = (isTopper(world, x, y, z) ? 1 << 8 : 0) | tallSides << 4 | sides;
 		QuadModel model = MODELS.get(index);
 		if (model == null) {
@@ -254,6 +259,28 @@ public class BlockPaleMossCarpet extends Block implements IQuadModelBlock, IGrow
 			MODELS.set(index, model);
 		}
 		return model;
+	}
+
+	private int getTallSides(IBlockAccess world, int x, int y, int z, int sides) {
+		return world.getBlock(x, y + 1, z) == this ? sides & world.getBlockMetadata(x, y + 1, z) : 0;
+	}
+
+	/**
+	 * @return The boxes of the carpet and the parts at the walls, in pixels
+	 */
+	public float[][] getOutlineBoxes(IBlockAccess world, int x, int y, int z) {
+		int sides = world.getBlockMetadata(x, y, z) & ALL_SIDES;
+		int tallSides = getTallSides(world, x, y, z, sides);
+		List<float[]> boxes = new ArrayList<>(5);
+		if (!isTopper(world, x, y, z)) {
+			boxes.add(CARPET);
+		}
+		for (int facing = 0; facing < 4; facing++) {
+			if ((sides & 1 << facing) != 0) {
+				boxes.add(((tallSides & 1 << facing) != 0 ? TALL_SIDE : SHORT_SIDE)[facing][0]);
+			}
+		}
+		return boxes.isEmpty() ? null : boxes.toArray(new float[0][]);
 	}
 
 	@Override

@@ -2,8 +2,10 @@ package ganymedes01.etfuturum.tileentities;
 
 import ganymedes01.etfuturum.ModItems;
 import ganymedes01.etfuturum.api.BrewingFuelRegistry;
+import ganymedes01.etfuturum.configuration.configs.ConfigEnchantsPotions;
 import ganymedes01.etfuturum.core.utils.Utils;
 import ganymedes01.etfuturum.lib.Reference;
+import ganymedes01.etfuturum.potion.ModernBrewing;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.init.Items;
 import net.minecraft.item.Item;
@@ -27,7 +29,7 @@ import java.util.List;
 public class TileEntityNewBrewingStand extends TileEntityBrewingStand {
 
 	private static final int[] TOP_SLOTS = new int[]{3};
-	private static final int[] SLOTS_FOR_DOWN = new int[]{0, 1, 2};
+	private static final int[] SLOTS_FOR_DOWN = new int[]{0, 1, 2, 3};
 	private static final int[] OUTPUT_SLOTS = new int[]{0, 1, 2, 4};
 
 	private ItemStack[] inventory = new ItemStack[5];
@@ -64,9 +66,11 @@ public class TileEntityNewBrewingStand extends TileEntityBrewingStand {
 				brewTime = 0;
 				markDirty();
 			}
-		} else if (canBrew()) {
+		} else if (fuel > 0 && canBrew()) {
+			fuel--;
 			brewTime = 400;
 			ingredientID = inventory[3].getItem();
+			markDirty();
 		}
 
 		int filledSlots = getFilledSlots();
@@ -82,7 +86,7 @@ public class TileEntityNewBrewingStand extends TileEntityBrewingStand {
 	}
 
 	private boolean canBrew() {
-		if (fuel > 0 && inventory[3] != null && inventory[3].stackSize > 0) {
+		if (inventory[3] != null && inventory[3].stackSize > 0) {
 			ItemStack itemstack = inventory[3];
 
 			if (!itemstack.getItem().isPotionIngredient(itemstack))
@@ -100,6 +104,13 @@ public class TileEntityNewBrewingStand extends TileEntityBrewingStand {
 					if (inventory[i] != null && inventory[i].getItem() instanceof ItemPotion) {
 						int j = inventory[i].getItemDamage();
 						int k = applyIngredient(j, itemstack);
+
+						if (isModern(itemstack)) {
+							if (j != k) {
+								return true;
+							}
+							continue;
+						}
 
 						if (!ItemPotion.isSplash(j) && ItemPotion.isSplash(k)) {
 							flag = true;
@@ -132,6 +143,10 @@ public class TileEntityNewBrewingStand extends TileEntityBrewingStand {
 						inventory[i] = ModItems.LINGERING_POTION.newItemStack(inventory[i].stackSize, inventory[i].getItemDamage());
 					else {
 						int k = applyIngredient(j, inventory[3]);
+						if (isModern(inventory[3])) {
+							inventory[i].setItemDamage(k);
+							continue;
+						}
 						List<?> list = Items.potionitem.getEffects(j);
 						List<?> list1 = Items.potionitem.getEffects(k);
 
@@ -156,10 +171,15 @@ public class TileEntityNewBrewingStand extends TileEntityBrewingStand {
 				worldObj.spawnEntityInWorld(entityitem);
 			}
 
-			fuel--;
 			ForgeEventFactory.onPotionBrewed(new ItemStack[]{inventory[0], inventory[1], inventory[2], inventory[3]});
-			worldObj.playSound(xCoord, yCoord, zCoord, Reference.MCAssetVer + ":block.brewing_stand.brew", 1.0F, 1.0F, true);
+			worldObj.playSoundEffect(xCoord + 0.5D, yCoord + 0.5D, zCoord + 0.5D, Reference.MCAssetVer + ":block.brewing_stand.brew", 1.0F, 1.0F);
 		}
+	}
+
+	/** Its results are always different potions, even if they do the same. */
+	private static boolean isModern(ItemStack ingredient) {
+		String effect = ingredient.getItem().getPotionEffect(ingredient);
+		return ConfigEnchantsPotions.modernBrewing && effect != null && ModernBrewing.isKnown(effect);
 	}
 
 	private int applyIngredient(int meta, ItemStack stack) {
@@ -205,6 +225,9 @@ public class TileEntityNewBrewingStand extends TileEntityBrewingStand {
 	public ItemStack decrStackSize(int slot, int size) {
 		if (slot >= 0 && slot < inventory.length) {
 			ItemStack itemstack = inventory[slot];
+			if (itemstack != null && itemstack.stackSize > size) {
+				return itemstack.splitStack(size);
+			}
 			inventory[slot] = null;
 			return itemstack;
 		}
@@ -230,11 +253,17 @@ public class TileEntityNewBrewingStand extends TileEntityBrewingStand {
 	@Override
 	public boolean isItemValidForSlot(int slot, ItemStack stack) {
 		if (slot == 4)
-			return stack.getItem() == Items.blaze_powder;
+			return BrewingFuelRegistry.isFuel(stack);
 		else if (slot == 3)
 			return stack.getItem().isPotionIngredient(stack);
 		else
-			return stack.getItem() instanceof ItemPotion || stack.getItem() == Items.glass_bottle;
+			return inventory[slot] == null && (stack.getItem() instanceof ItemPotion || stack.getItem() == Items.glass_bottle);
+	}
+
+	@Override
+	public boolean canExtractItem(int slot, ItemStack stack, int side) {
+		//The bottle of the breath of a dragon
+		return slot != 3 || stack.getItem() == Items.glass_bottle;
 	}
 
 	/**

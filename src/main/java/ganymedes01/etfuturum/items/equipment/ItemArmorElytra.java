@@ -16,7 +16,6 @@ import ganymedes01.etfuturum.configuration.configs.ConfigSounds;
 import ganymedes01.etfuturum.core.utils.Utils;
 import ganymedes01.etfuturum.items.BaseItem;
 import ganymedes01.etfuturum.lib.Reference;
-import net.minecraft.block.BlockDispenser;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.entity.Entity;
@@ -38,7 +37,6 @@ public class ItemArmorElytra extends BaseItem implements IBaubleExpanded {
 		super("elytra");
 		setMaxStackSize(1);
 		setMaxDamage(432);
-		BlockDispenser.dispenseBehaviorRegistry.putObject(this, BlockDispenser.dispenseBehaviorRegistry.getObject(Items.iron_chestplate));
 	}
 
 	public static boolean isBroken(ItemStack stack) {
@@ -50,7 +48,7 @@ public class ItemArmorElytra extends BaseItem implements IBaubleExpanded {
 	 */
 	@Override
 	public boolean getIsRepairable(ItemStack toRepair, ItemStack repair) {
-		return repair.getItem() == Items.leather || ModItems.PHANTOM_MEMBRANE.isEnabled() && repair.getItem() == ModItems.PHANTOM_MEMBRANE.get();
+		return repair.getItem() == (ModItems.PHANTOM_MEMBRANE.isEnabled() ? ModItems.PHANTOM_MEMBRANE.get() : Items.leather);
 	}
 
 	@Override

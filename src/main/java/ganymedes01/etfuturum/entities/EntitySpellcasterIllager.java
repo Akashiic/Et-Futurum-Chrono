@@ -12,7 +12,7 @@ import net.minecraft.world.World;
 public abstract class EntitySpellcasterIllager extends EntityIllager {
 
 	private static final int SPELL = NEXT_DATA_ID;
-	private static final int LOOK_SPEED = 10;
+	private static final int LOOK_SPEED = 75;
 	private static final int PITCH_SPEED = 40;
 
 	private int spellTicks;

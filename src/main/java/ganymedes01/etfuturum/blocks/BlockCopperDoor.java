@@ -1,6 +1,7 @@
 package ganymedes01.etfuturum.blocks;
 
 import ganymedes01.etfuturum.ModBlocks;
+import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
 import ganymedes01.etfuturum.client.sound.ModSounds;
 import ganymedes01.etfuturum.core.utils.Utils;
 import net.minecraft.block.Block;
@@ -24,13 +25,16 @@ public class BlockCopperDoor extends BaseDoor implements IDegradable {
 
 	@Override
 	public void updateTick(World world, int x, int y, int z, Random rand) {
-		tickDegradation(world, x, y, z, rand);
+		//The lower half changes both
+		if (world.getBlockMetadata(x, y, z) < 8) {
+			tickDegradation(world, x, y, z, rand);
+		}
 	}
 
 	@Override
 	public boolean onBlockActivated(World world, int x, int y, int z, EntityPlayer player, int side, float subX, float subY, float subZ) {
 		int meta = world.getBlockMetadata(x, y, z);
-		if (!tryWaxOnWaxOff(world, x, y + (meta < 8 ? 1 : 0), z, player)) {
+		if (ConfigFunctions.enableModernToolUse || !tryWaxOnWaxOff(world, x, y + (meta < 8 ? 1 : 0), z, player)) {
 			int i1 = this.func_150012_g(world, x, y, z); // getFullMetadata
 			int j1 = i1 & 7;
 			j1 ^= 4;

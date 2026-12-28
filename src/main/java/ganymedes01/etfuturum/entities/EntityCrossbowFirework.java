@@ -1,6 +1,8 @@
 package ganymedes01.etfuturum.entities;
 
 import ganymedes01.etfuturum.core.utils.Utils;
+import ganymedes01.etfuturum.vibration.VibrationEvent;
+import ganymedes01.etfuturum.vibration.VibrationManager;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.item.EntityFireworkRocket;
@@ -30,6 +32,13 @@ public class EntityCrossbowFirework extends EntityFireworkRocket {
 	public EntityCrossbowFirework(World world, ItemStack stack, EntityLivingBase shooter) {
 		super(world, shooter.posX, shooter.posY + shooter.getEyeHeight() - 0.15D, shooter.posZ, stack);
 		this.shooter = shooter;
+	}
+
+	/**
+	 * One that nobody shot.
+	 */
+	public EntityCrossbowFirework(World world, ItemStack stack, double x, double y, double z) {
+		super(world, x, y, z, stack);
 	}
 
 	public void setHeading(Vec3 direction, float speed, float inaccuracy) {
@@ -79,6 +88,7 @@ public class EntityCrossbowFirework extends EntityFireworkRocket {
 
 	private void explode() {
 		worldObj.setEntityState(this, (byte) 17);
+		VibrationManager.emit(worldObj, VibrationEvent.EXPLODE, posX, posY, posZ, shooter, null);
 		setDead();
 		dealDamage();
 	}

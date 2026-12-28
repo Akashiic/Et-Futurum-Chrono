@@ -40,6 +40,7 @@ public class ConfigFunctions extends ConfigBase {
 	public static int effectIconsY;
 	public static boolean enableFallingLeaves;
 	public static boolean enableExtraF3HTooltips;
+	public static boolean enableModernTooltips;
 	public static final String[] shulkerDefaultBans = new String[]{
 			"adventurebackpack:adventureBackpack",
 			"arsmagica2:essenceBag",
@@ -151,18 +152,38 @@ public class ConfigFunctions extends ConfigBase {
 	public static boolean enableSticksFromDeadBushes;
 	public static boolean enableStoneBrickRecipes;
 	public static boolean enableShearableCobwebs;
+	public static boolean enableModernPlantDrops;
 	public static boolean registerRawItemAsOre;
 	public static boolean enableFloatingTrapDoors;
 	public static boolean enableHoeMining;
+	public static boolean enableModernHunger;
+	public static boolean enableModernFoodEffects;
 	public static boolean enableHayBaleFalls;
 	public static int hayBaleReducePercent;
 	public static int totemHealPercent;
 	public static boolean enableNetheriteFlammable;
 	public static boolean enableExtraBurnableBlocks;
+	public static boolean enableModernBlockProperties;
+	public static boolean enableModernMapColors;
+	public static boolean enableModernItemProperties;
+	public static boolean enableModernBlockShapes;
+	public static boolean enableModernBlockPlacement;
+	public static boolean enableModernToolUse;
+	public static boolean enableModernRedstone;
+	public static boolean enableModernJukebox;
+	public static boolean enableModernCauldrons;
+	public static boolean enableModernPlants;
+	public static boolean enableModernArmor;
+	public static boolean enableModernKnockback;
+	public static boolean enableBookGenerations;
+	public static boolean stemsGrowUncarvedPumpkins;
 	public static boolean enableUpdatedHarvestLevels;
 	public static boolean dropVehiclesTogether;
 	public static boolean enableNewF3Behavior;
 	public static boolean enableNewTextures;
+	public static boolean enableNewTexturesInMods;
+	public static boolean enableModernDyeColors;
+	public static boolean enableModernUndeadArms;
 	public static boolean enableModernGuis;
 	public static boolean enableModernCreativeTabs;
 	public static boolean enableSavedHotbars;
@@ -197,6 +218,7 @@ public class ConfigFunctions extends ConfigBase {
 	public static boolean enableGlowingOutline;
 	public static boolean useStoneHardnessForDeepslate;
 	public static boolean enableDoorRecipeBuffs;
+	public static boolean enableModernRecipes;
 	public static boolean inventoryBedModels;
 	public static boolean enableModernHeldItemPose;
 	public static boolean mobSpawnerEgging;
@@ -231,17 +253,35 @@ public class ConfigFunctions extends ConfigBase {
 
 		//changes
 		enableExtraBurnableBlocks = getBoolean("enableExtraBurnableBlocks", catChanges, true, "Fences, gates and dead bushes burn");
+		enableModernBlockProperties = getBoolean("enableModernBlockProperties", catChanges, true, "Vanilla blocks whose hardness, blast resistance or preferred tool has changed since 1.7.10, such as pistons, buttons and pressure plates, get the new values. Values that another mod has changed are kept. Entities also suffocate in ice, glowstone, slime blocks, pistons, TNT and similar blocks.");
+		enableModernMapColors = getBoolean("enableModernMapColors", catChanges, true, "Maps show blocks with the colors of newer versions, which have 26 more colors, find the highest block like them, and are drawn faster.");
+		enableModernBlockShapes = getBoolean("enableModernBlockShapes", catChanges, true, "Anvils, hoppers, beds, cauldrons, plants, redstone, torches and other blocks have the outline, the clickable area and the collision box of the newest version, and plants are moved away from the center of their block the same way. Has to be the same on the server and the clients.");
+		enableModernBlockPlacement = getBoolean("enableModernBlockPlacement", catChanges, true, "Blocks can be placed and stay where they can in the newest version: torches, buttons and levers on glass, rails and repeaters on cauldrons, lanterns below fences, snow on glass, flower pots, beds, fence gates, heads and carved pumpkins anywhere. Fences, walls and panes connect to every full side. Blocks for walls look for another side if the clicked one cannot hold them. Buttons on the floor turn to the player, and signs replace grass. Pistons, dispensers, droppers, observers and barrels face the player by where they look, not by where they stand. Tripwires and candles stay without a block below. Water and lava do not wash away rails, candles, scaffolding and other blocks that can hold water there. Mobs also spawn on the same blocks as there. Has to be the same on the server and the clients.");
+		enableModernToolUse = getBoolean("enableModernToolUse", catChanges, true, "Tools change blocks like in the newest version: shovels make paths of coarse and rooted dirt too and only below air, hoes till paths but not podzol, and axes and honeycombs change all copper blocks when sneaking, and doors, trapdoors and chests only then. A click with an item that isn't a block does nothing more on lecterns and redstone ore, and dragon eggs only teleport above a block.");
+		enableModernRedstone = getBoolean("enableModernRedstone", catChanges, true, "Redstone works with the blocks of the game like in the newest version: wires give power to all sides they are connected to and connect to jukeboxes and to wires on glass, slabs and similar blocks, power goes through shulker boxes, slime blocks, targets and mangrove roots but not through copper bulbs, copper grates and observers, and comparators measure cakes. Should be the same on the server and the clients.");
+		enableModernJukebox = getBoolean("enableModernJukebox", catChanges, true, "Jukeboxes work like in the newest version: hoppers put records in and take them out, they give power while the music plays (if enableModernRedstone is on), comparators get the right signal from every record, notes come out of them, and a small chest on top is a playlist whose records are played one after the other.");
+		enableModernCauldrons = getBoolean("enableModernCauldrons", catChanges, true, "Cauldrons work like in the newest version: buckets take the water, the lava and the powder snow back out and replace what is inside, bottles of water fill them, powder snow gathers in them when it snows, and washing a banner only takes its last pattern off.");
+		enableModernPlants = getBoolean("enableModernPlants", catChanges, true, "Plants grow like in the newest version: crops, stems, bamboo and sweet berries also grow at night if they see the sky, crops need light to stay, mushrooms stay in any light, cactuses grow flowers, grass and mycelium die under water, bone meal makes tall grass, and giant spruces make podzol and giant jungle trees get vines when they grow from saplings.");
+		enableModernArmor = getBoolean("enableModernArmor", catChanges, true, "Armor works like in the newest version: strong hits go through a part of it, diamond and netherite armor have toughness against that, and Protection and similar enchantments always take the same part of the damage. Armor of other mods with rules of its own, or with more than 20 armor points in total, keeps the old rules.");
+		enableModernKnockback = getBoolean("enableModernKnockback", catChanges, true, "Knockback resistance makes knockback weaker instead of sometimes stopping it, netherite armor has some of it, and hits do not throw someone in the air higher.");
+		enableBookGenerations = getBoolean("enableBookGenerations", catChanges, true, "Copies of written books say how far they are from the original, and copies of copies can not be copied again.");
+		stemsGrowUncarvedPumpkins = getBoolean("stemsGrowUncarvedPumpkins", catChanges, true, "Pumpkin stems grow the pumpkin without a face, which shears carve. Turn it off if machines of other mods do not harvest it. Needs enableModernPlants and enableUncarvedPumpkin.");
+		enableModernItemProperties = getBoolean("enableModernItemProperties", catChanges, true, "Items burn as long as in the newest version, such as boats, wool, bows and buttons, and have the name color of their new rarity. Burn times that another mod has added are kept.");
 		enableUpdatedHarvestLevels = getBoolean("enableUpdatedHarvestLevels", catChanges, true, "Packed Ice, ladders and melons have preferred tools");
 		enableSilkTouchingMushrooms = getBoolean("enableSilkMushroom", catChanges, true, "Mushroom blocks can be silk-touched");
 		enableSticksFromDeadBushes = getBoolean("enableBushSticks", catChanges, true, "Dead Bushes drop sticks");
 		enableSkullDrop = getBoolean("enableSkullDrop", catChanges, true, "Skulls drop from charged creeper kills");
 		enableUpdatedFoodValues = getBoolean("enableUpdatedFood", catChanges, true, "Use updated food values");
+		enableModernPlantDrops = getBoolean("enableModernPlantDrops", catChanges, true, "Leaves sometimes drop sticks and tall grass drops seeds, silk touch gets snow layers, and leaves and grass that are cut with shears only drop themselves.");
 		enableShearableCobwebs = getBoolean("enableShearableCobwebs", catChanges, true, "");
 		enableStoneBrickRecipes = getBoolean("enableStoneBrickRecipes", catChanges, true, "Makes mossy, cracked and chiseled stone brick craftable");
 		enableFloatingTrapDoors = getBoolean("enableFloatingTrapDoors", catChanges, true, "");
 		enableHayBaleFalls = getBoolean("enableHayBaleFalls", catChanges, true, "If true, fall damage on a hay bale will be reduced");
+		enableModernHunger = getBoolean("enableModernHunger", catChanges, true, "Hunger works like in newer versions: whoever isn't hungry heals fast as long as there is saturation, healing costs more, and jumping, fighting, mining and being hurt make less hungry. Fast healing is left out if AppleCore is installed.");
+		enableModernFoodEffects = getBoolean("enableModernFoodEffects", catChanges, true, "Enchanted golden apples give less regeneration but four times the absorption, and pufferfish are less poisonous, like in newer versions.");
 		enableHoeMining = getBoolean("enableHoeMining", catChanges, true, "Allows blocks like hay bales, leaves etc to mine faster with hoes");
 		hayBaleReducePercent = getInt("hayBaleReducePercent", catChanges, 20, 0, 99, "If enableHayBaleFalls is true, what percent should we keep for the fall damage?");
+		enableModernRecipes = getBoolean("enableModernRecipes", catChanges, true, "Recipes of newer versions for what 1.7.10 already has: saddles, name tags, packed ice, stained glass panes from panes, any two mushrooms for stew, and wool and carpets of any colour can be dyed. Enchanted golden apples can't be crafted.");
 		enableDoorRecipeBuffs = getBoolean("enableDoorRecipeBuffs", catChanges, true, "Backports recipe buffs to doors (from 1 to 3)");
 		mobSpawnerEgging = getBoolean("mobSpawnerEgging", catChanges, true, "Click a mob spawner with a vanilla or EFR egg, and it'll change the mob inside. Doesn't support modded eggs.");
 		fireworkRecipeFixes = getBoolean("fireworkRecipeFixes", catChanges, true, "Fixes fireworks not being able to have an extra duration without a star, and they'll output 3 instead of 1. Note: This currently does NOT update NEI, it'll still show the old recipe outputs.");
@@ -250,7 +290,7 @@ public class ConfigFunctions extends ConfigBase {
 		enableModernSigns = getBoolean("enableModernSigns", catChanges, true, "Signs have text on both sides, which can be dyed, made to glow with a glow ink sac, and protected from changes with wax.");
 		enableSignEditing = getBoolean("enableSignEditing", catChanges, true, "Signs can be edited again by clicking on them. Needs enableModernSigns. Turn it off if clicks on signs do something else on your server and open the text as well.");
 		enableModernLeads = getBoolean("enableModernLeads", catChanges, true, "Leads can be used on boats (the ones of this mod), tie mobs to each other when sneaking, are cut by shears, are taken off a fence together, and break after 12 blocks instead of 10. Two leads are made of 5 string.");
-		enableModernDispensers = getBoolean("enableModernDispensers", catChanges, true, "Dispensers use shears, glass bottles, honeycomb, glowstone and water bottles on what is in front of them, put saddles, armor and chests on horses, and place carved pumpkins that complete a golem.");
+		enableModernDispensers = getBoolean("enableModernDispensers", catChanges, true, "Dispensers use shears, glass bottles, honeycomb, glowstone and water bottles on what is in front of them, put saddles, armor and chests on horses, place carved pumpkins that complete a golem, put up armor stands, dress who stands in front of them and shoot firework rockets forward.");
 		enableModernGameRules = getBoolean("enableModernGameRules", catChanges, true, "Adds game rules of newer versions, for example doImmediateRespawn, fallDamage, pvp, tntExplodes and maxEntityCramming. Like in the newer versions more than 24 mobs in one place hurt each other (maxEntityCramming, 0 turns it off), and TNT destroys no drops (tntExplosionDropDecay, true is how it was).");
 		enableNetherAdvancements = getBoolean("enableNetherAdvancements", catChanges, true, "Adds the advancements of the Nether page of newer versions as achievements, on their own page. Set it the same on the server and the clients.");
 		enableEndAdvancements = getBoolean("enableEndAdvancements", catChanges, true, "Adds the advancements of the End page of newer versions as achievements, on their own page. Set it the same on the server and the clients.");
@@ -296,13 +336,17 @@ public class ConfigFunctions extends ConfigBase {
 		effectIconsY = getInt("effectIconsY", catClient, 0, 0, Short.MAX_VALUE, "Distance of the effect icons from the top of the screen, for example to put them below a minimap.");
 		enableFallingLeaves = getBoolean("enableFallingLeaves", catClient, true, "Leaves fall from most trees, not only from cherry trees. Turn it off if another mod does that too.");
 		enableExtraF3HTooltips = getBoolean("enableExtraF3HTooltips", catClient, true, "Enables NBT tag count and item namespace label on F3 + H debug item labels");
+		enableModernTooltips = getBoolean("enableModernTooltips", catClient, true, "Items show the same lines as in the newest version: the armor points of armor, sorted enchantments, blue effects on potions, the honey in beehives and more.");
 		shulkerBoxTooltipLines = getInt("shulkerBoxTooltipLines", catClient, 5, 0, Byte.MAX_VALUE, "The maximum amount of items a Shulker box can display on its tooltip. When the box has more stacks inside than this number, the rest of the stacks are displayed as \"And x more...\". Set to 0 to disable Shulker Box tooltips.");
 		enableGamemodeSwitcher = getBoolean("enableGamemodeSwitcher", catClient, true, "Enable the new F3+F4 gamemode switcher from 1.16+");
 		enableNewF3Behavior = getBoolean("enableNewF3Behavior", catClient, true, "Make F3 only show/hide info on release, and not if another key is pressed");
 		enableNewTextures = getBoolean("enableNewTextures", catClient, true, "Replace the old textures of blocks, items, mobs and effect icons with the ones of a modern version. They are downloaded from Mojang the first time the game is opened (about 42 MB).");
+		enableNewTexturesInMods = getBoolean("enableNewTexturesInMods", catClient, true, "The blocks of other mods that are drawn over the old stone, netherrack, end stone, gravel, planks, etc., such as their ores, get the new ones behind them. Needs enableNewTextures.");
 		enableModernGuis = getBoolean("enableModernGuis", catClient, true, "The screens look and work like in newer versions: the inventory, the menus, the buttons and the title screen. Their textures are downloaded from Mojang the first time the game is opened, with the ones of enableNewTextures (and 3 MB more for the title screen).");
 		enableModernCreativeTabs = getBoolean("enableModernCreativeTabs", catClient, true, "The creative inventory has the tabs of newer versions, with the items in their places and in their order. The tabs of other mods stay, and what they have in the old tabs goes to the new tab that is most like it. Needs enableModernGuis.");
 		enableSavedHotbars = getBoolean("enableSavedHotbars", catClient, true, "In creative mode, holding C with the key of a hotbar slot saves the hotbar, and X brings it back. The creative inventory has a tab with the saved hotbars, which needs enableModernCreativeTabs. They are kept in hotbar.nbt, in the folder of the game.");
+		enableModernDyeColors = getBoolean("enableModernDyeColors", catSettings, true, "Sheep, collars, banners, shields, beacon beams and leather armor have the dye colors of newer versions. Use the same setting on the server and the client.");
+		enableModernUndeadArms = getBoolean("enableModernUndeadArms", catSettings, true, "Skeletons let their arms hang until they see a target, and zombies lift theirs before they hit. The server tells the clients when, so both need it.");
 		enableRecipeBook = getBoolean("enableRecipeBook", catSettings, true, "The inventory, the crafting table and the furnaces have the recipe book of newer versions, which shows the known recipes and puts their ingredients in place. A recipe is known after having one of its ingredients. Both the server and the client need it, and the client needs enableModernGuis too. Recipes that other mods make in their own way are not in the book.");
 		recipeBookShowsEverything = getBoolean("recipeBookShowsEverything", catSettings, false, "Every recipe is in the recipe book from the start. The server decides it.");
 		enableLangReplacements = getBoolean("enableLangReplacements", catClient, true, "Replaces some lang keys with a more modern version, such as calling some old wood items \"oak\", calling beds \"Red Bed\", and so on. Full list of replaced keys can be seen in the mod jar at resources/resourcepacks/vanilla_overrides/assets/minecraft/lang");

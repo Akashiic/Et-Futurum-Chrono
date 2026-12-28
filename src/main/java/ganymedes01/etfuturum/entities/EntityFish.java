@@ -140,8 +140,12 @@ public abstract class EntityFish extends EntityCreature implements IAnimals, IBu
 
 	@Override
 	public boolean handleWaterMovement() {
+		boolean wasInWater = inWater;
 		inWater = AquaticMovement.isTouchingWater(this);
 		if (inWater) {
+			if (!wasInWater && ticksExisted > 1) {
+				AquaticMovement.splash(this, getSplashSound());
+			}
 			fallDistance = 0;
 			extinguish();
 		}

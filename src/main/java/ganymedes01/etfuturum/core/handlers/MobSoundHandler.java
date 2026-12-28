@@ -143,7 +143,7 @@ public class MobSoundHandler {
 			if (name.isEmpty() && cat.getRNG().nextInt(OCELOT_SOUND_CHANCE) == 0) {
 				return "ocelot.ambient";
 			}
-			return name.equals("mob.cat.hitt") && isDying(cat) ? "ocelot.death" : null;
+			return name.equals("mob.cat.hitt") ? isDying(cat) ? "ocelot.death" : "ocelot.hurt" : null;
 		}
 		String action = switch (name) {
 			case "mob.cat.meow" -> "ambient";
@@ -153,7 +153,9 @@ public class MobSoundHandler {
 			case "mob.cat.hitt" -> isDying(cat) ? "death" : "hurt";
 			default -> null;
 		};
-		return getAnimalSound(cat, "baby_cat", CAT_VARIANTS, action);
+		String sound = getAnimalSound(cat, "baby_cat", CAT_VARIANTS, action);
+		//They sound the same when they die in vanilla
+		return sound == null && ConfigSounds.mobInteractionSounds && "death".equals(action) ? "cat.death" : sound;
 	}
 
 	private static String getWolfSound(EntityWolf wolf, String name) {
@@ -222,6 +224,7 @@ public class MobSoundHandler {
 				case "mob.horse.gallop" -> "skeleton_horse.gallop_water";
 				case "mob.horse.wood", "mob.horse.soft" -> "skeleton_horse.step_water";
 				case "mob.horse.jump" -> "skeleton_horse.jump_water";
+				case "game.neutral.swim" -> horse.onGround ? "skeleton_horse.step_water" : "skeleton_horse.swim";
 				default -> null;
 			};
 		}

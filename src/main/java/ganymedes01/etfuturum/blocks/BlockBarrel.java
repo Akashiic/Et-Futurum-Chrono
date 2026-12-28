@@ -10,6 +10,7 @@ import ganymedes01.etfuturum.lib.GUIIDs;
 import ganymedes01.etfuturum.lib.RenderIDs;
 import ganymedes01.etfuturum.tileentities.TileEntityBarrel;
 import ganymedes01.etfuturum.world.map.ExplorationMaps;
+import ganymedes01.etfuturum.shapes.WallAttachment;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockContainer;
 import net.minecraft.block.BlockPistonBase;
@@ -90,7 +91,7 @@ public class BlockBarrel extends BlockContainer {
 			}
 		}
 
-		int l = BlockPistonBase.determineOrientation(worldIn, x, y, z, placer);
+		int l = WallAttachment.getFacing(worldIn, x, y, z, placer);
 		worldIn.setBlockMetadataWithNotify(x, y, z, l, 2);
 	}
 
@@ -115,7 +116,7 @@ public class BlockBarrel extends BlockContainer {
 
 		if (player.isSneaking() || barrel.numPlayersUsing != 0 || player.getHeldItem() == null || player.getHeldItem().getItem() != ModItems.BARREL_UPGRADE.get()) {
 			ExplorationMaps.locateAll(barrel, player);
-			player.openGui(EtFuturum.instance, GUIIDs.BARREL, world, x, y, z);
+			player.openGui(EtFuturum.instance, GUIIDs.withType(GUIIDs.BARREL, barrel.type), world, x, y, z);
 			return true;
 		}
 

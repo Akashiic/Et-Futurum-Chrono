@@ -28,6 +28,7 @@ import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.DamageSource;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
+import net.minecraft.world.WorldServer;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -96,6 +97,19 @@ public class BlockCampfire extends BlockQuadModel {
 				z + 0.5D + random.nextDouble() / 3 * (random.nextBoolean() ? 1 : -1), signal);
 	}
 
+	/**
+	 * Water puts it out. Only for the server.
+	 */
+	public void douse(World world, int x, int y, int z, Entity source) {
+		if (!isLitCampfire(world, x, y, z)) {
+			return;
+		}
+		if (world instanceof WorldServer server) {
+			server.func_147487_a("smoke", x + 0.5D, y + 0.4D, z + 0.5D, 20, 0.25D, 0, 0.25D, 0.005D);
+		}
+		extinguish(world, x, y, z, source);
+	}
+
 	private void extinguish(World world, int x, int y, int z, Entity source) {
 		if (world.isRemote) {
 			boolean signal = isSignalFire(world, x, y, z);
@@ -153,6 +167,19 @@ public class BlockCampfire extends BlockQuadModel {
 			setMetadataAndLight(world, x, y, z, meta | LIT);
 			VibrationManager.emit(world, VibrationEvent.BLOCK_CHANGE, x + 0.5D, y + 0.5D, z + 0.5D, player, this);
 		}
+		return true;
+	}
+
+	/**
+	 * @return If it was out and burns now
+	 */
+	public boolean light(World world, int x, int y, int z) {
+		int meta = world.getBlockMetadata(x, y, z);
+		if (isLit(meta) || isInWater(world, x, y, z)) {
+			return false;
+		}
+		setMetadataAndLight(world, x, y, z, meta | LIT);
+		VibrationManager.emit(world, VibrationEvent.BLOCK_CHANGE, x + 0.5D, y + 0.5D, z + 0.5D, null, this);
 		return true;
 	}
 

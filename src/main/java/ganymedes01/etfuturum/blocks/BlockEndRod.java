@@ -34,12 +34,11 @@ public class BlockEndRod extends Block {
 
 	@Override
 	public void randomDisplayTick(World world, int x, int y, int z, Random random) {
-		AxisAlignedBB bb = getCollisionBoundingBoxFromPool(world, x, y, z);
-		double px = bb.minX + (random.nextDouble() * (bb.maxX - bb.minX));
-		double py = bb.minY + (random.nextDouble() * (bb.maxY - bb.minY));
-		double pz = bb.minZ + (random.nextDouble() * (bb.maxZ - bb.minZ));
 		if (random.nextInt(5) == 0) {
-			CustomParticles.spawnEndRodParticle(world, px, py, pz);
+			ForgeDirection dir = ForgeDirection.getOrientation(world.getBlockMetadata(x, y, z) % 6);
+			double distance = 0.4D - (random.nextFloat() + random.nextFloat()) * 0.4D;
+			CustomParticles.spawnEndRodParticle(world, x + 0.55D - random.nextFloat() * 0.1D + dir.offsetX * distance, y + 0.55D - random.nextFloat() * 0.1D + dir.offsetY * distance,
+					z + 0.55D - random.nextFloat() * 0.1D + dir.offsetZ * distance, random.nextGaussian() * 0.005D, random.nextGaussian() * 0.005D, random.nextGaussian() * 0.005D);
 		}
 	}
 

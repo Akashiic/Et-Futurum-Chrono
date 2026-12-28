@@ -136,14 +136,14 @@ public class BlockSponge extends BaseSubtypesBlock {
 						d2 += rand.nextDouble();
 
 						if (dir == ForgeDirection.EAST)
-							d0++;
+							d0 += 1.1D;
 						else
 							d0 += 0.05D;
 					} else {
 						d0 += rand.nextDouble();
 
 						if (dir == ForgeDirection.SOUTH)
-							d2++;
+							d2 += 1.1D;
 						else
 							d2 += 0.05D;
 					}

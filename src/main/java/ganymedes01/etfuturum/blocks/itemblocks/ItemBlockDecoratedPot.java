@@ -2,6 +2,7 @@ package ganymedes01.etfuturum.blocks.itemblocks;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
+import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
 import ganymedes01.etfuturum.items.ItemPotterySherd;
 import ganymedes01.etfuturum.tileentities.TileEntityDecoratedPot;
 import net.minecraft.block.Block;
@@ -23,8 +24,11 @@ public class ItemBlockDecoratedPot extends ItemBlock {
 	@Override
 	@SideOnly(Side.CLIENT)
 	public void addInformation(ItemStack stack, EntityPlayer player, List<String> tooltip, boolean advanced) {
-		if (stack.hasTagCompound()) {
+		if (stack.hasTagCompound() || ConfigFunctions.enableModernTooltips) {
 			String[] sherds = TileEntityDecoratedPot.readSherds(stack.getTagCompound());
+			if (ConfigFunctions.enableModernTooltips) {
+				tooltip.add("");
+			}
 			for (int side : TOOLTIP_ORDER) {
 				tooltip.add(ItemPotterySherd.getItem(sherds[side]).getDisplayName());
 			}

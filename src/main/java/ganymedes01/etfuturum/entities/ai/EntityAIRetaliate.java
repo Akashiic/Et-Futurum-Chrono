@@ -42,10 +42,14 @@ public class EntityAIRetaliate extends EntityAITarget {
 		taskOwner.setAttackTarget(attacker);
 		ignoreLastHit();
 		unseenTime = 0;
-		if (callsForHelp) {
+		if (callsForHelpAgainst(attacker)) {
 			callOthers(attacker);
 		}
 		super.startExecuting();
+	}
+
+	protected boolean callsForHelpAgainst(EntityLivingBase attacker) {
+		return callsForHelp;
 	}
 
 	protected final void ignoreLastHit() {

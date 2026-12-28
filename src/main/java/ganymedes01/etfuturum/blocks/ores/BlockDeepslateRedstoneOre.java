@@ -1,6 +1,8 @@
 package ganymedes01.etfuturum.blocks.ores;
 
 import ganymedes01.etfuturum.ModBlocks;
+import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
+import ganymedes01.etfuturum.core.handlers.ModernToolUse;
 import ganymedes01.etfuturum.core.utils.Utils;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
@@ -47,7 +49,7 @@ public class BlockDeepslateRedstoneOre extends BlockDeepslateOre {
 	@Override
 	public boolean onBlockActivated(World worldIn, int x, int y, int z, EntityPlayer player, int side, float subX, float subY, float subZ) {
 		this.makeLit(worldIn, x, y, z);
-		return false;
+		return ConfigFunctions.enableModernToolUse && ModernToolUse.isNoBlock(player.getHeldItem());
 	}
 
 	private void makeLit(World p_150185_1_, int p_150185_2_, int p_150185_3_, int p_150185_4_) {

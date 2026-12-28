@@ -46,8 +46,10 @@ import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
 import ganymedes01.etfuturum.configuration.configs.ConfigMixins;
 import ganymedes01.etfuturum.configuration.configs.ConfigSounds;
 import ganymedes01.etfuturum.configuration.configs.ConfigWorld;
+import ganymedes01.etfuturum.core.utils.JukeboxSongs;
 import ganymedes01.etfuturum.core.utils.Logger;
 import ganymedes01.etfuturum.core.utils.Utils;
+import ganymedes01.etfuturum.ducks.IPlaylistContainer;
 import ganymedes01.etfuturum.elytra.IElytraPlayer;
 import ganymedes01.etfuturum.entities.EntityAbstractNautilus;
 import ganymedes01.etfuturum.entities.EntityBee;
@@ -306,6 +308,12 @@ public class ClientEventHandler {
 		if (event.itemStack.getItem() == Items.filled_map && ContainerCartographyTable.isLocked(event.itemStack)) {
 			event.toolTip.add(EnumChatFormatting.GRAY + I18n.format("filled_map.locked"));
 		}
+		if (JukeboxSongs.isRecord(event.itemStack) && event.entityPlayer != null && event.entityPlayer.openContainer instanceof IPlaylistContainer chest) {
+			int next = chest.etfuturum$getNextRecord();
+			if (next >= 0 && event.entityPlayer.openContainer.getSlot(next).getStack() == event.itemStack) {
+				event.toolTip.add(I18n.format("record.playingNext"));
+			}
+		}
 		ArmorTrim trim = ArmorTrim.get(event.itemStack);
 		if (trim != null) {
 			String[] lines = {
@@ -382,6 +390,10 @@ public class ClientEventHandler {
 				float volume = obj.getVolume(world, x, y, z, event.sound.getVolume(), type);
 				float pitch = obj.getPitch(world, x, y, z, event.sound.getPitch(), type);
 				if (newSoundString != null || volume != -1 || pitch != -1) {
+					if (ModSounds.SILENT.equals(newSoundString)) {
+						event.result = null;
+						return;
+					}
 					if (newSoundString == null) newSoundString = event.name;
 					if (volume == -1) volume = event.sound.getVolume();
 					if (pitch == -1) pitch = event.sound.getPitch();
@@ -394,6 +406,10 @@ public class ClientEventHandler {
 			//Being mined plays the step sound at half of its pitch, unlike being walked on
 			if (hitSound && event.sound.getPitch() == block.stepSound.getPitch() * 0.5F) {
 				String miningSound = ModSounds.getHitSound(block.stepSound);
+				if (miningSound.equals(ModSounds.SILENT)) {
+					event.result = null;
+					return;
+				}
 				if (!miningSound.equals(block.stepSound.getStepResourcePath())) {
 					event.result = new PositionedSoundRecord(new ResourceLocation(miningSound), event.sound.getVolume(), event.sound.getPitch(), soundX, soundY, soundZ);
 					return;
@@ -888,6 +904,7 @@ public class ClientEventHandler {
 
 	private static final ResourceLocation POWDER_SNOW_OVERLAY = new ResourceLocation("textures/misc/powder_snow_overlay.png");
 	private static final ResourceLocation particleTextures = new ResourceLocation("textures/particle/particles.png");
+	private static final ResourceLocation WHITE_BUBBLE = new ResourceLocation("textures/particles/bubble_white.png");
 
 	@SubscribeEvent
 	public void onRenderWorldLast(RenderWorldLastEvent event) {
@@ -899,34 +916,37 @@ public class ClientEventHandler {
 		EntityFX.interpPosY = viewEntity.lastTickPosY + (viewEntity.posY - viewEntity.lastTickPosY) * pt;
 		EntityFX.interpPosZ = viewEntity.lastTickPosZ + (viewEntity.posZ - viewEntity.lastTickPosZ) * pt;
 
-		mc.getTextureManager().bindTexture(particleTextures);
 		GL11.glDepthMask(false);
 		OpenGLHelper.enableBlend();
 		OpenGLHelper.blendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
 		GL11.glAlphaFunc(GL11.GL_GREATER, 0.003921569F);
 		GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
 
-		Tessellator tess = Tessellator.instance;
-		tess.startDrawingQuads();
-		tess.setBrightness(0xF000F0);
-
-		float rx = ActiveRenderInfo.rotationX, rxz = ActiveRenderInfo.rotationXZ;
-		float rz = ActiveRenderInfo.rotationZ, ryz = ActiveRenderInfo.rotationYZ;
-		float rxy = ActiveRenderInfo.rotationXY;
-
-		DeferredBubbleFX.isRenderingDeferred = true;
-		Iterator<WeakReference<DeferredBubbleFX>> iter = DeferredBubbleFX.DEFERRED_BUBBLES.iterator();
-		while (iter.hasNext()) {
-			DeferredBubbleFX bubble = iter.next().get();
-			if (bubble == null || bubble.isDead) { iter.remove(); continue; }
-			bubble.renderParticle(tess, pt, rx, rxz, rz, ryz, rxy);
-		}
-		DeferredBubbleFX.isRenderingDeferred = false;
-		tess.draw();
+		DeferredBubbleFX.DEFERRED_BUBBLES.removeIf(reference -> {
+			DeferredBubbleFX bubble = reference.get();
+			return bubble == null || bubble.isDead;
+		});
+		renderBubbles(pt, false);
+		renderBubbles(pt, true);
 
 		GL11.glDepthMask(true);
 		OpenGLHelper.disableBlend();
 		GL11.glAlphaFunc(GL11.GL_GREATER, 0.1F);
 	}
 
+	private void renderBubbles(float partialTicks, boolean white) {
+		mc.getTextureManager().bindTexture(white ? WHITE_BUBBLE : particleTextures);
+		Tessellator tess = Tessellator.instance;
+		tess.startDrawingQuads();
+		tess.setBrightness(0xF000F0);
+		DeferredBubbleFX.isRenderingDeferred = true;
+		for (WeakReference<DeferredBubbleFX> reference : DeferredBubbleFX.DEFERRED_BUBBLES) {
+			DeferredBubbleFX bubble = reference.get();
+			if (bubble != null && bubble.isWhite() == white) {
+				bubble.renderParticle(tess, partialTicks, ActiveRenderInfo.rotationX, ActiveRenderInfo.rotationXZ, ActiveRenderInfo.rotationZ, ActiveRenderInfo.rotationYZ, ActiveRenderInfo.rotationXY);
+			}
+		}
+		DeferredBubbleFX.isRenderingDeferred = false;
+		tess.draw();
+	}
 }

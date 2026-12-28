@@ -18,23 +18,17 @@ import ganymedes01.etfuturum.enchantment.SweepingEdge;
 import ganymedes01.etfuturum.enchantment.SwiftSneak;
 import ganymedes01.etfuturum.enchantment.TridentEnchantment;
 import ganymedes01.etfuturum.offhand.OtherHand;
-import net.minecraft.block.Block;
-import net.minecraft.block.material.Material;
 import net.minecraft.enchantment.Enchantment;
 import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.item.EntityXPOrb;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.init.Blocks;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
-import net.minecraft.util.AxisAlignedBB;
 import net.minecraftforge.event.entity.player.PlayerPickupXpEvent;
 
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.Map;
-import java.util.WeakHashMap;
 
 public class ModEnchantments {
 
@@ -57,8 +51,6 @@ public class ModEnchantments {
 	public static Enchantment bindingCurse;
 	public static Enchantment vanishingCurse;
 	public static Enchantment sweepingEdge;
-
-	private static final Map<EntityLivingBase, double[]> prevMoveCache = new WeakHashMap<>();
 
 	public static void init() {
 		if (ConfigEnchantsPotions.enableFrostWalker)
@@ -112,41 +104,9 @@ public class ModEnchantments {
 			sweepingEdge = new SweepingEdge();
 	}
 
-	// Frost Walker logic
 	public static void onLivingUpdate(EntityLivingBase entity) {
-		if (entity.worldObj.isRemote)
-			return;
-		if (!ConfigEnchantsPotions.enableFrostWalker)
-			return;
-
-		ItemStack boots = entity.getEquipmentInSlot(1);
-		int level = 0;
-		if ((level = EnchantmentHelper.getEnchantmentLevel(frostWalker.effectId, boots)) > 0 && entity.onGround) {
-			double[] prevCoords = prevMoveCache.get(entity);
-			if (prevCoords == null || (Math.abs(prevCoords[0] - entity.posX) > 0.003D && Math.abs(prevCoords[1] - entity.posZ) > 0.003D)) {
-				int x = (int) entity.posX;
-				int y = (int) entity.posY;
-				int z = (int) entity.posZ;
-
-				int radius = Math.min(16, 2 + level);
-
-				for (int i = -radius; i <= radius; i++) {
-					for (int j = -radius; j <= radius; j++) {
-						if (i * i + j * j <= radius * radius) {
-							Block block = entity.worldObj.getBlock(x + i, y - 1, z + j);
-							Block blockUp = entity.worldObj.getBlock(x + i, y, z + j);
-							if (!blockUp.isNormalCube() && blockUp.getMaterial() != Material.water && (block == Blocks.water || block == Blocks.flowing_water)) {
-								if (entity.worldObj.getEntitiesWithinAABBExcludingEntity(entity, AxisAlignedBB.getBoundingBox(x + i, y - 1, z + j, x + i + 1, y, z + j + 1)).isEmpty()) {
-									entity.worldObj.setBlock(x + i, y - 1, z + j, ModBlocks.FROSTED_ICE.get());
-								}
-							}
-						}
-					}
-				}
-				prevMoveCache.put(entity, new double[]{entity.posX, entity.posZ});
-			}
-		} else {
-			prevMoveCache.remove(entity);
+		if (frostWalker != null && !entity.worldObj.isRemote) {
+			FrostWalker.onLivingUpdate(entity);
 		}
 	}
 

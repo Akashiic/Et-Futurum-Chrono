@@ -44,6 +44,9 @@ public class ConfigEnchantsPotions extends ConfigBase {
 	public static int bindingCurseID;
 	public static int vanishingCurseID;
 	public static int sweepingEdgeID;
+	public static boolean modernEnchantmentRules;
+	public static boolean modernBrewing;
+	public static boolean modernMiningFatigue;
 	public static boolean modernEffectColors;
 	public static int levitationID;
 	public static int conduitPowerID;
@@ -83,6 +86,7 @@ public class ConfigEnchantsPotions extends ConfigBase {
 	@Override
 	protected void syncConfigOptions() {
 		//enchants
+		modernEnchantmentRules = getBoolean("modernEnchantmentRules", catEnchants, true, "Enchanting tables and anvils follow the rules of newer versions: hoes can be enchanted and repaired like other tools, axes get sharpness and leggings get thorns only from books, the levels at which each enchantment appears, silk touch goes together with looting, and wooden and stone tools can be repaired with all kinds of planks and stones they are made of.");
 		enableFrostWalker = getBoolean("frostWalker", catEnchants, true, "");
 		frostWalkerID = getInt("frostWalkerID", catEnchants, 200, 0, Short.MAX_VALUE, "");
 		enableMending = getBoolean("mending", catEnchants, true, "");
@@ -123,6 +127,8 @@ public class ConfigEnchantsPotions extends ConfigBase {
 		sweepingEdgeID = getInt("sweepingEdgeID", catEnchants, getDefaultEnchantmentID(247), 0, Short.MAX_VALUE, "");
 
 		//potions
+		modernMiningFatigue = getBoolean("modernMiningFatigue", catPotions, true, "Mining fatigue makes mining much slower, like in newer versions.");
+		modernBrewing = getBoolean("modernBrewing", catPotions, true, "Potions are brewed out of the same ingredients as in newer versions, with the same results: splash potions last as long as the ones to drink, slowness can be made stronger, water can be made a splash potion that puts out fires and hurts what fears water, and mistakes like weakness out of strength are no longer possible. Ingredients of other mods work like before.");
 		modernEffectColors = getBoolean("modernEffectColors", catPotions, true, "Potion effects have the colors of newer versions, and the particles around someone with many effects show one of them at a time instead of a mix. Trial omen and freezing have particles of their own.");
 		levitationID = getInt("levitationID", catPotions, getDefaultPotionID(111), 0, Short.MAX_VALUE, "Since this is essential for Shulkers, this is tied to Shulkers being enabled instead of having its own option.");
 		conduitPowerID = getInt("conduitPowerID", catPotions, getDefaultPotionID(112), 0, Short.MAX_VALUE, "Only used if conduits are enabled.");

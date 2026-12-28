@@ -446,7 +446,7 @@ public class EntityPhantom extends EntityFlying implements IMob {
 				nextCatSearch = ticksExisted + CAT_INTERVAL;
 				scared = false;
 				for (Object cat : worldObj.getEntitiesWithinAABB(EntityOcelot.class, boundingBox.expand(CAT_RANGE, CAT_RANGE, CAT_RANGE))) {
-					if (((EntityOcelot) cat).isEntityAlive()) {
+					if (((EntityOcelot) cat).isEntityAlive() && (cat instanceof EntityCat || ((EntityOcelot) cat).isTamed())) {
 						scared = true;
 						((EntityOcelot) cat).playSound("mob.cat.hiss", 0.4F, 1);
 					}

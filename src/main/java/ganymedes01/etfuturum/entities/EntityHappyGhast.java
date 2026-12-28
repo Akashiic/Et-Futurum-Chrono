@@ -5,7 +5,9 @@ import ganymedes01.etfuturum.entities.ai.AquaticMovement;
 import ganymedes01.etfuturum.entities.ai.AquaticPathNavigator;
 import ganymedes01.etfuturum.entities.ai.EntityAITemptWith;
 import ganymedes01.etfuturum.entities.ai.SlowMotion;
+import ganymedes01.etfuturum.leash.Leashes;
 import ganymedes01.etfuturum.lib.Reference;
+import ganymedes01.etfuturum.spectator.SpectatorMode;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.Entity;
@@ -54,7 +56,6 @@ public class EntityHappyGhast extends EntityAnimal implements SeatedMount {
 	private static final float RIDDEN_SPEED = (float) (FLYING_SPEED * 3.9D);
 	private static final float RIDDEN_TURN_SPEED = 0.08F;
 	private static final double RIDER_DISTANCE = 1.7D;
-	private static final double RIDER_DEPTH = 0.1D;
 	private static final double DISMOUNT_HEIGHT = 0.1D;
 	private static final double DISMOUNT_DISTANCE = 6;
 	private static final double TOP_TOLERANCE = 0.1D;
@@ -70,7 +71,10 @@ public class EntityHappyGhast extends EntityAnimal implements SeatedMount {
 	private static final int CLOUD_THICKNESS = 4;
 	private static final float FEED_FACTOR = 0.1F;
 	private static final int TICKS_PER_SECOND = 20;
+	private static final int LEASH_CHECK_TIME = 10;
 
+	/** If something is tied to it, only on the client. */
+	private boolean holdingLeash;
 	/** The riders behind the first one, a mob can only have one. */
 	private final EntityMobSeat[] seats = new EntityMobSeat[MAX_RIDERS];
 	private final FlightHelper flight;
@@ -356,7 +360,7 @@ public class EntityHappyGhast extends EntityAnimal implements SeatedMount {
 	@Override
 	public void placeRider(Entity rider, int slot) {
 		float angle = (renderYawOffset + slot * 90) * RADIANS;
-		rider.setPosition(posX - MathHelper.sin(angle) * RIDER_DISTANCE, boundingBox.maxY - RIDER_DEPTH + rider.getYOffset(), posZ + MathHelper.cos(angle) * RIDER_DISTANCE);
+		rider.setPosition(posX - MathHelper.sin(angle) * RIDER_DISTANCE, boundingBox.maxY + RidingHeights.getRiderOffset(rider, this), posZ + MathHelper.cos(angle) * RIDER_DISTANCE);
 	}
 
 	@Override
@@ -389,7 +393,7 @@ public class EntityHappyGhast extends EntityAnimal implements SeatedMount {
 	}
 
 	private boolean isAbove(EntityPlayer player, double margin, double height) {
-		return !(player.ridingEntity instanceof EntityHappyGhast) && !(player.ridingEntity instanceof EntityMobSeat)
+		return !SpectatorMode.isSpectator(player) && !(player.ridingEntity instanceof EntityHappyGhast) && !(player.ridingEntity instanceof EntityMobSeat)
 				&& player.boundingBox.minY >= boundingBox.maxY - TOP_TOLERANCE && player.boundingBox.minY <= boundingBox.maxY + height
 				&& Math.abs(player.posX - posX) <= width / 2 + margin && Math.abs(player.posZ - posZ) <= width / 2 + margin;
 	}
@@ -438,7 +442,11 @@ public class EntityHappyGhast extends EntityAnimal implements SeatedMount {
 
 	@Override
 	public void onLivingUpdate() {
-		if (!worldObj.isRemote) {
+		if (worldObj.isRemote) {
+			if (ticksExisted % LEASH_CHECK_TIME == 0) {
+				holdingLeash = hasHarness() && !Leashes.getTiedTo(this).isEmpty();
+			}
+		} else {
 			if (isChild()) {
 				setStillTimeout(0);
 			} else {
@@ -453,6 +461,13 @@ public class EntityHappyGhast extends EntityAnimal implements SeatedMount {
 			heal();
 		}
 		super.onLivingUpdate();
+	}
+
+	/**
+	 * @return If something is tied to it, only on the client
+	 */
+	public boolean isHoldingLeash() {
+		return holdingLeash;
 	}
 
 	private void heal() {
@@ -840,7 +855,7 @@ public class EntityHappyGhast extends EntityAnimal implements SeatedMount {
 
 	private class StrollTask extends BabyFlightTask {
 
-		private static final int CHANCE = 20;
+		private static final int CHANCE = 2;
 
 		@Override
 		public boolean shouldExecute() {

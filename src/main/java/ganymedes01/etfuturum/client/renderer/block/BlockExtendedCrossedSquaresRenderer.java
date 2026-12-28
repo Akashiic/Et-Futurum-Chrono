@@ -4,6 +4,7 @@ import com.gtnewhorizons.angelica.api.ThreadSafeISBRH;
 import ganymedes01.etfuturum.blocks.BlockNetherRoots;
 import ganymedes01.etfuturum.blocks.BlockNetherSprouts;
 import ganymedes01.etfuturum.lib.RenderIDs;
+import ganymedes01.etfuturum.shapes.PlantOffset;
 import net.minecraft.block.Block;
 import net.minecraft.client.renderer.EntityRenderer;
 import net.minecraft.client.renderer.RenderBlocks;
@@ -41,19 +42,10 @@ public class BlockExtendedCrossedSquaresRenderer extends BlockModelBase {
 		}
 
 		tessellator.setColorOpaque_F(f, f1, f2);
-		double d1 = x;
-		double d0 = z;
-		long i1;
-
-		if (block instanceof BlockNetherSprouts || block instanceof BlockNetherRoots) {
-			i1 = (x * 3129871L) ^ (long) z * 116129781L ^ (long) y;
-			i1 = i1 * i1 * 42317861L + i1 * 11L;
-			d1 += ((double) ((float) (i1 >> 16 & 15L) / 15.0F) - 0.5D) * 0.3D;
-			d0 += ((double) ((float) (i1 >> 24 & 15L) / 15.0F) - 0.5D) * 0.3D;
-		}
+		PlantOffset offset = block instanceof BlockNetherSprouts || block instanceof BlockNetherRoots ? PlantOffset.HORIZONTAL : PlantOffset.NONE;
 
 		IIcon iicon = block.getIcon(world, x, y, z, 2);
-		renderer.drawCrossedSquares(iicon, d1, y, d0, 1.0F);
+		renderer.drawCrossedSquares(iicon, x + offset.getX(x, z), y, z + offset.getZ(x, z), 1.0F);
 		return true;
 	}
 

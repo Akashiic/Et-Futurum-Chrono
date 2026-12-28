@@ -4,6 +4,7 @@ import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import ganymedes01.etfuturum.EtFuturum;
 import ganymedes01.etfuturum.ModBlocks;
+import ganymedes01.etfuturum.client.particle.CustomParticles;
 import ganymedes01.etfuturum.client.sound.ModSounds;
 import ganymedes01.etfuturum.core.utils.Utils;
 import ganymedes01.etfuturum.lib.Reference;
@@ -109,7 +110,7 @@ public class BlockPotentSulfur extends Block {
 			return;
 		}
 		for (int i = 0; i < 2; i++) {
-			world.spawnParticle("bubble", x + random.nextFloat(), y + 1 + random.nextFloat(), z + random.nextFloat(), 0, 0.1D, 0);
+			CustomParticles.spawnSulfurBubble(world, x + random.nextFloat(), y + 1 + random.nextFloat(), z + random.nextFloat());
 		}
 		if (random.nextInt(GAS_SOUND_CHANCE) == 0) {
 			world.playSound(x + 0.5D, y + 0.5D, z + 0.5D, Reference.MODERN_ASSET_VER + ":block.potent_sulfur.noxious_gas", 1.0F, 1.0F, false);

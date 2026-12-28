@@ -3,9 +3,12 @@ package ganymedes01.etfuturum.blocks;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import ganymedes01.etfuturum.EtFuturum;
+import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
+import ganymedes01.etfuturum.core.utils.HorizontalFacing;
 import ganymedes01.etfuturum.core.utils.Utils;
 import ganymedes01.etfuturum.ducks.IObserverWorldExtension;
 import ganymedes01.etfuturum.lib.RenderIDs;
+import ganymedes01.etfuturum.shapes.WallAttachment;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockPistonBase;
 import net.minecraft.block.material.Material;
@@ -36,9 +39,16 @@ public class BlockObserver extends Block implements IBlockObserver {
 		this.setCreativeTab(EtFuturum.creativeTabBlocks);
 	}
 
+	/**
+	 * Commands and old worlds can hold the two values that are no side, which vanilla uses as an index.
+	 */
+	public static int getFacing(int meta) {
+		return BlockPistonBase.getPistonOrientation(meta) % 6;
+	}
+
 	@Override
 	public IIcon getIcon(int side, int meta) {
-		int k = BlockPistonBase.getPistonOrientation(meta);
+		int k = getFacing(meta);
 		boolean powered = (meta & 0x8) != 0;
 		if (side == k)
 			return this.observerFront;
@@ -65,7 +75,7 @@ public class BlockObserver extends Block implements IBlockObserver {
 
 	@Override
 	public void onBlockPlacedBy(World worldIn, int x, int y, int z, EntityLivingBase placer, ItemStack itemIn) {
-		int l = BlockPistonBase.determineOrientation(worldIn, x, y, z, placer);
+		int l = WallAttachment.getFacing(worldIn, x, y, z, placer);
 		worldIn.setBlockMetadataWithNotify(x, y, z, Facing.oppositeSide[l], 2);
 	}
 
@@ -89,7 +99,7 @@ public class BlockObserver extends Block implements IBlockObserver {
 		if (world.isRemote)
 			return;
 		int myMeta = world.getBlockMetadata(observerX, observerY, observerZ);
-		int facing = BlockPistonBase.getPistonOrientation(myMeta);
+		int facing = getFacing(myMeta);
 		int observedX = observerX + Facing.offsetsXForSide[facing];
 		int observedY = observerY + Facing.offsetsYForSide[facing];
 		int observedZ = observerZ + Facing.offsetsZForSide[facing];
@@ -101,7 +111,7 @@ public class BlockObserver extends Block implements IBlockObserver {
 	}
 
 	protected void updateNeighborsInFront(World worldIn, int x, int y, int z) {
-		int facing = BlockPistonBase.getPistonOrientation(worldIn.getBlockMetadata(x, y, z));
+		int facing = getFacing(worldIn.getBlockMetadata(x, y, z));
 		int opposite = Facing.oppositeSide[facing];
 		int newX = x + Facing.offsetsXForSide[opposite];
 		int newY = y + Facing.offsetsYForSide[opposite];
@@ -129,6 +139,13 @@ public class BlockObserver extends Block implements IBlockObserver {
 	}
 
 	@Override
+	public boolean canConnectRedstone(IBlockAccess world, int x, int y, int z, int side) {
+		//Wires only connect to the back, where the power comes out
+		return ConfigFunctions.enableModernRedstone ? side >= 0 && BlockPistonBase.getPistonOrientation(world.getBlockMetadata(x, y, z)) == HorizontalFacing.getDirection(side + 2).ordinal()
+				: super.canConnectRedstone(world, x, y, z, side);
+	}
+
+	@Override
 	public int isProvidingStrongPower(IBlockAccess worldIn, int x, int y, int z, int side) {
 		return isProvidingWeakPower(worldIn, x, y, z, side);
 	}
@@ -138,7 +155,7 @@ public class BlockObserver extends Block implements IBlockObserver {
 		int metadata = worldIn.getBlockMetadata(x, y, z);
 		if ((metadata & 8) == 0)
 			return 0;
-		return (BlockPistonBase.getPistonOrientation(metadata) == side) ? 15 : 0;
+		return (getFacing(metadata) == side) ? 15 : 0;
 	}
 
 	@Override

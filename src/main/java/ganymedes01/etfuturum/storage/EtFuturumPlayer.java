@@ -43,6 +43,10 @@ public final class EtFuturumPlayer implements IExtendedEntityProperties {
 	/** What a client knows about the parrots. */
 	private final int[] shoulderVariants = {NO_PARROT, NO_PARROT};
 
+	/** Stingers of bees that are stuck in the player, they are not saved. */
+	private int stingers;
+	private int stingerTime;
+
 	/** Riptide, it is not saved. */
 	private int spinAttackTicks;
 	private double spinAttackX;
@@ -246,6 +250,25 @@ public final class EtFuturumPlayer implements IExtendedEntityProperties {
 
 	public void setShoulderVariant(int shoulder, int variant) {
 		shoulderVariants[shoulder] = variant;
+	}
+
+	public int getStingers() {
+		return stingers;
+	}
+
+	public void setStingers(int stingers) {
+		this.stingers = stingers;
+	}
+
+	/**
+	 * @param duration How long the next stinger stays
+	 * @return If it falls off now
+	 */
+	public boolean countStingerTime(int duration) {
+		if (stingerTime <= 0) {
+			stingerTime = duration;
+		}
+		return --stingerTime <= 0;
 	}
 
 	public WardenWarnings getWardenWarnings() {

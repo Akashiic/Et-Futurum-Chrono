@@ -1,6 +1,7 @@
 package ganymedes01.etfuturum.client.renderer.block;
 
 import com.gtnewhorizons.angelica.api.ThreadSafeISBRH;
+import ganymedes01.etfuturum.shapes.PlantOffset;
 import net.minecraft.block.Block;
 import net.minecraft.client.renderer.EntityRenderer;
 import net.minecraft.client.renderer.RenderBlocks;
@@ -43,7 +44,7 @@ public class BlockPointedDripstoneRenderer extends BlockModelBase {
 		tessellator.setColorOpaque_F(f, f1, f2);
 
 		IIcon iicon = block.getIcon(world, x, y, z, 0);
-		renderer.drawCrossedSquares(iicon, x, y, z, 1.0F);
+		renderer.drawCrossedSquares(iicon, x + PlantOffset.SPELEOTHEM.getX(x, z), y, z + PlantOffset.SPELEOTHEM.getZ(x, z), 1.0F);
 		return true;
 	}
 

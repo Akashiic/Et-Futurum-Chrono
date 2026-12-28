@@ -89,6 +89,19 @@ public abstract class BlockCandleBase extends BlockQuadModel {
 		return true;
 	}
 
+	/**
+	 * @return If it was out and burns now
+	 */
+	public boolean light(World world, int x, int y, int z) {
+		int meta = world.getBlockMetadata(x, y, z);
+		if (isLit(meta) || isInWater(world, x, y, z)) {
+			return false;
+		}
+		setMetadataAndLight(world, x, y, z, withLit(meta, true));
+		VibrationManager.emit(world, VibrationEvent.BLOCK_CHANGE, x + 0.5D, y + 0.5D, z + 0.5D, null, this);
+		return true;
+	}
+
 	@Override
 	public boolean onBlockActivated(World world, int x, int y, int z, EntityPlayer player, int side, float hitX, float hitY, float hitZ) {
 		if (!player.capabilities.allowEdit) {

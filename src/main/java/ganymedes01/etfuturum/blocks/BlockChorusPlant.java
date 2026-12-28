@@ -70,7 +70,7 @@ public class BlockChorusPlant extends Block {
 
 	@Override
 	public boolean canPlaceBlockAt(World world, int x, int y, int z) {
-		return super.canPlaceBlockAt(world, x, y, z) || this.canSurviveAt(world, x, y, z);
+		return super.canPlaceBlockAt(world, x, y, z) && this.canSurviveAt(world, x, y, z);
 	}
 
 	@Override
@@ -135,6 +135,11 @@ public class BlockChorusPlant extends Block {
 	@Override
 	public int getRenderType() {
 		return RenderIDs.CHORUS_PLANT;
+	}
+
+	@Override
+	public int quantityDropped(Random rand) {
+		return rand.nextInt(2);
 	}
 
 	@Override

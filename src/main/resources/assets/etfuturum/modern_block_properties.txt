@@ -1,0 +1,225 @@
+# Block properties of Minecraft 26.4.1 that a block does not get from its class. Made by comparing the values of both games for every block.
+# hardness and resistance: with "old>new" the value is only changed if it is still the old one. resistance is the final value, as in the newest version.
+# tool: the preferred tool and the level it needs. hand: drops without a tool. notool: no tool is faster. nosword: swords are not faster. friction: the slipperiness.
+etfuturum:amethyst_block resistance=1.5
+etfuturum:amethyst_cluster_1 resistance=1.5
+etfuturum:amethyst_cluster_2 resistance=1.5
+etfuturum:andesite_stairs resistance=6
+etfuturum:bamboo resistance=1
+etfuturum:bamboo_button tool=axe:0
+etfuturum:bamboo_mosaic_slab resistance=3
+etfuturum:bamboo_sapling hardness=1 resistance=1
+etfuturum:barrel resistance=2.5
+etfuturum:bell hand=true
+etfuturum:black_concrete_stairs resistance=1.8
+etfuturum:black_glazed_terracotta resistance=1.4
+etfuturum:blast_furnace resistance=3.5
+etfuturum:blue_concrete_stairs resistance=1.8
+etfuturum:blue_glazed_terracotta resistance=1.4
+etfuturum:blue_ice resistance=2.8
+etfuturum:bone hardness=2 resistance=2
+etfuturum:brewing_stand hand=true
+etfuturum:brown_concrete_stairs resistance=1.8
+etfuturum:brown_glazed_terracotta resistance=1.4
+etfuturum:budding_amethyst resistance=1.5
+etfuturum:button_acacia tool=axe:0
+etfuturum:button_birch tool=axe:0
+etfuturum:button_dark_oak tool=axe:0
+etfuturum:button_jungle tool=axe:0
+etfuturum:button_spruce tool=axe:0
+etfuturum:calcite resistance=0.75
+etfuturum:calcite_stairs resistance=0.75
+etfuturum:cartography_table resistance=2.5
+etfuturum:cave_vine hardness=0 resistance=0
+etfuturum:cave_vine_plant hardness=0 resistance=0
+etfuturum:cherry_button tool=axe:0
+etfuturum:chiseled_copper resistance=6
+etfuturum:chorus_plant hardness=0.4 resistance=0.4
+etfuturum:cobbled_deepslate resistance=6
+etfuturum:cobbled_deepslate_stairs resistance=6
+etfuturum:composter resistance=0.6
+etfuturum:concrete resistance=1.8
+etfuturum:concrete_powder resistance=0.5
+etfuturum:conduit tool=pickaxe:0 nosword=true
+etfuturum:copper_block resistance=6
+etfuturum:copper_bulb resistance=6
+etfuturum:copper_door resistance=6 hand=true
+etfuturum:copper_golem_statue hand=true tool=pickaxe:0
+etfuturum:copper_grate resistance=6
+etfuturum:copper_ore resistance=3
+etfuturum:copper_trapdoor resistance=6 tool=pickaxe:1
+etfuturum:crafter resistance=3.5 hand=true
+etfuturum:crimson_button tool=axe:0
+etfuturum:cut_copper_slab resistance=6
+etfuturum:cut_copper_stairs resistance=6 tool=pickaxe:1
+etfuturum:cyan_concrete_stairs resistance=1.8
+etfuturum:cyan_glazed_terracotta resistance=1.4
+etfuturum:deepslate resistance=6
+etfuturum:deepslate_brick_slab resistance=6
+etfuturum:deepslate_brick_stairs resistance=6
+etfuturum:deepslate_brick_wall resistance=6
+etfuturum:deepslate_bricks resistance=6
+etfuturum:deepslate_copper_ore resistance=3
+etfuturum:deepslate_slab resistance=6
+etfuturum:deepslate_tile_stairs resistance=6
+etfuturum:deepslate_wall resistance=6
+etfuturum:diorite_stairs resistance=6
+etfuturum:double_bamboo_mosaic_slab resistance=3
+etfuturum:double_cut_copper_slab resistance=6
+etfuturum:double_deepslate_brick_slab resistance=6
+etfuturum:double_deepslate_slab resistance=6
+etfuturum:double_end_brick_slab resistance=9
+etfuturum:double_mud_brick_slab hardness=1.5 resistance=3
+etfuturum:double_prismarine_slab resistance=6
+etfuturum:double_purpur_slab resistance=6
+etfuturum:double_red_sandstone_slab resistance=0.8
+etfuturum:double_smooth_red_sandstone_slab resistance=6
+etfuturum:double_smooth_sandstone_slab resistance=6
+etfuturum:double_stone_slab resistance=6
+etfuturum:double_stone_slab_2 hardness=1.5 resistance=6
+etfuturum:double_tuff_slab resistance=6
+etfuturum:dried_kelp_block resistance=2.5
+etfuturum:dripstone_block resistance=1
+etfuturum:end_brick_slab resistance=9
+etfuturum:end_brick_stairs resistance=9
+etfuturum:end_brick_wall resistance=9
+etfuturum:end_bricks resistance=9
+etfuturum:exposed_copper_door resistance=6 hand=true
+etfuturum:exposed_copper_golem_statue hand=true tool=pickaxe:0
+etfuturum:exposed_copper_trapdoor resistance=6 tool=pickaxe:1
+etfuturum:exposed_cut_copper_stairs resistance=6 tool=pickaxe:1
+etfuturum:fletching_table resistance=2.5
+etfuturum:granite_stairs resistance=6
+etfuturum:grass_path hardness=0.65 resistance=0.65
+etfuturum:gray_concrete_stairs resistance=1.8
+etfuturum:gray_glazed_terracotta resistance=1.4
+etfuturum:green_concrete_stairs resistance=1.8
+etfuturum:green_glazed_terracotta resistance=1.4
+etfuturum:heavy_core hand=true
+etfuturum:honeycomb_block resistance=0.6
+etfuturum:infested_deepslate tool=pickaxe:0
+etfuturum:kelp resistance=100
+etfuturum:lava_cauldron resistance=2
+etfuturum:light_blue_concrete_stairs resistance=1.8
+etfuturum:light_blue_glazed_terracotta resistance=1.4
+etfuturum:light_gray_concrete_stairs resistance=1.8
+etfuturum:light_gray_glazed_terracotta resistance=1.4
+etfuturum:lime_concrete_stairs resistance=1.8
+etfuturum:lime_glazed_terracotta resistance=1.4
+etfuturum:lit_blast_furnace resistance=3.5
+etfuturum:lit_smoker resistance=3.5
+etfuturum:lodestone resistance=3.5
+etfuturum:loom resistance=2.5
+etfuturum:magenta_concrete_stairs resistance=1.8
+etfuturum:magenta_glazed_terracotta resistance=1.4
+etfuturum:mangrove_button tool=axe:0
+etfuturum:moss_block resistance=0.1
+etfuturum:moss_carpet resistance=0.1
+etfuturum:mud resistance=0.5
+etfuturum:mud_brick_slab hardness=1.5 resistance=3
+etfuturum:mud_brick_stairs hardness=1.5 resistance=3
+etfuturum:mud_brick_wall resistance=3
+etfuturum:muddy_mangrove_roots resistance=0.7
+etfuturum:observer resistance=3
+etfuturum:orange_concrete_stairs resistance=1.8
+etfuturum:orange_glazed_terracotta resistance=1.4
+etfuturum:oxidized_copper_door resistance=6 hand=true
+etfuturum:oxidized_copper_golem_statue hand=true tool=pickaxe:0
+etfuturum:oxidized_copper_trapdoor resistance=6 tool=pickaxe:1
+etfuturum:oxidized_cut_copper_stairs resistance=6 tool=pickaxe:1
+etfuturum:packed_mud resistance=3
+etfuturum:pale_oak_button tool=axe:0
+etfuturum:pale_moss_block resistance=0.1
+etfuturum:pink_concrete_stairs resistance=1.8
+etfuturum:pink_glazed_terracotta resistance=1.4
+etfuturum:pointed_dripstone resistance=3 hand=true
+etfuturum:polished_andesite_stairs resistance=6
+etfuturum:polished_blackstone_button tool=pickaxe:0
+etfuturum:polished_blackstone_pressure_plate hand=true
+etfuturum:polished_blackstone_stairs hardness=2
+etfuturum:polished_deepslate resistance=6
+etfuturum:polished_deepslate_stairs resistance=6
+etfuturum:polished_diorite_stairs resistance=6
+etfuturum:polished_granite_stairs resistance=6
+etfuturum:polished_tuff_stairs resistance=6
+etfuturum:poplar_button tool=axe:0
+etfuturum:potion_cauldron resistance=2
+etfuturum:powder_snow hand=true
+etfuturum:powered_copper_bulb resistance=6
+etfuturum:prismarine_slab resistance=6
+etfuturum:purple_concrete_stairs resistance=1.8
+etfuturum:purple_glazed_terracotta resistance=1.4
+etfuturum:purpur_slab resistance=6
+etfuturum:raw_ore_block resistance=6
+etfuturum:red_concrete_stairs resistance=1.8
+etfuturum:red_glazed_terracotta resistance=1.4
+etfuturum:red_sandstone_slab resistance=0.8
+etfuturum:red_sandstone_wall resistance=0.8
+etfuturum:reinforced_deepslate hand=true notool=true
+etfuturum:sculk hardness=0.2 resistance=0.2
+etfuturum:sculk_catalyst resistance=3
+etfuturum:seagrass resistance=100
+etfuturum:shelf_mushroom hardness=0 resistance=0
+etfuturum:shroomlight nosword=true
+etfuturum:shulker_box hardness=2 resistance=2 hand=true
+etfuturum:slime friction=0.8
+etfuturum:smithing_table resistance=2.5
+etfuturum:smoker resistance=3.5
+etfuturum:smooth_red_sandstone resistance=6
+etfuturum:smooth_red_sandstone_slab resistance=6
+etfuturum:smooth_red_sandstone_stairs resistance=6
+etfuturum:smooth_sandstone resistance=6
+etfuturum:smooth_sandstone_slab resistance=6
+etfuturum:smooth_sandstone_stairs resistance=6
+etfuturum:smooth_stone resistance=6
+etfuturum:stone resistance=6
+etfuturum:stone_slab resistance=6
+etfuturum:stone_slab_2 hardness=1.5 resistance=6
+etfuturum:stone_wall_2 resistance=6
+etfuturum:stonecutter resistance=3.5
+etfuturum:sulfur_spike hand=true
+etfuturum:tall_seagrass resistance=100
+etfuturum:tinted_glass resistance=0.3
+etfuturum:trial_spawner hand=true notool=true
+etfuturum:tuff resistance=6
+etfuturum:tuff_brick_stairs resistance=6
+etfuturum:tuff_slab resistance=6
+etfuturum:tuff_stairs resistance=6
+etfuturum:tuff_wall resistance=6
+etfuturum:vault hand=true notool=true
+etfuturum:warped_button tool=axe:0
+etfuturum:waxed_copper_door resistance=6 hand=true
+etfuturum:waxed_copper_golem_statue hand=true tool=pickaxe:0
+etfuturum:waxed_copper_trapdoor resistance=6 tool=pickaxe:1
+etfuturum:waxed_cut_copper_stairs resistance=6 tool=pickaxe:1
+etfuturum:waxed_exposed_copper_door resistance=6 hand=true
+etfuturum:waxed_exposed_copper_golem_statue hand=true tool=pickaxe:0
+etfuturum:waxed_exposed_copper_trapdoor resistance=6 tool=pickaxe:1
+etfuturum:waxed_exposed_cut_copper_stairs resistance=6 tool=pickaxe:1
+etfuturum:waxed_oxidized_copper_door resistance=6 hand=true
+etfuturum:waxed_oxidized_copper_golem_statue hand=true tool=pickaxe:0
+etfuturum:waxed_oxidized_copper_trapdoor resistance=6 tool=pickaxe:1
+etfuturum:waxed_oxidized_cut_copper_stairs resistance=6 tool=pickaxe:1
+etfuturum:waxed_weathered_copper_door resistance=6 hand=true
+etfuturum:waxed_weathered_copper_golem_statue hand=true tool=pickaxe:0
+etfuturum:waxed_weathered_copper_trapdoor resistance=6 tool=pickaxe:1
+etfuturum:waxed_weathered_cut_copper_stairs resistance=6 tool=pickaxe:1
+etfuturum:weathered_copper_door resistance=6 hand=true
+etfuturum:weathered_copper_golem_statue hand=true tool=pickaxe:0
+etfuturum:weathered_copper_trapdoor resistance=6 tool=pickaxe:1
+etfuturum:weathered_cut_copper_stairs resistance=6 tool=pickaxe:1
+etfuturum:white_concrete_stairs resistance=1.8
+etfuturum:white_glazed_terracotta resistance=1.4
+etfuturum:yellow_concrete_stairs resistance=1.8
+etfuturum:yellow_glazed_terracotta resistance=1.4
+minecraft:ender_chest hand=true
+minecraft:heavy_weighted_pressure_plate hand=true
+minecraft:iron_door hand=true
+minecraft:light_weighted_pressure_plate hand=true
+minecraft:monster_egg tool=pickaxe:0
+minecraft:piston hardness=0.5>1.5 resistance=0.5>1.5 tool=pickaxe:0
+minecraft:piston_head hardness=0.5>1.5 resistance=0.5>1.5 tool=pickaxe:0
+minecraft:sticky_piston hardness=0.5>1.5 resistance=0.5>1.5 tool=pickaxe:0
+minecraft:stone_button tool=pickaxe:0
+minecraft:stone_pressure_plate hand=true
+minecraft:wooden_button tool=axe:0

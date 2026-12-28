@@ -15,10 +15,12 @@ public class NewBoatRenderer extends Render {
 
 	private static final double LEASH_HEIGHT = 0.88D;
 	private static final double LEASH_FORWARD = 0.5D;
+	/** The newer versions turn it around an axis that is longer than one block. */
+	private static final float BUBBLE_ANGLE_SCALE = 1.4142135F;
 
 	public NewBoatRenderer() {
 		super();
-		this.shadowSize = 0.5F;
+		this.shadowSize = 0.8F;
 	}
 
 	protected ModelNewBoat modelBoat = new ModelNewBoat();
@@ -72,6 +74,11 @@ public class NewBoatRenderer extends Render {
 
 		if (f > 0.0F) {
 			GL11.glRotatef(MathHelper.sin(f) * f * f1 / 10.0F * (float) p_188311_1_.getForwardDirection(), 1.0F, 0.0F, 0.0F);
+		}
+
+		float bubbleAngle = p_188311_1_.getBubbleAngle(p_188311_3_);
+		if (bubbleAngle != 0 && !p_188311_1_.isUnderWater()) {
+			GL11.glRotatef(bubbleAngle * BUBBLE_ANGLE_SCALE, 1.0F, 0.0F, 1.0F);
 		}
 
 		GL11.glScalef(-1.0F, -1.0F, 1.0F);

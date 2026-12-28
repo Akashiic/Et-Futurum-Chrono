@@ -5,6 +5,7 @@ import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.network.NetworkRegistry;
 import ganymedes01.etfuturum.EtFuturum;
 import ganymedes01.etfuturum.ModEnchantments;
+import ganymedes01.etfuturum.combat.ModernArmor;
 import ganymedes01.etfuturum.elytra.IElytraPlayer;
 import ganymedes01.etfuturum.entities.WindBurst;
 import ganymedes01.etfuturum.items.ItemMace;
@@ -127,7 +128,7 @@ public final class MaceEventHandler {
 		}
 		int breach = getLevel(ModEnchantments.breach, held);
 		float armor = Math.min(event.entityLiving.getTotalArmorValue(), ARMOR_POINTS - 1) / ARMOR_POINTS;
-		if (breach > 0 && armor > 0 && !event.source.isUnblockable()) {
+		if (breach > 0 && armor > 0 && !event.source.isUnblockable() && !ModernArmor.appliesTo(event.entityLiving)) {
 			//The armor takes its full part of this later
 			event.ammount *= (1 - Math.max(0, armor - BREACH_EFFECT * breach)) / (1 - armor);
 		}

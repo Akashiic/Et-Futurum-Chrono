@@ -5,7 +5,9 @@ import cpw.mods.fml.relauncher.SideOnly;
 import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.client.particle.CustomParticles;
 import ganymedes01.etfuturum.client.sound.ModSounds;
+import ganymedes01.etfuturum.compat.CompatBelowCore;
 import ganymedes01.etfuturum.lib.Reference;
+import ganymedes01.etfuturum.shapes.PlantOffset;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.Entity;
@@ -80,14 +82,14 @@ public class BlockPointedDripstone extends BaseSpeleothem {
 			return;
 		}
 		int tipY = findTip(world, x, y, z, MAX_DRIP_LENGTH);
-		if (tipY == -1) {
+		if (tipY == NO_TIP) {
 			return;
 		}
 		if (world.getBlock(x, y + 2, z) == ModBlocks.MUD.get()) {
 			world.setBlock(x, y + 2, z, Blocks.clay);
 			return;
 		}
-		for (int cauldronY = tipY - 1; cauldronY > tipY - MAX_DRIP_LENGTH && cauldronY >= 0; cauldronY--) {
+		for (int cauldronY = tipY - 1; cauldronY > tipY - MAX_DRIP_LENGTH && cauldronY >= CompatBelowCore.getMinY(world); cauldronY--) {
 			if (world.getBlock(x, cauldronY, z) == Blocks.cauldron) {
 				fillCauldron(world, x, cauldronY, z, fluid);
 				return;
@@ -130,7 +132,7 @@ public class BlockPointedDripstone extends BaseSpeleothem {
 		Material fluid = getFluid(world, x, root + 1, z);
 		if (fluid != null || chance < 0.02F) {
 			boolean lava = fluid == null ? world.provider.isHellWorld : fluid == Material.lava;
-			CustomParticles.spawnDrippingParticleWithSound(world, x + 0.5D, y + 0.25D, z + 0.5D,
+			CustomParticles.spawnDrippingParticleWithSound(world, x + 0.5D + PlantOffset.SPELEOTHEM.getX(x, z), y + 0.25D, z + 0.5D + PlantOffset.SPELEOTHEM.getZ(x, z),
 					Reference.MCAssetVer + (lava ? ":block.pointed_dripstone.drip_lava" : ":block.pointed_dripstone.drip_water"), lava ? LAVA_COLOR : WATER_COLOR, !lava);
 		}
 	}

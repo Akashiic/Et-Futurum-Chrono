@@ -9,6 +9,8 @@ import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
 import ganymedes01.etfuturum.items.ItemBrush;
 import ganymedes01.etfuturum.items.ItemGoatHorn;
 import ganymedes01.etfuturum.storage.EtFuturumPlayer;
+import ganymedes01.etfuturum.client.model.quad.ModernModels.DisplayTransform;
+import ganymedes01.etfuturum.client.renderer.item.ModernItemModels;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockBasePressurePlate;
 import net.minecraft.block.BlockCarpet;
@@ -31,6 +33,7 @@ import net.minecraftforge.client.MinecraftForgeClient;
 import org.lwjgl.opengl.GL11;
 
 import java.nio.FloatBuffer;
+import java.util.Map;
 
 /**
  * Moves items from where 1.7.10 holds them in the first person view to where newer versions do.
@@ -167,6 +170,12 @@ public final class HandPlacer {
 	}
 
 	private static HandMatrix placeBlock(EntityPlayer player, ItemStack stack, Block block, float partialTicks, boolean leftHand) {
+		if (ConfigFunctions.enableNewTextures) {
+			Map<String, DisplayTransform> displays = ModernItemModels.getDisplays(block, stack.getItemDamage());
+			if (displays != null) {
+				return HandTransform.block(ItemDisplay.of(displays), leftHand, getUse(player, stack), player.getSwingProgress(partialTicks), getUsedTicks(player, stack, partialTicks), 0);
+			}
+		}
 		boolean isPlate = block instanceof BlockBasePressurePlate;
 		boolean isThin = isPlate || block instanceof BlockCarpet || block instanceof BlockTrapDoor || block instanceof BlockSnow || block instanceof BlockDaylightDetector;
 		ItemDisplay display = isThin ? ItemDisplay.THIN_BLOCK : ItemDisplay.BLOCK;

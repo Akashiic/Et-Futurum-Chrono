@@ -4,10 +4,12 @@ import net.minecraft.client.renderer.Tessellator;
 import net.minecraft.world.World;
 
 public class SoulFlameFX extends EtFuturumFXParticle {
+	private static final int FLAME_TEXTURE = 48;
+
 	/**
 	 * the scale of the flame FX
 	 */
-	private final float flameScale;
+	private float flameScale;
 
 	public SoulFlameFX(World world, double x, double y, double z, double mX, double mY, double mZ) {
 		this(world, x, y, z, mX, mY, mZ, "textures/particle/soul_fire_flame.png");
@@ -23,6 +25,16 @@ public class SoulFlameFX extends EtFuturumFXParticle {
 		this.particleRed = this.particleGreen = this.particleBlue = 1.0F;
 		this.particleMaxAge = (int) (8.0D / (Math.random() * 0.8D + 0.2D)) + 4;
 		this.noClip = true;
+	}
+
+	/**
+	 * A normal flame, but half as big.
+	 */
+	static SoulFlameFX createSmall(World world, double x, double y, double z, double mX, double mY, double mZ) {
+		SoulFlameFX particle = new SoulFlameFX(world, x, y, z, mX, mY, mZ, "textures/particle/particles.png");
+		particle.setParticleTextureIndex(FLAME_TEXTURE);
+		particle.flameScale *= 0.5F;
+		return particle;
 	}
 
 	public SoulFlameFX(World world, double x, double y, double z) {

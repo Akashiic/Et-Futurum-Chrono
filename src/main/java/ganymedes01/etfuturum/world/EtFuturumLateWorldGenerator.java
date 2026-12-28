@@ -122,20 +122,22 @@ public class EtFuturumLateWorldGenerator extends EtFuturumWorldGenerator {
 	}
 
 
+	/** Goes by the sections: the height map of other mods can name a height above the world. */
 	private void doCoarseDirtGen(Chunk chunk) {
-		for (int x = 0; x < 16; x++) {
-			for (int z = 0; z < 16; z++) {
-				for (int y = 0; y < chunk.getHeightValue(x, z); y++) {
-					ExtendedBlockStorage array = chunk.getBlockStorageArray()[y >> 4];
-					if (array != null && array.getExtBlockMetadata(x, y & 15, z) == 1 && array.getBlockByExtId(x, y & 15, z) == Blocks.dirt) {
-						array.func_150818_a/*setExtBlockID*/(x, y & 15, z, ModBlocks.COARSE_DIRT.get());
-						array.setExtBlockMetadata(x, y & 15, z, 0);
+		for (ExtendedBlockStorage array : chunk.getBlockStorageArray()) {
+			if (array == null || array.isEmpty()) continue;
+			for (int y = 0; y < 16; y++) {
+				for (int z = 0; z < 16; z++) {
+					for (int x = 0; x < 16; x++) {
+						if (array.getExtBlockMetadata(x, y, z) == 1 && array.getBlockByExtId(x, y, z) == Blocks.dirt) {
+							array.func_150818_a/*setExtBlockID*/(x, y, z, ModBlocks.COARSE_DIRT.get());
+							array.setExtBlockMetadata(x, y, z, 0);
+						}
 					}
 				}
 			}
 		}
 	}
-
 
 	private void doDeepslateGen(Chunk chunk) {
 
@@ -146,7 +148,7 @@ public class EtFuturumLateWorldGenerator extends EtFuturumWorldGenerator {
 
 		boolean shouldDimBeJustDeepslate = ArrayUtils.contains(ConfigWorld.replaceAllStoneWithDeepslateDimensionWhitelist, chunk.worldObj.provider.dimensionId);
 		int replaceUnderY = (shouldDimBeJustDeepslate ? chunk.worldObj.getActualHeight() : ConfigWorld.deepslateMaxY);
-		for (int y = 0; y <= Math.min(replaceUnderY, chunk.worldObj.getHeight()); y++) {
+		for (int y = 0; y <= Math.min(replaceUnderY, chunk.worldObj.getHeight() - 1); y++) {
 			ExtendedBlockStorage array = chunk.getBlockStorageArray()[y >> 4];
 			for (int x = 0; x < 16; x++) {
 				for (int z = 0; z < 16; z++) {
@@ -184,12 +186,15 @@ public class EtFuturumLateWorldGenerator extends EtFuturumWorldGenerator {
 	public static boolean stopRecording;
 
 	private boolean doesChunkSupportLayerDeepslate(IChunkProvider provider, int dimId) {
-		if (ModBlocks.DEEPSLATE.isEnabled()) {
-			if (ConfigWorld.deepslateGenerationMode == 0 && ConfigWorld.deepslateMaxY > 0) {
-				return !isFlatWorld(provider) && ArrayUtils.contains(ConfigWorld.deepslateLayerDimensionBlacklist, dimId) == ConfigWorld.deepslateLayerDimensionBlacklistAsWhitelist;
-			}
-		}
-		return false;
+		return doesDimensionSupportLayerDeepslate(dimId) && !isFlatWorld(provider);
+	}
+
+	/**
+	 * Only in these dimensions {@link #deepslateRedoCache} is ever emptied.
+	 */
+	public static boolean doesDimensionSupportLayerDeepslate(int dimId) {
+		return ModBlocks.DEEPSLATE.isEnabled() && ConfigWorld.deepslateGenerationMode == 0 && ConfigWorld.deepslateMaxY > 0
+				&& ArrayUtils.contains(ConfigWorld.deepslateLayerDimensionBlacklist, dimId) == ConfigWorld.deepslateLayerDimensionBlacklistAsWhitelist;
 	}
 
 }

@@ -9,6 +9,7 @@ import ganymedes01.etfuturum.client.sound.ModSounds;
 import ganymedes01.etfuturum.compat.CompatWater;
 import ganymedes01.etfuturum.core.utils.HorizontalFacing;
 import ganymedes01.etfuturum.lib.RenderIDs;
+import ganymedes01.etfuturum.shapes.PlantOffset;
 import net.minecraft.block.Block;
 import net.minecraft.block.IGrowable;
 import net.minecraft.block.material.Material;
@@ -37,11 +38,11 @@ public class BlockSmallDripleaf extends BlockTallPlant implements IGrowable, ISh
 
 	public BlockSmallDripleaf() {
 		super("small_dripleaf", ModSounds.soundSmallDripleaf);
-		setBlockBounds(0.125F, 0, 0.125F, 0.875F, 1, 0.875F);
+		setBlockBounds(0.125F, 0, 0.125F, 0.875F, 0.8125F, 0.875F);
 	}
 
 	private static boolean growsOutOfWaterOn(Block ground) {
-		return ground == Blocks.clay || ground == ModBlocks.MOSS_BLOCK.get() || ground == ModBlocks.PALE_MOSS_BLOCK.get();
+		return ground == Blocks.clay || ground == ModBlocks.MOSS_BLOCK.get();
 	}
 
 	@Override
@@ -104,13 +105,13 @@ public class BlockSmallDripleaf extends BlockTallPlant implements IGrowable, ISh
 	}
 
 	@Override
-	public void setBlockBoundsBasedOnState(IBlockAccess world, int x, int y, int z) {
-		setBlockBounds(0.125F, 0, 0.125F, 0.875F, isUpper(world.getBlockMetadata(x, y, z)) ? 0.8125F : 1, 0.875F);
+	public int getRenderType() {
+		return RenderIDs.QUAD_MODEL;
 	}
 
 	@Override
-	public int getRenderType() {
-		return RenderIDs.QUAD_MODEL;
+	public PlantOffset getModelOffset() {
+		return PlantOffset.SMALL_DRIPLEAF;
 	}
 
 	@Override
