@@ -107,13 +107,6 @@ public class BlockObserver extends Block implements IBlockObserver {
 		}
 	}
 
-	/**
-	 * Commands and world editors can set metadata that has no direction, which would stop the game.
-	 */
-	private static int getFacing(int meta) {
-		return BlockPistonBase.getPistonOrientation(meta) % Facing.oppositeSide.length;
-	}
-
 	protected void updateNeighborsInFront(World worldIn, int x, int y, int z) {
 		int facing = getFacing(worldIn.getBlockMetadata(x, y, z));
 		int opposite = Facing.oppositeSide[facing];
