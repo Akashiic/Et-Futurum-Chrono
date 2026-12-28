@@ -23,54 +23,46 @@ public class LayerBetterElytra {
 
 	private static final ResourceLocation TEXTURE_ELYTRA = new ResourceLocation("textures/entity/elytra.png");
 	private static final ModelElytra modelElytra = new ModelElytra();
-	protected static final ResourceLocation ENCHANTED_ITEM_GLINT_RES = new ResourceLocation("textures/misc/enchanted_item_glint.png");
-	public static float netHeadYaw = 0.0F;
-	public static float headPitch = 0.0F;
+	private static final ResourceLocation ENCHANTED_ITEM_GLINT_RES = new ResourceLocation("textures/misc/enchanted_item_glint.png");
+	private static final float SCALE = 0.0625F;
+	private static final float CHILD_SCALE = 0.5F;
 
-	public static void doRenderLayer(EntityLivingBase entityIn, float limbSwing, float limbSwingAmount, float partialTicks, float ageInTicks, float scale) {
-		ItemStack itemstack = ItemArmorElytra.getElytra(entityIn);
-		if (entityIn instanceof AbstractClientPlayer player && itemstack != null) {
-			GL11.glPushAttrib(-1);
-			/*
-			int colorIndex =
-					itemstack.hasTagCompound() && itemstack.getTagCompound().hasKey("backlytra:elytraDye", NBT.TAG_ANY_NUMERIC)
-					? itemstack.getTagCompound().getInteger("backlytra:elytraDye")
-					: -1;
-
-
-			if (colorIndex < 0 || colorIndex == 15)
-				GL11.glColor3f(1, 1, 1);
-			else {
-				Color color = new Color(ItemDye.dyeColors[colorIndex]);
-				float r = color.getRed() / 255F;
-				float g = color.getGreen() / 255F;
-				float b = color.getBlue() / 255F;
-				GL11.glColor3f(r, g, b);
-			}
-			 */
-//          GL11.glColor3f(1, 1, 1);
-
-			Minecraft.getMinecraft().renderEngine.bindTexture(player.func_152122_n()/*hasCape*/ ? player.getLocationCape() : TEXTURE_ELYTRA);
-
-			GL11.glPushMatrix();
-			GL11.glTranslatef(0.0F, 0.0F, 0.125F);
-			modelElytra.setRotationAngles(limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch, scale, entityIn);
-			modelElytra.render(entityIn, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch, scale);
-
-			if (itemstack.isItemEnchanted())
-				renderGlint(entityIn, modelElytra, limbSwing, limbSwingAmount, partialTicks, ageInTicks, netHeadYaw, headPitch, scale);
-
-			GL11.glPopMatrix();
-			GL11.glPopAttrib();
-		}
-	}
-
-	private static void renderGlint(EntityLivingBase entitylivingbaseIn, ModelElytra modelbaseIn, float p_177183_3_, float p_177183_4_, float partialTicks, float p_177183_6_, float p_177183_7_, float p_177183_8_, float scale) {
-		if (ModernGlint.isEnabled()) {
-			ModernGlint.ARMOR.render(() -> modelbaseIn.render(entitylivingbaseIn, p_177183_3_, p_177183_4_, p_177183_6_, p_177183_7_, p_177183_8_, scale));
+	public static void render(EntityLivingBase entity, float partialTicks) {
+		ItemStack stack = ItemArmorElytra.getElytra(entity);
+		if (stack == null) {
 			return;
 		}
-		float f = entitylivingbaseIn.ticksExisted + partialTicks;
+		ElytraAnimation animation = null;
+		if (entity instanceof IElytraAnimated animated) {
+			animation = animated.etfuturum$getElytraAnimation();
+			animation.update(entity);
+		}
+		GL11.glPushAttrib(GL11.GL_ALL_ATTRIB_BITS);
+		Minecraft.getMinecraft().renderEngine.bindTexture(getTexture(entity));
+		GL11.glPushMatrix();
+		GL11.glTranslatef(0, 0, 0.125F);
+		if (entity.isChild()) {
+			GL11.glScalef(CHILD_SCALE, CHILD_SCALE, CHILD_SCALE);
+			GL11.glTranslatef(0, 24 * SCALE, 0);
+		}
+		modelElytra.setAngles(animation, entity.isSneaking(), partialTicks);
+		modelElytra.render(SCALE);
+		if (stack.isItemEnchanted()) {
+			renderGlint(entity.ticksExisted + partialTicks);
+		}
+		GL11.glPopMatrix();
+		GL11.glPopAttrib();
+	}
+
+	private static ResourceLocation getTexture(EntityLivingBase entity) {
+		return entity instanceof AbstractClientPlayer player && player.func_152122_n()/*hasCape*/ && !player.getHideCape() ? player.getLocationCape() : TEXTURE_ELYTRA;
+	}
+
+	private static void renderGlint(float ticks) {
+		if (ModernGlint.isEnabled()) {
+			ModernGlint.ARMOR.render(() -> modelElytra.render(SCALE));
+			return;
+		}
 		Minecraft.getMinecraft().renderEngine.bindTexture(ENCHANTED_ITEM_GLINT_RES);
 		GL11.glEnable(GL11.GL_BLEND);
 		GL11.glDepthFunc(GL11.GL_EQUAL);
@@ -88,9 +80,9 @@ public class LayerBetterElytra {
 			float f3 = 0.33333334F;
 			GL11.glScalef(f3, f3, f3);
 			GL11.glRotatef(30.0F - i * 60.0F, 0.0F, 0.0F, 1.0F);
-			GL11.glTranslatef(0.0F, f * (0.001F + i * 0.003F) * 20.0F, 0.0F);
+			GL11.glTranslatef(0.0F, ticks * (0.001F + i * 0.003F) * 20.0F, 0.0F);
 			GL11.glMatrixMode(GL11.GL_MODELVIEW);
-			modelbaseIn.render(entitylivingbaseIn, p_177183_3_, p_177183_4_, p_177183_6_, p_177183_7_, p_177183_8_, scale);
+			modelElytra.render(SCALE);
 		}
 
 		GL11.glMatrixMode(GL11.GL_TEXTURE);

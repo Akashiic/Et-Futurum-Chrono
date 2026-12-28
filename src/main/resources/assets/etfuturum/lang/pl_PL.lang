@@ -3423,6 +3423,7 @@ credits_and_attribution.screen.title=Autorzy i atrybucja
 credits_and_attribution.button.credits=Autorzy
 credits_and_attribution.button.attribution=Atrybucja
 credits_and_attribution.button.licenses=Licencje
+itemGroup.modern.op=Przybory operatora
 
 key.advancements=Postępy
 key.keyboard.unknown=Nieprzypisany

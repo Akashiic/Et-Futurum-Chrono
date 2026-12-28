@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.mixins.early.animals;
 
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import ganymedes01.etfuturum.entities.EntityTurtle;
 import ganymedes01.etfuturum.entities.ai.EntityAICustomNearestAttackableTarget;
@@ -53,6 +54,14 @@ public abstract class MixinEntityOcelot extends EntityTameable {
 		});
 		targetTasks.addTask(1, new EntityAICustomNearestAttackableTarget(this, EntityTurtle.class, etfuturum$HUNT_CHANCE, false, false,
 				turtle -> !isTamed() && ((EntityTurtle) turtle).isChild() && !turtle.isInWater()));
+	}
+
+	/**
+	 * All but the first of a group are kittens instead.
+	 */
+	@ModifyExpressionValue(method = "onSpawnWithEgg", at = @At(value = "INVOKE", target = "Ljava/util/Random;nextInt(I)I"))
+	private int bringNoKittens(int original) {
+		return etfuturum$isModern() ? 1 : original;
 	}
 
 	@ModifyReturnValue(method = "isBreedingItem", at = @At("RETURN"))

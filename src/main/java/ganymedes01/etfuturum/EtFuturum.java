@@ -1577,9 +1577,9 @@ public class EtFuturum {
 				"block.note_block.imitate.skeleton", "block.note_block.imitate.wither_skeleton",
 				"block.note_block.imitate.zombie", "block.note_block.trumpet", "block.note_block.trumpet_exposed", "block.note_block.trumpet_oxidized",
 				"block.note_block.trumpet_weathered", "block.pumpkin.carve", "entity.armor_stand.break", "entity.armor_stand.fall", "entity.armor_stand.hit",
-				"entity.armor_stand.place", "entity.donkey.eat", "entity.iron_golem.repair", "entity.mooshroom.eat", "entity.mooshroom.shear", "entity.mooshroom.suspicious_milk", "entity.mule.eat", "entity.player.hurt_freeze",
+				"entity.armor_stand.place", "entity.donkey.eat", "entity.donkey.jump", "entity.iron_golem.repair", "entity.mooshroom.eat", "entity.mooshroom.shear", "entity.mooshroom.suspicious_milk", "entity.mule.chest", "entity.mule.eat", "entity.mule.jump", "entity.player.hurt_freeze",
 				"entity.player.teleport", "entity.snow_golem.shear", "entity.witch.throw", "entity.zombie_horse.eat", "event.mob_effect.bad_omen", "event.mob_effect.trial_omen", "item.armor.equip_copper",
-				"item.firecharge.use", "item.lead.break", "item.lead.tied", "item.lead.untied", "item.shears.snip", "music_disc.bounce", "music_disc.flurry", "music_disc.relic");
+				"item.firecharge.use", "item.lead.break", "item.lead.tied", "item.lead.untied", "item.shears.snip", "item.horse_armor.unequip", "item.llama_carpet.unequip", "item.saddle.unequip", "music_disc.bounce", "music_disc.flurry", "music_disc.relic");
 
 		if (ConfigEntities.enablePolarBears) {
 			config.addModernSoundEvents("entity.polar_bear.ambient", "entity.polar_bear.ambient_baby", "entity.polar_bear.death", "entity.polar_bear.hurt",

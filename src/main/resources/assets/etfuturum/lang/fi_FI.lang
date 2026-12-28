@@ -3419,6 +3419,7 @@ credits_and_attribution.screen.title=Tekijät ja attribuutio
 credits_and_attribution.button.credits=Tekijät
 credits_and_attribution.button.attribution=Attribuutio
 credits_and_attribution.button.licenses=Lisenssit
+itemGroup.modern.op=Operaattoriesineet
 
 key.advancements=Edistysaskeleet
 key.keyboard.unknown=Ei määritetty

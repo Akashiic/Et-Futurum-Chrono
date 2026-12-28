@@ -3419,6 +3419,7 @@ credits_and_attribution.screen.title=Közreműködők és felhasznált technoló
 credits_and_attribution.button.credits=Közreműködők
 credits_and_attribution.button.attribution=Felhasznált technológiák
 credits_and_attribution.button.licenses=Licencek
+itemGroup.modern.op=Operátori eszközök
 
 key.advancements=Előrelépések
 key.keyboard.unknown=Nincs társítva

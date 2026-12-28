@@ -1,6 +1,7 @@
 package ganymedes01.etfuturum.items;
 
 import ganymedes01.etfuturum.dispenser.DispenserBehaviourMobSpawnEgg;
+import ganymedes01.etfuturum.entities.EntityCamel;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockDispenser;
 import net.minecraft.block.BlockLiquid;
@@ -116,7 +117,7 @@ public class ItemMobSpawnEgg extends BaseSubtypesItem {
 	 */
 	public static boolean spawnBaby(ItemStack stack, EntityPlayer player, Entity target) {
 		Type type = getType(stack);
-		if (!type.isHorse() || !(target instanceof EntityHorse horse) || horse.getHorseType() != type.variant) {
+		if (!type.isHorse() || !(target instanceof EntityHorse horse) || target instanceof EntityCamel || horse.getHorseType() != type.variant) {
 			return false;
 		}
 		if (!target.worldObj.isRemote) {

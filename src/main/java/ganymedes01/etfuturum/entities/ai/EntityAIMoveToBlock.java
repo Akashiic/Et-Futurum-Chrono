@@ -86,7 +86,7 @@ public abstract class EntityAIMoveToBlock extends EntityAIBase {
 	}
 
 	protected boolean isAtDestination() {
-		return theEntity.getDistanceSq(destinationBlock.up().getX(), destinationBlock.up().getY(), destinationBlock.up().getZ()) <= 1.0D;
+		return theEntity.getDistanceSq(destinationBlock.getX() + 0.5D, destinationBlock.getY() + 1.5D, destinationBlock.getZ() + 0.5D) < 1;
 	}
 
 	protected boolean getIsAboveDestination() {

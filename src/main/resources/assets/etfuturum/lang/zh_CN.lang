@@ -3926,6 +3926,7 @@ credits_and_attribution.screen.title=鸣谢与著作权说明
 credits_and_attribution.button.credits=鸣谢名单
 credits_and_attribution.button.attribution=著作权说明
 credits_and_attribution.button.licenses=许可协议
+itemGroup.modern.op=管理员用品
 
 key.advancements=进度
 key.keyboard.unknown=未指定

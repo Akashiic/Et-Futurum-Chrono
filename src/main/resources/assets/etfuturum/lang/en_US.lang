@@ -4022,6 +4022,7 @@ itemGroup.modern.functional=Functional Blocks
 itemGroup.modern.ingredients=Ingredients
 itemGroup.modern.inventory=Survival Inventory
 itemGroup.modern.natural=Natural Blocks
+itemGroup.modern.op=Operator Utilities
 itemGroup.modern.redstone=Redstone Blocks
 itemGroup.modern.search=Search Items
 itemGroup.modern.spawnEggs=Spawn Eggs

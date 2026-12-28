@@ -3943,6 +3943,7 @@ credits_and_attribution.screen.title=Mitwirkende und Namensnennung
 credits_and_attribution.button.credits=Mitwirkende
 credits_and_attribution.button.attribution=Namensnennung
 credits_and_attribution.button.licenses=Lizenzen
+itemGroup.modern.op=Operatorhilfsmittel
 
 key.advancements=Fortschritte
 key.keyboard.unknown=Nicht belegt

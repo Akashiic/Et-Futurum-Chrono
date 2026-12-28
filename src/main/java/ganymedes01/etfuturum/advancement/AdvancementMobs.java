@@ -1,6 +1,7 @@
 package ganymedes01.etfuturum.advancement;
 
 import ganymedes01.etfuturum.configuration.configs.ConfigEntities;
+import ganymedes01.etfuturum.entities.EntityCamel;
 import ganymedes01.etfuturum.lib.Reference;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityList;
@@ -38,7 +39,7 @@ final class AdvancementMobs {
 	 * @return Null if it isn't in newer versions, or if no advancement asks for it
 	 */
 	static String getName(Entity mob) {
-		if (mob instanceof EntityHorse horse) {
+		if (mob instanceof EntityHorse horse && !(mob instanceof EntityCamel)) {
 			int type = horse.getHorseType();
 			return type >= 0 && type < HORSES.length ? HORSES[type] : null;
 		}

@@ -21,6 +21,7 @@ import ganymedes01.etfuturum.client.renderer.entity.ModernOcelotRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.MooshroomRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.ModernVillagerRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.ModernZombieRenderer;
+import ganymedes01.etfuturum.client.gui.creative.OperatorTab;
 import ganymedes01.etfuturum.client.gui.advancements.AdvancementsKey;
 import ganymedes01.etfuturum.client.gui.creative.SavedHotbarKeys;
 import ganymedes01.etfuturum.client.gui.creative.SavedHotbarTab;
@@ -583,11 +584,15 @@ public class ClientProxy extends CommonProxy {
 		if (ConfigFunctions.enableModernTooltips) {
 			MinecraftForge.EVENT_BUS.register(ModernTooltip.INSTANCE);
 		}
+		boolean hasModernTabs = ConfigFunctions.enableModernGuis && ConfigFunctions.enableModernCreativeTabs;
 		if (ConfigFunctions.enableSavedHotbars) {
 			KeyBinding.resetKeyBindingArrayAndHash();
-			if (ConfigFunctions.enableModernGuis && ConfigFunctions.enableModernCreativeTabs) {
+			if (hasModernTabs) {
 				SavedHotbarTab.register();
 			}
+		}
+		if (hasModernTabs && ConfigFunctions.operatorItemsTab) {
+			OperatorTab.register();
 		}
 	}
 

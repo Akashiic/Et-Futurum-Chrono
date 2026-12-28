@@ -3404,6 +3404,7 @@ credits_and_attribution.screen.title=Medvirkende og tilskrivning
 credits_and_attribution.button.credits=Medvirkende
 credits_and_attribution.button.attribution=Tilskrivning
 credits_and_attribution.button.licenses=Licenser
+itemGroup.modern.op=Operatørværktøjer
 
 key.advancements=Fremskridt
 key.keyboard.unknown=Ikke bundet

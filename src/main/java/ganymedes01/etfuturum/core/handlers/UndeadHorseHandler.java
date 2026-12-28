@@ -19,6 +19,9 @@ import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityList;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.SharedMonsterAttributes;
+import net.minecraft.entity.ai.EntityAIBase;
+import net.minecraft.entity.ai.EntityAIPanic;
+import net.minecraft.entity.ai.EntityAITasks;
 import net.minecraft.entity.ai.EntityAITempt;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.monster.EntitySkeleton;
@@ -79,6 +82,7 @@ public final class UndeadHorseHandler {
 	private static final int INSTANT_DESPAWN_DISTANCE = 128;
 	private static final int DESPAWN_DISTANCE = 32;
 	private static final int BURN_SECONDS = 8;
+	private static final int ARMOR_SLOT = 1;
 	private static final float MUSHROOM_HEALTH = 3;
 	private static final int MUSHROOM_TEMPER = 3;
 
@@ -116,9 +120,19 @@ public final class UndeadHorseHandler {
 			return;
 		}
 		EntityHorse horse = (EntityHorse) event.entity;
+		removePanic(horse);
 		horse.tasks.addTask(0, new EntityAIRiddenByMob(horse, type == ZOMBIE_HORSE ? ZOMBIE_CHARGE_SPEED : SKELETON_CHARGE_SPEED, WANDER_SPEED));
 		if (type == ZOMBIE_HORSE) {
 			horse.tasks.addTask(3, new EntityAITempt(horse, 1.25D, Item.getItemFromBlock(Blocks.red_mushroom), false));
+		}
+	}
+
+	private static void removePanic(EntityHorse horse) {
+		for (Object entry : horse.tasks.taskEntries.toArray()) {
+			EntityAIBase task = ((EntityAITasks.EntityAITaskEntry) entry).action;
+			if (task instanceof EntityAIPanic) {
+				horse.tasks.removeTask(task);
+			}
 		}
 	}
 
@@ -131,7 +145,7 @@ public final class UndeadHorseHandler {
 		EntityHorse horse = (EntityHorse) event.entity;
 		UndeadHorseData data = UndeadHorseData.get(horse);
 		if (type == ZOMBIE_HORSE) {
-			if (!horse.isTame() && burnsInTheSun(horse)) {
+			if (horse.horseChest.getStackInSlot(ARMOR_SLOT) == null && burnsInTheSun(horse)) {
 				horse.setFire(BURN_SECONDS);
 			}
 			if (data != null && data.despawns()) {

@@ -228,6 +228,14 @@ public class MobSoundHandler {
 				default -> null;
 			};
 		}
+		if ((type == DONKEY || type == MULE) && ConfigSounds.mobInteractionSounds) {
+			String animal = type == DONKEY ? "donkey" : "mule";
+			if (name.equals("mob.horse.jump")) {
+				return animal + ".jump";
+			}
+			//The donkey's is the old one
+			return type == MULE && name.equals("mob.chickenplop") ? "mule.chest" : null;
+		}
 		if (type != HORSE || !isBabyWithSounds(horse)) {
 			return null;
 		}

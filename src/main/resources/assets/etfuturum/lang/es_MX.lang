@@ -3417,6 +3417,7 @@ credits_and_attribution.screen.title=Créditos y atribuciones
 credits_and_attribution.button.credits=Créditos
 credits_and_attribution.button.attribution=Atribuciones
 credits_and_attribution.button.licenses=Licencias
+itemGroup.modern.op=Herramientas de admin.
 
 key.advancements=Progresos
 key.keyboard.unknown=Sin asignar

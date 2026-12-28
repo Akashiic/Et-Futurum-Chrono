@@ -3418,6 +3418,7 @@ options.credits_and_attribution=Tillskrivningar...
 credits_and_attribution.screen.title=Tillskrivningar
 credits_and_attribution.button.credits=Medverkande
 credits_and_attribution.button.licenses=Licenser
+itemGroup.modern.op=Operativa verktyg
 
 key.advancements=Framsteg
 key.keyboard.unknown=Inte bunden

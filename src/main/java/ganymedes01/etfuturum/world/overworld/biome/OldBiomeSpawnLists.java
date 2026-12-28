@@ -19,6 +19,7 @@ import net.minecraft.entity.monster.EntitySkeleton;
 import net.minecraft.entity.monster.EntityZombie;
 import net.minecraft.entity.passive.EntityChicken;
 import net.minecraft.entity.passive.EntityCow;
+import net.minecraft.entity.passive.EntityHorse;
 import net.minecraft.entity.passive.EntityOcelot;
 import net.minecraft.entity.passive.EntityPig;
 import net.minecraft.entity.passive.EntitySheep;
@@ -83,6 +84,12 @@ public final class OldBiomeSpawnLists {
 			set(biome, EnumCreatureType.creature, EntityArmadillo.class, ConfigEntities.enableArmadillos, 10, 2, 3);
 		} else {
 			set(biome, EnumCreatureType.creature, EntityArmadillo.class, ConfigEntities.enableArmadillos, isMesa ? 6 : 0, 1, 2);
+		}
+		//Together with the donkeys, which MixinEntityHorse picks out of them
+		if (id == BiomeGenBase.plains.biomeID) {
+			change(biome, EnumCreatureType.creature, EntityHorse.class, 6, 2, 6);
+		} else if (is(id, BiomeGenBase.savanna, BiomeGenBase.savannaPlateau)) {
+			change(biome, EnumCreatureType.creature, EntityHorse.class, 2, 2, 6);
 		}
 		if (isMesa) {
 			set(biome, EnumCreatureType.creature, EntitySheep.class, true, 12, 4, 4);

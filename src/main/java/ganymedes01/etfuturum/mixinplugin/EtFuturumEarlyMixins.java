@@ -209,6 +209,7 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 				mixins.add("backlytra.client.MixinAbstractClientPlayer");
 				mixins.add("backlytra.client.MixinEntityPlayerSP");
 				mixins.add("backlytra.client.MixinRenderPlayer");
+				mixins.add("backlytra.client.MixinRenderBiped");
 				mixins.add("backlytra.client.MixinModelBiped");
 				mixins.add("backlytra.client.MixinEntityRenderer");
 			}
@@ -276,6 +277,9 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 
 		if (ConfigFunctions.enableModernArmor) {
 			mixins.add("modernarmor.MixinArmorProperties");
+			if (isCraftBukkit()) {
+				mixins.add("modernarmor.MixinArmorPropertiesWithBukkit");
+			}
 			mixins.add("modernarmor.MixinEnchantmentHelper");
 			mixins.add("modernarmor.MixinEntityLivingBase");
 		}
@@ -493,9 +497,12 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 		}
 
 		if (ConfigEntities.enableModernAnimals) {
+			mixins.add("animals.MixinEntityAIFollowOwner");
 			mixins.add("animals.MixinEntityAIPanic");
+			mixins.add("animals.MixinEntityAgeable");
 			mixins.add("animals.MixinEntityAITempt");
 			mixins.add("animals.MixinEntityChicken");
+			mixins.add("animals.MixinEntityCreature");
 			mixins.add("animals.MixinEntityCow");
 			mixins.add("animals.MixinEntityHorse");
 			mixins.add("animals.MixinEntityMooshroom");
@@ -1383,6 +1390,9 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
         if (ConfigEntities.enableModernWither) {
             mixins.add("wither.MixinBlockSkull_OnPlacingWitherSkull");
             mixins.add("wither.MixinEntityWither");
+			if (side == MixinEnvironment.Side.CLIENT) {
+				mixins.add("wither.client.MixinRenderWither");
+			}
         }
 
 		return mixins;

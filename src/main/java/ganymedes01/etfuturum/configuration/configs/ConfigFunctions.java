@@ -195,6 +195,7 @@ public class ConfigFunctions extends ConfigBase {
 	public static boolean enableModernAirSupply;
 	public static boolean enableModernCreativeTabs;
 	public static boolean enableSavedHotbars;
+	public static boolean operatorItemsTab;
 	public static boolean enableRecipeBook;
 	public static boolean recipeBookShowsEverything;
 	public static boolean enableLangReplacements;
@@ -202,6 +203,7 @@ public class ConfigFunctions extends ConfigBase {
 	public static boolean enableModernSigns;
 	public static boolean enableSignEditing;
 	public static boolean enableModernLeads;
+	public static boolean enableEquipmentShearing;
 	public static boolean enableModernDispensers;
 	public static boolean enableModernGameRules;
 	public static boolean enableNetherAdvancements;
@@ -304,6 +306,7 @@ public class ConfigFunctions extends ConfigBase {
 
 		enableModernSigns = getBoolean("enableModernSigns", catChanges, true, "Signs have text on both sides, which can be dyed, made to glow with a glow ink sac, and protected from changes with wax.");
 		enableSignEditing = getBoolean("enableSignEditing", catChanges, true, "Signs can be edited again by clicking on them. Needs enableModernSigns. Turn it off if clicks on signs do something else on your server and open the text as well.");
+		enableEquipmentShearing = getBoolean("enableEquipmentShearing", catChanges, true, "Shears take the armor and saddle off horses, camels, pigs and striders, and the carpet off llamas, if nobody rides them and the player isn't sneaking.");
 		enableModernLeads = getBoolean("enableModernLeads", catChanges, true, "Leads can be used on boats (the ones of this mod), tie mobs to each other when sneaking, are cut by shears, are taken off a fence together, and break after 12 blocks instead of 10. Two leads are made of 5 string.");
 		enableModernDispensers = getBoolean("enableModernDispensers", catChanges, true, "Dispensers use shears, glass bottles, honeycomb, glowstone and water bottles on what is in front of them, put saddles, armor and chests on horses, place carved pumpkins that complete a golem, put up armor stands, dress who stands in front of them and shoot firework rockets forward.");
 		enableModernGameRules = getBoolean("enableModernGameRules", catChanges, true, "Adds game rules of newer versions, for example doImmediateRespawn, fallDamage, pvp, tntExplodes and maxEntityCramming. Like in the newer versions more than 24 mobs in one place hurt each other (maxEntityCramming, 0 turns it off), and TNT destroys no drops (tntExplosionDropDecay, true is how it was).");
@@ -363,6 +366,7 @@ public class ConfigFunctions extends ConfigBase {
 		enableModernHud = getBoolean("enableModernHud", catClient, true, "The bars above the hotbar look like in newer versions: bubbles that are gone leave an empty one, hearts freeze in powder snow and blink when they come back, the hunger bar and the level stay while riding, messages are above the bars instead of over them, and there is no crosshair in third person. Needs enableModernGuis.");
 		enableModernCreativeTabs = getBoolean("enableModernCreativeTabs", catClient, true, "The creative inventory has the tabs of newer versions, with the items in their places and in their order. The tabs of other mods stay, and what they have in the old tabs goes to the new tab that is most like it. Needs enableModernGuis.");
 		enableSavedHotbars = getBoolean("enableSavedHotbars", catClient, true, "In creative mode, holding C with the key of a hotbar slot saves the hotbar, and X brings it back. The creative inventory has a tab with the saved hotbars, which needs enableModernCreativeTabs. They are kept in hotbar.nbt, in the folder of the game.");
+		operatorItemsTab = getBoolean("operatorItemsTab", catClient, false, "The creative inventory has a tab with the blocks and items for operators, like command blocks, barriers, light and structure blocks. It is off by default, like in newer versions. Needs enableModernCreativeTabs.");
 		enableModernDyeColors = getBoolean("enableModernDyeColors", catSettings, true, "Sheep, collars, banners, shields, beacon beams and leather armor have the dye colors of newer versions. Use the same setting on the server and the client.");
 		enableModernUndeadArms = getBoolean("enableModernUndeadArms", catSettings, true, "Skeletons let their arms hang until they see a target, and zombies lift theirs before they hit. The server tells the clients when, so both need it.");
 		enableRecipeBook = getBoolean("enableRecipeBook", catSettings, true, "The inventory, the crafting table and the furnaces have the recipe book of newer versions, which shows the known recipes and puts their ingredients in place. A recipe is known after having one of its ingredients. Both the server and the client need it, and the client needs enableModernGuis too. Recipes that other mods make in their own way are not in the book.");

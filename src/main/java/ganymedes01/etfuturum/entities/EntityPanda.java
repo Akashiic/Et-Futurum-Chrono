@@ -288,7 +288,7 @@ public class EntityPanda extends EntityAnimal {
 			if (isScared() && !isInWater()) {
 				setSitting(true);
 				setEating(false);
-			} else if (!isEating() && getHeldItem() == null) {
+			} else if (!isEating()) {
 				setSitting(false);
 			}
 		}
@@ -317,7 +317,7 @@ public class EntityPanda extends EntityAnimal {
 		if (isSitting()) {
 			rotationPitch = 0;
 		}
-		if (ticksExisted % PICK_UP_INTERVAL == 0 && !isChild() && getHeldItem() == null && worldObj.getGameRules().getGameRuleBooleanValue("mobGriefing")) {
+		if (ticksExisted % PICK_UP_INTERVAL == 0 && getHeldItem() == null && worldObj.getGameRules().getGameRuleBooleanValue("mobGriefing")) {
 			pickUpFood();
 		}
 		updateEating();
@@ -359,12 +359,12 @@ public class EntityPanda extends EntityAnimal {
 	}
 
 	@SuppressWarnings("unchecked")
-	private List<EntityItem> findFood(double range) {
-		return worldObj.selectEntitiesWithinAABB(EntityItem.class, boundingBox.expand(range, range, range), this::canPickUp);
+	private List<EntityItem> findFood(double range, double height) {
+		return worldObj.selectEntitiesWithinAABB(EntityItem.class, boundingBox.expand(range, height, range), this::canPickUp);
 	}
 
 	private void pickUpFood() {
-		List<EntityItem> items = findFood(1);
+		List<EntityItem> items = findFood(1, 0);
 		if (items.isEmpty()) {
 			return;
 		}
@@ -705,7 +705,7 @@ public class EntityPanda extends EntityAnimal {
 
 		@Override
 		public boolean shouldExecute() {
-			return isBurning() && super.shouldExecute();
+			return PanicCauses.isInDangerousPlace(EntityPanda.this) && super.shouldExecute();
 		}
 
 		@Override
@@ -839,14 +839,11 @@ public class EntityPanda extends EntityAnimal {
 			if (nextStart > ticksExisted || isChild() || isInWater() || !canPerformAction() || unhappyTicks > 0) {
 				return false;
 			}
-			return getHeldItem() != null || ticksExisted % 2 == 0 && !findFood(6).isEmpty();
+			return getHeldItem() != null || ticksExisted % 2 == 0 && !findFood(6, 6).isEmpty();
 		}
 
 		@Override
 		public boolean continueExecuting() {
-			if (!isSitting() && getHeldItem() == null && (food == null || !food.isEntityAlive())) {
-				return false;
-			}
 			return !isInWater() && (getVariant() == Gene.LAZY || rand.nextInt(600) != 0) && rand.nextInt(2000) != 0;
 		}
 
@@ -858,7 +855,7 @@ public class EntityPanda extends EntityAnimal {
 				sitDown();
 				return;
 			}
-			List<EntityItem> items = findFood(8);
+			List<EntityItem> items = findFood(8, 8);
 			if (!items.isEmpty()) {
 				food = items.get(0);
 				getNavigator().tryMoveToXYZ(food.posX, food.posY, food.posZ, SPEED);
@@ -872,7 +869,7 @@ public class EntityPanda extends EntityAnimal {
 			}
 			if (getHeldItem() != null) {
 				sitDown();
-			} else if (food != null && getNavigator().noPath()) {
+			} else if (food != null && food.isEntityAlive() && getNavigator().noPath()) {
 				// The path of such a wide mob ends too far from the item
 				getMoveHelper().setMoveTo(food.posX, food.posY, food.posZ, SPEED);
 			}
@@ -899,7 +896,7 @@ public class EntityPanda extends EntityAnimal {
 
 		@Override
 		public boolean continueExecuting() {
-			return isOnBack() && !isInWater() && rand.nextInt(2000) != 0;
+			return !isInWater() && rand.nextInt(2000) != 0;
 		}
 
 		@Override
