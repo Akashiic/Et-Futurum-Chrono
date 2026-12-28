@@ -8,6 +8,7 @@ import ganymedes01.etfuturum.client.JukeboxMusic;
 import ganymedes01.etfuturum.ducks.IModernJukebox;
 import ganymedes01.etfuturum.core.utils.Utils;
 import ganymedes01.etfuturum.core.utils.helpers.BlockPos;
+import ganymedes01.etfuturum.entities.ai.AirPositions;
 import ganymedes01.etfuturum.entities.ai.AquaticMovement;
 import ganymedes01.etfuturum.entities.ai.AquaticPathNavigator;
 import ganymedes01.etfuturum.entities.ai.FlyMoveHelper;
@@ -822,7 +823,7 @@ public class EntityAllay extends EntityCreature implements INoGravityEntity, Vib
 
 		private static final int RANGE = 10;
 		private static final int HEIGHT = 7;
-		private static final int MAX_HOVER_HEIGHT = 3;
+		private static final int OFFSET = -2;
 		private static final int MIN_REST = 30;
 
 		private Vec3 target;
@@ -842,8 +843,7 @@ public class EntityAllay extends EntityCreature implements INoGravityEntity, Vib
 				return false;
 			}
 			Vec3 look = getLookVec();
-			target = AquaticMovement.findTarget(EntityAllay.this, RANGE, HEIGHT, Vec3.createVectorHelper(posX + look.xCoord, posY, posZ + look.zCoord), Math.PI / 2,
-					position -> AquaticMovement.isAboveGround(worldObj, position, MAX_HOVER_HEIGHT));
+			target = AirPositions.findAnywhere(EntityAllay.this, RANGE, HEIGHT, OFFSET, look.xCoord, look.zCoord, Math.PI / 2, true);
 			return target != null;
 		}
 

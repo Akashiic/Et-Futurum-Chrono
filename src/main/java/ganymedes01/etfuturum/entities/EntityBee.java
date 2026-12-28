@@ -612,8 +612,7 @@ public class EntityBee extends EntityAnimal implements INoGravityEntity, INeutra
 	private class BeeNavigator extends AquaticPathNavigator {
 
 		private BeeNavigator() {
-			super(EntityBee.this, EntityBee.this.worldObj, Movement.FLY_DRY);
-			setMaxPathPoints(PATH_POINTS);
+			super(EntityBee.this, EntityBee.this.worldObj, Movement.FLY);
 		}
 
 		@Override
@@ -1127,7 +1126,7 @@ public class EntityBee extends EntityAnimal implements INoGravityEntity, INeutra
 				x = hivePos.getX() + 0.5D - posX;
 				z = hivePos.getZ() + 0.5D - posZ;
 			}
-			Vec3 target = AirPositions.findAboveGround(EntityBee.this, RANGE, 7, 1, 3, x, z, Math.PI / 2);
+			Vec3 target = AirPositions.findAboveGround(EntityBee.this, RANGE, 7, 1, 3, x, z, Math.PI / 2, true);
 			if (target == null) {
 				target = AirPositions.findAnywhere(EntityBee.this, RANGE, 4, -2, x, z, Math.PI / 2, true);
 			}

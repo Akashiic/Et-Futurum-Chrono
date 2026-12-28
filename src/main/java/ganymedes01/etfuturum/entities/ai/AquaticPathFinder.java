@@ -23,7 +23,7 @@ import java.util.PriorityQueue;
  */
 public class AquaticPathFinder extends PathFinder {
 
-	private static final int NORMAL_VISITED_POINTS = 512;
+	private static final int MAX_VISITED_POINTS = 512;
 	private static final int MAX_FALL = 3;
 	/** Mobs that also walk take the way through the water if it isn't much longer. */
 	private static final int LAND_COST = 6;
@@ -36,9 +36,6 @@ public class AquaticPathFinder extends PathFinder {
 	private final World world;
 	private final int minY;
 	private final boolean canWalk;
-	private final boolean canFly;
-	private final boolean avoidsWater;
-	private int maxVisitedPoints = NORMAL_VISITED_POINTS;
 	private int visitedPoints;
 	private final Map<PathPoint, Node> nodes = new HashMap<>();
 	private final Map<Long, Space> spaces = new HashMap<>();
@@ -48,24 +45,19 @@ public class AquaticPathFinder extends PathFinder {
 		this.world = world;
 		minY = CompatBelowCore.getMinY(world);
 		canWalk = movement == AquaticPathNavigator.Movement.WALK;
-		avoidsWater = movement == AquaticPathNavigator.Movement.FLY_DRY;
-		canFly = avoidsWater || movement == AquaticPathNavigator.Movement.FLY;
-	}
-
-	public void setMaxVisitedPoints(int points) {
-		maxVisitedPoints = points;
 	}
 
 	@Override
 	public PathEntity createEntityPathTo(Entity entity, double x, double y, double z, float maxDistance) {
 		visitedPoints = 0;
 		if (!canWalk) {
-			return super.createEntityPathTo(entity, x, y, z, maxDistance);
+			return super.createEntityPathTo(entity, x + entity.width / 2, y, z + entity.width / 2, maxDistance);
 		}
 		nodes.clear();
 		PathPoint size = new PathPoint(MathHelper.floor_float(entity.width + 1), MathHelper.floor_float(entity.height + 1), MathHelper.floor_float(entity.width + 1));
-		PathPoint start = getPoint(MathHelper.floor_double(entity.boundingBox.minX), MathHelper.floor_double(entity.boundingBox.minY + 0.5D), MathHelper.floor_double(entity.boundingBox.minZ));
-		PathPoint target = getPoint(MathHelper.floor_double(x - entity.width / 2), MathHelper.floor_double(y), MathHelper.floor_double(z - entity.width / 2));
+		double offset = entity.isInWater() ? entity.width / 2 : 0;
+		PathPoint start = getPoint(MathHelper.floor_double(entity.posX - offset), MathHelper.floor_double(entity.boundingBox.minY + 0.5D), MathHelper.floor_double(entity.posZ - offset));
+		PathPoint target = getPoint(MathHelper.floor_double(x), MathHelper.floor_double(y), MathHelper.floor_double(z));
 		PathEntity path = findCheapest(entity, start, target, size, maxDistance);
 		nodes.clear();
 		spaces.clear();
@@ -146,7 +138,7 @@ public class AquaticPathFinder extends PathFinder {
 
 	@Override
 	protected int findPathOptions(Entity entity, PathPoint point, PathPoint size, PathPoint target, float maxDistance) {
-		if (++visitedPoints > maxVisitedPoints) {
+		if (++visitedPoints > MAX_VISITED_POINTS) {
 			return 0;
 		}
 		int count = 0;
@@ -251,12 +243,10 @@ public class AquaticPathFinder extends PathFinder {
 				for (int j = y; j < y + size.yCoord; j++) {
 					Block block = world.getBlock(i, j, k);
 					if (block.getMaterial() == Material.air) {
-						if (!canFly) {
-							space = Space.AIR;
-						}
-					} else if (isHarmful(block) || avoidsWater && block.getMaterial() == Material.water || !block.getBlocksMovement(world, i, j, k)) {
+						space = Space.AIR;
+					} else if (isHarmful(block) || !block.getBlocksMovement(world, i, j, k)) {
 						return Space.BLOCKED;
-					} else if (!canFly && !CompatWater.isWater(world, i, j, k)) {
+					} else if (!CompatWater.isWater(world, i, j, k)) {
 						space = Space.AIR;
 					}
 				}
