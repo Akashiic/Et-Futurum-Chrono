@@ -247,8 +247,24 @@ public class OceanMonument {
 		return hasValidBiomes(world, chunk) ? chunk : null;
 	}
 
+	/**
+	 * Draws the same numbers as {@link World#setRandomSeed} without changing the random of the world. The one of Crucible is of a class of its own, whose numbers are others.
+	 */
 	private static Random getRandom(World world, int cellX, int cellZ) {
-		return new Random(cellX * 341873128712L + cellZ * 132897987541L + world.getWorldInfo().getSeed() + 10387313L);
+		Random random = createLike(world.rand);
+		random.setSeed(cellX * 341873128712L + cellZ * 132897987541L + world.getWorldInfo().getSeed() + 10387313L);
+		return random;
+	}
+
+	private static Random createLike(Random random) {
+		if (random.getClass() != Random.class) {
+			try {
+				return random.getClass().getConstructor().newInstance();
+			} catch (ReflectiveOperationException e) {
+				//Then its numbers can't be known
+			}
+		}
+		return new Random();
 	}
 
 	private static ChunkCoordIntPair getChunkInCell(Random random, int cellX, int cellZ) {
