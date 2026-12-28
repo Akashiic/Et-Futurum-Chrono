@@ -57,6 +57,7 @@ public final class NetherMobHandler {
 			skeleton.targetTasks.addTask(3, new EntityAITargetAround(skeleton, EntityIronGolem.class, TARGET_CHANCE, true, entity -> true));
 			skeleton.targetTasks.addTask(3, new EntityAITargetAround(skeleton, EntityTurtle.class, TARGET_CHANCE, true, turtle -> ((EntityTurtle) turtle).isChild() && !turtle.isInWater()));
 			letSink(skeleton);
+			skeleton.tasks.addTask(4, new AttackMobs(skeleton));
 		}
 		if (ConfigEntities.enableModernWitherSkeletons && ModernMobs.isStandIn(skeleton)) {
 			//EnderIO only copies the equipment, so they would be as small and weak as normal skeletons, and could burn
@@ -65,7 +66,9 @@ public final class NetherMobHandler {
 		}
 		if (ConfigEntities.enableModernWitherSkeletons && ConfigEntities.enablePiglins && isNormal) {
 			skeleton.targetTasks.addTask(3, new TargetPiglins(skeleton));
-			skeleton.tasks.addTask(4, new AttackMobs(skeleton));
+			if (!ConfigEntities.enableModernSkeletonAI) {
+				skeleton.tasks.addTask(4, new AttackMobs(skeleton));
+			}
 		}
 	}
 
@@ -141,7 +144,7 @@ public final class NetherMobHandler {
 
 		private boolean canAttack() {
 			ItemStack held = skeleton.getHeldItem();
-			return isWitherSkeleton(skeleton) && !(skeleton.getAttackTarget() instanceof EntityPlayer) && (held == null || !(held.getItem() instanceof ItemBow));
+			return (ConfigEntities.enableModernSkeletonAI || isWitherSkeleton(skeleton)) && !(skeleton.getAttackTarget() instanceof EntityPlayer) && (held == null || !(held.getItem() instanceof ItemBow));
 		}
 
 		@Override
