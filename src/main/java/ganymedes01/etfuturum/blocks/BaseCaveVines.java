@@ -46,7 +46,7 @@ public class BaseCaveVines extends Block implements IGrowable
     @Override
     public IIcon getIcon(int side, int meta)
     {
-        return iicons[meta];
+        return iicons[meta & 1];
     }
 
     @Override
