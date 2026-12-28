@@ -252,6 +252,26 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("cauldrons.MixinWorldServer");
 		}
 
+		if (ConfigFunctions.enableModernTooltips && side == MixinEnvironment.Side.CLIENT) {
+			mixins.add("tooltips.client.MixinItemEnchantedBook");
+			mixins.add("tooltips.client.MixinItemPotion");
+			mixins.add("tooltips.client.MixinItemStack");
+		}
+
+		if (ConfigFunctions.enableModernArmor) {
+			mixins.add("modernarmor.MixinArmorProperties");
+			mixins.add("modernarmor.MixinEnchantmentHelper");
+			mixins.add("modernarmor.MixinEntityLivingBase");
+		}
+
+		if (ConfigFunctions.enableModernKnockback) {
+			mixins.add("knockback.MixinEntityLivingBase");
+		}
+
+		if (ConfigFunctions.enableBookGenerations) {
+			mixins.add("bookcopies.MixinRecipeBookCloning");
+		}
+
 		if (ConfigFunctions.enableModernPlants) {
 			mixins.add("plants.MixinBlockCactus");
 			mixins.add("plants.MixinBlockCrops");

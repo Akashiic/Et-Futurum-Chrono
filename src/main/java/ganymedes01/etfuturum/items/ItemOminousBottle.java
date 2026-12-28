@@ -2,6 +2,8 @@ package ganymedes01.etfuturum.items;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
+import ganymedes01.etfuturum.client.tooltip.PotionTooltip;
+import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
 import ganymedes01.etfuturum.lib.Reference;
 import ganymedes01.etfuturum.potion.ModPotions;
 import net.minecraft.creativetab.CreativeTabs;
@@ -78,6 +80,10 @@ public class ItemOminousBottle extends BaseItem {
 	@SideOnly(Side.CLIENT)
 	public void addInformation(ItemStack stack, EntityPlayer player, List<String> tooltip, boolean advanced) {
 		PotionEffect effect = createEffect(stack);
+		if (ConfigFunctions.enableModernTooltips) {
+			tooltip.add(PotionTooltip.getLine(effect));
+			return;
+		}
 		String name = StatCollector.translateToLocal(effect.getEffectName()).trim();
 		if (effect.getAmplifier() > 0) {
 			name += " " + StatCollector.translateToLocal("potion.potency." + effect.getAmplifier()).trim();
