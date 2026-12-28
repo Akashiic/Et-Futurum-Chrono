@@ -65,6 +65,12 @@ public abstract class MixinTileEntityJukebox extends TileEntity implements IInve
 		}
 	}
 
+	/** Servers with Bukkit say no here, as the jukebox of 1.7 has nothing to do */
+	@Override
+	public boolean canUpdate() {
+		return true;
+	}
+
 	@Override
 	public void updateEntity() {
 		if (worldObj.isRemote) {
