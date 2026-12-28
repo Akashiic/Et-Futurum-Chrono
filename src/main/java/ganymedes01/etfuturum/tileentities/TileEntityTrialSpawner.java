@@ -2,6 +2,7 @@ package ganymedes01.etfuturum.tileentities;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
+import ganymedes01.etfuturum.advancement.OverworldAdvancement;
 import ganymedes01.etfuturum.blocks.BlockTrialSpawner;
 import ganymedes01.etfuturum.client.particle.CustomParticles;
 import ganymedes01.etfuturum.configuration.configs.ConfigEntities;
@@ -340,6 +341,7 @@ public class TileEntityTrialSpawner extends TileEntitySynced {
 		boolean added = false;
 		for (EntityPlayer player : players.isEmpty() ? visible : findPlayers(false)) {
 			added |= players.add(player.getUniqueID());
+			OverworldAdvancement.MINECRAFT_TRIALS_EDITION.award(player);
 		}
 		if (added) {
 			nextSpawnTime = Math.max(worldObj.getTotalWorldTime() + DETECTION_DELAY, nextSpawnTime);

@@ -28,6 +28,10 @@ public abstract class MixinPathNavigate {
 
 	@Unique
 	private static final int ETFU$STUCK_CHECK_INTERVAL = 100;
+	@Unique
+	private static final int ETFU$BLOCKED_CHECK_INTERVAL = 5;
+	@Unique
+	private static final int ETFU$REROUTE_INTERVAL = 20;
 
 	@Shadow
 	protected EntityLiving theEntity;
@@ -41,6 +45,8 @@ public abstract class MixinPathNavigate {
 	private int ticksAtLastPos;
 	@Shadow
 	private Vec3 lastPosCheck;
+	@Shadow
+	private boolean canPassClosedWoodenDoors;
 
 	@Unique
 	private PathPoint etfu$timedPoint;
@@ -48,6 +54,8 @@ public abstract class MixinPathNavigate {
 	private int etfu$timedSince;
 	@Unique
 	private double etfu$timeLimit;
+	@Unique
+	private int etfu$reroutedAt;
 
 	@Shadow
 	public abstract Vec3 getEntityPosition();
@@ -57,6 +65,9 @@ public abstract class MixinPathNavigate {
 
 	@Shadow
 	protected abstract boolean canNavigate();
+
+	@Shadow
+	public abstract PathEntity getPathToXYZ(double x, double y, double z);
 
 	@ModifyReturnValue(method = "getPathSearchRange", at = @At("RETURN"))
 	private float seeAtLeastAsFarAsNewerVersions(float range) {
@@ -96,6 +107,14 @@ public abstract class MixinPathNavigate {
 			original.call();
 			return;
 		}
+		if (totalTicks % ETFU$BLOCKED_CHECK_INTERVAL == 0 && totalTicks - etfu$reroutedAt >= ETFU$REROUTE_INTERVAL
+				&& WalkingPathFinder.isBlocked(currentPath, theEntity, canPassClosedWoodenDoors)) {
+			etfu$reroute();
+			point = etfu$getNextPoint();
+			if (point == null) {
+				return;
+			}
+		}
 		float width = theEntity.width;
 		float reach = width > 0.75F ? width / 2 : 0.75F - width / 2;
 		if (Math.abs(theEntity.posX - point.xCoord - 0.5D) < reach && Math.abs(theEntity.posZ - point.zCoord - 0.5D) < reach
@@ -103,6 +122,17 @@ public abstract class MixinPathNavigate {
 			etfu$goOn();
 		}
 		etfu$checkIfStuck();
+	}
+
+	/**
+	 * Somebody put a block in the way or closed a door.
+	 */
+	@Unique
+	private void etfu$reroute() {
+		etfu$reroutedAt = totalTicks;
+		PathPoint end = currentPath.getFinalPathPoint();
+		currentPath = getPathToXYZ(end.xCoord + 0.5D, end.yCoord, end.zCoord + 0.5D);
+		etfu$startStuckCheck(getEntityPosition());
 	}
 
 	/**

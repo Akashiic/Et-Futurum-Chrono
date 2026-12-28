@@ -1,13 +1,12 @@
 package ganymedes01.etfuturum.potion;
 
+import ganymedes01.etfuturum.entities.AirSupply;
 import net.minecraft.entity.EntityLivingBase;
 
 /**
  * The faster mining is in {@link ganymedes01.etfuturum.core.handlers.ServerEventHandler}.
  */
 public class PotionConduitPower extends ModPotions {
-
-	private static final int FULL_AIR = 300;
 
 	protected PotionConduitPower(String name, int id) {
 		super(name, id, false, 0x1DC2D1);
@@ -16,7 +15,7 @@ public class PotionConduitPower extends ModPotions {
 
 	@Override
 	public void performEffect(EntityLivingBase entity, int level) {
-		entity.setAir(FULL_AIR);
+		AirSupply.refillUnderWater(entity);
 	}
 
 	@Override

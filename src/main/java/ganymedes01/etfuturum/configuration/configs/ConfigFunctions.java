@@ -177,6 +177,10 @@ public class ConfigFunctions extends ConfigBase {
 	public static boolean enableModernPlants;
 	public static boolean enableModernArmor;
 	public static boolean enableModernKnockback;
+	public static boolean enableModernExplosions;
+	public static boolean enableModernFalls;
+	public static boolean enableModernFishing;
+	public static boolean enableModernEntityPhysics;
 	public static boolean enableBookGenerations;
 	public static boolean stemsGrowUncarvedPumpkins;
 	public static boolean enableUpdatedHarvestLevels;
@@ -187,6 +191,8 @@ public class ConfigFunctions extends ConfigBase {
 	public static boolean enableModernDyeColors;
 	public static boolean enableModernUndeadArms;
 	public static boolean enableModernGuis;
+	public static boolean enableModernHud;
+	public static boolean enableModernAirSupply;
 	public static boolean enableModernCreativeTabs;
 	public static boolean enableSavedHotbars;
 	public static boolean enableRecipeBook;
@@ -200,6 +206,7 @@ public class ConfigFunctions extends ConfigBase {
 	public static boolean enableModernGameRules;
 	public static boolean enableNetherAdvancements;
 	public static boolean enableEndAdvancements;
+	public static boolean enableModernAdvancements;
 	public static boolean enableModernCommands;
 	public static boolean enableSwimming;
 	public static boolean enableCrawling;
@@ -267,6 +274,10 @@ public class ConfigFunctions extends ConfigBase {
 		enableModernPlants = getBoolean("enableModernPlants", catChanges, true, "Plants grow like in the newest version: crops, stems, bamboo and sweet berries also grow at night if they see the sky, crops need light to stay, mushrooms stay in any light, cactuses grow flowers, grass and mycelium die under water, bone meal makes tall grass, and giant spruces make podzol and giant jungle trees get vines when they grow from saplings.");
 		enableModernArmor = getBoolean("enableModernArmor", catChanges, true, "Armor works like in the newest version: strong hits go through a part of it, diamond and netherite armor have toughness against that, and Protection and similar enchantments always take the same part of the damage. Armor of other mods with rules of its own, or with more than 20 armor points in total, keeps the old rules.");
 		enableModernKnockback = getBoolean("enableModernKnockback", catChanges, true, "Knockback resistance makes knockback weaker instead of sometimes stopping it, netherite armor has some of it, and hits do not throw someone in the air higher.");
+		enableModernExplosions = getBoolean("enableModernExplosions", catChanges, true, "Explosions work like in the newest version: they hurt a bit less, plants don't protect from them, TNT explodes at its bottom and digs deeper, each piece of armor with Blast Protection weakens the push, and flying in creative there is none. Without the mobGriefing game rule they also spare items, item frames and armor stands, and ghasts set no fire. The smoke fills the hole evenly and there is less of it in big explosions.");
+		enableModernFishing = getBoolean("enableModernFishing", catChanges, true, "Fishing works like in the newest version: fish come sooner and can be caught for longer, treasure is only found in open water, luck changes the chances like there, lily pads are junk, jungles have bamboo, the bobber flies and floats like there, and it hooks lying items too and doesn't hurt or push what it hooks.");
+		enableModernFalls = getBoolean("enableModernFalls", catChanges, true, "Falls hurt like in the newest version: the whole way counts, cobwebs, berry bushes, vines and ladders stop even the fastest fall, hay and honey keep a fifth of the damage, small animals don't trample farmland, and nobody sinks into farmland or a path that becomes dirt.");
+		enableModernEntityPhysics = getBoolean("enableModernEntityPhysics", catChanges, true, "Things move like in the newest version: items and experience rise in water, snowballs, pearls, potions and arrows in water don't fly as far, experience flies to the middle of players and bounces, currents of water and lava move everything with the same speed, honey and soul sand slow down as much no matter how many of their blocks are touched, powder snow and berry bushes slow down more evenly, minecarts are slower in water and break in lava, those with a furnace have half the speed but climb better, and lava doesn't also hurt with the fire it causes.");
 		enableBookGenerations = getBoolean("enableBookGenerations", catChanges, true, "Copies of written books say how far they are from the original, and copies of copies can not be copied again.");
 		stemsGrowUncarvedPumpkins = getBoolean("stemsGrowUncarvedPumpkins", catChanges, true, "Pumpkin stems grow the pumpkin without a face, which shears carve. Turn it off if machines of other mods do not harvest it. Needs enableModernPlants and enableUncarvedPumpkin.");
 		enableModernItemProperties = getBoolean("enableModernItemProperties", catChanges, true, "Items burn as long as in the newest version, such as boats, wool, bows and buttons, and have the name color of their new rarity. Burn times that another mod has added are kept.");
@@ -281,6 +292,7 @@ public class ConfigFunctions extends ConfigBase {
 		enableFloatingTrapDoors = getBoolean("enableFloatingTrapDoors", catChanges, true, "");
 		enableHayBaleFalls = getBoolean("enableHayBaleFalls", catChanges, true, "If true, fall damage on a hay bale will be reduced");
 		enableModernHunger = getBoolean("enableModernHunger", catChanges, true, "Hunger works like in newer versions: whoever isn't hungry heals fast as long as there is saturation, healing costs more, and jumping, fighting, mining and being hurt make less hungry. Fast healing is left out if AppleCore is installed.");
+		enableModernAirSupply = getBoolean("enableModernAirSupply", catChanges, true, "Air comes back bit by bit after leaving the water, like in newer versions, instead of all at once.");
 		enableModernFoodEffects = getBoolean("enableModernFoodEffects", catChanges, true, "Enchanted golden apples give less regeneration but four times the absorption, and pufferfish are less poisonous, like in newer versions.");
 		enableHoeMining = getBoolean("enableHoeMining", catChanges, true, "Allows blocks like hay bales, leaves etc to mine faster with hoes");
 		hayBaleReducePercent = getInt("hayBaleReducePercent", catChanges, 20, 0, 99, "If enableHayBaleFalls is true, what percent should we keep for the fall damage?");
@@ -297,6 +309,7 @@ public class ConfigFunctions extends ConfigBase {
 		enableModernGameRules = getBoolean("enableModernGameRules", catChanges, true, "Adds game rules of newer versions, for example doImmediateRespawn, fallDamage, pvp, tntExplodes and maxEntityCramming. Like in the newer versions more than 24 mobs in one place hurt each other (maxEntityCramming, 0 turns it off), and TNT destroys no drops (tntExplosionDropDecay, true is how it was).");
 		enableNetherAdvancements = getBoolean("enableNetherAdvancements", catChanges, true, "Adds the advancements of the Nether page of newer versions as achievements, on their own page. Set it the same on the server and the clients.");
 		enableEndAdvancements = getBoolean("enableEndAdvancements", catChanges, true, "Adds the advancements of the End page of newer versions as achievements, on their own page. Set it the same on the server and the clients.");
+		enableModernAdvancements = getBoolean("enableModernAdvancements", catChanges, true, "Adds the pages Minecraft, Adventure and Husbandry of the advancements in newer versions as achievements. The achievements of vanilla are hidden and have no messages, but players still get them for mods that need them. Set it the same on the server and the clients.");
 		enableSwimming = getBoolean("enableSwimming", catChanges, true, "Players that sprint under water swim: they lie, go to where they look, are faster and fit through holes of one block. Sneaking makes them sink. Set it the same on the server and the clients.");
 		enableCrawling = getBoolean("enableCrawling", catChanges, true, "Players crawl where there is no room to stand, for example after closing a trapdoor above them. Set it the same on the server and the clients.");
 		enableLowerSneaking = getBoolean("enableLowerSneaking", catChanges, true, "Players that sneak are 1.5 blocks high instead of 1.8 and fit under slabs. Set it the same on the server and the clients.");
@@ -347,6 +360,7 @@ public class ConfigFunctions extends ConfigBase {
 		enableNewTextures = getBoolean("enableNewTextures", catClient, true, "Replace the old textures of blocks, items, mobs and effect icons with the ones of a modern version. They are downloaded from Mojang the first time the game is opened (about 42 MB).");
 		enableNewTexturesInMods = getBoolean("enableNewTexturesInMods", catClient, true, "The blocks of other mods that are drawn over the old stone, netherrack, end stone, gravel, planks, etc., such as their ores, get the new ones behind them. Needs enableNewTextures.");
 		enableModernGuis = getBoolean("enableModernGuis", catClient, true, "The screens look and work like in newer versions: the inventory, the menus, the buttons and the title screen. Their textures are downloaded from Mojang the first time the game is opened, with the ones of enableNewTextures (and 3 MB more for the title screen).");
+		enableModernHud = getBoolean("enableModernHud", catClient, true, "The bars above the hotbar look like in newer versions: bubbles that are gone leave an empty one, hearts freeze in powder snow and blink when they come back, the hunger bar and the level stay while riding, messages are above the bars instead of over them, and there is no crosshair in third person. Needs enableModernGuis.");
 		enableModernCreativeTabs = getBoolean("enableModernCreativeTabs", catClient, true, "The creative inventory has the tabs of newer versions, with the items in their places and in their order. The tabs of other mods stay, and what they have in the old tabs goes to the new tab that is most like it. Needs enableModernGuis.");
 		enableSavedHotbars = getBoolean("enableSavedHotbars", catClient, true, "In creative mode, holding C with the key of a hotbar slot saves the hotbar, and X brings it back. The creative inventory has a tab with the saved hotbars, which needs enableModernCreativeTabs. They are kept in hotbar.nbt, in the folder of the game.");
 		enableModernDyeColors = getBoolean("enableModernDyeColors", catSettings, true, "Sheep, collars, banners, shields, beacon beams and leather armor have the dye colors of newer versions. Use the same setting on the server and the client.");

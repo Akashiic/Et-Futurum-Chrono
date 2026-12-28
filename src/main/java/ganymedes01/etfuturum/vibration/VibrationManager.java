@@ -1,5 +1,7 @@
 package ganymedes01.etfuturum.vibration;
 
+import ganymedes01.etfuturum.advancement.OverworldAdvancement;
+import ganymedes01.etfuturum.entities.EntityAllay;
 import ganymedes01.etfuturum.entities.EntityWarden;
 import ganymedes01.etfuturum.spectator.SpectatorMode;
 import net.minecraft.block.Block;
@@ -8,6 +10,7 @@ import net.minecraft.block.material.Material;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.util.MathHelper;
 import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
@@ -95,7 +98,11 @@ public final class VibrationManager {
 		}
 		VibrationEventHandler.INSTANCE.onVibration(world, x, y, z);
 		Set<VibrationListener> listeners = LISTENERS.get(world);
-		if (listeners == null || !isAudible(event, source, affectedBlock)) {
+		if (listeners == null) {
+			return;
+		}
+		boolean isAvoided = event.isIgnoredWhileSneaking() && source instanceof EntityPlayerMP player && player.isSneaking() && !SpectatorMode.isSpectator(player);
+		if (isAvoided ? !OverworldAdvancement.AVOID_VIBRATION.isMissing((EntityPlayerMP) source) : !isAudible(event, source, affectedBlock)) {
 			return;
 		}
 
@@ -122,6 +129,13 @@ public final class VibrationManager {
 		}
 		if (inRange != null) {
 			for (VibrationListener listener : inRange) {
+				if (isAvoided) {
+					if (!(listener instanceof EntityAllay) && listener.canReceiveVibration(event, blockX, blockY, blockZ, source)) {
+						OverworldAdvancement.AVOID_VIBRATION.award((EntityPlayer) source);
+						return;
+					}
+					continue;
+				}
 				if (listener.canReceiveVibration(event, blockX, blockY, blockZ, source)
 						&& !isOccluded(world, blockX, blockY, blockZ, MathHelper.floor_double(listener.getListenerX()),
 						MathHelper.floor_double(listener.getListenerY()), MathHelper.floor_double(listener.getListenerZ()))) {

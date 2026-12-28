@@ -23,11 +23,16 @@ public abstract class MixinEntityHorse extends EntityAnimal {
 
 	@Inject(method = "onLivingUpdate", at = @At("TAIL"))
 	private void floatWithRider(CallbackInfo ci) {
-		if (this.riddenByEntity == null || getHorseType() == 4
-				|| !this.worldObj.isAnyLiquid(this.boundingBox.contract(0.001D, 0.001D, 0.001D))) {
+		if (this.riddenByEntity == null || getHorseType() == 4) {
 			return;
 		}
-
-		this.motionY += ConfigEntities.enableModernMobSwimming && ModernMobs.isKnown(this) ? 0.04D : 0.03D;
+		if (ConfigEntities.enableModernMobSwimming && ModernMobs.isKnown(this)) {
+			//Both are only true where it is too deep to stand
+			if (isInWater() || handleLavaMovement()) {
+				this.motionY += 0.04D;
+			}
+		} else if (this.worldObj.isAnyLiquid(this.boundingBox.contract(0.001D, 0.001D, 0.001D))) {
+			this.motionY += 0.03D;
+		}
 	}
 }

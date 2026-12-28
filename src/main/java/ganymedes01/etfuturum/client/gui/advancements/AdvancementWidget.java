@@ -1,9 +1,11 @@
 package ganymedes01.etfuturum.client.gui.advancements;
 
+import ganymedes01.etfuturum.advancement.Advancements;
 import ganymedes01.etfuturum.client.gui.modern.GuiSprites;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.FontRenderer;
 import net.minecraft.client.gui.Gui;
+import net.minecraft.client.resources.I18n;
 import net.minecraft.item.ItemStack;
 import net.minecraft.stats.Achievement;
 import net.minecraft.stats.StatFileWriter;
@@ -23,6 +25,7 @@ class AdvancementWidget {
 	private static final int LINE_HEIGHT = 9;
 	private static final int MAX_TITLE_WIDTH = 163;
 	private static final int MIN_TITLE_WIDTH = 80;
+	private static final int PROGRESS_MARGIN = 8;
 	private static final int[] DESCRIPTION_MARGINS = {0, 10, -10, 25, -25};
 	private static final int DESCRIPTION_COLOR = 0x55FF55;
 	private static final int CHALLENGE_DESCRIPTION_COLOR = 0xAA00AA;
@@ -32,6 +35,8 @@ class AdvancementWidget {
 	private final FontRenderer font = Minecraft.getMinecraft().fontRenderer;
 	private final List<String> title;
 	private final List<String> description;
+	/** 0 if there is only one step */
+	private final int steps;
 	private final int width;
 	private AdvancementWidget parent;
 	private int x;
@@ -41,7 +46,9 @@ class AdvancementWidget {
 		this.achievement = achievement;
 		this.stats = stats;
 		title = split(achievement.func_150951_e().getUnformattedText(), MAX_TITLE_WIDTH);
-		int boxWidth = 29 + Math.max(getWidth(title), MIN_TITLE_WIDTH);
+		steps = Advancements.getSteps(achievement, stats);
+		int progressWidth = steps <= 1 ? 0 : font.getStringWidth(I18n.format("advancements.progress", steps, steps)) + PROGRESS_MARGIN;
+		int boxWidth = 29 + Math.max(getWidth(title), MIN_TITLE_WIDTH) + progressWidth;
 		description = splitDescription(achievement.getDescription(), boxWidth);
 		width = Math.max(boxWidth, getWidth(description)) + 8;
 	}
@@ -99,8 +106,15 @@ class AdvancementWidget {
 		return stats.hasAchievementUnlocked(achievement);
 	}
 
+	/**
+	 * @return If players only know about it when they have it, and this one doesn't
+	 */
+	boolean isSecret() {
+		return Advancements.isHidden(achievement) && !isDone();
+	}
+
 	private String getFrame() {
-		return "advancements/" + (achievement.getSpecial() ? "challenge" : "task") + (isDone() ? "_frame_obtained" : "_frame_unobtained");
+		return "advancements/" + Advancements.getFrame(achievement).getName() + (isDone() ? "_frame_obtained" : "_frame_unobtained");
 	}
 
 	/**
@@ -160,13 +174,31 @@ class AdvancementWidget {
 		if (!description.isEmpty()) {
 			GuiSprites.drawNineSlice("advancements/title_box", left, isAbove ? titleBottom - boxHeight : titleTop, width, boxHeight, 200, 26, 10);
 		}
-		GuiSprites.drawNineSlice(isDone() ? "advancements/box_obtained" : "advancements/box_unobtained", left, titleTop, width, titleHeight, 200, 26, 10);
+		drawTitleBox(left, titleTop, titleHeight);
 		GuiSprites.draw(getFrame(), scrollX + x + 3, scrollY + y, FRAME_SIZE, FRAME_SIZE);
 
 		drawText(title, isOnLeft ? left + 5 : scrollX + x + 32, titleTop + 9, 0xFFFFFF);
+		if (steps > 1) {
+			String progress = I18n.format("advancements.progress", isDone() ? steps : Advancements.getDone(achievement, stats), steps);
+			int progressWidth = font.getStringWidth(progress);
+			font.drawStringWithShadow(progress, isOnLeft ? scrollX + x - progressWidth : scrollX + x + width - progressWidth - 5, titleTop + 9, 0xFFFFFF);
+		}
 		int descriptionTop = isAbove ? titleTop - descriptionHeight + 1 : titleBottom;
 		drawText(description, left + 5, descriptionTop, achievement.getSpecial() ? CHALLENGE_DESCRIPTION_COLOR : DESCRIPTION_COLOR);
 		drawIcon(scrollX, scrollY, 200);
+	}
+
+	/**
+	 * The color of the box shows how much is done.
+	 */
+	private void drawTitleBox(int left, int top, int height) {
+		int donePart = isDone() ? width : steps == 0 ? 0 : width * Advancements.getDone(achievement, stats) / steps;
+		if (donePart < 2 || donePart > width - 2) {
+			GuiSprites.drawNineSlice(donePart < 2 ? "advancements/box_unobtained" : "advancements/box_obtained", left, top, width, height, 200, 26, 10);
+			return;
+		}
+		GuiSprites.drawNineSliceColumns("advancements/box_obtained", left, top, 200, height, 0, donePart, 200, 26, 10);
+		GuiSprites.drawNineSliceColumns("advancements/box_unobtained", left + width - 200, top, 200, height, 200 - (width - donePart), 200, 200, 26, 10);
 	}
 
 	private void drawText(List<String> lines, int x, int y, int color) {

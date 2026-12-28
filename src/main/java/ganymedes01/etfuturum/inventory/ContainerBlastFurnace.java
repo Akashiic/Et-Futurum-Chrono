@@ -2,6 +2,7 @@ package ganymedes01.etfuturum.inventory;
 
 import ganymedes01.etfuturum.recipes.BlastFurnaceRecipes;
 import ganymedes01.etfuturum.tileentities.TileEntityBlastFurnace;
+import invtweaks.api.container.InventoryContainer;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.inventory.Container;
@@ -11,6 +12,7 @@ import net.minecraft.inventory.SlotFurnace;
 import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntityFurnace;
 
+@InventoryContainer
 public class ContainerBlastFurnace extends Container {
 	private final TileEntityBlastFurnace tileFurnace;
 	private int lastCookTime;

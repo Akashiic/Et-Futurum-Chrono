@@ -8,6 +8,7 @@ import net.minecraft.block.Block;
 import net.minecraft.block.BlockRailBase;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
@@ -116,7 +117,8 @@ public abstract class MixinEntity {
 				etfuturum$emit(VibrationEvent.FLAP, null);
 			}
 		} else if (isQuiet && etfuturum$walkedDistance > etfuturum$nextStep) {
-			boolean isWalking = onGround || worldObj.getBlock(MathHelper.floor_double(posX), MathHelper.floor_double(boundingBox.minY + 0.1D), MathHelper.floor_double(posZ)) instanceof BlockRailBase;
+			//The server only knows after the movement if a player is on the ground
+			boolean isWalking = onGround || entity instanceof EntityPlayer || worldObj.getBlock(MathHelper.floor_double(posX), MathHelper.floor_double(boundingBox.minY + 0.1D), MathHelper.floor_double(posZ)) instanceof BlockRailBase;
 			if (isWalking || isInWater()) {
 				etfuturum$nextStep = (int) etfuturum$walkedDistance + 1;
 				etfuturum$emit(isWalking ? VibrationEvent.STEP : VibrationEvent.SWIM, isWalking ? ground : null);

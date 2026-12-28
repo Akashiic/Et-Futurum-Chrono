@@ -3,11 +3,14 @@ package ganymedes01.etfuturum.entities;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import ganymedes01.etfuturum.ModItems;
+import ganymedes01.etfuturum.advancement.OverworldAdvancementHandler;
 import ganymedes01.etfuturum.blocks.BaseCaveVines;
 import ganymedes01.etfuturum.blocks.BlockBerryBush;
+import ganymedes01.etfuturum.blocks.BlockPowderSnow;
 import ganymedes01.etfuturum.configuration.configs.ConfigBlocksItems;
 import ganymedes01.etfuturum.configuration.configs.ConfigEntities;
 import ganymedes01.etfuturum.core.utils.helpers.BlockPos;
+import ganymedes01.etfuturum.entities.ai.EntityAIClimbPowderSnow;
 import ganymedes01.etfuturum.entities.ai.EntityAICustomAvoidEntity;
 import ganymedes01.etfuturum.entities.ai.EntityAICustomNearestAttackableTarget;
 import ganymedes01.etfuturum.entities.ai.EntityAIFleeSunExtended;
@@ -137,6 +140,7 @@ public class EntityFox extends EntityAnimal {
                 entity -> true);
 
         this.tasks.addTask(0, new EntityFox.AISwim());
+        this.tasks.addTask(0, new EntityAIClimbPowderSnow(this));
         this.tasks.addTask(1, new EntityFox.AIStopWandering());
         this.tasks.addTask(2, new EntityFox.AIEscapeWhenNotAggressive(2.2D));
 
@@ -1481,7 +1485,8 @@ public class EntityFox extends EntityAnimal {
                 --this.timer;
                 return false;
             } else {
-                return EntityFox.this.worldObj.isDaytime() && this.isAtFavoredLocation() && !this.canNotCalmDown();
+                return EntityFox.this.worldObj.isDaytime() && this.isAtFavoredLocation() && !this.canNotCalmDown()
+                        && !BlockPowderSnow.isInside(EntityFox.this);
             }
         }
 
@@ -1721,6 +1726,7 @@ public class EntityFox extends EntityAnimal {
                 }
 
                 if (serverPlayerEntity3 != null) {
+                    OverworldAdvancementHandler.onBred(serverPlayerEntity3, EntityFox.this, babyFox);
                     serverPlayerEntity3.triggerAchievement(StatList.field_151186_x);
                 }
 

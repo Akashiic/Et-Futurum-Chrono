@@ -4,6 +4,7 @@ import com.google.common.collect.ImmutableSet;
 import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import ganymedes01.etfuturum.ModItems;
+import ganymedes01.etfuturum.advancement.OverworldAdvancement;
 import ganymedes01.etfuturum.blocks.BlockPowderSnow;
 import ganymedes01.etfuturum.items.ItemWolfArmor;
 import ganymedes01.etfuturum.lib.Reference;
@@ -113,6 +114,7 @@ public class WolfArmorHandler {
 				wolf.entityDropItem(armor, 0.5F);
 				playSound(wolf, "item.armor.unequip_wolf");
 				VibrationManager.emit(VibrationEvent.UNEQUIP, wolf);
+				OverworldAdvancement.REMOVE_WOLF_ARMOR.award(player);
 				held.damageItem(1, player);
 				if (held.stackSize <= 0) {
 					player.destroyCurrentEquippedItem();
@@ -123,6 +125,9 @@ public class WolfArmorHandler {
 		if (held.getItem() == ModItems.ARMADILLO_SCUTE.get() && wolf.isSitting() && armor.isItemDamaged()) {
 			if (isServer) {
 				armor.setItemDamage(Math.max(0, armor.getItemDamage() - REPAIR));
+				if (!armor.isItemDamaged()) {
+					OverworldAdvancement.REPAIR_WOLF_ARMOR.award(player);
+				}
 				playSound(wolf, "item.wolf_armor.repair");
 				consume(player, held);
 			}

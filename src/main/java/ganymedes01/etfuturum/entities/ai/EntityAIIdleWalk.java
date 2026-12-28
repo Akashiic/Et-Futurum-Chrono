@@ -67,6 +67,14 @@ public class EntityAIIdleWalk extends EntityAIBase {
 			visited = findVisited();
 			return visited != null && entity.getNavigator().tryMoveToEntityLiving(visited, speed);
 		}
+		return rest();
+	}
+
+	/**
+	 * Does nothing for a moment.
+	 */
+	protected boolean rest() {
+		visited = null;
 		restTime = MIN_REST + entity.getRNG().nextInt(MAX_REST - MIN_REST + 1);
 		return true;
 	}

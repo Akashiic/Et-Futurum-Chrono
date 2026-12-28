@@ -3,6 +3,7 @@ package ganymedes01.etfuturum.entities;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import ganymedes01.etfuturum.ModItems;
+import ganymedes01.etfuturum.advancement.OverworldAdvancementHandler;
 import ganymedes01.etfuturum.client.JukeboxMusic;
 import ganymedes01.etfuturum.ducks.IModernJukebox;
 import ganymedes01.etfuturum.core.utils.Utils;
@@ -413,6 +414,7 @@ public class EntityAllay extends EntityCreature implements INoGravityEntity, Vib
 		item.motionY = direction.yCoord * 0.3D;
 		item.motionZ = direction.zCoord * 0.2D;
 		item.delayBeforeCanPickup = 10;
+		OverworldAdvancementHandler.onAllayGives(item, stack, isNoteBlockLiked() ? getLikedPlayer() : null);
 		worldObj.spawnEntityInWorld(item);
 		if (worldObj.getTotalWorldTime() % 7 == 0 && rand.nextFloat() < 0.9F) {
 			playSound(getSound("item_thrown"), 1, THROW_PITCHES[rand.nextInt(THROW_PITCHES.length)]);

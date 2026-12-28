@@ -4,7 +4,6 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import ganymedes01.etfuturum.core.utils.DismountPosition;
 import net.minecraft.entity.Entity;
-import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.util.Vec3;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -21,11 +20,7 @@ public class MixinEntity {
 	 */
 	@WrapOperation(method = "mountEntity", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/Entity;setLocationAndAngles(DDDFF)V"))
 	private void etfu$dismountLikeNewerVersions(Entity rider, double x, double y, double z, float yaw, float pitch, Operation<Void> original) {
-		Vec3 position = rider instanceof EntityLivingBase && !rider.worldObj.isRemote ? DismountPosition.find((EntityLivingBase) rider, ridingEntity) : null;
-		if (position == null) {
-			original.call(rider, x, y, z, yaw, pitch);
-		} else {
-			original.call(rider, position.xCoord, position.yCoord, position.zCoord, yaw, pitch);
-		}
+		Vec3 position = DismountPosition.findForMob(rider, ridingEntity, x, y, z);
+		original.call(rider, position.xCoord, position.yCoord, position.zCoord, yaw, pitch);
 	}
 }

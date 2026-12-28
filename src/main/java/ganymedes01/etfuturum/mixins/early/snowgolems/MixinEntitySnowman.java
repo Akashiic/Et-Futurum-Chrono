@@ -27,11 +27,14 @@ public abstract class MixinEntitySnowman extends EntityGolem {
 		return ModernMobs.isKnown(this) ? Float.MAX_VALUE : temperature;
 	}
 
-	@WrapOperation(method = "onLivingUpdate", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/World;setBlock(IIILnet/minecraft/block/Block;)Z"))
-	private boolean obeyGameRule(World world, int x, int y, int z, Block snow, Operation<Boolean> original) {
+	/**
+	 * Where it is asked if the snow can lie there, because servers with Bukkit place it in another way.
+	 */
+	@WrapOperation(method = "onLivingUpdate", at = @At(value = "INVOKE", target = "Lnet/minecraft/block/Block;canPlaceBlockAt(Lnet/minecraft/world/World;III)Z"))
+	private boolean obeyGameRule(Block snow, World world, int x, int y, int z, Operation<Boolean> original) {
 		if (ModernMobs.isKnown(this) && (world.isRemote || !world.getGameRules().getGameRuleBooleanValue("mobGriefing"))) {
 			return false;
 		}
-		return original.call(world, x, y, z, snow);
+		return original.call(snow, world, x, y, z);
 	}
 }

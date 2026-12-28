@@ -81,10 +81,24 @@ public final class GuiSprites {
 	}
 
 	/**
+	 * Draws only a part of the result, everything between two of its columns.
+	 */
+	public static void drawNineSliceColumns(String name, int x, int y, int width, int height, int firstColumn, int endColumn, int textureWidth, int textureHeight, int border) {
+		bind(get(name));
+		prepare();
+		drawNineSlice(x, y, width, height, firstColumn, endColumn, 0, 0, textureWidth, textureHeight, border, textureWidth, textureHeight);
+	}
+
+	/**
 	 * Does the same with a part of the texture that is bound.
 	 */
 	public static void drawNineSlice(int x, int y, int width, int height, int u, int v, int partWidth, int partHeight, int border, int textureWidth,
 			int textureHeight) {
+		drawNineSlice(x, y, width, height, 0, width, u, v, partWidth, partHeight, border, textureWidth, textureHeight);
+	}
+
+	private static void drawNineSlice(int x, int y, int width, int height, int firstColumn, int endColumn, int u, int v, int partWidth, int partHeight, int border,
+			int textureWidth, int textureHeight) {
 		int borderX = Math.min(border, width / 2);
 		int borderY = Math.min(border, height / 2);
 		Tessellator tessellator = Tessellator.instance;
@@ -95,7 +109,11 @@ public final class GuiSprites {
 			for (int left = 0; left < width; ) {
 				int sliceU = getSlice(left, width, partWidth, borderX);
 				int sliceWidth = getSliceSize(left, width, partWidth, borderX);
-				addQuad(tessellator, x + left, y + top, sliceWidth, sliceHeight, u + sliceU, v + sliceV, sliceWidth, sliceHeight, textureWidth, textureHeight);
+				int first = Math.max(left, firstColumn);
+				int visibleWidth = Math.min(left + sliceWidth, endColumn) - first;
+				if (visibleWidth > 0) {
+					addQuad(tessellator, x + first, y + top, visibleWidth, sliceHeight, u + sliceU + first - left, v + sliceV, visibleWidth, sliceHeight, textureWidth, textureHeight);
+				}
 				left += sliceWidth;
 			}
 			top += sliceHeight;

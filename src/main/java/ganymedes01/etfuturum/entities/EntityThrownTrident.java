@@ -2,6 +2,7 @@ package ganymedes01.etfuturum.entities;
 
 import ganymedes01.etfuturum.ModEnchantments;
 import ganymedes01.etfuturum.ModItems;
+import ganymedes01.etfuturum.advancement.OverworldAdvancement;
 import ganymedes01.etfuturum.blocks.BlockLightningRod;
 import ganymedes01.etfuturum.core.utils.Utils;
 import ganymedes01.etfuturum.items.ItemTrident;
@@ -12,6 +13,7 @@ import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.effect.EntityLightningBolt;
 import net.minecraft.entity.monster.EntityEnderman;
+import net.minecraft.entity.passive.EntityVillager;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.projectile.EntityArrow;
 import net.minecraft.item.ItemStack;
@@ -173,7 +175,10 @@ public class EntityThrownTrident extends EntityArrow {
 			if (target instanceof EntityLivingBase living && shootingEntity instanceof EntityLivingBase thrower) {
 				EnchantmentHelper.func_151384_a/*applyThornEnchantments*/(living, thrower);
 			}
-			strikeWithLightning(MathHelper.floor_double(target.posX), MathHelper.floor_double(target.boundingBox.minY + 0.01D), MathHelper.floor_double(target.posZ));
+			boolean struck = strikeWithLightning(MathHelper.floor_double(target.posX), MathHelper.floor_double(target.boundingBox.minY + 0.01D), MathHelper.floor_double(target.posZ));
+			if (struck && target instanceof EntityVillager && shootingEntity instanceof EntityPlayer player) {
+				OverworldAdvancement.VERY_VERY_FRIGHTENING.award(player);
+			}
 		}
 		if (hurt || !(target instanceof EntityEnderman)) {
 			playSound(Reference.MCAssetVer + ":item.trident.hit", 1, 1);
@@ -201,12 +206,13 @@ public class EntityThrownTrident extends EntityArrow {
 		}
 	}
 
-	private void strikeWithLightning(int x, int y, int z) {
+	private boolean strikeWithLightning(int x, int y, int z) {
 		if (ItemTrident.getLevel(ModEnchantments.channeling, stack) == 0 || !worldObj.isThundering() || !worldObj.canBlockSeeTheSky(x, y, z)) {
-			return;
+			return false;
 		}
 		worldObj.addWeatherEffect(new EntityLightningBolt(worldObj, x + 0.5D, y, z + 0.5D));
 		playSound(Reference.MCAssetVer + ":item.trident.thunder", 5, 1);
+		return true;
 	}
 
 	/**

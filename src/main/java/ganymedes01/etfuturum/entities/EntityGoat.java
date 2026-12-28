@@ -70,6 +70,7 @@ public class EntityGoat extends EntityAnimal implements EntityAILongJump.Jumper,
 	private static final float RAM_ANGLE = 30;
 	private static final float BABY_RAM_ANGLE = 52.5F;
 
+	private static final float JUMPING_SCALE = 0.7F;
 	private static final int MIN_RAM_COOLDOWN = 600;
 	private static final int MAX_RAM_COOLDOWN = 6000;
 	private static final int MIN_SCREAMING_RAM_COOLDOWN = 100;
@@ -241,6 +242,11 @@ public class EntityGoat extends EntityAnimal implements EntityAILongJump.Jumper,
 	@Override
 	public void setLongJumping(boolean jumping) {
 		setMobFlag(FLAG_LONG_JUMPING, jumping);
+		double x = posX;
+		double y = posY;
+		double z = posZ;
+		setScaleForAge(isChild());
+		setPosition(x, y, z);
 		if (jumping) {
 			playSound(getSound("long_jump"), 1, 1);
 		} else {
@@ -249,8 +255,13 @@ public class EntityGoat extends EntityAnimal implements EntityAILongJump.Jumper,
 	}
 
 	@Override
-	public boolean prefersToLandOn(World world, int x, int y, int z) {
-		return EntityAILongJump.canLandOn(world, x, y, z);
+	public float getJumpingScale() {
+		return JUMPING_SCALE;
+	}
+
+	@Override
+	public void setScaleForAge(boolean isChild) {
+		setScale((isChild ? 0.5F : 1) * (isLongJumping() ? JUMPING_SCALE : 1));
 	}
 
 	@Override

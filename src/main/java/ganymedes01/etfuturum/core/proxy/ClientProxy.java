@@ -34,7 +34,7 @@ import ganymedes01.etfuturum.client.gui.modern.ModernGuis;
 import ganymedes01.etfuturum.client.gui.modern.ScreenReplacer;
 import ganymedes01.etfuturum.client.gui.modern.SystemToast;
 import ganymedes01.etfuturum.client.gui.recipebook.RecipeBookGui;
-import ganymedes01.etfuturum.client.gui.recipebook.RecipeToast;
+import ganymedes01.etfuturum.client.gui.toast.Toasts;
 import ganymedes01.etfuturum.client.particle.PowderSnowParticles;
 import ganymedes01.etfuturum.client.renderer.entity.ModernBatRenderer;
 import net.minecraft.entity.passive.EntityBat;
@@ -439,12 +439,12 @@ public class ClientProxy extends CommonProxy {
 		if (ConfigFunctions.enableModernGuis) {
 			resourceManager.registerReloadListener(ModernGuis.INSTANCE);
 			FMLCommonHandler.instance().bus().register(ModernGuis.INSTANCE);
+			FMLCommonHandler.instance().bus().register(Toasts.INSTANCE);
 			MinecraftForge.EVENT_BUS.register(new ScreenReplacer());
 			MinecraftForge.EVENT_BUS.register(new NewWorldRules());
 			FMLCommonHandler.instance().bus().register(SystemToast.INSTANCE);
 			if (ConfigFunctions.enableRecipeBook) {
 				MinecraftForge.EVENT_BUS.register(RecipeBookGui.EVENTS);
-				FMLCommonHandler.instance().bus().register(RecipeToast.INSTANCE);
 			}
 		}
 		if (ModItems.SMITHING_TEMPLATE.isEnabled()) {

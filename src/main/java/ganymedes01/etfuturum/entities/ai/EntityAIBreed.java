@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.entities.ai;
 
+import ganymedes01.etfuturum.advancement.OverworldAdvancementHandler;
 import net.minecraft.entity.ai.EntityAIBase;
 import net.minecraft.entity.item.EntityXPOrb;
 import net.minecraft.entity.passive.EntityAnimal;
@@ -79,6 +80,7 @@ public class EntityAIBreed extends EntityAIBase {
 	private void breed() {
 		EntityPlayer player = animal.func_146083_cb() != null ? animal.func_146083_cb() : mate.func_146083_cb();
 		if (player != null) {
+			OverworldAdvancementHandler.onBred(player, animal, null);
 			player.triggerAchievement(StatList.field_151186_x/*animalsBredStat*/);
 		}
 		animal.setGrowingAge(BREED_COOLDOWN);

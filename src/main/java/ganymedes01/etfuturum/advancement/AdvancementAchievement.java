@@ -5,7 +5,10 @@ import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.item.ItemStack;
 import net.minecraft.network.play.server.S37PacketStatistics;
 import net.minecraft.stats.Achievement;
+import net.minecraft.stats.StatBase;
+import net.minecraft.stats.StatFileWriter;
 import net.minecraft.stats.StatisticsFile;
+import net.minecraft.util.ChatComponentTranslation;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.common.util.FakePlayer;
 import net.minecraftforge.event.entity.player.AchievementEvent;
@@ -17,26 +20,69 @@ import java.util.Collections;
  */
 final class AdvancementAchievement {
 
+	private static final int PROGRESS_UNIT = 1000;
+
 	final Achievement achievement;
+	final AdvancementFrame frame;
+	final boolean isHidden;
 	private final boolean isRoot;
 	private final int experience;
+	/** How much of it is done, null if it has only one step. The value also tells how much there is to do, because the client can't know it. */
+	private final StatBase progress;
 
 	/**
-	 * @param name   With the page, for example {@code nether.root}
-	 * @param parent Null for the first one of a page
+	 * @param name     With the page, for example {@code nether.root}
+	 * @param parent   Null for the first one of a page
+	 * @param isHidden If nobody can see it before getting it
+	 * @param hasSteps If there is progress to show
 	 */
-	AdvancementAchievement(String name, int column, int row, ItemStack icon, AdvancementAchievement parent, boolean isChallenge, int experience) {
+	AdvancementAchievement(String name, int column, int row, ItemStack icon, AdvancementAchievement parent, AdvancementFrame frame, boolean isHidden, boolean hasSteps, int experience) {
 		String id = "etfuturum." + name;
 		achievement = new Achievement("achievement." + id, id, column, row, icon, parent == null ? null : parent.achievement);
 		isRoot = parent == null;
+		this.frame = frame;
+		this.isHidden = isHidden;
 		this.experience = experience;
 		if (isRoot) {
 			achievement.initIndependentStat();
 		}
-		if (isChallenge) {
+		if (frame == AdvancementFrame.CHALLENGE) {
 			achievement.setSpecial();
 		}
 		achievement.registerStat();
+		progress = hasSteps ? new StatBase("etfuturum.progress." + name, new ChatComponentTranslation(achievement.statId)).initIndependentStat().registerStat() : null;
+		Advancements.add(this);
+	}
+
+	int getDone(StatFileWriter stats) {
+		return progress == null ? 0 : stats.writeStat(progress) / PROGRESS_UNIT;
+	}
+
+	int getSteps(StatFileWriter stats) {
+		return progress == null ? 0 : stats.writeStat(progress) % PROGRESS_UNIT;
+	}
+
+	/**
+	 * Also gives it to the player if all is done.
+	 */
+	void setProgress(EntityPlayer player, int done, int steps) {
+		if (!canGetAdvancements(player)) {
+			return;
+		}
+		EntityPlayerMP playerMP = (EntityPlayerMP) player;
+		StatisticsFile stats = playerMP.func_147099_x/*getStatFile*/();
+		int value = done * PROGRESS_UNIT + steps;
+		if (progress != null && stats.writeStat(progress) != value) {
+			stats.func_150873_a/*unlockAchievement*/(player, progress, value);
+			playerMP.playerNetServerHandler.sendPacket(new S37PacketStatistics(Collections.singletonMap(progress, value)));
+		}
+		if (done >= steps) {
+			award(player);
+		}
+	}
+
+	private static boolean canGetAdvancements(EntityPlayer player) {
+		return player instanceof EntityPlayerMP playerMP && !(player instanceof FakePlayer) && playerMP.playerNetServerHandler != null;
 	}
 
 	boolean isMissing(EntityPlayerMP player) {
@@ -44,7 +90,7 @@ final class AdvancementAchievement {
 	}
 
 	void award(EntityPlayer player) {
-		if (!(player instanceof EntityPlayerMP) || player instanceof FakePlayer || ((EntityPlayerMP) player).playerNetServerHandler == null) {
+		if (!canGetAdvancements(player)) {
 			return;
 		}
 		EntityPlayerMP playerMP = (EntityPlayerMP) player;

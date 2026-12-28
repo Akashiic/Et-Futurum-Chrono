@@ -2,8 +2,10 @@ package ganymedes01.etfuturum.items;
 
 import ganymedes01.etfuturum.EtFuturum;
 import ganymedes01.etfuturum.ModItems;
+import ganymedes01.etfuturum.advancement.OverworldAdvancement;
 import ganymedes01.etfuturum.compat.CompatBelowCore;
 import ganymedes01.etfuturum.dispenser.DispenserBehaviourMobBucket;
+import ganymedes01.etfuturum.entities.EntityFish;
 import ganymedes01.etfuturum.entities.IBucketable;
 import ganymedes01.etfuturum.lib.Reference;
 import net.minecraft.block.Block;
@@ -87,6 +89,13 @@ public class ItemMobBucket extends ItemBucket {
 			}
 			mob.playSound(Reference.MCAssetVer + ":item.bucket.fill_" + ((ItemMobBucket) bucket.get()).soundSuffix, 1, 1);
 			mob.setDead();
+			if (bucket == ModItems.TADPOLE_BUCKET) {
+				OverworldAdvancement.TADPOLE_IN_A_BUCKET.award(player);
+			} else if (bucket == ModItems.AXOLOTL_BUCKET) {
+				OverworldAdvancement.AXOLOTL_IN_A_BUCKET.award(player);
+			} else if (mob instanceof EntityFish) {
+				OverworldAdvancement.TACTICAL_FISHING.award(player);
+			}
 		}
 		return true;
 	}

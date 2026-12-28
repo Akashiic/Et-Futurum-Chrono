@@ -6,6 +6,8 @@ import ganymedes01.etfuturum.ModItems;
 import ganymedes01.etfuturum.client.model.quad.FurnitureModels;
 import ganymedes01.etfuturum.client.model.quad.QuadModel;
 import ganymedes01.etfuturum.client.sound.ModSounds;
+import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
+import ganymedes01.etfuturum.ducks.IStuckEntity;
 import ganymedes01.etfuturum.entities.EntityEndermite;
 import ganymedes01.etfuturum.entities.EntityFox;
 import ganymedes01.etfuturum.entities.EntityFrostbite;
@@ -52,6 +54,7 @@ public class BlockPowderSnow extends BlockQuadModel {
 	private static final int MAX_DELAY = 10;
 	private static final float SOLID_FALL_DISTANCE = 2.5F;
 	private static final double HORIZONTAL_SPEED = 0.9D;
+	private static final double VERTICAL_SPEED = 1.5D;
 	private static final double SINK_SPEED = -0.04D; //0.12 blocks per tick together with the gravity
 	private static final double CLIMB_SPEED = 0.2D;
 	private static final float[][] LANDING_BOXES = {{0, 0, 0, 16, 14.4F, 16}};
@@ -205,6 +208,13 @@ public class BlockPowderSnow extends BlockQuadModel {
 		}
 		if (!(entity instanceof EntityLivingBase) || areFeetInside(world, entity)) {
 			entity.fallDistance = 0;
+			if (ConfigFunctions.enableModernEntityPhysics) {
+				((IStuckEntity) entity).etfuturum$slowDown(HORIZONTAL_SPEED, VERTICAL_SPEED);
+				if (canWalkOn(entity) && (entity.isCollidedHorizontally || ((EntityLivingBase) entity).isJumping)) {
+					entity.motionY = CLIMB_SPEED;
+				}
+				return;
+			}
 			entity.motionX *= HORIZONTAL_SPEED;
 			entity.motionZ *= HORIZONTAL_SPEED;
 			if (entity instanceof EntityLivingBase living) {

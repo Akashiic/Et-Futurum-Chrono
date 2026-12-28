@@ -6,6 +6,7 @@ import cpw.mods.fml.common.gameevent.TickEvent;
 import cpw.mods.fml.common.network.NetworkRegistry.TargetPoint;
 import ganymedes01.etfuturum.EtFuturum;
 import ganymedes01.etfuturum.ModItems;
+import ganymedes01.etfuturum.advancement.OverworldAdvancement;
 import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
 import ganymedes01.etfuturum.network.TotemMessage;
 import ganymedes01.etfuturum.offhand.OtherHand;
@@ -111,6 +112,7 @@ public final class TotemEventHandler {
 			return false;
 		}
 		player.addStat(StatList.objectUseStats[Item.getIdFromItem(ModItems.TOTEM_OF_UNDYING.get())], 1);
+		OverworldAdvancement.TOTEM_OF_UNDYING.award(player);
 		return true;
 	}
 

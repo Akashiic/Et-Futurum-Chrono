@@ -24,7 +24,8 @@ import java.util.List;
 import java.util.Queue;
 import java.util.concurrent.ConcurrentLinkedQueue;
 
-@Mixin(IntegratedServer.class)
+/** After BugTorch, whose fixed LAN port replaces the whole method that opens the world. */
+@Mixin(value = IntegratedServer.class, priority = 1100)
 public abstract class MixinIntegratedServer extends MinecraftServer implements LanServer {
 
 	@Shadow
@@ -53,7 +54,7 @@ public abstract class MixinIntegratedServer extends MinecraftServer implements L
 	@Shadow
 	public abstract String shareToLAN(WorldSettings.GameType type, boolean allowCheats);
 
-	@WrapOperation(method = "shareToLAN", at = @At(value = "INVOKE", target = "Lnet/minecraft/util/HttpUtil;func_76181_a()I"))
+	@WrapOperation(method = "shareToLAN", at = @At(value = "INVOKE", target = "Lnet/minecraft/util/HttpUtil;func_76181_a()I"), require = 0)
 	private int choosePort(Operation<Integer> original) {
 		return etfuturum$chosenPort > 0 ? etfuturum$chosenPort : original.call();
 	}

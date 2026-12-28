@@ -2,6 +2,7 @@ package ganymedes01.etfuturum.core.handlers;
 
 import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
+import ganymedes01.etfuturum.advancement.OverworldAdvancement;
 import ganymedes01.etfuturum.ducks.IItemUser;
 import ganymedes01.etfuturum.entities.EntityCrossbowArrow;
 import ganymedes01.etfuturum.entities.EntityWarden;
@@ -67,6 +68,9 @@ public final class ShieldEventHandler {
 			return;
 		}
 		event.setCanceled(true);
+		if (event.source.isProjectile()) {
+			OverworldAdvancement.DEFLECT_ARROW.award(player);
+		}
 		Entity direct = event.source.getSourceOfDamage();
 		if (direct instanceof EntityArrow && direct.isBurning()) {
 			//It sets its target on fire before it does damage
