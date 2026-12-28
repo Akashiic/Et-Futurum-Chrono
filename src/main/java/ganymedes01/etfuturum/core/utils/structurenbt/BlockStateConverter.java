@@ -949,7 +949,7 @@ public class BlockStateConverter {
 
 				case "furnace":
 					if (Boolean.parseBoolean(blockStates.get("lit"))) {
-						return Blocks.furnace;
+						return Blocks.lit_furnace;
 					}
 					break;
 

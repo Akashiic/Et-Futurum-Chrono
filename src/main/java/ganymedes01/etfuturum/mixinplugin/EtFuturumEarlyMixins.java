@@ -1382,6 +1382,7 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 				mixins.add("moblayers.client.MixinRenderFireball");
 				mixins.add("moblayers.client.MixinRenderSnowball");
 				mixins.add("moblayers.client.MixinRenderXPOrb");
+				mixins.add("moblayers.client.MixinRenderEnderman");
 				mixins.add("moblayers.client.MixinRenderIronGolem");
 				mixins.add("moblayers.client.MixinRenderSheep");
 				mixins.add("moblayers.client.MixinRenderWolf");

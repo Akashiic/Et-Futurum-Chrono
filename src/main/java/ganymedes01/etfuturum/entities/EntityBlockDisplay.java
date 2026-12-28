@@ -1,15 +1,23 @@
 package ganymedes01.etfuturum.entities;
 
+import ganymedes01.etfuturum.core.utils.ModernBlockNames;
 import ganymedes01.etfuturum.core.utils.helpers.NbtValues;
+import ganymedes01.etfuturum.core.utils.structurenbt.EFRBlockStateConverter;
 import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.ChunkCoordinates;
 import net.minecraft.world.World;
+import net.minecraftforge.common.util.ForgeDirection;
+import org.apache.commons.lang3.tuple.Pair;
+
+import java.util.HashMap;
+import java.util.Map;
 
 /**
- * Shows a block. This version has no block states, so the format is the name of the block and its metadata, as in the command /setblock:
+ * Shows a block, with the format of the newer version or with the name of the block and its metadata, as in the command /setblock:
  * <pre>
+ * /summon etfuturum.block_display ~ ~ ~ {block_state:{id:"furnace",properties:{facing:"east"}}}
  * /summon etfuturum.block_display ~ ~ ~ {block_state:{Name:"minecraft:wool",Metadata:14}}
  * /summon etfuturum.block_display ~ ~ ~ {block_state:"minecraft:stone"}
  * </pre>
@@ -36,13 +44,37 @@ public class EntityBlockDisplay extends EntityDisplay {
 	protected void readEntityFromNBT(NBTTagCompound nbt) {
 		super.readEntityFromNBT(nbt);
 		String name = nbt.getString("block_state");
-		int data = 0;
-		if (nbt.hasKey("block_state", 10)) {
-			NBTTagCompound state = nbt.getCompoundTag("block_state");
+		NBTTagCompound state = nbt.getCompoundTag("block_state");
+		if (state.hasKey("Name")) {
 			name = state.getString("Name");
-			data = NbtValues.getInt(state, "Metadata", 0);
+			Block named = Block.getBlockFromName(name);
+			if (named != null && !state.hasKey("properties")) {
+				setBlock(named, NbtValues.getInt(state, "Metadata", 0));
+				return;
+			}
+		} else if (state.hasKey("id")) {
+			name = state.getString("id");
 		}
-		setBlock(Block.getBlockFromName(name), data);
+		setModernBlock(name, state.getCompoundTag("properties"));
+	}
+
+	private void setModernBlock(String name, NBTTagCompound properties) {
+		Map<String, String> values = new HashMap<>();
+		for (Object key : properties.func_150296_c()) {
+			values.put((String) key, properties.getString((String) key));
+		}
+		String fullName = name.indexOf(':') < 0 ? "minecraft:" + name : name;
+		if (!fullName.startsWith("minecraft:")) {
+			setBlock(Block.getBlockFromName(name), 0);
+			return;
+		}
+		Pair<Block, Integer> variant = ModernBlockNames.find(fullName.substring(fullName.indexOf(':') + 1));
+		Block converted = EFRBlockStateConverter.INSTANCE.getBlockFromNamespace(fullName, values);
+		if (variant != null && (values.isEmpty() || variant.getLeft() != converted)) {
+			setBlock(variant.getLeft(), variant.getRight());
+		} else {
+			setBlock(converted, EFRBlockStateConverter.INSTANCE.getMetaFromStateWithSubtypeAdditions(fullName, values, ForgeDirection.NORTH));
+		}
 	}
 
 	@Override

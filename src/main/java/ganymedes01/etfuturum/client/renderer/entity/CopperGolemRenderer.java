@@ -80,7 +80,7 @@ public class CopperGolemRenderer extends AnimatedMobRenderer<EntityCopperGolem> 
 			GL11.glDisable(GL11.GL_CULL_FACE);
 			GL11.glColor4f(1, 1, 1, 1);
 			bindTexture(TextureMap.locationBlocksTexture);
-			field_147909_c.renderBlockAsItem(Block.getBlockFromItem(antenna.getItem()), antenna.getItemDamage(), 1);
+			EntityBlocks.render(field_147909_c, Block.getBlockFromItem(antenna.getItem()), antenna.getItemDamage());
 			GL11.glEnable(GL11.GL_CULL_FACE);
 			GL11.glPopMatrix();
 		}
