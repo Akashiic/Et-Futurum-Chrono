@@ -3,6 +3,7 @@ package ganymedes01.etfuturum.mixins.early.redstone;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
 import ganymedes01.etfuturum.shapes.WireConnections;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockRedstoneWire;
@@ -40,6 +41,6 @@ public class MixinBlockRedstoneWire {
 
 	@ModifyReturnValue(method = "isPowerProviderOrWire", at = @At("RETURN"))
 	private static boolean etfuturum$connectToJukebox(boolean original, IBlockAccess world, int x, int y, int z, int side) {
-		return original || side != -1 && world.getBlock(x, y, z) == Blocks.jukebox;
+		return original || side != -1 && ConfigFunctions.enableModernJukebox && world.getBlock(x, y, z) == Blocks.jukebox;
 	}
 }

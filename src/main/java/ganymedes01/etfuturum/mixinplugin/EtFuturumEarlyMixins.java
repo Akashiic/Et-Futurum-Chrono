@@ -225,6 +225,13 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			}
 		}
 
+		if (ConfigFunctions.enableModernJukebox) {
+			mixins.add("jukebox.MixinBlockJukebox");
+			mixins.add("jukebox.MixinContainerChest");
+			mixins.add("jukebox.MixinTileEntityHopper");
+			mixins.add("jukebox.MixinTileEntityJukebox");
+		}
+
 		if (ConfigFunctions.enableModernRedstone) {
 			mixins.add("redstone.MixinBlock");
 			mixins.add("redstone.MixinBlockCake");

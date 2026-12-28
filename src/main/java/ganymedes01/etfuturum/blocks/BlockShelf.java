@@ -238,7 +238,7 @@ public class BlockShelf extends BlockQuadModel {
 	@Override
 	public int getComparatorInputOverride(World world, int x, int y, int z, int side) {
 		TileEntityShelf shelf = getTile(world, x, y, z);
-		if (shelf == null || HorizontalFacing.getFacing(ForgeDirection.getOrientation(side)) != (world.getBlockMetadata(x, y, z) & 3)) {
+		if (shelf == null || side/*Direction index, half a turn from HorizontalFacing*/ != (world.getBlockMetadata(x, y, z) & 3)) {
 			return 0;
 		}
 		int signal = 0;
