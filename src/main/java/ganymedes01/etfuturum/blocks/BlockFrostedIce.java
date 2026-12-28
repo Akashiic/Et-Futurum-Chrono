@@ -4,6 +4,7 @@ import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.client.sound.ModSounds;
+import ganymedes01.etfuturum.compat.CompatBelowCore;
 import ganymedes01.etfuturum.core.utils.Utils;
 import ganymedes01.etfuturum.vibration.VibrationEvent;
 import ganymedes01.etfuturum.vibration.VibrationManager;
@@ -47,7 +48,7 @@ public class BlockFrostedIce extends BlockIce {
 		int centerX = MathHelper.floor_double(entity.posX);
 		int y = MathHelper.floor_double(entity.boundingBox.minY) - 1;
 		int centerZ = MathHelper.floor_double(entity.posZ);
-		if (y < 0) {
+		if (y < CompatBelowCore.getMinY(world)) {
 			return;
 		}
 		for (int x = centerX - radius; x <= centerX + radius; x++) {

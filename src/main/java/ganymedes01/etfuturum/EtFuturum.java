@@ -54,6 +54,7 @@ import ganymedes01.etfuturum.command.ModernCommands;
 
 import ganymedes01.etfuturum.combat.WeaponDamage;
 import ganymedes01.etfuturum.compat.CompatBaublesExpanded;
+import ganymedes01.etfuturum.compat.CompatChisel;
 import ganymedes01.etfuturum.compat.CompatMisc;
 import ganymedes01.etfuturum.compat.CompatRPLEEventHandler;
 import ganymedes01.etfuturum.compat.CompatTinkersConstruct;
@@ -519,6 +520,9 @@ public class EtFuturum {
 
 		if (ModsList.WAILA.isLoaded()) {
 			CompatWaila.register();
+		}
+		if (ModsList.CHISEL.isLoaded()) {
+			CompatChisel.register();
 		}
 
 		proxy.registerEvents();
