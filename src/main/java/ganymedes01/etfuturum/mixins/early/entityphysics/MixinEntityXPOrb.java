@@ -10,6 +10,7 @@ import net.minecraft.entity.Entity;
 import net.minecraft.entity.item.EntityXPOrb;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.world.World;
+import org.spongepowered.asm.mixin.Dynamic;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -52,6 +53,17 @@ public abstract class MixinEntityXPOrb extends Entity {
 
 	@WrapOperation(method = "onUpdate", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/player/EntityPlayer;getEyeHeight()F"), require = 0)
 	private float etfuturum$flyToMiddle(EntityPlayer player, Operation<Float> original) {
+		return etfuturum$getMiddle(player);
+	}
+
+	@Dynamic("With Bukkit, plugins can choose another entity")
+	@WrapOperation(method = "onUpdate", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/Entity;getEyeHeight()F"), require = 0)
+	private float etfuturum$flyToMiddleWithBukkit(Entity target, Operation<Float> original) {
+		return target instanceof EntityPlayer ? etfuturum$getMiddle(target) : original.call(target);
+	}
+
+	@Unique
+	private float etfuturum$getMiddle(Entity player) {
 		return (float) (player.boundingBox.minY + ETFUTURUM$PLAYER_MIDDLE - player.posY);
 	}
 
