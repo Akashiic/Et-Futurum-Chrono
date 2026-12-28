@@ -201,6 +201,7 @@ public class ConfigFunctions extends ConfigBase {
 	public static boolean enableGlowingOutline;
 	public static boolean useStoneHardnessForDeepslate;
 	public static boolean enableDoorRecipeBuffs;
+	public static boolean enableModernRecipes;
 	public static boolean inventoryBedModels;
 	public static boolean enableModernHeldItemPose;
 	public static boolean mobSpawnerEgging;
@@ -250,6 +251,7 @@ public class ConfigFunctions extends ConfigBase {
 		enableHayBaleFalls = getBoolean("enableHayBaleFalls", catChanges, true, "If true, fall damage on a hay bale will be reduced");
 		enableHoeMining = getBoolean("enableHoeMining", catChanges, true, "Allows blocks like hay bales, leaves etc to mine faster with hoes");
 		hayBaleReducePercent = getInt("hayBaleReducePercent", catChanges, 20, 0, 99, "If enableHayBaleFalls is true, what percent should we keep for the fall damage?");
+		enableModernRecipes = getBoolean("enableModernRecipes", catChanges, true, "Recipes of newer versions for what 1.7.10 already has: saddles, name tags, packed ice, stained glass panes from panes, any two mushrooms for stew, and wool and carpets of any colour can be dyed. Enchanted golden apples can't be crafted.");
 		enableDoorRecipeBuffs = getBoolean("enableDoorRecipeBuffs", catChanges, true, "Backports recipe buffs to doors (from 1 to 3)");
 		mobSpawnerEgging = getBoolean("mobSpawnerEgging", catChanges, true, "Click a mob spawner with a vanilla or EFR egg, and it'll change the mob inside. Doesn't support modded eggs.");
 		fireworkRecipeFixes = getBoolean("fireworkRecipeFixes", catChanges, true, "Fixes fireworks not being able to have an extra duration without a star, and they'll output 3 instead of 1. Note: This currently does NOT update NEI, it'll still show the old recipe outputs.");

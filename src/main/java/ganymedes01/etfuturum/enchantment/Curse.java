@@ -91,6 +91,7 @@ public class Curse extends Enchantment {
 
 	@Override
 	public String getTranslatedName(int level) {
-		return EnumChatFormatting.RED + EnumChatFormatting.getTextWithoutFormattingCodes(StatCollector.translateToLocal(getName()));
+		//Both classes that could remove the codes only do it on clients
+		return EnumChatFormatting.RED + StatCollector.translateToLocal(getName()).replaceAll("(?i)\u00a7[0-9A-FK-OR]", "");
 	}
 }
