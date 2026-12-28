@@ -57,7 +57,7 @@ public abstract class MixinEntityXPOrb extends Entity {
 	}
 
 	@Dynamic("With Bukkit, plugins can choose another entity")
-	@WrapOperation(method = "onUpdate", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/Entity;getEyeHeight()F"), require = 0)
+	@WrapOperation(method = "onUpdate", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/Entity;getEyeHeight()F"), require = 0, expect = 0)
 	private float etfuturum$flyToMiddleWithBukkit(Entity target, Operation<Float> original) {
 		return target instanceof EntityPlayer ? etfuturum$getMiddle(target) : original.call(target);
 	}
