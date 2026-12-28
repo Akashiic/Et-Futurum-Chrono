@@ -49,7 +49,7 @@ import net.minecraftforge.event.entity.living.LivingDropsEvent;
 import java.util.List;
 import java.util.function.Predicate;
 
-public class EntityFrog extends EntityAnimal implements EntityAILongJump.Jumper {
+public class EntityFrog extends EntityAnimal implements EntityAILongJump.Jumper, IHeadTurnLimit {
 
 	private static final int VARIANT = 16;
 	private static final int POSE = 17;
@@ -82,6 +82,11 @@ public class EntityFrog extends EntityAnimal implements EntityAILongJump.Jumper 
 		tasks.addTask(7, new CroakTask());
 		tasks.addTask(8, new StrollTask());
 		tasks.addTask(9, new EntityAIWatchClosest(this, EntityPlayer.class, 6, 0.045F));
+	}
+
+	@Override
+	public float getMaxHeadTurn() {
+		return 5;
 	}
 
 	@Override

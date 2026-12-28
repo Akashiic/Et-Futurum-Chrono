@@ -38,7 +38,7 @@ import java.util.EnumSet;
 import java.util.List;
 import java.util.Set;
 
-public class EntitySniffer extends EntityAnimal {
+public class EntitySniffer extends EntityAnimal implements IHeadTurnLimit {
 
 	/** Sniffers take twice as long as other animals to grow up. */
 	public static final int BABY_AGE = -48000;
@@ -77,6 +77,11 @@ public class EntitySniffer extends EntityAnimal {
 		tasks.addTask(6, new EntityAIIdleWalk(this, 1, 1, 2, 2, EntityPlayer.class, 6));
 		tasks.addTask(7, new EntityAIWatchClosest(this, EntityPlayer.class, 6));
 		tasks.addTask(8, new EntityAILookIdle(this));
+	}
+
+	@Override
+	public float getMaxHeadTurn() {
+		return 50;
 	}
 
 	@Override

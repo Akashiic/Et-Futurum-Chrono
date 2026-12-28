@@ -44,7 +44,7 @@ import java.util.UUID;
 /**
  * A horse for the game, which gives it the saddle, the inventory screen and the bar for the strength of the jump, but it dashes instead.
  */
-public class EntityCamel extends EntityHorse implements SeatedMount {
+public class EntityCamel extends EntityHorse implements SeatedMount, IHeadTurnLimit {
 
 	private static final int DASHING = 17;
 	/** The world time of the last change between sitting and standing, negative if it sat down. */
@@ -135,6 +135,11 @@ public class EntityCamel extends EntityHorse implements SeatedMount {
 		super.entityInit();
 		dataWatcher.addObject(DASHING, (byte) 0);
 		dataWatcher.addObject(POSE_TICK, 0);
+	}
+
+	@Override
+	public float getMaxHeadTurn() {
+		return MAX_HEAD_YAW;
 	}
 
 	@Override
