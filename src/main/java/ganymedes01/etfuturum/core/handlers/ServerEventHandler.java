@@ -87,6 +87,7 @@ import ganymedes01.etfuturum.entities.villager.VillagerData;
 import ganymedes01.etfuturum.entities.villager.routine.VillagerMind;
 import ganymedes01.etfuturum.entities.ai.EntityAIOfferFlower;
 import ganymedes01.etfuturum.entities.ai.EntityAIOpenCustomDoor;
+import ganymedes01.etfuturum.entities.ai.EntityAITemptWith;
 import ganymedes01.etfuturum.gamerule.DoWeatherCycle;
 import ganymedes01.etfuturum.gamerule.PlayersSleepingPercentage;
 import ganymedes01.etfuturum.gamerule.RandomTickSpeed;
@@ -132,7 +133,6 @@ import net.minecraft.entity.ai.EntityAINearestAttackableTarget;
 import net.minecraft.entity.ai.EntityAIOpenDoor;
 import net.minecraft.entity.ai.EntityAITargetNonTamed;
 import net.minecraft.entity.ai.EntityAITasks.EntityAITaskEntry;
-import net.minecraft.entity.ai.EntityAITempt;
 import net.minecraft.entity.boss.EntityWither;
 
 import net.minecraft.entity.item.EntityBoat;
@@ -258,6 +258,8 @@ import java.util.concurrent.atomic.AtomicBoolean;
 public class ServerEventHandler {
 
 	public static final ServerEventHandler INSTANCE = new ServerEventHandler();
+
+	private static final String DROPPED_HEAD = "etfuturum_droppedHead";
 
 	/** Comes before all slots of the inventory. */
 	private static final int OTHER_HAND = -1;
@@ -1546,8 +1548,8 @@ public class ServerEventHandler {
 
 		Random rand = event.entityLiving.worldObj.rand;
 		if (ModItems.MUTTON_RAW.isEnabled() && ModItems.MUTTON_COOKED.isEnabled()
-				&& event.entityLiving.worldObj.getGameRules().getGameRuleBooleanValue("doMobLoot") && event.entityLiving instanceof EntitySheep) {
-			int amount = rand.nextInt(3) + 1 + rand.nextInt(1 + event.lootingLevel);
+				&& event.entityLiving.worldObj.getGameRules().getGameRuleBooleanValue("doMobLoot") && event.entityLiving instanceof EntitySheep && !event.entityLiving.isChild()) {
+			int amount = rand.nextInt(2) + 1 + rand.nextInt(1 + event.lootingLevel);
 			for (int i = 0; i < amount; i++)
 				if (event.entityLiving.isBurning()) {
 					addDrop(new ItemStack(ModItems.MUTTON_COOKED.get()), event.entityLiving, event.drops);
@@ -1559,8 +1561,11 @@ public class ServerEventHandler {
 		if (ModBlocks.WITHER_ROSE.isEnabled() && event.entity instanceof EntityLivingBase && event.source.getEntity() instanceof EntityWither) {
 			World world = event.entity.worldObj;
 			Entity entity = event.entity;
-			if (world.getGameRules().getGameRuleBooleanValue("mobGriefing") && ModBlocks.WITHER_ROSE.get().canPlaceBlockAt(world, (int) entity.posX, (int) entity.posY, (int) entity.posZ)) {
-				world.setBlock((int) entity.posX, (int) entity.posY, (int) entity.posZ, ModBlocks.WITHER_ROSE.get());
+			int x = MathHelper.floor_double(entity.posX);
+			int y = MathHelper.floor_double(entity.boundingBox.minY);
+			int z = MathHelper.floor_double(entity.posZ);
+			if (world.getGameRules().getGameRuleBooleanValue("mobGriefing") && world.isAirBlock(x, y, z) && ModBlocks.WITHER_ROSE.get().canPlaceBlockAt(world, x, y, z)) {
+				world.setBlock(x, y, z, ModBlocks.WITHER_ROSE.get());
 			} else {
 				addDrop(ModBlocks.WITHER_ROSE.newItemStack(1, 0), event.entityLiving, event.drops);
 			}
@@ -1582,12 +1587,16 @@ public class ServerEventHandler {
 	}
 
 	private void dropHead(EntityLivingBase entity, DamageSource source, int looting, List<EntityItem> drops) {
-		if (isPoweredCreeper(source)) {
+		if (isPoweredCreeper(source) && !source.getEntity().getEntityData().getBoolean(DROPPED_HEAD)) {
 			int meta = getHeadMetadata(entity);
 			if (meta >= 0)
 				addDrop(new ItemStack(Items.skull, 1, meta), entity, drops);
 			else if (ModBlocks.PIGLIN_HEAD.isEnabled() && dropsPiglinHead(entity))
 				addDrop(ModBlocks.PIGLIN_HEAD.newItemStack(), entity, drops);
+			else
+				return;
+			//Only one for each explosion
+			source.getEntity().getEntityData().setBoolean(DROPPED_HEAD, true);
 		}
 	}
 
@@ -1615,10 +1624,10 @@ public class ServerEventHandler {
 	}
 
 	private int getHeadMetadata(EntityLivingBase entity) {
-		if (entity.getClass() == EntityZombie.class)
+		if (entity.getClass() == EntityZombie.class && !((EntityZombie) entity).isVillager())
 			return 2;
-		else if (entity.getClass() == EntitySkeleton.class && ((EntitySkeleton) entity).getSkeletonType() == 0)
-			return 0;
+		else if (entity.getClass() == EntitySkeleton.class)
+			return ((EntitySkeleton) entity).getSkeletonType();
 		else if (entity.getClass() == EntityCreeper.class)
 			return 4;
 
@@ -1742,13 +1751,9 @@ public class ServerEventHandler {
 			golem.tasks.addTask(5, new EntityAIOfferFlower(golem));
 		}
 		if (event.entity instanceof EntityPig pig) {
-			if (ModItems.BEETROOT.isEnabled()) {
-				pig.tasks.addTask(4, new EntityAITempt(pig, 1.2, ModItems.BEETROOT.get(), false));
-			}
+			pig.tasks.addTask(4, new EntityAITemptWith(pig, 1.2D, stack -> isNewFood(pig, stack)));
 		} else if (event.entity instanceof EntityChicken chicken) {
-			if (ModItems.BEETROOT.isEnabled()) {
-				chicken.tasks.addTask(3, new EntityAITempt(chicken, 1.0D, ModItems.BEETROOT_SEEDS.get(), false));
-			}
+			chicken.tasks.addTask(3, new EntityAITemptWith(chicken, 1.0D, stack -> isNewFood(chicken, stack)));
 		} else if (ConfigEntities.enableRabbit && event.entity instanceof EntityWolf wolf) {
 			wolf.targetTasks.addTask(4, new EntityAITargetNonTamed(wolf, EntityRabbit.class, 200, false));
 		} else if (event.entity instanceof EntityVillager villager) {
@@ -1778,12 +1783,8 @@ public class ServerEventHandler {
 		if (target instanceof EntityAnimal && stack != null) {
 			EntityAnimal animal = (EntityAnimal) event.target;
 			if (!animal.isChild()) {
-				if (animal instanceof EntityPig) {
-					if (stack.getItem() == ModItems.BEETROOT.get() && ConfigBlocksItems.enableBeetroot)
-						setAnimalInLove(animal, event.entityPlayer, stack);
-				} else if (animal instanceof EntityChicken)
-					if (stack.getItem() == ModItems.BEETROOT_SEEDS.get() && ConfigBlocksItems.enableBeetroot)
-						setAnimalInLove(animal, event.entityPlayer, stack);
+				if (isNewFood(animal, stack) && animal.getGrowingAge() == 0)
+					setAnimalInLove(animal, event.entityPlayer, stack);
 			} else if (ConfigEntities.enableBabyGrowthBoost && isFoodItem(animal, stack)) {
 				feedBaby(animal, event.entityPlayer, stack);
 			}
@@ -1861,11 +1862,22 @@ public class ServerEventHandler {
 	}
 
 	private boolean isFoodItem(EntityAnimal animal, ItemStack food) {
-		if (animal.isBreedingItem(food))
-			return true;
-		if (animal instanceof EntityPig && food.getItem() == ModItems.BEETROOT.get() && ConfigBlocksItems.enableBeetroot)
-			return true;
-		return animal instanceof EntityChicken && food.getItem() == ModItems.BEETROOT_SEEDS.get() && ConfigBlocksItems.enableBeetroot;
+		return animal.isBreedingItem(food) || isNewFood(animal, food);
+	}
+
+	/**
+	 * What only newer versions feed them.
+	 */
+	private static boolean isNewFood(EntityAnimal animal, ItemStack stack) {
+		if (stack == null) {
+			return false;
+		}
+		Item item = stack.getItem();
+		if (animal instanceof EntityPig) {
+			return item == Items.potato || ModItems.BEETROOT.isEnabled() && item == ModItems.BEETROOT.get();
+		}
+		return animal instanceof EntityChicken && (ModItems.BEETROOT_SEEDS.isEnabled() && item == ModItems.BEETROOT_SEEDS.get()
+				|| ModItems.TORCHFLOWER_SEEDS.isEnabled() && item == ModItems.TORCHFLOWER_SEEDS.get() || ModItems.PITCHER_POD.isEnabled() && item == ModItems.PITCHER_POD.get());
 	}
 
 	private float applyArmorCalculations(EntityLivingBase entity, DamageSource p_70655_1_, float p_70655_2_) {

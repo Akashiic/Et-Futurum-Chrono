@@ -299,7 +299,7 @@ public class EntityAxolotl extends EntityAnimal implements IBucketable {
 
 	@Override
 	public float getEyeHeight() {
-		return height * 0.655F;
+		return isChild() ? 0.09375F : height * 0.655F;
 	}
 
 	@Override

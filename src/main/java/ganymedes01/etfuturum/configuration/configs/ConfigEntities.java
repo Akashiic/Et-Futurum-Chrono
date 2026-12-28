@@ -41,6 +41,10 @@ public class ConfigEntities extends ConfigBase {
 	public static boolean enableModernBats;
 	public static boolean enableModernHorses;
 	public static boolean enableModernBabies;
+	public static boolean enableModernMobSizes;
+	public static boolean enableModernZombies;
+	public static boolean enableModernMeleeAttacks;
+	public static boolean enableModernLocalDifficulty;
 	public static boolean enableModernVillagers;
 	public static boolean enableFoxes;
 	public static boolean enableTurtles;
@@ -209,6 +213,7 @@ public class ConfigEntities extends ConfigBase {
 		endermenKeepBlocks = getBoolean("endermenKeepBlocks", catHostile, true, "Endermen that carry a block don't despawn, and don't count for the limit of monsters. Turn it off if too many of them gather in a world. Needs enableModernEndermen.");
 		enableModernGhasts = getBoolean("enableModernGhasts", catHostile, true, "Ghasts only notice players at about their own height, but follow them until they have lost sight of them, aim exactly and are not as loud. Ghasts of other mods don't change.\nModified Classes: net.minecraft.entity.monster.EntityGhast");
 		enableModernBlazes = getBoolean("enableModernBlazes", catHostile, true, "Blazes notice players from up to 48 blocks away, call others when they are hurt, and wander around. Blazes of other mods don't change.\nModified Classes: net.minecraft.entity.monster.EntityBlaze");
+		enableModernZombies = getBoolean("enableModernZombies", catHostile, true, "Zombies attack iron golems and small turtles, trample turtle eggs, only break doors in hard difficulty, also those of other wood, call help of their own kind and burn in the sun when they are small. Those of other mods don't change.\nModified Classes: net.minecraft.entity.monster.EntityZombie");
 		enableModernMagmaCubes = getBoolean("enableModernMagmaCubes", catHostile, true, "Magma cubes swim in lava, get faster with their size, attack iron golems, and are larger more often on higher difficulties. Those of other mods don't change.\nModified Classes: net.minecraft.entity.monster.EntityMagmaCube");
 		enableSkeletonHorseTraps = getBoolean("enableSkeletonHorseTraps", catHostile, true, "In thunderstorms, lightning rarely leaves a skeleton horse behind. When a player comes close, it turns into four of them with armed skeletons on them. Without their riders the horses are tame. Uses the skeleton horses that this version already has.");
 		enableZombieHorses = getBoolean("enableZombieHorses", catHostile, true, "Some zombies of plains and savannas ride on a zombie horse. Without its rider it can be tamed like a horse, likes red mushrooms and burns in the sun until it is tame. Uses the zombie horses that this version already has.");
@@ -237,6 +242,9 @@ public class ConfigEntities extends ConfigBase {
 		enableModernBats = getBoolean("enableModernBats", catMisc, true, "Bats look and move like in newer versions. Only for their looks.");
 		enableModernHorses = getBoolean("enableModernHorses", catMisc, true, "Horses, donkeys, mules and undead horses look and move like in newer versions. Only for their looks.");
 		enableModernBabies = getBoolean("enableModernBabies", catMisc, true, "Small sheep, mooshrooms, ocelots, bees, villagers, zombies, husks and zombie villagers have their own models like in newer versions. Only for their looks.");
+		enableModernMobSizes = getBoolean("enableModernMobSizes", catMisc, true, "Zombies, skeletons, creepers, villagers, cows, golems, slimes and other mobs of this version have the size and eye height that they have in newer versions. For example, a cow is a bit taller and an iron golem fits under a ceiling of 3 blocks more easily. Those of other mods don't change.");
+		enableModernMeleeAttacks = getBoolean("enableModernMeleeAttacks", catMisc, true, "Monsters, wolves and golems that fight with their body hit once per second and need to see their target. Before, they hit again as soon as the target could be hurt, twice per second. Mobs of other mods don't change.\nModified Classes: net.minecraft.entity.ai.EntityAIAttackOnCollide");
+		enableModernLocalDifficulty = getBoolean("enableModernLocalDifficulty", catMisc, true, "The chance of monsters to have armor, enchantments and other abilities depends on the difficulty, the age of the world, the time that players spent in the area and the moon in the same way as in newer versions. There are none in easy difficulty.\nModified Classes: net.minecraft.world.World");
 		enableModernVillagers = getBoolean("enableModernVillagers", catMisc, true, "Villagers and zombie villagers look like in newer versions, with clothes for their biome and profession. Those with a profession of another mod keep their look. Only for their looks.");
 		enableSquidInk = getBoolean("enableSquidInk", catMisc, true, "Squids squirt a cloud of black ink when they are attacked.\nModified Classes: net.minecraft.entity.passive.EntitySquid");
 
