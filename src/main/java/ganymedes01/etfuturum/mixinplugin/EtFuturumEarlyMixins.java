@@ -311,6 +311,11 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("furnaces.MixinBlockFurnace");
 		}
 
+		if (ConfigFunctions.enableModernChests) {
+			mixins.add("chests.MixinBlockChest");
+			mixins.add("chests.MixinBlockEnderChest");
+		}
+
 		if (ConfigFunctions.enableModernHoppers) {
 			mixins.add("hoppers.MixinTileEntityHopper");
 			mixins.add("hoppers.MixinEntityMinecartHopper");
@@ -380,6 +385,7 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("redstone.MixinBlockDoor");
 			mixins.add("redstone.MixinBlockRedstoneComparator");
 			mixins.add("redstone.MixinBlockRedstoneWire");
+			mixins.add("redstone.MixinBlockRedstoneTorch");
 			mixins.add("redstone.MixinWorld");
 			if (side == MixinEnvironment.Side.CLIENT) {
 				mixins.add("redstone.client.MixinRenderBlocks");

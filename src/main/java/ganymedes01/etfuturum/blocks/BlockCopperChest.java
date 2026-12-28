@@ -6,6 +6,7 @@ import ganymedes01.etfuturum.EtFuturum;
 import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.client.sound.ModSounds;
 import ganymedes01.etfuturum.core.utils.HorizontalFacing;
+import ganymedes01.etfuturum.core.utils.ChestRules;
 import ganymedes01.etfuturum.core.utils.Utils;
 import ganymedes01.etfuturum.tileentities.TileEntityCopperChest;
 import net.minecraft.block.material.Material;
@@ -13,13 +14,11 @@ import net.minecraft.block.Block;
 import net.minecraft.block.BlockChest;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.entity.EntityLivingBase;
-import net.minecraft.entity.passive.EntityOcelot;
 import net.minecraft.inventory.IInventory;
 import net.minecraft.inventory.InventoryLargeChest;
 import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.tileentity.TileEntityChest;
-import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
@@ -198,7 +197,14 @@ public class BlockCopperChest extends BlockChest implements IDegradableStages {
 
 	@Override
 	public IInventory func_149951_m/*getInventory*/(World world, int x, int y, int z) {
-		if (!(world.getTileEntity(x, y, z) instanceof TileEntityChest chest) || isBlocked(world, x, y, z)) {
+		return getInventory(world, x, y, z, false);
+	}
+
+	/**
+	 * @param closed If it doesn't matter that a block or a cat keeps the chest closed
+	 */
+	public IInventory getInventory(World world, int x, int y, int z, boolean closed) {
+		if (!(world.getTileEntity(x, y, z) instanceof TileEntityChest chest) || !closed && ChestRules.isBlocked(world, x, y, z)) {
 			return null;
 		}
 		ForgeDirection connection = getConnection(world, x, y, z);
@@ -207,23 +213,11 @@ public class BlockCopperChest extends BlockChest implements IDegradableStages {
 		if (connection == ForgeDirection.UNKNOWN || !(world.getTileEntity(otherX, y, otherZ) instanceof TileEntityChest other)) {
 			return chest;
 		}
-		if (isBlocked(world, otherX, y, otherZ)) {
+		if (!closed && ChestRules.isBlocked(world, otherX, y, otherZ)) {
 			return null;
 		}
 		boolean otherFirst = connection.offsetX + connection.offsetZ < 0;
 		return new InventoryLargeChest("container.chestDouble", otherFirst ? other : chest, otherFirst ? chest : other);
-	}
-
-	private static boolean isBlocked(World world, int x, int y, int z) {
-		if (world.isSideSolid(x, y + 1, z, ForgeDirection.DOWN)) {
-			return true;
-		}
-		for (EntityOcelot ocelot : world.getEntitiesWithinAABB(EntityOcelot.class, AxisAlignedBB.getBoundingBox(x, y + 1, z, x + 1, y + 2, z + 1))) {
-			if (ocelot.isSitting()) {
-				return true;
-			}
-		}
-		return false;
 	}
 
 	@Override
