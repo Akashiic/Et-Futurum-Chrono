@@ -3,8 +3,10 @@ package ganymedes01.etfuturum.entities;
 import ganymedes01.etfuturum.ModItems;
 import ganymedes01.etfuturum.client.JukeboxMusic;
 import ganymedes01.etfuturum.core.handlers.ParrotShoulderHandler;
+import ganymedes01.etfuturum.entities.ai.AirMovement;
 import ganymedes01.etfuturum.entities.ai.AquaticMovement;
 import ganymedes01.etfuturum.entities.ai.AquaticPathNavigator;
+import ganymedes01.etfuturum.entities.ai.EntityAIFlyAround;
 import ganymedes01.etfuturum.entities.ai.FlyMoveHelper;
 import ganymedes01.etfuturum.entities.ai.SlowMotion;
 import ganymedes01.etfuturum.entities.attributes.EtFuturumEntityAttributes;
@@ -22,6 +24,7 @@ import net.minecraft.entity.ai.EntityAIBase;
 import net.minecraft.entity.ai.EntityAIPanic;
 import net.minecraft.entity.ai.EntityAISwimming;
 import net.minecraft.entity.ai.EntityAIWatchClosest;
+import net.minecraft.entity.ai.RandomPositionGenerator;
 import net.minecraft.entity.boss.EntityDragon;
 import net.minecraft.entity.boss.EntityWither;
 import net.minecraft.entity.monster.EntityBlaze;
@@ -70,8 +73,6 @@ public class EntityParrot extends EntityTameable implements INoGravityEntity {
 	private static final int TAME_CHANCE = 10;
 	private static final int COOKIE_POISON_TICKS = 900;
 
-	private static final float ACCELERATION = 0.02F;
-	private static final double AIR_DRAG = 0.91D;
 	private static final double FALL_DRAG = 0.6D;
 
 	private static final double IMITATION_RANGE = 20;
@@ -288,18 +289,7 @@ public class EntityParrot extends EntityTameable implements INoGravityEntity {
 			//The server says where it is
 			motionX = motionY = motionZ = 0;
 		} else {
-			double drag = AIR_DRAG;
-			float acceleration = ACCELERATION;
-			if (onGround) {
-				drag *= worldObj.getBlock(MathHelper.floor_double(posX), MathHelper.floor_double(boundingBox.minY) - 1, MathHelper.floor_double(posZ)).slipperiness;
-				acceleration = getAIMoveSpeed() * (float) (0.16277136D / (drag * drag * drag));
-			}
-			moveFlying(strafe, forward, acceleration);
-			motionY += moveVertical * acceleration;
-			moveEntity(motionX, motionY, motionZ);
-			motionX *= drag;
-			motionY *= AIR_DRAG;
-			motionZ *= drag;
+			AirMovement.fly(this, strafe, moveVertical, forward);
 			slowMotion.remember(this);
 		}
 		AquaticMovement.updateLimbs(this, 4);
@@ -635,32 +625,29 @@ public class EntityParrot extends EntityTameable implements INoGravityEntity {
 	/**
 	 * Flies around, mostly to trees.
 	 */
-	private class WanderTask extends EntityAIBase {
+	private class WanderTask extends EntityAIFlyAround {
 
-		private static final int CHANCE = 40;
 		private static final int TREE_RANGE = 3;
 		private static final int TREE_HEIGHT = 6;
-		private static final int RANGE = 8;
-		private static final int HEIGHT = 7;
-		private static final int MAX_HOVER_HEIGHT = 3;
-
-		private Vec3 target;
+		private static final float NO_TREE_CHANCE = 0.001F;
+		private static final int SHORE_RANGE = 15;
 
 		private WanderTask() {
-			setMutexBits(1);
+			super(EntityParrot.this);
 		}
 
 		@Override
 		public boolean shouldExecute() {
-			if (isSitting() || isRiding() || rand.nextInt(CHANCE) != 0) {
-				return false;
+			return !isSitting() && !isRiding() && super.shouldExecute();
+		}
+
+		@Override
+		protected Vec3 findTarget() {
+			Vec3 position = isInWater() ? RandomPositionGenerator.findRandomTarget(mob, SHORE_RANGE, SHORE_RANGE) : null;
+			if (rand.nextFloat() >= NO_TREE_CHANCE) {
+				position = findTree();
 			}
-			target = findTree();
-			if (target == null) {
-				Vec3 look = getLookVec();
-				target = AquaticMovement.findTarget(EntityParrot.this, RANGE, HEIGHT, Vec3.createVectorHelper(posX + look.xCoord, posY, posZ + look.zCoord), Math.PI / 2, this::isAboveGround);
-			}
-			return target != null;
+			return position != null ? position : super.findTarget();
 		}
 
 		/** Always the first one, in the same order as in newer versions, so they gather on the same trees. */
@@ -680,18 +667,9 @@ public class EntityParrot extends EntityTameable implements INoGravityEntity {
 			return null;
 		}
 
-		private boolean isAboveGround(Vec3 position) {
-			return AquaticMovement.isAboveGround(worldObj, position, MAX_HOVER_HEIGHT);
-		}
-
-		@Override
-		public void startExecuting() {
-			getNavigator().tryMoveToXYZ(target.xCoord, target.yCoord, target.zCoord, 1);
-		}
-
 		@Override
 		public boolean continueExecuting() {
-			return !getNavigator().noPath() && !isSitting();
+			return !isSitting() && super.continueExecuting();
 		}
 	}
 

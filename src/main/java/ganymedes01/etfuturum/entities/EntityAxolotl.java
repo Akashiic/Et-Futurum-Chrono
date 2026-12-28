@@ -70,7 +70,6 @@ public class EntityAxolotl extends EntityAnimal implements IBucketable {
 	private static final double CHASE_SPEED = 0.6D;
 	private static final double BREED_SPEED = 0.2D;
 	private static final double LAND_SPEED = 0.15D;
-	private static final double CRAWLING_STUCK_DISTANCE = 0.15D;
 
 	public final AnimationTimer swimAnimation = new AnimationTimer();
 	public final AnimationTimer walkAnimation = new AnimationTimer();
@@ -96,12 +95,7 @@ public class EntityAxolotl extends EntityAnimal implements IBucketable {
 		stepHeight = 1;
 		moveHelper = swimming = new AxolotlMoveHelper();
 		lookHelper = new SwimmingLookHelper(this, 20);
-		navigator = new AquaticPathNavigator(this, world, AquaticPathNavigator.Movement.WALK) {
-			@Override
-			protected double getStuckDistance() {
-				return isInWater() ? super.getStuckDistance() : CRAWLING_STUCK_DISTANCE;
-			}
-		};
+		navigator = new AquaticPathNavigator(this, world, AquaticPathNavigator.Movement.WALK);
 		tasks.addTask(0, new PlayDeadTask());
 		tasks.addTask(1, new EntityAIBreed(this, BREED_SPEED, mate -> spawnChild((EntityAxolotl) mate)));
 		tasks.addTask(2, new FightTask());

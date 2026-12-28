@@ -4,10 +4,19 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import ganymedes01.etfuturum.entities.EntityArmourStand;
 import ganymedes01.etfuturum.entities.EntityWindCharge;
+import ganymedes01.etfuturum.entities.INoGravityEntity;
+import ganymedes01.etfuturum.entities.ai.AirMovement;
+import ganymedes01.etfuturum.entities.ai.AquaticPathNavigator;
+import ganymedes01.etfuturum.entities.ai.EntityAIFlyAround;
+import ganymedes01.etfuturum.entities.ai.FlyMoveHelper;
+import ganymedes01.etfuturum.entities.attributes.EtFuturumEntityAttributes;
 import net.minecraft.command.IEntitySelector;
 import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.ai.EntityAIBase;
 import net.minecraft.entity.ai.EntityAINearestAttackableTarget;
+import net.minecraft.entity.ai.EntityAISwimming;
 import net.minecraft.entity.ai.EntityAITasks;
+import net.minecraft.entity.ai.EntityAIWander;
 import net.minecraft.entity.boss.EntityWither;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.monster.EntityMob;
@@ -30,10 +39,17 @@ import java.util.List;
  * Its middle head also attacks players that didn't hit it, and all of them ignore armor stands.
  */
 @Mixin(EntityWither.class)
-public abstract class MixinEntityWither extends EntityMob {
+public abstract class MixinEntityWither extends EntityMob implements INoGravityEntity {
 
 	@Unique
 	private static final int STAR_AGE = -6000;
+	@Unique
+	private static final double FLYING_SPEED = 0.6000000238418579D;
+
+	@Unique
+	private boolean etfuturum$noGravity;
+	@Unique
+	private float etfuturum$moveVertical;
 
 	@Shadow
 	@Final
@@ -57,7 +73,7 @@ public abstract class MixinEntityWither extends EntityMob {
 	}
 
 	@Inject(method = "<init>", at = @At("RETURN"))
-	private void targetPlayers(World world, CallbackInfo ci) {
+	private void useModernTasks(World world, CallbackInfo ci) {
 		if (!etfuturum$isModern()) {
 			return;
 		}
@@ -67,6 +83,47 @@ public abstract class MixinEntityWither extends EntityMob {
 			}
 		}
 		targetTasks.addTask(2, new EntityAINearestAttackableTarget(this, EntityLivingBase.class, 0, false, false, etfuturum$getTargets()));
+		for (Object entry : tasks.taskEntries.toArray()) {
+			EntityAIBase task = ((EntityAITasks.EntityAITaskEntry) entry).action;
+			if (task instanceof EntityAISwimming || task instanceof EntityAIWander) {
+				tasks.removeTask(task);
+			}
+		}
+		tasks.addTask(5, new EntityAIFlyAround(this));
+		moveHelper = new FlyMoveHelper(this, 10, false);
+		navigator = new AquaticPathNavigator(this, world, AquaticPathNavigator.Movement.FLY);
+	}
+
+	@Inject(method = "applyEntityAttributes", at = @At("TAIL"))
+	private void addFlyingSpeed(CallbackInfo ci) {
+		if (etfuturum$isModern()) {
+			getAttributeMap().registerAttribute(EtFuturumEntityAttributes.flyingSpeed).setBaseValue(FLYING_SPEED);
+		}
+	}
+
+	@Override
+	public void setMoveVertical(float vertical) {
+		etfuturum$moveVertical = vertical;
+	}
+
+	@Override
+	public void setNoGravity(boolean value) {
+		etfuturum$noGravity = value;
+	}
+
+	@Override
+	public boolean hasNoGravity() {
+		return etfuturum$noGravity;
+	}
+
+	/** It flies to where it wants to be, and only falls while it does nothing. */
+	@Override
+	public void moveEntityWithHeading(float strafe, float forward) {
+		if (!etfuturum$isModern() || worldObj.isRemote || !etfuturum$noGravity || isInWater() || handleLavaMovement()) {
+			super.moveEntityWithHeading(strafe, forward);
+		} else {
+			AirMovement.fly(this, strafe, etfuturum$moveVertical, forward);
+		}
 	}
 
 	@WrapOperation(method = "updateAITasks", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/World;selectEntitiesWithinAABB(Ljava/lang/Class;Lnet/minecraft/util/AxisAlignedBB;Lnet/minecraft/command/IEntitySelector;)Ljava/util/List;"))

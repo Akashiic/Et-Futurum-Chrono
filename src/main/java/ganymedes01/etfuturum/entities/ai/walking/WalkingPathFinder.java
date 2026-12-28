@@ -23,6 +23,8 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * Finds the ways of mobs that walk like newer versions do: around fire, cactus and other things that hurt if that isn't too far, never into them if they can't stand it,
@@ -51,6 +53,7 @@ public final class WalkingPathFinder {
 	private static final int DOORS_AND_FENCES = GroundType.FENCE.getFlag() | GroundType.DOOR_WOOD_CLOSED.getFlag() | GroundType.DOOR_IRON_CLOSED.getFlag();
 
 	/** Everything happens on the thread of the server, so that one is enough. */
+	private static final Map<Block, Double> CUBE_TOPS = new ConcurrentHashMap<>();
 	private static final WalkingPathFinder INSTANCE = new WalkingPathFinder();
 
 	private final PositionTable blockTypes = new PositionTable(1 << 16);
@@ -475,8 +478,13 @@ public final class WalkingPathFinder {
 		if (block.getMaterial() == Material.air || block.getMaterial().isLiquid()) {
 			return 0;
 		} else if (block.isNormalCube()) {
-			return 1;
+			// Soul sand and mud are lower than their look
+			return CUBE_TOPS.computeIfAbsent(block, cube -> findTop(world, cube, x, y, z, collisions));
 		}
+		return findTop(world, block, x, y, z, collisions);
+	}
+
+	private static double findTop(World world, Block block, int x, int y, int z, List<AxisAlignedBB> collisions) {
 		collisions.clear();
 		block.addCollisionBoxesToList(world, x, y, z, AxisAlignedBB.getBoundingBox(x, y, z, x + 1, y + 2, z + 1), collisions, null);
 		double top = 0;
