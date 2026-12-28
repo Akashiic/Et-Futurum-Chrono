@@ -4586,3 +4586,13 @@ options.vignette=Show Vignette
 options.vignette.tooltip=This is a subtle texture over the game screen used for reducing brightness toward the edges of the screen and warning about the world border.
 options.weatherRadius=Weather Effect Radius
 options.weatherRadius.tooltip=Radius of the area where rain and snow effects are visible. Very low performance impact.
+
+options.modelPart.hat=Hat
+options.modelPart.jacket=Jacket
+options.modelPart.left_pants_leg=Left Pant Leg
+options.modelPart.left_sleeve=Left Sleeve
+options.modelPart.right_pants_leg=Right Pant Leg
+options.modelPart.right_sleeve=Right Sleeve
+options.mainHand=Main Hand
+options.mainHand.left=Left
+options.mainHand.right=Right

@@ -3535,3 +3535,13 @@ options.vignette=Vignette tonen
 options.vignette.tooltip=Dit is een onopvallende textuur aan de randen van het scherm die de helderheid daar vermindert en waarschuwt bij de wereldgrens.
 options.weatherRadius=Weereffectradius
 options.weatherRadius.tooltip=Radius waarbinnen regen- en sneeuweffecten zichtbaar zijn. Zeer kleine invloed op prestaties.
+
+options.modelPart.hat=Hoed
+options.modelPart.jacket=Jas
+options.modelPart.left_pants_leg=Linkerbroekspijp
+options.modelPart.left_sleeve=Linkermouw
+options.modelPart.right_pants_leg=Rechterbroekspijp
+options.modelPart.right_sleeve=Rechtermouw
+options.mainHand=Hoofdhand
+options.mainHand.left=links
+options.mainHand.right=rechts

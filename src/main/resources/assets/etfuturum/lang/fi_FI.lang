@@ -3597,3 +3597,13 @@ options.vignette=Näytä vinjetti
 options.vignette.tooltip=Tämä on pelinäytön päälle lisätty hienovarainen tekstuuri, jonka avulla näytön reunoilla kirkkautta vähennetään sekä varoitetaan pelimaailman rajoista.
 options.weatherRadius=Säävaikutusten säde
 options.weatherRadius.tooltip=Alueen säde, jolla sade- ja lumivaikutukset ovat näkyvissä. Erittäin vähäinen vaikutus suorituskykyyn.
+
+options.modelPart.hat=Hattu
+options.modelPart.jacket=Takki
+options.modelPart.left_pants_leg=Vasen lahje
+options.modelPart.left_sleeve=Vasen hiha
+options.modelPart.right_pants_leg=Oikea lahje
+options.modelPart.right_sleeve=Oikea hiha
+options.mainHand=Kätisyys
+options.mainHand.left=Vasen
+options.mainHand.right=Oikea

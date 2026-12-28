@@ -353,3 +353,6 @@ stat.mobKills=Mob Kills
 stat.animalsBred=Animals Bred
 stat.playerKills=Player Kills
 stat.fishCaught=Fish Caught
+
+options.invertMouse=Invert Mouse Y
+options.showCape=Cape

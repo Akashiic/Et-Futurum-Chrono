@@ -996,7 +996,6 @@ options.language=Idioma...
 options.sounds=Música e sons...
 options.sounds.title=Opções de música e sons
 options.videoTitle=Ajustes gráficos
-options.invertMouse=Inverter mouse
 options.fov=Campo visual
 options.fov.min=Padrão
 options.gamma=Brilho
@@ -1136,3 +1135,6 @@ soundCategory.neutral=Criaturas inofensivas
 stat.leaveGame=Jogos abandonados
 stat.playOneMinute=Tempo de jogo
 stat.diveOneCm=Distância debaixo d'água
+
+options.invertMouse=Inverter eixo Y do mouse
+options.showCape=Capa

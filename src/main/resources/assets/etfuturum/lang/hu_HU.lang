@@ -3531,3 +3531,13 @@ options.vignette=Vignetta megjelenítése
 options.vignette.tooltip=Ez a halvány textúra kissé elsötétíti a játéknézet széleit, valamint figyelmeztet, ha a játékos megközelíti a világhatárt.
 options.weatherRadius=Csapadékeffektus sugara
 options.weatherRadius.tooltip=Az eső és a hóesés láthatóságának maximális távolsága. Nagyon kis hatással van a teljesítményre.
+
+options.modelPart.hat=Kalap
+options.modelPart.jacket=Kabát
+options.modelPart.left_pants_leg=Bal nadrágszár
+options.modelPart.left_sleeve=Bal ingujj
+options.modelPart.right_pants_leg=Jobb nadrágszár
+options.modelPart.right_sleeve=Jobb ingujj
+options.mainHand=Domináns kéz
+options.mainHand.left=Bal
+options.mainHand.right=Jobb

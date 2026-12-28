@@ -76,6 +76,7 @@ public class NewRenderPlayer extends RenderPlayer {
 	@Override
 	public void renderFirstPersonArm(EntityPlayer player) {
 		setModel(player);
+		ClientSkinOptions.hideLayers(modelBipedMain, player);
 		Minecraft.getMinecraft().getTextureManager().bindTexture(getEntityTexture(player));
 
 		if (HandMirror.isMirrored() && modelBipedMain instanceof ModelPlayer) {

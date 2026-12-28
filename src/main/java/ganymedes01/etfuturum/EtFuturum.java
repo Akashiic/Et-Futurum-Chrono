@@ -118,6 +118,8 @@ import ganymedes01.etfuturum.network.RecipeBookSettingsHandler;
 import ganymedes01.etfuturum.network.RecipeBookSettingsMessage;
 import ganymedes01.etfuturum.network.RecipeBookSyncHandler;
 import ganymedes01.etfuturum.network.RecipeBookSyncMessage;
+import ganymedes01.etfuturum.network.SkinOptionsHandler;
+import ganymedes01.etfuturum.network.SkinOptionsMessage;
 import ganymedes01.etfuturum.network.StopSoundHandler;
 import ganymedes01.etfuturum.network.StopSoundMessage;
 import ganymedes01.etfuturum.network.AnimalVariantHandler;
@@ -497,6 +499,7 @@ public class EtFuturum {
 		networkWrapper.registerMessage(OffhandRulesHandler.class, OffhandRulesMessage.class, 56, Side.CLIENT);
 		networkWrapper.registerMessage(DeathCauseHandler.class, DeathCauseMessage.class, 66, Side.CLIENT);
 		networkWrapper.registerMessage(HealthScoresHandler.class, HealthScoresMessage.class, 67, Side.CLIENT);
+		networkWrapper.registerMessage(SkinOptionsHandler.class, SkinOptionsMessage.class, 68, Side.SERVER);
 		networkWrapper.registerMessage(StuckStingersHandler.class, StuckStingersMessage.class, 65, Side.CLIENT);
 		networkWrapper.registerMessage(SpearHitHandler.class, SpearHitMessage.class, 42, Side.CLIENT);
 

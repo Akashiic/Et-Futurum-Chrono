@@ -995,7 +995,6 @@ options.sounds=Musik och ljud...
 options.sounds.title=Musik- och ljudalternativ
 options.languageWarning=Översättningarna är möjligtvis inte 100 %% korrekta.
 options.videoTitle=Grafikinställningar
-options.invertMouse=Invertera musriktning
 options.fov=Synfält
 options.fov.min=Normalt
 options.gamma=Ljusstyrka
@@ -1135,3 +1134,6 @@ soundCategory.neutral=Fredliga varelser
 stat.leaveGame=Avslutade speltillfällen
 stat.playOneMinute=Tid spelad
 stat.diveOneCm=Vandrad distans under vatten
+
+options.invertMouse=Invertera musen lodrätt
+options.showCape=Mantel

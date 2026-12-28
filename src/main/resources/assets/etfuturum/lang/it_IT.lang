@@ -3617,3 +3617,13 @@ options.vignette=Mostra la vignettatura
 options.vignette.tooltip=Una grafica tenue sullo schermo di gioco utilizzata per ridurre la luminosità verso i bordi dello schermo ed evidenziare i confini del mondo.
 options.weatherRadius=Raggio del meteo
 options.weatherRadius.tooltip=Raggio entro il quale gli effetti di pioggia e neve sono visibili. Influisce trascurabilmente sulle prestazioni.
+
+options.modelPart.hat=Cappello
+options.modelPart.jacket=Giacca
+options.modelPart.left_pants_leg=Gamba sinistra
+options.modelPart.left_sleeve=Manica sinistra
+options.modelPart.right_pants_leg=Gamba destra
+options.modelPart.right_sleeve=Manica destra
+options.mainHand=Mano principale
+options.mainHand.left=Sinistra
+options.mainHand.right=Destra
