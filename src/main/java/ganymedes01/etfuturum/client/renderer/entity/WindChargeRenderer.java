@@ -38,10 +38,13 @@ public class WindChargeRenderer extends Render {
 		OpenGLHelper.blendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
 		OpenGLHelper.disableCull();
 		OpenGLHelper.disableLighting();
+		//The parts would hide each other, because they are not drawn from back to front
+		GL11.glDepthMask(false);
 		OpenGLHelper.colour(1, 1, 1);
 	}
 
 	public static void endWind() {
+		GL11.glDepthMask(true);
 		OpenGLHelper.enableLighting();
 		OpenGLHelper.enableCull();
 		OpenGLHelper.disableBlend();

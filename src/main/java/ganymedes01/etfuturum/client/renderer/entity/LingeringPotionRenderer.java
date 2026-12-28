@@ -63,7 +63,7 @@ public class LingeringPotionRenderer extends RenderSnowball {
 		OpenGLHelper.rotate(180.0F - renderManager.playerViewY, 0.0F, 1.0F, 0.0F);
 		OpenGLHelper.rotate(-renderManager.playerViewX, 1.0F, 0.0F, 0.0F);
 		tessellator.startDrawingQuads();
-		tessellator.setNormal(0.0F, 1.0F, 0.0F);
+		tessellator.setNormal(0.0F, 0.0F, 1.0F);
 		tessellator.addVertexWithUV(-0.5F, -0.25F, 0.0D, minU, maxV);
 		tessellator.addVertexWithUV(0.5F, -0.25F, 0.0D, maxU, maxV);
 		tessellator.addVertexWithUV(0.5F, 0.75F, 0.0D, maxU, minV);

@@ -10,6 +10,7 @@ import net.minecraft.block.BlockRailBase;
 import net.minecraft.block.BlockRedstoneComparator;
 import net.minecraft.block.BlockRedstoneRepeater;
 import net.minecraft.client.renderer.RenderBlocks;
+import net.minecraft.init.Blocks;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -36,6 +37,13 @@ public class MixinRenderBlocks {
 	private void etfuturum$renderPane(Block block, int x, int y, int z, CallbackInfoReturnable<Boolean> cir) {
 		if (!ModsList.MC_PATCHER_FORGE.isLoaded() && ModernModelRenderer.renderPane((RenderBlocks) (Object) this, block, x, y, z)) {
 			cir.setReturnValue(true);
+		}
+	}
+
+	@Inject(method = "renderStandardBlock", at = @At("RETURN"))
+	private void renderInsideOfSpawner(Block block, int x, int y, int z, CallbackInfoReturnable<Boolean> cir) {
+		if (block == Blocks.mob_spawner) {
+			ModernModelRenderer.renderSpawnerInside((RenderBlocks) (Object) this, block, x, y, z);
 		}
 	}
 

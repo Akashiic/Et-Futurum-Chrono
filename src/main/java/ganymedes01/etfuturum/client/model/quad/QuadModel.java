@@ -149,6 +149,13 @@ public class QuadModel {
 	}
 
 	/**
+	 * Lights everything that is in the model so far like an entity, for blocks that newer versions render that way.
+	 */
+	public QuadModel entityShaded() {
+		return replaceAll(quad -> quad.entityShaded = true);
+	}
+
+	/**
 	 * Renders everything that is in the model so far with the color of the block.
 	 */
 	public QuadModel tinted() {
@@ -272,7 +279,9 @@ public class QuadModel {
 		private final int icon;
 		private final float[] normal = new float[3];
 		private float shade;
+		private float entityShade;
 		private boolean unshaded;
+		private boolean entityShaded;
 		private boolean tinted;
 		private boolean emissive;
 
@@ -286,6 +295,7 @@ public class QuadModel {
 		private Quad copy() {
 			Quad quad = new Quad(positions.clone(), uvs, icon);
 			quad.unshaded = unshaded;
+			quad.entityShaded = entityShaded;
 			quad.tinted = tinted;
 			quad.emissive = emissive;
 			return quad;
@@ -316,6 +326,14 @@ public class QuadModel {
 			} else {
 				shade = z > x - SAME_ANGLE ? 0.8F : 0.6F;
 			}
+			entityShade = Math.min(1, 0.4F + 0.6F * (getEntityLight(1) + getEntityLight(-1)));
+		}
+
+		/**
+		 * The light that comes from one of the two sources, which are above and on opposite sides.
+		 */
+		private float getEntityLight(int side) {
+			return Math.max(0, (0.2F * side * normal[0] + normal[1] - 0.7F * side * normal[2]) / 1.2369F);
 		}
 
 		public double getX(int vertex) {
@@ -355,7 +373,7 @@ public class QuadModel {
 		}
 
 		public float getShade() {
-			return unshaded ? 1 : shade;
+			return unshaded ? 1 : entityShaded ? entityShade : shade;
 		}
 
 		public boolean isTinted() {
