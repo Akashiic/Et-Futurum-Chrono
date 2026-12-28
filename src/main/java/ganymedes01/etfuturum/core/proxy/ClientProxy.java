@@ -7,6 +7,7 @@ import ganymedes01.etfuturum.client.offhand.OffhandGui;
 import ganymedes01.etfuturum.client.offhand.OffhandHud;
 import ganymedes01.etfuturum.client.offhand.OffhandKey;
 import ganymedes01.etfuturum.client.offhand.OffhandRefill;
+import ganymedes01.etfuturum.client.renderer.entity.BeeStingerRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.ModernHorseRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.ModernPaintingRenderer;
 import ganymedes01.etfuturum.client.renderer.entity.ModernSheepRenderer;
@@ -398,6 +399,9 @@ public class ClientProxy extends CommonProxy {
 		}
 		if (ModBlocks.POWDER_SNOW.isEnabled()) {
 			MinecraftForge.EVENT_BUS.register(new PowderSnowParticles());
+		}
+		if (ConfigEntities.enableBees) {
+			MinecraftForge.EVENT_BUS.register(new BeeStingerRenderer());
 		}
 		if (ConfigEntities.enableParrots) {
 			MinecraftForge.EVENT_BUS.register(new ShoulderParrotRenderer());

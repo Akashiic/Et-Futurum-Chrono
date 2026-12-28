@@ -168,6 +168,8 @@ public class ConfigFunctions extends ConfigBase {
 	public static boolean enableNewF3Behavior;
 	public static boolean enableNewTextures;
 	public static boolean enableNewTexturesInMods;
+	public static boolean enableModernDyeColors;
+	public static boolean enableModernUndeadArms;
 	public static boolean enableModernGuis;
 	public static boolean enableModernCreativeTabs;
 	public static boolean enableSavedHotbars;
@@ -315,6 +317,8 @@ public class ConfigFunctions extends ConfigBase {
 		enableModernGuis = getBoolean("enableModernGuis", catClient, true, "The screens look and work like in newer versions: the inventory, the menus, the buttons and the title screen. Their textures are downloaded from Mojang the first time the game is opened, with the ones of enableNewTextures (and 3 MB more for the title screen).");
 		enableModernCreativeTabs = getBoolean("enableModernCreativeTabs", catClient, true, "The creative inventory has the tabs of newer versions, with the items in their places and in their order. The tabs of other mods stay, and what they have in the old tabs goes to the new tab that is most like it. Needs enableModernGuis.");
 		enableSavedHotbars = getBoolean("enableSavedHotbars", catClient, true, "In creative mode, holding C with the key of a hotbar slot saves the hotbar, and X brings it back. The creative inventory has a tab with the saved hotbars, which needs enableModernCreativeTabs. They are kept in hotbar.nbt, in the folder of the game.");
+		enableModernDyeColors = getBoolean("enableModernDyeColors", catSettings, true, "Sheep, collars, banners, shields, beacon beams and leather armor have the dye colors of newer versions. Use the same setting on the server and the client.");
+		enableModernUndeadArms = getBoolean("enableModernUndeadArms", catSettings, true, "Skeletons let their arms hang until they see a target, and zombies lift theirs before they hit. The server tells the clients when, so both need it.");
 		enableRecipeBook = getBoolean("enableRecipeBook", catSettings, true, "The inventory, the crafting table and the furnaces have the recipe book of newer versions, which shows the known recipes and puts their ingredients in place. A recipe is known after having one of its ingredients. Both the server and the client need it, and the client needs enableModernGuis too. Recipes that other mods make in their own way are not in the book.");
 		recipeBookShowsEverything = getBoolean("recipeBookShowsEverything", catSettings, false, "Every recipe is in the recipe book from the start. The server decides it.");
 		enableLangReplacements = getBoolean("enableLangReplacements", catClient, true, "Replaces some lang keys with a more modern version, such as calling some old wood items \"oak\", calling beds \"Red Bed\", and so on. Full list of replaced keys can be seen in the mod jar at resources/resourcepacks/vanilla_overrides/assets/minecraft/lang");

@@ -19,19 +19,18 @@ public class ModelRaft extends ModelNewBoat {
 				.setRotationPoint(1.5708F, 0.0F, 0.0F);
 		boatSides[0].rotateAngleX = ((float) Math.PI / 2F);
 		boatSides[0].offsetX = -0.09375F;
-		boatSides[0].offsetY = -0.125F;
+		boatSides[0].offsetY = -0.13125F;
 		boatSides[0].offsetZ = 0.09375F;
 		boatSides[1].rotateAngleX = ((float) Math.PI / 2F);
 		boatSides[1].offsetX = -0.09375F;
-		boatSides[1].offsetY = -0.125F;
+		boatSides[1].offsetY = -0.13125F;
 		boatSides[1].offsetZ = 0.09375F;
 		this.paddles[0] = this.makePaddle(true);
 		this.paddles[0].setRotationPoint(3.0F, -4.0F, 9.0F);
 		this.paddles[1] = this.makePaddle(false);
-		this.paddles[1].setRotationPoint(3.0F, -4.0F, 9.0F);
+		this.paddles[1].setRotationPoint(3.0F, -4.0F, -9.0F);
 		this.paddles[1].rotateAngleY = (float) Math.PI;
 		this.paddles[0].rotateAngleZ = this.paddles[1].rotateAngleZ = 0.19634955F;
-		paddles[1].offsetZ = -1.0625F;
 	}
 
 	@Override
@@ -42,7 +41,7 @@ public class ModelRaft extends ModelNewBoat {
 	ModelRenderer makePaddle(boolean p_187056_1_) {
 		ModelRenderer modelrenderer = (new ModelRenderer(this, p_187056_1_ ? 0 : 40, 24)).setTextureSize(128, 64);
 		modelrenderer.addBox(-1.0F, 0.0F, -5.0F, 2, 2, 18);
-		modelrenderer.addBox(p_187056_1_ ? -1.001F : 0.01F, -3.0F, 8.0F, 1, 6, 7);
+		modelrenderer.addBox(p_187056_1_ ? -1.001F : 0.001F, -3.0F, 8.0F, 1, 6, 7);
 		return modelrenderer;
 	}
 }

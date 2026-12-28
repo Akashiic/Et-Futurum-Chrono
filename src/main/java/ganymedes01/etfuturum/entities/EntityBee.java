@@ -6,6 +6,7 @@ import ganymedes01.etfuturum.blocks.BaseCaveVines;
 import ganymedes01.etfuturum.blocks.BlockPitcherCrop;
 import ganymedes01.etfuturum.blocks.BlockTorchflowerCrop;
 import ganymedes01.etfuturum.client.particle.CustomParticles;
+import ganymedes01.etfuturum.core.handlers.BeeStingerHandler;
 import ganymedes01.etfuturum.core.utils.helpers.BlockPos;
 import ganymedes01.etfuturum.entities.ai.AirPositions;
 import ganymedes01.etfuturum.entities.ai.AquaticMovement;
@@ -37,6 +38,7 @@ import net.minecraft.entity.ai.EntityAIMate;
 import net.minecraft.entity.ai.EntityAISwimming;
 import net.minecraft.entity.passive.EntityAnimal;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.ItemBlock;
 import net.minecraft.item.ItemStack;
@@ -438,6 +440,9 @@ public class EntityBee extends EntityAnimal implements INoGravityEntity, INeutra
 		}
 		if (target instanceof EntityLivingBase living) {
 			EnchantmentHelper.func_151384_a/*applyThornEnchantments*/(living, this);
+			if (living instanceof EntityPlayerMP player) {
+				BeeStingerHandler.addStinger(player);
+			}
 			int poison = worldObj.difficultySetting == EnumDifficulty.NORMAL ? POISON_NORMAL : worldObj.difficultySetting == EnumDifficulty.HARD ? POISON_HARD : 0;
 			if (poison > 0) {
 				living.addPotionEffect(new PotionEffect(Potion.poison.id, poison));

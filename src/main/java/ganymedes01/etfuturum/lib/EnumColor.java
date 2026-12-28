@@ -1,8 +1,8 @@
 package ganymedes01.etfuturum.lib;
 
+import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
 import net.minecraft.block.BlockColored;
 import net.minecraft.block.material.MapColor;
-import net.minecraft.entity.passive.EntitySheep;
 
 public enum EnumColor {
 
@@ -47,13 +47,11 @@ public enum EnumColor {
 		return BlockColored.func_150031_c(ordinal());
 	}
 
-	public int getRGB() {
-		int i = getDamage();
-		float[] color = EntitySheep.fleeceColorTable[i];
-		int rgb = (int) (color[0] * 255);
-		rgb = (int) (((rgb << 8) * 255) + color[1]);
-		rgb = (int) (((rgb << 8) & 255) + color[2]);
-		return rgb;
+	/**
+	 * @return The color of banners and shields
+	 */
+	public int getColor() {
+		return ConfigFunctions.enableModernDyeColors ? ModernDyeColors.getDyeColor(getDamage()) : mapColor.colorValue;
 	}
 
 	public static EnumColor fromDamage(int meta) {
