@@ -1185,7 +1185,7 @@ public enum ModBlocks {
 	BIG_DRIPLEAF(ConfigBlocksItems.enableDripleaf, new BlockBigDripleaf()),
 	BIG_DRIPLEAF_STEM(ConfigBlocksItems.enableDripleaf, new BlockBigDripleafStem(), null),
 	SPORE_BLOSSOM(ConfigBlocksItems.enableSporeBlossom, new BlockSporeBlossom()),
-	HANGING_ROOTS(ConfigBlocksItems.enableHangingRoots, new BlockHangingPlant("hanging_roots", ModSounds.soundHangingRoots, true, 12, 10).setNeedsShears()),
+	HANGING_ROOTS(ConfigBlocksItems.enableHangingRoots, new BlockHangingPlant("hanging_roots", ModSounds.soundHangingRoots, true, 12, 10).setNeedsShearsOnly()),
 	PALE_HANGING_MOSS(ConfigBlocksItems.enablePaleMoss, new BlockPaleHangingMoss()),
 	PALE_MOSS_CARPET(ConfigBlocksItems.enablePaleMoss, new BlockPaleMossCarpet()),
 	RESIN_CLUMP(ConfigBlocksItems.enableResin, new BlockResinClump(), ItemBlockGlowLichen.class),

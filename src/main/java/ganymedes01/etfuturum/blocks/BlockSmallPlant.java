@@ -29,6 +29,7 @@ public class BlockSmallPlant extends BlockBush implements IShearable, IQuadModel
 	private static final double MAX_OFFSET = 0.25D;
 
 	private boolean needsShears;
+	private boolean ignoresSilkTouch;
 	private boolean growsOnDryGround;
 	private boolean hasItemTexture;
 
@@ -54,6 +55,14 @@ public class BlockSmallPlant extends BlockBush implements IShearable, IQuadModel
 	public BlockSmallPlant setNeedsShears() {
 		needsShears = true;
 		return this;
+	}
+
+	/**
+	 * It only drops itself if it is broken with shears.
+	 */
+	public BlockSmallPlant setNeedsShearsOnly() {
+		ignoresSilkTouch = true;
+		return setNeedsShears();
 	}
 
 	/**
@@ -88,7 +97,7 @@ public class BlockSmallPlant extends BlockBush implements IShearable, IQuadModel
 
 	@Override
 	protected boolean canSilkHarvest() {
-		return needsShears;
+		return needsShears && !ignoresSilkTouch;
 	}
 
 	@Override

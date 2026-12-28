@@ -532,6 +532,10 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("playermovement.MixinEntityPlayer");
 		}
 
+		if (ConfigFunctions.enableModernItemProperties) {
+			mixins.add("itemrarity.MixinItemStack");
+		}
+
 		if (ConfigFunctions.enableItemCooldowns) {
 			mixins.add("itemcooldown.MixinItemEnderPearl");
 		}
