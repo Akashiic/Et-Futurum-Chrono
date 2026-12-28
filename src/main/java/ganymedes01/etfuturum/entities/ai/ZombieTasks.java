@@ -2,6 +2,7 @@ package ganymedes01.etfuturum.entities.ai;
 
 import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.ModItems;
+import ganymedes01.etfuturum.entities.EntityHusk;
 import ganymedes01.etfuturum.entities.EntityTurtle;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityList;
@@ -19,6 +20,7 @@ import net.minecraft.entity.monster.EntityZombie;
 import net.minecraft.entity.passive.EntityHorse;
 import net.minecraft.entity.passive.EntityVillager;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.util.MathHelper;
 
 /**
  * What zombies do in newer versions.
@@ -61,6 +63,16 @@ public final class ZombieTasks {
 	public static EntityZombie createReinforcement(EntityZombie zombie) {
 		Entity entity = EntityList.createEntityByName(EntityList.getEntityString(zombie), zombie.worldObj);
 		return entity instanceof EntityZombie reinforcement ? reinforcement : new EntityZombie(zombie.worldObj);
+	}
+
+	/**
+	 * @return If a new zombie that already has its position could also spawn there by itself
+	 */
+	public static boolean canAppear(EntityZombie zombie) {
+		if (zombie instanceof EntityHusk && !zombie.worldObj.canBlockSeeTheSky(MathHelper.floor_double(zombie.posX), MathHelper.floor_double(zombie.boundingBox.minY), MathHelper.floor_double(zombie.posZ))) {
+			return false;
+		}
+		return zombie.getCanSpawnHere();
 	}
 
 	public static boolean canHaveSpear() {

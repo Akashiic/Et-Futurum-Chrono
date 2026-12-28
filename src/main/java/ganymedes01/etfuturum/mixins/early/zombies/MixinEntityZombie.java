@@ -3,10 +3,13 @@ package ganymedes01.etfuturum.mixins.early.zombies;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.llamalad7.mixinextras.sugar.Local;
+import ganymedes01.etfuturum.entities.EntityDrowned;
 import ganymedes01.etfuturum.entities.ModernMobs;
 import ganymedes01.etfuturum.entities.ai.EntityAIBreakCustomDoor;
 import ganymedes01.etfuturum.entities.ai.ZombieTasks;
 import ganymedes01.etfuturum.world.RegionalDifficulty;
+import net.minecraft.block.material.Material;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.IEntityLivingData;
 import net.minecraft.entity.SharedMonsterAttributes;
@@ -23,6 +26,7 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.EnumDifficulty;
+import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
@@ -123,10 +127,27 @@ public abstract class MixinEntityZombie extends EntityMob {
 		return etfuturum$isModern() ? ZombieTasks.createReinforcement((EntityZombie) (Object) this) : original.call(world);
 	}
 
+	@WrapOperation(method = "attackEntityFrom", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/World;doesBlockHaveSolidTopSurface(Lnet/minecraft/world/IBlockAccess;III)Z"))
+	private boolean callDrownedInWater(IBlockAccess world, int x, int y, int z, Operation<Boolean> original) {
+		if (!etfuturum$isModern()) {
+			return original.call(world, x, y, z);
+		}
+		return worldObj.getGameRules().getGameRuleBooleanValue("doMobSpawning")
+				&& ((Object) this instanceof EntityDrowned ? world.getBlock(x, y + 1, z).getMaterial() == Material.water : original.call(world, x, y, z));
+	}
+
+	@WrapOperation(method = "attackEntityFrom", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/World;isAnyLiquid(Lnet/minecraft/util/AxisAlignedBB;)Z"))
+	private boolean letDrownedBeInWater(World world, AxisAlignedBB box, Operation<Boolean> original) {
+		return !((Object) this instanceof EntityDrowned) && original.call(world, box);
+	}
+
+	/**
+	 * Those who are called can only appear where they could also spawn.
+	 */
 	@WrapOperation(method = "attackEntityFrom", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/World;checkNoEntityCollision(Lnet/minecraft/util/AxisAlignedBB;)Z"))
-	private boolean stayAwayFromPlayers(World world, AxisAlignedBB box, Operation<Boolean> original) {
+	private boolean stayAwayFromPlayers(World world, AxisAlignedBB box, Operation<Boolean> original, @Local EntityZombie reinforcement) {
 		return original.call(world, box) && (!etfuturum$isModern()
-				|| world.getClosestPlayer((box.minX + box.maxX) / 2, box.minY, (box.minZ + box.maxZ) / 2, etfuturum$REINFORCEMENT_DISTANCE) == null);
+				|| world.getClosestPlayer(reinforcement.posX, reinforcement.posY, reinforcement.posZ, etfuturum$REINFORCEMENT_DISTANCE) == null && ZombieTasks.canAppear(reinforcement));
 	}
 
 	/**
