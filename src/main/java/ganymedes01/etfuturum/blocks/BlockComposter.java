@@ -92,27 +92,61 @@ public class BlockComposter extends Block implements FakeTileEntityProvider {
 		this.setBlockBounds(0.0F, 0.0F, 0.0F, 1.0F, 1.0F, 1.0F);
 	}
 
-	public static boolean addToComposter(World world, int x, int y, int z, ItemStack stack) {
+	public static boolean canFill(World world, int x, int y, int z) {
+		return world.getBlockMetadata(x, y, z) < FULL_META;
+	}
+
+	/**
+	 * Without a sound.
+	 *
+	 * @return If the compost has risen
+	 */
+	public static boolean fill(World world, int x, int y, int z, ItemStack stack) {
 		int chance = CompostingRegistry.getCompostChance(stack);
 		int meta = world.getBlockMetadata(x, y, z);
-		if (chance > 0) {
-			/*
-			 * Takes the chance (which can be up to 600) and multiplies it by 0.01F (same as dividing by 100) to see how many times it passes 100
-			 * Then I wrap it by 100 and check that against the chance to see if we should add one more to the fill level.
-			 */
-			int fillAmount = (int) (chance * .01F) + (world.rand.nextInt(100) < chance % 100 ? 1 : 0);
-			if (fillAmount > 0) {
-				world.setBlockMetadataWithNotify(x, y, z, Math.min(meta + fillAmount, FULL_META), 3);
-				world.playSoundEffect(x + 0.5D, y + 0.5D, z + 0.5D, Reference.MCAssetVer + ":block.composter.fill_success", 1, 1);
-				if (fillAmount + meta >= FULL_META) {
-					world.scheduleBlockUpdate(x, y, z, ModBlocks.COMPOSTER.get(), world.rand.nextInt(10) + 10);
-				}
-			} else {
-				world.playSoundEffect(x + 0.5D, y + 0.5D, z + 0.5D, Reference.MCAssetVer + ":block.composter.fill", 1, 1);
-			}
-			return true;
+		if (chance <= 0) {
+			return false;
 		}
-		return false;
+		/*
+		 * Takes the chance (which can be up to 600) and multiplies it by 0.01F (same as dividing by 100) to see how many times it passes 100
+		 * Then I wrap it by 100 and check that against the chance to see if we should add one more to the fill level.
+		 */
+		int fillAmount = (int) (chance * .01F) + (world.rand.nextInt(100) < chance % 100 ? 1 : 0);
+		if (fillAmount <= 0) {
+			return false;
+		}
+		world.setBlockMetadataWithNotify(x, y, z, Math.min(meta + fillAmount, FULL_META), 3);
+		if (fillAmount + meta >= FULL_META) {
+			world.scheduleBlockUpdate(x, y, z, ModBlocks.COMPOSTER.get(), world.rand.nextInt(10) + 10);
+		}
+		return true;
+	}
+
+	public static boolean addToComposter(World world, int x, int y, int z, ItemStack stack) {
+		if (CompostingRegistry.getCompostChance(stack) <= 0) {
+			return false;
+		}
+		boolean hasRisen = fill(world, x, y, z, stack);
+		world.playSoundEffect(x + 0.5D, y + 0.5D, z + 0.5D, Reference.MCAssetVer + (hasRisen ? ":block.composter.fill_success" : ":block.composter.fill"), 1, 1);
+		return true;
+	}
+
+	/**
+	 * Does nothing if there is nothing to take out.
+	 */
+	public static void harvest(World world, int x, int y, int z) {
+		if (world.getBlockMetadata(x, y, z) != HARVESTABLE_META) {
+			return;
+		}
+		if (!world.isRemote) {
+			EntityItem item = new EntityItem(world, x + 0.5D, y + 1, z + 0.5D, EtFuturumLootTables.COMPOSTER_LOOT.getOneItem(world.rand));
+			item.motionX = world.rand.nextDouble() * 0.5D;
+			item.motionY = 0;
+			item.motionZ = world.rand.nextDouble() * 0.5D;
+			world.spawnEntityInWorld(item);
+			world.playSoundEffect(x + 0.5D, y + 0.5D, z + 0.5D, Reference.MCAssetVer + ":block.composter.empty", 1, 1);
+		}
+		world.setBlockMetadataWithNotify(x, y, z, 0, 3);
 	}
 
 	@Override
@@ -134,15 +168,7 @@ public class BlockComposter extends Block implements FakeTileEntityProvider {
 				return true;
 			}
 		} else if (meta == HARVESTABLE_META) {
-			if (!world.isRemote) {
-				EntityItem item = new EntityItem(world, x + 0.5D, y + 1, z + 0.5D, EtFuturumLootTables.COMPOSTER_LOOT.getOneItem(world.rand));
-				item.motionX = world.rand.nextDouble() * 0.5D;
-				item.motionY = 0;
-				item.motionZ = world.rand.nextDouble() * 0.5D;
-				world.spawnEntityInWorld(item);
-			}
-			world.playSound(x + 0.5D, y + 0.5D, z + 0.5D, Reference.MCAssetVer + ":block.composter.empty", 1, 1, true);
-			world.setBlockMetadataWithNotify(x, y, z, 0, 3);
+			harvest(world, x, y, z);
 			return true;
 		}
 		return false;

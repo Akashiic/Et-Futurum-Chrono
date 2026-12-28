@@ -18,4 +18,11 @@ public interface VillagerAccess {
 	 * Adds the trades that other mods have for the profession.
 	 */
 	void etfuturum$collectOtherOffers(MerchantRecipeList list);
+
+	/**
+	 * Lets it lie down or stand up, clients are told too.
+	 */
+	void etfuturum$setSleeping(boolean isSleeping);
+
+	boolean etfuturum$isSleeping();
 }

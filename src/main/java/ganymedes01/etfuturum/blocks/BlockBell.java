@@ -3,6 +3,7 @@ package ganymedes01.etfuturum.blocks;
 import ganymedes01.etfuturum.client.model.quad.FurnitureModels;
 import ganymedes01.etfuturum.client.model.quad.QuadModel;
 import ganymedes01.etfuturum.core.utils.HorizontalFacing;
+import ganymedes01.etfuturum.entities.villager.routine.VillagerMind;
 import ganymedes01.etfuturum.lib.Reference;
 import ganymedes01.etfuturum.tileentities.TileEntityBell;
 import ganymedes01.etfuturum.vibration.VibrationEvent;
@@ -150,6 +151,7 @@ public class BlockBell extends BlockQuadModel {
 		}
 		world.addBlockEvent(x, y, z, this, TileEntityBell.EVENT_RING, side.ordinal());
 		world.playSoundEffect(x + 0.5D, y + 0.5D, z + 0.5D, Reference.MCAssetVer + ":block.bell.use", 2, 1);
+		VillagerMind.onBellRung(world, x, y, z);
 		VibrationManager.emit(world, VibrationEvent.BLOCK_CHANGE, x + 0.5D, y + 0.5D, z + 0.5D, source, this);
 	}
 

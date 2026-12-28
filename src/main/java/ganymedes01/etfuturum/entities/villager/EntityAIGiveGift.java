@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.entities.villager;
 
+import ganymedes01.etfuturum.entities.villager.routine.VillagerMind;
 import ganymedes01.etfuturum.potion.ModPotions;
 import net.minecraft.entity.ai.EntityAIBase;
 import net.minecraft.entity.item.EntityItem;
@@ -46,7 +47,8 @@ public class EntityAIGiveGift extends EntityAIBase {
 			return false;
 		}
 		timeUntilGift -= CHECK_INTERVAL;
-		return timeUntilGift <= 0 && !villager.isTrading();
+		VillagerMind mind = VillagerMind.get(villager);
+		return timeUntilGift <= 0 && !villager.isTrading() && (mind == null || mind.canGiveGift());
 	}
 
 	private boolean isHeroVisible() {

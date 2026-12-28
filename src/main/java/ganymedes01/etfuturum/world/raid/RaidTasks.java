@@ -1,10 +1,11 @@
 package ganymedes01.etfuturum.world.raid;
 
+import ganymedes01.etfuturum.configuration.configs.ConfigMechanics;
 import ganymedes01.etfuturum.entities.EntityIllusioner;
 import ganymedes01.etfuturum.entities.EntityRaider;
 import ganymedes01.etfuturum.entities.OminousBanner;
 import ganymedes01.etfuturum.entities.ai.LongWalk;
-import ganymedes01.etfuturum.entities.villager.WorkSites;
+import ganymedes01.etfuturum.entities.villager.VillagePlaces;
 import ganymedes01.etfuturum.lib.Reference;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityCreature;
@@ -128,7 +129,14 @@ public final class RaidTasks {
 			int x = MathHelper.floor_double(entity.posX);
 			int y = MathHelper.floor_double(entity.posY);
 			int z = MathHelper.floor_double(entity.posZ);
-			List<ChunkCoordinates> places = WorkSites.get(entity.worldObj).getUsed(x, y, z, RANGE);
+			List<ChunkCoordinates> places = VillagePlaces.get(entity.worldObj).getUsed(x, y, z, RANGE);
+			if (ConfigMechanics.enableVillagerRoutine) {
+				List<ChunkCoordinates> beds = VillagePlaces.get(entity.worldObj).find(entity.worldObj, VillagePlaces.Kind.HOME, x, y, z, RANGE);
+				beds.removeIf(visited::contains);
+				if (!beds.isEmpty()) {
+					return beds.get(entity.getRNG().nextInt(beds.size()));
+				}
+			}
 			Village village = entity.worldObj.villageCollectionObj.findNearestVillage(x, y, z, 0);
 			if (village != null) {
 				for (VillageDoorInfo door : village.getVillageDoorInfoList()) {
