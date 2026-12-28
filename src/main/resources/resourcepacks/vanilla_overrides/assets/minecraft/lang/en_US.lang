@@ -356,3 +356,5 @@ stat.fishCaught=Fish Caught
 
 options.invertMouse=Invert Mouse Y
 options.showCape=Cape
+tile.bed.noSleep=You can sleep only at night or during thunderstorms
+tile.bed.notSafe=You may not rest now; there are monsters nearby

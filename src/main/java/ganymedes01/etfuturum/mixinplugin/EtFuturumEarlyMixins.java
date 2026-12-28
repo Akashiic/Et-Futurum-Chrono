@@ -1412,8 +1412,19 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("playerssleepingpercentage.MixinWorldServer");
 		}
 
-		if (ConfigExperiments.enableLightningRod) {
-			mixins.add("lightningrod.MixinWorldServer");
+		if (ConfigExperiments.enableLightningRod || ConfigFunctions.enableModernLightning) {
+			mixins.add("lightning.MixinWorldServer");
+		}
+
+		if (ConfigFunctions.enableModernLightning) {
+			mixins.add("lightning.MixinEntity");
+		}
+
+		if (ConfigFunctions.enableModernDeathMessages) {
+			mixins.add("deathmessages.MixinDamageSource");
+			mixins.add("deathmessages.MixinBlockBed");
+			mixins.add("deathmessages.MixinCombatTracker");
+			mixins.add("deathmessages.MixinEntityWitherSkull");
 		}
 
 		if (ConfigWorld.enableNewOverworldBiomes) {
