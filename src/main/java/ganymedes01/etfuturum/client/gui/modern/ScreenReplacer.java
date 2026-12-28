@@ -4,7 +4,11 @@ import cpw.mods.fml.client.FMLClientHandler;
 import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import ganymedes01.etfuturum.client.gui.advancements.GuiAdvancements;
+import ganymedes01.etfuturum.client.gui.inventory.GuiEditPlacedSign;
+import ganymedes01.etfuturum.client.gui.inventory.GuiEditWoodSign;
+import ganymedes01.etfuturum.client.gui.inventory.SignEditor;
 import ganymedes01.etfuturum.client.gui.options.OptionsScreens;
+import ganymedes01.etfuturum.mixins.early.moderngui.client.GuiEditSignAccessor;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiControls;
 import net.minecraft.client.gui.GuiOptions;
@@ -12,6 +16,9 @@ import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.client.gui.GuiVideoSettings;
 import net.minecraft.client.gui.ScreenChatOptions;
 import net.minecraft.client.gui.achievement.GuiAchievements;
+import net.minecraft.client.gui.inventory.GuiEditSign;
+import net.minecraft.tileentity.TileEntitySign;
+import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.client.event.GuiOpenEvent;
 import net.minecraftforge.client.event.GuiScreenEvent;
 
@@ -41,6 +48,10 @@ public class ScreenReplacer {
 		Class<?> type = event.gui.getClass();
 		if (type == GuiAchievements.class && mc.thePlayer != null) {
 			event.gui = new GuiAdvancements(current, mc.thePlayer.getStatFileWriter());
+		} else if (type == GuiEditSign.class) {
+			event.gui = createSignEditor(event.gui, ((GuiEditSignAccessor) event.gui).getTileSign());
+		} else if (type == GuiEditWoodSign.class) {
+			event.gui = createSignEditor(event.gui, ((GuiEditWoodSign) event.gui).getSign());
 		} else if (current instanceof GuiOptions) {
 			if (type == GuiControls.class) {
 				event.gui = OptionsScreens.createControls(current, mc.gameSettings);
@@ -50,5 +61,10 @@ public class ScreenReplacer {
 				event.gui = OptionsScreens.createVideo(current);
 			}
 		}
+	}
+
+	private static GuiScreen createSignEditor(GuiScreen screen, TileEntitySign sign) {
+		ResourceLocation texture = sign == null ? null : SignEditor.getSignTexture(sign.getBlockType());
+		return texture == null ? screen : new GuiEditPlacedSign(sign, texture);
 	}
 }
