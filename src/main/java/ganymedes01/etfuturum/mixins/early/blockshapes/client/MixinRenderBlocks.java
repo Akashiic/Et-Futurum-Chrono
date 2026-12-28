@@ -4,11 +4,13 @@ import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
+import ganymedes01.etfuturum.blocks.BlockModernSapling;
 import ganymedes01.etfuturum.shapes.BlockConnections;
 import ganymedes01.etfuturum.shapes.PlantOffset;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockWall;
 import net.minecraft.client.renderer.RenderBlocks;
+import net.minecraft.client.renderer.Tessellator;
 import net.minecraft.init.Blocks;
 import net.minecraft.util.IIcon;
 import net.minecraft.world.IBlockAccess;
@@ -34,11 +36,16 @@ public abstract class MixinRenderBlocks {
 	@WrapOperation(method = "renderCrossedSquares", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/RenderBlocks;drawCrossedSquares(Lnet/minecraft/util/IIcon;DDDF)V"))
 	private void etfuturum$movePlant(RenderBlocks renderer, IIcon icon, double posX, double posY, double posZ, float scale, Operation<Void> original,
 									 @Local(argsOnly = true) Block block, @Local(argsOnly = true, ordinal = 0) int x, @Local(argsOnly = true, ordinal = 1) int y, @Local(argsOnly = true, ordinal = 2) int z) {
-		PlantOffset offset = PlantOffset.getForCross(block, blockAccess.getBlockMetadata(x, y, z));
+		int meta = blockAccess.getBlockMetadata(x, y, z);
+		PlantOffset offset = PlantOffset.getForCross(block, meta);
 		if (offset != PlantOffset.NONE) {
 			posX = x + offset.getX(x, z);
 			posY = y + offset.getY(x, z);
 			posZ = z + offset.getZ(x, z);
+		}
+		if (block instanceof BlockModernSapling && (meta & 7) == 0) {
+			//The propagule is the only one of these with the shade of its sides, which is the same for all of them
+			Tessellator.instance.setColorOpaque_F(0.8F, 0.8F, 0.8F);
 		}
 		original.call(renderer, icon, posX, posY, posZ, scale);
 	}

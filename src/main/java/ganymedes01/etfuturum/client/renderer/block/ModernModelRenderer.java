@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.client.renderer.block;
 
+import ganymedes01.etfuturum.client.model.quad.MobBlockModels;
 import ganymedes01.etfuturum.client.model.quad.ModernModels;
 import ganymedes01.etfuturum.client.model.quad.ModernModels.ModernModel;
 import ganymedes01.etfuturum.client.model.quad.QuadModel;
@@ -72,6 +73,16 @@ public final class ModernModelRenderer {
 			render(renderer, block, x, y, z, model, texture -> texture.equals("block/glass_pane_top") ? edge : front);
 		}
 		return true;
+	}
+
+	/**
+	 * Adds the inner sides of the spawner, the outer ones are the same as before.
+	 */
+	public static void renderSpawnerInside(RenderBlocks renderer, Block block, int x, int y, int z) {
+		IIcon icon = renderer.getBlockIconFromSideAndMetadata(block, 0, 0);
+		if (!renderer.hasOverrideBlockTexture()) {
+			BlockQuadModelRenderer.addModel(Tessellator.instance, MobBlockModels.SPAWNER_INSIDE, index -> icon, block.getMixedBrightnessForBlock(renderer.blockAccess, x, y, z), 1, 1, 1, x, y, z);
+		}
 	}
 
 	public static boolean renderLever(RenderBlocks renderer, Block block, int x, int y, int z) {
