@@ -1424,7 +1424,9 @@ public class EtFuturum {
 		if (ConfigEnchantsPotions.enableSoulSpeed) {
 			config.addModernSoundEvents("particle.soul_escape");
 		}
-		if (ModBlocks.END_GATEWAY.isEnabled()) {
+		// Not ModBlocks.END_GATEWAY.isEnabled(): this runs in construction, and ModBlocks looks up the blocks of
+		// other mods (Witchery, Biomes O' Plenty) when it loads, before those mods have registered any.
+		if (ConfigExperiments.endDimensionProvider) {
 			config.addModernSoundEvents("block.end_gateway.spawn");
 		}
 		if (ConfigEnchantsPotions.enableTrialEffects) {
