@@ -29,7 +29,8 @@ public abstract class MixinEntity {
 		etfuturum$bounce = onGround && motionY < 0 && !((Object) this instanceof EntityPlayerMP) ? BlockBounce.getSpeedAfterLanding((Entity) (Object) this, movedY) : 0;
 	}
 
-	@Inject(method = "moveEntity", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/Entity;func_145775_I()V"))
+	/** After the speed was stopped. Servers with Bukkit tell blocks about touching entities before they move, so that is no place for it. */
+	@Inject(method = "moveEntity", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/Entity;canTriggerWalking()Z"))
 	private void etfuturum$bounce(double x, double y, double z, CallbackInfo ci) {
 		if (etfuturum$bounce > 0) {
 			motionY = etfuturum$bounce;
