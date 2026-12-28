@@ -2887,3 +2887,5 @@ itemGroup.modern.redstone=Redstone
 itemGroup.modern.search=Buscar ítems
 itemGroup.modern.spawnEggs=Criaturas
 itemGroup.modern.tools=Herramientas
+potion.water.postfix=Botella de agua
+item.etfuturum.tipped_arrow.potion.water.name=Flecha salpicante

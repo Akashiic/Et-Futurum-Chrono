@@ -3098,3 +3098,5 @@ itemGroup.modern.redstone=紅石方塊
 itemGroup.modern.search=搜尋物品
 itemGroup.modern.spawnEggs=生怪蛋
 itemGroup.modern.tools=工具及實用物品
+potion.water.postfix=水瓶
+item.etfuturum.tipped_arrow.potion.water.name=飛濺之箭

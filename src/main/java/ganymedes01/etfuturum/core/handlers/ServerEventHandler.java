@@ -612,30 +612,33 @@ public class ServerEventHandler {
 			event.setCanceled(true);
 			return;
 		}
+	}
 
-		if (event.source instanceof EntityDamageSourceIndirect dmgSrc) {
-			if (dmgSrc.getSourceOfDamage() instanceof EntityTippedArrow tippedArrow) {
-				if (!tippedArrow.worldObj.isRemote && tippedArrow.hasPotion()) {
-					//Dispensers and ominous trial spawners also shoot them
-					EntityLivingBase shooter = dmgSrc.getEntity() instanceof EntityLivingBase living ? living : null;
-
-					List<PotionEffect> list = ((ItemArrowTipped) ModItems.TIPPED_ARROW.get()).getEffects(tippedArrow.getArrow());
-					Iterator<PotionEffect> iterator1 = list.iterator();
-
-					while (iterator1.hasNext()) {
-						PotionEffect potioneffect = iterator1.next();
-						int i = potioneffect.getPotionID();
-
-						if (Potion.potionTypes[i].isInstant()) {
-							Potion.potionTypes[i].affectEntity(shooter, event.entityLiving, potioneffect.getAmplifier(), 1D);
-						} else {
-							event.entityLiving.addPotionEffect(new PotionEffect(i, potioneffect.getDuration(), potioneffect.getAmplifier()));
-						}
-					}
-				}
-			} else if (dmgSrc.getSourceOfDamage() instanceof EntityArrow && dmgSrc.getEntity() instanceof EntityTippedArrowSkeleton skeleton && !skeleton.worldObj.isRemote) {
-				skeleton.onArrowHit(event.entityLiving);
+	/**
+	 * Only arrows that hurt someone have an effect, not the ones a shield stops.
+	 */
+	@SubscribeEvent
+	public void onArrowHurt(LivingHurtEvent event) {
+		if (!(event.source instanceof EntityDamageSourceIndirect source) || event.entityLiving.worldObj.isRemote) {
+			return;
+		}
+		if (source.getSourceOfDamage() instanceof EntityTippedArrow arrow) {
+			List<PotionEffect> effects = arrow.hasPotion() ? ((ItemArrowTipped) ModItems.TIPPED_ARROW.get()).getEffects(arrow.getArrow()) : null;
+			if (effects == null) {
+				return;
 			}
+			//Dispensers and ominous trial spawners also shoot them
+			EntityLivingBase shooter = source.getEntity() instanceof EntityLivingBase living ? living : null;
+			for (PotionEffect effect : effects) {
+				Potion potion = Potion.potionTypes[effect.getPotionID()];
+				if (potion.isInstant()) {
+					potion.affectEntity(shooter, event.entityLiving, effect.getAmplifier(), 1D);
+				} else {
+					event.entityLiving.addPotionEffect(new PotionEffect(potion.id, effect.getDuration(), effect.getAmplifier()));
+				}
+			}
+		} else if (source.getSourceOfDamage() instanceof EntityArrow && source.getEntity() instanceof EntityTippedArrowSkeleton skeleton) {
+			skeleton.onArrowHit(event.entityLiving);
 		}
 	}
 
@@ -2217,12 +2220,7 @@ public class ServerEventHandler {
 				EntityLingeringEffect entityareaeffectcloud = new EntityLingeringEffect(kaboom.world, potion, creeper);
 				entityareaeffectcloud.setPosition(creeper.posX, creeper.posY, creeper.posZ);
 				entityareaeffectcloud.setColorOverride(PotionHelper.calcPotionLiquidColor(collection));
-//              entityareaeffectcloud.setRadius(2.5F);
-//              entityareaeffectcloud.setRadiusOnUse(-0.5F);
-//              entityareaeffectcloud.setWaitTime(10);
-//              entityareaeffectcloud.setDuration(entityareaeffectcloud.getDuration() / 2);
-//              entityareaeffectcloud.setRadiusPerTick(-entityareaeffectcloud.getRadius() / (float)entityareaeffectcloud.getDuration());
-
+				entityareaeffectcloud.setSpread(2.5F, 300);
 				kaboom.world.spawnEntityInWorld(entityareaeffectcloud);
 			}
 		}

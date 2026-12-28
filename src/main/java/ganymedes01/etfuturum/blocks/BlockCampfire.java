@@ -28,6 +28,7 @@ import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.DamageSource;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
+import net.minecraft.world.WorldServer;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -94,6 +95,19 @@ public class BlockCampfire extends BlockQuadModel {
 		Random random = world.rand;
 		CustomParticles.spawnCampfireSmoke(world, x + 0.5D + random.nextDouble() / 3 * (random.nextBoolean() ? 1 : -1), y + random.nextDouble() + random.nextDouble(),
 				z + 0.5D + random.nextDouble() / 3 * (random.nextBoolean() ? 1 : -1), signal);
+	}
+
+	/**
+	 * Water puts it out. Only for the server.
+	 */
+	public void douse(World world, int x, int y, int z, Entity source) {
+		if (!isLitCampfire(world, x, y, z)) {
+			return;
+		}
+		if (world instanceof WorldServer server) {
+			server.func_147487_a("smoke", x + 0.5D, y + 0.4D, z + 0.5D, 20, 0.25D, 0, 0.25D, 0.005D);
+		}
+		extinguish(world, x, y, z, source);
 	}
 
 	private void extinguish(World world, int x, int y, int z, Entity source) {

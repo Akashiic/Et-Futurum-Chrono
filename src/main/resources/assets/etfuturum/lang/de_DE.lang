@@ -3447,3 +3447,5 @@ itemGroup.modern.redstone=Redstone
 itemGroup.modern.search=Suche
 itemGroup.modern.spawnEggs=Spawn‐Eier
 itemGroup.modern.tools=Werkzeuge & Hilfsmittel
+potion.water.postfix=Wasserflasche
+item.etfuturum.tipped_arrow.potion.water.name=Nasser Pfeil

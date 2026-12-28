@@ -2887,3 +2887,5 @@ itemGroup.modern.redstone=Блоки редстоуну
 itemGroup.modern.search=Пошук
 itemGroup.modern.spawnEggs=Яйця виклику
 itemGroup.modern.tools=Інструменти й прилади
+potion.water.postfix=Пляшка води
+item.etfuturum.tipped_arrow.potion.water.name=Вибухова стріла

@@ -2,7 +2,6 @@ package ganymedes01.etfuturum.entities;
 
 import cpw.mods.fml.common.network.ByteBufUtils;
 import cpw.mods.fml.common.registry.IEntityAdditionalSpawnData;
-import ganymedes01.etfuturum.ModItems;
 import ganymedes01.etfuturum.items.ItemLingeringPotion;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.entity.Entity;
@@ -11,24 +10,51 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
+import net.minecraft.potion.PotionHelper;
+import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
+/**
+ * The cloud of a lingering potion, or of a creeper that had effects.
+ */
 public class EntityLingeringEffect extends Entity implements IEntityAdditionalSpawnData {
 
-	private static final int TICKS_DATA_WATCHER = 10, WIDTH_DATA_WATCHER = 11, HEIGHT_DATA_WATCHER = 12;
+	private static final int RADIUS_WATCHER = 16;
+	private static final int WAITING_WATCHER = 17;
+	private static final String TAG_AGE = "Ticks";
+	private static final String TAG_RADIUS = "Radius";
+	private static final String TAG_DURATION = "Duration";
+	private static final String TAG_SHRINKING = "RadiusPerTick";
+	private static final String TAG_COLOR = "colorOverride";
+	private static final String TAG_POTION = "Potion";
 
+	private static final float START_RADIUS = 3;
+	private static final float MINIMUM_RADIUS = 0.5F;
+	private static final float RADIUS_ON_USE = 0.5F;
+	private static final float HEIGHT = 0.5F;
+	private static final float WAITING_RADIUS = 0.2F;
+	private static final int DURATION = 600;
+	private static final int WAITING_TIME = 10;
+	private static final int CHECK_INTERVAL = 5;
+	private static final int REAPPLICATION_DELAY = 20;
+	private static final int WHITE = 0xFFFFFF;
+
+	private final Map<Entity, Integer> victims = new HashMap<>();
 	private EntityLivingBase thrower;
 	private ItemStack stack;
-	private final int MAX_TICKS = 30 * 20;
 	private int colorOverride;
+	private int age;
+	private int duration;
+	private float radiusPerTick;
 
 	public EntityLingeringEffect(World world) {
 		super(world);
-
-		yOffset = 0;
-		setSize(1, 1);
+		noClip = true;
+		setSpread(START_RADIUS, DURATION);
 	}
 
 	public EntityLingeringEffect(World world, EntityLingeringPotion potion) {
@@ -46,82 +72,125 @@ public class EntityLingeringEffect extends Entity implements IEntityAdditionalSp
 		colorOverride = color;
 	}
 
-	@Override
-	public boolean canBePushed() {
-		return true;
-	}
-
-	@Override
-	public void applyEntityCollision(Entity e) {
-		if (!(e instanceof EntityLivingBase entity))
-			return;
-		List<PotionEffect> effects = ((ItemLingeringPotion) ModItems.LINGERING_POTION.get()).getEffects(stack);
-		boolean addedEffect = false;
-
-		for (PotionEffect effect : effects) {
-			int effectID = effect.getPotionID();
-			if (Potion.potionTypes[effectID].isInstant()) {
-				Potion.potionTypes[effectID].affectEntity(thrower, entity, effect.getAmplifier(), 0.25);
-				addedEffect = true;
-			} else if (!entity.isPotionActive(effectID)) {
-				entity.addPotionEffect(effect);
-				addedEffect = true;
-			}
-		}
-
-		if (addedEffect) {
-			int ticks = dataWatcher.getWatchableObjectInt(TICKS_DATA_WATCHER);
-			if (setTickCount(ticks + 5 * 20)) // Add 5 seconds to the expiration time (decreasing radius by 0.5 blocks)
-			{
-			}
-		}
+	/**
+	 * @param radius   At the start, it gets smaller until the time is over
+	 * @param duration In ticks
+	 */
+	public final void setSpread(float radius, int duration) {
+		setRadius(radius);
+		this.duration = duration;
+		radiusPerTick = radius / duration;
 	}
 
 	@Override
 	protected void entityInit() {
-		dataWatcher.addObject(TICKS_DATA_WATCHER, 0);
-		dataWatcher.addObject(WIDTH_DATA_WATCHER, 6.0F);
-		dataWatcher.addObject(HEIGHT_DATA_WATCHER, 0.5F);
+		dataWatcher.addObject(RADIUS_WATCHER, START_RADIUS);
+		dataWatcher.addObject(WAITING_WATCHER, (byte) 1);
+	}
+
+	public float getRadius() {
+		return dataWatcher.getWatchableObjectFloat(RADIUS_WATCHER);
+	}
+
+	private void setRadius(float radius) {
+		dataWatcher.updateObject(RADIUS_WATCHER, radius);
+		updateSize();
+	}
+
+	private void updateSize() {
+		float size = getRadius() * 2;
+		if (size != width) {
+			//Entity#setSize would push it around
+			width = size;
+			height = HEIGHT;
+			setPosition(posX, posY, posZ);
+		}
+	}
+
+	private boolean isWaiting() {
+		return dataWatcher.getWatchableObjectByte(WAITING_WATCHER) != 0;
 	}
 
 	@Override
 	public void onUpdate() {
-		int ticks = dataWatcher.getWatchableObjectInt(TICKS_DATA_WATCHER);
-
+		onEntityUpdate();
 		if (worldObj.isRemote) {
-			float w = dataWatcher.getWatchableObjectFloat(WIDTH_DATA_WATCHER);
-			if (w != width)
-				width = w;
-			float h = dataWatcher.getWatchableObjectFloat(HEIGHT_DATA_WATCHER);
-			if (h != height)
-				height = h;
-
-			if (ticksExisted % 5 == 0) {
-				double radius = 3 * ((double) (MAX_TICKS - ticks) / MAX_TICKS);
-				int colour = colorOverride > 0 ? colorOverride : stack.getItem().getColorFromItemStack(stack, 0);
-				float red = (colour >> 16 & 255) / 255.0F;
-				float green = (colour >> 8 & 255) / 255.0F;
-				float blue = (colour & 255) / 255.0F;
-				for (int i = 0; i < 30; i++) {
-					float variation = 0.75F + rand.nextFloat() * 0.25F;
-					worldObj.spawnParticle("mobSpell", posX - radius + rand.nextFloat() * radius * 2, posY, posZ - radius + rand.nextFloat() * radius * 2, red * variation, green * variation, blue * variation);
-				}
-			}
+			updateSize();
+			spawnParticles();
 			return;
 		}
-
-		setTickCount(++ticks);
+		age++;
+		if (stack == null || age - WAITING_TIME >= duration) {
+			setDead();
+			return;
+		}
+		if (age < WAITING_TIME) {
+			return;
+		}
+		dataWatcher.updateObject(WAITING_WATCHER, (byte) 0);
+		if (shrink(radiusPerTick) && age % CHECK_INTERVAL == 0) {
+			affectVictims();
+		}
 	}
 
-	private boolean setTickCount(int ticks) {
-		dataWatcher.updateObject(TICKS_DATA_WATCHER, ticks);
-		if (ticks >= MAX_TICKS) {
+	/**
+	 * @return If there is something left of it
+	 */
+	private boolean shrink(float amount) {
+		float radius = getRadius() - amount;
+		if (radius < MINIMUM_RADIUS) {
 			setDead();
-			return true;
+			return false;
 		}
-		double radius = 3 * ((double) (MAX_TICKS - ticks) / MAX_TICKS);
-		setSize((float) radius * 2, 0.5F);
-		return false;
+		setRadius(radius);
+		return true;
+	}
+
+	private void affectVictims() {
+		victims.values().removeIf(time -> age >= time);
+		List<PotionEffect> effects = getEffects();
+		if (effects.isEmpty()) {
+			return;
+		}
+		for (EntityLivingBase entity : worldObj.getEntitiesWithinAABB(EntityLivingBase.class, boundingBox)) {
+			double x = entity.posX - posX;
+			double z = entity.posZ - posZ;
+			if (victims.containsKey(entity) || !entity.isEntityAlive() || x * x + z * z > getRadius() * getRadius() || effects.stream().noneMatch(entity::isPotionApplicable)) {
+				continue;
+			}
+			victims.put(entity, age + REAPPLICATION_DELAY);
+			for (PotionEffect effect : effects) {
+				Potion potion = Potion.potionTypes[effect.getPotionID()];
+				if (potion.isInstant()) {
+					potion.affectEntity(thrower, entity, effect.getAmplifier(), 0.5D);
+				} else {
+					entity.addPotionEffect(new PotionEffect(effect));
+				}
+			}
+			if (!shrink(RADIUS_ON_USE)) {
+				return;
+			}
+		}
+	}
+
+	private List<PotionEffect> getEffects() {
+		return ItemLingeringPotion.getCloudEffects(stack);
+	}
+
+	private void spawnParticles() {
+		boolean waits = isWaiting();
+		if (stack == null || waits && rand.nextBoolean()) {
+			return;
+		}
+		int color = colorOverride > 0 ? colorOverride : PotionHelper.calcPotionLiquidColor(getEffects());
+		float radius = waits ? WAITING_RADIUS : getRadius();
+		int count = waits ? 2 : MathHelper.ceiling_float_int((float) Math.PI * radius * radius);
+		for (int i = 0; i < count; i++) {
+			double angle = rand.nextDouble() * Math.PI * 2;
+			double distance = Math.sqrt(rand.nextDouble()) * radius;
+			int shown = waits && rand.nextBoolean() ? WHITE : color;
+			worldObj.spawnParticle("mobSpell", posX + Math.cos(angle) * distance, posY, posZ + Math.sin(angle) * distance, (shown >> 16 & 255) / 255D, (shown >> 8 & 255) / 255D, (shown & 255) / 255D);
+		}
 	}
 
 	@Override
@@ -133,10 +202,8 @@ public class EntityLingeringEffect extends Entity implements IEntityAdditionalSp
 	}
 
 	@Override
-	protected void setSize(float width, float height) {
-		super.setSize(width, height);
-		dataWatcher.updateObject(WIDTH_DATA_WATCHER, this.width);
-		dataWatcher.updateObject(HEIGHT_DATA_WATCHER, this.height);
+	protected boolean canTriggerWalking() {
+		return false;
 	}
 
 	@Override
@@ -153,24 +220,33 @@ public class EntityLingeringEffect extends Entity implements IEntityAdditionalSp
 
 	@Override
 	public void readEntityFromNBT(NBTTagCompound nbt) {
-		stack = ItemStack.loadItemStackFromNBT(nbt.getCompoundTag("Potion"));
+		stack = ItemStack.loadItemStackFromNBT(nbt.getCompoundTag(TAG_POTION));
 		if (stack == null) {
 			setDead();
+			return;
+		}
+		age = nbt.getInteger(TAG_AGE);
+		colorOverride = nbt.getInteger(TAG_COLOR);
+		if (nbt.hasKey(TAG_RADIUS)) {
+			duration = nbt.getInteger(TAG_DURATION);
+			radiusPerTick = nbt.getFloat(TAG_SHRINKING);
+			setRadius(nbt.getFloat(TAG_RADIUS));
 		} else {
-			setTickCount(nbt.getInteger("Ticks"));
-			if (nbt.hasKey("colorOverride")) {
-				colorOverride = nbt.getInteger("colorOverride");
-			}
+			//Saved by an older version, where the age told the size
+			setRadius(START_RADIUS * Math.max(DURATION - age, 0) / DURATION);
 		}
 	}
 
 	@Override
 	public void writeEntityToNBT(NBTTagCompound nbt) {
 		if (stack != null) {
-			nbt.setTag("Potion", stack.writeToNBT(new NBTTagCompound()));
-			nbt.setInteger("Ticks", dataWatcher.getWatchableObjectInt(TICKS_DATA_WATCHER));
+			nbt.setTag(TAG_POTION, stack.writeToNBT(new NBTTagCompound()));
+			nbt.setInteger(TAG_AGE, age);
+			nbt.setInteger(TAG_DURATION, duration);
+			nbt.setFloat(TAG_RADIUS, getRadius());
+			nbt.setFloat(TAG_SHRINKING, radiusPerTick);
 			if (colorOverride > 0) {
-				nbt.setInteger("colorOverride", colorOverride);
+				nbt.setInteger(TAG_COLOR, colorOverride);
 			}
 		}
 	}
