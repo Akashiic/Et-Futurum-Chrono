@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.mixins.early.skeletons;
 
+import ganymedes01.etfuturum.entities.ModernMobs;
 import net.minecraft.entity.monster.EntityMob;
 import net.minecraft.entity.monster.EntitySkeleton;
 import net.minecraft.world.World;
@@ -25,7 +26,7 @@ public abstract class MixinEntitySkeleton_WitherSize extends EntityMob {
 
 	@Override
 	protected void setSize(float width, float height) {
-		if (width == etfuturum$OLD_WIDTH && (Class<?>) getClass() == EntitySkeleton.class) {
+		if (width == etfuturum$OLD_WIDTH && ModernMobs.getType(this) == EntitySkeleton.class) {
 			width = etfuturum$WIDTH;
 			height = etfuturum$HEIGHT;
 		}

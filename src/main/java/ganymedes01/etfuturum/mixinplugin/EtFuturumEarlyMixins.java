@@ -590,6 +590,10 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("sounds.MixinEntityHorse");
 		}
 
+		if (ConfigSounds.armorEquip) {
+			mixins.add("sounds.MixinEntityLivingBase");
+		}
+
 		if (ConfigSounds.leashSounds) {
 			mixins.add("sounds.MixinEntityLiving");
 		}
