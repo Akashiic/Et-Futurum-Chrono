@@ -4,11 +4,14 @@ import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import ganymedes01.etfuturum.entities.EntityAbstractNautilus;
 import ganymedes01.etfuturum.entities.ModernMobs;
+import ganymedes01.etfuturum.potion.ModPotions;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.EnumCreatureAttribute;
 import net.minecraft.entity.boss.EntityWither;
+import net.minecraft.entity.monster.EntitySilverfish;
 import net.minecraft.entity.monster.EntitySkeleton;
+import net.minecraft.entity.monster.EntitySlime;
 import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
 import net.minecraft.world.World;
@@ -43,6 +46,12 @@ public abstract class MixinEntityLivingBase extends Entity {
 		Entity self = this;
 		if (effect.getPotionID() == Potion.wither.id) {
 			return !(self instanceof EntityWither) && !(self instanceof EntitySkeleton skeleton && skeleton.getSkeletonType() == etfuturum$WITHER_SKELETON);
+		}
+		if (ModPotions.infested != null && effect.getPotionID() == ModPotions.infested.id) {
+			return !(self instanceof EntitySilverfish);
+		}
+		if (ModPotions.oozing != null && effect.getPotionID() == ModPotions.oozing.id) {
+			return self.getClass() != EntitySlime.class;
 		}
 		return effect.getPotionID() != Potion.poison.id || !(self instanceof EntityAbstractNautilus);
 	}

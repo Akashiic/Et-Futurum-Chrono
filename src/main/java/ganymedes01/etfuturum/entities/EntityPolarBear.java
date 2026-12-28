@@ -194,7 +194,7 @@ public class EntityPolarBear extends EntityAnimal implements INeutralMob {
 			moveFlying(strafe, forward, SWIM_ACCELERATION);
 			moveEntity(motionX, motionY, motionZ);
 			motionX *= WATER_DRAG;
-			motionY = motionY * 0.8D - 0.02D;
+			motionY = motionY * 0.8D - 0.005D;
 			motionZ *= WATER_DRAG;
 			if (isCollidedHorizontally && isOffsetPositionInLiquid(motionX, motionY + 0.6D - posY + lastY, motionZ)) {
 				motionY = 0.3D;

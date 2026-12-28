@@ -213,8 +213,9 @@ public abstract class EntityAbstractWindCharge extends Entity implements IProjec
 	}
 
 	private static boolean isNotAngered(Entity entity) {
-		return entity instanceof EntityBreeze || entity instanceof EntitySkeleton || entity instanceof EntitySpider || entity instanceof EntitySlime
-				|| entity instanceof EntityZombie && !(entity instanceof EntityPigZombie) && !(entity instanceof EntityDrowned);
+		return entity instanceof EntityBreeze || entity instanceof EntitySpider || entity.getClass() == EntitySlime.class
+				|| entity instanceof EntitySkeleton skeleton && skeleton.getSkeletonType() != 1 && !(entity instanceof EntityParched)
+				|| entity instanceof EntityZombie zombie && !zombie.isVillager() && !(entity instanceof EntityPigZombie) && !(entity instanceof EntityDrowned);
 	}
 
 	/**

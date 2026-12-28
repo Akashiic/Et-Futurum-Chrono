@@ -4,6 +4,7 @@ import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import ganymedes01.etfuturum.entities.HorseBreeding;
 import ganymedes01.etfuturum.entities.ai.EntityAITemptWith;
+import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityAgeable;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.attributes.IAttribute;
@@ -33,6 +34,8 @@ public abstract class MixinEntityHorse extends EntityAnimal {
 	private static final double etfuturum$TEMPT_SPEED = 1.25D;
 	@Unique
 	private static final int etfuturum$WHEAT_GROWTH = 20;
+	@Unique
+	private static final int etfuturum$SKELETON = 4;
 
 	@Shadow
 	@Final
@@ -41,6 +44,9 @@ public abstract class MixinEntityHorse extends EntityAnimal {
 	protected MixinEntityHorse(World world) {
 		super(world);
 	}
+
+	@Shadow
+	public abstract int getHorseType();
 
 	@Shadow
 	public abstract boolean func_110256_cu/*isUndead*/();
@@ -102,5 +108,21 @@ public abstract class MixinEntityHorse extends EntityAnimal {
 			foal.getEntityAttribute(horseJumpStrength).setBaseValue(HorseBreeding.getValue(this, mate, horseJumpStrength, 0.4D, 1, rand));
 			foal.getEntityAttribute(SharedMonsterAttributes.movementSpeed).setBaseValue(HorseBreeding.getValue(this, mate, SharedMonsterAttributes.movementSpeed, 0.1125D, 0.3375D, rand));
 		}
+	}
+
+	/**
+	 * Skeleton horses carry their rider through water.
+	 */
+	@Override
+	public boolean shouldDismountInWater(Entity rider) {
+		return super.shouldDismountInWater(rider) && !(etfuturum$isModern() && getHorseType() == etfuturum$SKELETON);
+	}
+
+	/**
+	 * Skeleton horses don't swim.
+	 */
+	@Override
+	public void setJumping(boolean jumps) {
+		super.setJumping(jumps && !(isInWater() && etfuturum$isModern() && getHorseType() == etfuturum$SKELETON));
 	}
 }

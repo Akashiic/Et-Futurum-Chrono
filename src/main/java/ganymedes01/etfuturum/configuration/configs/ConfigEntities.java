@@ -104,6 +104,7 @@ public class ConfigEntities extends ConfigBase {
 	public static boolean modernRidingHeights;
 	public static boolean enableModernImmunities;
 	public static boolean enableModernDespawning;
+	public static boolean enableModernMobSwimming;
 	public static boolean enableDrowned;
 	public static boolean enableFrostbites;
 	public static boolean enableSulfurCubes;
@@ -286,6 +287,7 @@ public class ConfigEntities extends ConfigBase {
 		enableMarkers = getBoolean("enableMarkers", catMisc, true, "Places with data for map makers and other mods, only by commands. Clients never know about them.");
 		enableMannequins = getBoolean("enableMannequins", catMisc, true, "Things that look like players, for map makers and other mods, only by commands.");
 		enableModernImmunities = getBoolean("enableModernImmunities", catMisc, true, "Undead mobs don't drown, withers and wither skeletons don't wither, and nautiluses can't be poisoned. Those of other mods don't change.\nModified Classes: net.minecraft.entity.EntityLivingBase");
+		enableModernMobSwimming = getBoolean("enableModernMobSwimming", catMisc, true, "Mobs swim half as fast and sink slower in water, and skeleton horses walk on the ground of it without losing their speed. Those of other mods don't change.\nModified Classes: net.minecraft.entity.EntityLivingBase");
 		enableModernDespawning = getBoolean("enableModernDespawning", catMisc, true, "Mobs that ride something or have a lead don't despawn, and villagers can't have a lead. Those of other mods don't change.\nModified Classes: net.minecraft.entity.EntityLiving");
 		modernRidingHeights = getBoolean("modernRidingHeights", catMisc, true, "Players and mobs sit as high on animals, spiders, minecarts and other mobs as in newer versions. Those of other mods don't change.\nModified Classes: net.minecraft.entity.Entity net.minecraft.entity.passive.EntityChicken net.minecraft.entity.passive.EntityHorse");
 		hasLlamas = enableLlamas || enableWanderingTraders;

@@ -7,6 +7,7 @@ import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.blocks.BlockFrostedIce;
 import ganymedes01.etfuturum.ModItems;
 import ganymedes01.etfuturum.client.particle.CustomParticles;
+import ganymedes01.etfuturum.configuration.configs.ConfigEntities;
 import ganymedes01.etfuturum.core.handlers.EffectHandler;
 import ganymedes01.etfuturum.core.handlers.GoldenDandelionHandler;
 import ganymedes01.etfuturum.entities.ai.CubeMoveHelper;
@@ -494,7 +495,9 @@ public class EntitySulfurCube extends EntityAgeable implements IBucketable {
 	private void moveInLiquid(SulfurCubeArchetype archetype) {
 		Material liquid = isInWater() ? Material.water : Material.lava;
 		super.moveEntityWithHeading(0, 0);
-		motionY += LESS_GRAVITY_IN_LIQUID;
+		if (liquid == Material.lava || !ConfigEntities.enableModernMobSwimming) {
+			motionY += LESS_GRAVITY_IN_LIQUID;
+		}
 		if (archetype.buoyant) {
 			double immersion = getLiquidHeight(liquid) - height * 0.2D + 0.2D * MathHelper.sin(ticksExisted * 0.4F);
 			if (immersion > 0) {
