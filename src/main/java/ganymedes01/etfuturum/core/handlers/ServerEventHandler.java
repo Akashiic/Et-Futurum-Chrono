@@ -63,6 +63,7 @@ import ganymedes01.etfuturum.entities.EntityAxolotl;
 import ganymedes01.etfuturum.entities.EntityBoostingFireworkRocket;
 import ganymedes01.etfuturum.entities.EntityBrownMooshroom;
 import ganymedes01.etfuturum.entities.EntityCamelHusk;
+import ganymedes01.etfuturum.entities.EntityCat;
 import ganymedes01.etfuturum.entities.EntityDrowned;
 import ganymedes01.etfuturum.entities.EntityEndermite;
 import ganymedes01.etfuturum.entities.EntityFox;
@@ -168,6 +169,7 @@ import net.minecraft.entity.passive.EntityMooshroom;
 import net.minecraft.entity.passive.EntityPig;
 import net.minecraft.entity.passive.EntitySheep;
 import net.minecraft.entity.passive.EntitySquid;
+import net.minecraft.entity.passive.EntityTameable;
 import net.minecraft.entity.passive.EntityVillager;
 import net.minecraft.entity.passive.EntityWolf;
 import net.minecraft.entity.player.EntityPlayer;
@@ -183,6 +185,7 @@ import net.minecraft.item.ItemBucket;
 import net.minecraft.item.ItemHoe;
 import net.minecraft.item.ItemPotion;
 import net.minecraft.item.ItemShears;
+import net.minecraft.item.ItemSoup;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.ItemTool;
 import net.minecraft.nbt.NBTTagCompound;
@@ -1844,22 +1847,12 @@ public class ServerEventHandler {
 			if (!animal.isChild()) {
 				if (isNewFood(animal, stack) && animal.getGrowingAge() == 0)
 					setAnimalInLove(animal, event.entityPlayer, stack);
-			} else if (ConfigEntities.enableBabyGrowthBoost && isFoodItem(animal, stack) && !feedsOwnBabies(animal) && !(animal instanceof EntityWolf wolf && wolf.isTamed() && wolf.getHealth() < wolf.getMaxHealth())) {
+			} else if (ConfigEntities.enableBabyGrowthBoost && isFoodItem(animal, stack) && !feedsOwnBabies(animal) && !isTamedOrHealedByFood(animal)) {
 				feedBaby(animal, event.entityPlayer, stack);
 			}
 
-			//Sheep dying with modded dyes
-			if (animal instanceof EntitySheep sheep && stack.getItem() != Items.dye && !animal.worldObj.isRemote) {
-				for (int oreID : OreDictionary.getOreIDs(stack)) {
-					int fleeceColour = ~ArrayUtils.indexOf(ModRecipes.ore_dyes, OreDictionary.getOreName(oreID)) & 15;
-					if (ArrayUtils.contains(ModRecipes.ore_dyes, OreDictionary.getOreName(oreID)) && sheep.getFleeceColor() != fleeceColour
-							&& !sheep.getSheared()) {
-						sheep.setFleeceColor(fleeceColour);
-						if (!event.entityPlayer.capabilities.isCreativeMode)
-							--stack.stackSize;
-						break;
-					}
-				}
+			if (animal instanceof EntitySheep sheep && !world.isRemote) {
+				dyeSheep(sheep, event.entityPlayer, stack);
 			}
 		}
 
@@ -1893,6 +1886,23 @@ public class ServerEventHandler {
 		}
 	}
 
+	/**
+	 * Vanilla dyes change the colour by themselves, but without a sound.
+	 */
+	private static void dyeSheep(EntitySheep sheep, EntityPlayer player, ItemStack stack) {
+		int color = ModRecipes.getDyeColor(stack);
+		if (color < 0 || sheep.getSheared() || sheep.getFleeceColor() == color) {
+			return;
+		}
+		sheep.playSound(Reference.MCAssetVer + ":item.dye.use", 1, 1);
+		if (stack.getItem() != Items.dye) {
+			sheep.setFleeceColor(color);
+			if (!player.capabilities.isCreativeMode && --stack.stackSize <= 0) {
+				player.inventory.setInventorySlotContents(player.inventory.currentItem, null);
+			}
+		}
+	}
+
 	private void setAnimalInLove(EntityAnimal animal, EntityPlayer player, ItemStack stack) {
 		if (!animal.isInLove()) {
 			animal.func_146082_f(player); // setInLove
@@ -1922,12 +1932,20 @@ public class ServerEventHandler {
 
 		if (!player.capabilities.isCreativeMode)
 			if (--stack.stackSize <= 0)
-				player.inventory.setInventorySlotContents(player.inventory.currentItem, null);
+				player.inventory.setInventorySlotContents(player.inventory.currentItem, stack.getItem() instanceof ItemSoup ? new ItemStack(Items.bowl) : null);
 	}
 
 	/**
 	 * These already grow when they are clicked with food.
 	 */
+	/**
+	 * @return If food does something else to that baby
+	 */
+	private static boolean isTamedOrHealedByFood(EntityAnimal animal) {
+		return (animal instanceof EntityWolf || animal instanceof EntityCat) && ((EntityTameable) animal).isTamed() && animal.getHealth() < animal.getMaxHealth()
+				|| animal instanceof EntityCat cat && !cat.isTamed();
+	}
+
 	private static boolean feedsOwnBabies(EntityAnimal animal) {
 		return animal instanceof EntityHorse || animal instanceof EntityAxolotl || animal instanceof EntityAbstractNautilus;
 	}

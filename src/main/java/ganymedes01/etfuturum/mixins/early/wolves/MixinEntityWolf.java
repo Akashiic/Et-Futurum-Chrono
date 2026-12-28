@@ -2,12 +2,16 @@ package ganymedes01.etfuturum.mixins.early.wolves;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
+import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import ganymedes01.etfuturum.entities.DyeMixing;
 import ganymedes01.etfuturum.entities.EntityArmourStand;
 import ganymedes01.etfuturum.entities.INeutralMob;
 import ganymedes01.etfuturum.entities.ModernMobs;
 import ganymedes01.etfuturum.entities.ai.NeutralAnger;
 import ganymedes01.etfuturum.entities.ai.WolfTasks;
+import ganymedes01.etfuturum.lib.Reference;
+import ganymedes01.etfuturum.recipes.ModRecipes;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityAgeable;
 import net.minecraft.entity.EntityLivingBase;
@@ -18,6 +22,7 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Items;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemFood;
+import net.minecraft.item.ItemSoup;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.world.World;
@@ -60,6 +65,9 @@ public abstract class MixinEntityWolf extends EntityTameable implements INeutral
 
 	@Shadow
 	public abstract int getCollarColor();
+
+	@Shadow
+	public abstract void setCollarColor(int color);
 
 	@Override
 	public NeutralAnger etfuturum$getAnger() {
@@ -131,15 +139,37 @@ public abstract class MixinEntityWolf extends EntityTameable implements INeutral
 		return ModernMobs.isKnown(this) ? getMaxHealth() : health;
 	}
 
+	@WrapMethod(method = "interact")
+	private boolean giveBowlBack(EntityPlayer player, Operation<Boolean> original) {
+		ItemStack held = player.getHeldItem();
+		boolean used = original.call(player);
+		if (held != null && held.stackSize <= 0 && held.getItem() instanceof ItemSoup && player.getHeldItem() == null && ModernMobs.isKnown(this)) {
+			player.inventory.setInventorySlotContents(player.inventory.currentItem, new ItemStack(Items.bowl));
+		}
+		return used;
+	}
+
 	@Inject(method = "interact", at = @At("HEAD"), cancellable = true)
 	private void feed(EntityPlayer player, CallbackInfoReturnable<Boolean> cir) {
 		ItemStack held = player.getHeldItem();
 		if (held == null || !isTamed() || !ModernMobs.isKnown(this)) {
 			return;
 		}
-		if (held.getItem() == Items.dye && !func_152114_e/*isOwner*/(player)) {
-			cir.setReturnValue(super.interact(player));
-			return;
+		int dye = ModRecipes.getDyeColor(held);
+		if (dye >= 0) {
+			if (!func_152114_e/*isOwner*/(player)) {
+				cir.setReturnValue(super.interact(player));
+				return;
+			}
+			if (dye != getCollarColor()) {
+				setCollarColor(dye);
+				playSound(Reference.MCAssetVer + ":item.dye.use", 1, 1);
+				if (!player.capabilities.isCreativeMode && --held.stackSize <= 0) {
+					player.inventory.setInventorySlotContents(player.inventory.currentItem, null);
+				}
+				cir.setReturnValue(true);
+				return;
+			}
 		}
 		if (!isBreedingItem(held) || !(held.getItem() instanceof ItemFood food) || getHealth() >= getMaxHealth()) {
 			return;
@@ -147,7 +177,7 @@ public abstract class MixinEntityWolf extends EntityTameable implements INeutral
 		heal(food.func_150905_g/*getHealAmount*/(held) * etfuturum$HEALING);
 		playSound("random.eat", 1.0F, 1.0F + (rand.nextFloat() - rand.nextFloat()) * 0.2F);
 		if (!player.capabilities.isCreativeMode && --held.stackSize <= 0) {
-			player.inventory.setInventorySlotContents(player.inventory.currentItem, food.getContainerItem(held));
+			player.inventory.setInventorySlotContents(player.inventory.currentItem, null);
 		}
 		cir.setReturnValue(true);
 	}
