@@ -289,9 +289,9 @@ public class EntityBee extends EntityAnimal implements INoGravityEntity, INeutra
 	}
 
 	private boolean isNear(BlockPos pos, int distance) {
-		int x = pos.getX() - MathHelper.floor_double(posX);
-		int y = pos.getY() - MathHelper.floor_double(boundingBox.minY);
-		int z = pos.getZ() - MathHelper.floor_double(posZ);
+		double x = pos.getX() - MathHelper.floor_double(posX);
+		double y = pos.getY() - MathHelper.floor_double(boundingBox.minY);
+		double z = pos.getZ() - MathHelper.floor_double(posZ);
 		return x * x + y * y + z * z < distance * distance;
 	}
 
