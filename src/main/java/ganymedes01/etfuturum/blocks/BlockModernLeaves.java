@@ -42,7 +42,7 @@ public class BlockModernLeaves extends BaseLeaves implements IGrowable {
 
 	@Override
 	public int getRange(int meta) {
-		return meta < 2 ? 7 : 4;
+		return meta < 2 ? MODERN_RANGE : super.getRange(meta);
 	}
 
 	@Override

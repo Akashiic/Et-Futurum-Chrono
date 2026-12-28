@@ -23,7 +23,7 @@ public class BlockAzaleaLeaves extends BaseLeaves {
 
 	@Override
 	public int getRange(int meta) {
-		return 7;
+		return MODERN_RANGE;
 	}
 
 	@Override
