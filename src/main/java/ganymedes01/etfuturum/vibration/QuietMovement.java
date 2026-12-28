@@ -14,6 +14,7 @@ import net.minecraft.entity.item.EntityBoat;
 import net.minecraft.entity.item.EntityMinecart;
 import net.minecraft.entity.passive.EntityBat;
 import net.minecraft.entity.passive.EntityChicken;
+import net.minecraft.entity.player.EntityPlayer;
 
 /**
  * What can be heard by sculk sensors although the game has no steps for it.
@@ -28,7 +29,13 @@ public final class QuietMovement {
 	private QuietMovement() {
 	}
 
+	/**
+	 * Sneaking players have no steps in 1.7.10. Sculk doesn't hear them, but there is an advancement for not being heard.
+	 */
 	public static boolean isQuietWalker(Entity entity, boolean hasSteps) {
+		if (entity instanceof EntityPlayer) {
+			return entity.isSneaking();
+		}
 		if (hasSteps) {
 			return false;
 		}

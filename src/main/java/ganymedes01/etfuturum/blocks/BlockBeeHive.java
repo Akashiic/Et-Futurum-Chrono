@@ -4,7 +4,9 @@ import com.google.common.collect.Lists;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import ganymedes01.etfuturum.EtFuturum;
+import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.ModItems;
+import ganymedes01.etfuturum.advancement.OverworldAdvancement;
 import ganymedes01.etfuturum.client.particle.CustomParticles;
 import ganymedes01.etfuturum.core.utils.Utils;
 import ganymedes01.etfuturum.entities.EntityBee;
@@ -195,6 +197,7 @@ public class BlockBeeHive extends BlockContainer {
 		TileEntity te = world.getTileEntity(x, y, z);
 		if (!(te instanceof TileEntityBeeHive)) return false;
 		boolean flag = false;
+		boolean usesBottle = itemstack != null && itemstack.getItem() == Items.glass_bottle;
 		if (world.getBlockMetadata(x, y, z) > 6 && itemstack != null) {
 			if (itemstack.getItem() instanceof ItemShears) {
 				world.playSoundAtEntity(player, Reference.MCAssetVer + ":block.beehive.shear", 1.0F, 1.0F);
@@ -202,7 +205,7 @@ public class BlockBeeHive extends BlockContainer {
 				itemstack.damageItem(1, player);
 				VibrationManager.emit(world, VibrationEvent.SHEAR, x, y, z, player, null);
 				flag = true;
-			} else if (itemstack.getItem() == Items.glass_bottle) {
+			} else if (usesBottle) {
 				if (!player.capabilities.isCreativeMode) {
 					itemstack.stackSize--;
 				}
@@ -227,9 +230,9 @@ public class BlockBeeHive extends BlockContainer {
 				this.takeHoney((TileEntityBeeHive) te, player, TileEntityBeeHive.State.EMERGENCY);
 			} else {
 				this.takeHoney((TileEntityBeeHive) te);
-//              if (player instanceof ServerEntityPlayer) {
-//                  CriteriaTriggers.SAFELY_HARVEST_HONEY.test((ServerEntityPlayer)player, pos, itemstack1);
-//              }
+				if (usesBottle) {
+					OverworldAdvancement.SAFELY_HARVEST_HONEY.award(player);
+				}
 			}
 			updateHiveState(world, x, y, z, false);
 			return true;
@@ -275,6 +278,9 @@ public class BlockBeeHive extends BlockContainer {
 				int fortune = EnchantmentHelper.getFortuneModifier(player);
 				boolean empty = beehivetileentity.hasNoBees() && beehivetileentity.getHoneyLevel() == 0;
 				if ((!empty && player.capabilities.isCreativeMode) || silk) {
+					if (silk && this == ModBlocks.BEE_NEST.get() && beehivetileentity.isFullOfBees()) {
+						OverworldAdvancement.SILK_TOUCH_NEST.award(player);
+					}
 					ArrayList<ItemStack> itemStacks = Lists.newArrayList(createHiveStack(beehivetileentity));
 					ForgeEventFactory.fireBlockHarvesting(itemStacks, world, this, x, y, z, meta, fortune, 1.0F, silk, player);
 					for (ItemStack stack : itemStacks) {

@@ -1,6 +1,7 @@
 package ganymedes01.etfuturum.inventory;
 
 import ganymedes01.etfuturum.ModBlocks;
+import ganymedes01.etfuturum.advancement.OverworldAdvancement;
 import ganymedes01.etfuturum.api.EnchantingFuelRegistry;
 import ganymedes01.etfuturum.lib.Reference;
 import ganymedes01.etfuturum.storage.EtFuturumPlayer;
@@ -246,6 +247,7 @@ public class ContainerEnchantment extends Container {
 
 				if (var6 != null) {
 					chargeForEnchant(player, rand, var5);
+					OverworldAdvancement.ENCHANT_ITEM.award(player);
 					world.playSoundEffect(posX + 0.5F, posY + 0.5F, posZ + 0.5F, Reference.MCAssetVer + ":block.enchantment_table.use", 1.0F, world.rand.nextFloat() * 0.1F + 0.9F);
 
 					if (var7)

@@ -4,6 +4,7 @@ import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 import cpw.mods.fml.relauncher.ReflectionHelper;
+import ganymedes01.etfuturum.advancement.OverworldAdvancement;
 import ganymedes01.etfuturum.core.utils.Logger;
 import ganymedes01.etfuturum.tileentities.TileEntitySculkCatalyst;
 import net.minecraft.entity.Entity;
@@ -106,6 +107,10 @@ public class SculkEventHandler {
 			return;
 		}
 		catalyst.bloomWithExperience(entity.posX, entity.posY, entity.posZ, experience);
+		Entity killer = entity.func_94060_bK/*getKillCredit*/();
+		if (killer instanceof EntityPlayer player && !(entity instanceof EntityPlayer)) {
+			OverworldAdvancement.KILL_MOB_NEAR_SCULK_CATALYST.award(player);
+		}
 		if (experience > 0) {
 			sculkAffectedEntities.add(entity);
 		}

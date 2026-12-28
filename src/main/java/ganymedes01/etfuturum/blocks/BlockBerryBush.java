@@ -4,9 +4,13 @@ import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import ganymedes01.etfuturum.ModItems;
 import ganymedes01.etfuturum.client.sound.ModSounds;
+import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
 import ganymedes01.etfuturum.core.utils.PlantRules;
 import ganymedes01.etfuturum.core.utils.Utils;
 import ganymedes01.etfuturum.ducks.IMovedEntity;
+import ganymedes01.etfuturum.ducks.IStuckEntity;
+import ganymedes01.etfuturum.entities.EntityBee;
+import ganymedes01.etfuturum.entities.EntityFox;
 import ganymedes01.etfuturum.lib.Reference;
 import net.minecraft.block.BlockBush;
 import net.minecraft.block.IGrowable;
@@ -31,6 +35,8 @@ import java.util.Random;
 public class BlockBerryBush extends BlockBush implements IGrowable {
 
 	private static final double MIN_MOVEMENT = 0.003D;
+	private static final double HORIZONTAL_SPEED = 0.8D;
+	private static final double VERTICAL_SPEED = 0.75D;
 
 	private IIcon[] icons;
 
@@ -62,10 +68,14 @@ public class BlockBerryBush extends BlockBush implements IGrowable {
 
 	@Override
 	public void onEntityCollidedWithBlock(World world, int x, int y, int z, Entity entity) {
-		if (entity instanceof EntityLivingBase) {
-			entity.motionX *= 0.3405D;
-			entity.motionY *= 0.3405D;
-			entity.motionZ *= 0.3405D;
+		if (entity instanceof EntityLivingBase && !(entity instanceof EntityFox) && !(entity instanceof EntityBee)) {
+			if (ConfigFunctions.enableModernEntityPhysics) {
+				((IStuckEntity) entity).etfuturum$slowDown(HORIZONTAL_SPEED, VERTICAL_SPEED);
+			} else {
+				entity.motionX *= 0.3405D;
+				entity.motionY *= 0.3405D;
+				entity.motionZ *= 0.3405D;
+			}
 			entity.fallDistance = 0;
 			if (!world.isRemote && world.getBlockMetadata(x, y, z) > 0 && getMovement(entity) >= MIN_MOVEMENT) {
 				entity.attackEntityFrom(SWEET_BERRY_BUSH, 1.0F);

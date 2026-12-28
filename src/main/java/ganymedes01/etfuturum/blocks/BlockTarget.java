@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.blocks;
 
+import ganymedes01.etfuturum.advancement.OverworldAdvancement;
 import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -8,7 +9,9 @@ import net.minecraft.block.material.Material;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.IProjectile;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.projectile.EntityArrow;
+import net.minecraft.entity.projectile.EntityThrowable;
 import net.minecraft.util.IIcon;
 import net.minecraft.util.MathHelper;
 import net.minecraft.util.MovingObjectPosition;
@@ -19,6 +22,9 @@ import net.minecraft.world.World;
 import java.util.Random;
 
 public class BlockTarget extends BaseBlock {
+
+	private static final int BULLSEYE_POWER = 15;
+	private static final double BULLSEYE_DISTANCE = 30;
 
 	private IIcon topIcon;
 
@@ -50,9 +56,19 @@ public class BlockTarget extends BaseBlock {
 		if (power == 0 && e instanceof IProjectile) {
 			int newMeta = determinePower(world, x, y, z, e);
 			world.setBlockMetadataWithNotify(x, y, z, newMeta, 3);
+			Entity shooter = e instanceof EntityArrow arrow ? arrow.shootingEntity : e instanceof EntityThrowable thrown ? thrown.getThrower() : null;
+			if (newMeta == BULLSEYE_POWER && shooter instanceof EntityPlayer player && isFar(player, x, z)) {
+				OverworldAdvancement.BULLSEYE.award(player);
+			}
 			int delay = e instanceof EntityArrow ? 20 : 8;
 			world.scheduleBlockUpdate(x, y, z, this, delay);
 		}
+	}
+
+	private static boolean isFar(Entity shooter, int x, int z) {
+		double distanceX = shooter.posX - x - 0.5D;
+		double distanceZ = shooter.posZ - z - 0.5D;
+		return distanceX * distanceX + distanceZ * distanceZ >= BULLSEYE_DISTANCE * BULLSEYE_DISTANCE;
 	}
 
 	private static double fractionalPos(double n) {

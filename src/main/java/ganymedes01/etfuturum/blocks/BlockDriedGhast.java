@@ -3,6 +3,7 @@ package ganymedes01.etfuturum.blocks;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import ganymedes01.etfuturum.ModBlocks;
+import ganymedes01.etfuturum.advancement.OverworldAdvancement;
 import ganymedes01.etfuturum.client.model.quad.MobBlockModels;
 import ganymedes01.etfuturum.client.model.quad.QuadModel;
 import ganymedes01.etfuturum.client.sound.ModSounds;
@@ -14,6 +15,7 @@ import ganymedes01.etfuturum.lib.Reference;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.IBlockAccess;
@@ -61,6 +63,9 @@ public class BlockDriedGhast extends BlockQuadModel {
 		world.setBlockMetadataWithNotify(x, y, z, HorizontalFacing.getFacingTowards(placer), 3);
 		if (CompatWater.isSubmerged(world, x, y, z)) {
 			playSound(world, x, y, z, "place_in_water");
+			if (placer instanceof EntityPlayer player) {
+				OverworldAdvancement.PLACE_DRIED_GHAST_IN_WATER.award(player);
+			}
 		}
 	}
 

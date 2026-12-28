@@ -14,6 +14,7 @@ import ganymedes01.etfuturum.EtFuturum;
 import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.ModEnchantments;
 import ganymedes01.etfuturum.ModItems;
+import ganymedes01.etfuturum.advancement.OverworldAdvancement;
 import ganymedes01.etfuturum.api.HoeRegistry;
 import ganymedes01.etfuturum.api.RawOreRegistry;
 import ganymedes01.etfuturum.api.StrippedLogRegistry;
@@ -75,6 +76,7 @@ import ganymedes01.etfuturum.entities.EntityRabbit;
 import ganymedes01.etfuturum.entities.EntityShulker;
 import ganymedes01.etfuturum.entities.EntityStray;
 import ganymedes01.etfuturum.entities.EntityGlowItemFrame;
+import ganymedes01.etfuturum.entities.EntitySniffer;
 import ganymedes01.etfuturum.entities.EntitySpectralArrow;
 import ganymedes01.etfuturum.entities.EntityTippedArrow;
 import ganymedes01.etfuturum.entities.EntityTippedArrowSkeleton;
@@ -1867,6 +1869,9 @@ public class ServerEventHandler {
 		animal.setGrowingAge(currentAge + age);
 		player.swingItem();
 		MobSoundHandler.playEatSound(animal);
+		if (animal instanceof EntitySniffer) {
+			OverworldAdvancement.FEED_SNIFFLET.award(player);
+		}
 
 		Random itemRand = animal.worldObj.rand;
 		for (int i = 0; i < 3; i++) {
@@ -2020,7 +2025,7 @@ public class ServerEventHandler {
 		if (ModPotions.glowing != null && !targetEntity.worldObj.isRemote && event.source.getSourceOfDamage() instanceof EntityTippedArrow arrow && arrow.isSpectral()) {
 			targetEntity.addPotionEffect(new PotionEffect(ModPotions.glowing.id, arrow.getGlowTicks()));
 		}
-		if (ConfigFunctions.enableHayBaleFalls
+		if (ConfigFunctions.enableHayBaleFalls && !ConfigFunctions.enableModernFalls
 				&& targetEntity.worldObj.getBlock(MathHelper.floor_double(targetEntity.posX), MathHelper.floor_double(targetEntity.posY - 0.20000000298023224D - targetEntity.yOffset), MathHelper.floor_double(targetEntity.posZ)) == Blocks.hay_block
 				&& event.source == DamageSource.fall) {
 			event.ammount *= ((float) ConfigFunctions.hayBaleReducePercent / (float) 100);

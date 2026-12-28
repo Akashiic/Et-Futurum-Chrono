@@ -1,6 +1,7 @@
 package ganymedes01.etfuturum.entities.villager;
 
 import ganymedes01.etfuturum.EtFuturum;
+import ganymedes01.etfuturum.advancement.OverworldAdvancement;
 import ganymedes01.etfuturum.entities.EntityWanderingTrader;
 import ganymedes01.etfuturum.network.MerchantOffersMessage;
 import net.minecraft.entity.Entity;
@@ -30,6 +31,7 @@ public class ContainerModernMerchant extends ContainerMerchant {
 	private static final int[][] TRADE_SLOT_POSITIONS = {{136, 37}, {162, 37}, {220, 37}};
 	/** How much further right everything is than in the one of this version. */
 	private static final int INVENTORY_OFFSET = 100;
+	private static final double STAR_TRADER_HEIGHT = 255;
 
 	private final IMerchant merchant;
 	private final EntityPlayer player;
@@ -251,6 +253,10 @@ public class ContainerModernMerchant extends ContainerMerchant {
 				left[isSwapped ? 0 : 1].stackSize -= used.getSecondItemToBuy().stackSize;
 			}
 			merchant.useRecipe(used);
+			OverworldAdvancement.TRADE.award(player);
+			if (player.posY >= STAR_TRADER_HEIGHT) {
+				OverworldAdvancement.TRADE_AT_WORLD_HEIGHT.award(player);
+			}
 			for (int i = 0; i < PAYMENT_SLOTS; i++) {
 				setInventorySlotContents(i, left[i] == null || left[i].stackSize <= 0 ? null : left[i]);
 			}

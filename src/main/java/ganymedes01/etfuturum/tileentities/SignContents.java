@@ -1,6 +1,7 @@
 package ganymedes01.etfuturum.tileentities;
 
 import ganymedes01.etfuturum.ModItems;
+import ganymedes01.etfuturum.advancement.OverworldAdvancement;
 import ganymedes01.etfuturum.blocks.IDegradable;
 import ganymedes01.etfuturum.core.utils.DyeUtils;
 import ganymedes01.etfuturum.lib.Reference;
@@ -115,7 +116,7 @@ public class SignContents {
 			return true;
 		}
 		ItemStack stack = player.getHeldItem();
-		if (stack == null || !apply(stack, side)) {
+		if (stack == null || !apply(player, stack, side)) {
 			if (!owner.isEditable()) {
 				return false;
 			}
@@ -133,7 +134,7 @@ public class SignContents {
 	 *
 	 * @return If it changed the sign
 	 */
-	private boolean apply(ItemStack stack, int side) {
+	private boolean apply(EntityPlayer player, ItemStack stack, int side) {
 		if (IDegradable.isWaxableMaterial(stack)) {
 			wax();
 			return true;
@@ -144,6 +145,9 @@ public class SignContents {
 		boolean glowInk = ModItems.GLOW_INK_SAC.isEnabled() && stack.getItem() == ModItems.GLOW_INK_SAC.get();
 		if (glowInk ? !glowing[side] : glowing[side] && isInkSac(stack)) {
 			glowing[side] = glowInk;
+			if (glowInk) {
+				OverworldAdvancement.MAKE_A_SIGN_GLOW.award(player);
+			}
 			playSound(glowInk ? ":item.glow_ink_sac.use" : ":item.ink_sac.use");
 			owner.onContentsChanged();
 			return true;
