@@ -43,9 +43,9 @@ import ganymedes01.etfuturum.ModItems;
 import ganymedes01.etfuturum.api.event.GlowLichenHighlightEvent;
 import ganymedes01.etfuturum.client.CamelRidingHandler;
 import ganymedes01.etfuturum.client.DarknessFog;
+import ganymedes01.etfuturum.client.DimensionFog;
 import ganymedes01.etfuturum.client.DrowningZombieShaker;
 import ganymedes01.etfuturum.client.DryFoliageColors;
-import ganymedes01.etfuturum.client.NetherFog;
 import ganymedes01.etfuturum.client.TotemAnimation;
 import ganymedes01.etfuturum.client.gui.NautilusDashBar;
 import ganymedes01.etfuturum.client.combat.AttackIndicator;
@@ -382,7 +382,7 @@ public class ClientProxy extends CommonProxy {
 			FMLCommonHandler.instance().bus().register(PlayerPushing.INSTANCE);
 		}
 		MinecraftForge.EVENT_BUS.register(new GlowLichenHighlightEvent());
-		MinecraftForge.EVENT_BUS.register(NetherFog.INSTANCE);
+		MinecraftForge.EVENT_BUS.register(DimensionFog.INSTANCE);
 		if (ConfigEntities.enableWardens) {
 			FMLCommonHandler.instance().bus().register(DarknessFog.INSTANCE);
 			MinecraftForge.EVENT_BUS.register(DarknessFog.INSTANCE);

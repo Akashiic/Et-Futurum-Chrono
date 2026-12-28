@@ -62,7 +62,7 @@ The first pull request was merged on December 23, 2026. Five days and 51 merged 
 | 🌍 Overworld | ✅ | Relief, caves, biomes, oceans, structures ([with VitaGenesis](#-the-family)) |
 | 🖥️ Screens and recipe book | ✅ | Menus, inventory, creative tabs, advancements, options and the recipe book |
 | ✋ Off hand | ✅ | Its own slot, swapped with F, for shields, torches, food, maps, totems and more |
-| 🌌 The End | 🔜 | Not started |
+| 🌌 The End | 🔜 | Started: the dragon fight, gateways, fog, music and advancements are in. Terrain and biomes of the outer islands ([with VitaGenesis](#-the-family)) are off by default |
 
 ✅ playable, with small gaps listed in [Coming next](#-coming-next) · 🔜 planned
 

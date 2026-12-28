@@ -2,6 +2,7 @@ package ganymedes01.etfuturum.world.end.dimension;
 
 import cpw.mods.fml.common.eventhandler.Event.Result;
 import ganymedes01.etfuturum.blocks.BlockChorusFlower;
+import ganymedes01.etfuturum.world.end.biome.EndBiome;
 import ganymedes01.etfuturum.world.end.gen.WorldGenEndIsland;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockFalling;
@@ -25,6 +26,10 @@ import net.minecraftforge.event.terraingen.PopulateChunkEvent;
 import java.util.List;
 import java.util.Random;
 
+/**
+ * The terrain of 1.9, or that of another mod: then this only passes everything on. Other mods look for this class by its name, and for its method
+ * getIslandHeightValue, so both have to stay.
+ */
 public class ChunkProviderEFREnd implements IChunkProvider {
 	/**
 	 * RNG.
@@ -67,8 +72,22 @@ public class ChunkProviderEFREnd implements IChunkProvider {
 	double[] ar;
 	double[] br;
 	private final WorldGenEndIsland endIslands = new WorldGenEndIsland();
+	/**
+	 * Of another mod, null for the terrain of this class.
+	 */
+	private final IChunkProvider generator;
+
+	ChunkProviderEFREnd(World world, IChunkProvider generator) {
+		this.worldObj = world;
+		this.generator = generator;
+		this.mapFeaturesEnabled = true;
+		this.rand = null;
+		this.lperlinNoise1 = this.lperlinNoise2 = this.perlinNoise1 = null;
+		this.islandNoise = null;
+	}
 
 	public ChunkProviderEFREnd(World worldObjIn, long seed) {
+		this.generator = null;
 		this.worldObj = worldObjIn;
 		this.mapFeaturesEnabled = true; //come back to
 		this.rand = new Random(seed);
@@ -80,7 +99,17 @@ public class ChunkProviderEFREnd implements IChunkProvider {
 		this.islandNoise = new NoiseGeneratorSimplex(this.rand);
 	}
 
+	/**
+	 * @return null if the terrain is that of this class
+	 */
+	public IChunkProvider getGenerator() {
+		return this.generator;
+	}
+
 	public Chunk provideChunk(int x, int z) {
+		if (this.generator != null) {
+			return this.generator.provideChunk(x, z);
+		}
 		Block[] ablock = new Block[32768];
 		byte[] meta = new byte[ablock.length];
 		this.rand.setSeed((long) x * 341873128712L + (long) z * 132897987541L);
@@ -208,7 +237,27 @@ public class ChunkProviderEFREnd implements IChunkProvider {
 		}
 	}
 
+	/**
+	 * Newer versions choose the biome by this same value in the middle of the chunk, with the same limits: below -20 for small islands, from 0 on for
+	 * midlands and above 40 for highlands.
+	 */
+	private float getHeightOfBiome(int chunkX, int chunkZ) {
+		BiomeGenBase biome = this.worldObj.getWorldChunkManager().getBiomeGenAt(chunkX * 16 + 8, chunkZ * 16 + 8);
+		if (biome instanceof EndBiome island) {
+			return switch (island.name) {
+				case "small_end_islands" -> -60.0F;
+				case "end_barrens" -> -10.0F;
+				case "end_midlands" -> 20.0F;
+				default -> 60.0F;
+			};
+		}
+		return 60.0F;
+	}
+
 	private float getIslandHeightValue(int p_185960_1_, int p_185960_2_, int p_185960_3_, int p_185960_4_) {
+		if (this.generator != null) {
+			return this.getHeightOfBiome(p_185960_1_, p_185960_2_);
+		}
 		float f = (float) (p_185960_1_ * 2 + p_185960_3_);
 		float f1 = (float) (p_185960_2_ * 2 + p_185960_4_);
 		float f2 = 100.0F - MathHelper.sqrt_float(f * f + f1 * f1) * 8.0F;
@@ -325,7 +374,7 @@ public class ChunkProviderEFREnd implements IChunkProvider {
 	 * Return true if all chunks have been saved.
 	 */
 	public boolean saveChunks(boolean p_73151_1_, IProgressUpdate p_73151_2_) {
-		return true;
+		return this.generator == null || this.generator.saveChunks(p_73151_1_, p_73151_2_);
 	}
 
 	/**
@@ -333,6 +382,9 @@ public class ChunkProviderEFREnd implements IChunkProvider {
 	 * unimplemented.
 	 */
 	public void saveExtraData() {
+		if (this.generator != null) {
+			this.generator.saveExtraData();
+		}
 	}
 
 	/**
@@ -360,6 +412,9 @@ public class ChunkProviderEFREnd implements IChunkProvider {
 	 * Returns a list of creatures of the specified type that can spawn at the given location.
 	 */
 	public List<SpawnListEntry> getPossibleCreatures(EnumCreatureType creatureType, int x, int p_73155_3_, int z) {
+		if (this.generator != null) {
+			return this.generator.getPossibleCreatures(creatureType, x, p_73155_3_, z);
+		}
 		return this.worldObj.getBiomeGenForCoords(x, z).getSpawnableList(creatureType);
 	}
 
@@ -367,7 +422,7 @@ public class ChunkProviderEFREnd implements IChunkProvider {
 	 * MCP name: {@code findClosestStructure}
 	 */
 	public ChunkPosition func_147416_a(World p_147416_1_, String p_147416_2_, int p_147416_3_, int p_147416_4_, int p_147416_5_) {
-		return null;
+		return this.generator == null ? null : this.generator.func_147416_a(p_147416_1_, p_147416_2_, p_147416_3_, p_147416_4_, p_147416_5_);
 	}
 
 	public int getLoadedChunkCount() {
@@ -375,6 +430,9 @@ public class ChunkProviderEFREnd implements IChunkProvider {
 	}
 
 	public void recreateStructures(int p_82695_1_, int p_82695_2_) {
+		if (this.generator != null) {
+			this.generator.recreateStructures(p_82695_1_, p_82695_2_);
+		}
 	}
 
 	@Override
@@ -384,6 +442,10 @@ public class ChunkProviderEFREnd implements IChunkProvider {
 
 	@Override
 	public void populate(IChunkProvider chunkProvider, int x, int z) {
+		if (this.generator != null) {
+			this.generator.populate(chunkProvider, x, z);
+			return;
+		}
 		BlockFalling.fallInstantly = true;
 
 		MinecraftForge.EVENT_BUS.post(new PopulateChunkEvent.Pre(chunkProvider, worldObj, rand, x, z, false));

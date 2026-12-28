@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.mixins.early.endflashes.client;
 
+import ganymedes01.etfuturum.client.DragonFightStatus;
 import ganymedes01.etfuturum.client.ModernLightmap;
 import ganymedes01.etfuturum.configuration.configs.ConfigWorld;
 import ganymedes01.etfuturum.core.handlers.ClientEventHandler;
@@ -83,8 +84,10 @@ public class MixinEntityRenderer {
 		}
 
 		float intensity = ClientEventHandler.getEndFlashIntensity(p_78472_1_);
-		if (this.bossColorModifier > 0.0F) {
+		if (DragonFightStatus.INSTANCE.isActive()) {
 			intensity /= 3.0F;
+		}
+		if (this.bossColorModifier > 0.0F) {
 			float blend = this.bossColorModifierPrev
 					+ (this.bossColorModifier - this.bossColorModifierPrev) * p_78472_1_;
 			this.etfu$darkeningRed = 1.0F - (1.0F - 0.7F) * blend;

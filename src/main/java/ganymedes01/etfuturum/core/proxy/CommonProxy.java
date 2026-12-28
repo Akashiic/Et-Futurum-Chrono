@@ -9,6 +9,8 @@ import cpw.mods.fml.relauncher.Side;
 import ganymedes01.etfuturum.EtFuturum;
 import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.ModItems;
+import ganymedes01.etfuturum.advancement.EndAdvancement;
+import ganymedes01.etfuturum.advancement.EndAdvancementHandler;
 import ganymedes01.etfuturum.advancement.NetherAdvancement;
 import ganymedes01.etfuturum.advancement.NetherAdvancementHandler;
 
@@ -309,6 +311,11 @@ public class CommonProxy implements IGuiHandler {
 			NetherAdvancement.register();
 			FMLCommonHandler.instance().bus().register(NetherAdvancementHandler.INSTANCE);
 			MinecraftForge.EVENT_BUS.register(NetherAdvancementHandler.INSTANCE);
+		}
+		if (ConfigFunctions.enableEndAdvancements) {
+			EndAdvancement.register();
+			FMLCommonHandler.instance().bus().register(EndAdvancementHandler.INSTANCE);
+			MinecraftForge.EVENT_BUS.register(EndAdvancementHandler.INSTANCE);
 		}
 
 		if (ModItems.TOTEM_OF_UNDYING.isEnabled()) {

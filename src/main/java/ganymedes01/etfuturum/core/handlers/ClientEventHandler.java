@@ -15,9 +15,11 @@ import ganymedes01.etfuturum.api.mappings.MultiBlockSoundContainer;
 import ganymedes01.etfuturum.blocks.BlockPowderSnow;
 import ganymedes01.etfuturum.blocks.BlockShulkerBox;
 import ganymedes01.etfuturum.blocks.IDegradable;
+import ganymedes01.etfuturum.client.DimensionFog;
+import ganymedes01.etfuturum.client.DragonFightStatus;
+import ganymedes01.etfuturum.client.EndAmbience;
 import ganymedes01.etfuturum.client.EndFlashState;
 import ganymedes01.etfuturum.client.NetherAmbience;
-import ganymedes01.etfuturum.client.NetherFog;
 import ganymedes01.etfuturum.client.OpenGLHelper;
 import ganymedes01.etfuturum.client.OverworldFog;
 import ganymedes01.etfuturum.client.SpawnChunkProgress;
@@ -32,6 +34,7 @@ import ganymedes01.etfuturum.client.renderer.entity.elytra.LayerBetterElytra;
 import ganymedes01.etfuturum.client.sound.BeeFlySound;
 import ganymedes01.etfuturum.client.sound.BiomeMusic;
 import ganymedes01.etfuturum.client.sound.EndFlashSound;
+import ganymedes01.etfuturum.client.sound.MoodSounds;
 import ganymedes01.etfuturum.client.sound.ElytraSound;
 import ganymedes01.etfuturum.client.sound.ModSounds;
 import ganymedes01.etfuturum.client.sound.NetherSounds;
@@ -130,6 +133,8 @@ public class ClientEventHandler {
 
 	public static final ClientEventHandler INSTANCE = new ClientEventHandler();
 	private final Minecraft mc = FMLClientHandler.instance().getClient();
+	private static final ResourceLocation CAVE_SOUND = new ResourceLocation("ambient.cave.cave");
+	private final MoodSounds endMood = new MoodSounds(true);
 	private final EndFlashState endFlashState = new EndFlashState();
 	private final UnderwaterAmbience underwaterAmbience = new UnderwaterAmbience();
 	private final NetherParticles netherParticles = new NetherParticles();
@@ -217,7 +222,8 @@ public class ClientEventHandler {
 		applyNextEntitySound();
 		underwaterAmbience.tick(mc, player);
 
-		NetherFog.INSTANCE.tick(world, mc.renderViewEntity);
+		DragonFightStatus.INSTANCE.tick(world);
+		DimensionFog.INSTANCE.tick(world, mc.renderViewEntity);
 		if (ConfigWorld.enableNewOverworldBiomes) {
 			OverworldFog.INSTANCE.tick(world, mc.renderViewEntity);
 		}
@@ -229,6 +235,11 @@ public class ClientEventHandler {
 			netherSounds.tick(mc, world, player);
 		} else {
 			netherSounds.reset();
+		}
+		if (ConfigSounds.endAmbience && EndAmbience.isEnd(world)) {
+			endMood.tick(mc.getSoundHandler(), world, player, CAVE_SOUND);
+		} else {
+			endMood.reset();
 		}
 
 		tickEndFlashes(world);
@@ -532,6 +543,10 @@ public class ClientEventHandler {
 			if (ConfigSounds.rainSounds && event.name.equals("ambient.weather.rain")) {
 				event.result = new PositionedSoundRecord(new ResourceLocation(Reference.MCAssetVer + ":weather.rain" + (event.sound.getPitch() < 1.0F ? ".above" : "")),
 						event.sound.getVolume(), event.sound.getPitch(), x + 0.5F, y + 0.5F, z + 0.5F);
+			}
+
+			if (ConfigSounds.endAmbience && event.name.equals("ambient.cave.cave") && !(event.sound instanceof MoodSounds.MoodSound) && EndAmbience.isEnd(world)) {
+				event.result = null; //The server plays them everywhere in the End
 			}
 
 			if (ConfigSounds.netherAmbience && NetherAmbience.isNether(world)) {

@@ -4,6 +4,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import ganymedes01.etfuturum.client.sound.BiomeMusic;
 import ganymedes01.etfuturum.client.sound.FadingMusic;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.audio.ISound;
 import net.minecraft.client.audio.MusicTicker;
 import net.minecraft.client.audio.MusicTicker.MusicType;
@@ -36,11 +37,19 @@ public class MixinMusicTicker {
 	}
 
 	/**
+	 * MCP name: {@code getAmbientMusicType}
+	 */
+	@WrapOperation(method = "update", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/Minecraft;func_147109_W()Lnet/minecraft/client/audio/MusicTicker$MusicType;"))
+	private MusicType getType(Minecraft mc, Operation<MusicType> original) {
+		return BiomeMusic.getType(original.call(mc));
+	}
+
+	/**
 	 * The track that is playing stops when it is not this one.
 	 */
 	@WrapOperation(method = "update", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/audio/MusicTicker$MusicType;getMusicTickerLocation()Lnet/minecraft/util/ResourceLocation;", ordinal = 0))
 	private ResourceLocation keepPlaying(MusicType type, Operation<ResourceLocation> original) {
-		return BiomeMusic.canKeepPlaying(type, field_147678_c) ? field_147678_c.getPositionedSoundLocation() : original.call(type);
+		return BiomeMusic.canKeepPlaying(type, field_147678_c) ? field_147678_c.getPositionedSoundLocation() : BiomeMusic.getFixedMusic(type);
 	}
 
 	@WrapOperation(method = "update", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/audio/MusicTicker$MusicType;getMusicTickerLocation()Lnet/minecraft/util/ResourceLocation;", ordinal = 1))
@@ -53,7 +62,7 @@ public class MixinMusicTicker {
 	 */
 	@WrapOperation(method = "update", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/audio/MusicTicker$MusicType;func_148634_b()I"))
 	private int getMinDelay(MusicType type, Operation<Integer> original) {
-		return BiomeMusic.isWorldMusic(type) ? BiomeMusic.MIN_DELAY : original.call(type);
+		return BiomeMusic.getMinDelay(type, original.call(type));
 	}
 
 	/**
@@ -61,6 +70,6 @@ public class MixinMusicTicker {
 	 */
 	@WrapOperation(method = "update", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/audio/MusicTicker$MusicType;func_148633_c()I"))
 	private int getMaxDelay(MusicType type, Operation<Integer> original) {
-		return BiomeMusic.isWorldMusic(type) ? BiomeMusic.MAX_DELAY : original.call(type);
+		return BiomeMusic.getMaxDelay(type, original.call(type));
 	}
 }

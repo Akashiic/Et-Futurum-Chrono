@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.world.end.fight;
 
+import ganymedes01.etfuturum.EtFuturum;
 import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.api.event.DragonSummonedEvent;
 import ganymedes01.etfuturum.compat.ModsList;
@@ -7,6 +8,7 @@ import ganymedes01.etfuturum.configuration.configs.ConfigMechanics;
 import ganymedes01.etfuturum.entities.EntityPlacedEndCrystal;
 import ganymedes01.etfuturum.entities.dragon.DragonBrain;
 import ganymedes01.etfuturum.lib.Reference;
+import ganymedes01.etfuturum.network.DragonFightMessage;
 import ganymedes01.etfuturum.world.end.dimension.WorldProviderEFREnd;
 import ganymedes01.etfuturum.world.end.gen.WorldGenEndGateway;
 import net.minecraft.entity.boss.EntityDragon;
@@ -27,6 +29,7 @@ import net.minecraft.world.WorldProviderEnd;
 import net.minecraft.world.WorldSavedData;
 import net.minecraft.world.WorldServer;
 import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.common.util.FakePlayer;
 
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -46,6 +49,7 @@ public final class EndDragonFight extends WorldSavedData {
 	private static final String NAME = Reference.MOD_ID + "_dragon_fight";
 	private static final double PLAYER_RANGE_SQ = 192 * 192;
 	private static final int PLAYER_INTERVAL = 20;
+	private static final int REPEAT_INTERVALS = 5;
 	private static final int MAX_TICKS_WITHOUT_DRAGON = 1200;
 	/** When the place where the dragon was last gets loaded, if it isn't there. */
 	private static final int TICKS_BEFORE_SEARCH = 20;
@@ -88,6 +92,11 @@ public final class EndDragonFight extends WorldSavedData {
 	private boolean hasPlayers;
 	private int playerTicks = PLAYER_INTERVAL;
 	private int ticksWithoutDragon;
+	private float dragonHealth = 1;
+	private String dragonName = "";
+	/** What each player in the End was told last */
+	private final Map<EntityPlayerMP, DragonFightMessage> told = new WeakHashMap<>();
+	private int intervalsToRepeat;
 
 	/**
 	 * The game creates it like this.
@@ -132,7 +141,9 @@ public final class EndDragonFight extends WorldSavedData {
 	void tick(WorldServer world) {
 		if (++playerTicks >= PLAYER_INTERVAL) {
 			playerTicks = 0;
-			hasPlayers = !getPlayers(world).isEmpty();
+			List<EntityPlayerMP> players = getPlayers(world);
+			hasPlayers = !players.isEmpty();
+			tellPlayers(world, players);
 		}
 		if (!hasPlayers || !loadChunks(world, needsScan ? SCAN_RADIUS : ARENA_RADIUS)) {
 			return;
@@ -175,6 +186,26 @@ public final class EndDragonFight extends WorldSavedData {
 			}
 		}
 		return players;
+	}
+
+	/**
+	 * Everyone in the End, also those who don't fight, because clients can't know if the server has this fight. It is repeated now and then in case
+	 * someone was away for less than an interval.
+	 */
+	private void tellPlayers(World world, List<EntityPlayerMP> fighting) {
+		told.keySet().retainAll(world.playerEntities);
+		if (++intervalsToRepeat >= REPEAT_INTERVALS) {
+			intervalsToRepeat = 0;
+			told.clear();
+		}
+		for (Object entity : world.playerEntities) {
+			if (entity instanceof EntityPlayerMP player && !(player instanceof FakePlayer) && player.playerNetServerHandler != null) {
+				DragonFightMessage message = new DragonFightMessage(!needsScan && !isDragonKilled && fighting.contains(player), dragonHealth, dragonName);
+				if (!message.equals(told.put(player, message))) {
+					EtFuturum.networkWrapper.sendTo(message, player);
+				}
+			}
+		}
 	}
 
 	/**
@@ -277,6 +308,8 @@ public final class EndDragonFight extends WorldSavedData {
 			return;
 		}
 		ticksWithoutDragon = 0;
+		dragonHealth = MathHelper.clamp_float(updated.getHealth() / updated.getMaxHealth(), 0, 1);
+		dragonName = updated.getCustomNameTag();
 		int chunkX = MathHelper.floor_double(updated.posX) >> 4;
 		int chunkZ = MathHelper.floor_double(updated.posZ) >> 4;
 		if (chunkX != dragonChunkX || chunkZ != dragonChunkZ) {
