@@ -55,6 +55,7 @@ public class ConfigEntities extends ConfigBase {
 	public static boolean enableModernBatSpawns;
 	public static boolean enableWaterAvoidingMobs;
 	public static boolean enableModernMeleeAttacks;
+	public static boolean enableModernSight;
 	public static boolean enableModernLocalDifficulty;
 	public static boolean enableModernVillagers;
 	public static boolean enableFoxes;
@@ -263,6 +264,7 @@ public class ConfigEntities extends ConfigBase {
 		enableModernLocalDifficulty = getBoolean("enableModernLocalDifficulty", catMisc, true, "The chance of monsters to have armor, enchantments and other abilities depends on the difficulty, the age of the world, the time that players spent in the area and the moon in the same way as in newer versions. There are none in easy difficulty.\nModified Classes: net.minecraft.world.World");
 		enableModernIronGolems = getBoolean("enableModernIronGolems", catMisc, true, "Iron golems can't be pushed back, climb full blocks, stay angry at players for a while and are repaired with iron ingots. Those of other mods don't change.\nModified Classes: net.minecraft.entity.monster.EntityIronGolem");
 		enableModernWolves = getBoolean("enableModernWolves", catMisc, true, "Tamed wolves have 40 health and take full damage, wild ones hit as hard as tamed ones, stay angry for a while and hunt rabbits, foxes, baby turtles and skeletons more often. They eat fish, and their food heals twice as much. Those of other mods don't change.\nModified Classes: net.minecraft.entity.passive.EntityWolf");
+		enableModernSight = getBoolean("enableModernSight", catMisc, true, "Tall grass, flowers, crops and other blocks without collision no longer hide anyone from mobs.\nModified Classes: net.minecraft.entity.EntityLivingBase");
 		enableModernAnimals = getBoolean("enableModernAnimals", catMisc, true, "Sheep have the colors of their biome, foals inherit the values of their parents like in newer versions, horses eat carrots instead of bread and follow golden food, calves can't be milked, squids flee, ocelots hunt more often, and burning animals run to water. Those of other mods don't change.\nModified Classes: net.minecraft.entity.ai.EntityAIPanic, net.minecraft.entity.passive.EntityCow, net.minecraft.entity.passive.EntityHorse, net.minecraft.entity.passive.EntityOcelot, net.minecraft.entity.passive.EntityPig, net.minecraft.entity.passive.EntitySheep, net.minecraft.entity.passive.EntitySquid");
 		enableModernSnowGolems = getBoolean("enableModernSnowGolems", catMisc, true, "Snow golems leave snow in all biomes where they don't melt, but not if the game rule mobGriefing is off. Those of other mods don't change.\nModified Classes: net.minecraft.entity.monster.EntitySnowman");
 		enableModernBatSpawns = getBoolean("enableModernBatSpawns", catMisc, true, "Bats spawn in dark caves at any height, also above sea level, but only on stone, granite, diorite, andesite, tuff and deepslate.\nModified Classes: net.minecraft.entity.passive.EntityBat");
