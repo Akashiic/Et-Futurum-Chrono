@@ -58,6 +58,7 @@ public class ConfigEntities extends ConfigBase {
 	public static boolean enableModernLooting;
 	public static boolean enableModernMeleeAttacks;
 	public static boolean enableModernSight;
+	public static boolean enableModernSpawnLists;
 	public static boolean enableModernLocalDifficulty;
 	public static boolean enableModernVillagers;
 	public static boolean enableFoxes;
@@ -272,6 +273,7 @@ public class ConfigEntities extends ConfigBase {
 		enableModernBatSpawns = getBoolean("enableModernBatSpawns", catMisc, true, "Bats spawn in dark caves at any height, also above sea level, but only on stone, granite, diorite, andesite, tuff and deepslate.\nModified Classes: net.minecraft.entity.passive.EntityBat");
 		enableWaterAvoidingMobs = getBoolean("enableWaterAvoidingMobs", catMisc, true, "Mobs that walk around without a goal stay on land. Those of other mods don't change.\nModified Classes: net.minecraft.entity.ai.EntityAIWander");
 		enableModernIdling = getBoolean("enableModernIdling", catMisc, true, "Mobs without a goal walk around three times as often as in 1.7.10, and look around more. Sheep eat grass three times as often. Those of other mods don't change.\nModified Classes: net.minecraft.entity.ai.EntityAIWander net.minecraft.entity.ai.EntityAIWatchClosest net.minecraft.entity.ai.EntityAILookIdle net.minecraft.entity.ai.EntityAIEatGrass net.minecraft.entity.ai.EntityAILookAtVillager");
+		enableModernSpawnLists = getBoolean("enableModernSpawnLists", catMisc, true, "The biomes of vanilla have the mobs of newer versions, also their rare variants. Squids only spawn in rivers and oceans, badlands have farm animals, and rabbits live in deserts, taigas, flower forests and snowy plains. Doesn't change biomes and mobs of other mods.");
 		enableModernLooting = getBoolean("enableModernLooting", catMisc, true, "Looting gives more chicken and spider eyes and makes rare drops, like wither skeleton skulls, more likely. Zombie horses always drop rotten flesh. Mobs of other mods don't change.\nModified Classes: net.minecraft.entity.EntityLivingBase net.minecraft.entity.monster.EntityBlaze net.minecraft.entity.monster.EntitySkeleton net.minecraft.entity.monster.EntitySpider net.minecraft.entity.passive.EntityChicken net.minecraft.entity.passive.EntityHorse");
 		enableModernVillagers = getBoolean("enableModernVillagers", catMisc, true, "Villagers and zombie villagers look like in newer versions, with clothes for their biome and profession. Those with a profession of another mod keep their look. Only for their looks.");
 		enableSquidInk = getBoolean("enableSquidInk", catMisc, true, "Squids squirt a cloud of black ink when they are attacked.\nModified Classes: net.minecraft.entity.passive.EntitySquid");
