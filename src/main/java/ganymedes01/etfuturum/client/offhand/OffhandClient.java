@@ -5,7 +5,6 @@ import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import ganymedes01.etfuturum.EtFuturum;
 import ganymedes01.etfuturum.configuration.configs.ConfigMechanics;
-import ganymedes01.etfuturum.items.ItemShield;
 import ganymedes01.etfuturum.network.OffhandActionMessage;
 import ganymedes01.etfuturum.network.OffhandPacketMessage;
 import ganymedes01.etfuturum.offhand.Offhand;
@@ -14,7 +13,6 @@ import net.minecraft.client.entity.EntityClientPlayerMP;
 import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.Container;
-import net.minecraft.item.EnumAction;
 import net.minecraft.item.ItemStack;
 import net.minecraft.network.NetworkManager;
 import net.minecraft.network.Packet;
@@ -53,9 +51,7 @@ public final class OffhandClient {
 		ItemStack held = player.getHeldItem();
 		GuiScreen screen = MC.currentScreen;
 		Container container = player.openContainer;
-		//Swords would never let the other hand do anything, and in newer versions they don't block
-		boolean isSword = held != null && held.getItemUseAction() == EnumAction.block && !ItemShield.isShield(held);
-		boolean offhandFirst = (isSword || Offhand.isUsedFirst(held, Offhand.get(player))) && !isOffhandDisabled(held);
+		boolean offhandFirst = (Offhand.isSword(held) || Offhand.isUsedFirst(held, Offhand.get(player))) && !isOffhandDisabled(held);
 		//Who sneaks with something in one of the hands doesn't open chests
 		boolean skipFirst = held == null && player.isSneaking() && MC.objectMouseOver.typeOfHit == MovingObjectType.BLOCK;
 		click = (byte) (click == Byte.MAX_VALUE ? 1 : click + 1);

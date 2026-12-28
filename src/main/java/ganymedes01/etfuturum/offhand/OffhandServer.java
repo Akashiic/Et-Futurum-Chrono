@@ -212,6 +212,10 @@ public final class OffhandServer {
 			}
 			return;
 		}
+		if (message.offhand && packet instanceof C08PacketPlayerBlockPlacement && player.isUsingItem() && !Offhand.isUsing(player)) {
+			//The client no longer uses the main hand, or it wouldn't have clicked. Items that check isUsingItem would do nothing.
+			player.clearItemInUse();
+		}
 		Runnable action = () -> packet.processPacket(player.playerNetServerHandler);
 		if (message.offhand) {
 			Offhand.run(player, action);
