@@ -16,6 +16,9 @@ import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  * Things that are thrown or shot start in the middle of the one who does it, and move with players.
  */
@@ -62,6 +65,50 @@ public final class ProjectileMotion {
 		projectile.motionX += player.etfuturum$getMovementX();
 		projectile.motionY += shooter.onGround ? 0 : player.etfuturum$getMovementY();
 		projectile.motionZ += player.etfuturum$getMovementZ();
+	}
+
+	/**
+	 * @return If it is so far away from who shot it, and from what they ride, that it can hit them too. It may not have been before.
+	 */
+	public static boolean hasLeft(Entity projectile, Entity shooter) {
+		if (shooter == null) {
+			return true;
+		}
+		AxisAlignedBB path = projectile.boundingBox.addCoord(projectile.motionX, projectile.motionY, projectile.motionZ).expand(1, 1, 1);
+		for (Entity entity = getVehicle(shooter); entity != null; entity = entity.riddenByEntity) {
+			if (entity.boundingBox.intersectsWith(path)) {
+				return false;
+			}
+		}
+		return true;
+	}
+
+	/**
+	 * @return If one of them rides the other, or both ride the same
+	 */
+	public static boolean isConnected(Entity entity, Entity other) {
+		return other != null && getVehicle(entity) == getVehicle(other);
+	}
+
+	private static Entity getVehicle(Entity entity) {
+		Entity vehicle = entity;
+		while (vehicle.ridingEntity != null) {
+			vehicle = vehicle.ridingEntity;
+		}
+		return vehicle;
+	}
+
+	/**
+	 * @return What it could hit while it is still close to who shot it
+	 */
+	public static List<Entity> withoutShooter(List<Entity> targets, Entity shooter) {
+		List<Entity> others = new ArrayList<>(targets.size());
+		for (Entity target : targets) {
+			if (!isConnected(target, shooter)) {
+				others.add(target);
+			}
+		}
+		return others;
 	}
 
 	/**
@@ -113,16 +160,19 @@ public final class ProjectileMotion {
 		Vec3 firstStart = Vec3.createVectorHelper(start.xCoord, start.yCoord, start.zCoord);
 		Vec3 firstEnd = Vec3.createVectorHelper(end.xCoord, end.yCoord, end.zCoord);
 		MovingObjectPosition hit = original.call(world, start, end);
-		if (hit == null || !isModern(projectile) || world.getBlock(hit.blockX, hit.blockY, hit.blockZ) instanceof BlockPortal) {
+		if (!isModern(projectile) || hit != null && world.getBlock(hit.blockX, hit.blockY, hit.blockZ) instanceof BlockPortal) {
 			return hit;
 		}
-		return world.func_147447_a/*rayTraceBlocks*/(firstStart, firstEnd, false, true, false);
+		return hit == null ? ProjectileHits.findStart(projectile, world, firstStart, firstEnd) : ProjectileHits.findBlock(projectile, world, firstStart, firstEnd);
 	}
 
 	/**
 	 * It hits where it touches something, and not where it was before. Pearls and eggs need the free place that is before it.
 	 */
 	public static void hit(Entity projectile, MovingObjectPosition hit, Runnable impact) {
+		if (hit.entityHit == null) {
+			ProjectileHits.hitBlock(projectile, hit);
+		}
 		if (!isModern(projectile) || projectile instanceof EntityEnderPearl || projectile instanceof EntityEgg || projectile instanceof EntityLlamaSpit) {
 			impact.run();
 			return;

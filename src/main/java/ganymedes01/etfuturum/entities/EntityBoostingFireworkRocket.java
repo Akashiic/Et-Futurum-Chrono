@@ -1,5 +1,7 @@
 package ganymedes01.etfuturum.entities;
 
+import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
+import ganymedes01.etfuturum.ducks.IShotRocket;
 import ganymedes01.etfuturum.elytra.IElytraPlayer;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
@@ -26,6 +28,13 @@ public class EntityBoostingFireworkRocket extends EntityFireworkRocket {
 		super(world, entityToBoost.posX, entityToBoost.posY, entityToBoost.posZ, stack);
 		this.dataWatcher.updateObject(9, entityToBoost.getEntityId());
 		this.boostedEntity = entityToBoost;
+		if (this instanceof IShotRocket rocket) {
+			rocket.etfuturum$setShooter(entityToBoost);
+		}
+	}
+
+	public EntityLivingBase getBoostedEntity() {
+		return boostedEntity;
 	}
 
 	@Override
@@ -51,7 +60,7 @@ public class EntityBoostingFireworkRocket extends EntityFireworkRocket {
 					this.boostedEntity.motionX += vec3d.xCoord * 0.1D + (vec3d.xCoord * 1.5D - this.boostedEntity.motionX) * 0.5D;
 					this.boostedEntity.motionY += vec3d.yCoord * 0.1D + (vec3d.yCoord * 1.5D - this.boostedEntity.motionY) * 0.5D;
 					this.boostedEntity.motionZ += vec3d.zCoord * 0.1D + (vec3d.zCoord * 1.5D - this.boostedEntity.motionZ) * 0.5D;
-				} else {
+				} else if (!ConfigFunctions.enableModernEntityPhysics) {
 					this.setDead();
 				}
 
@@ -59,6 +68,10 @@ public class EntityBoostingFireworkRocket extends EntityFireworkRocket {
 				this.motionX = this.boostedEntity.motionX;
 				this.motionY = this.boostedEntity.motionY;
 				this.motionZ = this.boostedEntity.motionZ;
+				if (ConfigFunctions.enableModernEntityPhysics && !worldObj.isRemote && !isDead) {
+					Entity target = FireworkRockets.findEntity(this, entity -> !ProjectileMotion.isConnected(entity, boostedEntity));
+					FireworkRockets.hit(this, boostedEntity, target, FireworkRockets.findBlock(this));
+				}
 			}
 		}
 	}

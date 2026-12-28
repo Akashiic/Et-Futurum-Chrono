@@ -2,6 +2,8 @@ package ganymedes01.etfuturum.mixins.early.wolves;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
+import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import ganymedes01.etfuturum.entities.DyeMixing;
 import ganymedes01.etfuturum.entities.EntityArmourStand;
 import ganymedes01.etfuturum.entities.INeutralMob;
@@ -134,6 +136,16 @@ public abstract class MixinEntityWolf extends EntityTameable implements INeutral
 	@ModifyConstant(method = "interact", constant = @Constant(floatValue = 20.0F))
 	private float healFully(float health) {
 		return ModernMobs.isKnown(this) ? getMaxHealth() : health;
+	}
+
+	@WrapMethod(method = "interact")
+	private boolean giveBowlBack(EntityPlayer player, Operation<Boolean> original) {
+		ItemStack held = player.getHeldItem();
+		boolean used = original.call(player);
+		if (held != null && held.stackSize <= 0 && held.getItem() instanceof ItemSoup && player.getHeldItem() == null && ModernMobs.isKnown(this)) {
+			player.inventory.setInventorySlotContents(player.inventory.currentItem, new ItemStack(Items.bowl));
+		}
+		return used;
 	}
 
 	@Inject(method = "interact", at = @At("HEAD"), cancellable = true)

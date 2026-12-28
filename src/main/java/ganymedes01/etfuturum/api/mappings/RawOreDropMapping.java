@@ -1,10 +1,14 @@
 package ganymedes01.etfuturum.api.mappings;
 
+import ganymedes01.etfuturum.core.utils.LootBonus;
 import net.minecraft.item.Item;
 
 import java.util.Random;
 
 public class RawOreDropMapping extends RegistryMapping<Item> {
+
+	private static final int MIN_EXTRA = 2;
+	private static final int MAX_EXTRA = 5;
 
 	private boolean exdrops;
 
@@ -27,7 +31,7 @@ public class RawOreDropMapping extends RegistryMapping<Item> {
 	}
 
 	public int getDropAmount(Random rand, int fortune) {
-		return getDropsExtra() ? rand.nextInt(3 * (fortune + 1) - 1) + 2 : rand.nextInt(1 + fortune) + 1;
+		return LootBonus.ore(rand, getDropsExtra() ? MIN_EXTRA + rand.nextInt(MAX_EXTRA - MIN_EXTRA + 1) : 1, fortune);
 	}
 
 	@Override

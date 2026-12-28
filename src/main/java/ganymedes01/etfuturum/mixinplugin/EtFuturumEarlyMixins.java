@@ -271,6 +271,18 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			}
 		}
 
+		if (ConfigFunctions.enableModernFire) {
+			mixins.add("fire.MixinBlockFire");
+			mixins.add("fire.MixinBlockStaticLiquid");
+		}
+
+		if (ConfigFunctions.enableModernEntityReach) {
+			mixins.add("reach.MixinNetHandlerPlayServer");
+			if (side == MixinEnvironment.Side.CLIENT) {
+				mixins.add("reach.client.MixinEntityRenderer");
+			}
+		}
+
 		if (ConfigFunctions.enableModernPickBlock) {
 			mixins.add("pickblock.MixinBlock");
 			mixins.add("pickblock.MixinEntity");
@@ -296,6 +308,7 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 		}
 
 		if (ConfigFunctions.enableModernBlockProperties) {
+			mixins.add("blockuse.MixinBlockOre");
 			mixins.add("suffocation.MixinEntity");
 			if (side == MixinEnvironment.Side.CLIENT) {
 				mixins.add("suffocation.client.MixinEntityPlayerSP");
@@ -384,12 +397,19 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("entityphysics.MixinNetHandlerPlayServer");
 			mixins.add("entityphysics.MixinEntityArrow");
 			mixins.add("entityphysics.MixinEntityFireball");
+			mixins.add("entityphysics.MixinEntityFireworkRocket");
+			mixins.add("entityphysics.MixinItemFirework");
 			mixins.add("entityphysics.MixinEntityXPOrb");
 			mixins.add("entityphysics.MixinEntityItem");
 			mixins.add("entityphysics.MixinEntityTNTPrimed");
 			mixins.add("entityphysics.MixinEntityMinecart");
 			mixins.add("entityphysics.MixinEntityMinecartFurnace");
 			mixins.add("entityphysics.MixinBlockSoulSand");
+		}
+
+		if (ConfigFunctions.enableModernDispensers) {
+			mixins.add("dispensers.MixinBehaviorProjectileDispense");
+			mixins.add("dispensers.MixinFireChargeDispense");
 		}
 
 		if (ConfigFunctions.enableBookGenerations) {
@@ -404,8 +424,14 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("experience.MixinEntityPlayer");
 		}
 
+		if (ConfigFunctions.enableModernPlantDrops) {
+			mixins.add("plants.MixinBlockCrops_Drops");
+		}
+
 		if (ConfigFunctions.enableModernPlants) {
+			mixins.add("plants.MixinBlockBush");
 			mixins.add("plants.MixinBlockCactus");
+			mixins.add("plants.MixinBlockCocoa");
 			mixins.add("plants.MixinBlockCrops");
 			mixins.add("plants.MixinBlockGrass");
 			mixins.add("plants.MixinBlockLeaves");

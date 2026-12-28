@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.mixins.early.blockuse;
 
+import ganymedes01.etfuturum.blocks.itemblocks.ItemBlockMobHead;
 import net.minecraft.block.BlockNote;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemSkull;
@@ -19,7 +20,7 @@ public class MixinBlockNote {
 	@Inject(method = "onBlockActivated", at = @At("HEAD"), cancellable = true)
 	private void placeHead(World world, int x, int y, int z, EntityPlayer player, int side, float hitX, float hitY, float hitZ, CallbackInfoReturnable<Boolean> cir) {
 		ItemStack held = player.getHeldItem();
-		if (side == 1 && held != null && held.getItem() instanceof ItemSkull) {
+		if (side == 1 && held != null && (held.getItem() instanceof ItemSkull || held.getItem() instanceof ItemBlockMobHead)) {
 			cir.setReturnValue(false);
 		}
 	}

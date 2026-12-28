@@ -5,6 +5,7 @@ import cpw.mods.fml.relauncher.SideOnly;
 import ganymedes01.etfuturum.ModItems;
 import ganymedes01.etfuturum.client.sound.ModSounds;
 import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
+import ganymedes01.etfuturum.core.utils.LootBonus;
 import ganymedes01.etfuturum.core.utils.PlantRules;
 import ganymedes01.etfuturum.core.utils.Utils;
 import ganymedes01.etfuturum.ducks.IMovedEntity;
@@ -145,7 +146,7 @@ public class BlockBerryBush extends BlockBush implements IGrowable {
 	public ArrayList<ItemStack> getDrops(World world, int x, int y, int z, int metadata, int fortune) {
 		ArrayList<ItemStack> ret = new ArrayList<ItemStack>();
 
-		int count = metadata - world.rand.nextInt(2);
+		int count = LootBonus.uniform(world.rand, metadata - world.rand.nextInt(2), fortune, 1);
 		for (int i = 0; i < count && metadata > 1; i++) {
 			Item item = getItemDropped(metadata, world.rand, fortune);
 			if (item != null) {

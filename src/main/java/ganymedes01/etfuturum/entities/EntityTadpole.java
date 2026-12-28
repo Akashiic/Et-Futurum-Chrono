@@ -56,6 +56,11 @@ public class EntityTadpole extends EntityWaterMob implements IBucketable {
 		getEntityAttribute(SharedMonsterAttributes.movementSpeed).setBaseValue(1);
 	}
 
+	@Override
+	public boolean allowLeashing() {
+		return false;
+	}
+
 	private static boolean isFood(ItemStack stack) {
 		return stack.getItem() == Items.slime_ball;
 	}

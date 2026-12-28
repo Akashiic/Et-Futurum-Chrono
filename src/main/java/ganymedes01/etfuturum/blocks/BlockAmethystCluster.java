@@ -5,6 +5,7 @@ import cpw.mods.fml.relauncher.SideOnly;
 import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.ModItems;
 import ganymedes01.etfuturum.client.sound.ModSounds;
+import ganymedes01.etfuturum.core.utils.LootBonus;
 import ganymedes01.etfuturum.lib.RenderIDs;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
@@ -78,11 +79,7 @@ public class BlockAmethystCluster extends BlockAmethystBlock {
 	@Override
 	public int quantityDropped(int meta, int fortune, Random random) {
 		if (this == ModBlocks.AMETHYST_CLUSTER_2.get() && meta >= 6) {
-			int drop = quantityDropped(random);
-			if (fortune > 0 && harvestingWithPickaxe() && random.nextInt(2 + fortune) == 0) {
-				drop += 4 * fortune;
-			}
-			return drop;
+			return LootBonus.ore(random, quantityDropped(random), harvestingWithPickaxe() ? fortune : 0);
 		}
 		return 0;
 	}

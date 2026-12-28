@@ -9,6 +9,7 @@ import ganymedes01.etfuturum.client.particle.CustomParticles;
 import ganymedes01.etfuturum.compat.CompatWater;
 import ganymedes01.etfuturum.core.utils.HorizontalFacing;
 import ganymedes01.etfuturum.core.utils.Lighters;
+import ganymedes01.etfuturum.entities.ProjectileHits;
 import ganymedes01.etfuturum.lib.Reference;
 import ganymedes01.etfuturum.tileentities.TileEntityCampfire;
 import ganymedes01.etfuturum.vibration.VibrationEvent;
@@ -26,6 +27,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.DamageSource;
+import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
@@ -37,7 +39,7 @@ import java.util.Random;
 /**
  * The metadata is the direction of the front, plus 4 if it burns.
  */
-public class BlockCampfire extends BlockQuadModel {
+public class BlockCampfire extends BlockQuadModel implements IProjectileTarget {
 
 	private static final int LIT = 4;
 	private static final int SMOKE_DISTANCE = 5;
@@ -184,13 +186,21 @@ public class BlockCampfire extends BlockQuadModel {
 	}
 
 	@Override
+	public void onProjectileHit(World world, int x, int y, int z, Entity projectile, MovingObjectPosition hit) {
+		int meta = world.getBlockMetadata(x, y, z);
+		if (!isLit(meta) && ProjectileHits.isBurning(projectile) && ProjectileHits.canChangeBlocks(projectile) && !isInWater(world, x, y, z)) {
+			setMetadataAndLight(world, x, y, z, meta | LIT);
+		}
+	}
+
+	@Override
 	public void onEntityCollidedWithBlock(World world, int x, int y, int z, Entity entity) {
 		if (world.isRemote) {
 			return;
 		}
 		int meta = world.getBlockMetadata(x, y, z);
 		if (!isLit(meta)) {
-			if (Lighters.isBurningProjectile(entity) && !isInWater(world, x, y, z)) {
+			if (!ProjectileHits.isHandled(entity) && Lighters.isBurningProjectile(entity) && !isInWater(world, x, y, z)) {
 				setMetadataAndLight(world, x, y, z, meta | LIT);
 			}
 		} else if (entity instanceof EntityLivingBase && !entity.isImmuneToFire()) {

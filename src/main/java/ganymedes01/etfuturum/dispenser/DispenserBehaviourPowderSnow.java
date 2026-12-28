@@ -16,6 +16,6 @@ public class DispenserBehaviourPowderSnow extends BehaviorDefaultDispenseItem {
 		int x = source.getXInt() + facing.getFrontOffsetX();
 		int y = source.getYInt() + facing.getFrontOffsetY();
 		int z = source.getZInt() + facing.getFrontOffsetZ();
-		return ItemPowderSnowBucket.place(source.getWorld(), x, y, z, null) ? new ItemStack(Items.bucket) : super.dispenseStack(source, stack);
+		return source.getWorld().isAirBlock(x, y, z) && ItemPowderSnowBucket.place(source.getWorld(), x, y, z, null) ? new ItemStack(Items.bucket) : super.dispenseStack(source, stack);
 	}
 }

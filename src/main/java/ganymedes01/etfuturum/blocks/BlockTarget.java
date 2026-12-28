@@ -5,13 +5,12 @@ import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import ganymedes01.etfuturum.api.HoeRegistry;
+import ganymedes01.etfuturum.entities.ProjectileHits;
 import net.minecraft.block.material.Material;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.entity.Entity;
-import net.minecraft.entity.IProjectile;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.projectile.EntityArrow;
-import net.minecraft.entity.projectile.EntityThrowable;
 import net.minecraft.util.IIcon;
 import net.minecraft.util.MathHelper;
 import net.minecraft.util.MovingObjectPosition;
@@ -21,7 +20,7 @@ import net.minecraft.world.World;
 
 import java.util.Random;
 
-public class BlockTarget extends BaseBlock {
+public class BlockTarget extends BaseBlock implements IProjectileTarget {
 
 	private static final int BULLSEYE_POWER = 15;
 	private static final double BULLSEYE_DISTANCE = 30;
@@ -50,19 +49,22 @@ public class BlockTarget extends BaseBlock {
 
 	@Override
 	public void onEntityCollidedWithBlock(World world, int x, int y, int z, Entity e) {
-		if (world.isRemote)
-			return;
-		int power = world.getBlockMetadata(x, y, z);
-		if (power == 0 && e instanceof IProjectile) {
-			int newMeta = determinePower(world, x, y, z, e);
-			world.setBlockMetadataWithNotify(x, y, z, newMeta, 3);
-			Entity shooter = e instanceof EntityArrow arrow ? arrow.shootingEntity : e instanceof EntityThrowable thrown ? thrown.getThrower() : null;
-			if (newMeta == BULLSEYE_POWER && shooter instanceof EntityPlayer player && isFar(player, x, z)) {
-				OverworldAdvancement.BULLSEYE.award(player);
-			}
-			int delay = e instanceof EntityArrow ? 20 : 8;
-			world.scheduleBlockUpdate(x, y, z, this, delay);
+		if (!world.isRemote && ProjectileHits.isUnhandledProjectile(e)) {
+			onProjectileHit(world, x, y, z, e, findImpact(world, x, y, z, e));
 		}
+	}
+
+	@Override
+	public void onProjectileHit(World world, int x, int y, int z, Entity projectile, MovingObjectPosition hit) {
+		if (world.getBlockMetadata(x, y, z) != 0) {
+			return;
+		}
+		int power = getPower(hit);
+		world.setBlockMetadataWithNotify(x, y, z, power, 3);
+		if (power == BULLSEYE_POWER && ProjectileHits.getShooter(projectile) instanceof EntityPlayer player && isFar(player, x, z)) {
+			OverworldAdvancement.BULLSEYE.award(player);
+		}
+		world.scheduleBlockUpdate(x, y, z, this, projectile instanceof EntityArrow ? 20 : 8);
 	}
 
 	private static boolean isFar(Entity shooter, int x, int z) {
@@ -85,8 +87,7 @@ public class BlockTarget extends BaseBlock {
 		return hit != null ? hit : collisionRayTrace(world, x, y, z, Vec3.createVectorHelper(e.posX, e.posY, e.posZ), Vec3.createVectorHelper(x + 0.5, y + 0.5, z + 0.5));
 	}
 
-	private int determinePower(World world, int x, int y, int z, Entity e) {
-		MovingObjectPosition hit = findImpact(world, x, y, z, e);
+	private static int getPower(MovingObjectPosition hit) {
 		if (hit != null && hit.typeOfHit == MovingObjectPosition.MovingObjectType.BLOCK) {
 			double xDiff = Math.abs(fractionalPos(hit.hitVec.xCoord) - 0.5);
 			double yDiff = Math.abs(fractionalPos(hit.hitVec.yCoord) - 0.5);

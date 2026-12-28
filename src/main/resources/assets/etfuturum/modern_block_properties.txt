@@ -46,6 +46,7 @@ etfuturum:copper_bulb resistance=6
 etfuturum:copper_door resistance=6 hand=true
 etfuturum:copper_golem_statue hand=true tool=pickaxe:0
 etfuturum:copper_grate resistance=6
+etfuturum:copper_lantern hand=true
 etfuturum:copper_ore resistance=3
 etfuturum:copper_trapdoor resistance=6 tool=pickaxe:1
 etfuturum:crafter resistance=3.5 hand=true
@@ -86,6 +87,7 @@ etfuturum:end_brick_wall resistance=9
 etfuturum:end_bricks resistance=9
 etfuturum:exposed_copper_door resistance=6 hand=true
 etfuturum:exposed_copper_golem_statue hand=true tool=pickaxe:0
+etfuturum:exposed_copper_lantern hand=true
 etfuturum:exposed_copper_trapdoor resistance=6 tool=pickaxe:1
 etfuturum:exposed_cut_copper_stairs resistance=6 tool=pickaxe:1
 etfuturum:fletching_table resistance=2.5
@@ -99,6 +101,7 @@ etfuturum:heavy_core hand=true
 etfuturum:honeycomb_block resistance=0.6
 etfuturum:infested_deepslate tool=pickaxe:0
 etfuturum:kelp resistance=100
+etfuturum:lantern hand=true
 etfuturum:lava_cauldron resistance=2
 etfuturum:light_blue_concrete_stairs resistance=1.8
 etfuturum:light_blue_glazed_terracotta resistance=1.4
@@ -125,11 +128,12 @@ etfuturum:orange_concrete_stairs resistance=1.8
 etfuturum:orange_glazed_terracotta resistance=1.4
 etfuturum:oxidized_copper_door resistance=6 hand=true
 etfuturum:oxidized_copper_golem_statue hand=true tool=pickaxe:0
+etfuturum:oxidized_copper_lantern hand=true
 etfuturum:oxidized_copper_trapdoor resistance=6 tool=pickaxe:1
 etfuturum:oxidized_cut_copper_stairs resistance=6 tool=pickaxe:1
 etfuturum:packed_mud resistance=3
-etfuturum:pale_oak_button tool=axe:0
 etfuturum:pale_moss_block resistance=0.1
+etfuturum:pale_oak_button tool=axe:0
 etfuturum:pink_concrete_stairs resistance=1.8
 etfuturum:pink_glazed_terracotta resistance=1.4
 etfuturum:pointed_dripstone resistance=3 hand=true
@@ -172,6 +176,7 @@ etfuturum:smooth_sandstone resistance=6
 etfuturum:smooth_sandstone_slab resistance=6
 etfuturum:smooth_sandstone_stairs resistance=6
 etfuturum:smooth_stone resistance=6
+etfuturum:soul_lantern hand=true
 etfuturum:stone resistance=6
 etfuturum:stone_slab resistance=6
 etfuturum:stone_slab_2 hardness=1.5 resistance=6
@@ -190,28 +195,34 @@ etfuturum:vault hand=true notool=true
 etfuturum:warped_button tool=axe:0
 etfuturum:waxed_copper_door resistance=6 hand=true
 etfuturum:waxed_copper_golem_statue hand=true tool=pickaxe:0
+etfuturum:waxed_copper_lantern hand=true
 etfuturum:waxed_copper_trapdoor resistance=6 tool=pickaxe:1
 etfuturum:waxed_cut_copper_stairs resistance=6 tool=pickaxe:1
 etfuturum:waxed_exposed_copper_door resistance=6 hand=true
 etfuturum:waxed_exposed_copper_golem_statue hand=true tool=pickaxe:0
+etfuturum:waxed_exposed_copper_lantern hand=true
 etfuturum:waxed_exposed_copper_trapdoor resistance=6 tool=pickaxe:1
 etfuturum:waxed_exposed_cut_copper_stairs resistance=6 tool=pickaxe:1
 etfuturum:waxed_oxidized_copper_door resistance=6 hand=true
 etfuturum:waxed_oxidized_copper_golem_statue hand=true tool=pickaxe:0
+etfuturum:waxed_oxidized_copper_lantern hand=true
 etfuturum:waxed_oxidized_copper_trapdoor resistance=6 tool=pickaxe:1
 etfuturum:waxed_oxidized_cut_copper_stairs resistance=6 tool=pickaxe:1
 etfuturum:waxed_weathered_copper_door resistance=6 hand=true
 etfuturum:waxed_weathered_copper_golem_statue hand=true tool=pickaxe:0
+etfuturum:waxed_weathered_copper_lantern hand=true
 etfuturum:waxed_weathered_copper_trapdoor resistance=6 tool=pickaxe:1
 etfuturum:waxed_weathered_cut_copper_stairs resistance=6 tool=pickaxe:1
 etfuturum:weathered_copper_door resistance=6 hand=true
 etfuturum:weathered_copper_golem_statue hand=true tool=pickaxe:0
+etfuturum:weathered_copper_lantern hand=true
 etfuturum:weathered_copper_trapdoor resistance=6 tool=pickaxe:1
 etfuturum:weathered_cut_copper_stairs resistance=6 tool=pickaxe:1
 etfuturum:white_concrete_stairs resistance=1.8
 etfuturum:white_glazed_terracotta resistance=1.4
 etfuturum:yellow_concrete_stairs resistance=1.8
 etfuturum:yellow_glazed_terracotta resistance=1.4
+minecraft:brewing_stand hand=true
 minecraft:ender_chest hand=true
 minecraft:heavy_weighted_pressure_plate hand=true
 minecraft:iron_door hand=true
