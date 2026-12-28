@@ -173,12 +173,7 @@ public class EntityTurtle extends EntityAnimal {
 
 	@Override
 	public boolean handleWaterMovement() {
-		inWater = AquaticMovement.isTouchingWater(this);
-		if (inWater) {
-			fallDistance = 0;
-			extinguish();
-		}
-		return inWater;
+		return inWater = AquaticMovement.touchWater(this, inWater, getSplashSound());
 	}
 
 	@Override

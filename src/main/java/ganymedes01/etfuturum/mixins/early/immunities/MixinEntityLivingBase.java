@@ -2,7 +2,10 @@ package ganymedes01.etfuturum.mixins.early.immunities;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
+import ganymedes01.etfuturum.blocks.BaseSpeleothem;
+import ganymedes01.etfuturum.blocks.BlockPowderSnow;
 import ganymedes01.etfuturum.entities.EntityAbstractNautilus;
+import ganymedes01.etfuturum.entities.FallRules;
 import ganymedes01.etfuturum.entities.ModernMobs;
 import ganymedes01.etfuturum.potion.ModPotions;
 import net.minecraft.entity.Entity;
@@ -15,11 +18,14 @@ import net.minecraft.entity.monster.EntitySlime;
 import net.minecraft.entity.passive.EntityHorse;
 import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
+import net.minecraft.util.DamageSource;
 import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(EntityLivingBase.class)
 public abstract class MixinEntityLivingBase extends Entity {
@@ -47,6 +53,16 @@ public abstract class MixinEntityLivingBase extends Entity {
 		return canBreathe || getCreatureAttribute() == EnumCreatureAttribute.UNDEAD && ModernMobs.isKnown(this);
 	}
 
+	/**
+	 * Fire hurt them if it came from an attack, such as a fireball, and some of those that don't get hurt by falls were hurt by stalagmites.
+	 */
+	@Inject(method = "attackEntityFrom", at = @At("HEAD"), cancellable = true)
+	private void resistDamage(DamageSource source, float damage, CallbackInfoReturnable<Boolean> cir) {
+		if ((source.isFireDamage() && isImmuneToFire() || (source == DamageSource.fall || source == BaseSpeleothem.STALAGMITE_DAMAGE) && FallRules.isImmune(this)) && ModernMobs.isKnown(this)) {
+			cir.setReturnValue(false);
+		}
+	}
+
 	@ModifyReturnValue(method = "isPotionApplicable", at = @At("RETURN"))
 	private boolean resistEffects(boolean isApplicable, PotionEffect effect) {
 		if (!isApplicable || !ModernMobs.isKnown(this)) {
@@ -61,6 +77,9 @@ public abstract class MixinEntityLivingBase extends Entity {
 		}
 		if (ModPotions.oozing != null && effect.getPotionID() == ModPotions.oozing.id) {
 			return self.getClass() != EntitySlime.class;
+		}
+		if (ModPotions.freezing != null && effect.getPotionID() == ModPotions.freezing.id) {
+			return !BlockPowderSnow.isImmune((EntityLivingBase) self);
 		}
 		return effect.getPotionID() != Potion.poison.id || !(self instanceof EntityAbstractNautilus);
 	}

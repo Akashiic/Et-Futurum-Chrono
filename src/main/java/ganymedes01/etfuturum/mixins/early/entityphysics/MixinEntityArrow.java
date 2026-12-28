@@ -12,6 +12,8 @@ import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.projectile.EntityArrow;
 import net.minecraft.util.Vec3;
+import net.minecraft.util.AxisAlignedBB;
+import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.world.World;
 import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Mixin;
@@ -65,6 +67,11 @@ public abstract class MixinEntityArrow extends Entity {
 	@ModifyConstant(method = "onUpdate", constant = @Constant(floatValue = 0.3F))
 	private float etfuturum$hitCloser(float margin) {
 		return ProjectileMotion.getMargin(this, margin);
+	}
+
+	@WrapOperation(method = "onUpdate", at = @At(value = "INVOKE", target = "Lnet/minecraft/util/AxisAlignedBB;calculateIntercept(Lnet/minecraft/util/Vec3;Lnet/minecraft/util/Vec3;)Lnet/minecraft/util/MovingObjectPosition;"))
+	private MovingObjectPosition etfuturum$startInside(AxisAlignedBB box, Vec3 start, Vec3 end, Operation<MovingObjectPosition> original) {
+		return ProjectileMotion.findEntity(this, box, start, end, original);
 	}
 
 	/** The motion now ends at the block, but the arrow has already been moved back a bit from its start. */

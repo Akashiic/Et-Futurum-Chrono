@@ -186,7 +186,7 @@ public class EntityWanderingTrader extends EntityCreature implements IMerchant, 
 	@Override
 	protected boolean interact(EntityPlayer player) {
 		ItemStack held = player.getHeldItem();
-		if (held != null && held.getItem() == Items.name_tag || !isEntityAlive() || isTrading() || player instanceof FakePlayer) {
+		if (held != null && held.getItem() == Items.name_tag && held.hasDisplayName() || !isEntityAlive() || isTrading() || player instanceof FakePlayer) {
 			return super.interact(player);
 		}
 		if (!worldObj.isRemote && !getRecipes(player).isEmpty()) {

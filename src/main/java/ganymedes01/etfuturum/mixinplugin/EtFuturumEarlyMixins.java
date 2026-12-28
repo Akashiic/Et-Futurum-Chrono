@@ -544,6 +544,7 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 		}
 
 		if (ConfigEntities.enableModernTagsAndEggs) {
+			mixins.add("tagsandeggs.MixinEggInteraction");
 			mixins.add("tagsandeggs.MixinEntityLiving");
 		}
 
@@ -622,6 +623,7 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("animals.MixinEntityOcelot");
 			mixins.add("animals.MixinEntityPig");
 			mixins.add("animals.MixinEntitySheep");
+			mixins.add("animals.MixinItemDye");
 			mixins.add("animals.MixinEntitySquid");
 		}
 
@@ -855,6 +857,7 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 		if (ConfigSounds.mobInteractionSounds) {
 			mixins.add("sounds.MixinEntityAnimal");
 			mixins.add("sounds.MixinEntityHorse");
+			mixins.add("sounds.MixinEntityOcelot");
 		}
 
 		if (ConfigSounds.armorEquip) {

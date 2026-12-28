@@ -48,6 +48,8 @@ public abstract class MixinEntityHorse extends EntityAnimal {
 	@Unique
 	private static final int etfuturum$WHEAT_GROWTH = 20;
 	@Unique
+	private static final int etfuturum$DONKEY = 1;
+	@Unique
 	private static final int etfuturum$MULE = 2;
 	@Unique
 	private static final int etfuturum$ZOMBIE = 3;
@@ -183,11 +185,18 @@ public abstract class MixinEntityHorse extends EntityAnimal {
 	@Inject(method = "interact", at = @At("HEAD"), cancellable = true)
 	private void equip(EntityPlayer player, CallbackInfoReturnable<Boolean> cir) {
 		ItemStack held = player.inventory.getCurrentItem();
-		if (held == null || !etfuturum$isModern() || !isTame() || !isAdultHorse() || riddenByEntity != null || player.isSneaking() || !isEntityAlive()) {
+		if (held == null || !etfuturum$isModern() || riddenByEntity != null || player.isSneaking() && isAdultHorse() || !isEntityAlive()) {
 			return;
 		}
 		boolean isArmor = func_110259_cr/*canWearArmor*/() && EntityHorse.func_146085_a/*isHorseArmor*/(held.getItem());
-		if (!isArmor && held.getItem() != Items.saddle) {
+		boolean isSaddle = held.getItem() == Items.saddle;
+		if (!isArmor && !isSaddle || !isTame() && !(isSaddle && getHorseType() == etfuturum$SKELETON)) {
+			return;
+		}
+		boolean hasSaddle = horseChest.getStackInSlot(etfuturum$SADDLE_SLOT) != null;
+		//Foals wear saddles, but no armor
+		if (!isAdultHorse() && (isArmor || hasSaddle || getHorseType() == etfuturum$DONKEY || getHorseType() == etfuturum$MULE)) {
+			cir.setReturnValue(false);
 			return;
 		}
 		if (!worldObj.isRemote) {

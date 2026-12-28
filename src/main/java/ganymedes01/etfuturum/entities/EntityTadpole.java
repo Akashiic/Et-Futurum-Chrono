@@ -117,21 +117,11 @@ public class EntityTadpole extends EntityWaterMob implements IBucketable {
 
 	@Override
 	public boolean handleWaterMovement() {
-		inWater = AquaticMovement.isTouchingWater(this);
-		if (inWater) {
-			fallDistance = 0;
-			extinguish();
-		}
-		return inWater;
+		return inWater = AquaticMovement.touchWater(this, inWater, getSplashSound());
 	}
 
 	@Override
 	public boolean isPushedByWater() {
-		return false;
-	}
-
-	@Override
-	protected boolean canTriggerWalking() {
 		return false;
 	}
 

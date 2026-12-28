@@ -291,7 +291,7 @@ public class EntityCamel extends EntityHorse implements SeatedMount, IHeadTurnLi
 	@Override
 	public boolean interact(EntityPlayer player) {
 		ItemStack stack = player.inventory.getCurrentItem();
-		if (stack != null && stack.getItem() == Items.spawn_egg) {
+		if (SpawnEggOffspring.isLeftToMob(stack)) {
 			return super.interact(player);
 		}
 		if (player.isSneaking() && !isChild()) {

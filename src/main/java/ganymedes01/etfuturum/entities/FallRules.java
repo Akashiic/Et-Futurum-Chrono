@@ -7,6 +7,15 @@ import net.minecraft.block.Block;
 import net.minecraft.block.BlockWeb;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.boss.EntityWither;
+import net.minecraft.entity.monster.EntityBlaze;
+import net.minecraft.entity.monster.EntityGhast;
+import net.minecraft.entity.monster.EntityIronGolem;
+import net.minecraft.entity.monster.EntityMagmaCube;
+import net.minecraft.entity.monster.EntitySnowman;
+import net.minecraft.entity.passive.EntityBat;
+import net.minecraft.entity.passive.EntityChicken;
+import net.minecraft.entity.passive.EntityOcelot;
 import net.minecraft.init.Blocks;
 import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
@@ -32,6 +41,13 @@ public final class FallRules {
 	private static final double PATH_HEIGHT = 0.9375D;
 
 	private FallRules() {
+	}
+
+	public static boolean isImmune(Entity mob) {
+		return mob instanceof EntityIronGolem || mob instanceof EntitySnowman || mob instanceof EntityBat || mob instanceof EntityBlaze || mob instanceof EntityGhast
+				|| mob instanceof EntityChicken || mob instanceof EntityMagmaCube || mob instanceof EntityOcelot || mob instanceof EntityWither || mob instanceof EntityShulker
+				|| mob instanceof EntityAllay || mob instanceof EntityBee || mob instanceof EntityHappyGhast || mob instanceof EntityPhantom || mob instanceof EntityParrot
+				|| mob instanceof EntityBreeze || mob instanceof EntityCopperGolem;
 	}
 
 	/**

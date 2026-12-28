@@ -202,10 +202,10 @@ public class EntityLlama extends EntityAnimal implements IRangedAttackMob {
 	 * @return If it is a chest or a carpet and there is place for it
 	 */
 	public boolean canWear(ItemStack stack) {
-		if (!isTamed() || isChild()) {
+		if (!isTamed()) {
 			return false;
 		}
-		return isCarpet(stack) ? getCarpetColor() == NO_CARPET : !hasChest() && stack.getItem() == Item.getItemFromBlock(Blocks.chest);
+		return isCarpet(stack) ? !isChild() && getCarpetColor() == NO_CARPET : !hasChest() && stack.getItem() == Item.getItemFromBlock(Blocks.chest);
 	}
 
 	/**
@@ -334,7 +334,7 @@ public class EntityLlama extends EntityAnimal implements IRangedAttackMob {
 	@Override
 	public boolean interact(EntityPlayer player) {
 		ItemStack held = player.getHeldItem();
-		if (held != null && held.getItem() == Items.spawn_egg) {
+		if (SpawnEggOffspring.isLeftToMob(held)) {
 			return super.interact(player);
 		}
 		if (riddenByEntity != null || !isChild() && isTamed() && player.isSneaking()) {

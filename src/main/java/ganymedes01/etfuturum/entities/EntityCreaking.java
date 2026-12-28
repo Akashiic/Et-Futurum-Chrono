@@ -350,7 +350,7 @@ public class EntityCreaking extends EntityMob {
 	@Override
 	public boolean attackEntityAsMob(Entity target) {
 		worldObj.setEntityState(this, ATTACK_EVENT);
-		playSound(getSound("attack"), 1, 1);
+		playSound(getSound("attack"), getSoundVolume(), getSoundPitch());
 		return super.attackEntityAsMob(target);
 	}
 

@@ -384,10 +384,10 @@ public class EntityBee extends EntityAnimal implements INoGravityEntity, INeutra
 	@Override
 	public boolean interact(EntityPlayer player) {
 		ItemStack held = player.getHeldItem();
-		PotionEffect effect = isBreedingItem(held) ? getFlowerEffect(Block.getBlockFromItem(held.getItem())) : null;
-		if (effect == null) {
+		if (!isPoisonedBy(held)) {
 			return super.interact(player);
 		}
+		PotionEffect effect = getFlowerEffect(Block.getBlockFromItem(held.getItem()));
 		if (!player.capabilities.isCreativeMode && --held.stackSize <= 0) {
 			player.inventory.setInventorySlotContents(player.inventory.currentItem, null);
 		}
@@ -395,6 +395,13 @@ public class EntityBee extends EntityAnimal implements INoGravityEntity, INeutra
 			addPotionEffect(effect);
 		}
 		return true;
+	}
+
+	/**
+	 * @return If it is food that hurts it, instead of what it breeds or grows with
+	 */
+	public boolean isPoisonedBy(ItemStack stack) {
+		return isBreedingItem(stack) && getFlowerEffect(Block.getBlockFromItem(stack.getItem())) != null;
 	}
 
 	@Override

@@ -3,13 +3,14 @@ package ganymedes01.etfuturum.entities;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
 import ganymedes01.etfuturum.ducks.IMovingPlayer;
-import ganymedes01.etfuturum.entities.FluidPhysics;
 import net.minecraft.block.BlockPortal;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.item.EntityEnderPearl;
+import net.minecraft.entity.projectile.EntityArrow;
 import net.minecraft.entity.projectile.EntityEgg;
+import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.MathHelper;
 import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.util.Vec3;
@@ -78,6 +79,31 @@ public final class ProjectileMotion {
 	 */
 	public static float getMargin(Entity projectile, float margin) {
 		return isModern(projectile) ? MathHelper.clamp_float((projectile.ticksExisted - 2) / 20F, 0, margin) : margin;
+	}
+
+	/**
+	 * What something starts inside of doesn't stop it. Arrows also need a free way from the margin to the middle of what they hit.
+	 */
+	public static MovingObjectPosition findEntity(Entity projectile, AxisAlignedBB box, Vec3 start, Vec3 end, Operation<MovingObjectPosition> original) {
+		if (!isModern(projectile)) {
+			return original.call(box, start, end);
+		}
+		if (!(projectile instanceof EntityArrow)) {
+			return box.isVecInside(start) ? null : original.call(box, start, end);
+		}
+		float margin = getMargin(projectile, HIT_MARGIN);
+		AxisAlignedBB exactBox = box.contract(margin, margin, margin);
+		MovingObjectPosition hit = exactBox.isVecInside(start) ? null : original.call(exactBox, start, end);
+		if (hit != null || margin == 0 || box.isVecInside(start)) {
+			return hit;
+		}
+		hit = original.call(box, start, end);
+		if (hit == null) {
+			return null;
+		}
+		Vec3 middle = Vec3.createVectorHelper((box.minX + box.maxX) / 2, (box.minY + box.maxY) / 2, (box.minZ + box.maxZ) / 2);
+		Vec3 from = Vec3.createVectorHelper(hit.hitVec.xCoord, hit.hitVec.yCoord, hit.hitVec.zCoord);
+		return projectile.worldObj.func_147447_a/*rayTraceBlocks*/(from, middle, false, true, false) == null ? hit : null;
 	}
 
 	/**

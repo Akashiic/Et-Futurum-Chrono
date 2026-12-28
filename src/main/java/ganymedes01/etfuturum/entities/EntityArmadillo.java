@@ -60,6 +60,7 @@ public class EntityArmadillo extends EntityAnimal implements IHeadTurnLimit {
 
 	private int stateTicks;
 	private int dangerTicks;
+	private boolean curlsUp;
 	private int panicTicks;
 	private boolean panicking;
 	private int scuteTicks;
@@ -239,7 +240,10 @@ public class EntityArmadillo extends EntityAnimal implements IHeadTurnLimit {
 
 	@Override
 	public boolean attackEntityFrom(DamageSource source, float amount) {
+		//It curls up before the sound
+		curlsUp = source.getEntity() instanceof EntityLivingBase && canStayRolledUp();
 		boolean isHurt = super.attackEntityFrom(source, isScared() ? Math.max(0, (amount - 1) / 2) : amount);
+		curlsUp = false;
 		if (isHurt) {
 			reactTo(source);
 		}
@@ -415,7 +419,7 @@ public class EntityArmadillo extends EntityAnimal implements IHeadTurnLimit {
 
 	@Override
 	protected String getHurtSound() {
-		return getSound(isScared() ? "hurt_reduced" : "hurt");
+		return getSound(isScared() || curlsUp ? "hurt_reduced" : "hurt");
 	}
 
 	@Override

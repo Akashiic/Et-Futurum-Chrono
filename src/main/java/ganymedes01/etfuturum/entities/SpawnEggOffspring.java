@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.entities;
 
+import ganymedes01.etfuturum.configuration.configs.ConfigEntities;
 import ganymedes01.etfuturum.world.RegionalDifficulty;
 import net.minecraft.entity.EntityAgeable;
 import net.minecraft.entity.EntityList;
@@ -7,6 +8,7 @@ import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.monster.EntityZombie;
 import net.minecraft.entity.passive.EntityHorse;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.MathHelper;
 
@@ -27,11 +29,7 @@ public class SpawnEggOffspring {
 	 * @return Whether the click is over
 	 */
 	public static boolean use(EntityLiving mob, EntityPlayer player, ItemStack egg) {
-		if (!isEggOf(egg, mob)) {
-			Class<?> type = EntityList.getClassFromID(egg.getItemDamage());
-			return mob instanceof EntityAgeable && type != null && type.isInstance(mob);
-		}
-		if (!hasBabies(mob)) {
+		if (!isEggOf(egg, mob) || !hasBabies(mob)) {
 			return false;
 		}
 		if (mob.worldObj.isRemote) {
@@ -50,6 +48,13 @@ public class SpawnEggOffspring {
 			egg.stackSize--;
 		}
 		return true;
+	}
+
+	/**
+	 * @return If the mob itself still has to handle the egg
+	 */
+	public static boolean isLeftToMob(ItemStack stack) {
+		return stack != null && stack.getItem() == Items.spawn_egg && !ConfigEntities.enableModernTagsAndEggs;
 	}
 
 	private static boolean hasBabies(EntityLiving mob) {
