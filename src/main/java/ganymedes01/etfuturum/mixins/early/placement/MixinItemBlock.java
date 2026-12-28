@@ -4,6 +4,7 @@ import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.llamalad7.mixinextras.sugar.ref.LocalIntRef;
 import ganymedes01.etfuturum.blocks.BlockMultiface;
+import ganymedes01.etfuturum.shapes.PlacedFacing;
 import ganymedes01.etfuturum.shapes.WallAttachment;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockDeadBush;
@@ -62,7 +63,7 @@ public class MixinItemBlock extends Item {
 		if (attached < 0) {
 			cir.setReturnValue(false);
 		} else {
-			newMetadata.set(attached);
+			newMetadata.set(PlacedFacing.getMetadata(field_150939_a, world, x, y, z, side, attached, player));
 		}
 	}
 }

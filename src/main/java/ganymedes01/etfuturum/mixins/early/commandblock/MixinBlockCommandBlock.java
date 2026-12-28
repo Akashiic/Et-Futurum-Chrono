@@ -4,10 +4,10 @@ import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import ganymedes01.etfuturum.blocks.BlockDirectionalCommandBlock;
 import ganymedes01.etfuturum.blocks.BlockOperator;
 import ganymedes01.etfuturum.core.utils.helpers.CommandBlocks;
+import ganymedes01.etfuturum.shapes.WallAttachment;
 import ganymedes01.etfuturum.tileentities.ICommandBlockTile;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockCommandBlock;
-import net.minecraft.block.BlockPistonBase;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
@@ -29,7 +29,7 @@ public class MixinBlockCommandBlock {
 	@Inject(method = "onBlockPlacedBy", at = @At("TAIL"))
 	private void etfuturum$setFront(World world, int x, int y, int z, EntityLivingBase placer, ItemStack stack, CallbackInfo ci) {
 		if (world.getBlock(x, y, z) == Blocks.command_block) {
-			BlockDirectionalCommandBlock.setImpulseFront(world, x, y, z, BlockPistonBase.determineOrientation(world, x, y, z, placer));
+			BlockDirectionalCommandBlock.setImpulseFront(world, x, y, z, WallAttachment.getFacing(world, x, y, z, placer));
 		}
 	}
 

@@ -399,6 +399,7 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("placement.MixinItemDoor");
 			mixins.add("placement.MixinItemSign");
 			mixins.add("placement.MixinItemSkull");
+			mixins.add("placement.MixinRail");
 			if (side == MixinEnvironment.Side.CLIENT) {
 				mixins.add("placement.client.MixinBlockTripWire");
 				mixins.add("placement.client.MixinRenderBlocks");
