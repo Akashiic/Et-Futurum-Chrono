@@ -60,6 +60,7 @@ import ganymedes01.etfuturum.client.gui.RaidBars;
 import ganymedes01.etfuturum.client.model.ModelShulker;
 
 import ganymedes01.etfuturum.client.renderer.ArmorTrimRenderer;
+import ganymedes01.etfuturum.client.renderer.ModernGlint;
 import ganymedes01.etfuturum.client.renderer.TintedTextures;
 import ganymedes01.etfuturum.client.renderer.entity.ModernShadows;
 import ganymedes01.etfuturum.client.renderer.block.BlockAmethystClusterRenderer;
@@ -422,6 +423,7 @@ public class ClientProxy extends CommonProxy {
 		IReloadableResourceManager resourceManager = (IReloadableResourceManager) Minecraft.getMinecraft().getResourceManager();
 		resourceManager.registerReloadListener(new DryFoliageColors());
 		resourceManager.registerReloadListener(TintedTextures.INSTANCE);
+		resourceManager.registerReloadListener(new ModernGlint.Loader());
 		resourceManager.registerReloadListener(ModernPaintingRenderer.INSTANCE);
 		if (ConfigFunctions.enableModernGuis) {
 			resourceManager.registerReloadListener(ModernGuis.INSTANCE);
