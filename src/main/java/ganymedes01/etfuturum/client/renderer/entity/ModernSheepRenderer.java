@@ -16,11 +16,13 @@ import net.minecraft.util.ResourceLocation;
 public class ModernSheepRenderer extends RenderSheep {
 
 	private static final ResourceLocation BABY_TEXTURE = new ResourceLocation("textures/entity/sheep_baby.png");
+	private static final ResourceLocation WOOL_TEXTURE = new ResourceLocation("textures/entity/sheep/sheep_fur.png");
 	private static final ResourceLocation BABY_WOOL_TEXTURE = new ResourceLocation("textures/entity/sheep_wool_baby.png");
 
 	private final ModelBase adultModel = mainModel;
 	private final ModelBase adultWoolModel = renderPassModel;
 	private final ModelBase babyModel = new ModelLamb();
+	private boolean isDrawingLamb;
 
 	public ModernSheepRenderer() {
 		super(createAdult(), new ModelSheep1(), 0.7F);
@@ -49,11 +51,18 @@ public class ModernSheepRenderer extends RenderSheep {
 
 	@Override
 	protected int shouldRenderPass(EntitySheep sheep, int pass, float partialTicks) {
+		isDrawingLamb = sheep.isChild();
 		int result = super.shouldRenderPass(sheep, pass, partialTicks);
-		if (result > 0 && sheep.isChild()) {
-			bindTexture(BABY_WOOL_TEXTURE);
-		}
+		isDrawingLamb = false;
 		return result;
+	}
+
+	/**
+	 * The texture has to be there before it is dyed.
+	 */
+	@Override
+	protected void bindTexture(ResourceLocation texture) {
+		super.bindTexture(isDrawingLamb && texture.equals(WOOL_TEXTURE) ? BABY_WOOL_TEXTURE : texture);
 	}
 
 	@Override

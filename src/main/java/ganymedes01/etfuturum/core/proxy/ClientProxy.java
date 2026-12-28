@@ -60,6 +60,9 @@ import ganymedes01.etfuturum.client.gui.RaidBars;
 import ganymedes01.etfuturum.client.model.ModelShulker;
 
 import ganymedes01.etfuturum.client.renderer.ArmorTrimRenderer;
+import ganymedes01.etfuturum.client.renderer.ModernGlint;
+import ganymedes01.etfuturum.client.renderer.TintedTextures;
+import ganymedes01.etfuturum.client.renderer.entity.ModernShadows;
 import ganymedes01.etfuturum.client.renderer.block.BlockAmethystClusterRenderer;
 import ganymedes01.etfuturum.client.renderer.block.BlockAzaleaRenderer;
 import ganymedes01.etfuturum.client.renderer.block.BlockBambooRenderer;
@@ -418,6 +421,8 @@ public class ClientProxy extends CommonProxy {
 		}
 		IReloadableResourceManager resourceManager = (IReloadableResourceManager) Minecraft.getMinecraft().getResourceManager();
 		resourceManager.registerReloadListener(new DryFoliageColors());
+		resourceManager.registerReloadListener(TintedTextures.INSTANCE);
+		resourceManager.registerReloadListener(new ModernGlint.Loader());
 		resourceManager.registerReloadListener(ModernPaintingRenderer.INSTANCE);
 		if (ConfigFunctions.enableModernGuis) {
 			resourceManager.registerReloadListener(ModernGuis.INSTANCE);
@@ -569,6 +574,9 @@ public class ClientProxy extends CommonProxy {
 	}
 
 	private void registerEntityRenderers() {
+		if (ConfigFunctions.enableNewTextures) {
+			ModernShadows.apply();
+		}
 		RenderingRegistry.registerEntityRenderingHandler(EntityArmourStand.class, new ArmourStandRenderer());
 		if (ConfigBlocksItems.enableGlowItemFrames) {
 			GlowItemFrameRenderer frameRenderer = new GlowItemFrameRenderer();

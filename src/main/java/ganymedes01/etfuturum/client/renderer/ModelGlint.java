@@ -16,6 +16,10 @@ public final class ModelGlint {
 	 * Draws the model again, the way armor shines.
 	 */
 	public static void render(Runnable model) {
+		if (ModernGlint.isEnabled()) {
+			ModernGlint.MODEL.render(model);
+			return;
+		}
 		float ticks = Minecraft.getMinecraft().thePlayer.ticksExisted + Minecraft.getMinecraft().timer.renderPartialTicks;
 		Minecraft.getMinecraft().getTextureManager().bindTexture(GLINT);
 		GL11.glEnable(GL11.GL_BLEND);
