@@ -26,6 +26,14 @@ public class ModelModernZombieVillager extends ModelVillagerZombie {
 		bipedLeftArm.mirror = true;
 		bipedLeftArm.addBox(-1, -2, -2, 4, 12, 4, 0);
 		bipedLeftArm.setRotationPoint(5, 2, 0);
+
+		bipedRightLeg = ModelModernVillager.part(this, 0, 22);
+		bipedRightLeg.addBox(-2, 0, -2, 4, 12, 4, 0);
+		bipedRightLeg.setRotationPoint(-2, 12, 0);
+		bipedLeftLeg = ModelModernVillager.part(this, 0, 22);
+		bipedLeftLeg.mirror = true;
+		bipedLeftLeg.addBox(-2, 0, -2, 4, 12, 4, 0);
+		bipedLeftLeg.setRotationPoint(2, 12, 0);
 	}
 
 	/**
