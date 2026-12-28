@@ -463,8 +463,10 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("effectparticles.MixinEntityLivingBase");
 		}
 
-		if (ConfigEntities.enableZombieHorses) {
-			mixins.add("zombiehorse.MixinEntityZombie");
+		if (ConfigEntities.modernRidingHeights) {
+			mixins.add("ridingheights.MixinEntity");
+			mixins.add("ridingheights.MixinEntityChicken");
+			mixins.add("ridingheights.MixinEntityHorse");
 		}
 
 		if (ConfigSounds.mobInteractionSounds) {

@@ -188,7 +188,7 @@ public class EntityNewBoat extends Entity {
 	 */
 	@Override
 	public double getMountedYOffset() {
-		return isRaft() ? 0.3D : 0;
+		return isRaft() ? 0.5D : 0.1875D;
 	}
 
 	@Override
@@ -911,7 +911,7 @@ public class EntityNewBoat extends Entity {
 
 	public void updatePassenger(Entity passenger) {
 		float f = this.getDefaultRiderOffset();
-		float f1 = (float) ((this.isDead ? 0.009999999776482582D : this.getMountedYOffset()) + passenger.getYOffset());
+		float f1 = (float) ((this.isDead ? 0.009999999776482582D : this.getMountedYOffset()) + RidingHeights.getRiderOffset(passenger, this));
 
 		if (this.getPassengers().size() > 1) {
 			int i = this.getPassengers().indexOf(passenger);

@@ -339,7 +339,7 @@ public class EntityStrider extends EntityAnimal {
 
 	@Override
 	public double getMountedYOffset() {
-		double offset = isChild() ? 0.65D : riddenByEntity instanceof EntityPigZombie ? 1.3D : 1.6D;
+		double offset = isChild() ? 0.65625D : height;
 		if (worldObj.isRemote) {
 			offset += 0.24D * MathHelper.cos(limbSwing * 1.5F) * Math.min(0.25F, limbSwingAmount);
 		}

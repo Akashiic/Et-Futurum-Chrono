@@ -489,7 +489,7 @@ public abstract class EntityAbstractNautilus extends EntityAnimal {
 
 	@Override
 	public double getMountedYOffset() {
-		return 1.0375D;
+		return isChild() ? 0.5D : 1.1375D;
 	}
 
 	@Override

@@ -56,7 +56,6 @@ public class EntityHappyGhast extends EntityAnimal implements SeatedMount {
 	private static final float RIDDEN_SPEED = (float) (FLYING_SPEED * 3.9D);
 	private static final float RIDDEN_TURN_SPEED = 0.08F;
 	private static final double RIDER_DISTANCE = 1.7D;
-	private static final double RIDER_DEPTH = 0.1D;
 	private static final double DISMOUNT_HEIGHT = 0.1D;
 	private static final double DISMOUNT_DISTANCE = 6;
 	private static final double TOP_TOLERANCE = 0.1D;
@@ -361,7 +360,7 @@ public class EntityHappyGhast extends EntityAnimal implements SeatedMount {
 	@Override
 	public void placeRider(Entity rider, int slot) {
 		float angle = (renderYawOffset + slot * 90) * RADIANS;
-		rider.setPosition(posX - MathHelper.sin(angle) * RIDER_DISTANCE, boundingBox.maxY - RIDER_DEPTH + rider.getYOffset(), posZ + MathHelper.cos(angle) * RIDER_DISTANCE);
+		rider.setPosition(posX - MathHelper.sin(angle) * RIDER_DISTANCE, boundingBox.maxY + RidingHeights.getRiderOffset(rider, this), posZ + MathHelper.cos(angle) * RIDER_DISTANCE);
 	}
 
 	@Override

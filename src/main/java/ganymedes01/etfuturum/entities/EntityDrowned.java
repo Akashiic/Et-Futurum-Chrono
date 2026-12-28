@@ -280,11 +280,6 @@ public class EntityDrowned extends EntityZombie implements IRangedAttackMob, ITr
 	}
 
 	@Override
-	public double getYOffset() {
-		return super.getYOffset() - (isChild() ? 0 : 0.6D);
-	}
-
-	@Override
 	public boolean isPushedByWater() {
 		return !isSwimming();
 	}

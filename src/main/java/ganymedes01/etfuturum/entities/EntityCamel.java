@@ -58,9 +58,6 @@ public class EntityCamel extends EntityHorse implements SeatedMount {
 	private static final float SITTING_DIFFERENCE = 1.43F;
 	private static final float SITTING_SEAT_HEIGHT = 0.2F;
 	private static final float SEAT_DEPTH = 0.375F;
-	/** Newer versions put a rider this much lower than the ones that still have the height of a seat in {@link Entity#getYOffset()}. */
-	private static final float RIDER_OFFSET = 0.1F;
-	private static final double SITTING_OFFSET = -0.5D;
 	private static final float FRONT_SEAT = 0.5F;
 	private static final float BACK_SEAT = -0.7F;
 	private static final float STEP_HEIGHT = 1.5F;
@@ -471,7 +468,7 @@ public class EntityCamel extends EntityHorse implements SeatedMount {
 
 	@Override
 	public double getMountedYOffset() {
-		return getSeatHeight(true) - RIDER_OFFSET;
+		return getSeatHeight(true);
 	}
 
 	@Override
@@ -485,9 +482,7 @@ public class EntityCamel extends EntityHorse implements SeatedMount {
 	public void placeRider(Entity rider, int slot) {
 		float distance = slot == 0 ? FRONT_SEAT : BACK_SEAT;
 		float angle = renderYawOffset * RADIANS;
-		// Most mobs of this version never sit
-		double offset = rider instanceof EntityLiving && rider.getYOffset() == 0 ? SITTING_OFFSET : rider.getYOffset();
-		rider.setPosition(posX - MathHelper.sin(angle) * distance, posY + getSeatHeight(slot == 0) - RIDER_OFFSET + offset, posZ + MathHelper.cos(angle) * distance);
+		rider.setPosition(posX - MathHelper.sin(angle) * distance, posY + getSeatHeight(slot == 0) + RidingHeights.getRiderOffset(rider, this), posZ + MathHelper.cos(angle) * distance);
 	}
 
 	/**

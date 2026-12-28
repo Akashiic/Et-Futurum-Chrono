@@ -101,6 +101,7 @@ public class ConfigEntities extends ConfigBase {
 	public static boolean enableModernMagmaCubes;
 	public static boolean enableSkeletonHorseTraps;
 	public static boolean enableZombieHorses;
+	public static boolean modernRidingHeights;
 	public static boolean enableDrowned;
 	public static boolean enableFrostbites;
 	public static boolean enableSulfurCubes;
@@ -282,6 +283,7 @@ public class ConfigEntities extends ConfigBase {
 		enableInteractionEntities = getBoolean("enableInteractionEntities", catMisc, true, "Invisible boxes that remember who hit or used them, for map makers and other mods, only by commands.");
 		enableMarkers = getBoolean("enableMarkers", catMisc, true, "Places with data for map makers and other mods, only by commands. Clients never know about them.");
 		enableMannequins = getBoolean("enableMannequins", catMisc, true, "Things that look like players, for map makers and other mods, only by commands.");
+		modernRidingHeights = getBoolean("modernRidingHeights", catMisc, true, "Players and mobs sit as high on animals, spiders, minecarts and other mobs as in newer versions. Those of other mods don't change.\nModified Classes: net.minecraft.entity.Entity net.minecraft.entity.passive.EntityChicken net.minecraft.entity.passive.EntityHorse");
 		hasLlamas = enableLlamas || enableWanderingTraders;
 		hasRaiders = enableVindicators || enablePillagers || enableRavagers || enableEvokers || enableIllusioners;
 		needsModernTextures = enableMannequins || enableModernBats || enableModernHorses || enableModernBabies || enableModernVillagers || enableFoxes || enableRabbit || enableCowVariants || enablePigVariants || enableChickenVariants || enableCopperGolems || enableAllays || enableArmadillos || enableCats || hasLlamas || enableParrots || enableGoats || enablePandas || enablePolarBears || enableTurtles || enableFrogs || enableFish || enableAxolotls || enableDolphins || enableNautilus || enableGlowSquids || enableBabySquids || enableSniffers || enableHappyGhasts || enableCreakings || enableStriders || enableHoglins || enablePiglins || enableZombifiedPiglinLook || enablePhantoms || enableWardens || enableBreezes || enableEndermite || enableBogged || enableDrowned || enableSulfurCubes || enableFrostbites || enableGuardians || enableStray || enableHusk || hasRaiders || enableCamels || enableParched || enableWolfVariants || enableDragonFireball;
