@@ -6,6 +6,7 @@ import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
 import ganymedes01.etfuturum.dispenser.DispenserBehaviourNewBoat;
 import ganymedes01.etfuturum.entities.EntityNewBoat;
 import ganymedes01.etfuturum.entities.EntityNewBoatWithChest;
+import ganymedes01.etfuturum.entities.EntityReach;
 import net.minecraft.block.BlockDispenser;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.Entity;
@@ -120,7 +121,7 @@ public class ItemNewBoat extends BaseItem {
 			Entity entity = list.get(i);
 
 			if (entity.canBeCollidedWith()) {
-				float f10 = entity.getCollisionBorderSize();
+				float f10 = EntityReach.getBorder(entity.getCollisionBorderSize());
 				AxisAlignedBB axisalignedbb = entity.boundingBox.expand(f10, f10, f10);
 
 				if (axisalignedbb.isVecInside(vec3)) {

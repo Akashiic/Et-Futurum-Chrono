@@ -263,6 +263,13 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			}
 		}
 
+		if (ConfigFunctions.enableModernEntityReach) {
+			mixins.add("reach.MixinNetHandlerPlayServer");
+			if (side == MixinEnvironment.Side.CLIENT) {
+				mixins.add("reach.client.MixinEntityRenderer");
+			}
+		}
+
 		if (ConfigFunctions.enableModernPickBlock) {
 			mixins.add("pickblock.MixinBlock");
 			if (side == MixinEnvironment.Side.CLIENT) {

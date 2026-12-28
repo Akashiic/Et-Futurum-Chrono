@@ -264,7 +264,7 @@ public class EntityArmourStand extends EntityLiving {
 		Vec3 look = player.getLookVec();
 		double distance = eyes.distanceTo(Vec3.createVectorHelper(posX, posY + height / 2, posZ)) + width + height;
 		Vec3 end = eyes.addVector(look.xCoord * distance, look.yCoord * distance, look.zCoord * distance);
-		float border = getCollisionBorderSize();
+		float border = EntityReach.getBorder(getCollisionBorderSize());
 		MovingObjectPosition hit = boundingBox.expand(border, border, border).calculateIntercept(eyes, end);
 		double y;
 		if (hit != null) {

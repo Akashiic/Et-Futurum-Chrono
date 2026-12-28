@@ -8,6 +8,7 @@ import ganymedes01.etfuturum.advancement.OverworldAdvancement;
 import ganymedes01.etfuturum.combat.ExtraKnockback;
 import ganymedes01.etfuturum.elytra.IElytraPlayer;
 import ganymedes01.etfuturum.entities.EntityDrowned;
+import ganymedes01.etfuturum.entities.EntityReach;
 import ganymedes01.etfuturum.entities.ai.EntityAISpearAttack;
 import ganymedes01.etfuturum.items.ItemSpear;
 import ganymedes01.etfuturum.lib.Reference;
@@ -279,7 +280,7 @@ public final class SpearCombat {
 			if (!target.canBeCollidedWith() || !target.isEntityAlive() || getRoot(target) == root || target instanceof EntityPlayer other && !canHurt(attacker, other)) {
 				continue;
 			}
-			float margin = target.getCollisionBorderSize() + HITBOX_MARGIN;
+			float margin = EntityReach.getBorder(target.getCollisionBorderSize()) + HITBOX_MARGIN;
 			AxisAlignedBB box = target.boundingBox.expand(margin, margin, margin);
 			if (box.isVecInside(from) || box.calculateIntercept(from, to) != null) {
 				targets.add(target);
