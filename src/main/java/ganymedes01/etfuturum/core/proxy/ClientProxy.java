@@ -1,6 +1,7 @@
 package ganymedes01.etfuturum.core.proxy;
 
 import ganymedes01.etfuturum.client.PlayerPushing;
+import ganymedes01.etfuturum.client.offhand.OffhandClient;
 import ganymedes01.etfuturum.client.offhand.OffhandGui;
 import ganymedes01.etfuturum.client.offhand.OffhandHud;
 import ganymedes01.etfuturum.client.offhand.OffhandKey;
@@ -732,6 +733,13 @@ public class ClientProxy extends CommonProxy {
 			Minecraft.getMinecraft().field_152350_aA/*skinManager*/ = new NewSkinManager(Minecraft.getMinecraft().func_152342_ad()/*getSkinManager*/, texManager, skinFolder, sessionService);
 
 			RenderManager.instance.entityRenderMap.put(EntityPlayer.class, new NewRenderPlayer());
+		}
+	}
+
+	@Override
+	public void markHandActed(EntityPlayer player) {
+		if (player == Minecraft.getMinecraft().thePlayer) {
+			OffhandClient.setActed(true);
 		}
 	}
 }
