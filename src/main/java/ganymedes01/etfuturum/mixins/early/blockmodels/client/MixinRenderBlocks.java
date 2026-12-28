@@ -2,7 +2,7 @@ package ganymedes01.etfuturum.mixins.early.blockmodels.client;
 
 import ganymedes01.etfuturum.client.renderer.block.ModernBeds;
 import ganymedes01.etfuturum.client.renderer.block.ModernModelRenderer;
-import ganymedes01.etfuturum.compat.ModsList;
+import ganymedes01.etfuturum.compat.CompatConnectedTextures;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockCocoa;
 import net.minecraft.block.BlockPane;
@@ -31,11 +31,11 @@ public class MixinRenderBlocks {
 	}
 
 	/**
-	 * MCPatcher has its own panes, for connected textures.
+	 * MCPatcher draws the panes that a resource pack connects.
 	 */
 	@Unique
 	private void etfuturum$renderPane(Block block, int x, int y, int z, CallbackInfoReturnable<Boolean> cir) {
-		if (!ModsList.MC_PATCHER_FORGE.isLoaded() && ModernModelRenderer.renderPane((RenderBlocks) (Object) this, block, x, y, z)) {
+		if (!CompatConnectedTextures.isConnected(block) && ModernModelRenderer.renderPane((RenderBlocks) (Object) this, block, x, y, z)) {
 			cir.setReturnValue(true);
 		}
 	}

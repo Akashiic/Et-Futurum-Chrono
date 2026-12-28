@@ -89,7 +89,7 @@ public class SulfurCubeRenderer extends RenderLiving {
 		}
 		GL11.glTranslatef(0, -0.018F, 0);
 		bindTexture(TextureMap.locationBlocksTexture);
-		blocks.renderBlockAsItem(block, meta, 1);
+		EntityBlocks.render(blocks, block, meta);
 		float fuse = cube.getFuse() - partialTicks + 1;
 		if (cube.isPrimed() && (int) (fuse / 5) % 2 == 0) {
 			GL11.glDisable(GL11.GL_TEXTURE_2D);
