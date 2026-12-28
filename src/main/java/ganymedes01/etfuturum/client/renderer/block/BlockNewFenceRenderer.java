@@ -19,11 +19,16 @@ public class BlockNewFenceRenderer extends BlockModelBase {
 	}
 
 	@Override
-	protected void renderInventoryModel(Block block, int meta, int modelId, RenderBlocks renderer, double minX, double minY, double minZ, double maxX, double maxY, double maxZ) {
+	public void renderInventoryBlock(Block block, int meta, int modelID, RenderBlocks renderer) {
 		if (block instanceof BlockModernWoodFence fence && fence.isBamboo(meta)) {
-			modelRenderer.renderInventoryBlock(block, meta, modelId, renderer);
-			return;
+			modelRenderer.renderInventoryBlock(block, meta, modelID, renderer);
+		} else {
+			super.renderInventoryBlock(block, meta, modelID, renderer);
 		}
+	}
+
+	@Override
+	protected void renderInventoryModel(Block block, int meta, int modelId, RenderBlocks renderer, double minX, double minY, double minZ, double maxX, double maxY, double maxZ) {
 		final Tessellator tessellator = Tessellator.instance;
 		for (int k = 0; k < 4; ++k) {
 			float f2 = 0.125F;
