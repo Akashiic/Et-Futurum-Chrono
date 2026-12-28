@@ -41,6 +41,8 @@ public class EntityLingeringEffect extends Entity implements IEntityAdditionalSp
 	private final OwnerReference owner = new OwnerReference();
 	private final Map<Entity, Integer> victims = new HashMap<>();
 	private ItemStack stack;
+	/** Only until the first tick. Immersive Engineering finds this and the stack by their names. */
+	private EntityLivingBase thrower;
 	private int age;
 	private int duration = NORMAL_DURATION;
 	private float radiusPerTick = NORMAL_RADIUS / NORMAL_DURATION;
@@ -104,6 +106,10 @@ public class EntityLingeringEffect extends Entity implements IEntityAdditionalSp
 
 	@Override
 	public void onUpdate() {
+		if (thrower != null) {
+			owner.set(thrower);
+			thrower = null;
+		}
 		onEntityUpdate();
 		if (worldObj.isRemote) {
 			updateSize();

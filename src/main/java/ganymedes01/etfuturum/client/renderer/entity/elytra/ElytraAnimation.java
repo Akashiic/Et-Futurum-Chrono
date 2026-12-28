@@ -67,15 +67,15 @@ public final class ElytraAnimation {
 		return from + (to - from) * part;
 	}
 
-	float getPitch(float partialTicks) {
+	public float getPitch(float partialTicks) {
 		return interpolate(oldPitch, pitch, partialTicks);
 	}
 
-	float getYaw(float partialTicks) {
+	public float getYaw(float partialTicks) {
 		return interpolate(oldYaw, yaw, partialTicks);
 	}
 
-	float getRoll(float partialTicks) {
+	public float getRoll(float partialTicks) {
 		return interpolate(oldRoll, roll, partialTicks);
 	}
 }
