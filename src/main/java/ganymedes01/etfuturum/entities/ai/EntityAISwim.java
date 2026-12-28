@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.entities.ai;
 
+import ganymedes01.etfuturum.entities.PanicCauses;
 import net.minecraft.entity.EntityCreature;
 import net.minecraft.entity.ai.EntityAIBase;
 import net.minecraft.util.Vec3;
@@ -14,6 +15,8 @@ public class EntityAISwim extends EntityAIBase {
 	private final int range;
 	private final int height;
 	private Vec3 target;
+	/** Null for those that swim until they are there */
+	private WalkLimit limit;
 
 	public EntityAISwim(EntityCreature entity, double speed) {
 		this(entity, speed, 10, 7);
@@ -27,23 +30,42 @@ public class EntityAISwim extends EntityAIBase {
 		setMutexBits(1);
 	}
 
+	public EntityAISwim limit() {
+		limit = new WalkLimit();
+		return this;
+	}
+
 	@Override
 	public boolean shouldExecute() {
 		if (!entity.isInWater()) {
 			return false;
 		}
-		target = AquaticMovement.findTarget(entity, range, height, null, 0, position -> AquaticMovement.isWater(entity.worldObj, position));
+		target = findTarget();
 		return target != null;
+	}
+
+	protected final Vec3 findTarget() {
+		return AquaticMovement.findTarget(entity, range, height, null, 0, position -> AquaticMovement.isWater(entity.worldObj, position));
 	}
 
 	@Override
 	public void startExecuting() {
+		if (limit != null) {
+			limit.start(entity);
+		}
 		entity.getNavigator().tryMoveToXYZ(target.xCoord, target.yCoord, target.zCoord, speed);
 	}
 
 	@Override
 	public boolean continueExecuting() {
-		return !entity.getNavigator().noPath();
+		return limit == null ? !entity.getNavigator().noPath() : limit.isWalking(entity);
+	}
+
+	@Override
+	public void resetTask() {
+		if (limit != null) {
+			limit.stop(entity);
+		}
 	}
 
 	/**
@@ -57,7 +79,7 @@ public class EntityAISwim extends EntityAIBase {
 
 		@Override
 		public boolean shouldExecute() {
-			return entity.getAITarget() != null && super.shouldExecute();
+			return (entity.getAITarget() != null || PanicCauses.isAlarmed(entity)) && super.shouldExecute();
 		}
 	}
 }

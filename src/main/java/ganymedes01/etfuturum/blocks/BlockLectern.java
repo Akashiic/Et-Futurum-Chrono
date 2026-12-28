@@ -1,6 +1,7 @@
 package ganymedes01.etfuturum.blocks;
 
 import ganymedes01.etfuturum.EtFuturum;
+import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
 import ganymedes01.etfuturum.client.model.quad.FurnitureModels;
 import ganymedes01.etfuturum.client.model.quad.QuadModel;
 import ganymedes01.etfuturum.core.utils.HorizontalFacing;
@@ -98,7 +99,7 @@ public class BlockLectern extends BlockQuadModel {
 		}
 		ItemStack stack = player.getHeldItem();
 		if (!TileEntityLectern.isBook(stack)) {
-			return false;
+			return ConfigFunctions.enableModernToolUse && stack != null;
 		}
 		if (!world.isRemote) {
 			ItemStack book = stack.copy();

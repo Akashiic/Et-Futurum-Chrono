@@ -1,6 +1,7 @@
 package ganymedes01.etfuturum.enchantment;
 
 import ganymedes01.etfuturum.ModEnchantments;
+import ganymedes01.etfuturum.items.equipment.ItemArmorElytra;
 import net.minecraft.enchantment.Enchantment;
 import net.minecraft.enchantment.EnchantmentData;
 import net.minecraft.enchantment.EnchantmentHelper;
@@ -43,6 +44,10 @@ public class Curse extends Enchantment {
 		return has(ModEnchantments.vanishingCurse, stack);
 	}
 
+	public static boolean isCurse(Enchantment enchantment) {
+		return enchantment instanceof Curse;
+	}
+
 	private static boolean has(Enchantment curse, ItemStack stack) {
 		return curse != null && stack != null && EnchantmentHelper.getEnchantmentLevel(curse.effectId, stack) > 0;
 	}
@@ -68,7 +73,7 @@ public class Curse extends Enchantment {
 	@Override
 	public boolean canApply(ItemStack stack) {
 		Item item = stack.getItem();
-		if (item instanceof ItemArmor || item == Items.skull || item == Item.getItemFromBlock(Blocks.pumpkin)) {
+		if (item instanceof ItemArmor || item instanceof ItemArmorElytra || item == Items.skull || item == Item.getItemFromBlock(Blocks.pumpkin)) {
 			return true;
 		}
 		for (int slot = 0; slot < 4; slot++) {
@@ -91,6 +96,7 @@ public class Curse extends Enchantment {
 
 	@Override
 	public String getTranslatedName(int level) {
-		return EnumChatFormatting.RED + EnumChatFormatting.getTextWithoutFormattingCodes(StatCollector.translateToLocal(getName()));
+		//Both classes that could remove the codes only do it on clients
+		return EnumChatFormatting.RED + StatCollector.translateToLocal(getName()).replaceAll("(?i)\u00a7[0-9A-FK-OR]", "");
 	}
 }

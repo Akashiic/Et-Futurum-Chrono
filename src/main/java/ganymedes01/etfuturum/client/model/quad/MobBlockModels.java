@@ -29,6 +29,9 @@ public final class MobBlockModels {
 	/** The first index is 1 if it is ominous, the second is the state and the third the direction. The inside of the cage can be seen through the holes. */
 	public static final QuadModel[][][] VAULT = {vaults(0), vaults(VAULT_ICONS)};
 
+	/** The inner sides of the spawner, which has no other icon. */
+	public static final QuadModel SPAWNER_INSIDE = spawnerInside();
+
 	/** How many icons a normal trial spawner has: side (inactive and active) and top (inactive, active and ejecting). The ominous one has the same after them, the bottom comes last. */
 	public static final int TRIAL_SPAWNER_ICONS = 5;
 	/** The first index is 1 if it is ominous. The second is 0 if it is inactive, 1 if it is active and 2 if it ejects a reward. */
@@ -97,6 +100,11 @@ public final class MobBlockModels {
 		return new QuadModel()
 				.box(0, 0, 0, 16, 16, 16, uv(bottom, 0, 0, 16, 16), uv(top, 0, 0, 16, 16), uv(front, 0, 0, 16, 16), outer, outer, outer)
 				.box(15.998D, 3.002D, 0.002D, 0.002D, 15.998D, 15.998D, uv(bottom, 0, 0, 16, 16), uv(top, 16, 0, 0, 16), uv(front, 16, 0, 0, 13), inner, inner, inner);
+	}
+
+	private static QuadModel spawnerInside() {
+		double[] inner = uv(0, 16, 0, 0, 16);
+		return new QuadModel().box(15.998D, 0.002D, 0.002D, 0.002D, 15.998D, 15.998D, inner, inner, inner, inner, inner, inner);
 	}
 
 	private static QuadModel[] trialSpawners(int icon) {

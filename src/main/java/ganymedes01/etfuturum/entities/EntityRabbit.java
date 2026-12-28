@@ -2,11 +2,14 @@ package ganymedes01.etfuturum.entities;
 
 import ganymedes01.etfuturum.ModItems;
 import ganymedes01.etfuturum.core.utils.helpers.BlockPos;
+import ganymedes01.etfuturum.entities.ai.EntityAIClimbPowderSnow;
 import ganymedes01.etfuturum.entities.ai.EntityAICustomAvoidEntity;
 import ganymedes01.etfuturum.entities.ai.EntityAIMoveToBlock;
 import ganymedes01.etfuturum.entities.ai.EntityAITemptWith;
 import ganymedes01.etfuturum.entities.ai.ExtendedEntityMoveHelper;
 import ganymedes01.etfuturum.lib.Reference;
+import ganymedes01.etfuturum.vibration.VibrationEvent;
+import ganymedes01.etfuturum.vibration.VibrationManager;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockCarrot;
 import net.minecraft.block.material.Material;
@@ -94,6 +97,7 @@ public class EntityRabbit extends EntityAnimal {
 		idleAnimationDelay = pickIdleAnimationDelay();
 		getNavigator().setAvoidsWater(true);
 		tasks.addTask(1, new EntityAISwimming(this));
+		tasks.addTask(1, new EntityAIClimbPowderSnow(this));
 		tasks.addTask(1, new AIPanic());
 		tasks.addTask(2, new EntityAIMate(this, 0.8D));
 		tasks.addTask(3, new EntityAITemptWith(this, 1.0D, this::isBreedingItem));
@@ -355,7 +359,7 @@ public class EntityRabbit extends EntityAnimal {
 		for (int i = 0; i < j; i++)
 			dropItem(ModItems.RABBIT_HIDE.get(), 1);
 
-		j = rand.nextInt(2);
+		j = 1 + rand.nextInt(1 + fortune);
 
 		for (int i = 0; i < j; i++)
 			if (isBurning())
@@ -363,7 +367,7 @@ public class EntityRabbit extends EntityAnimal {
 			else
 				dropItem(ModItems.RABBIT_RAW.get(), 1);
 
-		if (rand.nextInt(100) <= 10 + fortune)
+		if (hitRencently && rand.nextFloat() < (fortune > 0 ? 0.1F + fortune * 0.03F : 0.1F))
 			entityDropItem(new ItemStack(ModItems.RABBIT_FOOT.get()), 0.0F);
 	}
 
@@ -390,8 +394,8 @@ public class EntityRabbit extends EntityAnimal {
 			hasKillerTasks = true;
 			tasks.addTask(4, new AIEvilAttack());
 			targetTasks.addTask(1, new EntityAIHurtByTarget(this, true));
-			targetTasks.addTask(2, new EntityAINearestAttackableTarget(this, EntityPlayer.class, 0, true));
-			targetTasks.addTask(2, new EntityAINearestAttackableTarget(this, EntityWolf.class, 0, true));
+			targetTasks.addTask(2, new EntityAINearestAttackableTarget(this, EntityPlayer.class, 3, true));
+			targetTasks.addTask(2, new EntityAINearestAttackableTarget(this, EntityWolf.class, 3, true));
 		}
 		if (isKiller() && !hasCustomNameTag()) {
 			setCustomNameTag(StatCollector.translateToLocal("entity.etfuturum.killer_bunny.name"));
@@ -572,9 +576,6 @@ public class EntityRabbit extends EntityAnimal {
 				}
 				canRaid = false;
 				wantsToRaid = carrotTicks <= 0;
-			} else {
-				// This is only called every third tick
-				runDelay = Math.max(1, runDelay - 2);
 			}
 			return super.shouldExecute();
 		}
@@ -598,7 +599,7 @@ public class EntityRabbit extends EntityAnimal {
 					eatCarrot(destinationBlock.getX(), destinationBlock.getY() + 1, destinationBlock.getZ());
 				}
 				canRaid = false;
-				runDelay = 10;
+				runDelay = 20;
 			}
 		}
 
@@ -612,7 +613,8 @@ public class EntityRabbit extends EntityAnimal {
 				worldObj.func_147480_a/*breakBlock*/(x, y, z, true);
 			} else {
 				worldObj.setBlockMetadataWithNotify(x, y, z, age - 1, 2);
-				worldObj.playAuxSFX(2001, x, y, z, Block.getIdFromBlock(block) + (age << 12));
+				VibrationManager.runMuted(() -> worldObj.playAuxSFX(2001, x, y, z, Block.getIdFromBlock(block) + (age << 12)));
+				VibrationManager.emit(worldObj, VibrationEvent.BLOCK_CHANGE, x, y, z, EntityRabbit.this, null);
 			}
 			carrotTicks = CARROT_DELAY;
 		}

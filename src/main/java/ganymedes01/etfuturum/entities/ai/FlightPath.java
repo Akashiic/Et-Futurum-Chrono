@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.entities.ai;
 
+import ganymedes01.etfuturum.compat.CompatBelowCore;
 import net.minecraft.block.Block;
 import net.minecraft.entity.Entity;
 import net.minecraft.init.Blocks;
@@ -16,7 +17,8 @@ import java.util.List;
  */
 public final class FlightPath {
 
-	private static final int MAX_Y = 255;
+	/** Above it and below 0, other mods can add blocks that the chunk doesn't know. */
+	private static final int CHUNK_HEIGHT = 256;
 
 	private FlightPath() {
 	}
@@ -37,6 +39,8 @@ public final class FlightPath {
 		if (!world.checkChunksExist(whole[0], 0, whole[2], whole[3], 0, whole[5])) {
 			return false;
 		}
+		int minY = CompatBelowCore.getMinY(world);
+		int maxY = world.getHeight() - 1;
 		Chunk chunk = null;
 		for (int step = 1; step <= steps; step++) {
 			double part = (double) step / steps;
@@ -48,11 +52,11 @@ public final class FlightPath {
 						chunk = world.getChunkFromChunkCoords(i >> 4, k >> 4);
 					}
 					// what is outside of the world is air
-					for (int j = Math.max(now[1], 0); j <= Math.min(now[4], MAX_Y); j++) {
+					for (int j = Math.max(now[1], minY); j <= Math.min(now[4], maxY); j++) {
 						if (contains(checked, i, j, k)) {
 							continue;
 						}
-						Block block = chunk.getBlock(i & 15, j, k & 15);
+						Block block = j < 0 || j >= CHUNK_HEIGHT ? world.getBlock(i, j, k) : chunk.getBlock(i & 15, j, k & 15);
 						if (block == Blocks.air || contains(touched, i, j, k)) {
 							continue;
 						}

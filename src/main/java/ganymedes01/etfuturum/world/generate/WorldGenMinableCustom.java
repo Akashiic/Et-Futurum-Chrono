@@ -2,10 +2,8 @@ package ganymedes01.etfuturum.world.generate;
 
 import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.configuration.configs.ConfigWorld;
-import ganymedes01.etfuturum.core.utils.Utils;
 import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
-import net.minecraft.util.EnumFacing;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
 import net.minecraft.world.gen.feature.WorldGenMinable;
@@ -13,15 +11,6 @@ import net.minecraft.world.gen.feature.WorldGenMinable;
 import java.util.Random;
 
 public class WorldGenMinableCustom extends WorldGenMinable {
-	/**
-	 * Can blocks in this vein generate next to air?
-	 */
-	private final boolean shouldAirGen;
-	/**
-	 * Is the specified ore amount a hard cap? When specifying an amount
-	 * sometimes the ore generator code will generate more ores anyways
-	 */
-	private final boolean hardAmountCap;
 	private final int meta;
 
 	public WorldGenMinableCustom(Block p_i45459_1_, int p_i45459_2_) {
@@ -35,9 +24,6 @@ public class WorldGenMinableCustom extends WorldGenMinable {
 	public WorldGenMinableCustom(Block block, int meta, int number, Block target) {
 		super(block, meta, number, target);
 		this.meta = meta;
-
-		shouldAirGen = ConfigWorld.enableAirDebris || block != ModBlocks.ANCIENT_DEBRIS.get();
-		hardAmountCap = block == ModBlocks.ANCIENT_DEBRIS.get();
 		//TODO Mesa gen, block cap
 	}
 
@@ -53,8 +39,6 @@ public class WorldGenMinableCustom extends WorldGenMinable {
 		double d3 = p_76484_5_ + 8 - MathHelper.cos(f) * this.numberOfBlocks / 8.0F;
 		double d4 = p_76484_4_ + p_76484_2_.nextInt(3) - 2;
 		double d5 = p_76484_4_ + p_76484_2_.nextInt(3) - 2;
-
-		int places = 0;
 
 		for (int l = 0; l <= this.numberOfBlocks; ++l) {
 			double d6 = d0 + (d1 - d0) * l / this.numberOfBlocks;
@@ -80,9 +64,6 @@ public class WorldGenMinableCustom extends WorldGenMinable {
 						if (d12 * d12 + d13 * d13 < 1.0D) {
 							for (int i3 = k1; i3 <= j2; ++i3) {
 								if (canGenerate(p_76484_1_, k2, l2, i3)) {
-									if (hardAmountCap && places++ >= numberOfBlocks) {
-										return true;
-									}
 									setBlock(p_76484_1_, k2, l2, i3, field_150519_a, meta, 2);
 								}
 							}
@@ -98,14 +79,6 @@ public class WorldGenMinableCustom extends WorldGenMinable {
 		Block block = world.getBlock(x, y, z);
 
 		if (!block.isReplaceableOreGen(world, x, y, z, field_150518_c)) return false;
-
-		if (!shouldAirGen) {
-			for (EnumFacing facing : Utils.ENUM_FACING_VALUES) {
-				if (world.isAirBlock(x + facing.getFrontOffsetX(), y + facing.getFrontOffsetY(), z + facing.getFrontOffsetZ())) {
-					return false;
-				}
-			}
-		}
 
 		return !ConfigWorld.deepslateReplacesStones || field_150519_a != ModBlocks.STONE.get() || world.getBlock(x, y, z) != ModBlocks.DEEPSLATE.get();
 	}

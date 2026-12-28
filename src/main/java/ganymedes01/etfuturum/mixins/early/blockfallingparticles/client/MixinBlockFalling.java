@@ -6,6 +6,7 @@ import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.api.fallingdustcolor.IFallingDustColor;
 import ganymedes01.etfuturum.client.particle.CustomParticles;
 import ganymedes01.etfuturum.compat.ExternalContent;
+import ganymedes01.etfuturum.world.map.ModernMapColors;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockFalling;
 import net.minecraft.block.material.Material;
@@ -47,6 +48,6 @@ public abstract class MixinBlockFalling extends Block implements IFallingDustCol
 		if (this == Blocks.gravel || this == ModBlocks.OLD_GRAVEL.get() || this == ExternalContent.Blocks.TCON_GRAVEL_ORE.get()) {
 			return 0xFF807C7B;
 		}
-		return getMapColor(meta).colorValue | 0xFF000000;
+		return ModernMapColors.get((Block) (Object) this, meta).colorValue | 0xFF000000;
 	}
 }

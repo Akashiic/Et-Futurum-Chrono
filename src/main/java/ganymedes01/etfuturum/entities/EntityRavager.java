@@ -1,8 +1,11 @@
 package ganymedes01.etfuturum.entities;
 
+import ganymedes01.etfuturum.combat.ExtraKnockback;
 import ganymedes01.etfuturum.entities.ai.EntityAIMeleeAttack;
 import ganymedes01.etfuturum.entities.ai.LeafBreakingPathNavigator;
 import ganymedes01.etfuturum.lib.Reference;
+import ganymedes01.etfuturum.vibration.VibrationEvent;
+import ganymedes01.etfuturum.vibration.VibrationManager;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockCrops;
 import net.minecraft.entity.Entity;
@@ -29,7 +32,7 @@ import java.util.function.BiPredicate;
 /**
  * A beast that illagers ride. It breaks leaves and crops in its way. Who blocks its attack can stun it, after that it roars.
  */
-public class EntityRavager extends EntityRaider implements IBlockedByShield {
+public class EntityRavager extends EntityRaider implements IBlockedByShield, IHeadTurnLimit {
 
 	public static final int ATTACK_TIME = 10;
 	public static final int STUN_TIME = 40;
@@ -41,7 +44,7 @@ public class EntityRavager extends EntityRaider implements IBlockedByShield {
 
 	private static final double SPEED = 0.3D;
 	private static final double ATTACK_SPEED = 0.35D;
-	private static final double ATTACK_KNOCKBACK = 0.75D;
+	private static final float ATTACK_KNOCKBACK = 0.75F;
 	private static final double ROAR_RANGE = 4;
 	private static final float ROAR_DAMAGE = 6;
 	private static final double ROAR_KNOCKBACK = 4;
@@ -70,6 +73,11 @@ public class EntityRavager extends EntityRaider implements IBlockedByShield {
 		addTarget(3, EntityPlayer.class, true);
 		addVillagerTargets(4, true);
 		addTarget(4, EntityIronGolem.class, true);
+	}
+
+	@Override
+	public float getMaxHeadTurn() {
+		return 45;
 	}
 
 	@Override
@@ -225,9 +233,7 @@ public class EntityRavager extends EntityRaider implements IBlockedByShield {
 		if (target instanceof EntityPlayer player && player.isBlocking()) {
 			onBlocked(player);
 		} else if (target instanceof EntityLivingBase living) {
-			double strength = ATTACK_KNOCKBACK * (1 - living.getEntityAttribute(SharedMonsterAttributes.knockbackResistance).getAttributeValue());
-			float yaw = rotationYaw * (float) Math.PI / 180F;
-			target.addVelocity(-MathHelper.sin(yaw) * strength, 0.1D, MathHelper.cos(yaw) * strength);
+			ExtraKnockback.push(this, living, ATTACK_KNOCKBACK);
 			target.velocityChanged = true;
 		}
 		return true;
@@ -243,6 +249,8 @@ public class EntityRavager extends EntityRaider implements IBlockedByShield {
 		}
 		if (rand.nextBoolean()) {
 			stun();
+			player.applyEntityCollision(this);
+			player.velocityChanged = true;
 		} else {
 			throwBack(player);
 		}
@@ -266,6 +274,7 @@ public class EntityRavager extends EntityRaider implements IBlockedByShield {
 			throwBack(target);
 		}
 		worldObj.setEntityState(this, ROAR_EVENT);
+		VibrationManager.emit(VibrationEvent.ENTITY_ACTION, this);
 	}
 
 	private void throwBack(Entity target) {

@@ -65,10 +65,10 @@ public class MaceEnchantment extends Enchantment {
 
 	@Override
 	public boolean canApplyTogether(Enchantment other) {
-		return !(changesDamage(this) && (changesDamage(other) || other instanceof EnchantmentDamage)) && super.canApplyTogether(other);
+		return !(changesDamage(this) && (changesDamage(other) || other instanceof EnchantmentDamage || other == ModEnchantments.impaling)) && super.canApplyTogether(other);
 	}
 
-	private static boolean changesDamage(Enchantment enchantment) {
+	static boolean changesDamage(Enchantment enchantment) {
 		return enchantment != null && (enchantment == ModEnchantments.density || enchantment == ModEnchantments.breach);
 	}
 }

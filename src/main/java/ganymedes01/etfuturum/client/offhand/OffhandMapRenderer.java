@@ -40,18 +40,18 @@ final class OffhandMapRenderer {
 	private OffhandMapRenderer() {
 	}
 
-	static void render(ItemRenderer renderer, float partialTicks, boolean offhand) {
+	static void render(ItemRenderer renderer, float partialTicks, boolean offhand, boolean leftHand) {
 		Minecraft mc = Minecraft.getMinecraft();
 		EntityClientPlayerMP player = mc.thePlayer;
 		ItemRendererAccessor accessor = (ItemRendererAccessor) renderer;
 		float height = interpolate(accessor.etfuturum$getPrevEquippedProgress(), accessor.etfuturum$getEquippedProgress(), partialTicks);
 		float swing = Offhand.getState(player).isSwinging() == offhand ? player.getSwingProgress(partialTicks) : 0;
-		float side = offhand ? -1 : 1;
+		float side = leftHand ? -1 : 1;
 		prepare(mc, player, partialTicks);
 		GL11.glTranslatef(side * 0.125F, -0.125F, 0);
 		if (!player.isInvisible()) {
 			GL11.glPushMatrix();
-			if (offhand) {
+			if (leftHand) {
 				HandMirror.mirror();
 			}
 			GL11.glRotatef(10, 0, 0, 1);
@@ -119,10 +119,10 @@ final class OffhandMapRenderer {
 		GL11.glScalef(0.38F, 0.38F, 0.38F);
 		GL11.glTranslatef(-0.5F, -0.5F, 0);
 		GL11.glScalef(1F / MAP_SIZE, 1F / MAP_SIZE, 1F / MAP_SIZE);
+		GL11.glDisable(GL11.GL_LIGHTING); // Maps are as bright from each side
 		GL11.glColor4f(1, 1, 1, 1);
 		mc.getTextureManager().bindTexture(MapBackground.get(stack, BACKGROUND));
 		Tessellator tessellator = Tessellator.instance;
-		GL11.glNormal3f(0, 0, -1);
 		tessellator.startDrawingQuads();
 		tessellator.addVertexWithUV(-BORDER, MAP_SIZE + BORDER, 0, 0, 1);
 		tessellator.addVertexWithUV(MAP_SIZE + BORDER, MAP_SIZE + BORDER, 0, 1, 1);

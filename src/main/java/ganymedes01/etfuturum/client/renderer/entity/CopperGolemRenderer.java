@@ -1,11 +1,9 @@
 package ganymedes01.etfuturum.client.renderer.entity;
 
 import ganymedes01.etfuturum.blocks.IDegradableStages;
-import ganymedes01.etfuturum.client.OpenGLHelper;
 import ganymedes01.etfuturum.client.model.ModelCopperGolem;
 import ganymedes01.etfuturum.entities.EntityCopperGolem;
 import net.minecraft.block.Block;
-import net.minecraft.client.renderer.OpenGlHelper;
 import net.minecraft.client.renderer.texture.TextureMap;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.item.ItemBlock;
@@ -15,6 +13,7 @@ import org.lwjgl.opengl.GL11;
 
 public class CopperGolemRenderer extends AnimatedMobRenderer<EntityCopperGolem> {
 
+	private static final int EYES_PASS = 0;
 	private static final ResourceLocation[] TEXTURES = getTextures("copper_golem");
 	private static final ResourceLocation[] EYES_TEXTURES = getTextures("copper_golem_eyes");
 	private static final float MODEL_SCALE = 0.0625F;
@@ -46,15 +45,14 @@ public class CopperGolemRenderer extends AnimatedMobRenderer<EntityCopperGolem> 
 
 	@Override
 	protected int shouldRenderPass(EntityLivingBase entity, int pass, float partialTicks) {
-		if (pass != 0) {
+		if (pass == EYES_PASS + 1) {
+			GlowingEyes.end(entity, partialTicks);
+		}
+		if (pass != EYES_PASS) {
 			return -1;
 		}
 		bindTexture(EYES_TEXTURES[((EntityCopperGolem) entity).getStage()]);
-		OpenGLHelper.enableBlend();
-		GL11.glBlendFunc(GL11.GL_ONE, GL11.GL_ONE);
-		GL11.glDepthMask(!entity.isInvisible());
-		OpenGlHelper.setLightmapTextureCoords(OpenGlHelper.lightmapTexUnit, 0xF0, 0);
-		GL11.glColor4f(1, 1, 1, 1);
+		GlowingEyes.begin();
 		return 1;
 	}
 
@@ -66,9 +64,6 @@ public class CopperGolemRenderer extends AnimatedMobRenderer<EntityCopperGolem> 
 	@Override
 	protected void renderEquippedItems(EntityLivingBase entity, float partialTicks) {
 		super.renderEquippedItems(entity, partialTicks);
-		// The eyes glow, the items don't
-		int light = entity.getBrightnessForRender(partialTicks);
-		OpenGlHelper.setLightmapTextureCoords(OpenGlHelper.lightmapTexUnit, light % 65536, light / 65536);
 		ItemStack held = entity.getHeldItem();
 		if (held != null) {
 			GL11.glPushMatrix();
@@ -85,7 +80,7 @@ public class CopperGolemRenderer extends AnimatedMobRenderer<EntityCopperGolem> 
 			GL11.glDisable(GL11.GL_CULL_FACE);
 			GL11.glColor4f(1, 1, 1, 1);
 			bindTexture(TextureMap.locationBlocksTexture);
-			field_147909_c.renderBlockAsItem(Block.getBlockFromItem(antenna.getItem()), antenna.getItemDamage(), 1);
+			EntityBlocks.render(field_147909_c, Block.getBlockFromItem(antenna.getItem()), antenna.getItemDamage());
 			GL11.glEnable(GL11.GL_CULL_FACE);
 			GL11.glPopMatrix();
 		}

@@ -39,7 +39,9 @@ public class EntityPhantom extends EntityFlying implements IMob {
 
 	private static final int SIZE = 16;
 	private static final int MAX_SIZE = 64;
-	private static final int BASE_DAMAGE = 6;
+	private static final int BASE_DAMAGE = 2;
+	/** Added to its size, but only once the size has been changed: phantoms of the normal size are weak */
+	private static final int RESIZED_DAMAGE = 6;
 	private static final float WIDTH = 0.9F;
 	private static final float HEIGHT = 0.5F;
 	private static final float GROWTH_PER_SIZE = 0.15F;
@@ -88,7 +90,11 @@ public class EntityPhantom extends EntityFlying implements IMob {
 	}
 
 	public void setPhantomSize(int size) {
+		int oldSize = getPhantomSize();
 		dataWatcher.updateObject(SIZE, MathHelper.clamp_int(size, 0, MAX_SIZE));
+		if (getPhantomSize() != oldSize) {
+			getEntityAttribute(SharedMonsterAttributes.attackDamage).setBaseValue(RESIZED_DAMAGE + getPhantomSize());
+		}
 		updateSize();
 	}
 
@@ -103,7 +109,6 @@ public class EntityPhantom extends EntityFlying implements IMob {
 		shownSize = getPhantomSize();
 		setSize(WIDTH * getSizeFactor(), HEIGHT * getSizeFactor());
 		setPosition(posX, posY, posZ);
-		getEntityAttribute(SharedMonsterAttributes.attackDamage).setBaseValue(BASE_DAMAGE + shownSize);
 	}
 
 	@Override
@@ -414,7 +419,7 @@ public class EntityPhantom extends EntityFlying implements IMob {
 		private void moveAnchorAboveTarget() {
 			if (anchor != null && getAttackTarget() != null) {
 				anchor = new BlockPos(getAttackTarget()).up(20 + rand.nextInt(20));
-				int seaLevel = worldObj.provider.getAverageGroundLevel();
+				int seaLevel = worldObj.provider.getAverageGroundLevel() - 1;
 				if (anchor.getY() < seaLevel) {
 					anchor = new BlockPos(anchor.getX(), seaLevel + 1, anchor.getZ());
 				}
@@ -446,7 +451,7 @@ public class EntityPhantom extends EntityFlying implements IMob {
 				nextCatSearch = ticksExisted + CAT_INTERVAL;
 				scared = false;
 				for (Object cat : worldObj.getEntitiesWithinAABB(EntityOcelot.class, boundingBox.expand(CAT_RANGE, CAT_RANGE, CAT_RANGE))) {
-					if (((EntityOcelot) cat).isEntityAlive()) {
+					if (((EntityOcelot) cat).isEntityAlive() && (cat instanceof EntityCat || ((EntityOcelot) cat).isTamed())) {
 						scared = true;
 						((EntityOcelot) cat).playSound("mob.cat.hiss", 0.4F, 1);
 					}

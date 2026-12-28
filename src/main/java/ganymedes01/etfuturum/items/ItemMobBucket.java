@@ -2,8 +2,11 @@ package ganymedes01.etfuturum.items;
 
 import ganymedes01.etfuturum.EtFuturum;
 import ganymedes01.etfuturum.ModItems;
+import ganymedes01.etfuturum.advancement.OverworldAdvancement;
 import ganymedes01.etfuturum.compat.CompatBelowCore;
+import ganymedes01.etfuturum.compat.CompatWater;
 import ganymedes01.etfuturum.dispenser.DispenserBehaviourMobBucket;
+import ganymedes01.etfuturum.entities.EntityFish;
 import ganymedes01.etfuturum.entities.IBucketable;
 import ganymedes01.etfuturum.lib.Reference;
 import net.minecraft.block.Block;
@@ -87,6 +90,13 @@ public class ItemMobBucket extends ItemBucket {
 			}
 			mob.playSound(Reference.MCAssetVer + ":item.bucket.fill_" + ((ItemMobBucket) bucket.get()).soundSuffix, 1, 1);
 			mob.setDead();
+			if (bucket == ModItems.TADPOLE_BUCKET) {
+				OverworldAdvancement.TADPOLE_IN_A_BUCKET.award(player);
+			} else if (bucket == ModItems.AXOLOTL_BUCKET) {
+				OverworldAdvancement.AXOLOTL_IN_A_BUCKET.award(player);
+			} else if (mob instanceof EntityFish) {
+				OverworldAdvancement.TACTICAL_FISHING.award(player);
+			}
 		}
 		return true;
 	}
@@ -131,6 +141,10 @@ public class ItemMobBucket extends ItemBucket {
 		//For mods that protect areas. Its result is what another bucket would have, and the mob would be lost.
 		if (MinecraftForge.EVENT_BUS.post(new FillBucketEvent(player, stack, world, hit))) {
 			return stack;
+		}
+		if (water && !player.isSneaking() && CompatWater.canPourInto(world, hit.blockX, hit.blockY, hit.blockZ)
+				&& player.canPlayerEdit(hit.blockX, hit.blockY, hit.blockZ, hit.sideHit, stack) && empty(world, hit.blockX, hit.blockY, hit.blockZ, stack)) {
+			return player.capabilities.isCreativeMode ? stack : new ItemStack(Items.bucket);
 		}
 		ForgeDirection side = ForgeDirection.getOrientation(hit.sideHit);
 		int x = hit.blockX + side.offsetX;

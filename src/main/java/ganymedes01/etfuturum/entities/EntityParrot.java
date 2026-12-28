@@ -3,10 +3,13 @@ package ganymedes01.etfuturum.entities;
 import ganymedes01.etfuturum.ModItems;
 import ganymedes01.etfuturum.client.JukeboxMusic;
 import ganymedes01.etfuturum.core.handlers.ParrotShoulderHandler;
+import ganymedes01.etfuturum.entities.ai.AirMovement;
 import ganymedes01.etfuturum.entities.ai.AquaticMovement;
 import ganymedes01.etfuturum.entities.ai.AquaticPathNavigator;
+import ganymedes01.etfuturum.entities.ai.EntityAIFlyAround;
 import ganymedes01.etfuturum.entities.ai.FlyMoveHelper;
 import ganymedes01.etfuturum.entities.ai.SlowMotion;
+import ganymedes01.etfuturum.entities.ai.walking.RandomPlaces;
 import ganymedes01.etfuturum.entities.attributes.EtFuturumEntityAttributes;
 import ganymedes01.etfuturum.lib.Reference;
 import net.minecraft.block.Block;
@@ -70,8 +73,6 @@ public class EntityParrot extends EntityTameable implements INoGravityEntity {
 	private static final int TAME_CHANCE = 10;
 	private static final int COOKIE_POISON_TICKS = 900;
 
-	private static final float ACCELERATION = 0.02F;
-	private static final double AIR_DRAG = 0.91D;
 	private static final double FALL_DRAG = 0.6D;
 
 	private static final double IMITATION_RANGE = 20;
@@ -154,10 +155,10 @@ public class EntityParrot extends EntityTameable implements INoGravityEntity {
 		tasks.addTask(0, new EntityAISwimming(this));
 		tasks.addTask(1, new EntityAIWatchClosest(this, EntityPlayer.class, 8));
 		tasks.addTask(2, aiSit);
-		tasks.addTask(3, new FollowOwnerTask());
-		tasks.addTask(4, new WanderTask());
-		tasks.addTask(5, new LandOnShoulderTask());
-		tasks.addTask(6, new FollowMobTask());
+		tasks.addTask(2, new FollowOwnerTask());
+		tasks.addTask(2, new WanderTask());
+		tasks.addTask(3, new LandOnShoulderTask());
+		tasks.addTask(3, new FollowMobTask());
 	}
 
 	@Override
@@ -282,24 +283,14 @@ public class EntityParrot extends EntityTameable implements INoGravityEntity {
 	public void moveEntityWithHeading(float strafe, float forward) {
 		if (worldObj.isRemote ? !isFlying() : !noGravity || isInWater() || handleLavaMovement()) {
 			super.moveEntityWithHeading(strafe, forward);
+			slowMotion.remember(this);
 			return;
 		}
 		if (worldObj.isRemote) {
 			//The server says where it is
 			motionX = motionY = motionZ = 0;
 		} else {
-			double drag = AIR_DRAG;
-			float acceleration = ACCELERATION;
-			if (onGround) {
-				drag *= worldObj.getBlock(MathHelper.floor_double(posX), MathHelper.floor_double(boundingBox.minY) - 1, MathHelper.floor_double(posZ)).slipperiness;
-				acceleration = getAIMoveSpeed() * (float) (0.16277136D / (drag * drag * drag));
-			}
-			moveFlying(strafe, forward, acceleration);
-			motionY += moveVertical * acceleration;
-			moveEntity(motionX, motionY, motionZ);
-			motionX *= drag;
-			motionY *= AIR_DRAG;
-			motionZ *= drag;
+			AirMovement.fly(this, strafe, moveVertical, forward);
 			slowMotion.remember(this);
 		}
 		AquaticMovement.updateLimbs(this, 4);
@@ -325,7 +316,7 @@ public class EntityParrot extends EntityTameable implements INoGravityEntity {
 		double x = posX - prevPosX;
 		double y = posY - prevPosY;
 		double z = posZ - prevPosZ;
-		flownDistance += Math.sqrt(x * x + y * y + z * z);
+		flownDistance += Math.sqrt(x * x + y * y + z * z) * 0.6D;
 		if (!onGround && !isInWater() && flownDistance > nextFlapSound) {
 			playSound(getSound("fly"), 0.15F, 1);
 			nextFlapSound = flownDistance + 0.5D;
@@ -469,7 +460,7 @@ public class EntityParrot extends EntityTameable implements INoGravityEntity {
 		if (mob instanceof EntityHorse horse && !(horse instanceof EntityCamel)) {
 			return horse.getHorseType() == 3 ? "zombie_horse" : null;
 		}
-		String imitation = IMITATIONS.get(mob.getClass());
+		String imitation = IMITATIONS.get(ModernMobs.getType(mob));
 		if (mob instanceof EntitySkeleton skeleton && skeleton.getSkeletonType() == 1 && "skeleton".equals(imitation)) {
 			return "wither_skeleton";
 		}
@@ -561,9 +552,7 @@ public class EntityParrot extends EntityTameable implements INoGravityEntity {
 
 		private static final double START_DISTANCE = 5;
 		private static final double STOP_DISTANCE = 1;
-		private static final double TELEPORT_DISTANCE = 12;
 		private static final int PATH_INTERVAL = 10;
-		private static final int TELEPORT_TRIES = 10;
 		private static final double SHOULDER_DISTANCE = 1.5D;
 		private static final int MAX_SHOULDER_TICKS = 40;
 
@@ -572,16 +561,16 @@ public class EntityParrot extends EntityTameable implements INoGravityEntity {
 		private int shoulderTicks;
 
 		private FollowOwnerTask() {
-			setMutexBits(1);
+			setMutexBits(3);
 		}
 
 		@Override
 		public boolean shouldExecute() {
-			if (!isTamed() || isSitting() || getLeashed() || isRiding()) {
+			if (!isTamed()) {
 				return false;
 			}
 			owner = getOwner();
-			return owner != null && owner.worldObj == worldObj && getDistanceSqToEntity(owner) >= START_DISTANCE * START_DISTANCE && !(owner instanceof EntityPlayer player && ParrotShoulderHandler.isSpectating(player));
+			return owner != null && OwnerTeleport.canMoveTo(EntityParrot.this, owner) && getDistanceSqToEntity(owner) >= START_DISTANCE * START_DISTANCE;
 		}
 
 		@Override
@@ -593,7 +582,7 @@ public class EntityParrot extends EntityTameable implements INoGravityEntity {
 
 		@Override
 		public boolean continueExecuting() {
-			if (isSitting() || getLeashed() || !owner.isEntityAlive() || owner.worldObj != worldObj) {
+			if (!owner.isEntityAlive() || !OwnerTeleport.canMoveTo(EntityParrot.this, owner)) {
 				return false;
 			}
 			return canReachShoulder() || !getNavigator().noPath() && getDistanceSqToEntity(owner) > STOP_DISTANCE * STOP_DISTANCE;
@@ -620,39 +609,11 @@ public class EntityParrot extends EntityTameable implements INoGravityEntity {
 				return;
 			}
 			nextPath = PATH_INTERVAL;
-			if (getDistanceSqToEntity(owner) >= TELEPORT_DISTANCE * TELEPORT_DISTANCE) {
-				teleport();
+			if (OwnerTeleport.isFarAway(EntityParrot.this, owner)) {
+				OwnerTeleport.teleport(EntityParrot.this, owner);
 			} else {
 				getNavigator().tryMoveToEntityLiving(owner, 1);
 			}
-		}
-
-		private void teleport() {
-			for (int i = 0; i < TELEPORT_TRIES; i++) {
-				int offsetX = rand.nextInt(7) - 3;
-				int offsetZ = rand.nextInt(7) - 3;
-				if (Math.abs(offsetX) < 2 && Math.abs(offsetZ) < 2) {
-					continue;
-				}
-				int x = MathHelper.floor_double(owner.posX) + offsetX;
-				int y = MathHelper.floor_double(owner.boundingBox.minY) + rand.nextInt(3) - 1;
-				int z = MathHelper.floor_double(owner.posZ) + offsetZ;
-				if (canStandAt(x, y, z)) {
-					setLocationAndAngles(x + 0.5D, y, z + 0.5D, rotationYaw, rotationPitch);
-					getNavigator().clearPathEntity();
-					return;
-				}
-			}
-		}
-
-		private boolean canStandAt(int x, int y, int z) {
-			Block ground = worldObj.getBlock(x, y - 1, z);
-			if (!isTree(ground) && !World.doesBlockHaveSolidTopSurface(worldObj, x, y - 1, z)) {
-				return false;
-			}
-			double size = width / 2;
-			AxisAlignedBB box = AxisAlignedBB.getBoundingBox(x + 0.5D - size, y, z + 0.5D - size, x + 0.5D + size, y + height, z + 0.5D + size);
-			return worldObj.getCollidingBoundingBoxes(EntityParrot.this, box).isEmpty() && !worldObj.isAnyLiquid(box);
 		}
 
 		@Override
@@ -665,60 +626,51 @@ public class EntityParrot extends EntityTameable implements INoGravityEntity {
 	/**
 	 * Flies around, mostly to trees.
 	 */
-	private class WanderTask extends EntityAIBase {
+	private class WanderTask extends EntityAIFlyAround {
 
-		private static final int CHANCE = 120;
-		private static final int TREE_TRIES = 60;
 		private static final int TREE_RANGE = 3;
 		private static final int TREE_HEIGHT = 6;
-		private static final int RANGE = 8;
-		private static final int HEIGHT = 7;
-		private static final int MAX_HOVER_HEIGHT = 3;
-		private static final int LAND_RANGE = 15;
-
-		private Vec3 target;
+		private static final float NO_TREE_CHANCE = 0.001F;
+		private static final int SHORE_RANGE = 15;
 
 		private WanderTask() {
-			setMutexBits(1);
+			super(EntityParrot.this);
 		}
 
 		@Override
 		public boolean shouldExecute() {
-			if (isSitting() || isRiding() || rand.nextInt(CHANCE) != 0) {
-				return false;
-			}
-			target = isInWater() ? AquaticMovement.findTarget(EntityParrot.this, LAND_RANGE, LAND_RANGE, null, 0, this::isAboveGround) : findTree();
-			if (target == null) {
-				Vec3 look = getLookVec();
-				target = AquaticMovement.findTarget(EntityParrot.this, RANGE, HEIGHT, Vec3.createVectorHelper(posX + look.xCoord, posY, posZ + look.zCoord), Math.PI / 2, this::isAboveGround);
-			}
-			return target != null;
+			return !isSitting() && !isRiding() && super.shouldExecute();
 		}
 
+		@Override
+		protected Vec3 findTarget() {
+			Vec3 position = isInWater() ? RandomPlaces.onLand(mob, SHORE_RANGE, SHORE_RANGE) : null;
+			if (rand.nextFloat() >= NO_TREE_CHANCE) {
+				position = findTree();
+			}
+			return position != null ? position : super.findTarget();
+		}
+
+		/** Always the first one, in the same order as in newer versions, so they gather on the same trees. */
 		private Vec3 findTree() {
-			for (int i = 0; i < TREE_TRIES; i++) {
-				int x = MathHelper.floor_double(posX) + rand.nextInt(2 * TREE_RANGE + 1) - TREE_RANGE;
-				int y = MathHelper.floor_double(boundingBox.minY) + rand.nextInt(2 * TREE_HEIGHT + 1) - TREE_HEIGHT;
-				int z = MathHelper.floor_double(posZ) + rand.nextInt(2 * TREE_RANGE + 1) - TREE_RANGE;
-				if (isTree(worldObj.getBlock(x, y - 1, z)) && worldObj.isAirBlock(x, y, z) && worldObj.isAirBlock(x, y + 1, z)) {
-					return Vec3.createVectorHelper(x + 0.5D, y, z + 0.5D);
+			int homeX = MathHelper.floor_double(posX);
+			int homeY = MathHelper.floor_double(boundingBox.minY);
+			int homeZ = MathHelper.floor_double(posZ);
+			for (int z = homeZ - TREE_RANGE; z <= homeZ + TREE_RANGE; z++) {
+				for (int y = homeY - TREE_HEIGHT; y <= homeY + TREE_HEIGHT; y++) {
+					for (int x = homeX - TREE_RANGE; x <= homeX + TREE_RANGE; x++) {
+						if ((x != homeX || y != homeY || z != homeZ) && isTree(worldObj.getBlock(x, y - 1, z)) && worldObj.isAirBlock(x, y, z) && worldObj.isAirBlock(x, y + 1, z)) {
+							return Vec3.createVectorHelper(x + 0.5D, y, z + 0.5D);
+						}
+					}
 				}
 			}
 			return null;
 		}
 
-		private boolean isAboveGround(Vec3 position) {
-			return AquaticMovement.isAboveGround(worldObj, position, MAX_HOVER_HEIGHT);
-		}
-
-		@Override
-		public void startExecuting() {
-			getNavigator().tryMoveToXYZ(target.xCoord, target.yCoord, target.zCoord, 1);
-		}
-
 		@Override
 		public boolean continueExecuting() {
-			return !getNavigator().noPath() && !isSitting();
+			return !isSitting() && super.continueExecuting();
 		}
 	}
 
@@ -739,7 +691,6 @@ public class EntityParrot extends EntityTameable implements INoGravityEntity {
 
 	private class FollowMobTask extends EntityAIBase {
 
-		private static final int CHANCE = 10;
 		private static final double RANGE = 7;
 		private static final double STOP_DISTANCE = 3;
 		private static final int PATH_INTERVAL = 10;
@@ -753,7 +704,7 @@ public class EntityParrot extends EntityTameable implements INoGravityEntity {
 
 		@Override
 		public boolean shouldExecute() {
-			if (isSitting() || isRiding() || getLeashed() || rand.nextInt(CHANCE) != 0) {
+			if (isSitting() || isRiding()) {
 				return false;
 			}
 			List<EntityLiving> mobs = worldObj.getEntitiesWithinAABB(EntityLiving.class, boundingBox.expand(RANGE, RANGE, RANGE));
@@ -779,6 +730,9 @@ public class EntityParrot extends EntityTameable implements INoGravityEntity {
 
 		@Override
 		public void updateTask() {
+			if (getLeashed()) {
+				return;
+			}
 			getLookHelper().setLookPositionWithEntity(mob, 10, getVerticalFaceSpeed());
 			if (--nextPath > 0) {
 				return;
@@ -787,8 +741,11 @@ public class EntityParrot extends EntityTameable implements INoGravityEntity {
 			double distance = getDistanceSqToEntity(mob);
 			if (distance > STOP_DISTANCE * STOP_DISTANCE) {
 				getNavigator().tryMoveToEntityLiving(mob, 1);
-			} else if (distance <= STOP_DISTANCE) {
-				getNavigator().tryMoveToXYZ(2 * posX - mob.posX, posY, 2 * posZ - mob.posZ, 1);
+			} else {
+				getNavigator().clearPathEntity();
+				if (distance <= STOP_DISTANCE) {
+					getNavigator().tryMoveToXYZ(2 * posX - mob.posX, posY, 2 * posZ - mob.posZ, 1);
+				}
 			}
 		}
 

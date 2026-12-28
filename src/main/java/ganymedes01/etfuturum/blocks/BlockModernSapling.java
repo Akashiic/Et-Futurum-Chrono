@@ -31,6 +31,7 @@ public class BlockModernSapling extends BlockSapling implements ISubBlocksBlock 
 
 	private final String[] types = new String[]{"mangrove_propagule", "cherry_sapling", "pale_oak_sapling", "poplar_sapling"};
 	private final IIcon[] icons = new IIcon[types.length];
+	private IIcon propaguleItemIcon;
 
 	public BlockModernSapling() {
 		setStepSound(Block.soundTypeGrass);
@@ -55,7 +56,9 @@ public class BlockModernSapling extends BlockSapling implements ISubBlocksBlock 
 
 	@Override
 	public IIcon getIcon(int side, int meta) {
-		return icons[(meta & 7) % icons.length];
+		int type = (meta & 7) % icons.length;
+		//The item asks for another side than the block in the world
+		return type == 0 && side != 0 ? propaguleItemIcon : icons[type];
 	}
 
 	@Override
@@ -64,6 +67,7 @@ public class BlockModernSapling extends BlockSapling implements ISubBlocksBlock 
 		for (int i = 0; i < icons.length; ++i) {
 			icons[i] = reg.registerIcon(types[i]);
 		}
+		propaguleItemIcon = reg.registerIcon(types[0] + "_item");
 	}
 
 	private static final WorldGenAbstractTree cherry = new WorldGenCherryTrees(true);

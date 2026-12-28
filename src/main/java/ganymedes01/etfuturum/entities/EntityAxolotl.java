@@ -2,10 +2,13 @@ package ganymedes01.etfuturum.entities;
 
 import com.google.common.collect.ImmutableSet;
 import ganymedes01.etfuturum.ModItems;
+import ganymedes01.etfuturum.advancement.OverworldAdvancement;
 import ganymedes01.etfuturum.core.utils.helpers.BlockPos;
 import ganymedes01.etfuturum.entities.ai.AquaticMovement;
 import ganymedes01.etfuturum.entities.ai.AquaticPathNavigator;
 import ganymedes01.etfuturum.entities.ai.EntityAIBreed;
+import ganymedes01.etfuturum.entities.ai.EntityAIFollowAdult;
+import ganymedes01.etfuturum.entities.ai.EntityAIIdleWalk;
 import ganymedes01.etfuturum.entities.ai.EntityAIMeleeAttack;
 import ganymedes01.etfuturum.entities.ai.EntityAIMoveToBlock;
 import ganymedes01.etfuturum.entities.ai.EntityAISwim;
@@ -15,7 +18,6 @@ import ganymedes01.etfuturum.entities.ai.SwimmingLookHelper;
 import ganymedes01.etfuturum.entities.ai.SwimmingMoveHelper;
 import ganymedes01.etfuturum.items.ItemMobBucket;
 import ganymedes01.etfuturum.lib.Reference;
-import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityAgeable;
@@ -26,8 +28,6 @@ import net.minecraft.entity.EnumCreatureType;
 import net.minecraft.entity.IEntityLivingData;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.EntityAIBase;
-import net.minecraft.entity.ai.EntityAIFollowParent;
-import net.minecraft.entity.ai.EntityAIWander;
 import net.minecraft.entity.ai.EntityAIWatchClosest;
 import net.minecraft.entity.passive.EntityAnimal;
 import net.minecraft.entity.passive.EntitySquid;
@@ -55,6 +55,7 @@ public class EntityAxolotl extends EntityAnimal implements IBucketable {
 	private static final Set<String> ALWAYS_HUNTED = ImmutableSet.of("etfuturum.drowned", "etfuturum.guardian", "etfuturum.elder_guardian");
 	private static final int VARIANT = 16;
 	private static final int PLAYING_DEAD = 17;
+	private static final int SPLASH_AIR = 1800;
 	private static final int FULL_AIR = 6000;
 	private static final int BABY_AGE = -24000;
 	private static final int PLAY_DEAD_TICKS = 200;
@@ -68,7 +69,6 @@ public class EntityAxolotl extends EntityAnimal implements IBucketable {
 	private static final double CHASE_SPEED = 0.6D;
 	private static final double BREED_SPEED = 0.2D;
 	private static final double LAND_SPEED = 0.15D;
-	private static final double CRAWLING_STUCK_DISTANCE = 0.15D;
 
 	public final AnimationTimer swimAnimation = new AnimationTimer();
 	public final AnimationTimer walkAnimation = new AnimationTimer();
@@ -94,31 +94,21 @@ public class EntityAxolotl extends EntityAnimal implements IBucketable {
 		stepHeight = 1;
 		moveHelper = swimming = new AxolotlMoveHelper();
 		lookHelper = new SwimmingLookHelper(this, 20);
-		navigator = new AquaticPathNavigator(this, world, AquaticPathNavigator.Movement.WALK) {
-			@Override
-			protected double getStuckDistance() {
-				return isInWater() ? super.getStuckDistance() : CRAWLING_STUCK_DISTANCE;
-			}
-		};
+		navigator = new AquaticPathNavigator(this, world, AquaticPathNavigator.Movement.WALK);
 		tasks.addTask(0, new PlayDeadTask());
 		tasks.addTask(1, new EntityAIBreed(this, BREED_SPEED, mate -> spawnChild((EntityAxolotl) mate)));
 		tasks.addTask(2, new FightTask());
 		tasks.addTask(3, new EntityAITemptWith(this, SWIM_SPEED, this::isBreedingItem));
-		tasks.addTask(3, new EntityAIFollowParent(this, CHASE_SPEED));
+		tasks.addTask(3, new EntityAIFollowAdult(this, CHASE_SPEED));
 		tasks.addTask(4, new FindWaterTask());
-		tasks.addTask(5, new EntityAISwim(this, SWIM_SPEED) {
-			@Override
-			public boolean shouldExecute() {
-				return rand.nextInt(10) == 0 && super.shouldExecute();
-			}
-		});
-		tasks.addTask(5, new EntityAIWander(this, LAND_SPEED) {
+		tasks.addTask(5, new EntityAISwim(this, SWIM_SPEED).limit());
+		tasks.addTask(5, new EntityAIIdleWalk(this, LAND_SPEED, 1, 0, 0, EntityPlayer.class, 0) {
 			@Override
 			public boolean shouldExecute() {
 				return !isInWater() && super.shouldExecute();
 			}
 		});
-		tasks.addTask(6, new EntityAIWatchClosest(this, EntityPlayer.class, 6));
+		tasks.addTask(6, new EntityAIWatchClosest(this, EntityPlayer.class, 6, 0.045F));
 		targetTasks.addTask(0, new HuntTask());
 	}
 
@@ -230,6 +220,11 @@ public class EntityAxolotl extends EntityAnimal implements IBucketable {
 
 	/* Breeding */
 
+	/** When someone throws a bottle of water. */
+	public void rehydrate() {
+		setAir(Math.min(getAir() + SPLASH_AIR, FULL_AIR));
+	}
+
 	@Override
 	public boolean interact(EntityPlayer player) {
 		if (ItemMobBucket.catchMob(player, this, ModItems.AXOLOTL_BUCKET)) {
@@ -299,7 +294,7 @@ public class EntityAxolotl extends EntityAnimal implements IBucketable {
 
 	@Override
 	public float getEyeHeight() {
-		return height * 0.655F;
+		return isChild() ? 0.09375F : height * 0.655F;
 	}
 
 	@Override
@@ -314,16 +309,7 @@ public class EntityAxolotl extends EntityAnimal implements IBucketable {
 
 	@Override
 	public boolean handleWaterMovement() {
-		boolean wasInWater = inWater;
-		inWater = AquaticMovement.isTouchingWater(this);
-		if (inWater) {
-			if (!wasInWater && ticksExisted > 1) {
-				AquaticMovement.splash(this, getSplashSound());
-			}
-			fallDistance = 0;
-			extinguish();
-		}
-		return inWater;
+		return inWater = AquaticMovement.touchWater(this, inWater, getSplashSound());
 	}
 
 	@Override
@@ -433,6 +419,7 @@ public class EntityAxolotl extends EntityAnimal implements IBucketable {
 				player.addPotionEffect(new PotionEffect(Potion.regeneration.id, Math.min(MAX_REGENERATION_TICKS, REGENERATION_TICKS + duration)));
 			}
 			player.removePotionEffect(Potion.digSlowdown.id);
+			OverworldAdvancement.KILL_AXOLOTL_TARGET.award(player);
 		}
 	}
 
@@ -470,10 +457,6 @@ public class EntityAxolotl extends EntityAnimal implements IBucketable {
 	@Override
 	protected String getSplashSound() {
 		return getSound("splash");
-	}
-
-	@Override
-	protected void func_145780_a/*playStepSound*/(int x, int y, int z, Block block) {
 	}
 
 	public enum Variant {
@@ -654,6 +637,11 @@ public class EntityAxolotl extends EntityAnimal implements IBucketable {
 		}
 
 		@Override
+		protected int getCheckInterval() {
+			return 5;
+		}
+
+		@Override
 		public boolean shouldExecute() {
 			return !isPlayingDead() && super.shouldExecute();
 		}
@@ -672,8 +660,12 @@ public class EntityAxolotl extends EntityAnimal implements IBucketable {
 			if (isInWater()) {
 				return false;
 			}
-			runDelay = Math.min(runDelay, INTERVAL / 3);
 			return super.shouldExecute();
+		}
+
+		@Override
+		protected int getSearchDelay() {
+			return INTERVAL;
 		}
 
 		@Override

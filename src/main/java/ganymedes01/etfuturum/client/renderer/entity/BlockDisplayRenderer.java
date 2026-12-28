@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.client.renderer.entity;
 
+import ganymedes01.etfuturum.blocks.BlockCopperChest;
 import ganymedes01.etfuturum.client.renderer.ItemDisplayRenderer;
 import ganymedes01.etfuturum.entities.EntityBlockDisplay;
 import net.minecraft.block.Block;
@@ -14,7 +15,8 @@ import net.minecraft.init.Blocks;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
-import net.minecraft.util.MathHelper;
+import net.minecraft.world.ColorizerFoliage;
+import net.minecraft.world.ColorizerGrass;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraftforge.client.ForgeHooksClient;
@@ -25,6 +27,8 @@ import org.lwjgl.opengl.GL11;
 public class BlockDisplayRenderer extends DisplayRenderer<EntityBlockDisplay> {
 
 	private static final int RENDER_PASSES = 2;
+	private static final int CROSS = 1;
+	private static final int WHITE = 0xFFFFFF;
 
 	private final SingleBlock access = new SingleBlock();
 	private final RenderBlocks renderer = new RenderBlocks(access);
@@ -38,11 +42,21 @@ public class BlockDisplayRenderer extends DisplayRenderer<EntityBlockDisplay> {
 		access.block = block;
 		access.metadata = display.getMetadata();
 		access.brightness = display.getBrightnessForRender(partialTicks);
-		access.biome = display.worldObj.getBiomeGenForCoords(MathHelper.floor_double(display.posX), MathHelper.floor_double(display.posZ));
 
-		if (!renderBlock(block)) {
+		if (block.getRenderType() == CROSS && block.getRenderColor(display.getMetadata()) == WHITE) {
+			renderPlant(block, display.getMetadata());
+		} else if (!renderBlock(block)) {
 			renderAsItem(block, display.getMetadata());
 		}
+	}
+
+	private void renderPlant(Block block, int metadata) {
+		bindTexture(TextureMap.locationBlocksTexture);
+		GL11.glColor4f(1, 1, 1, 1);
+		GL11.glPushMatrix();
+		GL11.glTranslatef(0.5F, 0.5F, 0.5F);
+		EntityBlocks.render(renderer, block, metadata);
+		GL11.glPopMatrix();
 	}
 
 	private boolean renderBlock(Block block) {
@@ -83,16 +97,16 @@ public class BlockDisplayRenderer extends DisplayRenderer<EntityBlockDisplay> {
 	 */
 	private static void renderAsItem(Block block, int metadata) {
 		Item item = Item.getItemFromBlock(block);
-		if (item == null || !RenderBlocks.renderItemIn3d(block.getRenderType())) {
+		if (item == null || !ItemDisplayRenderer.isBlock(new ItemStack(item))) {
 			return;
 		}
 		GL11.glPushMatrix();
 		GL11.glTranslatef(0.5F, 0.5F, 0.5F);
-		boolean isChest = block instanceof BlockChest || block instanceof BlockEnderChest;
+		boolean isChest = block instanceof BlockChest || block instanceof BlockEnderChest || block instanceof BlockCopperChest;
 		if (isChest) {
-			GL11.glRotatef(getChestAngle(metadata), 0, 1, 0);
+			GL11.glRotatef(block instanceof BlockCopperChest ? (2 - BlockCopperChest.getFacing(metadata)) * 90 : getChestAngle(metadata), 0, 1, 0);
 		}
-		ItemDisplayRenderer.render(new ItemStack(item, 1, isChest ? 0 : metadata), 1, 1);
+		ItemDisplayRenderer.render(new ItemStack(item, 1, isChest ? 0 : metadata), "none", 1, 1, 1);
 		GL11.glPopMatrix();
 	}
 
@@ -110,6 +124,19 @@ public class BlockDisplayRenderer extends DisplayRenderer<EntityBlockDisplay> {
 	 */
 	private static class SingleBlock implements IBlockAccess {
 
+		/** Displays have the colors that items have, wherever they are. */
+		private static final BiomeGenBase NO_BIOME = new BiomeGenBase(0, false) {
+			@Override
+			public int getBiomeGrassColor(int x, int y, int z) {
+				return ColorizerGrass.getGrassColor(0.5, 1);
+			}
+
+			@Override
+			public int getBiomeFoliageColor(int x, int y, int z) {
+				return ColorizerFoliage.getFoliageColorBasic();
+			}
+		};
+
 		/** Plants are moved a bit depending on where they are. Here they are almost in the middle. */
 		private static final int X = 4;
 		private static final int Y = 143;
@@ -118,7 +145,6 @@ public class BlockDisplayRenderer extends DisplayRenderer<EntityBlockDisplay> {
 		private Block block = Blocks.air;
 		private int metadata;
 		private int brightness;
-		private BiomeGenBase biome = BiomeGenBase.plains;
 
 		private static boolean isPlace(int x, int y, int z) {
 			return x == X && y == Y && z == Z;
@@ -160,7 +186,7 @@ public class BlockDisplayRenderer extends DisplayRenderer<EntityBlockDisplay> {
 
 		@Override
 		public BiomeGenBase getBiomeGenForCoords(int x, int z) {
-			return biome;
+			return NO_BIOME;
 		}
 
 		@Override

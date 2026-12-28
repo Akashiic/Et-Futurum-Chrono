@@ -1,5 +1,7 @@
 package ganymedes01.etfuturum.network;
 
+import com.google.common.primitives.Doubles;
+import com.google.common.primitives.Floats;
 import cpw.mods.fml.common.network.simpleimpl.IMessage;
 import cpw.mods.fml.common.network.simpleimpl.IMessageHandler;
 import cpw.mods.fml.common.network.simpleimpl.MessageContext;
@@ -19,6 +21,10 @@ public class BoatMoveHandler implements IMessageHandler<BoatMoveMessage, IMessag
 				return null;
 			if (vehicle.riddenByEntity != ctx.getServerHandler().playerEntity) {
 				/* Only take position updates from the riding player */
+				return null;
+			}
+			if (!Doubles.isFinite(message.x) || !Doubles.isFinite(message.y) || !Doubles.isFinite(message.z) || !Floats.isFinite(message.yaw) || !Floats.isFinite(message.pitch)) {
+				/* Would pass the check below and break the chunk the boat is saved in */
 				return null;
 			}
 			double expectedDelta = vehicle.motionX * vehicle.motionX + vehicle.motionY * vehicle.motionY + vehicle.motionZ * vehicle.motionZ;

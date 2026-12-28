@@ -4,6 +4,7 @@ import com.google.common.collect.ImmutableMap;
 import ganymedes01.etfuturum.client.model.ModelBabyDonkey;
 import ganymedes01.etfuturum.client.model.ModelEquine;
 import ganymedes01.etfuturum.client.model.ModelFoal;
+import ganymedes01.etfuturum.client.renderer.TintedTextures;
 import ganymedes01.etfuturum.items.ItemHorseArmor;
 import net.minecraft.client.model.ModelBase;
 import net.minecraft.client.model.ModelHorse;
@@ -109,7 +110,7 @@ public class ModernHorseRenderer extends RenderHorse {
 				bindTexture(newArmor == null ? ARMOR.get(armor) : NEW_ARMOR.get(newArmor));
 				if (newArmor == ItemHorseArmor.Type.LEATHER) {
 					int color = horse.getDataWatcher().getWatchableObjectInt(ARMOR_DATA) >>> 8;
-					GL11.glColor3ub((byte) (color >> 16), (byte) (color >> 8), (byte) color);
+					TintedTextures.dye(color);
 				}
 				setRenderPassModel(armorModel);
 				return 1;

@@ -14,6 +14,7 @@ import net.minecraft.item.ItemBlock;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
+import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 
 import java.util.List;
@@ -53,7 +54,7 @@ public class ItemBlockShulkerBox extends ItemBlock {
 	public boolean onItemUse(ItemStack p_77648_1_, EntityPlayer p_77648_2_, World p_77648_3_, int p_77648_4_, int p_77648_5_, int p_77648_6_, int p_77648_7_, float p_77648_8_, float p_77648_9_, float p_77648_10_) {
 		Block block = p_77648_3_.getBlock(p_77648_4_, p_77648_5_, p_77648_6_);
 		int meta = p_77648_3_.getBlockMetadata(p_77648_4_, p_77648_5_, p_77648_6_);
-		if (block == Blocks.cauldron && meta > 0 && p_77648_1_.hasTagCompound() && p_77648_1_.getTagCompound().hasKey("Color")) {
+		if (block == Blocks.cauldron && !ConfigFunctions.enableModernCauldrons && meta > 0 && p_77648_1_.hasTagCompound() && p_77648_1_.getTagCompound().hasKey("Color")) {
 			p_77648_1_.getTagCompound().removeTag("Color");
 			if (p_77648_1_.getTagCompound().hasNoTags()) {
 				p_77648_1_.setTagCompound(null);
@@ -92,7 +93,7 @@ public class ItemBlockShulkerBox extends ItemBlock {
 					items++;
 					if (lore.size() <= ConfigFunctions.shulkerBoxTooltipLines) {
 						try {
-							lore.add(containerStack.getDisplayName() + " x" + containerStack.stackSize);
+							lore.add(ConfigFunctions.enableModernTooltips ? StatCollector.translateToLocalFormatted("container.shulkerBox.itemCount", containerStack.stackSize, containerStack.getDisplayName()) : containerStack.getDisplayName() + " x" + containerStack.stackSize);
 						} catch (Exception e) {
 							lore.add("missingno x" + containerStack.stackSize);
 						}
@@ -100,7 +101,8 @@ public class ItemBlockShulkerBox extends ItemBlock {
 				}
 			}
 			if (items > ConfigFunctions.shulkerBoxTooltipLines) {
-				lore.add("\u00a7oAnd " + (items - ConfigFunctions.shulkerBoxTooltipLines) + " more...");
+				int more = items - ConfigFunctions.shulkerBoxTooltipLines;
+				lore.add("\u00a7o" + (ConfigFunctions.enableModernTooltips ? StatCollector.translateToLocalFormatted("container.shulkerBox.more", more) : "And " + more + " more..."));
 			}
 		}
 	}

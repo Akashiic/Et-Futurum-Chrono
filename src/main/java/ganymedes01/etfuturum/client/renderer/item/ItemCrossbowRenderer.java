@@ -2,6 +2,7 @@ package ganymedes01.etfuturum.client.renderer.item;
 
 import ganymedes01.etfuturum.entities.ICrossbowUser;
 import ganymedes01.etfuturum.items.ItemCrossbow;
+import ganymedes01.etfuturum.client.renderer.ModernGlint;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.ItemRenderer;
 import net.minecraft.client.renderer.OpenGlHelper;
@@ -109,6 +110,10 @@ public class ItemCrossbowRenderer extends ItemBowRenderer {
 	}
 
 	private static void renderGlint(TextureManager textures) {
+		if (ModernGlint.isEnabled()) {
+			ModernGlint.ITEM.render(() -> ItemRenderer.renderItemIn2D(Tessellator.instance, 0, 0, 1, 1, 256, 256, PIXEL));
+			return;
+		}
 		GL11.glDepthFunc(GL11.GL_EQUAL);
 		GL11.glDisable(GL11.GL_LIGHTING);
 		textures.bindTexture(GLINT);

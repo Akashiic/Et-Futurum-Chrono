@@ -67,7 +67,7 @@ public class BlockSculkCatalyst extends BaseBlock {
 
 	@Override
 	public int getExpDrop(IBlockAccess world, int metadata, int fortune) {
-		return 20;
+		return 5;
 	}
 
 	@Override

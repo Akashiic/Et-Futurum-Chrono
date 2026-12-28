@@ -2,9 +2,9 @@ package ganymedes01.etfuturum.entities.villager;
 
 import ganymedes01.etfuturum.entities.EntityRaider;
 import ganymedes01.etfuturum.entities.ai.LongWalk;
+import ganymedes01.etfuturum.entities.ai.walking.RandomPlaces;
 import ganymedes01.etfuturum.world.raid.Raids;
 import net.minecraft.entity.ai.EntityAIBase;
-import net.minecraft.entity.ai.RandomPositionGenerator;
 import net.minecraft.entity.passive.EntityVillager;
 import net.minecraft.util.ChunkCoordinates;
 import net.minecraft.util.MathHelper;
@@ -84,7 +84,7 @@ public class EntityAIFearRaiders extends EntityAIBase {
 	private boolean flee() {
 		Vec3 from = Vec3.createVectorHelper(raider.posX, raider.posY, raider.posZ);
 		for (int i = 0; i < ATTEMPTS; i++) {
-			Vec3 target = RandomPositionGenerator.findRandomTargetBlockAwayFrom(villager, FLEE_RANGE, HEIGHT, from);
+			Vec3 target = RandomPlaces.onLandAwayFrom(villager, 0, FLEE_RANGE, HEIGHT, from);
 			if (target != null && raider.getDistanceSq(target.xCoord, target.yCoord, target.zCoord) > raider.getDistanceSqToEntity(villager)) {
 				return villager.getNavigator().tryMoveToXYZ(target.xCoord, target.yCoord, target.zCoord, SPEED);
 			}
@@ -99,7 +99,7 @@ public class EntityAIFearRaiders extends EntityAIBase {
 			LongWalk.walk(villager, home, SPEED);
 			return;
 		}
-		Vec3 target = RandomPositionGenerator.findRandomTarget(villager, STROLL_RANGE, HEIGHT);
+		Vec3 target = RandomPlaces.onLand(villager, STROLL_RANGE, HEIGHT);
 		if (target != null) {
 			villager.getNavigator().tryMoveToXYZ(target.xCoord, target.yCoord, target.zCoord, SPEED);
 		}

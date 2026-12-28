@@ -105,7 +105,7 @@ public class EntityGlowSquid extends EntityAgeable implements IAnimals {
 
 	@Override
 	public float getEyeHeight() {
-		return height * 0.5F;
+		return isChild() ? 0.37F : height * 0.5F;
 	}
 
 	@Override
@@ -129,12 +129,7 @@ public class EntityGlowSquid extends EntityAgeable implements IAnimals {
 
 	@Override
 	public boolean handleWaterMovement() {
-		inWater = AquaticMovement.isTouchingWater(this);
-		if (inWater) {
-			fallDistance = 0;
-			extinguish();
-		}
-		return inWater;
+		return inWater = AquaticMovement.touchWater(this, inWater, getSplashSound());
 	}
 
 	@Override

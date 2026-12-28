@@ -2,7 +2,9 @@ package ganymedes01.etfuturum.core.handlers;
 
 import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
+import ganymedes01.etfuturum.advancement.OverworldAdvancement;
 import ganymedes01.etfuturum.ducks.IItemUser;
+import ganymedes01.etfuturum.configuration.configs.ConfigMechanics;
 import ganymedes01.etfuturum.entities.EntityCrossbowArrow;
 import ganymedes01.etfuturum.entities.EntityWarden;
 import ganymedes01.etfuturum.entities.IBlockedByShield;
@@ -67,6 +69,9 @@ public final class ShieldEventHandler {
 			return;
 		}
 		event.setCanceled(true);
+		if (event.source.isProjectile()) {
+			OverworldAdvancement.DEFLECT_ARROW.award(player);
+		}
 		Entity direct = event.source.getSourceOfDamage();
 		if (direct instanceof EntityArrow && direct.isBurning()) {
 			//It sets its target on fire before it does damage
@@ -107,7 +112,11 @@ public final class ShieldEventHandler {
 		if (difficulty == EnumDifficulty.PEACEFUL) {
 			return 0;
 		}
-		return difficulty == EnumDifficulty.EASY ? damage / 2 + 1 : difficulty == EnumDifficulty.HARD ? damage * 1.5F : damage;
+		if (difficulty == EnumDifficulty.EASY) {
+			float easyDamage = damage / 2 + 1;
+			return ConfigMechanics.enableModernDifficultyDamage ? Math.min(easyDamage, damage) : easyDamage;
+		}
+		return difficulty == EnumDifficulty.HARD ? damage * 1.5F : damage;
 	}
 
 	private boolean canBlock(EntityPlayer player, DamageSource source) {

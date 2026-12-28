@@ -5,6 +5,8 @@ import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.network.NetworkRegistry;
 import ganymedes01.etfuturum.EtFuturum;
 import ganymedes01.etfuturum.ModEnchantments;
+import ganymedes01.etfuturum.advancement.OverworldAdvancement;
+import ganymedes01.etfuturum.combat.ModernArmor;
 import ganymedes01.etfuturum.elytra.IElytraPlayer;
 import ganymedes01.etfuturum.entities.WindBurst;
 import ganymedes01.etfuturum.items.ItemMace;
@@ -45,6 +47,7 @@ public final class MaceEventHandler {
 
 	private static final float MIN_FALL = 1.5F;
 	private static final float HEAVY_FALL = 5;
+	private static final float OVERKILL_DAMAGE = 100;
 	private static final double KNOCKBACK_RADIUS = 3.5D;
 	private static final double KNOCKBACK = 0.7D;
 	private static final double PARTICLE_RANGE = 32;
@@ -127,13 +130,16 @@ public final class MaceEventHandler {
 		}
 		int breach = getLevel(ModEnchantments.breach, held);
 		float armor = Math.min(event.entityLiving.getTotalArmorValue(), ARMOR_POINTS - 1) / ARMOR_POINTS;
-		if (breach > 0 && armor > 0 && !event.source.isUnblockable()) {
+		if (breach > 0 && armor > 0 && !event.source.isUnblockable() && !ModernArmor.appliesTo(event.entityLiving)) {
 			//The armor takes its full part of this later
 			event.ammount *= (1 - Math.max(0, armor - BREACH_EFFECT * breach)) / (1 - armor);
 		}
 		if (attacker instanceof EntityPlayer player && canSmash(player) && event.source.damageType.equals("player")) {
 			//For the death message, every attack has its own source
 			event.source.damageType = "mace_smash";
+			if (event.ammount >= OVERKILL_DAMAGE) {
+				OverworldAdvancement.OVEROVERKILL.award(player);
+			}
 		}
 	}
 

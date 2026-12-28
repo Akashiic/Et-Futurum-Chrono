@@ -11,6 +11,7 @@ import ganymedes01.etfuturum.core.utils.StructureHelper;
 import ganymedes01.etfuturum.entities.EntityStrider;
 import ganymedes01.etfuturum.potion.ModPotions;
 import ganymedes01.etfuturum.world.nether.biome.utils.NetherBiomeManager;
+import ganymedes01.etfuturum.world.ChunkGenerators;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.monster.EntityGhast;
 import net.minecraft.entity.player.EntityPlayer;
@@ -81,13 +82,7 @@ public class NetherAdvancementHandler {
 	}
 
 	private static NBTTagCompound getData(EntityPlayer player) {
-		return getOrCreateTag(getOrCreateTag(player.getEntityData(), EntityPlayer.PERSISTED_NBT_TAG), DATA_TAG);
-	}
-
-	private static NBTTagCompound getOrCreateTag(NBTTagCompound parent, String name) {
-		NBTTagCompound tag = parent.getCompoundTag(name);
-		parent.setTag(name, tag);
-		return tag;
+		return AdvancementData.get(player, DATA_TAG);
 	}
 
 	@SubscribeEvent
@@ -184,11 +179,25 @@ public class NetherAdvancementHandler {
 		}
 	}
 
+	private static BiomeGenBase[] getBiomes() {
+		return new BiomeGenBase[]{BiomeGenBase.hell, NetherBiomeManager.crimsonForest, NetherBiomeManager.warpedForest, NetherBiomeManager.soulSandValley, NetherBiomeManager.basaltDeltas};
+	}
+
+	/**
+	 * Tells the client how much there is to do.
+	 */
+	@SubscribeEvent
+	public void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
+		if (event.player instanceof EntityPlayerMP player && NetherAdvancement.EXPLORE_NETHER.isMissing(player)) {
+			NetherAdvancement.EXPLORE_NETHER.setProgress(player, Integer.bitCount(getData(player).getInteger(BIOMES_TAG)), getBiomes().length);
+		}
+	}
+
 	private static void checkBiome(EntityPlayerMP player) {
 		if (!NetherAdvancement.EXPLORE_NETHER.isMissing(player)) {
 			return;
 		}
-		BiomeGenBase[] biomes = {BiomeGenBase.hell, NetherBiomeManager.crimsonForest, NetherBiomeManager.warpedForest, NetherBiomeManager.soulSandValley, NetherBiomeManager.basaltDeltas};
+		BiomeGenBase[] biomes = getBiomes();
 		BiomeGenBase current = player.worldObj.getBiomeGenForCoords(MathHelper.floor_double(player.posX), MathHelper.floor_double(player.posZ));
 		for (int i = 0; i < biomes.length; i++) {
 			if (biomes[i] == null) {
@@ -198,9 +207,7 @@ public class NetherAdvancementHandler {
 				NBTTagCompound data = getData(player);
 				int visited = data.getInteger(BIOMES_TAG) | 1 << i;
 				data.setInteger(BIOMES_TAG, visited);
-				if (visited == (1 << biomes.length) - 1) {
-					NetherAdvancement.EXPLORE_NETHER.award(player);
-				}
+				NetherAdvancement.EXPLORE_NETHER.setProgress(player, Integer.bitCount(visited), biomes.length);
 			}
 		}
 	}
@@ -215,7 +222,7 @@ public class NetherAdvancementHandler {
 		if (!(world instanceof WorldServer) || ((WorldServer) world).theChunkProviderServer == null) {
 			return false;
 		}
-		IChunkProvider generator = ((WorldServer) world).theChunkProviderServer.currentChunkProvider;
+		IChunkProvider generator = ChunkGenerators.unwrap(((WorldServer) world).theChunkProviderServer.currentChunkProvider);
 		return generator instanceof ChunkProviderHell && StructureHelper.hasStructureAt(((ChunkProviderHell) generator).genNetherBridge, x, y, z);
 	}
 

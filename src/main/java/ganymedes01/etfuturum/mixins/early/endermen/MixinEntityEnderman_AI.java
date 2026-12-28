@@ -2,7 +2,7 @@ package ganymedes01.etfuturum.mixins.early.endermen;
 
 import ganymedes01.etfuturum.configuration.configs.ConfigEntities;
 import ganymedes01.etfuturum.entities.IModernEnderman;
-import ganymedes01.etfuturum.entities.ai.EndermanAnger;
+import ganymedes01.etfuturum.entities.ai.NeutralAnger;
 import ganymedes01.etfuturum.entities.ai.EndermanBlocks;
 import ganymedes01.etfuturum.entities.ai.EndermanTasks;
 import net.minecraft.entity.Entity;
@@ -57,7 +57,7 @@ public abstract class MixinEntityEnderman_AI extends EntityMob implements IModer
 	private static final int etfuturum$TRAIL_PARTICLES = 8;
 
 	@Unique
-	private EndermanAnger etfuturum$anger;
+	private NeutralAnger etfuturum$anger;
 	@Unique
 	private int etfuturum$attackStart;
 	@Unique
@@ -94,7 +94,7 @@ public abstract class MixinEntityEnderman_AI extends EntityMob implements IModer
 	@Inject(method = "<init>", at = @At("RETURN"))
 	private void addTasks(World world, CallbackInfo ci) {
 		if (etfuturum$isModern()) {
-			etfuturum$anger = new EndermanAnger(etfuturum$self());
+			etfuturum$anger = new NeutralAnger(etfuturum$self());
 			getEntityAttribute(SharedMonsterAttributes.followRange).applyModifier(etfuturum$PATH_RANGE);
 			EndermanTasks.addTo(etfuturum$self());
 		}
@@ -139,7 +139,7 @@ public abstract class MixinEntityEnderman_AI extends EntityMob implements IModer
 	}
 
 	@Override
-	public EndermanAnger etfuturum$getAnger() {
+	public NeutralAnger etfuturum$getAnger() {
 		return etfuturum$anger;
 	}
 

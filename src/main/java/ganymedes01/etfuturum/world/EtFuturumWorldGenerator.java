@@ -15,6 +15,7 @@ import ganymedes01.etfuturum.core.utils.helpers.BlockPos;
 import ganymedes01.etfuturum.world.end.dimension.WorldProviderEFREnd;
 import ganymedes01.etfuturum.world.generate.WorldGenDeepslateLayerBlob;
 import ganymedes01.etfuturum.world.generate.WorldGenMinableCustom;
+import ganymedes01.etfuturum.world.generate.WorldGenScatteredOre;
 import ganymedes01.etfuturum.world.generate.decorate.WorldGenBamboo;
 import ganymedes01.etfuturum.world.generate.decorate.WorldGenCaveVines;
 import ganymedes01.etfuturum.world.generate.decorate.WorldGenCherryTrees;
@@ -70,8 +71,8 @@ public class EtFuturumWorldGenerator implements IWorldGenerator {
 
 	protected final WorldGenMinable magmaGen = new WorldGenMinable(ModBlocks.MAGMA.get(), ConfigWorld.maxMagmaPerCluster, Blocks.netherrack);
 	protected final WorldGenMinable netherGoldGen = new WorldGenMinable(ModBlocks.NETHER_GOLD_ORE.get(), ConfigWorld.maxNetherGoldPerCluster, Blocks.netherrack);
-	protected final WorldGenMinable debrisGen = new WorldGenMinableCustom(ModBlocks.ANCIENT_DEBRIS.get(), ConfigWorld.debrisMax, Blocks.netherrack);
-	protected final WorldGenMinable smallDebrisGen = new WorldGenMinableCustom(ModBlocks.ANCIENT_DEBRIS.get(), ConfigWorld.smallDebrisMax, Blocks.netherrack);
+	protected final WorldGenMinable debrisGen = new WorldGenScatteredOre(ModBlocks.ANCIENT_DEBRIS.get(), ConfigWorld.debrisMax, Blocks.netherrack, ConfigWorld.enableAirDebris);
+	protected final WorldGenMinable smallDebrisGen = new WorldGenScatteredOre(ModBlocks.ANCIENT_DEBRIS.get(), ConfigWorld.smallDebrisMax, Blocks.netherrack, ConfigWorld.enableAirDebris);
 	protected final WorldGenMinable mesaGoldGen = new WorldGenMinable(Blocks.gold_ore, 8);
 
 	protected final WorldGenMinable deepslateBlobGen = new WorldGenDeepslateLayerBlob(ConfigWorld.maxDeepslatePerCluster, false);
@@ -123,12 +124,11 @@ public class EtFuturumWorldGenerator implements IWorldGenerator {
 		}
 
 		if (ConfigWorld.enableFossils && ConfigWorld.fossilBlock != null) {
-			//Add biomes that are only hot, AND dry AND sandy, and add all swamps.
+			//Add biomes that are hot AND dry AND sandy but no badlands, and add all swamps.
 			BiomeGenBase[] fossilBiomesArray = BiomeDictionary.getBiomesForType(Type.SANDY);
 			for (BiomeGenBase biome : fossilBiomesArray) {
-				if (!ArrayUtils.contains(BiomeDictionary.getBiomesForType(Type.HOT), biome) || !ArrayUtils.contains(BiomeDictionary.getBiomesForType(Type.DRY), biome)) {
+				if (!BiomeDictionary.isBiomeOfType(biome, Type.HOT) || !BiomeDictionary.isBiomeOfType(biome, Type.DRY) || BiomeDictionary.isBiomeOfType(biome, Type.MESA)) {
 					fossilBiomesArray = ArrayUtils.removeElement(fossilBiomesArray, biome);
-					break;
 				}
 			}
 			fossilBiomesArray = ArrayUtils.addAll(fossilBiomesArray, BiomeDictionary.getBiomesForType(Type.SWAMP));
@@ -242,7 +242,7 @@ public class EtFuturumWorldGenerator implements IWorldGenerator {
 
 				@Override
 				public boolean isValidWorld(World world) {
-					return world.provider.dimensionId == 0;
+					return world.provider.dimensionId == 0 && !OverworldAPI.hasStructure(world, getId());
 				}
 
 				@Override
@@ -273,7 +273,7 @@ public class EtFuturumWorldGenerator implements IWorldGenerator {
 
 				@Override
 				public boolean isValidWorld(World world) {
-					return world.provider.dimensionId == 0;
+					return world.provider.dimensionId == 0 && !OverworldAPI.hasStructure(world, getId());
 				}
 
 				@Override
@@ -303,7 +303,7 @@ public class EtFuturumWorldGenerator implements IWorldGenerator {
 
 				@Override
 				public boolean isValidWorld(World world) {
-					return !(world.provider instanceof WorldProviderEnd) && !(world.provider instanceof WorldProviderHell);
+					return !(world.provider instanceof WorldProviderEnd) && !(world.provider instanceof WorldProviderHell) && !OverworldAPI.hasStructure(world, getId());
 				}
 
 				@Override
@@ -528,7 +528,7 @@ public class EtFuturumWorldGenerator implements IWorldGenerator {
 				}
 			}
 
-			if (shipwreckGen != null && world.provider.dimensionId == 0) {
+			if (shipwreckGen != null && world.provider.dimensionId == 0 && !OverworldAPI.hasStructure(world, "shipwreck")) {
 				Random shipwreckRand = getShipwreckRandom(world.getSeed(), chunkX, chunkZ);
 				if (shipwreckRand.nextInt(ConfigWorld.shipwreckRarity) == 0) {
 					x = (chunkX << 4) + shipwreckRand.nextInt(16) + 8;
@@ -539,7 +539,7 @@ public class EtFuturumWorldGenerator implements IWorldGenerator {
 				}
 			}
 
-			if (ruinedPortalGen != null && world.provider.dimensionId == 0) {
+			if (ruinedPortalGen != null && world.provider.dimensionId == 0 && !OverworldAPI.hasStructure(world, "ruined_portal")) {
 				Random portalRand = getRuinedPortalRandom(world.getSeed(), chunkX, chunkZ);
 				if (portalRand.nextInt(ConfigWorld.ruinedPortalRarity) == 0) {
 					x = (chunkX << 4) + portalRand.nextInt(16) + 8;
@@ -548,7 +548,7 @@ public class EtFuturumWorldGenerator implements IWorldGenerator {
 				}
 			}
 
-			if (isMonumentGenerationEnabled()
+			if (isMonumentGenerationEnabled() && !OverworldAPI.hasStructure(world, "monument")
 					&& !(world.provider instanceof WorldProviderEnd) && !(world.provider instanceof WorldProviderHell)) {
 				if (OceanMonument.canSpawnAt(world, chunkX, chunkZ)) {
 					x = (chunkX << 4) + rand.nextInt(16) + 8;
@@ -581,7 +581,10 @@ public class EtFuturumWorldGenerator implements IWorldGenerator {
 			}
 
 			if (ModBlocks.ANCIENT_DEBRIS.isEnabled()) {
-				this.generateOre(debrisGen, world, rand, chunkX, chunkZ, 1, 8, 22);
+				//Most common in the middle, at Y 16
+				if (debrisGen.numberOfBlocks > 0) {
+					debrisGen.generate(world, rand, (chunkX << 4) + rand.nextInt(16), 8 + rand.nextInt(9) + rand.nextInt(9), (chunkZ << 4) + rand.nextInt(16));
+				}
 				this.generateOre(smallDebrisGen, world, rand, chunkX, chunkZ, 1, 8, 119);
 			}
 		}
@@ -641,7 +644,8 @@ public class EtFuturumWorldGenerator implements IWorldGenerator {
 		return !isFlatWorld(chunkProvider) || world.getWorldInfo().getGeneratorOptions().contains("decoration");
 	}
 
-	protected final boolean isFlatWorld(IChunkProvider chunkProvider) {
+	protected final boolean isFlatWorld(IChunkProvider wrapped) {
+		IChunkProvider chunkProvider = ChunkGenerators.unwrap(wrapped);
 		return chunkProvider instanceof ChunkProviderFlat && !chunkProvider.getClass().getName().equals("com.rwtema.extrautils.worldgen.Underdark.ChunkProviderUnderdark");
 	}
 

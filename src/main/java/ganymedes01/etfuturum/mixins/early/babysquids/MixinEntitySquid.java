@@ -140,4 +140,16 @@ public abstract class MixinEntitySquid extends EntityWaterMob implements IGrowin
 			cir.setReturnValue(AquaticMovement.isTouchingWater(this));
 		}
 	}
+
+	/**
+	 * Servers with Bukkit don't have the check above.
+	 */
+	@Override
+	public boolean handleWaterMovement() {
+		boolean isInWater = super.handleWaterMovement();
+		if (isChild() && !isInWater) {
+			inWater = AquaticMovement.isTouchingWater(this);
+		}
+		return inWater;
+	}
 }

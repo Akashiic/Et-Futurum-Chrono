@@ -9,6 +9,9 @@ import net.minecraft.nbt.NBTTagList;
 import net.minecraft.world.World;
 
 public class EntityNewBoatWithChest extends EntityNewBoat implements IInventory {
+	private static final String WINDOW_NAME = "chest_boat:";
+	private static final int MAX_WINDOW_NAME = 32;
+
 	private ItemStack[] boatItems = new ItemStack[27];
 	private boolean dropContentsWhenDead = true;
 
@@ -19,6 +22,11 @@ public class EntityNewBoatWithChest extends EntityNewBoat implements IInventory 
 	@Override
 	protected boolean shouldHaveSeat() {
 		return false;
+	}
+
+	@Override
+	protected int getMaxPassengers() {
+		return 1;
 	}
 
 	@Override
@@ -70,9 +78,25 @@ public class EntityNewBoatWithChest extends EntityNewBoat implements IInventory 
 		return getBoatName() != null;
 	}
 
+	/**
+	 * The packet that opens the screen has no space for the names of the items, and the player is kicked if the name is too long.
+	 */
+	private String getWindowName() {
+		String item = boatInfo.getBoatItem().getUnlocalizedName();
+		String name = WINDOW_NAME + (item.equals("item.boat") ? "oak" : item.replace("item.etfuturum.", "").replace("_chest_boat", "").replace("_boat", ""));
+		return name.length() > MAX_WINDOW_NAME ? "container.etfuturum.chest_boat" : name;
+	}
+
+	/**
+	 * @return The name of the item of the boat, if the name is of the screen of one of them
+	 */
+	public static String getTranslationKey(String windowName) {
+		return windowName.startsWith(WINDOW_NAME) ? "item.etfuturum." + windowName.substring(WINDOW_NAME.length()) + "_chest_boat.name" : windowName;
+	}
+
 	@Override
 	public String getInventoryName() {
-		return hasCustomInventoryName() ? getBoatName() : "container.etfuturum.chest_boat";
+		return hasCustomInventoryName() ? getBoatName() : getWindowName();
 	}
 
 	@Override
@@ -191,8 +215,10 @@ public class EntityNewBoatWithChest extends EntityNewBoat implements IInventory 
 	 */
 	@Override
 	public boolean interactFirst(EntityPlayer player) {
-		if (!this.worldObj.isRemote && player.isSneaking()) {
-			player.displayGUIChest(this);
+		if (player.isSneaking() || !canFitPassenger(player)) {
+			if (!worldObj.isRemote) {
+				player.displayGUIChest(this);
+			}
 			return true;
 		}
 		return super.interactFirst(player);
@@ -200,18 +226,6 @@ public class EntityNewBoatWithChest extends EntityNewBoat implements IInventory 
 
 	@Override
 	protected float getDefaultRiderOffset() {
-		return 0.2f;
-	}
-
-	public float getChestHeight() {
-		return isRaft() ? 0.15625f : -0.2f;
-	}
-
-	public float getChestXOffset() {
-		return isRaft() ? -0.46875f : -0.5f;
-	}
-
-	public float getChestZOffset() {
-		return isRaft() ? -1.15f : -1.1f;
+		return 0.15f;
 	}
 }

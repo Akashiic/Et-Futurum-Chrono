@@ -19,6 +19,8 @@ public class OceanMonumentData extends WorldSavedData {
 
 	private static final String NAME = Reference.MOD_ID + "_ocean_monuments";
 	private static final String TAG = "Monuments";
+	/** Without it empty cells are searched again. They could have been searched at the wrong place on Crucible. */
+	private static final String SEARCHED_TAG = "Searched";
 
 	/** By cell, null if there is no monument although there could be one. */
 	private final Long2ObjectOpenHashMap<BlockPos> monuments = new Long2ObjectOpenHashMap<>();
@@ -80,7 +82,7 @@ public class OceanMonumentData extends WorldSavedData {
 		NBTTagList list = nbt.getTagList(TAG, 11);
 		for (int i = 0; i < list.tagCount(); i++) {
 			int[] entry = list.func_150306_c/*getIntArrayAt*/(i);
-			if (entry.length == 2 || entry.length == 5) {
+			if (entry.length == 2 && nbt.getBoolean(SEARCHED_TAG) || entry.length == 5) {
 				monuments.put(getKey(entry[0], entry[1]), entry.length == 2 ? null : new BlockPos(entry[2], entry[3], entry[4]));
 			}
 		}
@@ -96,5 +98,6 @@ public class OceanMonumentData extends WorldSavedData {
 			list.appendTag(new NBTTagIntArray(origin == null ? new int[]{cellX, cellZ} : new int[]{cellX, cellZ, origin.getX(), origin.getY(), origin.getZ()}));
 		}
 		nbt.setTag(TAG, list);
+		nbt.setBoolean(SEARCHED_TAG, true);
 	}
 }

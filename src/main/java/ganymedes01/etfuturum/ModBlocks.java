@@ -3,6 +3,7 @@ package ganymedes01.etfuturum;
 import cpw.mods.fml.common.registry.GameRegistry;
 
 
+import ganymedes01.etfuturum.blocks.BlockBambooFenceGate;
 import ganymedes01.etfuturum.blocks.BlockCryingObsidian;
 import ganymedes01.etfuturum.blocks.BaseBlock;
 import ganymedes01.etfuturum.blocks.BaseColumnBlock;
@@ -166,6 +167,7 @@ import ganymedes01.etfuturum.blocks.BlockPoplarLeaves;
 import ganymedes01.etfuturum.blocks.BlockPotentSulfur;
 import ganymedes01.etfuturum.blocks.BlockPotionCauldron;
 import ganymedes01.etfuturum.blocks.BlockPowderSnow;
+import ganymedes01.etfuturum.blocks.BlockPowderSnowCauldron;
 import ganymedes01.etfuturum.blocks.BlockPurpur;
 import ganymedes01.etfuturum.blocks.BlockPurpurPillar;
 import ganymedes01.etfuturum.blocks.BlockPurpurSlab;
@@ -249,6 +251,7 @@ import ganymedes01.etfuturum.blocks.itemblocks.ItemBlockCandle;
 import ganymedes01.etfuturum.blocks.itemblocks.ItemBlockDecoratedPot;
 import ganymedes01.etfuturum.blocks.itemblocks.ItemBlockDecorationWorkbench;
 import ganymedes01.etfuturum.blocks.itemblocks.ItemBlockDyedBed;
+import ganymedes01.etfuturum.blocks.itemblocks.ItemBlockEyeblossom;
 import ganymedes01.etfuturum.blocks.itemblocks.ItemBlockFrogspawn;
 import ganymedes01.etfuturum.blocks.itemblocks.ItemBlockHangingSign;
 import ganymedes01.etfuturum.blocks.itemblocks.ItemBlockLantern;
@@ -296,6 +299,7 @@ import ganymedes01.etfuturum.core.utils.Utils;
 import ganymedes01.etfuturum.core.utils.WoodVariant;
 import ganymedes01.etfuturum.tileentities.TileEntityBarrel;
 import ganymedes01.etfuturum.tileentities.TileEntityWoodSign;
+import ganymedes01.etfuturum.shapes.PlantOffset;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.init.Blocks;
@@ -311,8 +315,9 @@ public enum ModBlocks {
 	SEA_LANTERN(ConfigBlocksItems.enablePrismarine, new BlockSeaLantern()),
 	DAYLIGHT_DETECTOR_INVERTED(ConfigBlocksItems.enableInvertedDaylightSensor, new BlockInvertedDaylightDetector(), null),
 	RED_SANDSTONE(ConfigBlocksItems.enableRedSandstone, new BlockRedSandstone(), ItemBlockRedSandstone.class),
-	BROWN_MUSHROOM(ConfigFunctions.enableSilkTouchingMushrooms, new BlockSilkedMushroom(Blocks.brown_mushroom_block, "brown")),
-	RED_MUSHROOM(ConfigFunctions.enableSilkTouchingMushrooms, new BlockSilkedMushroom(Blocks.red_mushroom_block, "red")),
+	BROWN_MUSHROOM(ConfigFunctions.enableSilkTouchingMushrooms, new BlockSilkedMushroom(Blocks.brown_mushroom_block, "brown_mushroom", BlockSilkedMushroom.CAP)),
+	RED_MUSHROOM(ConfigFunctions.enableSilkTouchingMushrooms, new BlockSilkedMushroom(Blocks.red_mushroom_block, "red_mushroom", BlockSilkedMushroom.CAP)),
+	MUSHROOM_STEM(ConfigFunctions.enableSilkTouchingMushrooms, new BlockSilkedMushroom(Blocks.brown_mushroom_block, "mushroom_stem", BlockSilkedMushroom.STEM)),
 	COARSE_DIRT(ConfigBlocksItems.enableCoarseDirt, new BlockCoarseDirt()),
 	BANNER(ConfigBlocksItems.enableBanners, new BlockBanner(), ItemBlockBanner.class),
 	SLIME(ConfigBlocksItems.enableSlimeBlock, new BlockSlime()),
@@ -753,6 +758,7 @@ public enum ModBlocks {
 	DAYLIGHT_DETECTOR(ConfigBlocksItems.enableInvertedDaylightSensor && ConfigBlocksItems.enableOldBaseDaylightSensor, new BlockNewDaylightSensor()),
 	FROSTED_ICE(ConfigEnchantsPotions.enableFrostWalker, new BlockFrostedIce(), null),
 	LAVA_CAULDRON(ConfigBlocksItems.enableLavaCauldrons, new BlockLavaCauldron(), null),
+	POWDER_SNOW_CAULDRON(ConfigBlocksItems.enablePowderSnow && ConfigFunctions.enableModernCauldrons, new BlockPowderSnowCauldron(), null),
 	POTION_CAULDRON(ConfigBlocksItems.enablePotionCauldron, new BlockPotionCauldron(), null),
 	BUBBLE_COLUMN(ConfigBlocksItems.enableBubbleColumns, new BlockBubbleColumn(new Block[]{Blocks.soul_sand}, new Block[]{MAGMA.get()}), null),
 
@@ -837,7 +843,6 @@ public enum ModBlocks {
 	FENCE_DARK_OAK(ConfigBlocksItems.enableVanillaFences, new BlockWoodFence(5)),
 
 	//new fence, this can just be one block, meta states are fine, the fences above were made by ganymedes01 and not me hence the lack of meta usage
-	// TODO: Fix Bamboo Fence Rendering
 	WOOD_FENCE(ConfigBlocksItems.woodVariants && ConfigBlocksItems.enableNewFences, new BlockModernWoodFence()),
 
 	//MODDED FENCES
@@ -845,80 +850,80 @@ public enum ModBlocks {
 	WITCHERY_WOOD_FENCE(ConfigBlocksItems.enableVanillaFences && ModsList.WITCHERY.isLoaded(), new BlockModernWoodFenceCompat("witchery", GameRegistry.findBlock("witchery", "witchwood"), "rowan", "alder", "hawthorn")),
 
 	//legacy buttons
-	BUTTON_SPRUCE(ConfigBlocksItems.enableVanillaWoodRedstone, new BlockWoodButton("spruce", Blocks.planks, 1, true)),
-	BUTTON_BIRCH(ConfigBlocksItems.enableVanillaWoodRedstone, new BlockWoodButton("birch", Blocks.planks, 2, true)),
-	BUTTON_JUNGLE(ConfigBlocksItems.enableVanillaWoodRedstone, new BlockWoodButton("jungle", Blocks.planks, 3, true)),
-	BUTTON_ACACIA(ConfigBlocksItems.enableVanillaWoodRedstone, new BlockWoodButton("acacia", Blocks.planks, 4, true)),
-	BUTTON_DARK_OAK(ConfigBlocksItems.enableVanillaWoodRedstone, new BlockWoodButton("dark_oak", Blocks.planks, 5, true)),
+	BUTTON_SPRUCE(ConfigBlocksItems.enableVanillaWoodRedstone, new BlockWoodButton("spruce", Blocks.planks, 1)),
+	BUTTON_BIRCH(ConfigBlocksItems.enableVanillaWoodRedstone, new BlockWoodButton("birch", Blocks.planks, 2)),
+	BUTTON_JUNGLE(ConfigBlocksItems.enableVanillaWoodRedstone, new BlockWoodButton("jungle", Blocks.planks, 3)),
+	BUTTON_ACACIA(ConfigBlocksItems.enableVanillaWoodRedstone, new BlockWoodButton("acacia", Blocks.planks, 4)),
+	BUTTON_DARK_OAK(ConfigBlocksItems.enableVanillaWoodRedstone, new BlockWoodButton("dark_oak", Blocks.planks, 5)),
 
 	//new buttons (different ID format)
-	CRIMSON_BUTTON(ConfigExperiments.enableCrimsonBlocks && ConfigBlocksItems.enableNewWoodRedstone, new BlockWoodButton("crimson", WOOD_PLANKS.get(), 0, false)),
-	WARPED_BUTTON(ConfigExperiments.enableWarpedBlocks && ConfigBlocksItems.enableNewWoodRedstone, new BlockWoodButton("warped", WOOD_PLANKS.get(), 1, false)),
-	MANGROVE_BUTTON(ConfigExperiments.enableMangroveBlocks && ConfigBlocksItems.enableNewWoodRedstone, new BlockWoodButton("mangrove", WOOD_PLANKS.get(), 2, true)),
-	CHERRY_BUTTON(ConfigBlocksItems.enableCherryBlocks && ConfigBlocksItems.enableNewWoodRedstone, new BlockWoodButton("cherry", WOOD_PLANKS.get(), 3, true)),
-	BAMBOO_BUTTON(ConfigBlocksItems.enableBambooBlocks && ConfigBlocksItems.enableNewWoodRedstone, new BlockWoodButton("bamboo", WOOD_PLANKS.get(), 4, true)),
-	PALE_OAK_BUTTON(ConfigBlocksItems.enablePaleOakBlocks && ConfigBlocksItems.enableNewWoodRedstone, new BlockWoodButton("pale_oak", WOOD_PLANKS.get(), 5, true)),
-	POPLAR_BUTTON(ConfigBlocksItems.enablePoplarBlocks && ConfigBlocksItems.enableNewWoodRedstone, new BlockWoodButton("poplar", WOOD_PLANKS.get(), 6, true)),
+	CRIMSON_BUTTON(ConfigExperiments.enableCrimsonBlocks && ConfigBlocksItems.enableNewWoodRedstone, new BlockWoodButton("crimson", WOOD_PLANKS.get(), 0)),
+	WARPED_BUTTON(ConfigExperiments.enableWarpedBlocks && ConfigBlocksItems.enableNewWoodRedstone, new BlockWoodButton("warped", WOOD_PLANKS.get(), 1)),
+	MANGROVE_BUTTON(ConfigExperiments.enableMangroveBlocks && ConfigBlocksItems.enableNewWoodRedstone, new BlockWoodButton("mangrove", WOOD_PLANKS.get(), 2)),
+	CHERRY_BUTTON(ConfigBlocksItems.enableCherryBlocks && ConfigBlocksItems.enableNewWoodRedstone, new BlockWoodButton("cherry", WOOD_PLANKS.get(), 3)),
+	BAMBOO_BUTTON(ConfigBlocksItems.enableBambooBlocks && ConfigBlocksItems.enableNewWoodRedstone, new BlockWoodButton("bamboo", WOOD_PLANKS.get(), 4)),
+	PALE_OAK_BUTTON(ConfigBlocksItems.enablePaleOakBlocks && ConfigBlocksItems.enableNewWoodRedstone, new BlockWoodButton("pale_oak", WOOD_PLANKS.get(), 5)),
+	POPLAR_BUTTON(ConfigBlocksItems.enablePoplarBlocks && ConfigBlocksItems.enableNewWoodRedstone, new BlockWoodButton("poplar", WOOD_PLANKS.get(), 6)),
 
 	//BOP WOOD BUTTONS
-	BOP_SACREDOAK_BUTTON(ConfigBlocksItems.enableVanillaWoodRedstone && ModsList.BIOMES_O_PLENTY.isLoaded(), new BlockWoodButton("bop_sacredoak", GameRegistry.findBlock("BiomesOPlenty", "planks"), 0, true)),
-	BOP_CHERRY_BUTTON(ConfigBlocksItems.enableVanillaWoodRedstone && ModsList.BIOMES_O_PLENTY.isLoaded(), new BlockWoodButton("bop_cherry", GameRegistry.findBlock("BiomesOPlenty", "planks"), 1, true)),
-	BOP_DARK_BUTTON(ConfigBlocksItems.enableVanillaWoodRedstone && ModsList.BIOMES_O_PLENTY.isLoaded(), new BlockWoodButton("bop_dark", GameRegistry.findBlock("BiomesOPlenty", "planks"), 2, true)),
-	BOP_FIR_BUTTON(ConfigBlocksItems.enableVanillaWoodRedstone && ModsList.BIOMES_O_PLENTY.isLoaded(), new BlockWoodButton("bop_fir", GameRegistry.findBlock("BiomesOPlenty", "planks"), 3, true)),
-	BOP_ETHEREAL_BUTTON(ConfigBlocksItems.enableVanillaWoodRedstone && ModsList.BIOMES_O_PLENTY.isLoaded(), new BlockWoodButton("bop_ethereal", GameRegistry.findBlock("BiomesOPlenty", "planks"), 4, true)),
-	BOP_MAGIC_BUTTON(ConfigBlocksItems.enableVanillaWoodRedstone && ModsList.BIOMES_O_PLENTY.isLoaded(), new BlockWoodButton("bop_magic", GameRegistry.findBlock("BiomesOPlenty", "planks"), 5, true)),
-	BOP_MANGROVE_BUTTON(ConfigBlocksItems.enableVanillaWoodRedstone && ModsList.BIOMES_O_PLENTY.isLoaded(), new BlockWoodButton("bop_mangrove", GameRegistry.findBlock("BiomesOPlenty", "planks"), 6, true)),
-	BOP_PALM_BUTTON(ConfigBlocksItems.enableVanillaWoodRedstone && ModsList.BIOMES_O_PLENTY.isLoaded(), new BlockWoodButton("bop_palm", GameRegistry.findBlock("BiomesOPlenty", "planks"), 7, true)),
-	BOP_REDWOOD_BUTTON(ConfigBlocksItems.enableVanillaWoodRedstone && ModsList.BIOMES_O_PLENTY.isLoaded(), new BlockWoodButton("bop_redwood", GameRegistry.findBlock("BiomesOPlenty", "planks"), 8, true)),
-	BOP_WILLOW_BUTTON(ConfigBlocksItems.enableVanillaWoodRedstone && ModsList.BIOMES_O_PLENTY.isLoaded(), new BlockWoodButton("bop_willow", GameRegistry.findBlock("BiomesOPlenty", "planks"), 9, true)),
-	BOP_BAMBOO_BUTTON(ConfigBlocksItems.enableVanillaWoodRedstone && ModsList.BIOMES_O_PLENTY.isLoaded(), new BlockWoodButton("bop_bamboo", GameRegistry.findBlock("BiomesOPlenty", "planks"), 10, true)),
-	BOP_PINE_BUTTON(ConfigBlocksItems.enableVanillaWoodRedstone && ModsList.BIOMES_O_PLENTY.isLoaded(), new BlockWoodButton("bop_pine", GameRegistry.findBlock("BiomesOPlenty", "planks"), 11, true)),
-	BOP_HELLBARK_BUTTON(ConfigBlocksItems.enableVanillaWoodRedstone && ModsList.BIOMES_O_PLENTY.isLoaded(), new BlockWoodButton("bop_hellbark", GameRegistry.findBlock("BiomesOPlenty", "planks"), 12, true)),
-	BOP_JACARANDA_BUTTON(ConfigBlocksItems.enableVanillaWoodRedstone && ModsList.BIOMES_O_PLENTY.isLoaded(), new BlockWoodButton("bop_jacaranda", GameRegistry.findBlock("BiomesOPlenty", "planks"), 13, true)),
-	BOP_MAHOGANY_BUTTON(ConfigBlocksItems.enableVanillaWoodRedstone && ModsList.BIOMES_O_PLENTY.isLoaded(), new BlockWoodButton("bop_mahogany", GameRegistry.findBlock("BiomesOPlenty", "planks"), 14, true)),
+	BOP_SACREDOAK_BUTTON(ConfigBlocksItems.enableVanillaWoodRedstone && ModsList.BIOMES_O_PLENTY.isLoaded(), new BlockWoodButton("bop_sacredoak", GameRegistry.findBlock("BiomesOPlenty", "planks"), 0)),
+	BOP_CHERRY_BUTTON(ConfigBlocksItems.enableVanillaWoodRedstone && ModsList.BIOMES_O_PLENTY.isLoaded(), new BlockWoodButton("bop_cherry", GameRegistry.findBlock("BiomesOPlenty", "planks"), 1)),
+	BOP_DARK_BUTTON(ConfigBlocksItems.enableVanillaWoodRedstone && ModsList.BIOMES_O_PLENTY.isLoaded(), new BlockWoodButton("bop_dark", GameRegistry.findBlock("BiomesOPlenty", "planks"), 2)),
+	BOP_FIR_BUTTON(ConfigBlocksItems.enableVanillaWoodRedstone && ModsList.BIOMES_O_PLENTY.isLoaded(), new BlockWoodButton("bop_fir", GameRegistry.findBlock("BiomesOPlenty", "planks"), 3)),
+	BOP_ETHEREAL_BUTTON(ConfigBlocksItems.enableVanillaWoodRedstone && ModsList.BIOMES_O_PLENTY.isLoaded(), new BlockWoodButton("bop_ethereal", GameRegistry.findBlock("BiomesOPlenty", "planks"), 4)),
+	BOP_MAGIC_BUTTON(ConfigBlocksItems.enableVanillaWoodRedstone && ModsList.BIOMES_O_PLENTY.isLoaded(), new BlockWoodButton("bop_magic", GameRegistry.findBlock("BiomesOPlenty", "planks"), 5)),
+	BOP_MANGROVE_BUTTON(ConfigBlocksItems.enableVanillaWoodRedstone && ModsList.BIOMES_O_PLENTY.isLoaded(), new BlockWoodButton("bop_mangrove", GameRegistry.findBlock("BiomesOPlenty", "planks"), 6)),
+	BOP_PALM_BUTTON(ConfigBlocksItems.enableVanillaWoodRedstone && ModsList.BIOMES_O_PLENTY.isLoaded(), new BlockWoodButton("bop_palm", GameRegistry.findBlock("BiomesOPlenty", "planks"), 7)),
+	BOP_REDWOOD_BUTTON(ConfigBlocksItems.enableVanillaWoodRedstone && ModsList.BIOMES_O_PLENTY.isLoaded(), new BlockWoodButton("bop_redwood", GameRegistry.findBlock("BiomesOPlenty", "planks"), 8)),
+	BOP_WILLOW_BUTTON(ConfigBlocksItems.enableVanillaWoodRedstone && ModsList.BIOMES_O_PLENTY.isLoaded(), new BlockWoodButton("bop_willow", GameRegistry.findBlock("BiomesOPlenty", "planks"), 9)),
+	BOP_BAMBOO_BUTTON(ConfigBlocksItems.enableVanillaWoodRedstone && ModsList.BIOMES_O_PLENTY.isLoaded(), new BlockWoodButton("bop_bamboo", GameRegistry.findBlock("BiomesOPlenty", "planks"), 10)),
+	BOP_PINE_BUTTON(ConfigBlocksItems.enableVanillaWoodRedstone && ModsList.BIOMES_O_PLENTY.isLoaded(), new BlockWoodButton("bop_pine", GameRegistry.findBlock("BiomesOPlenty", "planks"), 11)),
+	BOP_HELLBARK_BUTTON(ConfigBlocksItems.enableVanillaWoodRedstone && ModsList.BIOMES_O_PLENTY.isLoaded(), new BlockWoodButton("bop_hellbark", GameRegistry.findBlock("BiomesOPlenty", "planks"), 12)),
+	BOP_JACARANDA_BUTTON(ConfigBlocksItems.enableVanillaWoodRedstone && ModsList.BIOMES_O_PLENTY.isLoaded(), new BlockWoodButton("bop_jacaranda", GameRegistry.findBlock("BiomesOPlenty", "planks"), 13)),
+	BOP_MAHOGANY_BUTTON(ConfigBlocksItems.enableVanillaWoodRedstone && ModsList.BIOMES_O_PLENTY.isLoaded(), new BlockWoodButton("bop_mahogany", GameRegistry.findBlock("BiomesOPlenty", "planks"), 14)),
 
 	//WITCHERY WOOD BUTTONS
-	WITCHERY_ROWAN_BUTTON(ConfigBlocksItems.enableVanillaWoodRedstone && ModsList.WITCHERY.isLoaded(), new BlockWoodButton("witchery_rowan", GameRegistry.findBlock("witchery", "witchwood"), 0, true)),
-	WITCHERY_ALDER_BUTTON(ConfigBlocksItems.enableVanillaWoodRedstone && ModsList.WITCHERY.isLoaded(), new BlockWoodButton("witchery_alder", GameRegistry.findBlock("witchery", "witchwood"), 1, true)),
-	WITCHERY_HAWTHORN_BUTTON(ConfigBlocksItems.enableVanillaWoodRedstone && ModsList.WITCHERY.isLoaded(), new BlockWoodButton("witchery_hawthorn", GameRegistry.findBlock("witchery", "witchwood"), 2, true)),
+	WITCHERY_ROWAN_BUTTON(ConfigBlocksItems.enableVanillaWoodRedstone && ModsList.WITCHERY.isLoaded(), new BlockWoodButton("witchery_rowan", GameRegistry.findBlock("witchery", "witchwood"), 0)),
+	WITCHERY_ALDER_BUTTON(ConfigBlocksItems.enableVanillaWoodRedstone && ModsList.WITCHERY.isLoaded(), new BlockWoodButton("witchery_alder", GameRegistry.findBlock("witchery", "witchwood"), 1)),
+	WITCHERY_HAWTHORN_BUTTON(ConfigBlocksItems.enableVanillaWoodRedstone && ModsList.WITCHERY.isLoaded(), new BlockWoodButton("witchery_hawthorn", GameRegistry.findBlock("witchery", "witchwood"), 2)),
 
 	//legacy pressure plates
-	PRESSURE_PLATE_SPRUCE(ConfigBlocksItems.enableVanillaWoodRedstone, new BlockWoodPressurePlate("spruce", Blocks.planks, 1, true)),
-	PRESSURE_PLATE_BIRCH(ConfigBlocksItems.enableVanillaWoodRedstone, new BlockWoodPressurePlate("birch", Blocks.planks, 2, true)),
-	PRESSURE_PLATE_JUNGLE(ConfigBlocksItems.enableVanillaWoodRedstone, new BlockWoodPressurePlate("jungle", Blocks.planks, 3, true)),
-	PRESSURE_PLATE_ACACIA(ConfigBlocksItems.enableVanillaWoodRedstone, new BlockWoodPressurePlate("acacia", Blocks.planks, 4, true)),
-	PRESSURE_PLATE_DARK_OAK(ConfigBlocksItems.enableVanillaWoodRedstone, new BlockWoodPressurePlate("dark_oak", Blocks.planks, 5, true)),
+	PRESSURE_PLATE_SPRUCE(ConfigBlocksItems.enableVanillaWoodRedstone, new BlockWoodPressurePlate("spruce", Blocks.planks, 1)),
+	PRESSURE_PLATE_BIRCH(ConfigBlocksItems.enableVanillaWoodRedstone, new BlockWoodPressurePlate("birch", Blocks.planks, 2)),
+	PRESSURE_PLATE_JUNGLE(ConfigBlocksItems.enableVanillaWoodRedstone, new BlockWoodPressurePlate("jungle", Blocks.planks, 3)),
+	PRESSURE_PLATE_ACACIA(ConfigBlocksItems.enableVanillaWoodRedstone, new BlockWoodPressurePlate("acacia", Blocks.planks, 4)),
+	PRESSURE_PLATE_DARK_OAK(ConfigBlocksItems.enableVanillaWoodRedstone, new BlockWoodPressurePlate("dark_oak", Blocks.planks, 5)),
 
 	//new pressure plates (different ID format)
-	CRIMSON_PRESSURE_PLATE(ConfigExperiments.enableCrimsonBlocks && ConfigBlocksItems.enableNewWoodRedstone, new BlockWoodPressurePlate("crimson", WOOD_PLANKS.get(), 0, false)),
-	WARPED_PRESSURE_PLATE(ConfigExperiments.enableWarpedBlocks && ConfigBlocksItems.enableNewWoodRedstone, new BlockWoodPressurePlate("warped", WOOD_PLANKS.get(), 1, false)),
-	MANGROVE_PRESSURE_PLATE(ConfigExperiments.enableMangroveBlocks && ConfigBlocksItems.enableNewWoodRedstone, new BlockWoodPressurePlate("mangrove", WOOD_PLANKS.get(), 2, true)),
-	CHERRY_PRESSURE_PLATE(ConfigBlocksItems.enableCherryBlocks && ConfigBlocksItems.enableNewWoodRedstone, new BlockWoodPressurePlate("cherry", WOOD_PLANKS.get(), 3, true)),
-	BAMBOO_PRESSURE_PLATE(ConfigBlocksItems.enableBambooBlocks && ConfigBlocksItems.enableNewWoodRedstone, new BlockWoodPressurePlate("bamboo", WOOD_PLANKS.get(), 4, true)),
-	PALE_OAK_PRESSURE_PLATE(ConfigBlocksItems.enablePaleOakBlocks && ConfigBlocksItems.enableNewWoodRedstone, new BlockWoodPressurePlate("pale_oak", WOOD_PLANKS.get(), 5, true)),
-	POPLAR_PRESSURE_PLATE(ConfigBlocksItems.enablePoplarBlocks && ConfigBlocksItems.enableNewWoodRedstone, new BlockWoodPressurePlate("poplar", WOOD_PLANKS.get(), 6, true)),
+	CRIMSON_PRESSURE_PLATE(ConfigExperiments.enableCrimsonBlocks && ConfigBlocksItems.enableNewWoodRedstone, new BlockWoodPressurePlate("crimson", WOOD_PLANKS.get(), 0)),
+	WARPED_PRESSURE_PLATE(ConfigExperiments.enableWarpedBlocks && ConfigBlocksItems.enableNewWoodRedstone, new BlockWoodPressurePlate("warped", WOOD_PLANKS.get(), 1)),
+	MANGROVE_PRESSURE_PLATE(ConfigExperiments.enableMangroveBlocks && ConfigBlocksItems.enableNewWoodRedstone, new BlockWoodPressurePlate("mangrove", WOOD_PLANKS.get(), 2)),
+	CHERRY_PRESSURE_PLATE(ConfigBlocksItems.enableCherryBlocks && ConfigBlocksItems.enableNewWoodRedstone, new BlockWoodPressurePlate("cherry", WOOD_PLANKS.get(), 3)),
+	BAMBOO_PRESSURE_PLATE(ConfigBlocksItems.enableBambooBlocks && ConfigBlocksItems.enableNewWoodRedstone, new BlockWoodPressurePlate("bamboo", WOOD_PLANKS.get(), 4)),
+	PALE_OAK_PRESSURE_PLATE(ConfigBlocksItems.enablePaleOakBlocks && ConfigBlocksItems.enableNewWoodRedstone, new BlockWoodPressurePlate("pale_oak", WOOD_PLANKS.get(), 5)),
+	POPLAR_PRESSURE_PLATE(ConfigBlocksItems.enablePoplarBlocks && ConfigBlocksItems.enableNewWoodRedstone, new BlockWoodPressurePlate("poplar", WOOD_PLANKS.get(), 6)),
 
 	//BOP WOOD PRESSURE PLATE
-	BOP_SACREDOAK_PRESSURE_PLATE(ConfigBlocksItems.enableNewWoodRedstone && ModsList.BIOMES_O_PLENTY.isLoaded(), new BlockWoodPressurePlate("bop_sacredoak", GameRegistry.findBlock("BiomesOPlenty", "planks"), 0, true)),
-	BOP_CHERRY_PRESSURE_PLATE(ConfigBlocksItems.enableNewWoodRedstone && ModsList.BIOMES_O_PLENTY.isLoaded(), new BlockWoodPressurePlate("bop_cherry", GameRegistry.findBlock("BiomesOPlenty", "planks"), 1, true)),
-	BOP_DARK_PRESSURE_PLATE(ConfigBlocksItems.enableNewWoodRedstone && ModsList.BIOMES_O_PLENTY.isLoaded(), new BlockWoodPressurePlate("bop_dark", GameRegistry.findBlock("BiomesOPlenty", "planks"), 2, true)),
-	BOP_FIR_PRESSURE_PLATE(ConfigBlocksItems.enableNewWoodRedstone && ModsList.BIOMES_O_PLENTY.isLoaded(), new BlockWoodPressurePlate("bop_fir", GameRegistry.findBlock("BiomesOPlenty", "planks"), 3, true)),
-	BOP_ETHEREAL_PRESSURE_PLATE(ConfigBlocksItems.enableNewWoodRedstone && ModsList.BIOMES_O_PLENTY.isLoaded(), new BlockWoodPressurePlate("bop_ethereal", GameRegistry.findBlock("BiomesOPlenty", "planks"), 4, true)),
-	BOP_MAGIC_PRESSURE_PLATE(ConfigBlocksItems.enableNewWoodRedstone && ModsList.BIOMES_O_PLENTY.isLoaded(), new BlockWoodPressurePlate("bop_magic", GameRegistry.findBlock("BiomesOPlenty", "planks"), 5, true)),
-	BOP_MANGROVE_PRESSURE_PLATE(ConfigBlocksItems.enableNewWoodRedstone && ModsList.BIOMES_O_PLENTY.isLoaded(), new BlockWoodPressurePlate("bop_mangrove", GameRegistry.findBlock("BiomesOPlenty", "planks"), 6, true)),
-	BOP_PALM_PRESSURE_PLATE(ConfigBlocksItems.enableNewWoodRedstone && ModsList.BIOMES_O_PLENTY.isLoaded(), new BlockWoodPressurePlate("bop_palm", GameRegistry.findBlock("BiomesOPlenty", "planks"), 7, true)),
-	BOP_REDWOOD_PRESSURE_PLATE(ConfigBlocksItems.enableNewWoodRedstone && ModsList.BIOMES_O_PLENTY.isLoaded(), new BlockWoodPressurePlate("bop_redwood", GameRegistry.findBlock("BiomesOPlenty", "planks"), 8, true)),
-	BOP_WILLOW_PRESSURE_PLATE(ConfigBlocksItems.enableNewWoodRedstone && ModsList.BIOMES_O_PLENTY.isLoaded(), new BlockWoodPressurePlate("bop_willow", GameRegistry.findBlock("BiomesOPlenty", "planks"), 9, true)),
-	BOP_BAMBOO_PRESSURE_PLATE(ConfigBlocksItems.enableNewWoodRedstone && ModsList.BIOMES_O_PLENTY.isLoaded(), new BlockWoodPressurePlate("bop_bamboo", GameRegistry.findBlock("BiomesOPlenty", "planks"), 10, true)),
-	BOP_PINE_PRESSURE_PLATE(ConfigBlocksItems.enableNewWoodRedstone && ModsList.BIOMES_O_PLENTY.isLoaded(), new BlockWoodPressurePlate("bop_pine", GameRegistry.findBlock("BiomesOPlenty", "planks"), 11, true)),
-	BOP_HELLBARK_PRESSURE_PLATE(ConfigBlocksItems.enableNewWoodRedstone && ModsList.BIOMES_O_PLENTY.isLoaded(), new BlockWoodPressurePlate("bop_hellbark", GameRegistry.findBlock("BiomesOPlenty", "planks"), 12, true)),
-	BOP_JACARANDA_PRESSURE_PLATE(ConfigBlocksItems.enableNewWoodRedstone && ModsList.BIOMES_O_PLENTY.isLoaded(), new BlockWoodPressurePlate("bop_jacaranda", GameRegistry.findBlock("BiomesOPlenty", "planks"), 13, true)),
-	BOP_MAHOGANY_PRESSURE_PLATE(ConfigBlocksItems.enableNewWoodRedstone && ModsList.BIOMES_O_PLENTY.isLoaded(), new BlockWoodPressurePlate("bop_mahogany", GameRegistry.findBlock("BiomesOPlenty", "planks"), 14, true)),
+	BOP_SACREDOAK_PRESSURE_PLATE(ConfigBlocksItems.enableNewWoodRedstone && ModsList.BIOMES_O_PLENTY.isLoaded(), new BlockWoodPressurePlate("bop_sacredoak", GameRegistry.findBlock("BiomesOPlenty", "planks"), 0)),
+	BOP_CHERRY_PRESSURE_PLATE(ConfigBlocksItems.enableNewWoodRedstone && ModsList.BIOMES_O_PLENTY.isLoaded(), new BlockWoodPressurePlate("bop_cherry", GameRegistry.findBlock("BiomesOPlenty", "planks"), 1)),
+	BOP_DARK_PRESSURE_PLATE(ConfigBlocksItems.enableNewWoodRedstone && ModsList.BIOMES_O_PLENTY.isLoaded(), new BlockWoodPressurePlate("bop_dark", GameRegistry.findBlock("BiomesOPlenty", "planks"), 2)),
+	BOP_FIR_PRESSURE_PLATE(ConfigBlocksItems.enableNewWoodRedstone && ModsList.BIOMES_O_PLENTY.isLoaded(), new BlockWoodPressurePlate("bop_fir", GameRegistry.findBlock("BiomesOPlenty", "planks"), 3)),
+	BOP_ETHEREAL_PRESSURE_PLATE(ConfigBlocksItems.enableNewWoodRedstone && ModsList.BIOMES_O_PLENTY.isLoaded(), new BlockWoodPressurePlate("bop_ethereal", GameRegistry.findBlock("BiomesOPlenty", "planks"), 4)),
+	BOP_MAGIC_PRESSURE_PLATE(ConfigBlocksItems.enableNewWoodRedstone && ModsList.BIOMES_O_PLENTY.isLoaded(), new BlockWoodPressurePlate("bop_magic", GameRegistry.findBlock("BiomesOPlenty", "planks"), 5)),
+	BOP_MANGROVE_PRESSURE_PLATE(ConfigBlocksItems.enableNewWoodRedstone && ModsList.BIOMES_O_PLENTY.isLoaded(), new BlockWoodPressurePlate("bop_mangrove", GameRegistry.findBlock("BiomesOPlenty", "planks"), 6)),
+	BOP_PALM_PRESSURE_PLATE(ConfigBlocksItems.enableNewWoodRedstone && ModsList.BIOMES_O_PLENTY.isLoaded(), new BlockWoodPressurePlate("bop_palm", GameRegistry.findBlock("BiomesOPlenty", "planks"), 7)),
+	BOP_REDWOOD_PRESSURE_PLATE(ConfigBlocksItems.enableNewWoodRedstone && ModsList.BIOMES_O_PLENTY.isLoaded(), new BlockWoodPressurePlate("bop_redwood", GameRegistry.findBlock("BiomesOPlenty", "planks"), 8)),
+	BOP_WILLOW_PRESSURE_PLATE(ConfigBlocksItems.enableNewWoodRedstone && ModsList.BIOMES_O_PLENTY.isLoaded(), new BlockWoodPressurePlate("bop_willow", GameRegistry.findBlock("BiomesOPlenty", "planks"), 9)),
+	BOP_BAMBOO_PRESSURE_PLATE(ConfigBlocksItems.enableNewWoodRedstone && ModsList.BIOMES_O_PLENTY.isLoaded(), new BlockWoodPressurePlate("bop_bamboo", GameRegistry.findBlock("BiomesOPlenty", "planks"), 10)),
+	BOP_PINE_PRESSURE_PLATE(ConfigBlocksItems.enableNewWoodRedstone && ModsList.BIOMES_O_PLENTY.isLoaded(), new BlockWoodPressurePlate("bop_pine", GameRegistry.findBlock("BiomesOPlenty", "planks"), 11)),
+	BOP_HELLBARK_PRESSURE_PLATE(ConfigBlocksItems.enableNewWoodRedstone && ModsList.BIOMES_O_PLENTY.isLoaded(), new BlockWoodPressurePlate("bop_hellbark", GameRegistry.findBlock("BiomesOPlenty", "planks"), 12)),
+	BOP_JACARANDA_PRESSURE_PLATE(ConfigBlocksItems.enableNewWoodRedstone && ModsList.BIOMES_O_PLENTY.isLoaded(), new BlockWoodPressurePlate("bop_jacaranda", GameRegistry.findBlock("BiomesOPlenty", "planks"), 13)),
+	BOP_MAHOGANY_PRESSURE_PLATE(ConfigBlocksItems.enableNewWoodRedstone && ModsList.BIOMES_O_PLENTY.isLoaded(), new BlockWoodPressurePlate("bop_mahogany", GameRegistry.findBlock("BiomesOPlenty", "planks"), 14)),
 
 	//WITCHERY PRESSURE PLATE
-	WITCHERY_ROWAN_PRESSURE_PLATE(ConfigBlocksItems.enableVanillaWoodRedstone && ModsList.WITCHERY.isLoaded(), new BlockWoodPressurePlate("witchery_rowan", GameRegistry.findBlock("witchery", "witchwood"), 0, true)),
-	WITCHERY_ALDER_PRESSURE_PLATE(ConfigBlocksItems.enableVanillaWoodRedstone && ModsList.WITCHERY.isLoaded(), new BlockWoodPressurePlate("witchery_alder", GameRegistry.findBlock("witchery", "witchwood"), 1, true)),
-	WITCHERY_HAWTHORN_PRESSURE_PLATE(ConfigBlocksItems.enableVanillaWoodRedstone && ModsList.WITCHERY.isLoaded(), new BlockWoodPressurePlate("witchery_hawthorn", GameRegistry.findBlock("witchery", "witchwood"), 2, true)),
+	WITCHERY_ROWAN_PRESSURE_PLATE(ConfigBlocksItems.enableVanillaWoodRedstone && ModsList.WITCHERY.isLoaded(), new BlockWoodPressurePlate("witchery_rowan", GameRegistry.findBlock("witchery", "witchwood"), 0)),
+	WITCHERY_ALDER_PRESSURE_PLATE(ConfigBlocksItems.enableVanillaWoodRedstone && ModsList.WITCHERY.isLoaded(), new BlockWoodPressurePlate("witchery_alder", GameRegistry.findBlock("witchery", "witchwood"), 1)),
+	WITCHERY_HAWTHORN_PRESSURE_PLATE(ConfigBlocksItems.enableVanillaWoodRedstone && ModsList.WITCHERY.isLoaded(), new BlockWoodPressurePlate("witchery_hawthorn", GameRegistry.findBlock("witchery", "witchwood"), 2)),
 
 	//legacy fence gates
 	FENCE_GATE_SPRUCE(ConfigBlocksItems.enableVanillaGates, new BlockWoodFenceGate("spruce", Blocks.planks, 1, true)),
@@ -932,7 +937,7 @@ public enum ModBlocks {
 	WARPED_FENCE_GATE(ConfigExperiments.enableWarpedBlocks && ConfigBlocksItems.enableNewGates, new BlockWoodFenceGate("warped", WOOD_PLANKS.get(), 1, false)),
 	MANGROVE_FENCE_GATE(ConfigExperiments.enableMangroveBlocks && ConfigBlocksItems.enableNewGates, new BlockWoodFenceGate("mangrove", WOOD_PLANKS.get(), 2, true)),
 	CHERRY_FENCE_GATE(ConfigBlocksItems.enableCherryBlocks && ConfigBlocksItems.enableNewGates, new BlockWoodFenceGate("cherry", WOOD_PLANKS.get(), 3, true)),
-	BAMBOO_FENCE_GATE(ConfigBlocksItems.enableBambooBlocks && ConfigBlocksItems.enableNewGates, new BlockWoodFenceGate("bamboo", WOOD_PLANKS.get(), 4, true)),
+	BAMBOO_FENCE_GATE(ConfigBlocksItems.enableBambooBlocks && ConfigBlocksItems.enableNewGates, new BlockBambooFenceGate(WOOD_PLANKS.get(), 4)),
 	PALE_OAK_FENCE_GATE(ConfigBlocksItems.enablePaleOakBlocks && ConfigBlocksItems.enableNewGates, new BlockWoodFenceGate("pale_oak", WOOD_PLANKS.get(), 5, true)),
 	POPLAR_FENCE_GATE(ConfigBlocksItems.enablePoplarBlocks && ConfigBlocksItems.enableNewGates, new BlockWoodFenceGate("poplar", WOOD_PLANKS.get(), 6, true)),
 
@@ -1174,18 +1179,18 @@ public enum ModBlocks {
 	WILDFLOWERS(ConfigBlocksItems.enableWildflowers, new BlockPinkPetals("wildflowers"), ItemBlock.class), //Should not be potable
 	GOLDEN_DANDELION(ConfigBlocksItems.enableGoldenDandelion, new BaseFlower().setNames("golden_dandelion")),
 	CLOSED_EYEBLOSSOM(ConfigBlocksItems.enableEyeblossoms, new BlockEyeblossom(false)),
-	OPEN_EYEBLOSSOM(ConfigBlocksItems.enableEyeblossoms, new BlockEyeblossom(true)),
+	OPEN_EYEBLOSSOM(ConfigBlocksItems.enableEyeblossoms, new BlockEyeblossom(true), ItemBlockEyeblossom.class),
 	TORCHFLOWER(ConfigBlocksItems.enableTorchflower, new BaseFlower().setNames("torchflower")),
 	TORCHFLOWER_CROP(ConfigBlocksItems.enableTorchflower, new BlockTorchflowerCrop(), null),
 	PITCHER_PLANT(ConfigBlocksItems.enablePitcherPlant, new BlockPitcherPlant()),
 	PITCHER_CROP(ConfigBlocksItems.enablePitcherPlant, new BlockPitcherCrop(), null),
-	RED_SHRUB(ConfigBlocksItems.enableRedShrub, new BlockSmallPlant("red_shrub", ModSounds.soundRedShrub, true, 12, 13)),
+	RED_SHRUB(ConfigBlocksItems.enableRedShrub, new BlockSmallPlant("red_shrub", ModSounds.soundRedShrub, true, 16, 13)),
 	SHELF_MUSHROOM(ConfigBlocksItems.enableShelfMushroom, new BlockShelfMushroom()),
 	SMALL_DRIPLEAF(ConfigBlocksItems.enableDripleaf, new BlockSmallDripleaf()),
 	BIG_DRIPLEAF(ConfigBlocksItems.enableDripleaf, new BlockBigDripleaf()),
 	BIG_DRIPLEAF_STEM(ConfigBlocksItems.enableDripleaf, new BlockBigDripleafStem(), null),
 	SPORE_BLOSSOM(ConfigBlocksItems.enableSporeBlossom, new BlockSporeBlossom()),
-	HANGING_ROOTS(ConfigBlocksItems.enableHangingRoots, new BlockHangingPlant("hanging_roots", ModSounds.soundHangingRoots, true, 12, 10).setNeedsShears()),
+	HANGING_ROOTS(ConfigBlocksItems.enableHangingRoots, new BlockHangingPlant("hanging_roots", ModSounds.soundHangingRoots, true, 12, 10).setNeedsShearsOnly().setOffset(PlantOffset.HORIZONTAL)),
 	PALE_HANGING_MOSS(ConfigBlocksItems.enablePaleMoss, new BlockPaleHangingMoss()),
 	PALE_MOSS_CARPET(ConfigBlocksItems.enablePaleMoss, new BlockPaleMossCarpet()),
 	RESIN_CLUMP(ConfigBlocksItems.enableResin, new BlockResinClump(), ItemBlockGlowLichen.class),

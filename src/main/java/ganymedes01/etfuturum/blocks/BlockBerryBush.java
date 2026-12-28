@@ -4,7 +4,14 @@ import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import ganymedes01.etfuturum.ModItems;
 import ganymedes01.etfuturum.client.sound.ModSounds;
+import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
+import ganymedes01.etfuturum.core.utils.LootBonus;
+import ganymedes01.etfuturum.core.utils.PlantRules;
 import ganymedes01.etfuturum.core.utils.Utils;
+import ganymedes01.etfuturum.ducks.IMovedEntity;
+import ganymedes01.etfuturum.ducks.IStuckEntity;
+import ganymedes01.etfuturum.entities.EntityBee;
+import ganymedes01.etfuturum.entities.EntityFox;
 import ganymedes01.etfuturum.lib.Reference;
 import net.minecraft.block.BlockBush;
 import net.minecraft.block.IGrowable;
@@ -27,6 +34,10 @@ import java.util.ArrayList;
 import java.util.Random;
 
 public class BlockBerryBush extends BlockBush implements IGrowable {
+
+	private static final double MIN_MOVEMENT = 0.003D;
+	private static final double HORIZONTAL_SPEED = 0.8D;
+	private static final double VERTICAL_SPEED = 0.75D;
 
 	private IIcon[] icons;
 
@@ -51,26 +62,31 @@ public class BlockBerryBush extends BlockBush implements IGrowable {
 		if (world.getBlockMetadata(x, y, z) >= 3)
 			return;
 		int i = world.getBlockMetadata(x, y, z);
-		if (i < 3 && world.rand.nextInt(5) == 0 && world.getBlockLightValue(x, y, z) >= 9) {
+		if (i < 3 && world.rand.nextInt(5) == 0 && PlantRules.hasLightToGrow(world, x, y + 1, z)) {
 			world.setBlockMetadataWithNotify(x, y, z, i + 1, 2);
 		}
 	}
 
 	@Override
 	public void onEntityCollidedWithBlock(World world, int x, int y, int z, Entity entity) {
-		if (entity instanceof EntityLivingBase) {
-			entity.motionX *= 0.3405D;
-			entity.motionY *= 0.3405D;
-			entity.motionZ *= 0.3405D;
+		if (entity instanceof EntityLivingBase && !(entity instanceof EntityFox) && !(entity instanceof EntityBee)) {
+			if (ConfigFunctions.enableModernEntityPhysics) {
+				((IStuckEntity) entity).etfuturum$slowDown(HORIZONTAL_SPEED, VERTICAL_SPEED);
+			} else {
+				entity.motionX *= 0.3405D;
+				entity.motionY *= 0.3405D;
+				entity.motionZ *= 0.3405D;
+			}
 			entity.fallDistance = 0;
-			if (!world.isRemote && world.getBlockMetadata(x, y, z) > 0 && (entity.lastTickPosX != entity.posX || entity.lastTickPosZ != entity.posZ)) {
-				double d0 = Math.abs(entity.posX - entity.lastTickPosX);
-				double d1 = Math.abs(entity.posZ - entity.lastTickPosZ);
-				if (d0 >= 0.003F || d1 >= 0.003F) {
-					entity.attackEntityFrom(SWEET_BERRY_BUSH, 1.0F);
-				}
+			if (!world.isRemote && world.getBlockMetadata(x, y, z) > 0 && getMovement(entity) >= MIN_MOVEMENT) {
+				entity.attackEntityFrom(SWEET_BERRY_BUSH, 1.0F);
 			}
 		}
+	}
+
+	private static double getMovement(Entity entity) {
+		double movement = Math.max(Math.abs(entity.posX - entity.prevPosX), Math.abs(entity.posZ - entity.prevPosZ));
+		return movement == 0 && entity instanceof IMovedEntity ? ((IMovedEntity) entity).etfuturum$getLastMovement() : movement;
 	}
 
 	@Override
@@ -110,7 +126,7 @@ public class BlockBerryBush extends BlockBush implements IGrowable {
 			//We check for if the plant is in the first berried stage (meta 2, the plant has berries on meta 2 and 3) and if we're holding bone meal.
 			//This is so we grow the berries to the final meta, 3 instead of picking them if the meta is 2.
 			if (!world.isRemote && !world.restoringBlockSnapshots) {
-				ItemStack stack = new ItemStack(ModItems.SWEET_BERRIES.get(), 1 + world.rand.nextInt(i));
+				ItemStack stack = new ItemStack(ModItems.SWEET_BERRIES.get(), i - 1 + world.rand.nextInt(2));
 				float f = 0.7F;
 				double d0 = world.rand.nextFloat() * f + (1.0F - f) * 0.5D;
 				double d1 = world.rand.nextFloat() * f + (1.0F - f) * 0.5D;
@@ -130,7 +146,7 @@ public class BlockBerryBush extends BlockBush implements IGrowable {
 	public ArrayList<ItemStack> getDrops(World world, int x, int y, int z, int metadata, int fortune) {
 		ArrayList<ItemStack> ret = new ArrayList<ItemStack>();
 
-		int count = metadata - world.rand.nextInt(2);
+		int count = LootBonus.uniform(world.rand, metadata - world.rand.nextInt(2), fortune, 1);
 		for (int i = 0; i < count && metadata > 1; i++) {
 			Item item = getItemDropped(metadata, world.rand, fortune);
 			if (item != null) {

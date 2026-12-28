@@ -2,7 +2,9 @@ package ganymedes01.etfuturum.blocks;
 
 import ganymedes01.etfuturum.client.model.quad.FurnitureModels;
 import ganymedes01.etfuturum.client.model.quad.QuadModel;
+import ganymedes01.etfuturum.client.sound.ModSounds;
 import ganymedes01.etfuturum.core.utils.HorizontalFacing;
+import ganymedes01.etfuturum.entities.ProjectileHits;
 import ganymedes01.etfuturum.entities.villager.routine.VillagerMind;
 import ganymedes01.etfuturum.lib.Reference;
 import ganymedes01.etfuturum.tileentities.TileEntityBell;
@@ -12,11 +14,11 @@ import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
-import net.minecraft.entity.IProjectile;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.AxisAlignedBB;
+import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.world.Explosion;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
@@ -25,7 +27,7 @@ import net.minecraftforge.common.util.ForgeDirection;
 /**
  * The metadata is the direction, plus 4 times how it is attached. On a wall it is the direction of the wall.
  */
-public class BlockBell extends BlockQuadModel {
+public class BlockBell extends BlockQuadModel implements IProjectileTarget {
 
 	private static final int FLOOR = 0;
 	private static final int CEILING = 1;
@@ -45,7 +47,7 @@ public class BlockBell extends BlockQuadModel {
 		super(Material.iron, "bell", "planks_big_oak", "stone", "bell_body");
 		setHardness(5.0F);
 		setHarvestLevel("pickaxe", 0);
-		setBlockSound(Block.soundTypeAnvil);
+		setBlockSound(ModSounds.soundAnvil);
 		setBlockTextureName("bell");
 	}
 
@@ -166,8 +168,16 @@ public class BlockBell extends BlockQuadModel {
 	}
 
 	@Override
+	public void onProjectileHit(World world, int x, int y, int z, Entity projectile, MovingObjectPosition hit) {
+		ForgeDirection side = ForgeDirection.getOrientation(hit.sideHit);
+		if (hit.hitVec.yCoord - y <= MAX_HIT_HEIGHT && isProperSide(world.getBlockMetadata(x, y, z), side)) {
+			ring(world, x, y, z, projectile, side);
+		}
+	}
+
+	@Override
 	public void onEntityCollidedWithBlock(World world, int x, int y, int z, Entity entity) {
-		if (world.isRemote || !(entity instanceof IProjectile) || !(world.getTileEntity(x, y, z) instanceof TileEntityBell bell) || bell.wasHitBy(entity)) {
+		if (world.isRemote || !ProjectileHits.isUnhandledProjectile(entity) || !(world.getTileEntity(x, y, z) instanceof TileEntityBell bell) || bell.wasHitBy(entity)) {
 			return;
 		}
 		AxisAlignedBB reach = entity.boundingBox.addCoord(entity.motionX, entity.motionY, entity.motionZ).expand(0.1D, 0.1D, 0.1D);

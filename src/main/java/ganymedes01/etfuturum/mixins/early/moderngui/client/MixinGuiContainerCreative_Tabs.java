@@ -5,7 +5,9 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import ganymedes01.etfuturum.client.gui.creative.CreativeTabItems;
 import ganymedes01.etfuturum.client.gui.creative.CreativeTabLayout;
+import ganymedes01.etfuturum.client.gui.creative.ExtraCreativeTab;
 import ganymedes01.etfuturum.client.gui.creative.ModernCreativeTab;
+import ganymedes01.etfuturum.client.gui.creative.OperatorTab;
 import ganymedes01.etfuturum.client.gui.creative.SavedHotbarTab;
 import ganymedes01.etfuturum.client.gui.creative.SavedHotbars;
 import ganymedes01.etfuturum.client.gui.modern.GuiSprites;
@@ -73,6 +75,11 @@ public abstract class MixinGuiContainerCreative_Tabs extends InventoryEffectRend
 		return tab != null && tab == SavedHotbarTab.get();
 	}
 
+	@Unique
+	private static boolean etfuturum$isOnOtherPage(CreativeTabs tab) {
+		return tab instanceof ExtraCreativeTab && tabPage != 0;
+	}
+
 	@WrapOperation(method = "setCurrentCreativeTab", at = @At(value = "INVOKE", target = "Lnet/minecraft/creativetab/CreativeTabs;displayAllReleventItems(Ljava/util/List;)V"))
 	private void addModernItems(CreativeTabs tab, List<ItemStack> list, Operation<Void> original) {
 		ModernCreativeTab modernTab = ModernGuis.areActive() ? ModernCreativeTab.get(tab) : null;
@@ -86,6 +93,17 @@ public abstract class MixinGuiContainerCreative_Tabs extends InventoryEffectRend
 	}
 
 	/**
+	 * The search finds what is in the tab of the operators.
+	 */
+	@WrapOperation(method = "updateCreativeSearch", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/inventory/GuiContainerCreative;updateFilteredItems(Lnet/minecraft/client/gui/inventory/GuiContainerCreative$ContainerCreative;)V", remap = false, ordinal = 1))
+	private void searchOperatorItems(GuiContainerCreative screen, GuiContainerCreative.ContainerCreative container, Operation<Void> original) {
+		if (OperatorTab.get() != null && ModernGuis.areActive()) {
+			container.itemList.addAll(etfuturum$getItems().get(ModernCreativeTab.OPERATOR));
+		}
+		original.call(screen, container);
+	}
+
+	/**
 	 * MCP name: {@code drawTab}
 	 */
 	@Inject(method = "func_147051_a", at = @At("HEAD"), cancellable = true)
@@ -94,7 +112,7 @@ public abstract class MixinGuiContainerCreative_Tabs extends InventoryEffectRend
 			return;
 		}
 		ci.cancel();
-		if (etfuturum$isHotbarTab(tab) && tabPage != 0) {
+		if (etfuturum$isOnOtherPage(tab)) {
 			return;
 		}
 		GL11.glDisable(GL11.GL_LIGHTING);
@@ -128,7 +146,7 @@ public abstract class MixinGuiContainerCreative_Tabs extends InventoryEffectRend
 	@Inject(method = "renderCreativeInventoryHoveringText", at = @At("HEAD"), cancellable = true)
 	private void drawModernLabel(CreativeTabs tab, int mouseX, int mouseY, CallbackInfoReturnable<Boolean> cir) {
 		if (ModernGuis.areActive()) {
-			boolean isHovered = !(etfuturum$isHotbarTab(tab) && tabPage != 0) && CreativeTabLayout.isHovered(tab, xSize, ySize, mouseX - guiLeft, mouseY - guiTop);
+			boolean isHovered = !etfuturum$isOnOtherPage(tab) && CreativeTabLayout.isHovered(tab, xSize, ySize, mouseX - guiLeft, mouseY - guiTop);
 			if (isHovered) {
 				drawCreativeTabHoveringText(I18n.format(CreativeTabLayout.getLabel(tab)), mouseX, mouseY);
 			}
@@ -140,10 +158,14 @@ public abstract class MixinGuiContainerCreative_Tabs extends InventoryEffectRend
 	 * The game only draws the tabs that belong to the page by their number.
 	 */
 	@Inject(method = "drawGuiContainerBackgroundLayer", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/RenderHelper;enableGUIStandardItemLighting()V", shift = At.Shift.AFTER))
-	private void drawHotbarTab(float partialTicks, int mouseX, int mouseY, CallbackInfo ci) {
-		SavedHotbarTab tab = SavedHotbarTab.get();
-		if (tab != null && ModernGuis.areActive() && tabPage == 0 && tab.getTabIndex() != selectedTabIndex) {
-			func_147051_a(tab);
+	private void drawExtraTabs(float partialTicks, int mouseX, int mouseY, CallbackInfo ci) {
+		if (!ModernGuis.areActive() || tabPage != 0) {
+			return;
+		}
+		for (ExtraCreativeTab tab : ExtraCreativeTab.getAll()) {
+			if (tab.getTabIndex() != selectedTabIndex) {
+				func_147051_a(tab);
+			}
 		}
 	}
 
@@ -154,22 +176,27 @@ public abstract class MixinGuiContainerCreative_Tabs extends InventoryEffectRend
 	protected abstract boolean renderCreativeInventoryHoveringText(CreativeTabs tab, int mouseX, int mouseY);
 
 	@Inject(method = "drawScreen", at = @At("RETURN"))
-	private void drawHotbarLabel(int mouseX, int mouseY, float partialTicks, CallbackInfo ci) {
-		if (SavedHotbarTab.get() != null && ModernGuis.areActive() && renderCreativeInventoryHoveringText(SavedHotbarTab.get(), mouseX, mouseY)) {
-			GL11.glColor4f(1, 1, 1, 1);
-			GL11.glDisable(GL11.GL_LIGHTING);
+	private void drawExtraLabels(int mouseX, int mouseY, float partialTicks, CallbackInfo ci) {
+		if (!ModernGuis.areActive()) {
+			return;
+		}
+		for (ExtraCreativeTab tab : ExtraCreativeTab.getAll()) {
+			if (renderCreativeInventoryHoveringText(tab, mouseX, mouseY)) {
+				GL11.glColor4f(1, 1, 1, 1);
+				GL11.glDisable(GL11.GL_LIGHTING);
+			}
 		}
 	}
 
 	/**
-	 * The new tab doesn't need a page of its own.
+	 * The new tabs don't need a page of their own.
 	 */
 	@Inject(method = "initGui", at = @At("RETURN"))
 	private void countPages(CallbackInfo ci) {
 		if (maxPages == 0) {
 			return;
 		}
-		maxPages = SavedHotbarTab.getMaxPages(maxPages);
+		maxPages = ExtraCreativeTab.getMaxPages(maxPages);
 		tabPage = Math.min(tabPage, maxPages);
 		if (maxPages == 0) {
 			buttonList.removeIf(button -> button.id == PREVIOUS_PAGE || button.id == NEXT_PAGE);

@@ -12,10 +12,13 @@ import net.minecraft.block.IGrowable;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
+import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Random;
 
 /**
@@ -31,7 +34,7 @@ public class BlockSeaPickle extends BlockQuadModel implements IGrowable {
 	private static final float[][][] BOXES = {{{6, 0, 6, 10, 6, 10}}, {{3, 0, 3, 13, 6, 13}}, {{2, 0, 2, 14, 6, 14}}, {{2, 0, 2, 14, 7, 14}}};
 
 	public BlockSeaPickle() {
-		super(Material.coral, "sea_pickle", "sea_pickle");
+		super(MaterialNotSolid.CORAL, "sea_pickle", "sea_pickle");
 		setHardness(0);
 		setTickRandomly(true);
 		setBlockSound(ModSounds.soundSlime);
@@ -44,7 +47,14 @@ public class BlockSeaPickle extends BlockQuadModel implements IGrowable {
 
 	@Override
 	public boolean canBlockStay(World world, int x, int y, int z) {
-		return world.isSideSolid(x, y - 1, z, ForgeDirection.UP) || world.getBlock(x, y - 1, z).canPlaceTorchOnTop(world, x, y - 1, z);
+		Block ground = world.getBlock(x, y - 1, z);
+		if (ground.isSideSolid(world, x, y - 1, z, ForgeDirection.UP) || ground.canPlaceTorchOnTop(world, x, y - 1, z)) {
+			return true;
+		}
+		//Any part of the block that reaches the top is enough
+		List<AxisAlignedBB> boxes = new ArrayList<>();
+		ground.addCollisionBoxesToList(world, x, y - 1, z, AxisAlignedBB.getBoundingBox(x, y - 0.001D, z, x + 1, y, z + 1), boxes, null);
+		return !boxes.isEmpty();
 	}
 
 	private void updateGlow(World world, int x, int y, int z) {

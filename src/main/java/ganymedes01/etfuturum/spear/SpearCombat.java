@@ -4,8 +4,11 @@ import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 import ganymedes01.etfuturum.EtFuturum;
+import ganymedes01.etfuturum.advancement.OverworldAdvancement;
+import ganymedes01.etfuturum.combat.ExtraKnockback;
 import ganymedes01.etfuturum.elytra.IElytraPlayer;
 import ganymedes01.etfuturum.entities.EntityDrowned;
+import ganymedes01.etfuturum.entities.EntityReach;
 import ganymedes01.etfuturum.entities.ai.EntityAISpearAttack;
 import ganymedes01.etfuturum.items.ItemSpear;
 import ganymedes01.etfuturum.lib.Reference;
@@ -57,6 +60,7 @@ public final class SpearCombat {
 	private static final int LUNGE_FOOD = 7;
 	private static final int LUNGE_SOUNDS = 3;
 	private static final int TICKS_PER_SECOND = 20;
+	private static final int KEBAB_MOBS = 5;
 
 	private SpearCombat() {
 	}
@@ -195,6 +199,9 @@ public final class SpearCombat {
 			}
 		}
 		if (hit) {
+			if (attacker instanceof EntityPlayer player && state.countStabbedMobs() >= KEBAB_MOBS) {
+				OverworldAdvancement.SPEAR_MANY_MOBS.award(player);
+			}
 			((WorldServer) attacker.worldObj).getEntityTracker().func_151248_b/*sendToTrackingAndSelf*/(attacker, EtFuturum.networkWrapper.getPacketFrom(new SpearHitMessage(attacker.getEntityId())));
 		}
 		if (attacker instanceof EntityPlayer player) {
@@ -273,7 +280,7 @@ public final class SpearCombat {
 			if (!target.canBeCollidedWith() || !target.isEntityAlive() || getRoot(target) == root || target instanceof EntityPlayer other && !canHurt(attacker, other)) {
 				continue;
 			}
-			float margin = target.getCollisionBorderSize() + HITBOX_MARGIN;
+			float margin = EntityReach.getBorder(target.getCollisionBorderSize()) + HITBOX_MARGIN;
 			AxisAlignedBB box = target.boundingBox.expand(margin, margin, margin);
 			if (box.isVecInside(from) || box.calculateIntercept(from, to) != null) {
 				targets.add(target);
@@ -361,8 +368,7 @@ public final class SpearCombat {
 		}
 		int level = living == null ? 0 : EnchantmentHelper.getKnockbackModifier(attacker, living);
 		if (level > 0) {
-			float yaw = (float) Math.toRadians(attacker.rotationYaw);
-			target.addVelocity(-MathHelper.sin(yaw) * level * KNOCKBACK_PER_LEVEL, 0.1D, MathHelper.cos(yaw) * level * KNOCKBACK_PER_LEVEL);
+			ExtraKnockback.push(attacker, target, level * KNOCKBACK_PER_LEVEL);
 		}
 		target.velocityChanged = true;
 	}

@@ -1,6 +1,7 @@
 package ganymedes01.etfuturum.mixins.early.backlytra;
 
 import ganymedes01.etfuturum.elytra.IElytraPlayer;
+import ganymedes01.etfuturum.potion.EffectMotion;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.util.DamageSource;
@@ -40,7 +41,8 @@ public abstract class MixinEntityLivingBase extends Entity {
 				double d1 = vec3d.lengthVector();
 				float f4 = MathHelper.cos(f);
 				f4 = (float) ((double) f4 * (double) f4 * Math.min(1.0D, d1 / 0.4D));
-				this.motionY += -0.08D + f4 * 0.06D;
+				double gravity = EffectMotion.isFallingSlowly((EntityLivingBase) (Object) this, this.motionY) ? EffectMotion.slowGravity(0.08D) : 0.08D;
+				this.motionY += gravity * (-1.0D + f4 * 0.75D);
 
 				if (this.motionY < 0.0D && d6 > 0.0D) {
 					double d2 = this.motionY * -0.1D * f4;

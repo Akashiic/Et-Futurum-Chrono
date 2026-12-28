@@ -10,8 +10,6 @@ import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.EntityAINearestAttackableTarget;
-import net.minecraft.entity.ai.attributes.AttributeModifier;
-import net.minecraft.entity.ai.attributes.IAttributeInstance;
 import net.minecraft.entity.monster.EntityIronGolem;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Items;
@@ -28,8 +26,6 @@ public class EntityVindicator extends EntityIllager {
 	private static final String JOHNNY = "Johnny";
 	/** How seldom it breaks a door instead of opening it. */
 	private static final int DOOR_CHANCE = 3;
-	/** Iron axes have more attack damage in newer versions. */
-	private static final AttributeModifier AXE_DAMAGE = new AttributeModifier("Vindicator axe damage", 3, 0).setSaved(false);
 
 	private boolean isJohnny;
 
@@ -53,7 +49,7 @@ public class EntityVindicator extends EntityIllager {
 			}
 		});
 		tasks.addTask(4, new EntityAIHoldGround(this, 10));
-		tasks.addTask(5, new EntityAIMeleeAttack(this, 1) {
+		tasks.addTask(5, new EntityAIMeleeAttack(this, 1, false) {
 			@Override
 			public void startExecuting() {
 				super.startExecuting();
@@ -130,16 +126,7 @@ public class EntityVindicator extends EntityIllager {
 	@Override
 	public boolean attackEntityAsMob(Entity target) {
 		swingItem();
-		if (getHeldItem() == null || getHeldItem().getItem() != Items.iron_axe) {
-			return super.attackEntityAsMob(target);
-		}
-		IAttributeInstance damage = getEntityAttribute(SharedMonsterAttributes.attackDamage);
-		damage.applyModifier(AXE_DAMAGE);
-		try {
-			return super.attackEntityAsMob(target);
-		} finally {
-			damage.removeModifier(AXE_DAMAGE);
-		}
+		return PiglinItems.hitWithWeapon(this, () -> super.attackEntityAsMob(target));
 	}
 
 	@Override

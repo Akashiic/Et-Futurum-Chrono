@@ -1,6 +1,7 @@
 package ganymedes01.etfuturum.blocks.itemblocks;
 
 import ganymedes01.etfuturum.blocks.BlockHangingSign;
+import ganymedes01.etfuturum.compat.CompatBelowCore;
 import ganymedes01.etfuturum.tileentities.TileEntityHangingSign;
 import ganymedes01.etfuturum.vibration.VibrationEvent;
 import ganymedes01.etfuturum.vibration.VibrationManager;
@@ -15,6 +16,7 @@ public class ItemBlockHangingSign extends ItemBlock {
 
 	public ItemBlockHangingSign(Block block) {
 		super(block);
+		setMaxStackSize(16);
 	}
 
 	@Override
@@ -28,7 +30,7 @@ public class ItemBlockHangingSign extends ItemBlock {
 				return false;
 			}
 		}
-		if (y < 0 || y >= world.getHeight() || !player.canPlayerEdit(x, y, z, side, stack)) {
+		if (y < CompatBelowCore.getMinY(world) || y >= world.getHeight() || !player.canPlayerEdit(x, y, z, side, stack)) {
 			return false;
 		}
 		BlockHangingSign block = (BlockHangingSign) field_150939_a;

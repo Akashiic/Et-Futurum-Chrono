@@ -26,8 +26,8 @@ public class MixinItemRenderer {
 	 * After the light has been set up and the arm follows the camera.
 	 */
 	@Inject(method = "renderItemInFirstPerson", at = @At(value = "INVOKE", target = "Lorg/lwjgl/opengl/GL11;glRotatef(FFFF)V", ordinal = 3, shift = At.Shift.AFTER, remap = false))
-	private void mirrorOffhand(float partialTicks, CallbackInfo ci) {
-		if (OffhandRenderer.isOffhand(etfuturum$self())) {
+	private void mirrorLeftHand(float partialTicks, CallbackInfo ci) {
+		if (OffhandRenderer.isLeftHand(etfuturum$self())) {
 			HandMirror.mirror();
 		}
 	}

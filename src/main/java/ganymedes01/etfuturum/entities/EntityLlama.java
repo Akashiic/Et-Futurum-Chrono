@@ -70,6 +70,8 @@ public class EntityLlama extends EntityAnimal implements IRangedAttackMob {
 	private static final float STRONGER_CHILD_CHANCE = 0.03F;
 	private static final int REGENERATION_CHANCE = 900;
 	private static final int SOUND_INTERVAL = 400;
+	private static final float SAFE_FALL = 6;
+	private static final float FALL_DAMAGE = 0.5F;
 	private static final double LEASH_SPEED = 2;
 
 	private static final double MIN_HEALTH = 15;
@@ -196,6 +198,30 @@ public class EntityLlama extends EntityAnimal implements IRangedAttackMob {
 		return stack != null && stack.getItem() == Item.getItemFromBlock(Blocks.carpet);
 	}
 
+	/**
+	 * @return If it is a chest or a carpet and there is place for it
+	 */
+	public boolean canWear(ItemStack stack) {
+		if (!isTamed()) {
+			return false;
+		}
+		return isCarpet(stack) ? !isChild() && getCarpetColor() == NO_CARPET : !hasChest() && stack.getItem() == Item.getItemFromBlock(Blocks.chest);
+	}
+
+	/**
+	 * Does not take the item.
+	 */
+	public void putOn(ItemStack stack) {
+		if (isCarpet(stack)) {
+			ItemStack carpet = stack.copy();
+			carpet.stackSize = 1;
+			inventory.setInventorySlotContents(CARPET_SLOT, carpet);
+		} else {
+			setChest(true);
+			playSound(getSound("chest"), 1, (rand.nextFloat() - rand.nextFloat()) * 0.2F + 1);
+		}
+	}
+
 	private static boolean isFood(ItemStack stack) {
 		return stack != null && (stack.getItem() == Items.wheat || stack.getItem() == Item.getItemFromBlock(Blocks.hay_block));
 	}
@@ -308,7 +334,7 @@ public class EntityLlama extends EntityAnimal implements IRangedAttackMob {
 	@Override
 	public boolean interact(EntityPlayer player) {
 		ItemStack held = player.getHeldItem();
-		if (held != null && held.getItem() == Items.spawn_egg) {
+		if (SpawnEggOffspring.isLeftToMob(held)) {
 			return super.interact(player);
 		}
 		if (riddenByEntity != null || !isChild() && isTamed() && player.isSneaking()) {
@@ -333,19 +359,9 @@ public class EntityLlama extends EntityAnimal implements IRangedAttackMob {
 				playSound(getSound("angry"), getSoundVolume(), getSoundPitch());
 				return true;
 			}
-			if (!isChild() && !hasChest() && held.getItem() == Item.getItemFromBlock(Blocks.chest)) {
+			if (canWear(held)) {
 				if (!worldObj.isRemote) {
-					setChest(true);
-					playSound(getSound("chest"), 1, (rand.nextFloat() - rand.nextFloat()) * 0.2F + 1);
-					consume(player, held);
-				}
-				return true;
-			}
-			if (!isChild() && isCarpet(held) && getCarpetColor() == NO_CARPET) {
-				if (!worldObj.isRemote) {
-					ItemStack carpet = held.copy();
-					carpet.stackSize = 1;
-					inventory.setInventorySlotContents(CARPET_SLOT, carpet);
+					putOn(held);
 					consume(player, held);
 				}
 				return true;
@@ -427,7 +443,7 @@ public class EntityLlama extends EntityAnimal implements IRangedAttackMob {
 
 	@Override
 	public double getMountedYOffset() {
-		return 1.27D;
+		return 1.37D;
 	}
 
 	@Override
@@ -472,14 +488,12 @@ public class EntityLlama extends EntityAnimal implements IRangedAttackMob {
 
 	@Override
 	protected void fall(float distance) {
-		int damage = MathHelper.ceiling_float_int(distance * 0.5F - 3);
+		int damage = FallRules.getDamage(this, (distance - SAFE_FALL) * FALL_DAMAGE);
 		if (damage <= 0) {
 			return;
 		}
 		attackEntityFrom(DamageSource.fall, damage);
-		if (riddenByEntity != null) {
-			riddenByEntity.attackEntityFrom(DamageSource.fall, damage);
-		}
+		FallRules.hurtRider(riddenByEntity, distance);
 		Block ground = worldObj.getBlock(MathHelper.floor_double(posX), MathHelper.floor_double(posY - 0.2D), MathHelper.floor_double(posZ));
 		playSound(ground.stepSound.getStepResourcePath(), ground.stepSound.getVolume() * 0.5F, ground.stepSound.getPitch() * 0.75F);
 	}
@@ -667,7 +681,7 @@ public class EntityLlama extends EntityAnimal implements IRangedAttackMob {
 	private class AttackWolfTask extends EntityAICustomNearestAttackableTarget {
 
 		private AttackWolfTask() {
-			super(EntityLlama.this, EntityWolf.class, 16, false, true, wolf -> !((EntityWolf) wolf).isTamed());
+			super(EntityLlama.this, EntityWolf.class, 5, false, true, wolf -> !((EntityWolf) wolf).isTamed());
 		}
 
 		@Override

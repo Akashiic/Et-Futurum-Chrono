@@ -1,6 +1,7 @@
 package ganymedes01.etfuturum.client.renderer.entity;
 
 import ganymedes01.etfuturum.client.model.ModelCat;
+import ganymedes01.etfuturum.client.renderer.TintedTextures;
 import ganymedes01.etfuturum.entities.EntityCat;
 import net.minecraft.client.model.ModelBase;
 import net.minecraft.entity.EntityLiving;
@@ -69,7 +70,7 @@ public class CatRenderer extends AnimatedMobRenderer<EntityCat> {
 		}
 		bindTexture(cat.isChild() ? BABY_COLLAR_TEXTURE : COLLAR_TEXTURE);
 		float[] color = EntitySheep.fleeceColorTable[cat.getCollarColor()];
-		GL11.glColor3f(color[0], color[1], color[2]);
+		TintedTextures.dye(color[0], color[1], color[2]);
 		return 1;
 	}
 

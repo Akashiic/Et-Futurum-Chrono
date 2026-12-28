@@ -3,8 +3,10 @@ package ganymedes01.etfuturum.entities;
 import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.ModItems;
 import ganymedes01.etfuturum.blocks.BlockPowderSnow;
+import ganymedes01.etfuturum.configuration.configs.ConfigEntities;
 import ganymedes01.etfuturum.entities.ai.EntityAIBreakTurtleEgg;
 import ganymedes01.etfuturum.entities.ai.EntityAIMeleeAttack;
+import ganymedes01.etfuturum.entities.ai.EntityAIStroll;
 import ganymedes01.etfuturum.entities.ai.EntityAITargetAround;
 import ganymedes01.etfuturum.lib.Reference;
 import ganymedes01.etfuturum.potion.ModPotions;
@@ -18,7 +20,6 @@ import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.EntityAIBase;
 import net.minecraft.entity.ai.EntityAIHurtByTarget;
 import net.minecraft.entity.ai.EntityAILookIdle;
-import net.minecraft.entity.ai.EntityAIWander;
 import net.minecraft.entity.ai.EntityAIWatchClosest;
 import net.minecraft.entity.monster.EntityIronGolem;
 import net.minecraft.entity.monster.EntityZombie;
@@ -39,6 +40,7 @@ import net.minecraft.world.World;
 public class EntityFrostbite extends EntityZombie implements IRangedAttackMob {
 
 	private static final int CONVERTING = 16;
+	private static final double NO_REINFORCEMENTS = -1;
 	private static final int FREEZING_TIME = 60;
 	private static final int MELEE_INTERVAL = 30;
 	private static final float ICE_BALL_CHANCE = 0.25F;
@@ -54,8 +56,8 @@ public class EntityFrostbite extends EntityZombie implements IRangedAttackMob {
 
 		tasks.taskEntries.clear();
 		tasks.addTask(1, new ThrowTask());
-		tasks.addTask(2, new EntityAIMeleeAttack(this, 1, MELEE_INTERVAL));
-		tasks.addTask(3, new EntityAIWander(this, 1));
+		tasks.addTask(2, new EntityAIMeleeAttack(this, 1, false, MELEE_INTERVAL));
+		tasks.addTask(3, new EntityAIStroll(this, 1));
 		if (ModBlocks.TURTLE_EGG.isEnabled()) {
 			tasks.addTask(4, new EntityAIBreakTurtleEgg(this, 1));
 		}
@@ -64,10 +66,10 @@ public class EntityFrostbite extends EntityZombie implements IRangedAttackMob {
 
 		targetTasks.taskEntries.clear();
 		targetTasks.addTask(1, new EntityAIHurtByTarget(this, true));
-		addTarget(2, EntityPlayer.class, 10, true, null);
-		addTarget(3, EntityVillager.class, 10, false, null);
-		addTarget(3, EntityIronGolem.class, 10, true, null);
-		addTarget(5, EntityTurtle.class, 10, true, target -> ((EntityTurtle) target).isChild() && !target.isInWater());
+		addTarget(2, EntityPlayer.class, 3, true, null);
+		addTarget(3, EntityVillager.class, 3, false, null);
+		addTarget(3, EntityIronGolem.class, 3, true, null);
+		addTarget(5, EntityTurtle.class, 3, true, target -> ((EntityTurtle) target).isChild() && !target.isInWater());
 	}
 
 	private void addTarget(int priority, Class<? extends EntityLivingBase> type, int chance, boolean needsSight, IEntitySelector selector) {
@@ -80,8 +82,10 @@ public class EntityFrostbite extends EntityZombie implements IRangedAttackMob {
 		getEntityAttribute(SharedMonsterAttributes.maxHealth).setBaseValue(24);
 		getEntityAttribute(SharedMonsterAttributes.movementSpeed).setBaseValue(0.21D);
 		getEntityAttribute(SharedMonsterAttributes.followRange).setBaseValue(35);
-		// The ones that EntityZombie calls for help are always normal zombies, so it never does, also with the bonus of leaders
-		getEntityAttribute(field_110186_bp).setBaseValue(-1);
+		if (!ConfigEntities.enableModernZombies) {
+			// The ones that EntityZombie calls for help are always normal zombies then, so it never does, also with the bonus of leaders
+			getEntityAttribute(field_110186_bp).setBaseValue(NO_REINFORCEMENTS);
+		}
 	}
 
 	@Override

@@ -1,6 +1,7 @@
 package ganymedes01.etfuturum.api;
 
 import cpw.mods.fml.common.registry.GameRegistry;
+import ganymedes01.etfuturum.EtFuturum;
 import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.api.mappings.RegistryMapping;
 import ganymedes01.etfuturum.client.sound.ModSounds;
@@ -8,6 +9,7 @@ import ganymedes01.etfuturum.configuration.configs.ConfigBlocksItems;
 import ganymedes01.etfuturum.configuration.configs.ConfigModCompat;
 import ganymedes01.etfuturum.core.utils.Logger;
 import ganymedes01.etfuturum.core.utils.Utils;
+import ganymedes01.etfuturum.lib.Reference;
 import ganymedes01.etfuturum.recipes.ModRecipes;
 import net.minecraft.block.Block;
 import net.minecraft.item.ItemStack;
@@ -192,6 +194,7 @@ public class DeepslateOreRegistry {
 
 	public static void init() {
 		if (ConfigBlocksItems.enableDeepslateOres) { //Copy block settings from deepslate base blocks
+			Map<RegistryMapping<Block>, Boolean> smelted = new HashMap<>();
 			for (Entry<RegistryMapping<Block>, RegistryMapping<Block>> entry : getOreMap().entrySet()) {
 
 				Block oreNorm = entry.getKey().getObject();
@@ -215,11 +218,35 @@ public class DeepslateOreRegistry {
 //					OreDictionary.registerOre(oreName.replace("Vanillastone", "Deepslate"), stackDeep.copy()); // Yes the .copy() is required!
 //				}
 
-				if (FurnaceRecipes.smelting().getSmeltingResult(stackNorm) != null) {
-					GameRegistry.addSmelting(stackDeep, FurnaceRecipes.smelting().getSmeltingResult(stackNorm), FurnaceRecipes.smelting().func_151398_b/*getSmeltingExperience*/(stackNorm));
+				ItemStack result = FurnaceRecipes.smelting().getSmeltingResult(stackNorm);
+				//The same ore of many mods becomes one deepslate ore: it melts like the one of the game or of this mod, if there is one
+				boolean isOurs = isOurs(oreNorm);
+				if (result != null && (isOurs || !smelted.getOrDefault(entry.getValue(), false))) {
+					smelted.put(entry.getValue(), isOurs);
+					float experience = FurnaceRecipes.smelting().func_151398_b/*getSmeltingExperience*/(result);
+					GameRegistry.addSmelting(stackDeep, oreDeep == ModBlocks.MODDED_DEEPSLATE_ORE.get() ? getUsualIngot(result) : result, experience);
 				}
 			}
 		}
+	}
+
+	private static boolean isOurs(Block ore) {
+		String name = Block.blockRegistry.getNameForObject(ore);
+		return name != null && (name.startsWith("minecraft:") || name.startsWith(Reference.MOD_ID + ":"));
+	}
+
+	/**
+	 * The ingot that the raw ores melt into, so that both give the same one when many mods have it.
+	 */
+	private static ItemStack getUsualIngot(ItemStack ingot) {
+		for (String tag : EtFuturum.getOreStrings(ingot)) {
+			if (tag.startsWith("ingot")) {
+				ItemStack usual = Utils.getFirstStackFromTag(tag);
+				usual.stackSize = ingot.stackSize;
+				return usual;
+			}
+		}
+		return ingot;
 	}
 
 }

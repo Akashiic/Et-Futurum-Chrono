@@ -17,7 +17,6 @@ public class NewRenderPlayer extends RenderPlayer {
 
 	private boolean cachedAlex;
 
-	public static final ResourceLocation STEVE_SKIN = new ResourceLocation(Reference.MOD_ID, "textures/steve.png");
 	private static final ModelPlayer STEVE = new ModelPlayer(0.0F, false), ALEX = new ModelPlayer(0.0F, true);
 
 	public NewRenderPlayer() {
@@ -54,6 +53,8 @@ public class NewRenderPlayer extends RenderPlayer {
 	protected ResourceLocation getEntityTexture(AbstractClientPlayer player) {
 		if (!ConfigFunctions.enablePlayerSkinOverlay || player.getLocationSkin() == null)
 			return super.getEntityTexture(player);
+		if (!player.func_152123_o/*hasSkin*/())
+			return ConfigFunctions.enableModernDefaultSkins ? DefaultSkins.getFull(player.getUniqueID()) : DefaultSkins.getFull(false, "steve");
 		return new ResourceLocation(Reference.MOD_ID, player.getLocationSkin().getResourcePath());
 	}
 
@@ -75,6 +76,7 @@ public class NewRenderPlayer extends RenderPlayer {
 	@Override
 	public void renderFirstPersonArm(EntityPlayer player) {
 		setModel(player);
+		ClientSkinOptions.hideLayers(modelBipedMain, player);
 		Minecraft.getMinecraft().getTextureManager().bindTexture(getEntityTexture(player));
 
 		if (HandMirror.isMirrored() && modelBipedMain instanceof ModelPlayer) {

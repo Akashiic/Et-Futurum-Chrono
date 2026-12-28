@@ -2,6 +2,8 @@ package ganymedes01.etfuturum.world.raid;
 
 import cpw.mods.fml.common.eventhandler.Event;
 import ganymedes01.etfuturum.EtFuturum;
+import ganymedes01.etfuturum.advancement.OverworldAdvancement;
+import ganymedes01.etfuturum.ducks.IShotRocket;
 import ganymedes01.etfuturum.entities.EntityRaider;
 import ganymedes01.etfuturum.lib.Reference;
 import ganymedes01.etfuturum.network.RaidBarMessage;
@@ -391,6 +393,9 @@ public class Raid {
 		if (ForgeEventFactory.canEntitySpawn(raider, world, pos.posX, pos.posY, pos.posZ) == Event.Result.DENY) {
 			return false;
 		}
+		if (raider instanceof EntityRaider member) {
+			member.spawnAsMember();
+		}
 		raider.onSpawnWithEgg(null);
 		if (raider instanceof EntityRaider illager && random.nextFloat() < ENCHANTMENT_CHANCES[omenLevel]) {
 			illager.enchantForRaid(wave > NORMAL_WAVES ? 2 : wave > getWaves(EnumDifficulty.EASY) ? 1 : 0);
@@ -425,6 +430,9 @@ public class Raid {
 		status = Status.VICTORY;
 		for (UUID hero : heroes) {
 			EntityPlayer player = world.func_152378_a(hero);
+			if (player != null) {
+				OverworldAdvancement.HERO_OF_THE_VILLAGE.award(player);
+			}
 			if (player != null && !SpectatorMode.isSpectator(player) && ModPotions.heroOfTheVillage != null) {
 				player.addPotionEffect(new PotionEffect(ModPotions.heroOfTheVillage.id, HERO_TIME, Math.max(omenLevel - 1, 0), true));
 			}
@@ -511,7 +519,11 @@ public class Raid {
 				villager.playSound(Reference.MCAssetVer + ":entity.villager.celebrate", 1, villager.isChild() ? 1.5F : 1);
 			}
 			if (random.nextInt(200 / VILLAGER_INTERVAL) == 0) {
-				world.spawnEntityInWorld(new EntityFireworkRocket(world, villager.posX, villager.posY + villager.getEyeHeight(), villager.posZ, createFirework()));
+				EntityFireworkRocket rocket = new EntityFireworkRocket(world, villager.posX, villager.posY + villager.getEyeHeight(), villager.posZ, createFirework());
+				if (rocket instanceof IShotRocket shot) {
+					shot.etfuturum$setShooter(villager);
+				}
+				world.spawnEntityInWorld(rocket);
 			}
 		}
 	}

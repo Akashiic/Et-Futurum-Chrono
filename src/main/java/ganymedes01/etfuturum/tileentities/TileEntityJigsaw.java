@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.tileentities;
 
+import ganymedes01.etfuturum.blocks.BlockJigsaw;
 import ganymedes01.etfuturum.core.utils.helpers.EditorData;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.nbt.NBTTagCompound;
@@ -32,6 +33,7 @@ public class TileEntityJigsaw extends TileEntitySynced implements IEditableTile 
 	public NBTTagCompound getEditorData() {
 		NBTTagCompound data = new NBTTagCompound();
 		writeSettings(data);
+		data.setBoolean("vertical", BlockJigsaw.isVertical(getBlockMetadata()));
 		return data;
 	}
 

@@ -16,7 +16,7 @@ public class BrewingFuelRegistry {
 	private static final ItemStackMap<Integer> FUEL_REGISTRY = new ItemStackMap<>();
 
 	static {
-		FUEL_REGISTRY.put(new ItemStack(Items.blaze_powder), 30);
+		FUEL_REGISTRY.put(new ItemStack(Items.blaze_powder), 20);
 	}
 
 	public static void registerFuel(Object itemObj, int count) {

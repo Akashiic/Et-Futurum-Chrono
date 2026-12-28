@@ -2,8 +2,10 @@ package ganymedes01.etfuturum.blocks.itemblocks;
 
 import ganymedes01.etfuturum.EtFuturum;
 import ganymedes01.etfuturum.blocks.BlockWoodSign;
+import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
 import ganymedes01.etfuturum.configuration.configs.ConfigSounds;
 import ganymedes01.etfuturum.network.WoodSignOpenMessage;
+import ganymedes01.etfuturum.shapes.WallAttachment;
 import ganymedes01.etfuturum.tileentities.TileEntityWoodSign;
 import net.minecraft.block.Block;
 import net.minecraft.entity.player.EntityPlayer;
@@ -20,10 +22,21 @@ public class ItemBlockSign extends ItemBlock {
 		if (!(sign instanceof BlockWoodSign)) {
 			throw new IllegalArgumentException("ItemBlockSign block must be instance of BlockWoodSign!");
 		}
+		setMaxStackSize(16);
 	}
 
 	@Override
 	public boolean onItemUse(ItemStack itemStack, EntityPlayer player, World world, int x, int y, int z, int p_77648_7_, float p_77648_8_, float p_77648_9_, float p_77648_10_) {
+		if (ConfigFunctions.enableModernBlockPlacement) {
+			int[] holder = WallAttachment.getSignHolder(world, x, y, z, p_77648_7_, player);
+			if (holder == null) {
+				return false;
+			}
+			x = holder[0];
+			y = holder[1];
+			z = holder[2];
+			p_77648_7_ = holder[3];
+		}
 
 		if (p_77648_7_ == 0) {
 			return false;

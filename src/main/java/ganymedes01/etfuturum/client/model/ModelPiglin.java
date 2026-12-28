@@ -28,7 +28,6 @@ public class ModelPiglin extends ModelBiped {
 
 	private final boolean isBaby;
 	private final boolean isBabyArmor;
-	private final float armRadius;
 	private final AnimatedPart root = new AnimatedPart(this);
 	private AnimatedPart leftEar;
 	private AnimatedPart rightEar;
@@ -37,7 +36,6 @@ public class ModelPiglin extends ModelBiped {
 	private ModelPiglin(boolean isBaby, boolean isArmor) {
 		this.isBaby = isBaby;
 		isBabyArmor = isBaby && isArmor;
-		armRadius = isBaby ? 4 : 5;
 		textureWidth = 64;
 		textureHeight = isArmor ? 32 : 64;
 	}
@@ -108,13 +106,14 @@ public class ModelPiglin extends ModelBiped {
 		float shoulder = isBaby ? 15 : 0;
 		float hip = isBaby ? 20 : 12;
 		//The boxes of babies are shrunk to the size of their body
+		float shoulderX = isBaby ? 4 : 5;
 		float armX = isBaby ? -2 : -3;
 		float armY = isBaby ? 0 : -2;
 		setParts(root.child("head", 0, shoulder, 0).box(0, 0, -4, -8, -4, 8, 8, 8, grow),
 				root.child("hat", 0, shoulder, 0).box(32, 0, -4, -8, -4, 8, 8, 8, grow + 0.5F),
 				root.child("body", 0, shoulder, 0).box(16, 16, -4, 0, -2, 8, 12, 4, grow),
-				root.child("right_arm", -armRadius, isBaby ? 15 : 2, 0).box(40, 16, armX, armY, -2, 4, 12, 4, grow),
-				root.child("left_arm", armRadius, isBaby ? 15 : 2, 0).mirroredBox(40, 16, -4 - armX, armY, -2, 4, 12, 4, grow),
+				root.child("right_arm", -shoulderX, isBaby ? 15 : 2, 0).box(40, 16, armX, armY, -2, 4, 12, 4, grow),
+				root.child("left_arm", shoulderX, isBaby ? 15 : 2, 0).mirroredBox(40, 16, -4 - armX, armY, -2, 4, 12, 4, grow),
 				root.child("right_leg", isBaby ? -1.5F : -1.9F, hip, 0).box(0, 16, -2, 0, -2, 4, 12, 4, grow),
 				root.child("left_leg", isBaby ? 1.5F : 1.9F, hip, 0).mirroredBox(0, 16, -2, 0, -2, 4, 12, 4, grow));
 	}
@@ -190,6 +189,8 @@ public class ModelPiglin extends ModelBiped {
 			bipedRightLeg.rotateAngleX = bipedLeftLeg.rotateAngleX = -1.4137167F;
 			bipedRightLeg.rotateAngleY = PI / 10;
 			bipedLeftLeg.rotateAngleY = -PI / 10;
+			bipedRightLeg.rotateAngleZ = 0.07853982F;
+			bipedLeftLeg.rotateAngleZ = -0.07853982F;
 		} else {
 			bipedRightLeg.rotateAngleX = swing * 1.4F * limbSwingAmount;
 			bipedLeftLeg.rotateAngleX = -swing * 1.4F * limbSwingAmount;
@@ -253,6 +254,7 @@ public class ModelPiglin extends ModelBiped {
 		}
 		float turn = MathHelper.sin(MathHelper.sqrt_float(progress) * PI * 2) * 0.2F * side;
 		bipedBody.rotateAngleY = turn;
+		float armRadius = isBaby ? 2.5F : 5;
 		bipedRightArm.rotationPointX = -MathHelper.cos(turn) * armRadius;
 		bipedRightArm.rotationPointZ = MathHelper.sin(turn) * armRadius;
 		bipedLeftArm.rotationPointX = -bipedRightArm.rotationPointX;

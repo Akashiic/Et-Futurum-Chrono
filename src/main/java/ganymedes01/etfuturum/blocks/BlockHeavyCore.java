@@ -11,7 +11,7 @@ public class BlockHeavyCore extends BlockQuadModel {
 	private static final float[][] BOXES = {{4, 0, 4, 12, 8, 12}};
 
 	public BlockHeavyCore() {
-		super(Material.iron, "heavy_core", "heavy_core");
+		super(MaterialNotSolid.METAL, "heavy_core", "heavy_core");
 		setHardness(10.0F);
 		setResistance(2000.0F);
 		setHarvestLevel("pickaxe", 0);

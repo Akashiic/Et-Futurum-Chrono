@@ -31,6 +31,11 @@ public class OwnerReference {
 		id = other.id;
 	}
 
+	@Nullable
+	public UUID getId() {
+		return id;
+	}
+
 	public boolean isEmpty() {
 		return id == null;
 	}

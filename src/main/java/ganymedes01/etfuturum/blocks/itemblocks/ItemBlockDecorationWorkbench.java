@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.blocks.itemblocks;
 
+import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
 import net.minecraft.block.Block;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemBlock;
@@ -16,7 +17,9 @@ public class ItemBlockDecorationWorkbench extends ItemBlock {
 
 	@Override
 	public void addInformation(ItemStack stack, EntityPlayer player, List<String> lore, boolean f3h) {
-		lore.add("\u00a7o" + StatCollector.translateToLocal("efr.decoration.only"));
+		if (!ConfigFunctions.enableModernTooltips) {
+			lore.add("\u00a7o" + StatCollector.translateToLocal("efr.decoration.only"));
+		}
 	}
 
 }

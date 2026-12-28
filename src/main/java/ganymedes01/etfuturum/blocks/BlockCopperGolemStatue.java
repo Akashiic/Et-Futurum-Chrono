@@ -12,7 +12,6 @@ import ganymedes01.etfuturum.tileentities.TileEntityCopperGolemStatue;
 import ganymedes01.etfuturum.vibration.VibrationEvent;
 import ganymedes01.etfuturum.vibration.VibrationManager;
 import net.minecraft.block.Block;
-import net.minecraft.block.material.Material;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
@@ -36,7 +35,7 @@ public class BlockCopperGolemStatue extends BlockQuadModel implements IDegradabl
 	private final int stage;
 
 	public BlockCopperGolemStatue(int stage) {
-		super(Material.iron, IDegradableStages.getName(stage, "copper_golem_statue"), IDegradableStages.getTextureName(stage, "copper_golem"));
+		super(MaterialNotSolid.METAL, IDegradableStages.getName(stage, "copper_golem_statue"), IDegradableStages.getTextureName(stage, "copper_golem"));
 		this.stage = stage;
 		setHardness(3.0F);
 		setResistance(10.0F);
@@ -203,5 +202,10 @@ public class BlockCopperGolemStatue extends BlockQuadModel implements IDegradabl
 	@Override
 	public QuadModel getItemModel() {
 		return FurnitureModels.COPPER_GOLEM_STATUE[0][0];
+	}
+
+	@Override
+	public int getMobilityFlag() {
+		return 1; //Pistons break it
 	}
 }

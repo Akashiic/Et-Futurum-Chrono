@@ -105,6 +105,12 @@ public class EtFuturumFXParticle extends EntityFX {
 			f9 = getMaxV();
 		}
 
+		//Explosions leave the light of entities on without the colors of the vertices, everything drawn after them would be gray
+		boolean lighting = GL11.glIsEnabled(GL11.GL_LIGHTING);
+		if (lighting) {
+			GL11.glDisable(GL11.GL_LIGHTING);
+		}
+
 		tessellator.startDrawingQuads();
 		tessellator.setBrightness(getBrightnessForRender(entityBrightness));
 		tessellator.setColorRGBA_F(particleRed, particleGreen, particleBlue, particleAlpha);
@@ -114,6 +120,9 @@ public class EtFuturumFXParticle extends EntityFX {
 		tessellator.addVertexWithUV(ipx + rx * f10 - ryz * f10, ipy - rxz * f10, ipz + rz * f10 - rxy * f10, f6, f9);
 		tessellator.draw();
 
+		if (lighting) {
+			GL11.glEnable(GL11.GL_LIGHTING);
+		}
 		GL11.glPopMatrix();
 
 		OpenGLHelper.disableBlend();
@@ -167,6 +176,17 @@ public class EtFuturumFXParticle extends EntityFX {
 		this.prevParticleAngle = this.particleAngle;
 		entityBrightness = worldObj.getLightBrightness((int) posX, (int) posY, (int) posZ);
 
+		updateFading();
+	}
+
+	/**
+	 * The texture for the age, when all of them are shown once. The last one is only there for a moment, like in newer versions.
+	 */
+	protected int getFrame() {
+		return Math.min(particleAge * (textures - 1) / Math.max(particleMaxAge, 1), textures - 1);
+	}
+
+	protected void updateFading() {
 		if (particleAge > particleMaxAge / 2) {
 			if (fadeAway) {
 				setAlphaF(1.0F - ((float) particleAge - (float) (particleMaxAge / 2)) / (float) particleMaxAge);

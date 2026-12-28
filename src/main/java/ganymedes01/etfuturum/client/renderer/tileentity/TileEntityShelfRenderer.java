@@ -23,7 +23,7 @@ public class TileEntityShelfRenderer extends TileEntitySpecialRenderer {
 			if (stack != null) {
 				GL11.glPushMatrix();
 				GL11.glTranslatef((slot - 1) * ITEM_DISTANCE, 0, -0.25F);
-				ItemDisplayRenderer.render(stack, ITEM_SIZE, ITEM_SIZE);
+				ItemDisplayRenderer.render(stack, ItemDisplayRenderer.ON_SHELF, ITEM_SIZE, ITEM_SIZE, ITEM_SIZE);
 				GL11.glPopMatrix();
 			}
 		}

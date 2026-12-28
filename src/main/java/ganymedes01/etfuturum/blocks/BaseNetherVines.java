@@ -197,6 +197,11 @@ public abstract class BaseNetherVines extends BaseBlock implements IShearable, I
 	}
 
 	@Override
+	protected boolean canSilkHarvest() {
+		return true;
+	}
+
+	@Override
 	public int quantityDropped(int meta, int fortune, Random random) {
 		//We do this because we don't want the block to use this logic if it's broken by shears. Without BugTorch installed this will run even when shearing them.
 		//This is because Forge made a huge sin and shearing does not cancel the normal block drops. This causes duping.

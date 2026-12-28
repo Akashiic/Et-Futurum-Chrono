@@ -2,8 +2,10 @@ package ganymedes01.etfuturum.client.offhand;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
+import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
 import ganymedes01.etfuturum.client.hand.HandMirror;
 import ganymedes01.etfuturum.client.renderer.entity.MobEquipmentRenderer;
+import ganymedes01.etfuturum.client.skins.ClientSkinOptions;
 import ganymedes01.etfuturum.items.ItemCrossbow;
 import ganymedes01.etfuturum.mixins.early.offhand.client.EntityPlayerAccessor;
 import ganymedes01.etfuturum.mixins.early.offhand.client.ItemRendererAccessor;
@@ -47,8 +49,14 @@ public final class OffhandRenderer {
 		return Offhand.isSwapped(Minecraft.getMinecraft().thePlayer) ? getRenderer() : mainRenderer;
 	}
 
-	public static boolean isOffhand(ItemRenderer itemRenderer) {
-		return itemRenderer == renderer;
+	/**
+	 * Both hands hold a map, so there is nothing to mirror.
+	 */
+	public static boolean isLeftHand(ItemRenderer itemRenderer) {
+		if (itemRenderer == renderer) {
+			return !ClientSkinOptions.isLeftHanded(Minecraft.getMinecraft().thePlayer);
+		}
+		return ClientSkinOptions.isLeftHanded(Minecraft.getMinecraft().thePlayer) && !isMap(((ItemRendererAccessor) itemRenderer).etfuturum$getItemToRender());
 	}
 
 	/**
@@ -82,10 +90,21 @@ public final class OffhandRenderer {
 	public static void renderInFirstPerson(ItemRenderer itemRenderer, float partialTicks, Runnable draw) {
 		Minecraft mc = Minecraft.getMinecraft();
 		EntityPlayer player = mc.thePlayer;
-		if (isInFirstPerson || itemRenderer != mc.entityRenderer.itemRenderer || !Offhand.isAvailable(player)) {
+		if (isInFirstPerson || itemRenderer != mc.entityRenderer.itemRenderer) {
 			draw.run();
 			return;
 		}
+		if (!Offhand.isAvailable(player)) {
+			isInFirstPerson = true;
+			try {
+				draw.run();
+			} finally {
+				HandMirror.setMirrored(false);
+				isInFirstPerson = false;
+			}
+			return;
+		}
+		boolean isLeftHanded = ClientSkinOptions.isLeftHanded(player);
 		ItemStack main = ((ItemRendererAccessor) itemRenderer).etfuturum$getItemToRender();
 		ItemStack offhand = ((ItemRendererAccessor) getRenderer()).etfuturum$getItemToRender();
 		isInFirstPerson = true;
@@ -93,16 +112,17 @@ public final class OffhandRenderer {
 			if (offhand == null || !isHidden(player, main, offhand, false)) {
 				GL11.glPushMatrix();
 				if (offhand != null && isMap(main)) {
-					OffhandMapRenderer.render(itemRenderer, partialTicks, false);
+					OffhandMapRenderer.render(itemRenderer, partialTicks, false, isLeftHanded);
 				} else {
 					drawHand(player, false, draw);
 				}
 				GL11.glPopMatrix();
+				HandMirror.setMirrored(false);
 			}
 			if (offhand != null && !isHidden(player, main, offhand, true)) {
 				GL11.glPushMatrix();
 				if (isMap(offhand)) {
-					OffhandMapRenderer.render(getRenderer(), partialTicks, true);
+					OffhandMapRenderer.render(getRenderer(), partialTicks, true, !isLeftHanded);
 				} else {
 					Offhand.run(player, () -> drawHand(player, true, () -> getRenderer().renderItemInFirstPerson(partialTicks)));
 				}
@@ -164,17 +184,21 @@ public final class OffhandRenderer {
 	}
 
 	/**
-	 * Draws the item into the left hand of the model.
+	 * Draws the item into the other hand of the model.
 	 */
 	public static void renderInThirdPerson(RenderPlayer renderPlayer, EntityPlayer player) {
 		ItemStack stack = Offhand.get(player);
 		if (stack == null) {
 			return;
 		}
-		ItemStack drawn = player.fishEntity != null && Offhand.isOnlyInOffhand(player, Items.fishing_rod) ? new ItemStack(Items.stick) : stack;
+		ItemStack drawn = !ConfigFunctions.enableModernHeldItemPose && player.fishEntity != null && Offhand.isOnlyInOffhand(player, Items.fishing_rod) ? new ItemStack(Items.stick) : stack;
 		GL11.glPushMatrix();
-		renderPlayer.modelBipedMain.bipedLeftArm.postRender(PIXEL);
-		HandMirror.mirror();
+		if (ClientSkinOptions.isLeftHanded(player)) {
+			renderPlayer.modelBipedMain.bipedRightArm.postRender(PIXEL);
+		} else {
+			renderPlayer.modelBipedMain.bipedLeftArm.postRender(PIXEL);
+			HandMirror.mirror();
+		}
 		try {
 			Offhand.run(player, () -> MobEquipmentRenderer.renderInHand(player, drawn));
 		} finally {

@@ -1,12 +1,12 @@
 package ganymedes01.etfuturum.entities.ai;
 
+import ganymedes01.etfuturum.entities.ai.walking.RandomPlaces;
 import ganymedes01.etfuturum.items.ItemSpear;
 import ganymedes01.etfuturum.spear.SpearCombat;
 import ganymedes01.etfuturum.spear.SpearType;
 import net.minecraft.entity.EntityCreature;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
-import net.minecraft.entity.ai.RandomPositionGenerator;
 import net.minecraft.util.Vec3;
 
 /**
@@ -16,8 +16,10 @@ public final class SpearCharge {
 
 	private static final double APPROACH_RANGE = 10;
 	private static final double CLOSE_RANGE = 2;
-	private static final int RETREAT_RANGE = 7;
-	private static final int BREAK_RANGE = 11;
+	private static final int MIN_RETREAT_RANGE = 6;
+	private static final int MAX_RETREAT_RANGE = 7;
+	private static final int MIN_BREAK_RANGE = 9;
+	private static final int MAX_BREAK_RANGE = 11;
 	private static final int MAX_BREAK = 100;
 	private static final int MOUNTED_RANGE = 2;
 	private static final int PATH_INTERVAL = 5;
@@ -77,13 +79,13 @@ public final class SpearCharge {
 		SpearCombat.charge(mob, mob.getHeldItem(), chargeTicks);
 		if (++chargeTicks > type.delayTicks + type.damageTicks) {
 			lowerSpear();
-			if (moveAway(target, BREAK_RANGE)) {
+			if (moveAway(target, MIN_BREAK_RANGE, MAX_BREAK_RANGE)) {
 				breakTicks = MAX_BREAK;
 			}
 		} else if (away == null) {
 			follow(target);
 			if (distance < CLOSE_RANGE) {
-				moveAway(target, RETREAT_RANGE);
+				moveAway(target, MIN_RETREAT_RANGE, MAX_RETREAT_RANGE);
 			}
 		} else if (mover.getNavigator().noPath()) {
 			away = null;
@@ -97,11 +99,12 @@ public final class SpearCharge {
 		}
 	}
 
-	private boolean moveAway(EntityLivingBase target, int range) {
-		if (mob != mover) {
-			range += MOUNTED_RANGE;
-		}
-		away = RandomPositionGenerator.findRandomTargetBlockAwayFrom(mover, range, HEIGHT_RANGE, Vec3.createVectorHelper(target.posX, target.posY, target.posZ));
+	/**
+	 * @param min How far from the target it wants to be at least
+	 */
+	private boolean moveAway(EntityLivingBase target, int min, int max) {
+		double distance = mob.getDistanceToEntity(target) - (mob == mover ? 0 : MOUNTED_RANGE);
+		away = RandomPlaces.onLandAwayFrom(mover, Math.max(0, min - distance), Math.max(1, max - distance), HEIGHT_RANGE, Vec3.createVectorHelper(target.posX, target.posY, target.posZ));
 		if (away != null && !mover.getNavigator().tryMoveToXYZ(away.xCoord, away.yCoord, away.zCoord, speed)) {
 			away = null;
 		}

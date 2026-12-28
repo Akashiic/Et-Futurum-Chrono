@@ -10,6 +10,7 @@ import org.lwjgl.opengl.GL11;
 
 public class ShulkerBulletRenderer extends Render {
 	private static final ResourceLocation SHULKER_SPARK_TEXTURE = new ResourceLocation("textures/entity/shulker/spark.png");
+	private static final float SHELL_OPACITY = 38 / 255F;
 	private final ModelShulkerBullet model = new ModelShulkerBullet();
 
 	public ShulkerBulletRenderer() {
@@ -42,17 +43,26 @@ public class ShulkerBulletRenderer extends Render {
 		GL11.glRotatef(MathHelper.cos(f2 * 0.1F) * 180.0F, 1.0F, 0.0F, 0.0F);
 		GL11.glRotatef(MathHelper.sin(f2 * 0.15F) * 360.0F, 0.0F, 0.0F, 1.0F);
 		float f3 = 0.03125F;
-//        OpenGLHelper.enableRescaleNormal();
+		OpenGLHelper.enableRescaleNormal();
+		GL11.glLightModeli(GL11.GL_LIGHT_MODEL_TWO_SIDE, GL11.GL_TRUE);
+		OpenGLHelper.disableCull();
 		GL11.glScalef(-1.0F, -1.0F, 1.0F);
 		this.bindEntityTexture(entity);
 		GL11.glColor4f(1, 1, 1, 1);
 		this.model.render(entity, 0.0F, 0.0F, 0.0F, f, f1, f3);
 		OpenGLHelper.enableBlend();
 		OpenGLHelper.blendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
-		GL11.glColor4f(1, 1, 1, 0.5F);
+		//Without this the shell hides its own far side
+		GL11.glDepthMask(false);
+		GL11.glColor4f(1, 1, 1, SHELL_OPACITY);
 		GL11.glScalef(1.5F, 1.5F, 1.5F);
 		this.model.render(entity, 0.0F, 0.0F, 0.0F, f, f1, f3);
+		GL11.glColor4f(1, 1, 1, 1);
+		GL11.glDepthMask(true);
 		OpenGLHelper.disableBlend();
+		OpenGLHelper.enableCull();
+		GL11.glLightModeli(GL11.GL_LIGHT_MODEL_TWO_SIDE, GL11.GL_FALSE);
+		OpenGLHelper.disableRescaleNormal();
 		GL11.glPopMatrix();
 	}
 

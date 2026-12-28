@@ -2,9 +2,13 @@ package ganymedes01.etfuturum.mixins.early.backinslime;
 
 import com.google.common.collect.Lists;
 import ganymedes01.etfuturum.api.PistonBehaviorRegistry;
+import ganymedes01.etfuturum.blocks.BlockLightningRod;
+import ganymedes01.etfuturum.compat.CompatBelowCore;
 import ganymedes01.etfuturum.core.utils.helpers.BlockPos;
+import ganymedes01.etfuturum.ducks.IMovedNoteBlock;
 
 import net.minecraft.block.Block;
+import net.minecraft.block.BlockNote;
 import net.minecraft.block.BlockPistonBase;
 import net.minecraft.block.BlockPistonExtension;
 import net.minecraft.block.BlockPistonMoving;
@@ -13,6 +17,7 @@ import net.minecraft.block.material.Material;
 import net.minecraft.entity.Entity;
 import net.minecraft.init.Blocks;
 import net.minecraft.tileentity.TileEntity;
+import net.minecraft.tileentity.TileEntityNote;
 import net.minecraft.tileentity.TileEntityPiston;
 import net.minecraft.util.Facing;
 import net.minecraft.world.World;
@@ -102,10 +107,6 @@ public class MixinBlockPistonBase extends Block {
 						}
 					}
 				}
-
-				if (etfuturum$getPushableBlocks(world, x + xoffset2, y + yoffset2, z + zoffset2, oppositeSide, oppositeSide, x + xoffset, y + yoffset, z + zoffset, Lists.newArrayList(), Lists.newArrayList()) > 12) {
-					return; //Unable to pull
-				}
 			}
 			world.addBlockEvent(x, y, z, this, 1, side); //pull piston
 		}
@@ -153,7 +154,8 @@ public class MixinBlockPistonBase extends Block {
 				int metaToPull = world.getBlockMetadata(x + xoffset2, y + yoffset2, z + zoffset2);
 
 				if (blockToPull.getMobilityFlag() != 1 && !PistonBehaviorRegistry.isNonStickyBlock(blockToPull, metaToPull)) {
-					if (etfuturum$getPushableBlocks(world, x + xoffset2, y + yoffset2, z + zoffset2, oppositeSide, oppositeSide, x + xoffset, y + yoffset, z + zoffset, pushedBlockList, pushedBlockPosList) == 0) {
+					int count = etfuturum$getPushableBlocks(world, x + xoffset2, y + yoffset2, z + zoffset2, oppositeSide, oppositeSide, x + xoffset, y + yoffset, z + zoffset, pushedBlockList, pushedBlockPosList);
+					if (count == 0 || count > 12) { //Too much to pull, so only the arm goes back
 						world.setBlockToAir(x + xoffset, y + yoffset, z + zoffset);
 					} else {
 						etfuturum$pushBlocks(world, x + xoffset, y + yoffset, z + zoffset, oppositeSide, false, pushedBlockList, pushedBlockPosList);
@@ -206,7 +208,7 @@ public class MixinBlockPistonBase extends Block {
 		while (blocksPushed < 13) {
 			if (pushedBlock.isAir(world, pushedBlockX, pushedBlockY, pushedBlockZ)) {
 				return blocksPushed;
-			} else if ((pushedBlockY == 0 && side == 0) || (pushedBlockY >= world.getHeight() - 1 && side == 1)) {
+			} else if ((pushedBlockY <= CompatBelowCore.getMinY(world) && side == 0) || (pushedBlockY >= world.getHeight() - 1 && side == 1)) {
 				return 13;
 			} else if (etfuturum$canPushBlockNested(pushedBlock, world, pushedBlockX, pushedBlockY, pushedBlockZ, side, side)) {
 				if (pushedBlock.getMobilityFlag() == 1) {
@@ -329,6 +331,14 @@ public class MixinBlockPistonBase extends Block {
 			world.setBlockToAir(obstruction.getX(), obstruction.getY(), obstruction.getZ());
 		}
 
+		byte[] notes = new byte[pushedBlockPosList.size()];
+		for (int i = 0; i < notes.length; i++) {
+			BlockPos pos = pushedBlockPosList.get(i);
+			if (world.getTileEntity(pos.getX(), pos.getY(), pos.getZ()) instanceof TileEntityNote note) {
+				notes[i] = note.note;
+			}
+		}
+
 		for (int i = 0; i < pushedBlockList.size(); ++i) {
 			needsPusher = true;
 			Block block = pushedBlockList.get(i).getLeft();
@@ -359,7 +369,9 @@ public class MixinBlockPistonBase extends Block {
 				world.setBlockToAir(blockX, blockY, blockZ);
 			} else {
 				world.setBlock(blockX, blockY, blockZ, Blocks.piston_extension, blockMeta, 4);
-				world.setTileEntity(blockX, blockY, blockZ, BlockPistonMoving.getTileEntity(block, blockMeta, side, true, false));
+				TileEntity moved = BlockPistonMoving.getTileEntity(block, blockMeta, side, true, false);
+				((IMovedNoteBlock) moved).etfuturum$setNote(notes[i]);
+				world.setTileEntity(blockX, blockY, blockZ, moved);
 				world.notifyBlocksOfNeighborChange(blockX, blockY, blockZ, block);
 			}
 
@@ -425,6 +437,7 @@ public class MixinBlockPistonBase extends Block {
 				return false;
 			}
 		}
-		return !(world.getBlock(x, y, z).hasTileEntity(world.getBlockMetadata(x, y, z)));
+		//These only have a tile entity in 1.7.10
+		return pushedBlock instanceof BlockNote || pushedBlock instanceof BlockLightningRod || !pushedBlock.hasTileEntity(pushedMeta);
 	}
 }

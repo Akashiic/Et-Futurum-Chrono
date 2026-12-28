@@ -15,6 +15,7 @@ import net.minecraft.block.IGrowable;
 import net.minecraft.block.material.Material;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.item.EntityTNTPrimed;
 import net.minecraft.util.AxisAlignedBB;
@@ -23,27 +24,22 @@ import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
 
-import java.util.Collections;
 import java.util.List;
-import java.util.Map;
 import java.util.Random;
-import java.util.WeakHashMap;
 
 /**
  * Grows on the side of a block and makes entities bounce. The metadata is the direction it grows to, plus 4 if it is fully grown.
  */
-public class BlockShelfMushroom extends Block implements IQuadModelBlock, IGrowable {
+public class BlockShelfMushroom extends Block implements IQuadModelBlock, IGrowable, IBouncyBlock {
 
 	private static final int GROWN = 4;
-	private static final double BOUNCE = 0.75D;
 	private static final float FALL_DAMAGE = 0.5F;
-	private static final double MIN_BOUNCE_SPEED = 0.1D;
 
 	/** The boxes for the direction north: the cap and the stem of the small one, then of the big one. */
 	private static final float[][][] BOXES = {{{3, 9, 9, 13, 11, 16}, {5, 8, 12, 11, 9, 16}}, {{1, 8, 6, 15, 11, 16}, {4, 6, 10, 12, 8, 16}}};
 
-	/** The speed of entities that have just landed. Used by both the client and the server thread. */
-	private static final Map<Entity, Double> LANDED = Collections.synchronizedMap(new WeakHashMap<>());
+	/** The first index is the age, the second one is the direction. */
+	private static final float[][][][] TURNED_BOXES = {HorizontalFacing.turnBoxes(BOXES[0]), HorizontalFacing.turnBoxes(BOXES[1])};
 
 	@SideOnly(Side.CLIENT)
 	private IIcon[] stages;
@@ -106,6 +102,10 @@ public class BlockShelfMushroom extends Block implements IQuadModelBlock, IGrowa
 		}
 	}
 
+	public static float[][] getBoxes(int meta) {
+		return TURNED_BOXES[getAge(meta)][meta & 3];
+	}
+
 	@Override
 	public int quantityDropped(int meta, int fortune, Random random) {
 		return 1 + getAge(meta);
@@ -119,22 +119,27 @@ public class BlockShelfMushroom extends Block implements IQuadModelBlock, IGrowa
 	@Override
 	public void onFallenUpon(World world, int x, int y, int z, Entity entity, float fallDistance) {
 		entity.fallDistance *= FALL_DAMAGE;
-		if (!entity.isSneaking() && entity.motionY < -MIN_BOUNCE_SPEED) {
-			LANDED.put(entity, -entity.motionY * BOUNCE);
-			if (!world.isRemote && !(entity instanceof EntityItem) && !(entity instanceof EntityTNTPrimed)) {
-				world.playSoundEffect(x + 0.5D, y + 0.5D, z + 0.5D, Reference.MODERN_ASSET_VER + ":block.shelf_mushroom.bounce", 1.0F, 1.0F);
-			}
+		if (!world.isRemote && entity instanceof EntityPlayer player && !player.isSneaking()) {
+			//The player who bounces hears it already
+			world.playSoundToNearExcept(player, Reference.MODERN_ASSET_VER + ":block.shelf_mushroom.bounce", 1.0F, 1.0F);
 		}
 	}
 
-	/**
-	 * Called right after {@link #onFallenUpon}, when the speed of the entity was already set to 0.
-	 */
 	@Override
-	public void onEntityCollidedWithBlock(World world, int x, int y, int z, Entity entity) {
-		Double speed = LANDED.remove(entity);
-		if (speed != null) {
-			entity.motionY = speed;
+	public double getBounciness() {
+		return 0.75D;
+	}
+
+	@Override
+	public void onBounce(World world, int x, int y, int z, Entity entity) {
+		if (entity instanceof EntityItem || entity instanceof EntityTNTPrimed) {
+			return;
+		}
+		String sound = Reference.MODERN_ASSET_VER + ":block.shelf_mushroom.bounce";
+		if (world.isRemote) {
+			world.playSound(x + 0.5D, y + 0.5D, z + 0.5D, sound, 1.0F, 1.0F, false);
+		} else {
+			world.playSoundEffect(x + 0.5D, y + 0.5D, z + 0.5D, sound, 1.0F, 1.0F);
 		}
 	}
 

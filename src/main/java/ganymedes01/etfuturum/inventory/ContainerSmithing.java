@@ -1,6 +1,7 @@
 package ganymedes01.etfuturum.inventory;
 
 import ganymedes01.etfuturum.ModBlocks;
+import ganymedes01.etfuturum.advancement.OverworldAdvancementHandler;
 import ganymedes01.etfuturum.configuration.configs.ConfigBlocksItems;
 import ganymedes01.etfuturum.items.ItemSmithingTemplate;
 import ganymedes01.etfuturum.recipes.SmithingTableRecipes;
@@ -8,6 +9,7 @@ import ganymedes01.etfuturum.recipes.SmithingTableRecipes.SmithingTableRecipe;
 import ganymedes01.etfuturum.trim.ArmorTrim;
 import ganymedes01.etfuturum.trim.TrimMaterial;
 import ganymedes01.etfuturum.trim.TrimPattern;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.inventory.IInventory;
 import net.minecraft.inventory.Slot;
@@ -80,6 +82,11 @@ public class ContainerSmithing extends ContainerTable {
 		stack.stackSize = 1;
 		trim.set(stack);
 		return stack;
+	}
+
+	@Override
+	protected void finishResult(EntityPlayer player, ItemStack stack) {
+		OverworldAdvancementHandler.onSmithed(player, stack);
 	}
 
 	@Override

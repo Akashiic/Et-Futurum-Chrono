@@ -1,6 +1,8 @@
 package ganymedes01.etfuturum.blocks;
 
 import ganymedes01.etfuturum.lib.Reference;
+import ganymedes01.etfuturum.vibration.VibrationEvent;
+import ganymedes01.etfuturum.vibration.VibrationManager;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
@@ -41,6 +43,7 @@ public class BlockUncarvedPumpkin extends BaseColumnBlock {
 			world.playSoundEffect(x + 0.5D, y + 0.5D, z + 0.5D, Reference.MCAssetVer + ":block.pumpkin.carve", 1.0F, 1.0F);
 			dropBlockAsItem(world, x, y, z, new ItemStack(Items.pumpkin_seeds, 4));
 			held.damageItem(1, player);
+			VibrationManager.emit(world, VibrationEvent.SHEAR, x, y, z, player, null);
 		}
 		return true;
 	}

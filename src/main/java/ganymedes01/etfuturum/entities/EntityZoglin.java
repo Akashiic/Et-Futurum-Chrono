@@ -200,7 +200,7 @@ public class EntityZoglin extends EntityMob implements IBlockedByShield, IHoglin
 		double nearestDistance = TARGET_RANGE * TARGET_RANGE;
 		for (EntityLivingBase other : entities) {
 			double distance = getDistanceSqToEntity(other);
-			if (distance < nearestDistance && !(other instanceof EntityZoglin) && !(other instanceof EntityCreeper) && IHoglin.isAttackable(other) && canEntityBeSeen(other)) {
+			if (distance < nearestDistance && !(other instanceof EntityZoglin) && !(other instanceof EntityCreeper) && canAttackClass(other.getClass()) && IHoglin.isAttackable(other) && canEntityBeSeen(other)) {
 				nearest = other;
 				nearestDistance = distance;
 			}

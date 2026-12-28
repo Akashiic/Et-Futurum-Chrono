@@ -1,75 +1,54 @@
 package ganymedes01.etfuturum.dispenser;
 
+import ganymedes01.etfuturum.compat.CompatBelowCore;
+import ganymedes01.etfuturum.wither.WitherSpawnHelper;
 import net.minecraft.block.BlockDispenser;
 import net.minecraft.block.BlockSkull;
 import net.minecraft.dispenser.BehaviorDefaultDispenseItem;
 import net.minecraft.dispenser.IBlockSource;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.ItemStack;
-import net.minecraft.tileentity.TileEntity;
 import net.minecraft.tileentity.TileEntitySkull;
 import net.minecraft.util.EnumFacing;
+import net.minecraft.world.EnumDifficulty;
 import net.minecraft.world.World;
 
-import static ganymedes01.etfuturum.wither.WitherSpawnHelper.checkWitherPattern;
-import static ganymedes01.etfuturum.wither.WitherSpawnHelper.checkWitherSpawnPotential;
-
+/**
+ * Places wither skeleton skulls on the body of a wither.
+ */
 public class DispenserBehaviourWitherSpawning extends BehaviorDefaultDispenseItem {
-    @Override
-    protected ItemStack dispenseStack(IBlockSource coords, ItemStack stack) {
-        if (stack.getItemDamage() != 1) {
-            return super.dispenseStack(coords, stack);
-        }
 
-        World world = coords.getWorld();
-        EnumFacing facing = BlockDispenser.func_149937_b(coords.getBlockMetadata());
-        int x = coords.getXInt() + facing.getFrontOffsetX();
-        int y = coords.getYInt() + facing.getFrontOffsetY();
-        int z = coords.getZInt() + facing.getFrontOffsetZ();
+	private static final int WITHER_SKELETON = 1;
+	private static final int ON_FLOOR = 1;
+	/** By facing. The rotation is in 16 steps. */
+	private static final int[] ROTATION = {0, 0, 8, 0, 4, 12};
 
-        if (!world.isAirBlock(x, y, z)) {
-            return super.dispenseStack(coords, stack);
-        }
+	@Override
+	protected ItemStack dispenseStack(IBlockSource source, ItemStack stack) {
+		EnumFacing facing = BlockDispenser.func_149937_b/*getFacingDirection*/(source.getBlockMetadata());
+		int x = source.getXInt() + facing.getFrontOffsetX();
+		int y = source.getYInt() + facing.getFrontOffsetY();
+		int z = source.getZInt() + facing.getFrontOffsetZ();
+		if (stack.getItemDamage() != WITHER_SKELETON || !placeSkull(source.getWorld(), x, y, z, facing)) {
+			return super.dispenseStack(source, stack);
+		}
+		stack.stackSize--;
+		return stack;
+	}
 
-        boolean flag = false;
-        if (checkWitherSpawnPotential(world, x, y, z)) {
-            flag = true;
-        }
-
-        for (int i = x; i < x + 3; i++) {
-            for (int j = y; j < y + 3; j++) {
-                for (int k = z; k < z + 3; k++) {
-                    if ((i == x && j == y && k == z) && world.getBlock(i, j, k) != Blocks.skull) {
-                        continue;
-                    }
-                    if (world.getTileEntity(i, j, k) instanceof TileEntitySkull) {
-                        TileEntitySkull skull = (TileEntitySkull) world.getTileEntity(i, j, k);
-                        if (skull.func_145904_a() == 1) {
-                            flag |= checkWitherPattern(world, i, j, k, skull);
-                        }
-                    }
-                }
-            }
-        }
-
-        if (!flag) {
-            return super.dispenseStack(coords, stack);
-        }
-
-        world.setBlock(x, y, z, Blocks.skull, 0, 2);
-        TileEntity te = world.getTileEntity(x, y, z);
-        if (te instanceof TileEntitySkull skull) {
-            // wither skeleton skull
-            skull.func_152107_a(1);
-            // rotate
-            skull.func_145903_a(facing.ordinal());
-            // try to spawn wither
-            ((BlockSkull) Blocks.skull).func_149965_a(world, x, y, z, skull);
-
-            stack.splitStack(1);
-            return stack;
-        }
-
-        return super.dispenseStack(coords, stack);
-    }
+	/**
+	 * @return If there is the body of a wither, and the skull is on it now. The last one brings the wither to life.
+	 */
+	static boolean placeSkull(World world, int x, int y, int z, EnumFacing facing) {
+		if (world.difficultySetting == EnumDifficulty.PEACEFUL || y < CompatBelowCore.getMinY(world) + 2 || !world.isAirBlock(x, y, z) || !WitherSpawnHelper.checkWitherSpawnPotential(world, x, y, z)) {
+			return false;
+		}
+		world.setBlock(x, y, z, Blocks.skull, ON_FLOOR, 3);
+		if (world.getTileEntity(x, y, z) instanceof TileEntitySkull skull) {
+			skull.func_152107_a/*setType*/(WITHER_SKELETON);
+			skull.func_145903_a/*setRotation*/(ROTATION[facing.ordinal()]);
+			((BlockSkull) Blocks.skull).func_149965_a/*trySpawnWither*/(world, x, y, z, skull);
+		}
+		return true;
+	}
 }

@@ -142,10 +142,10 @@ public abstract class EntityAbstractWindCharge extends Entity implements IProjec
 		}
 		Vec3 start = Vec3.createVectorHelper(posX, posY, posZ);
 		Vec3 end = start.addVector(motionX, motionY, motionZ);
-		MovingObjectPosition hit = worldObj.func_147447_a/*rayTraceBlocks*/(start, end, false, true, false);
+		MovingObjectPosition hit = ProjectileHits.findBlock(this, worldObj, start, end);
 		if (!worldObj.isRemote) {
 			updateLeftOwner();
-			List<Entity> targets = Utils.getEntitiesInPath(this, MathHelper.clamp_float((ticksExisted - 2) / 20F, 0, 0.3F), this::canHit);
+			List<Entity> targets = Utils.getEntitiesInPath(this, this::canHit);
 			if (!targets.isEmpty()) {
 				hitEntity(targets.get(0));
 				return;
@@ -162,6 +162,7 @@ public abstract class EntityAbstractWindCharge extends Entity implements IProjec
 		//Blocks react to it like to other projectiles
 		func_145775_I/*doBlockCollisions*/();
 		if (hit != null && !isDead) {
+			ProjectileHits.hitBlock(this, hit);
 			ForgeDirection side = ForgeDirection.getOrientation(hit.sideHit);
 			burst(posX + side.offsetX * BLOCK_DISTANCE, posY + side.offsetY * BLOCK_DISTANCE, posZ + side.offsetZ * BLOCK_DISTANCE);
 			setDead();
@@ -213,8 +214,9 @@ public abstract class EntityAbstractWindCharge extends Entity implements IProjec
 	}
 
 	private static boolean isNotAngered(Entity entity) {
-		return entity instanceof EntityBreeze || entity instanceof EntitySkeleton || entity instanceof EntitySpider || entity instanceof EntitySlime
-				|| entity instanceof EntityZombie && !(entity instanceof EntityPigZombie) && !(entity instanceof EntityDrowned);
+		return entity instanceof EntityBreeze || entity instanceof EntitySpider || entity.getClass() == EntitySlime.class
+				|| entity instanceof EntitySkeleton skeleton && skeleton.getSkeletonType() != 1 && !(entity instanceof EntityParched)
+				|| entity instanceof EntityZombie zombie && !zombie.isVillager() && !(entity instanceof EntityPigZombie) && !(entity instanceof EntityDrowned);
 	}
 
 	/**

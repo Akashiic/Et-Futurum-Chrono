@@ -5,6 +5,7 @@ import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import ganymedes01.etfuturum.client.offhand.OffhandClient;
 import ganymedes01.etfuturum.client.offhand.OffhandRenderer;
+import ganymedes01.etfuturum.offhand.Offhand;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.ItemRenderer;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
@@ -18,6 +19,14 @@ public class MixinMinecraft {
 	@WrapMethod(method = "func_147121_ag"/*rightClickMouse*/)
 	private void useBothHands(Operation<Void> original) {
 		OffhandClient.rightClick(original::call);
+	}
+
+	/**
+	 * The game sends what was picked to the ninth slot from the end, but the last one is that of the off hand.
+	 */
+	@ModifyExpressionValue(method = "func_147112_ai"/*middleClickMouse*/, at = @At(value = "INVOKE", target = "Ljava/util/List;size()I", remap = false), require = 0)
+	private int getSizeWithoutOffhand(int size) {
+		return size == Offhand.CONTAINER_SLOT + 1 ? Offhand.CONTAINER_SLOT : size;
 	}
 
 	@ModifyExpressionValue(method = "func_147121_ag"/*rightClickMouse*/, at = {

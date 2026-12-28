@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.blocks;
 
+import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
 import ganymedes01.etfuturum.client.model.quad.FurnitureModels;
 import ganymedes01.etfuturum.client.model.quad.QuadModel;
 import ganymedes01.etfuturum.client.sound.ModSounds;
@@ -55,7 +56,7 @@ public class BlockChiseledBookshelf extends BlockQuadModel {
 		ItemStack book = shelf.getStackInSlot(slot);
 		if (book == null) {
 			if (held == null || !shelf.isItemValidForSlot(slot, held)) {
-				return false;
+				return ConfigFunctions.enableModernItemUse;
 			}
 			if (!world.isRemote) {
 				ItemStack placed = held.copy();

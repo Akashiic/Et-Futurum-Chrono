@@ -6,6 +6,7 @@ import ganymedes01.etfuturum.client.particle.CustomParticles;
 import ganymedes01.etfuturum.client.sound.ModSounds;
 import ganymedes01.etfuturum.compat.CompatWater;
 import ganymedes01.etfuturum.core.utils.Lighters;
+import ganymedes01.etfuturum.entities.ProjectileHits;
 import ganymedes01.etfuturum.lib.Reference;
 import ganymedes01.etfuturum.vibration.VibrationEvent;
 import ganymedes01.etfuturum.vibration.VibrationManager;
@@ -13,6 +14,7 @@ import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
@@ -22,7 +24,7 @@ import java.util.Random;
 /**
  * What candles and cakes with a candle have in common.
  */
-public abstract class BlockCandleBase extends BlockQuadModel {
+public abstract class BlockCandleBase extends BlockQuadModel implements IProjectileTarget {
 
 	protected BlockCandleBase(String name, String... textures) {
 		super(Material.circuits, name, textures);
@@ -89,6 +91,19 @@ public abstract class BlockCandleBase extends BlockQuadModel {
 		return true;
 	}
 
+	/**
+	 * @return If it was out and burns now
+	 */
+	public boolean light(World world, int x, int y, int z) {
+		int meta = world.getBlockMetadata(x, y, z);
+		if (isLit(meta) || isInWater(world, x, y, z)) {
+			return false;
+		}
+		setMetadataAndLight(world, x, y, z, withLit(meta, true));
+		VibrationManager.emit(world, VibrationEvent.BLOCK_CHANGE, x + 0.5D, y + 0.5D, z + 0.5D, null, this);
+		return true;
+	}
+
 	@Override
 	public boolean onBlockActivated(World world, int x, int y, int z, EntityPlayer player, int side, float hitX, float hitY, float hitZ) {
 		if (!player.capabilities.allowEdit) {
@@ -104,7 +119,15 @@ public abstract class BlockCandleBase extends BlockQuadModel {
 	@Override
 	public void onEntityCollidedWithBlock(World world, int x, int y, int z, Entity entity) {
 		int meta = world.getBlockMetadata(x, y, z);
-		if (!world.isRemote && !isLit(meta) && Lighters.isBurningProjectile(entity) && !isInWater(world, x, y, z)) {
+		if (!world.isRemote && !isLit(meta) && !ProjectileHits.isHandled(entity) && Lighters.isBurningProjectile(entity) && !isInWater(world, x, y, z)) {
+			setMetadataAndLight(world, x, y, z, withLit(meta, true));
+		}
+	}
+
+	@Override
+	public void onProjectileHit(World world, int x, int y, int z, Entity projectile, MovingObjectPosition hit) {
+		int meta = world.getBlockMetadata(x, y, z);
+		if (!isLit(meta) && ProjectileHits.isBurning(projectile) && !isInWater(world, x, y, z)) {
 			setMetadataAndLight(world, x, y, z, withLit(meta, true));
 		}
 	}

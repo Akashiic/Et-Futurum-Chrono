@@ -1,8 +1,8 @@
 package ganymedes01.etfuturum.client.renderer.block;
 
+import ganymedes01.etfuturum.blocks.BlockObserver;
 import com.gtnewhorizons.angelica.api.ThreadSafeISBRH;
 import net.minecraft.block.Block;
-import net.minecraft.block.BlockPistonBase;
 import net.minecraft.client.renderer.RenderBlocks;
 import net.minecraft.world.IBlockAccess;
 
@@ -30,7 +30,7 @@ public class BlockObserverRenderer extends BlockModelBase {
 	}
 
 	private void setRotation(int meta, RenderBlocks renderer) {
-		int orientation = BlockPistonBase.getPistonOrientation(meta);
+		int orientation = BlockObserver.getFacing(meta);
 		switch (orientation) {
 			case 2:
 				renderer.uvRotateTop = 3;

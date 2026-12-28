@@ -20,7 +20,7 @@ public abstract class BlockCoralPlant extends BlockQuadModel {
 	protected final boolean dead;
 
 	protected BlockCoralPlant(boolean dead, String name, String... textures) {
-		super(Material.coral, name, textures);
+		super(dead ? Material.coral : MaterialNotSolid.CORAL, name, textures);
 		this.dead = dead;
 		setHardness(0);
 		setHarvestLevel("pickaxe", 0);
@@ -87,5 +87,10 @@ public abstract class BlockCoralPlant extends BlockQuadModel {
 	@Override
 	protected float[][] getCollisionBoxes(World world, int x, int y, int z) {
 		return NO_COLLISION;
+	}
+
+	@Override
+	public int getMobilityFlag() {
+		return dead ? 0 : 1; //Pistons only move the dead ones
 	}
 }

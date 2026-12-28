@@ -6,9 +6,14 @@ import ganymedes01.etfuturum.ModItems;
 import ganymedes01.etfuturum.client.model.quad.FurnitureModels;
 import ganymedes01.etfuturum.client.model.quad.QuadModel;
 import ganymedes01.etfuturum.client.sound.ModSounds;
+import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
+import ganymedes01.etfuturum.ducks.IStuckEntity;
+import ganymedes01.etfuturum.entities.EntityEndermite;
+import ganymedes01.etfuturum.entities.EntityFox;
 import ganymedes01.etfuturum.entities.EntityFrostbite;
 import ganymedes01.etfuturum.entities.EntityPolarBear;
 import ganymedes01.etfuturum.entities.EntityRabbit;
+import ganymedes01.etfuturum.entities.EntityStrider;
 import ganymedes01.etfuturum.entities.EntitySulfurCube;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
@@ -18,6 +23,7 @@ import net.minecraft.entity.EnumCreatureAttribute;
 import net.minecraft.entity.item.EntityFallingBlock;
 import net.minecraft.entity.monster.EntityBlaze;
 import net.minecraft.entity.monster.EntityMagmaCube;
+import net.minecraft.entity.monster.EntitySilverfish;
 import net.minecraft.entity.monster.EntitySnowman;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Items;
@@ -48,6 +54,7 @@ public class BlockPowderSnow extends BlockQuadModel {
 	private static final int MAX_DELAY = 10;
 	private static final float SOLID_FALL_DISTANCE = 2.5F;
 	private static final double HORIZONTAL_SPEED = 0.9D;
+	private static final double VERTICAL_SPEED = 1.5D;
 	private static final double SINK_SPEED = -0.04D; //0.12 blocks per tick together with the gravity
 	private static final double CLIMB_SPEED = 0.2D;
 	private static final float[][] LANDING_BOXES = {{0, 0, 0, 16, 14.4F, 16}};
@@ -60,7 +67,7 @@ public class BlockPowderSnow extends BlockQuadModel {
 	private static final QuadModel[] MODELS = createModels();
 
 	public BlockPowderSnow() {
-		super(Material.craftedSnow, "powder_snow", "powder_snow");
+		super(MaterialNotSolid.POWDER_SNOW, "powder_snow", "powder_snow");
 		setHardness(0.25F);
 		setLightOpacity(1);
 		setBlockSound(ModSounds.soundPowderSnow);
@@ -106,8 +113,12 @@ public class BlockPowderSnow extends BlockQuadModel {
 		return (int) Math.max(data.getInteger(FROZEN_TICKS_TAG) - THAW_SPEED * elapsed, 0);
 	}
 
+	public static boolean isImmune(EntityLivingBase entity) {
+		return entity instanceof EntitySnowman || entity instanceof EntityPolarBear || entity.getCreatureAttribute() == EnumCreatureAttribute.UNDEAD;
+	}
+
 	public static boolean canFreeze(EntityLivingBase entity) {
-		if (entity instanceof EntitySnowman || entity instanceof EntityPolarBear || entity.getCreatureAttribute() == EnumCreatureAttribute.UNDEAD || entity instanceof EntityPlayer player && player.capabilities.isCreativeMode) {
+		if (isImmune(entity) || entity instanceof EntityPlayer player && player.capabilities.isCreativeMode) {
 			return false;
 		}
 		if (entity instanceof EntitySulfurCube cube && cube.hasBlock()) {
@@ -138,7 +149,7 @@ public class BlockPowderSnow extends BlockQuadModel {
 		if (!(entity instanceof EntityLivingBase living)) {
 			return false;
 		}
-		if (entity instanceof EntityFrostbite || entity instanceof EntityRabbit) {
+		if (entity instanceof EntityFrostbite || entity instanceof EntityRabbit || entity instanceof EntityFox || entity instanceof EntityEndermite || entity instanceof EntitySilverfish) {
 			return true;
 		}
 		ItemStack boots = living.getEquipmentInSlot(1);
@@ -171,7 +182,7 @@ public class BlockPowderSnow extends BlockQuadModel {
 		data.setInteger(FROZEN_TICKS_TAG, ticks);
 		data.setLong(LAST_FROZEN_TAG, time);
 		if (ticks >= TICKS_TO_FREEZE && !entity.worldObj.isRemote && time / DAMAGE_INTERVAL != lastTime / DAMAGE_INTERVAL) {
-			entity.attackEntityFrom(FREEZE, entity instanceof EntityBlaze || entity instanceof EntityMagmaCube ? damage * 5 : damage);
+			entity.attackEntityFrom(FREEZE, entity instanceof EntityBlaze || entity instanceof EntityMagmaCube || entity instanceof EntityStrider ? damage * 5 : damage);
 		}
 	}
 
@@ -201,6 +212,13 @@ public class BlockPowderSnow extends BlockQuadModel {
 		}
 		if (!(entity instanceof EntityLivingBase) || areFeetInside(world, entity)) {
 			entity.fallDistance = 0;
+			if (ConfigFunctions.enableModernEntityPhysics) {
+				((IStuckEntity) entity).etfuturum$slowDown(HORIZONTAL_SPEED, VERTICAL_SPEED);
+				if (canWalkOn(entity) && (entity.isCollidedHorizontally || ((EntityLivingBase) entity).isJumping)) {
+					entity.motionY = CLIMB_SPEED;
+				}
+				return;
+			}
 			entity.motionX *= HORIZONTAL_SPEED;
 			entity.motionZ *= HORIZONTAL_SPEED;
 			if (entity instanceof EntityLivingBase living) {

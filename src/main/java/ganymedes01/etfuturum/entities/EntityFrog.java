@@ -7,14 +7,18 @@ import ganymedes01.etfuturum.entities.ai.AquaticPathNavigator;
 import ganymedes01.etfuturum.entities.ai.EntityAIBreed;
 import ganymedes01.etfuturum.entities.ai.EntityAILongJump;
 import ganymedes01.etfuturum.entities.ai.EntityAITemptWith;
+import ganymedes01.etfuturum.entities.ai.walking.RandomPlaces;
 import ganymedes01.etfuturum.entities.ai.SlowMotion;
 import ganymedes01.etfuturum.entities.ai.SwimmingMoveHelper;
+import ganymedes01.etfuturum.entities.ai.WalkLimit;
 import ganymedes01.etfuturum.lib.Reference;
 import ganymedes01.etfuturum.vibration.VibrationEvent;
 import ganymedes01.etfuturum.vibration.VibrationManager;
 import ganymedes01.etfuturum.world.overworld.biome.OverworldBiome;
 import ganymedes01.etfuturum.world.overworld.biome.OverworldBiome.Climate;
 import net.minecraft.block.Block;
+import net.minecraft.block.BlockTrapDoor;
+import net.minecraft.block.material.Material;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityAgeable;
 import net.minecraft.entity.EntityLivingBase;
@@ -49,7 +53,7 @@ import net.minecraftforge.event.entity.living.LivingDropsEvent;
 import java.util.List;
 import java.util.function.Predicate;
 
-public class EntityFrog extends EntityAnimal implements EntityAILongJump.Jumper {
+public class EntityFrog extends EntityAnimal implements EntityAILongJump.Jumper, IHeadTurnLimit {
 
 	private static final int VARIANT = 16;
 	private static final int POSE = 17;
@@ -78,10 +82,20 @@ public class EntityFrog extends EntityAnimal implements EntityAILongJump.Jumper 
 		tasks.addTask(3, new TongueTask());
 		tasks.addTask(4, new LaySpawnTask());
 		tasks.addTask(5, new FindLandTask());
-		tasks.addTask(6, new EntityAILongJump<>(this, 100, 140, 4, 2));
+		tasks.addTask(6, new EntityAILongJump<>(this, 100, 140, 4, 2) {
+			@Override
+			public boolean shouldExecute() {
+				return !pregnant && super.shouldExecute();
+			}
+		});
 		tasks.addTask(7, new CroakTask());
 		tasks.addTask(8, new StrollTask());
-		tasks.addTask(9, new EntityAIWatchClosest(this, EntityPlayer.class, 6));
+		tasks.addTask(9, new EntityAIWatchClosest(this, EntityPlayer.class, 6, 0.045F));
+	}
+
+	@Override
+	public float getMaxHeadTurn() {
+		return 5;
 	}
 
 	@Override
@@ -169,12 +183,7 @@ public class EntityFrog extends EntityAnimal implements EntityAILongJump.Jumper 
 
 	@Override
 	public boolean handleWaterMovement() {
-		inWater = AquaticMovement.isTouchingWater(this);
-		if (inWater) {
-			fallDistance = 0;
-			extinguish();
-		}
-		return inWater;
+		return inWater = AquaticMovement.touchWater(this, inWater, getSplashSound());
 	}
 
 	@Override
@@ -248,7 +257,23 @@ public class EntityFrog extends EntityAnimal implements EntityAILongJump.Jumper 
 
 	@Override
 	public boolean prefersToLandOn(World world, int x, int y, int z) {
-		return world.getBlock(x, y, z) == Blocks.waterlily || world.getBlock(x, y - 1, z) == ModBlocks.BIG_DRIPLEAF.get() && world.isAirBlock(x, y, z);
+		Block block = world.getBlock(x, y, z);
+		return block == Blocks.waterlily || ModBlocks.BIG_DRIPLEAF.isEnabled() && block == ModBlocks.BIG_DRIPLEAF.get();
+	}
+
+	@Override
+	public boolean canAlwaysLandOn(World world, int x, int y, int z) {
+		if (!canLandIn(world, x, y, z)) {
+			return false;
+		}
+		Block block = world.getBlock(x, y, z);
+		return prefersToLandOn(world, x, y, z) || prefersToLandOn(world, x, y - 1, z) || block instanceof BlockTrapDoor
+				|| block.getMaterial() == Material.air && world.getBlock(x, y - 1, z) instanceof BlockTrapDoor;
+	}
+
+	@Override
+	public boolean canLandIn(World world, int x, int y, int z) {
+		return !world.getBlock(x, y - 1, z).getMaterial().isLiquid() && !world.getBlock(x, y, z).getMaterial().isLiquid() && !world.getBlock(x, y + 1, z).getMaterial().isLiquid();
 	}
 
 	@Override
@@ -324,7 +349,7 @@ public class EntityFrog extends EntityAnimal implements EntityAILongJump.Jumper 
 		int bestDistance = Integer.MAX_VALUE;
 		for (int x = -range; x <= range; x++) {
 			for (int z = -range; z <= range; z++) {
-				for (int y = -range / 2; y <= range / 2; y++) {
+				for (int y = -range; y <= range; y++) {
 					int distance = Math.abs(x) + Math.abs(y) + Math.abs(z);
 					BlockPos pos = start.add(x, y, z);
 					if (distance < bestDistance && (x != 0 || z != 0) && isLand(pos) && condition.test(pos)) {
@@ -338,7 +363,9 @@ public class EntityFrog extends EntityAnimal implements EntityAILongJump.Jumper 
 	}
 
 	private boolean isLand(BlockPos pos) {
-		return worldObj.isAirBlock(pos.getX(), pos.getY(), pos.getZ()) && World.doesBlockHaveSolidTopSurface(worldObj, pos.getX(), pos.getY() - 1, pos.getZ());
+		Block block = worldObj.getBlock(pos.getX(), pos.getY(), pos.getZ());
+		return !block.getMaterial().isLiquid() && block.getCollisionBoundingBoxFromPool(worldObj, pos.getX(), pos.getY(), pos.getZ()) == null
+				&& World.doesBlockHaveSolidTopSurface(worldObj, pos.getX(), pos.getY() - 1, pos.getZ());
 	}
 
 	private static BlockPos findPlaceForSpawn(World world, BlockPos pos) {
@@ -562,7 +589,7 @@ public class EntityFrog extends EntityAnimal implements EntityAILongJump.Jumper 
 			if (!isInWater() || ticksExisted < nextSearch) {
 				return false;
 			}
-			nextSearch = ticksExisted + SEARCH_TICKS + rand.nextInt(SEARCH_TICKS);
+			nextSearch = ticksExisted + SEARCH_TICKS;
 			land = findLand(RANGE, pos -> true);
 			return land != null;
 		}
@@ -578,10 +605,17 @@ public class EntityFrog extends EntityAnimal implements EntityAILongJump.Jumper 
 		}
 	}
 
+	private EntityPlayer findNearbyPlayer() {
+		EntityPlayer player = worldObj.getClosestPlayerToEntity(this, 6);
+		return player != null && getEntitySenses().canSee(player) ? player : null;
+	}
+
 	private class CroakTask extends EntityAIBase {
 
 		private static final int TICKS = 60;
-		private static final int CHANCE = 15;
+		/** The others are walks. With somebody to look at, half of them go there. */
+		private static final float CHANCE = 0.75F;
+		private static final float CHANCE_WITH_PLAYER = 0.6F;
 
 		private int ticks;
 
@@ -591,7 +625,7 @@ public class EntityFrog extends EntityAnimal implements EntityAILongJump.Jumper 
 
 		@Override
 		public boolean shouldExecute() {
-			return onGround && !isInWater() && getPose() == Pose.STANDING && getNavigator().noPath() && rand.nextInt(CHANCE) == 0;
+			return onGround && !isInWater() && getPose() == Pose.STANDING && getNavigator().noPath() && rand.nextFloat() < (findNearbyPlayer() == null ? CHANCE : CHANCE_WITH_PLAYER);
 		}
 
 		@Override
@@ -620,9 +654,11 @@ public class EntityFrog extends EntityAnimal implements EntityAILongJump.Jumper 
 
 	private class StrollTask extends EntityAIBase {
 
-		private static final int CHANCE = 20;
+		private static final double VISIT_DISTANCE = 3;
 
+		private final WalkLimit limit = new WalkLimit();
 		private Vec3 target;
+		private EntityPlayer visited;
 
 		private StrollTask() {
 			setMutexBits(1);
@@ -630,8 +666,16 @@ public class EntityFrog extends EntityAnimal implements EntityAILongJump.Jumper 
 
 		@Override
 		public boolean shouldExecute() {
-			if (!isInWater() && rand.nextInt(CHANCE) != 0) {
-				return false;
+			visited = null;
+			if (!isInWater()) {
+				visited = findNearbyPlayer();
+				if (visited != null && rand.nextBoolean()) {
+					target = Vec3.createVectorHelper(visited.posX, visited.boundingBox.minY, visited.posZ);
+					return getDistanceSqToEntity(visited) > VISIT_DISTANCE * VISIT_DISTANCE;
+				}
+				visited = null;
+				target = RandomPlaces.onLand(EntityFrog.this, 10, 7);
+				return target != null;
 			}
 			target = AquaticMovement.findTarget(EntityFrog.this, 10, 7, null, 0,
 					position -> isInWater() ? AquaticMovement.isWater(worldObj, position) : AquaticMovement.isReachable(worldObj, position));
@@ -640,12 +684,18 @@ public class EntityFrog extends EntityAnimal implements EntityAILongJump.Jumper 
 
 		@Override
 		public void startExecuting() {
+			limit.start(EntityFrog.this);
 			getNavigator().tryMoveToXYZ(target.xCoord, target.yCoord, target.zCoord, isInWater() ? 0.75D : 1);
 		}
 
 		@Override
 		public boolean continueExecuting() {
-			return !getNavigator().noPath();
+			return limit.isWalking(EntityFrog.this) && (visited == null || getDistanceSqToEntity(visited) > VISIT_DISTANCE * VISIT_DISTANCE);
+		}
+
+		@Override
+		public void resetTask() {
+			limit.stop(EntityFrog.this);
 		}
 	}
 }

@@ -28,6 +28,6 @@ public class BlockSoulSoil extends BaseBlock {
 	 */
 	@Override
 	public boolean canSustainPlant(IBlockAccess world, int x, int y, int z, ForgeDirection direction, IPlantable plantable) {
-		return plantable != Blocks.nether_wart && plantable.getPlantType(world, x, y, z) == EnumPlantType.Nether;
+		return plantable.getPlant(world, x, y, z) != Blocks.nether_wart && plantable.getPlantType(world, x, y, z) == EnumPlantType.Nether;
 	}
 }

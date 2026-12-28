@@ -2,6 +2,7 @@ package ganymedes01.etfuturum.client.combat;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
+import ganymedes01.etfuturum.client.skins.ClientSkinOptions;
 import ganymedes01.etfuturum.combat.AttackCharge;
 import ganymedes01.etfuturum.combat.AttackCooldown;
 import ganymedes01.etfuturum.combat.AttackIndicatorPosition;
@@ -98,7 +99,7 @@ public final class AttackIndicator {
 		if (crosshair) {
 			drawAtCrosshair(strength, width / 2 - 8, height / 2 + 9);
 		} else if (strength < 1) {
-			drawAtHotbar(strength, width / 2 + 97, height - 20);
+			drawAtHotbar(strength, width / 2 + (ClientSkinOptions.isLeftHanded(Minecraft.getMinecraft().thePlayer) ? -113 : 97), height - 20);
 		}
 	}
 

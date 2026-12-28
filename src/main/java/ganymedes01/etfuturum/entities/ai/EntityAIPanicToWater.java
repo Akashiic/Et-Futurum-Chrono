@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.entities.ai;
 
+import ganymedes01.etfuturum.entities.PanicCauses;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.EntityCreature;
 import net.minecraft.entity.ai.EntityAIPanic;
@@ -26,7 +27,7 @@ public class EntityAIPanicToWater extends EntityAIPanic {
 
 	@Override
 	public boolean shouldExecute() {
-		if (entity.getAITarget() == null && !entity.isBurning()) {
+		if (entity.getAITarget() == null && !PanicCauses.isAlarmed(entity)) {
 			return false;
 		}
 		toWater = findWater();

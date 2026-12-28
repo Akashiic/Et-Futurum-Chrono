@@ -3,8 +3,10 @@ package ganymedes01.etfuturum.entities;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import ganymedes01.etfuturum.ModItems;
+import ganymedes01.etfuturum.blocks.BlockHoney;
 import ganymedes01.etfuturum.core.utils.helpers.BlockPos;
 import ganymedes01.etfuturum.entities.ai.EntityAILongJump;
+import ganymedes01.etfuturum.entities.ai.walking.RandomPlaces;
 import ganymedes01.etfuturum.lib.Reference;
 import ganymedes01.etfuturum.potion.ModPotions;
 import ganymedes01.etfuturum.spectator.SpectatorMode;
@@ -35,7 +37,7 @@ import java.util.List;
 /**
  * Jumps from place to place around its enemies and shoots wind at them. Projectiles bounce off it.
  */
-public class EntityBreeze extends EntityMob {
+public class EntityBreeze extends EntityMob implements IHeadTurnLimit {
 
 	public enum Pose {
 		STANDING, SLIDING, INHALING, LONG_JUMPING, SHOOTING;
@@ -96,7 +98,8 @@ public class EntityBreeze extends EntityMob {
 
 	private int poseTime;
 	private int targetMemory;
-	private int idleTime;
+	private int slideTime;
+	private int restTime;
 	private int slideDelay;
 	private int jumpCooldown;
 	private BlockPos jumpTarget;
@@ -111,7 +114,17 @@ public class EntityBreeze extends EntityMob {
 		setSize(0.6F, 1.77F);
 		experienceValue = 10;
 		getNavigator().setCanSwim(true);
-		tasks.addTask(0, new EntityAISwimming(this));
+		tasks.addTask(0, new EntityAISwimming(this) {
+			@Override
+			public boolean shouldExecute() {
+				return isSwimming() || handleLavaMovement();
+			}
+		});
+	}
+
+	@Override
+	public float getMaxHeadTurn() {
+		return 30;
 	}
 
 	@Override
@@ -249,17 +262,15 @@ public class EntityBreeze extends EntityMob {
 	}
 
 	private void updateIdle() {
-		if (--idleTime > 0 || !onGround || slideDelay > 0) {
+		if (--restTime > 0 || !onGround || slideDelay > 0) {
 			return;
 		}
-		if (rand.nextInt(3) == 0) {
-			idleTime = MathHelper.getRandomIntegerInRange(rand, 20, 100);
-			return;
-		}
-		Vec3 pos = RandomPositionGenerator.findRandomTarget(this, 10, 7);
+		Vec3 pos = rand.nextInt(3) == 0 ? null : RandomPlaces.onLand(this, 10, 7);
 		if (pos != null) {
 			slideTo(pos.xCoord, pos.yCoord, pos.zCoord);
 		}
+		//It rests from the start of the slide
+		restTime = MathHelper.getRandomIntegerInRange(rand, 20, 100);
 	}
 
 	private void lookAt(double x, double y, double z) {
@@ -314,14 +325,14 @@ public class EntityBreeze extends EntityMob {
 			return;
 		}
 		setPose(Pose.SLIDING);
-		idleTime = MathHelper.getRandomIntegerInRange(rand, MIN_SLIDE_TIME, MAX_SLIDE_TIME);
+		slideTime = MathHelper.getRandomIntegerInRange(rand, MIN_SLIDE_TIME, MAX_SLIDE_TIME);
 		playSound(getSound("slide"), 1, 1);
 	}
 
 	private void updateSliding() {
-		if (--idleTime <= 0 || getNavigator().noPath()) {
+		if (--slideTime <= 0 || getNavigator().noPath()) {
 			setPose(Pose.STANDING);
-			idleTime = 0;
+			slideTime = 0;
 			if (getAttackTarget() != null) {
 				shootTime = SHOOT_TIME_AFTER_SLIDE;
 			}
@@ -345,13 +356,20 @@ public class EntityBreeze extends EntityMob {
 	}
 
 	/**
+	 * It stands in water until that reaches its eyes.
+	 */
+	private boolean isSwimming() {
+		return worldObj.getBlock(MathHelper.floor_double(posX), MathHelper.floor_double(boundingBox.minY + getEyeHeight()), MathHelper.floor_double(posZ)).getMaterial() == Material.water;
+	}
+
+	/**
 	 * It can start in shallow water, but not while it swims.
 	 */
 	private boolean hasRoomToJump() {
 		int x = MathHelper.floor_double(posX);
 		int y = MathHelper.floor_double(boundingBox.minY);
 		int z = MathHelper.floor_double(posZ);
-		if (worldObj.getBlock(x, MathHelper.floor_double(boundingBox.minY + 0.4D), z).getMaterial() == Material.water) {
+		if (isSwimming() || worldObj.getBlock(x, y, z) instanceof BlockHoney) {
 			return false;
 		}
 		for (int i = 1; i <= FREE_BLOCKS_ABOVE; i++) {

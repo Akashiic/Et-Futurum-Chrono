@@ -3,6 +3,9 @@ package ganymedes01.etfuturum.entities;
 import ganymedes01.etfuturum.entities.ai.AquaticMovement;
 import ganymedes01.etfuturum.entities.ai.EntityAICustomNearestAttackableTarget;
 import ganymedes01.etfuturum.entities.ai.EntityAIMeleeAttack;
+import ganymedes01.etfuturum.entities.ai.EntityAIStroll;
+import ganymedes01.etfuturum.entities.ai.NeutralAnger;
+import ganymedes01.etfuturum.entities.ai.NeutralTasks;
 import ganymedes01.etfuturum.entities.ai.SlowMotion;
 import ganymedes01.etfuturum.lib.Reference;
 import net.minecraft.block.Block;
@@ -17,7 +20,6 @@ import net.minecraft.entity.ai.EntityAILookIdle;
 import net.minecraft.entity.ai.EntityAINearestAttackableTarget;
 import net.minecraft.entity.ai.EntityAIPanic;
 import net.minecraft.entity.ai.EntityAISwimming;
-import net.minecraft.entity.ai.EntityAIWander;
 import net.minecraft.entity.ai.EntityAIWatchClosest;
 import net.minecraft.entity.passive.EntityAnimal;
 import net.minecraft.entity.player.EntityPlayer;
@@ -29,27 +31,25 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.EnumDifficulty;
 import net.minecraft.world.World;
+import net.minecraft.world.biome.BiomeGenBase;
+import net.minecraftforge.common.BiomeDictionary;
+import net.minecraftforge.common.BiomeDictionary.Type;
 
 import java.util.List;
-import java.util.UUID;
 
-public class EntityPolarBear extends EntityAnimal {
+public class EntityPolarBear extends EntityAnimal implements INeutralMob {
 
 	private static final int STANDING = 16;
 	private static final float SIZE = 1.4F;
 	private static final int STAND_TICKS = 6;
 	private static final int WARNING_INTERVAL = 40;
-	private static final int MIN_ANGER_TICKS = 400;
-	private static final int MAX_ANGER_TICKS = 780;
 	private static final float SWIM_ACCELERATION = 0.02F;
 	private static final double WATER_DRAG = 0.98D;
 	private static final float SALMON_CHANCE = 0.25F;
 
 	private final SlowMotion slowMotion = new SlowMotion();
 	private int warningTicks;
-	private EntityLivingBase angerTarget;
-	private UUID angryAt;
-	private int angerTicks;
+	private final NeutralAnger anger = new NeutralAnger(this);
 	private float standing;
 	private float prevStanding;
 
@@ -60,13 +60,14 @@ public class EntityPolarBear extends EntityAnimal {
 		tasks.addTask(1, new AttackTask());
 		tasks.addTask(1, new PanicTask());
 		tasks.addTask(4, new EntityAIFollowParent(this, 1.25D));
-		tasks.addTask(5, new EntityAIWander(this, 1));
+		tasks.addTask(5, new EntityAIStroll(this, 1));
 		tasks.addTask(6, new EntityAIWatchClosest(this, EntityPlayer.class, 6));
 		tasks.addTask(7, new EntityAILookIdle(this));
 		targetTasks.addTask(1, new HurtByTargetTask());
 		targetTasks.addTask(2, new ProtectCubsTask());
-		targetTasks.addTask(3, new EntityAICustomNearestAttackableTarget(this, EntityPlayer.class, 10, true, false, this::isAngryAt));
-		targetTasks.addTask(4, new EntityAICustomNearestAttackableTarget(this, EntityFox.class, 10, true, true, fox -> !isChild()));
+		targetTasks.addTask(3, new NeutralTasks.AttackAngryAt(this, anger));
+		targetTasks.addTask(4, new EntityAICustomNearestAttackableTarget(this, EntityFox.class, 3, true, true, fox -> !isChild()));
+		targetTasks.addTask(5, new NeutralTasks.BlameEveryone(this, anger, 0));
 	}
 
 	@Override
@@ -102,25 +103,13 @@ public class EntityPolarBear extends EntityAnimal {
 	@Override
 	public void writeEntityToNBT(NBTTagCompound nbt) {
 		super.writeEntityToNBT(nbt);
-		if (angryAt != null) {
-			nbt.setInteger("AngerTime", angerTicks);
-			nbt.setString("AngryAt", angryAt.toString());
-		}
+		anger.writeToNBT(nbt);
 	}
 
 	@Override
 	public void readEntityFromNBT(NBTTagCompound nbt) {
 		super.readEntityFromNBT(nbt);
-		calmDown();
-		String uuid = nbt.getString("AngryAt");
-		if (!uuid.isEmpty()) {
-			try {
-				angryAt = UUID.fromString(uuid);
-				angerTicks = nbt.getInteger("AngerTime");
-			} catch (IllegalArgumentException e) {
-				calmDown();
-			}
-		}
+		anger.readFromNBT(nbt);
 	}
 
 	@Override
@@ -134,7 +123,9 @@ public class EntityPolarBear extends EntityAnimal {
 		int y = MathHelper.floor_double(boundingBox.minY);
 		int z = MathHelper.floor_double(posZ);
 		Block ground = worldObj.getBlock(x, y - 1, z);
-		return (ground == Blocks.grass || ground == Blocks.snow || ground == Blocks.ice || ground == Blocks.packed_ice) && worldObj.getFullBlockLightValue(x, y, z) > 8
+		BiomeGenBase biome = worldObj.getBiomeGenForCoords(x, z);
+		boolean onSea = BiomeDictionary.isBiomeOfType(biome, Type.OCEAN) && BiomeDictionary.isBiomeOfType(biome, Type.SNOWY);
+		return ground == (onSea ? Blocks.ice : Blocks.grass) && worldObj.getFullBlockLightValue(x, y, z) > 8
 				&& worldObj.checkNoEntityCollision(boundingBox) && worldObj.getCollidingBoundingBoxes(this, boundingBox).isEmpty() && !worldObj.isAnyLiquid(boundingBox);
 	}
 
@@ -172,36 +163,14 @@ public class EntityPolarBear extends EntityAnimal {
 	protected void updateAITick() {
 		super.updateAITick();
 		slowMotion.restore(this);
-		updateAnger();
+		anger.update();
 	}
 
 	/* Anger */
 
-	private boolean isAngryAt(Entity entity) {
-		return angerTicks > 0 && entity.getUniqueID().equals(angryAt);
-	}
-
-	private void calmDown() {
-		angerTarget = null;
-		angryAt = null;
-		angerTicks = 0;
-	}
-
-	/**
-	 * Bears stay angry for some time after they have lost sight of who hurt them.
-	 */
-	private void updateAnger() {
-		if (angerTarget != null && (!angerTarget.isEntityAlive() || angerTarget instanceof EntityPlayer player && player.capabilities.disableDamage)) {
-			calmDown();
-		}
-		EntityLivingBase target = getAttackTarget();
-		if (target != null && target.isEntityAlive()) {
-			angerTarget = target;
-			angryAt = target.getUniqueID();
-			angerTicks = MathHelper.getRandomIntegerInRange(rand, MIN_ANGER_TICKS, MAX_ANGER_TICKS);
-		} else if (angerTicks > 0 && --angerTicks == 0) {
-			calmDown();
-		}
+	@Override
+	public NeutralAnger etfuturum$getAnger() {
+		return anger;
 	}
 
 	private void warn() {
@@ -225,7 +194,7 @@ public class EntityPolarBear extends EntityAnimal {
 			moveFlying(strafe, forward, SWIM_ACCELERATION);
 			moveEntity(motionX, motionY, motionZ);
 			motionX *= WATER_DRAG;
-			motionY = motionY * 0.8D - 0.02D;
+			motionY = motionY * 0.8D - 0.005D;
 			motionZ *= WATER_DRAG;
 			if (isCollidedHorizontally && isOffsetPositionInLiquid(motionX, motionY + 0.6D - posY + lastY, motionZ)) {
 				motionY = 0.3D;
@@ -339,7 +308,7 @@ public class EntityPolarBear extends EntityAnimal {
 
 		@Override
 		public boolean shouldExecute() {
-			return (isChild() || isBurning()) && super.shouldExecute();
+			return (isChild() || PanicCauses.isInDangerousPlace(EntityPolarBear.this)) && super.shouldExecute();
 		}
 	}
 
@@ -373,7 +342,7 @@ public class EntityPolarBear extends EntityAnimal {
 	private class ProtectCubsTask extends EntityAINearestAttackableTarget {
 
 		private ProtectCubsTask() {
-			super(EntityPolarBear.this, EntityPlayer.class, 20, true, true);
+			super(EntityPolarBear.this, EntityPlayer.class, 7, true, true);
 		}
 
 		@Override

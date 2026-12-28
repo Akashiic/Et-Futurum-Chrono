@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.entities;
 
+import ganymedes01.etfuturum.configuration.configs.ConfigEntities;
 import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.ModItems;
 import ganymedes01.etfuturum.core.utils.helpers.BlockPos;
@@ -27,11 +28,11 @@ import net.minecraft.entity.passive.EntityAnimal;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Items;
 import net.minecraft.item.Item;
-import net.minecraft.item.ItemShears;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.DamageSource;
+import net.minecraft.util.ChunkCoordinates;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.EnumDifficulty;
 import net.minecraft.world.World;
@@ -58,10 +59,12 @@ public class EntityStrider extends EntityAnimal {
 	private static final int MAX_BOOST_TIME = 700;
 	private static final float BOOST_STRENGTH = 1.15F;
 	private static final float STEP_HEIGHT = 0.6F;
+	/** Others make a sound every block that they walk. */
+	private static final float STEP_LENGTH = 0.6F;
 	private static final double FLOAT_SPEED = 0.05D;
 	private static final double TOLERANCE = 0.001D;
 	private static final double DISMOUNT_DISTANCE = 6;
-	private static final float[] DISMOUNT_ANGLES = {0, -22.5F, 22.5F, -45, 45, 90, -90, 180};
+	private static final float[] DISMOUNT_ANGLES = {0, -22.5F, 22.5F, -45, 45};
 
 	private boolean standsOnLava;
 	private boolean isTempted;
@@ -252,14 +255,6 @@ public class EntityStrider extends EntityAnimal {
 	public boolean interact(EntityPlayer player) {
 		ItemStack stack = player.getHeldItem();
 		boolean hasFood = isBreedingItem(stack);
-		if (isSaddled() && riddenByEntity == null && stack != null && stack.getItem() instanceof ItemShears && !isChild()) {
-			if (!worldObj.isRemote) {
-				dropSaddle();
-				playSound(Reference.MCAssetVer + ":item.saddle.unequip", 1, 1);
-				stack.damageItem(1, player);
-			}
-			return true;
-		}
 		if (super.interact(player)) {
 			if (hasFood && !worldObj.isRemote) {
 				playSound(getSound("eat"), 1, 1 + (rand.nextFloat() - rand.nextFloat()) * 0.2F);
@@ -269,7 +264,7 @@ public class EntityStrider extends EntityAnimal {
 		if (stack != null && stack.getItem() == Items.saddle && !isSaddled() && !isChild() && isEntityAlive()) {
 			if (!worldObj.isRemote) {
 				setSaddled(true);
-				playSound(getSound("saddle"), 0.5F, 1);
+				playSound(getSound("saddle"), 1, 1);
 				if (!player.capabilities.isCreativeMode && --stack.stackSize <= 0) {
 					player.setCurrentItemOrArmor(0, null);
 				}
@@ -339,7 +334,7 @@ public class EntityStrider extends EntityAnimal {
 
 	@Override
 	public double getMountedYOffset() {
-		double offset = isChild() ? 0.65D : riddenByEntity instanceof EntityPigZombie ? 1.3D : 1.6D;
+		double offset = isChild() ? 0.65625D : height;
 		if (worldObj.isRemote) {
 			offset += 0.24D * MathHelper.cos(limbSwing * 1.5F) * Math.min(0.25F, limbSwingAmount);
 		}
@@ -438,6 +433,7 @@ public class EntityStrider extends EntityAnimal {
 
 	@Override
 	public void moveEntity(double x, double y, double z) {
+		float walked = distanceWalkedOnStepModified;
 		standsOnLava = false;
 		if (y <= 0) {
 			double floor = getLavaFloor(x, y, z) - boundingBox.minY;
@@ -452,6 +448,7 @@ public class EntityStrider extends EntityAnimal {
 			motionY = 0;
 			fallDistance = 0;
 		}
+		distanceWalkedOnStepModified = walked + (distanceWalkedOnStepModified - walked) / STEP_LENGTH;
 	}
 
 	/**
@@ -478,7 +475,9 @@ public class EntityStrider extends EntityAnimal {
 	@Override
 	public void onLivingUpdate() {
 		if (!worldObj.isRemote) {
-			updateRider();
+			if (!ConfigEntities.enableModernDismounting) {
+				updateRider();
+			}
 			setCold(!isWarm());
 			if (isWet()) {
 				attackEntityFrom(DamageSource.drown, 1);
@@ -592,7 +591,7 @@ public class EntityStrider extends EntityAnimal {
 	 */
 	private class StrollTask extends EntityAIBase {
 
-		private static final int CHANCE = 60;
+		private static final int CHANCE = 20;
 		private static final int TRIES = 10;
 		private static final int RANGE = 10;
 		private static final int HEIGHT = 7;
@@ -607,28 +606,29 @@ public class EntityStrider extends EntityAnimal {
 				return false;
 			}
 			boolean inLava = isInLava();
+			ChunkCoordinates target = null;
 			for (int i = 0; i < TRIES; i++) {
 				int x = MathHelper.floor_double(posX) + rand.nextInt(2 * RANGE + 1) - RANGE;
+				int y = MathHelper.floor_double(boundingBox.minY) + rand.nextInt(2 * HEIGHT + 1) - HEIGHT;
 				int z = MathHelper.floor_double(posZ) + rand.nextInt(2 * RANGE + 1) - RANGE;
-				int y = findGround(x, MathHelper.floor_double(boundingBox.minY + 0.5D), z);
-				if (y > 0 && isWithinHomeDistance(x, y, z) && (!inLava || isLava(x, y - 1, z))) {
-					return getNavigator().tryMoveToXYZ(x + 0.5D, y, z + 0.5D, 1);
+				if (!worldObj.blockExists(x, y, z) || !isWithinHomeDistance(x, y, z)) {
+					continue;
+				}
+				if (isLava(x, y, z)) {
+					while (isLava(x, y, z)) {
+						y++;
+					}
+					target = new ChunkCoordinates(x, y, z);
+					break;
+				} else if (target == null && !inLava && isFree(worldObj.getBlock(x, y, z).getMaterial()) && worldObj.getBlock(x, y - 1, z).isOpaqueCube()) {
+					target = new ChunkCoordinates(x, y, z);
 				}
 			}
-			return false;
+			return target != null && getNavigator().tryMoveToXYZ(target.posX + 0.5D, target.posY, target.posZ + 0.5D, 1);
 		}
 
-		private int findGround(int x, int y, int z) {
-			if (!worldObj.blockExists(x, y, z)) {
-				return -1;
-			}
-			for (int i = 0; i <= 2 * HEIGHT; i++) {
-				int height = (i & 1) == 0 ? y - i / 2 : y + (i + 1) / 2;
-				if (worldObj.isAirBlock(x, height, z) && (isLava(x, height - 1, z) || worldObj.getBlock(x, height - 1, z).getMaterial().blocksMovement())) {
-					return height;
-				}
-			}
-			return -1;
+		private boolean isFree(Material material) {
+			return !material.isSolid() && !material.isLiquid() && material != Material.fire;
 		}
 
 		@Override

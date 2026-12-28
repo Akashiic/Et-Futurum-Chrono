@@ -6,6 +6,7 @@ import ganymedes01.etfuturum.items.ItemSpear;
 import ganymedes01.etfuturum.potion.ModernEffectColors;
 import ganymedes01.etfuturum.configuration.configs.ConfigEnchantsPotions;
 import cpw.mods.fml.common.registry.GameRegistry;
+import cpw.mods.fml.relauncher.ReflectionHelper;
 import ganymedes01.etfuturum.EtFuturum;
 import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.ModItems;
@@ -27,8 +28,10 @@ import ganymedes01.etfuturum.configuration.configs.ConfigExperiments;
 import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
 import ganymedes01.etfuturum.configuration.configs.ConfigModCompat;
 import ganymedes01.etfuturum.configuration.configs.ConfigWorld;
+import ganymedes01.etfuturum.core.utils.Logger;
 import ganymedes01.etfuturum.core.utils.Utils;
 import ganymedes01.etfuturum.core.utils.WoodVariant;
+import ganymedes01.etfuturum.entities.FishingRules;
 import ganymedes01.etfuturum.items.ItemNewBoat;
 import ganymedes01.etfuturum.items.ItemSuspiciousStew;
 import ganymedes01.etfuturum.items.rawore.modded.ItemGeneralModdedRawOre;
@@ -80,9 +83,15 @@ import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.tuple.Pair;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Iterator;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Map.Entry;
+import java.util.function.IntFunction;
+import java.util.stream.Collectors;
+import java.util.stream.IntStream;
 
 public class ModRecipes {
 
@@ -90,6 +99,7 @@ public class ModRecipes {
 	public static final String[] dye_names = new String[]{"white", "orange", "magenta", "light_blue", "yellow", "lime", "pink", "gray", "light_gray", "cyan", "purple", "blue", "brown", "green", "red", "black"};
 	public static final String[] woodTypes = new String[]{"oak", "spruce", "birch", "jungle", "acacia", "dark_oak"};
 	public static final String[] modernWoodTypes = new String[]{"crimson", "warped", "mangrove", "cherry"};
+	private static final Map<ItemStack, ItemStack> smelting = new LinkedHashMap<>();
 	private static final boolean[] modernWoodTypesEnabled = new boolean[7];
 
 	/**
@@ -133,8 +143,79 @@ public class ModRecipes {
 		registerRecipes();
 		registerNewBlockRecipes();
 		registerFurnitureRecipes();
+		if (ConfigFunctions.enableModernRecipes && !ModsList.GTNH.isLoaded()) {
+			registerModernVanillaRecipes();
+		}
 		tweakRecipes();
 		registerLoot();
+	}
+
+	/**
+	 * Recipes that newer versions added or changed for what 1.7.10 already has.
+	 */
+	private static void registerModernVanillaRecipes() {
+		addShapelessRecipe(new ItemStack(Items.mushroom_stew), getMushrooms(), getMushrooms(), "bowlWood");
+		// Shaped, because shapeless recipes come after those of other mods, and ExtraPlanets has two for nine blocks of ice
+		addShapedRecipe(new ItemStack(Blocks.packed_ice), "xxx", "xxx", "xxx", 'x', Blocks.ice);
+		addShapedRecipe(new ItemStack(Items.saddle), " x ", "xix", 'x', Items.leather, 'i', "ingotIron");
+		for (Object nugget : new Object[]{"nuggetIron", "nuggetGold", "nuggetCopper"}) {
+			addShapedRecipe(new ItemStack(Items.name_tag), " n", "p ", 'n', nugget, 'p', Items.paper);
+		}
+		addShapedRecipe(new ItemStack(Blocks.daylight_detector), "ggg", "qqq", "sss", 'g', new ItemStack(Blocks.glass), 'q', "gemQuartz", 's', "slabWood");
+
+		removeFirstRecipeFor(Items.chest_minecart);
+		removeFirstRecipeFor(Items.furnace_minecart);
+		removeFirstRecipeFor(Items.tnt_minecart);
+		removeFirstRecipeFor(Items.hopper_minecart);
+		addShapelessRecipe(new ItemStack(Items.chest_minecart), Blocks.chest, Items.minecart);
+		addShapelessRecipe(new ItemStack(Items.furnace_minecart), Blocks.furnace, Items.minecart);
+		addShapelessRecipe(new ItemStack(Items.tnt_minecart), Blocks.tnt, Items.minecart);
+		addShapelessRecipe(new ItemStack(Items.hopper_minecart), Blocks.hopper, Items.minecart);
+
+		removeFirstRecipeFor(Items.golden_apple, 1); //Only found in chests
+		removeFirstRecipeFor(Items.chainmail_helmet); //Made of fire, which can't be held
+		removeFirstRecipeFor(Items.chainmail_chestplate);
+		removeFirstRecipeFor(Items.chainmail_leggings);
+		removeFirstRecipeFor(Items.chainmail_boots);
+
+		if (FurnaceRecipes.smelting().getSmeltingResult(new ItemStack(Blocks.cactus)) != null) {
+			setSmeltingExperience(new ItemStack(Items.dye, 1, 2), 1);
+		}
+
+		for (int color = 0; color < 16; color++) {
+			String dye = ore_dyes[15 - color];
+			addShapelessRecipe(new ItemStack(Blocks.wool, 1, color), dye, getOtherColors(color, other -> new ItemStack(Blocks.wool, 1, other)));
+			addShapelessRecipe(new ItemStack(Blocks.carpet, 1, color), dye, getOtherColors(color, other -> new ItemStack(Blocks.carpet, 1, other)));
+			addShapedRecipe(new ItemStack(Blocks.stained_glass_pane, 8, color), "ggg", "gdg", "ggg", 'g', Blocks.glass_pane, 'd', dye);
+		}
+	}
+
+	private static void setSmeltingExperience(ItemStack result, float experience) {
+		Map<ItemStack, Float> map = ReflectionHelper.getPrivateValue(FurnaceRecipes.class, FurnaceRecipes.smelting(), "experienceList", "field_77605_c");
+		for (Map.Entry<ItemStack, Float> entry : map.entrySet()) {
+			if (OreDictionary.itemMatches(entry.getKey(), result, false)) {
+				entry.setValue(experience);
+			}
+		}
+	}
+
+	private static List<ItemStack> getMushrooms() {
+		return getValid(new ItemStack(Blocks.brown_mushroom), new ItemStack(Blocks.red_mushroom), ModBlocks.SHELF_MUSHROOM.newItemStack());
+	}
+
+	/**
+	 * @return The stacks of all colours but one, for recipes that dye something again
+	 */
+	private static List<ItemStack> getOtherColors(int color, IntFunction<ItemStack> stacks) {
+		return getValid(IntStream.range(0, 16).filter(other -> other != color).mapToObj(stacks).toArray(ItemStack[]::new));
+	}
+
+	private static ItemStack getBed(int color) {
+		return color == 14 ? new ItemStack(Items.bed) : ModBlocks.BEDS[color == 15 ? 14 : color].newItemStack();
+	}
+
+	private static List<ItemStack> getValid(ItemStack... stacks) {
+		return Arrays.stream(stacks).filter(ModRecipes::validateItems).collect(Collectors.toList());
 	}
 
 	/**
@@ -143,6 +224,28 @@ public class ModRecipes {
 	public static void loadComplete() {
 		if (!NetherAPI.hasGenerator()) { //A way to get soul soil without new Nether
 			addShapelessRecipe(ModBlocks.SOUL_SOIL.newItemStack(5), Blocks.dirt, Blocks.soul_sand, Blocks.soul_sand, Blocks.soul_sand, Blocks.soul_sand);
+		}
+		restoreSmelting();
+	}
+
+	/**
+	 * Other mods may melt the same things into something of theirs, and the last one to say so wins: Ars Magica 2 makes a
+	 * rune out of stone, which leaves no way to smooth stone and the blast furnace.
+	 */
+	@SuppressWarnings("unchecked")
+	private static void restoreSmelting() {
+		for (Entry<ItemStack, ItemStack> recipe : smelting.entrySet()) {
+			ItemStack input = recipe.getKey();
+			ItemStack output = recipe.getValue();
+			boolean isAnyDamage = input.getItemDamage() == OreDictionary.WILDCARD_VALUE;
+			ItemStack result = FurnaceRecipes.smelting().getSmeltingResult(isAnyDamage ? new ItemStack(input.getItem()) : input);
+			if (result == null || result.isItemEqual(output)) {
+				continue;
+			}
+			Logger.info("Smelting " + input.getUnlocalizedName() + " gives " + output.getUnlocalizedName() + " again, not " + result.getUnlocalizedName());
+			FurnaceRecipes.smelting().getSmeltingList().keySet().removeIf(key -> key instanceof ItemStack && ((ItemStack) key).getItem() == input.getItem()
+					&& (isAnyDamage || ((ItemStack) key).getItemDamage() == input.getItemDamage()));
+			GameRegistry.addSmelting(input, output, FurnaceRecipes.smelting().func_151398_b/*getSmeltingExperience*/(output));
 		}
 	}
 
@@ -197,9 +300,11 @@ public class ModRecipes {
 			Blocks.fire.setFireInfo(Blocks.fence_gate, 5, 20);
 			Blocks.fire.setFireInfo(Blocks.fence, 5, 20);
 			Blocks.fire.setFireInfo(Blocks.deadbush, 60, 100);
+			Blocks.fire.setFireInfo(Blocks.acacia_stairs, 5, 20);
+			Blocks.fire.setFireInfo(Blocks.dark_oak_stairs, 5, 20);
 		}
 
-		for (ModBlocks[] woolBlocks : new ModBlocks[][]{ModBlocks.WOOL_STAIRS, ModBlocks.WOOL_SLABS, {ModBlocks.DRIED_KELP_BLOCK}}) {
+		for (ModBlocks[] woolBlocks : new ModBlocks[][]{ModBlocks.WOOL_STAIRS, ModBlocks.WOOL_SLABS, {ModBlocks.DOUBLE_WOOL_SLAB, ModBlocks.DOUBLE_WOOL_SLAB_2, ModBlocks.DRIED_KELP_BLOCK}}) {
 			for (ModBlocks block : woolBlocks) {
 				if (block.isEnabled()) {
 					Blocks.fire.setFireInfo(block.get(), 30, 60);
@@ -207,14 +312,19 @@ public class ModRecipes {
 			}
 		}
 
+		for (ModBlocks wood : new ModBlocks[]{ModBlocks.MANGROVE_STAIRS, ModBlocks.CHERRY_STAIRS, ModBlocks.BAMBOO_STAIRS, ModBlocks.PALE_OAK_STAIRS, ModBlocks.POPLAR_STAIRS,
+				ModBlocks.BAMBOO_MOSAIC_STAIRS, ModBlocks.BAMBOO_MOSAIC_SLAB, ModBlocks.DOUBLE_BAMBOO_MOSAIC_SLAB}) {
+			setFireInfo(wood, 5, 20);
+		}
+
 		setPlantFireInfo();
 
 		if (ModBlocks.DRIED_KELP_BLOCK.isEnabled()) {
-			GameRegistry.registerFuelHandler(fuel -> fuel.getItem() == ModBlocks.DRIED_KELP_BLOCK.getItem() ? 4000 : 0);
+			GameRegistry.registerFuelHandler(fuel -> fuel.getItem() == ModBlocks.DRIED_KELP_BLOCK.getItem() ? 4001 : 0);
 		}
 
 		if (ModItems.RABBIT_FOOT.isEnabled()) {
-			PotionHelper.potionRequirements.put(Potion.jump.getId(), "0 & 1 & !2 & 3");
+			PotionHelper.potionRequirements.put(Potion.jump.getId(), "0 & 1 & !2 & 3 & 3+6");
 			PotionHelper.potionAmplifiers.put(Potion.jump.getId(), "5");
 			Potion.jump.liquidColor = 0x22FF4C;
 		}
@@ -225,6 +335,13 @@ public class ModRecipes {
 		if (ConfigFunctions.enableLangReplacements) {
 			Blocks.wooden_button.setBlockName(Utils.getUnlocalisedName("oak_button"));
 			Blocks.wooden_pressure_plate.setBlockName(Utils.getUnlocalisedName("oak_pressure_plate"));
+			//The plants and the blocks of a mushroom share one name in 1.7.10
+			Blocks.brown_mushroom.setBlockName(Utils.getUnlocalisedName("brown_mushroom_plant"));
+			Blocks.red_mushroom.setBlockName(Utils.getUnlocalisedName("red_mushroom_plant"));
+			Blocks.brown_mushroom_block.setBlockName(Utils.getUnlocalisedName("brown_mushroom"));
+			Blocks.red_mushroom_block.setBlockName(Utils.getUnlocalisedName("red_mushroom"));
+			//Neither do the block and the layers of snow in newer versions
+			Blocks.snow.setBlockName(Utils.getUnlocalisedName("snow_block"));
 		}
 
 		if (ConfigBlocksItems.replaceOldBoats) {
@@ -282,6 +399,24 @@ public class ModRecipes {
 		registerOre("foodMuttoncooked", ModItems.MUTTON_COOKED.get());
 		registerOre("listAllmeatcooked", ModItems.MUTTON_COOKED.get());
 		registerOre("listAllmuttoncooked", ModItems.MUTTON_COOKED.get());
+
+		registerOre("listAllegg", ModItems.BROWN_EGG.get());
+		registerOre("listAllegg", ModItems.BLUE_EGG.get());
+
+		registerOre("listAllseed", ModItems.TORCHFLOWER_SEEDS.get());
+		registerOre("listAllseed", ModItems.PITCHER_POD.get());
+		registerOre("listAllfruit", ModItems.SWEET_BERRIES.get());
+		registerOre("listAllberry", ModItems.SWEET_BERRIES.get());
+
+		registerOre("cropPumpkin", ModBlocks.PUMPKIN.get());
+		registerOre("listAllveggie", ModBlocks.PUMPKIN.get());
+
+		for (ModBlocks flower : new ModBlocks[]{ModBlocks.CORNFLOWER, ModBlocks.LILY_OF_THE_VALLEY, ModBlocks.WITHER_ROSE, ModBlocks.ROSE, ModBlocks.TORCHFLOWER,
+				ModBlocks.OPEN_EYEBLOSSOM, ModBlocks.CLOSED_EYEBLOSSOM}) {
+			registerOre("flower", flower.get());
+		}
+
+		registerOre("sandstone", ModBlocks.RED_SANDSTONE.newItemStack(1, OreDictionary.WILDCARD_VALUE));
 
 		registerOre("shardPrismarine", ModItems.PRISMARINE_SHARD.get());
 		registerOre("crystalPrismarine", ModItems.PRISMARINE_CRYSTALS.get());
@@ -572,7 +707,7 @@ public class ModRecipes {
 			}
 			addShapedRecipe(ModBlocks.CONCRETE_STAIRS[color].newItemStack(4), "x  ", "xx ", "xxx", 'x', ModBlocks.CONCRETE.newItemStack(1, color));
 			addShapedRecipe(ModBlocks.WOOL_STAIRS[color].newItemStack(4), "x  ", "xx ", "xxx", 'x', new ItemStack(Blocks.wool, 1, color));
-			addShapelessRecipe(ModBlocks.WOOL_SLABS[color / 8].newItemStack(1, color % 8), ore_dyes[15 - color], "slabWool");
+			addShapelessRecipe(ModBlocks.WOOL_SLABS[color / 8].newItemStack(1, color % 8), ore_dyes[15 - color], getOtherColors(color, other -> ModBlocks.WOOL_SLABS[other / 8].newItemStack(1, other % 8)));
 			addShapelessRecipe(ModBlocks.WOOL_STAIRS[color].newItemStack(), ore_dyes[15 - color], "stairWool");
 		}
 
@@ -599,7 +734,6 @@ public class ModRecipes {
 
 		addShapedRecipe(ModBlocks.GOLDEN_DANDELION.newItemStack(), "xxx", "xfx", "xxx", 'x', "nuggetGold", 'f', new ItemStack(Blocks.yellow_flower));
 		addShapedRecipe(ModBlocks.PALE_MOSS_CARPET.newItemStack(3), "xx", 'x', ModBlocks.PALE_MOSS_BLOCK.newItemStack());
-		addShapedRecipe(ModItems.RABBIT_STEW.newItemStack(), " R ", "CPM", " B ", 'R', ModItems.RABBIT_COOKED.newItemStack(), 'C', Items.carrot, 'P', Items.baked_potato, 'M', ModBlocks.SHELF_MUSHROOM.newItemStack(), 'B', "bowlWood");
 
 		addShapedRecipe(ModBlocks.RESIN_BLOCK.newItemStack(), "xxx", "xxx", "xxx", 'x', ModBlocks.RESIN_CLUMP.newItemStack());
 		addShapelessRecipe(ModBlocks.RESIN_CLUMP.newItemStack(9), ModBlocks.RESIN_BLOCK.newItemStack());
@@ -659,6 +793,9 @@ public class ModRecipes {
 				addShapelessRecipe(ModItems.HARNESS.newItemStack(1, i), ModItems.HARNESS.newItemStack(1, OreDictionary.WILDCARD_VALUE), ore_dyes[15 - i]);
 			}
 		}
+		if (ConfigFunctions.enableModernFishing) {
+			FishingRules.changeLoot();
+		}
 		if (ModItems.NAUTILUS_SHELL.isEnabled()) {
 			FishingHooks.addTreasure(new WeightedRandomFishable(ModItems.NAUTILUS_SHELL.newItemStack(), 1));
 		}
@@ -697,7 +834,7 @@ public class ModRecipes {
 		addShapedRecipe(ModBlocks.SOUL_CAMPFIRE.newItemStack(), " s ", "scs", "lll", 's', "stickWood", 'c', ModBlocks.SOUL_SOIL.get(), 'l', "logWood");
 		addShapedRecipe(ModBlocks.CHISELED_BOOKSHELF.newItemStack(), "ppp", "sss", "ppp", 'p', "plankWood", 's', "slabWood");
 		addShapedRecipe(ModBlocks.CRAFTER.newItemStack(), "iii", "ici", "rdr", 'i', "ingotIron", 'c', Blocks.crafting_table, 'r', "dustRedstone", 'd', Blocks.dropper);
-		addShapedRecipe(ModBlocks.GRINDSTONE.newItemStack(), "sxs", "p p", 's', "stickWood", 'x', new ItemStack(Blocks.stone_slab), 'p', "plankWood");
+		addShapedRecipe(ModBlocks.GRINDSTONE.newItemStack(), "sxs", "p p", 's', "stickWood", 'x', getEnabledOr(ModBlocks.STONE_SLAB, Blocks.stone_slab), 'p', "plankWood");
 		addShapedRecipe(ModBlocks.LECTERN.newItemStack(), "sss", " b ", " s ", 's', "slabWood", 'b', Blocks.bookshelf);
 		addShapedRecipe(ModBlocks.RESPAWN_ANCHOR.newItemStack(), "ooo", "ggg", "ooo", 'o', ModBlocks.CRYING_OBSIDIAN.newItemStack(), 'g', Blocks.glowstone);
 		addShapedRecipe(ModBlocks.SCAFFOLDING.newItemStack(6), "bsb", "b b", "b b", 'b', ModItems.BAMBOO.newItemStack(), 's', Items.string);
@@ -710,6 +847,9 @@ public class ModRecipes {
 		setFireInfo(ModBlocks.LECTERN, 30, 20);
 		setFireInfo(ModBlocks.SCAFFOLDING, 60, 60);
 		setFireInfo(ModBlocks.STRAW_BED, 30, 60);
+		setFireInfo(ModBlocks.TARGET, 15, 20);
+		setFireInfo(ModBlocks.COMPOSTER, 5, 20);
+		setFireInfo(ModBlocks.MANGROVE_ROOTS, 5, 20);
 		if (ModBlocks.SCAFFOLDING.isEnabled()) {
 			GameRegistry.registerFuelHandler(fuel -> fuel.getItem() == ModBlocks.SCAFFOLDING.getItem() ? 50 : 0);
 		}
@@ -718,12 +858,17 @@ public class ModRecipes {
 	private static void setPlantFireInfo() {
 		for (ModBlocks plant : new ModBlocks[] {ModBlocks.BUSH, ModBlocks.FIREFLY_BUSH, ModBlocks.SHORT_DRY_GRASS, ModBlocks.TALL_DRY_GRASS, ModBlocks.RED_SHRUB, ModBlocks.GOLDEN_DANDELION, ModBlocks.OPEN_EYEBLOSSOM,
 				ModBlocks.CLOSED_EYEBLOSSOM, ModBlocks.TORCHFLOWER, ModBlocks.PITCHER_PLANT, ModBlocks.WILDFLOWERS, ModBlocks.LEAF_LITTER, ModBlocks.CACTUS_FLOWER, ModBlocks.SPORE_BLOSSOM, ModBlocks.SMALL_DRIPLEAF,
-				ModBlocks.BIG_DRIPLEAF, ModBlocks.BIG_DRIPLEAF_STEM}) {
+				ModBlocks.BIG_DRIPLEAF, ModBlocks.BIG_DRIPLEAF_STEM, ModBlocks.LILY_OF_THE_VALLEY, ModBlocks.CORNFLOWER, ModBlocks.WITHER_ROSE, ModBlocks.PINK_PETALS}) {
 			setFireInfo(plant, 60, 100);
 		}
+		setFireInfo(ModBlocks.PALE_MOSS_BLOCK, 5, 100);
 		setFireInfo(ModBlocks.PALE_MOSS_CARPET, 5, 100);
 		setFireInfo(ModBlocks.PALE_HANGING_MOSS, 5, 100);
 		setFireInfo(ModBlocks.HANGING_ROOTS, 30, 60);
+		setFireInfo(ModBlocks.AZALEA, 30, 60);
+		setFireInfo(ModBlocks.CAVE_VINE, 15, 60);
+		setFireInfo(ModBlocks.CAVE_VINE_PLANT, 15, 60);
+		setFireInfo(ModBlocks.GLOW_LICHEN, 15, 100);
 	}
 
 	private static void setFireInfo(ModBlocks block, int encouragement, int flammability) {
@@ -741,7 +886,7 @@ public class ModRecipes {
 			GameRegistry.addShapelessRecipe(new ItemStack(Blocks.mossy_cobblestone), new ItemStack(Blocks.cobblestone), new ItemStack(Blocks.vine));
 			GameRegistry.addShapelessRecipe(new ItemStack(Blocks.stonebrick, 1, 1), new ItemStack(Blocks.stonebrick), new ItemStack(Blocks.vine));
 			GameRegistry.addShapedRecipe(new ItemStack(Blocks.stonebrick, 1, 3), "x", "x", 'x', new ItemStack(Blocks.stone_slab, 1, 5));
-			GameRegistry.addSmelting(new ItemStack(Blocks.stonebrick), new ItemStack(Blocks.stonebrick, 1, 2), 0.0F);
+			GameRegistry.addSmelting(new ItemStack(Blocks.stonebrick), new ItemStack(Blocks.stonebrick, 1, 2), 0.1F);
 		}
 
 		if (!ModsList.GTNH.isLoaded()) {
@@ -768,7 +913,7 @@ public class ModRecipes {
 		}
 
 		// Granite
-		addShapelessRecipe(ModBlocks.STONE.newItemStack(2, 1), "gemQuartz", "stoneDiorite");
+		addShapelessRecipe(ModBlocks.STONE.newItemStack(1, 1), "gemQuartz", "stoneDiorite");
 		addShapedRecipe(ModBlocks.STONE.newItemStack(4, 2), "xx", "xx", 'x', "stoneGranite");
 		// Diorite
 		addShapedRecipe(ModBlocks.STONE.newItemStack(2, 3), "xy", "yx", 'x', new ItemStack(Blocks.cobblestone), 'y', "gemQuartz");
@@ -956,7 +1101,7 @@ public class ModRecipes {
 
 		// Bamboo Mosaic
 		addShapedRecipe(ModBlocks.BAMBOO_MOSAIC.newItemStack(1, 0), "x", "x", 'x', ModBlocks.WOOD_SLAB.newItemStack(1, 4));
-		addShapedRecipe(ModBlocks.BAMBOO_MOSAIC_SLAB.newItemStack(6, 5), "xxx", 'x', ModBlocks.BAMBOO_MOSAIC.newItemStack(1, 0));
+		addShapedRecipe(ModBlocks.BAMBOO_MOSAIC_SLAB.newItemStack(6), "xxx", 'x', ModBlocks.BAMBOO_MOSAIC.newItemStack(1, 0));
 		addShapedRecipe(ModBlocks.BAMBOO_MOSAIC_STAIRS.newItemStack(4), "x  ", "xx ", "xxx", 'x', ModBlocks.BAMBOO_MOSAIC.newItemStack(1, 0));
 
 		addShapedRecipe(ModBlocks.FENCE_GATE_SPRUCE.newItemStack(), "yxy", "yxy", 'x', new ItemStack(Blocks.planks, 1, 1), 'y', "stickWood");
@@ -1071,14 +1216,13 @@ public class ModRecipes {
 
 		addShapedRecipe(ModItems.WOODEN_ARMORSTAND.newItemStack(), "xxx", " x ", "xyx", 'x', "stickWood", 'y', new ItemStack(Blocks.stone_slab));
 
-		addShapedRecipe(ModItems.RABBIT_STEW.newItemStack(), " R ", "CPM", " B ", 'R', ModItems.RABBIT_COOKED.newItemStack(), 'C', Items.carrot, 'P', Items.baked_potato, 'M', Blocks.brown_mushroom, 'B', "bowlWood");
-		addShapedRecipe(ModItems.RABBIT_STEW.newItemStack(), " R ", "CPD", " B ", 'R', ModItems.RABBIT_COOKED.newItemStack(), 'C', Items.carrot, 'P', Items.baked_potato, 'D', Blocks.red_mushroom, 'B', "bowlWood");
+		addShapelessRecipe(ModItems.RABBIT_STEW.newItemStack(), Items.baked_potato, ModItems.RABBIT_COOKED.newItemStack(), "bowlWood", Items.carrot, getMushrooms());
 		addSmelting(ModItems.RABBIT_RAW.get(), ModItems.RABBIT_COOKED.newItemStack(), 0.35F);
 		addShapedRecipe(new ItemStack(Items.leather), "xx", "xx", 'x', ModItems.RABBIT_HIDE.get());
 
 		addSmelting(ModBlocks.SPONGE.newItemStack(1, 1), ConfigWorld.tileReplacementMode == -1 ? ModBlocks.SPONGE.newItemStack() : new ItemStack(Blocks.sponge), 0.15F);
 
-		addShapedRecipe(ModItems.BEETROOT_SOUP.newItemStack(), "xxx", "xxx", " y ", 'x', "cropBeetroot", 'y', "bowlWood");
+		addShapelessRecipe(ModItems.BEETROOT_SOUP.newItemStack(), "bowlWood", "cropBeetroot", "cropBeetroot", "cropBeetroot", "cropBeetroot", "cropBeetroot", "cropBeetroot");
 		GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(Items.dye, 1, 1), "cropBeetroot"));
 
 		if (!ModsList.GTNH.isLoaded()) {
@@ -1089,16 +1233,16 @@ public class ModRecipes {
 
 		addShapedRecipe(ModBlocks.PURPUR_BLOCK.newItemStack(4), "xx", "xx", 'x', ModItems.CHORUS_FRUIT_POPPED.get());
 		addShapedRecipe(ModBlocks.PURPUR_STAIRS.newItemStack(4), "x  ", "xx ", "xxx", 'x', ModBlocks.PURPUR_BLOCK.get());
+		addShapedRecipe(ModBlocks.PURPUR_STAIRS.newItemStack(4), "x  ", "xx ", "xxx", 'x', ModBlocks.PURPUR_PILLAR.get());
 		if (!ModsList.GTNH.isLoaded()) {
 			addShapedRecipe(ModBlocks.PURPUR_SLAB.newItemStack(6), "xxx", 'x', ModBlocks.PURPUR_BLOCK.get());
+			addShapedRecipe(ModBlocks.PURPUR_SLAB.newItemStack(6), "xxx", 'x', ModBlocks.PURPUR_PILLAR.get());
 		}
 		addShapedRecipe(ModBlocks.PURPUR_PILLAR.newItemStack(), "x", "x", 'x', ModBlocks.PURPUR_SLAB.get());
 		addShapedRecipe(ModBlocks.END_BRICKS.newItemStack(4), "xx", "xx", 'x', Blocks.end_stone);
 
-		addSmelting(ModItems.CHORUS_FRUIT.newItemStack(), ModItems.CHORUS_FRUIT_POPPED.newItemStack(), 0.0F);
-		addShapedRecipe(ModBlocks.END_ROD.newItemStack(), "x", "y", 'x', Items.blaze_rod, 'y', ModItems.CHORUS_FRUIT_POPPED.get());
-
-		addShapelessRecipe(ModItems.DRAGON_BREATH.newItemStack(), new ItemStack(Items.potionitem, 1, 8195), ModItems.CHORUS_FRUIT.get(), ModItems.CHORUS_FRUIT.get());
+		addSmelting(ModItems.CHORUS_FRUIT.newItemStack(), ModItems.CHORUS_FRUIT_POPPED.newItemStack(), 0.1F);
+		addShapedRecipe(ModBlocks.END_ROD.newItemStack(4), "x", "y", 'x', Items.blaze_rod, 'y', ModItems.CHORUS_FRUIT_POPPED.get());
 
 		addShapedRecipe(ModItems.END_CRYSTAL.newItemStack(), "xxx", "xyx", "xzx", 'x', "blockGlassColorless", 'y', Items.ender_eye, 'z', Items.ghast_tear);
 
@@ -1115,11 +1259,9 @@ public class ModRecipes {
 			for (int i = 0; i < ModBlocks.BEDS.length; i++) {
 				int j = i == 14 ? 15 : i;
 				addShapedRecipe(ModBlocks.BEDS[i].newItemStack(1), "###", "XXX", '#', new ItemStack(Blocks.wool, 1, j), 'X', "plankWood");
-				if (i > 0) {
-					addShapelessRecipe(ModBlocks.BEDS[i].newItemStack(1), ModBlocks.BEDS[0].get(), ore_dyes[~j & 15]);
-				}
+				addShapelessRecipe(ModBlocks.BEDS[i].newItemStack(1), getOtherColors(j, ModRecipes::getBed), ore_dyes[~j & 15]);
 			}
-			addShapelessRecipe(new ItemStack(Items.bed, 1), ModBlocks.BEDS[0].newItemStack(), ore_dyes[1]);
+			addShapelessRecipe(new ItemStack(Items.bed, 1), getOtherColors(14, ModRecipes::getBed), ore_dyes[1]);
 
 			addShapedRecipe(ModBlocks.MAGMA.newItemStack(), "xx", "xx", 'x', new ItemStack(Items.magma_cream));
 		}
@@ -1158,10 +1300,8 @@ public class ModRecipes {
 				addShapedRecipe(ModBlocks.SOUL_LANTERN.newItemStack(), "i", "x", 'x', "ingotIron", 'i', ModBlocks.SOUL_TORCH.get());
 			}
 		}
-		addShapedRecipe(ModBlocks.SOUL_TORCH.newItemStack(4), "i", "x", "s", 'x', "stickWood", 'i', "coal", 's', "soulSand");
-		addShapedRecipe(ModBlocks.SOUL_TORCH.newItemStack(4), "i", "x", "s", 'x', "stickWood", 'i', "coal", 's', "soulSoil");
-		addShapedRecipe(ModBlocks.SOUL_TORCH.newItemStack(4), "i", "x", "s", 'x', "stickWood", 'i', "charcoal", 's', "soulSand");
-		addShapedRecipe(ModBlocks.SOUL_TORCH.newItemStack(4), "i", "x", "s", 'x', "stickWood", 'i', "charcoal", 's', "soulSoil");
+		addShapedRecipe(ModBlocks.SOUL_TORCH.newItemStack(4), "i", "x", "s", 'x', "stickWood", 'i', new ItemStack(Items.coal, 1, OreDictionary.WILDCARD_VALUE), 's', "soulSand");
+		addShapedRecipe(ModBlocks.SOUL_TORCH.newItemStack(4), "i", "x", "s", 'x', "stickWood", 'i', new ItemStack(Items.coal, 1, OreDictionary.WILDCARD_VALUE), 's', "soulSoil");
 
 		if (!ModsList.GTNH.isLoaded()) {
 			addShapedRecipe(ModBlocks.BARREL.newItemStack(), "xsx", "x x", "xsx", 'x', "plankWood", 's', "slabWood");
@@ -1206,7 +1346,7 @@ public class ModRecipes {
 		}
 		addShapedRecipe(ModItems.NETHERITE_INGOT.newItemStack(9), "x", 'x', ModBlocks.NETHERITE_BLOCK.get());
 
-		addSmelting(ModBlocks.NETHER_GOLD_ORE.newItemStack(), new ItemStack(Items.gold_ingot), .1F);
+		addSmelting(ModBlocks.NETHER_GOLD_ORE.newItemStack(), new ItemStack(Items.gold_ingot), 1);
 
 		if (!ModsList.GTNH.isLoaded()) {
 			addSmelting(new ItemStack(Blocks.stone), ModBlocks.SMOOTH_STONE.newItemStack(), .1F);
@@ -1331,15 +1471,14 @@ public class ModRecipes {
 		//Copper door/trapdoor
 		if (!ModsList.GTNH.isLoaded()) {
 			addShapedRecipe(ModBlocks.COPPER_DOOR.newItemStack(3), "xx", "xx", "xx", 'x', ModItems.COPPER_INGOT.newItemStack());
-			addShapedRecipe(ModBlocks.COPPER_TRAPDOOR.newItemStack(2), "xxX", "xxX", 'x', ModItems.COPPER_INGOT.newItemStack());
+			addShapedRecipe(ModBlocks.COPPER_TRAPDOOR.newItemStack(), "xx", "xx", 'x', ModItems.COPPER_INGOT.newItemStack());
 			addShapedRecipe(ModBlocks.COPPER_BARS.newItemStack(16), "xxx", "xxx", 'x', "ingotCopper");
 			addShapedRecipe(ModItems.COPPER_NUGGET.newItemStack(9), "x", 'x', ModItems.COPPER_INGOT.newItemStack());
 			addShapedRecipe(ModItems.COPPER_INGOT.newItemStack(), "xxx", "xxx", "xxx", 'x', "nuggetCopper");
 		}
 		addShapedRecipe(ModBlocks.COPPER_CHAIN.newItemStack(), "n", "i", "n", 'n', "nuggetCopper", 'i', "ingotCopper");
 		addShapedRecipe(ModBlocks.COPPER_LANTERN.newItemStack(), "xxx", "xix", "xxx", 'x', "nuggetCopper", 'i', ModBlocks.COPPER_TORCH.get());
-		addShapedRecipe(ModBlocks.COPPER_TORCH.newItemStack(4), "n", "c", "s", 'n', "nuggetCopper", 'c', "coal", 's', "stickWood");
-		addShapedRecipe(ModBlocks.COPPER_TORCH.newItemStack(4), "n", "c", "s", 'n', "nuggetCopper", 'c', "charcoal", 's', "stickWood");
+		addShapedRecipe(ModBlocks.COPPER_TORCH.newItemStack(4), "n", "c", "s", 'n', "nuggetCopper", 'c', new ItemStack(Items.coal, 1, OreDictionary.WILDCARD_VALUE), 's', "stickWood");
 
 
 		boolean slimeball = true;
@@ -1382,11 +1521,11 @@ public class ModRecipes {
 				addShapelessRecipe(ModBlocks.CHISELED_COPPER.newItemStack(1, 6), waxString, ModBlocks.CHISELED_COPPER.newItemStack(1, 2));
 				addShapelessRecipe(ModBlocks.CHISELED_COPPER.newItemStack(1, 7), waxString, ModBlocks.CHISELED_COPPER.newItemStack(1, 3));
 
-				//Cut copper block to waxed cut copper blocks
-				addShapelessRecipe(ModBlocks.COPPER_BULB.newItemStack(1, 12), waxString, ModBlocks.COPPER_BULB.newItemStack(1, 4));
-				addShapelessRecipe(ModBlocks.COPPER_BULB.newItemStack(1, 13), waxString, ModBlocks.COPPER_BULB.newItemStack(1, 5));
-				addShapelessRecipe(ModBlocks.COPPER_BULB.newItemStack(1, 14), waxString, ModBlocks.COPPER_BULB.newItemStack(1, 6));
-				addShapelessRecipe(ModBlocks.COPPER_BULB.newItemStack(1, 15), waxString, ModBlocks.COPPER_BULB.newItemStack(1, 7));
+				//Copper bulb to waxed copper bulb
+				addShapelessRecipe(ModBlocks.COPPER_BULB.newItemStack(1, 8), waxString, ModBlocks.COPPER_BULB.newItemStack(1, 0));
+				addShapelessRecipe(ModBlocks.COPPER_BULB.newItemStack(1, 9), waxString, ModBlocks.COPPER_BULB.newItemStack(1, 1));
+				addShapelessRecipe(ModBlocks.COPPER_BULB.newItemStack(1, 10), waxString, ModBlocks.COPPER_BULB.newItemStack(1, 2));
+				addShapelessRecipe(ModBlocks.COPPER_BULB.newItemStack(1, 11), waxString, ModBlocks.COPPER_BULB.newItemStack(1, 3));
 
 				//Cut copper slabs to waxed cut copper slabs
 				addShapelessRecipe(ModBlocks.CUT_COPPER_SLAB.newItemStack(1, 4), waxString, ModBlocks.CUT_COPPER_SLAB.newItemStack(1));
@@ -1483,19 +1622,8 @@ public class ModRecipes {
 
 		addShapedRecipe(ModBlocks.DRIPSTONE_BLOCK.newItemStack(), "xx", "xx", 'x', ModBlocks.POINTED_DRIPSTONE.newItemStack());
 
-		for (int i = 0; i < getStewFlowers().size(); i++) {
-			ItemStack stew = ModItems.SUSPICIOUS_STEW.newItemStack();
-
-			PotionEffect effect = EtFuturum.getSuspiciousStewEffect(getStewFlowers().get(i));
-
-			stew.stackTagCompound = new NBTTagCompound();
-			NBTTagList effectsList = new NBTTagList();
-			stew.stackTagCompound.setTag(ItemSuspiciousStew.effectsList, effectsList);
-			NBTTagCompound potionEffect = new NBTTagCompound();
-			potionEffect.setByte(ItemSuspiciousStew.stewEffect, (byte) effect.getPotionID());
-			potionEffect.setInteger(ItemSuspiciousStew.stewEffectDuration, effect.getDuration());
-			effectsList.appendTag(potionEffect);
-			addShapelessRecipe(stew, Blocks.red_mushroom, Blocks.brown_mushroom, Items.bowl, getStewFlowers().get(i));
+		for (ItemStack flower : getStewFlowers()) {
+			addShapelessRecipe(createStew(flower), getMushrooms(), getMushrooms(), "bowlWood", flower);
 		}
 
 		if (!ModsList.GTNH.isLoaded()) {
@@ -1505,7 +1633,8 @@ public class ModRecipes {
 				boolean isOak = entry.getKey().equals("minecraft:oak");
 				ItemStack boat = (isOak && ConfigBlocksItems.replaceOldBoats ? new ItemStack(Items.boat) : entry.getValue().getBoatItem());
 				if (key.endsWith("_chest")) {
-					ItemStack inputBoat = ItemNewBoat.BOAT_INFO.get(key.substring(0, key.indexOf("_chest"))).getBoatItem();
+					String wood = key.substring(0, key.indexOf("_chest"));
+					ItemStack inputBoat = wood.equals("minecraft:oak") && ConfigBlocksItems.replaceOldBoats ? new ItemStack(Items.boat) : ItemNewBoat.BOAT_INFO.get(wood).getBoatItem();
 					addShapelessRecipe(boat, "chestWood", inputBoat);
 				} else {
 					if (isOak) { //We're using the plankWood tag for this, so it needs to be in the vanilla sorter
@@ -1601,6 +1730,8 @@ public class ModRecipes {
 		}
 
 		addShapedRecipe(ModBlocks.HONEY_BLOCK.newItemStack(), "HH", "HH", 'H', ModItems.HONEY_BOTTLE.get());
+		addShapelessRecipe(ModItems.HONEY_BOTTLE.newItemStack(4), ModBlocks.HONEY_BLOCK.newItemStack(), Items.glass_bottle, Items.glass_bottle, Items.glass_bottle, Items.glass_bottle);
+		addShapelessRecipe(new ItemStack(Items.sugar, 3), ModItems.HONEY_BOTTLE.newItemStack());
 		addShapedRecipe(ModBlocks.HONEYCOMB_BLOCK.newItemStack(), "HH", "HH", 'H', "materialHoneycomb");
 		addShapedRecipe(ModBlocks.BEEHIVE.newItemStack(), "WWW", "HHH", "WWW", 'W', "plankWood", 'H', "materialHoneycomb");
 
@@ -1700,7 +1831,7 @@ public class ModRecipes {
 
 		addShapedRecipe(ModBlocks.RAW_ORE_BLOCK.newItemStack(1, 2), "xxx", "xxx", "xxx", 'x', ModItems.RAW_ORE.newItemStack(1, 2));
 		addShapedRecipe(ModItems.RAW_ORE.newItemStack(9, 2), "x", 'x', ModBlocks.RAW_ORE_BLOCK.newItemStack(1, 2));
-		addSmelting(ModItems.RAW_ORE.newItemStack(1, 2), new ItemStack(Items.gold_ingot, 1, 0), 0.7F);
+		addSmelting(ModItems.RAW_ORE.newItemStack(1, 2), new ItemStack(Items.gold_ingot, 1, 0), 1);
 
 		registerGeneralRawOres();
 		registerModSupportRawOres();
@@ -1861,27 +1992,51 @@ public class ModRecipes {
 		registerOre("raw" + StringUtils.capitalize(tagNoPrefix), stack);
 	}
 
+	private static ItemStack createStew(ItemStack flower) {
+		PotionEffect effect = EtFuturum.getSuspiciousStewEffect(flower);
+		NBTTagCompound nbt = new NBTTagCompound();
+		nbt.setByte(ItemSuspiciousStew.stewEffect, (byte) effect.getPotionID());
+		nbt.setInteger(ItemSuspiciousStew.stewEffectDuration, effect.getDuration());
+		NBTTagList effects = new NBTTagList();
+		effects.appendTag(nbt);
+		ItemStack stew = ModItems.SUSPICIOUS_STEW.newItemStack();
+		stew.setTagInfo(ItemSuspiciousStew.effectsList, effects);
+		return stew;
+	}
+
+	/**
+	 * One of each effect, in the order of the flowers, or none if they are turned off.
+	 */
+	public static List<ItemStack> getSuspiciousStews() {
+		List<ItemStack> stews = new ArrayList<>();
+		if (ModItems.SUSPICIOUS_STEW.isEnabled()) {
+			for (ItemStack flower : getStewFlowers()) {
+				ItemStack stew = createStew(flower);
+				if (stews.stream().noneMatch(other -> ItemStack.areItemStackTagsEqual(other, stew))) {
+					stews.add(stew);
+				}
+			}
+		}
+		return stews;
+	}
+
+	/**
+	 * In the order that their items have in newer versions.
+	 */
 	private static List<ItemStack> getStewFlowers() {
 		List<ItemStack> list = new ArrayList<>();
 
-		list.add(new ItemStack(Blocks.red_flower, 1, 2));
-		list.add(new ItemStack(Blocks.red_flower, 1, 3));
-		list.add(new ItemStack(Blocks.red_flower, 1, 1));
 		list.add(new ItemStack(Blocks.yellow_flower, 1));
-		list.add(new ItemStack(Blocks.red_flower, 1, 8));
-		list.add(new ItemStack(Blocks.red_flower, 1, 0));
-		list.add(new ItemStack(Blocks.red_flower, 1, 4));
-		list.add(new ItemStack(Blocks.red_flower, 1, 5));
-		list.add(new ItemStack(Blocks.red_flower, 1, 6));
-		list.add(new ItemStack(Blocks.red_flower, 1, 7));
-
-		list.add(ModBlocks.LILY_OF_THE_VALLEY.newItemStack());
-		list.add(ModBlocks.CORNFLOWER.newItemStack());
-		list.add(ModBlocks.WITHER_ROSE.newItemStack());
 		list.add(ModBlocks.GOLDEN_DANDELION.newItemStack());
-		list.add(ModBlocks.TORCHFLOWER.newItemStack());
-		list.add(ModBlocks.CLOSED_EYEBLOSSOM.newItemStack());
 		list.add(ModBlocks.OPEN_EYEBLOSSOM.newItemStack());
+		list.add(ModBlocks.CLOSED_EYEBLOSSOM.newItemStack());
+		for (int i = 0; i <= 8; i++) {
+			list.add(new ItemStack(Blocks.red_flower, 1, i));
+		}
+		list.add(ModBlocks.CORNFLOWER.newItemStack());
+		list.add(ModBlocks.LILY_OF_THE_VALLEY.newItemStack());
+		list.add(ModBlocks.WITHER_ROSE.newItemStack());
+		list.add(ModBlocks.TORCHFLOWER.newItemStack());
 
 		return list;
 	}
@@ -1919,8 +2074,8 @@ public class ModRecipes {
 	}
 
 	private static void addSmelting(Item input, ItemStack output, float exp) {
-		if (validateItems(input) && validateItems(output)) {
-			GameRegistry.addSmelting(input, output, exp);
+		if (validateItems(input)) {
+			addSmelting(new ItemStack(input, 1, OreDictionary.WILDCARD_VALUE), output, exp);
 		}
 	}
 
@@ -1953,6 +2108,9 @@ public class ModRecipes {
 			addTemplateRecipe(ModItems.SMITHING_TEMPLATE.newItemStack(), new ItemStack(Blocks.netherrack));
 			for (TrimPattern pattern : TrimPattern.VALUES) {
 				addTemplateRecipe(ItemSmithingTemplate.newStack(pattern, 1), getTemplateBlock(pattern));
+				if (pattern == TrimPattern.BOLT) {
+					addTemplateRecipe(ItemSmithingTemplate.newStack(pattern, 1), ModBlocks.COPPER_BLOCK.newItemStack(1, 8));
+				}
 			}
 		}
 		addShapedRecipe(ModItems.LEATHER_HORSE_ARMOR.newItemStack(), "x x", "xxx", "x x", 'x', Items.leather);
@@ -1966,6 +2124,9 @@ public class ModRecipes {
 			smeltGear(ModItems.COPPER_NUGGET.newItemStack(), ModItems.COPPER_HELMET.get(), ModItems.COPPER_CHESTPLATE.get(), ModItems.COPPER_LEGGINGS.get(), ModItems.COPPER_BOOTS.get(),
 					ModItems.COPPER_PICKAXE.get(), ModItems.COPPER_SHOVEL.get(), ModItems.COPPER_AXE.get(), ModItems.COPPER_HOE.get(), ModItems.COPPER_SWORD.get(),
 					ModItems.COPPER_HORSE_ARMOR.get(), ModItems.COPPER_SPEAR.get());
+			addSmelting(ModItems.NAUTILUS_ARMOR.newItemStack(1, 0), ModItems.COPPER_NUGGET.newItemStack(), 0.1F);
+			addSmelting(ModItems.NAUTILUS_ARMOR.newItemStack(1, 1), ModItems.NUGGET_IRON.newItemStack(), 0.1F);
+			addSmelting(ModItems.NAUTILUS_ARMOR.newItemStack(1, 2), new ItemStack(Items.gold_nugget), 0.1F);
 		}
 	}
 
@@ -1982,13 +2143,14 @@ public class ModRecipes {
 	}
 
 	private static void addSmelting(Block input, ItemStack output, float exp) {
-		if (validateItems(input) && validateItems(output)) {
-			GameRegistry.addSmelting(input, output, exp);
+		if (validateItems(input)) {
+			addSmelting(new ItemStack(input, 1, OreDictionary.WILDCARD_VALUE), output, exp);
 		}
 	}
 
 	private static void addSmelting(ItemStack input, ItemStack output, float exp) {
 		if (validateItems(input) && validateItems(output)) {
+			smelting.put(input, output);
 			GameRegistry.addSmelting(input, output, exp);
 		}
 	}
@@ -2047,6 +2209,7 @@ public class ModRecipes {
 	public static boolean validateItems(Object... objects) {
 		for (Object object : objects) {
 			if (object == null || object == Blocks.air) return false;
+			if (object instanceof List && ((List<?>) object).isEmpty()) return false;
 			if (object instanceof String) continue;
 
 			if (object instanceof ItemStack) {

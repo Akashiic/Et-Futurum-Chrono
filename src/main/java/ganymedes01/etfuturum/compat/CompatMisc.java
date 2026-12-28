@@ -101,6 +101,14 @@ public class CompatMisc {
 
 
 	public static void runModHooksLoadComplete() {
+		if (ModsList.MINEFACTORY_RELOADED.isLoaded()) {
+			CompatFarmMachines.registerMineFactoryReloaded();
+		}
+
+		if (ModsList.FORESTRY.isLoaded()) {
+			CompatFarmMachines.registerForestry();
+		}
+
 		if (ModBlocks.SPONGE.isEnabled() && ModsList.BIOMES_O_PLENTY.isLoaded()) {
 			try {
 				Field featureMapField = Class.forName("biomesoplenty.common.world.generation.WorldGenFieldAssociation").getDeclaredField("featureMap");

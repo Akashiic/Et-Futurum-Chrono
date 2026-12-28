@@ -2,6 +2,8 @@ package ganymedes01.etfuturum.blocks;
 
 import ganymedes01.etfuturum.client.particle.CustomParticles;
 import ganymedes01.etfuturum.core.utils.IInitAction;
+import ganymedes01.etfuturum.entities.AirSupply;
+import ganymedes01.etfuturum.entities.EntityNewBoat;
 import ganymedes01.etfuturum.lib.Reference;
 import ganymedes01.etfuturum.lib.RenderIDs;
 import ganymedes01.etfuturum.recipes.ModRecipes;
@@ -15,9 +17,11 @@ import net.minecraft.client.particle.EntityFX;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.entity.projectile.EntityArrow;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.Item;
 import net.minecraft.util.AxisAlignedBB;
+import net.minecraft.util.MathHelper;
 import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
@@ -52,24 +56,12 @@ public class BlockBubbleColumn extends BaseBlock implements IInitAction {
 	@Override
 	public void randomDisplayTick(World worldIn, int x, int y, int z, Random random) {
 		super.randomDisplayTick(worldIn, x, y, z, random);
-		int particleSetting = Minecraft.getMinecraft().gameSettings.particleSetting;
 		boolean up = isUp(worldIn.getBlockMetadata(x, y, z));
 		if (up) {
-			// Centered bubble: always spawned regardless of setting
 			CustomParticles.spawnBubbleColumnUp(worldIn, x + 0.5, y, z + 0.5, 0, 0.04, 0);
-			// Random bubble: always (All), 60% chance (Decreased), skip (Minimal)
-			if (particleSetting == 0 || (particleSetting == 1 && random.nextFloat() < 0.6f)) {
-				CustomParticles.spawnBubbleColumnUp(worldIn,
-					x + random.nextFloat(), y + random.nextFloat(), z + random.nextFloat(), 0, 0.04, 0);
-			}
+			CustomParticles.spawnBubbleColumnUp(worldIn, x + random.nextFloat(), y + random.nextFloat(), z + random.nextFloat(), 0, 0.04, 0);
 		} else {
-			// All: 50%, Decreased: 40%, Minimal: 25%
-			boolean spawn = particleSetting == 0 ? random.nextInt(2) == 0
-						  : particleSetting == 1 ? random.nextFloat() < 0.4f
-						  : random.nextInt(4) == 0;
-			if (spawn) {
-				CustomParticles.spawnWaterCurrentDown(worldIn, x + 0.5, y + 0.8, z + 0.5);
-			}
+			CustomParticles.spawnWaterCurrentDown(worldIn, x + 0.5, y + 0.8, z);
 		}
 		if (random.nextInt(200) == 0) {
 			worldIn.playSound(x + random.nextFloat(), y + random.nextFloat(), z + random.nextFloat(),
@@ -82,50 +74,28 @@ public class BlockBubbleColumn extends BaseBlock implements IInitAction {
 		// dont have particles trigger this; gets a little too crazy
 		if (worldIn.isRemote && entityIn instanceof EntityFX) return;
 
-		int meta = worldIn.getBlockMetadata(x, y, z);
-		boolean isUp = isUp(meta);
-
-		Block blockAbove = worldIn.getBlock(x, y + 1, z);
-		if (blockAbove == Blocks.air) {
-			if (isUp) {
-				entityIn.motionY = Math.min(1.8D, entityIn.motionY + 0.1D);
-				entityIn.fallDistance = 0;
-			} else {
-				entityIn.motionY = Math.max(-0.9D, entityIn.motionY - 0.03D);
+		boolean isUp = isUp(worldIn.getBlockMetadata(x, y, z));
+		if (isSurface(worldIn, x, y, z)) {
+			if (entityIn instanceof EntityNewBoat) {
+				((EntityNewBoat) entityIn).onAboveBubbleColumn(!isUp);
+				return;
+			}
+			if (!isFlying(entityIn)) {
+				push(entityIn, isUp ? 0.1D : -0.03D, 1.8D, -0.9D);
 			}
 
 			// handle splash effects
 			if (worldIn.isRemote) {
 				for (int i = 0; i < 2; i++) {
-					worldIn.spawnParticle("splash",
-							x + worldIn.rand.nextDouble(),
-						y + 1,
-							z + worldIn.rand.nextDouble(),
-						0,
-						0,
-						0
-					);
-					worldIn.spawnParticle("bubble",
-							x + worldIn.rand.nextDouble(),
-							y + 1,
-							z + worldIn.rand.nextDouble(),
-							0,
-							0,
-							0
-					);
+					worldIn.spawnParticle("splash", x + worldIn.rand.nextDouble(), y + 1, z + worldIn.rand.nextDouble(), 0, 0, 0);
+					worldIn.spawnParticle("bubble", x + worldIn.rand.nextDouble(), y + 1, z + worldIn.rand.nextDouble(), 0, 0, 0);
 				}
 			}
 		} else {
-			boolean playerFlying = (entityIn instanceof EntityPlayer player)
-				&& player.capabilities.isFlying;
-			if (!playerFlying) {
-				if (isUp) {
-					entityIn.motionY = Math.min(0.7D, entityIn.motionY + 0.6D);
-				} else {
-					entityIn.motionY = Math.max(-0.3D, entityIn.motionY - 0.3D);
-				}
+			if (!isFlying(entityIn)) {
+				push(entityIn, isUp ? 0.06D : -0.03D, 0.7D, -0.3D);
+				entityIn.fallDistance = 0;
 			}
-			entityIn.fallDistance = 0;
 
 			if (worldIn.isRemote && entityIn instanceof EntityPlayerSP player) {
 				if (lastColumnSoundTick == -1 || entityIn.ticksExisted - lastColumnSoundTick > 1) {
@@ -136,9 +106,37 @@ public class BlockBubbleColumn extends BaseBlock implements IInitAction {
 			}
 		}
 
-		if (entityIn instanceof EntityLivingBase) {
-			entityIn.setAir(300);
+		if (entityIn instanceof EntityLivingBase && hasEyesInside(entityIn, x, y, z)) {
+			AirSupply.refillUnderWater(entityIn);
 		}
+	}
+
+	/**
+	 * @return If the block above neither stops anything nor is a liquid
+	 */
+	private static boolean isSurface(World world, int x, int y, int z) {
+		Block above = world.getBlock(x, y + 1, z);
+		return !above.getMaterial().isLiquid() && above.getCollisionBoundingBoxFromPool(world, x, y + 1, z) == null;
+	}
+
+	private static boolean isFlying(Entity entity) {
+		return entity instanceof EntityPlayer && ((EntityPlayer) entity).capabilities.isFlying;
+	}
+
+	/**
+	 * Arrows have no limit.
+	 */
+	private static void push(Entity entity, double speed, double max, double min) {
+		double motion = entity.motionY + speed;
+		if (!(entity instanceof EntityArrow)) {
+			motion = speed > 0 ? Math.min(max, motion) : Math.max(min, motion);
+		}
+		entity.motionY = motion;
+	}
+
+	private static boolean hasEyesInside(Entity entity, int x, int y, int z) {
+		return MathHelper.floor_double(entity.posX) == x && MathHelper.floor_double(entity.posZ) == z
+				&& MathHelper.floor_double(entity.posY + entity.getEyeHeight()) == y;
 	}
 
 	protected String getBubblingNoise(World world, int x, int y, int z, int meta, Random random) {

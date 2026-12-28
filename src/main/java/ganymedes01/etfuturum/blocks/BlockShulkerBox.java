@@ -26,6 +26,8 @@ import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
+import net.minecraft.inventory.Container;
+import net.minecraft.inventory.IInventory;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
@@ -46,6 +48,12 @@ import java.util.List;
 
 public class BlockShulkerBox extends BlockContainer {
 
+	private static final int INVISIBLE_RENDER_TYPE = -1;
+
+	/** The metadata of the dyes in the order that newer versions show the boxes in, plus one, because 0 is the box without a dye */
+	private static final byte[] COLORS_IN_TAB = {0, 1, 9, 8, 16, 13, 15, 2, 5, 6, 14, 10, 4, 12, 11, 3, 7};
+	private static final byte[] NO_COLORS = {0};
+
 	public IIcon[] colorIcons = new IIcon[17];
 
 	public BlockShulkerBox() {
@@ -63,6 +71,16 @@ public class BlockShulkerBox extends BlockContainer {
 	public float getExplosionResistance(Entity par1Entity, World world, int x, int y, int z, double explosionX, double explosionY, double explosionZ) {
 		if (((TileEntityShulkerBox) world.getTileEntity(x, y, z)).type.ordinal() >= 7) return 10000F;
 		return super.getExplosionResistance(par1Entity, world, x, y, z, explosionX, explosionY, explosionZ);
+	}
+
+	@Override
+	public boolean hasComparatorInputOverride() {
+		return true;
+	}
+
+	@Override
+	public int getComparatorInputOverride(World world, int x, int y, int z, int side) {
+		return world.getTileEntity(x, y, z) instanceof IInventory inventory ? Container.calcRedstoneFromInventory(inventory) : 0;
 	}
 
 	@Override
@@ -158,7 +176,7 @@ public class BlockShulkerBox extends BlockContainer {
 			}
 
 			if (flag) {
-				player.openGui(EtFuturum.instance, GUIIDs.SHULKER_BOX, world, x, y, z);
+				player.openGui(EtFuturum.instance, GUIIDs.withType(GUIIDs.SHULKER_BOX, shulker.type), world, x, y, z);
 			}
 
 			return true;
@@ -271,7 +289,7 @@ public class BlockShulkerBox extends BlockContainer {
 
 	@Override
 	public int getRenderType() {
-		return 22;
+		return INVISIBLE_RENDER_TYPE;
 	}
 
 	@Override
@@ -376,7 +394,7 @@ public class BlockShulkerBox extends BlockContainer {
 	@Override
 	public void getSubBlocks(Item item, CreativeTabs tab, List<ItemStack> subItems) {
 		for (byte i = 0; i <= (ModsList.IRON_CHEST.isLoaded() && ConfigModCompat.shulkerBoxesIronChest ? 7 : 0); i++) {
-			for (byte j = 0; j <= (ConfigBlocksItems.enableDyedShulkerBoxes ? 16 : 0); j++) {
+			for (byte j : ConfigBlocksItems.enableDyedShulkerBoxes ? COLORS_IN_TAB : NO_COLORS) {
 
 				NBTTagCompound tag = new NBTTagCompound();
 				ItemStack stack = new ItemStack(item, 1);

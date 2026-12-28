@@ -2,8 +2,12 @@ package ganymedes01.etfuturum.entities;
 
 import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.ModItems;
+import ganymedes01.etfuturum.advancement.OverworldAdvancement;
 import ganymedes01.etfuturum.blocks.BlockPowderSnow;
+import ganymedes01.etfuturum.entities.ai.EntityAIFollowAdult;
+import ganymedes01.etfuturum.entities.ai.EntityAIIdleWalk;
 import ganymedes01.etfuturum.entities.ai.EntityAITemptWith;
+import ganymedes01.etfuturum.entities.ai.walking.RandomPlaces;
 import ganymedes01.etfuturum.lib.Reference;
 import ganymedes01.etfuturum.spectator.SpectatorMode;
 import ganymedes01.etfuturum.vibration.VibrationEvent;
@@ -15,13 +19,10 @@ import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.EnumCreatureAttribute;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.EntityAIBase;
-import net.minecraft.entity.ai.EntityAIFollowParent;
 import net.minecraft.entity.ai.EntityAILookIdle;
 import net.minecraft.entity.ai.EntityAIMate;
 import net.minecraft.entity.ai.EntityAISwimming;
-import net.minecraft.entity.ai.EntityAIWander;
 import net.minecraft.entity.ai.EntityAIWatchClosest;
-import net.minecraft.entity.ai.RandomPositionGenerator;
 import net.minecraft.entity.passive.EntityAnimal;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
@@ -40,13 +41,13 @@ import java.util.Locale;
 /**
  * Rolls up when it is scared, and loses scutes.
  */
-public class EntityArmadillo extends EntityAnimal {
+public class EntityArmadillo extends EntityAnimal implements IHeadTurnLimit {
 
 	private static final int STATE = 16;
 	private static final byte PEEK_EVENT = 64;
 	private static final float BABY_SCALE = 0.6F;
 	private static final int DANGER_TICKS = 80;
-	private static final int DANGER_CHECK_INTERVAL = 10;
+	private static final int DANGER_CHECK_INTERVAL = 5;
 	private static final double SCARE_DISTANCE = 7;
 	private static final double SCARE_HEIGHT = 2;
 	private static final int MIN_SCUTE_TICKS = 6000;
@@ -59,6 +60,7 @@ public class EntityArmadillo extends EntityAnimal {
 
 	private int stateTicks;
 	private int dangerTicks;
+	private boolean curlsUp;
 	private int panicTicks;
 	private boolean panicking;
 	private int scuteTicks;
@@ -73,11 +75,21 @@ public class EntityArmadillo extends EntityAnimal {
 		tasks.addTask(1, new PanicTask());
 		tasks.addTask(2, new RollUpTask());
 		tasks.addTask(3, new EntityAIMate(this, 1));
-		tasks.addTask(4, new EntityAITemptWith(this, 1.25D, this::isBreedingItem));
-		tasks.addTask(5, new EntityAIFollowParent(this, 1.25D));
-		tasks.addTask(6, new EntityAIWander(this, 1));
-		tasks.addTask(7, new EntityAIWatchClosest(this, EntityPlayer.class, 6));
+		tasks.addTask(4, new EntityAITemptWith(this, 1.25D, this::isBreedingItem) {
+			@Override
+			protected double getStopDistance() {
+				return isChild() ? 1 : 2;
+			}
+		});
+		tasks.addTask(5, new EntityAIFollowAdult(this, 1.25D));
+		tasks.addTask(6, new EntityAIIdleWalk(this, 1, 1, 1, 1, EntityPlayer.class, 6));
+		tasks.addTask(7, new EntityAIWatchClosest(this, EntityPlayer.class, 6, 0.045F));
 		tasks.addTask(8, new EntityAILookIdle(this));
+	}
+
+	@Override
+	public float getMaxHeadTurn() {
+		return isScared() ? 0 : 32;
 	}
 
 	@Override
@@ -214,24 +226,31 @@ public class EntityArmadillo extends EntityAnimal {
 			resetInLove();
 			playSound(getSound("roll"), getSoundVolume(), getSoundPitch());
 			setState(State.ROLLING);
+			VibrationManager.emit(VibrationEvent.ENTITY_ACTION, this);
 		}
 	}
 
 	private void rollOut() {
 		if (isScared()) {
 			playSound(getSound("unroll_finish"), getSoundVolume(), getSoundPitch());
+			VibrationManager.emit(VibrationEvent.ENTITY_ACTION, this);
 			setState(State.IDLE);
 		}
 	}
 
 	@Override
 	public boolean attackEntityFrom(DamageSource source, float amount) {
-		return super.attackEntityFrom(source, isScared() ? Math.max(0, (amount - 1) / 2) : amount);
+		//It curls up before the sound
+		curlsUp = source.getEntity() instanceof EntityLivingBase && canStayRolledUp();
+		boolean isHurt = super.attackEntityFrom(source, isScared() ? Math.max(0, (amount - 1) / 2) : amount);
+		curlsUp = false;
+		if (isHurt) {
+			reactTo(source);
+		}
+		return isHurt;
 	}
 
-	@Override
-	protected void damageEntity(DamageSource source, float amount) {
-		super.damageEntity(source, amount);
+	private void reactTo(DamageSource source) {
 		if (worldObj.isRemote || getHealth() <= 0) {
 			return;
 		}
@@ -335,6 +354,9 @@ public class EntityArmadillo extends EntityAnimal {
 		}
 		if (!worldObj.isRemote) {
 			dropItem(ModItems.ARMADILLO_SCUTE.get(), 1);
+			if (player != null) {
+				OverworldAdvancement.BRUSH_ARMADILLO.award(player);
+			}
 			playSound(getSound("brush"), 1, 1);
 			VibrationManager.emit(worldObj, VibrationEvent.ENTITY_INTERACT, posX, boundingBox.minY, posZ, player, null);
 		}
@@ -397,7 +419,7 @@ public class EntityArmadillo extends EntityAnimal {
 
 	@Override
 	protected String getHurtSound() {
-		return getSound(isScared() ? "hurt_reduced" : "hurt");
+		return getSound(isScared() || curlsUp ? "hurt_reduced" : "hurt");
 	}
 
 	@Override
@@ -437,7 +459,7 @@ public class EntityArmadillo extends EntityAnimal {
 		}
 
 		private boolean move() {
-			Vec3 target = RandomPositionGenerator.findRandomTarget(EntityArmadillo.this, 5, 4);
+			Vec3 target = RandomPlaces.onLand(EntityArmadillo.this, 5, 4);
 			return target != null && getNavigator().tryMoveToXYZ(target.xCoord, target.yCoord, target.zCoord, 2);
 		}
 
@@ -515,7 +537,7 @@ public class EntityArmadillo extends EntityAnimal {
 				}
 				return;
 			}
-			boolean isDangerNear = dangerTicks >= NEAR_DANGER_TICKS;
+			boolean isDangerNear = dangerTicks > NEAR_DANGER_TICKS;
 			if (isDangerNear != wasDangerNear) {
 				peekTicks = pickPeekTicks();
 				wasDangerNear = isDangerNear;

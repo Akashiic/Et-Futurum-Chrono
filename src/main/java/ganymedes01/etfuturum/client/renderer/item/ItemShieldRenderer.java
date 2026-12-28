@@ -7,100 +7,92 @@ import ganymedes01.etfuturum.client.renderer.tileentity.TileEntityBannerRenderer
 import ganymedes01.etfuturum.items.ItemShield;
 import ganymedes01.etfuturum.tileentities.TileEntityBanner;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.entity.RenderItem;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.ResourceLocation;
-import net.minecraftforge.client.IItemRenderer;
 import org.lwjgl.opengl.GL11;
-import org.lwjgl.opengl.GL12;
 
-public class ItemShieldRenderer implements IItemRenderer {
+public class ItemShieldRenderer extends ItemDisplayRenderer {
 
 	private static final ResourceLocation TEXTURE = new ResourceLocation("textures/entity/shield/shield_base_nopattern.png");
 	private static final ResourceLocation BANNER_BASE = new ResourceLocation("textures/entity/shield/shield_base.png");
 	private static final ModelShield MODEL = new ModelShield();
 
+	private static final Display RAISED_THIRD_PERSON = new Display(45, 155, 0, -3.49F, 11, -2, 1);
+	private static final Display RAISED_FIRST_PERSON = new Display(0, 180, -5, -15, 3.25F, -11, 1.25F);
+	private static final Display LEFT_THIRD_PERSON = new Display(0, 90, 0, 10, 6, 12, 1);
+	private static final Display LEFT_FIRST_PERSON = new Display(0, 180, 5, 10, 0, -10, 1.25F);
+	private static final Display RAISED_LEFT_THIRD_PERSON = new Display(45, 155, 0, 11.51F, 7, 2.5F, 1);
+	private static final Display RAISED_LEFT_FIRST_PERSON = new Display(0, 180, -5, 5, 5, -11, 1.25F);
+	private static final Display SHELF = new Display(0, 0, 0, 11, 11.2F, 8.7F, 1.4F);
+	private static final float FLOOR = -11 / 16F;
+
 	private final TileEntityBanner banner = new TileEntityBanner();
 
-	@Override
-	public boolean handleRenderType(ItemStack stack, ItemRenderType type) {
-		return type != ItemRenderType.FIRST_PERSON_MAP;
+	public ItemShieldRenderer() {
+		super(new Display(15, -25, -5, 2, 3, 0, 0.65F), new Display(0, 0, 0, 2, 4, 2, 0.25F), new Display(0, 180, 0, -4.5F, 4.5F, -5, 0.55F),
+				new Display(0, 90, 0, 10, 6, -4, 1), new Display(0, 180, 5, -10, 1.75F, -10, 1.25F));
 	}
 
 	@Override
-	public boolean shouldUseRenderHelper(ItemRenderType type, ItemStack stack, ItemRendererHelper helper) {
-		return type == ItemRenderType.ENTITY && (helper == ItemRendererHelper.ENTITY_BOBBING || helper == ItemRendererHelper.ENTITY_ROTATION);
+	protected Display getShelfDisplay() {
+		return SHELF;
+	}
+
+	@Override
+	protected float getModelFloor() {
+		return FLOOR;
+	}
+
+	@Override
+	protected void moveToHand() {
+		HandTransforms.undoForgeTransform();
+		HandTransforms.moveToHand();
+	}
+
+	@Override
+	protected Display getThirdPerson(ItemStack stack, Object... data) {
+		if (HandMirror.isMirrored()) {
+			return isRaised(stack, data) ? RAISED_LEFT_THIRD_PERSON : LEFT_THIRD_PERSON;
+		}
+		return isRaised(stack, data) ? RAISED_THIRD_PERSON : super.getThirdPerson(stack, data);
+	}
+
+	@Override
+	protected Display getFirstPerson(ItemStack stack, Object... data) {
+		if (HandMirror.isMirrored()) {
+			return isRaised(stack, data) ? RAISED_LEFT_FIRST_PERSON : LEFT_FIRST_PERSON;
+		}
+		return isRaised(stack, data) ? RAISED_FIRST_PERSON : super.getFirstPerson(stack, data);
 	}
 
 	@Override
 	public void renderItem(ItemRenderType type, ItemStack stack, Object... data) {
-		GL11.glPushMatrix();
-		switch (type) {
-			case EQUIPPED_FIRST_PERSON -> {
-				HandTransforms.undoForgeTransform();
-				HandTransforms.moveToFirstPersonHand();
-				if (isRaised(stack, data)) {
-					HandTransforms.display(0, 180, -5, -15, 3.25F, -11, 1.25F);
-				} else {
-					HandTransforms.display(0, 180, 5, -10, 1.75F, -10, 1.25F);
-				}
-			}
-			case EQUIPPED -> {
-				HandTransforms.undoForgeTransform();
-				HandTransforms.moveToHand();
-				if (isRaised(stack, data)) {
-					HandTransforms.display(45, 155, 0, -3.49F, 11, -2, 1);
-				} else {
-					HandTransforms.display(0, 90, 0, 10, 6, -4, 1);
-				}
-			}
-			case INVENTORY -> {
-				HandTransforms.moveToSlot();
-				HandTransforms.display(15, -25, -5, 2, 3, 0, 0.65F);
-			}
-			default -> {
-				if (RenderItem.renderInFrame) {
-					HandTransforms.moveToFrame();
-					HandTransforms.display(0, 180, 0, -4.5F, 4.5F, -5, 0.55F);
-				} else {
-					GL11.glScalef(2, 2, 2);
-					HandTransforms.display(0, 0, 0, 2, 4, 2, 0.25F);
-				}
-			}
-		}
-		GL11.glScalef(1, -1, -1);
 		if (type == ItemRenderType.INVENTORY) {
-			GL11.glEnable(GL11.GL_LIGHTING);
-			GL11.glEnable(GL11.GL_DEPTH_TEST);
+			ItemLight.FRONT.moveLights();
 		}
-		HandMirror.drawUnmirrored(() -> renderModel(stack));
+		super.renderItem(type, stack, data);
 		if (type == ItemRenderType.INVENTORY) {
-			GL11.glDisable(GL11.GL_LIGHTING);
+			ItemLight.BLOCK.moveLights();
 		}
-		GL11.glPopMatrix();
 	}
 
 	private static boolean isRaised(ItemStack stack, Object[] data) {
 		return data[1] instanceof EntityPlayer player && player.getItemInUse() == stack;
 	}
 
-	private void renderModel(ItemStack stack) {
+	@Override
+	protected void renderModel(ItemStack stack) {
+		GL11.glScalef(1, -1, -1);
 		ResourceLocation texture = null;
 		if (ItemShield.hasBanner(stack)) {
 			banner.setItemValues(stack);
 			texture = TileEntityBannerRenderer.getTexture(banner, "shield_", BANNER_BASE, "textures/entity/shield/");
 		}
 		Minecraft.getMinecraft().getTextureManager().bindTexture(texture == null ? TEXTURE : texture);
-		boolean rescale = GL11.glIsEnabled(GL12.GL_RESCALE_NORMAL);
-		GL11.glEnable(GL12.GL_RESCALE_NORMAL);
-		GL11.glColor4f(1, 1, 1, 1);
 		MODEL.render();
 		if (stack.isItemEnchanted()) {
 			ModelGlint.render(MODEL::render);
-		}
-		if (!rescale) {
-			GL11.glDisable(GL12.GL_RESCALE_NORMAL);
 		}
 	}
 }

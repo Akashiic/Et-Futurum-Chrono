@@ -2,6 +2,7 @@ package ganymedes01.etfuturum.core.handlers;
 
 import com.google.common.collect.Lists;
 import cpw.mods.fml.client.FMLClientHandler;
+import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.InputEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
@@ -29,6 +30,7 @@ import ganymedes01.etfuturum.client.WorldIconManager;
 import ganymedes01.etfuturum.client.gui.GuiConfigWarning;
 import ganymedes01.etfuturum.client.gui.GuiGamemodeSwitcher;
 import ganymedes01.etfuturum.client.particle.DeferredBubbleFX;
+import ganymedes01.etfuturum.client.particle.ExplosionParticles;
 import ganymedes01.etfuturum.client.particle.NetherParticles;
 import ganymedes01.etfuturum.client.renderer.entity.elytra.LayerBetterElytra;
 import ganymedes01.etfuturum.client.sound.BeeFlySound;
@@ -37,8 +39,10 @@ import ganymedes01.etfuturum.client.sound.EndFlashSound;
 import ganymedes01.etfuturum.client.sound.MoodSounds;
 import ganymedes01.etfuturum.client.sound.ElytraSound;
 import ganymedes01.etfuturum.client.sound.ModSounds;
+import ganymedes01.etfuturum.client.sound.NoteBlockInstruments;
 import ganymedes01.etfuturum.client.sound.NetherSounds;
 import ganymedes01.etfuturum.client.sound.UnderwaterAmbience;
+import ganymedes01.etfuturum.client.options.ModernOption;
 import ganymedes01.etfuturum.configuration.ConfigBase;
 import ganymedes01.etfuturum.configuration.configs.ConfigBlocksItems;
 import ganymedes01.etfuturum.configuration.configs.ConfigExperiments;
@@ -46,8 +50,10 @@ import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
 import ganymedes01.etfuturum.configuration.configs.ConfigMixins;
 import ganymedes01.etfuturum.configuration.configs.ConfigSounds;
 import ganymedes01.etfuturum.configuration.configs.ConfigWorld;
+import ganymedes01.etfuturum.core.utils.JukeboxSongs;
 import ganymedes01.etfuturum.core.utils.Logger;
 import ganymedes01.etfuturum.core.utils.Utils;
+import ganymedes01.etfuturum.ducks.IPlaylistContainer;
 import ganymedes01.etfuturum.elytra.IElytraPlayer;
 import ganymedes01.etfuturum.entities.EntityAbstractNautilus;
 import ganymedes01.etfuturum.entities.EntityBee;
@@ -72,11 +78,9 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.audio.ISound;
 import net.minecraft.client.audio.PositionedSound;
 import net.minecraft.client.audio.PositionedSoundRecord;
-import net.minecraft.client.entity.EntityClientPlayerMP;
 import net.minecraft.client.entity.EntityPlayerSP;
 import net.minecraft.client.gui.GuiMainMenu;
 import net.minecraft.client.gui.GuiScreen;
-import net.minecraft.client.gui.GuiScreenBook;
 import net.minecraft.client.gui.GuiWinGame;
 import net.minecraft.client.gui.inventory.GuiInventory;
 import net.minecraft.client.particle.EntityDiggingFX;
@@ -129,6 +133,7 @@ public class ClientEventHandler {
 
 	public static final ClientEventHandler INSTANCE = new ClientEventHandler();
 	private final Minecraft mc = FMLClientHandler.instance().getClient();
+	private static final int CHESTPLATE = 2;
 	private static final ResourceLocation CAVE_SOUND = new ResourceLocation("ambient.cave.cave");
 	private final MoodSounds endMood = new MoodSounds(true);
 	private final EndFlashState endFlashState = new EndFlashState();
@@ -138,7 +143,6 @@ public class ClientEventHandler {
 	private PositionedSound musicOverride;
 	private boolean wasInEnd;
 	private boolean loggedStartupWarnings;
-	private int currPage;
 	/**
 	 * Represents the two values that govern the last chime age in 1.17 and up.
 	 * Left = field_26997 (Seems to be related to pitch)
@@ -212,6 +216,7 @@ public class ClientEventHandler {
 
 		applyNextEntitySound();
 		underwaterAmbience.tick(mc, player);
+		ExplosionParticles.tick(world, mc.gameSettings.particleSetting == 0);
 
 		DragonFightStatus.INSTANCE.tick(world);
 		DimensionFog.INSTANCE.tick(world, mc.renderViewEntity);
@@ -247,10 +252,6 @@ public class ClientEventHandler {
 		}
 		wasShowingDebugInfo = mc.gameSettings.showDebugInfo;
 		wasShowingProfiler = mc.gameSettings.showDebugProfilerChart;
-
-		if (mc.currentScreen == null && currPage > -1) {
-			currPage = -1;
-		}
 	}
 
 	private void tickEndFlashes(World world) {
@@ -275,7 +276,7 @@ public class ClientEventHandler {
 	}
 
 	public static float getEndFlashIntensity(float partialTicks) {
-		if (!ConfigWorld.endFlashes || !INSTANCE.wasInEnd) {
+		if (!ConfigWorld.endFlashes || !INSTANCE.wasInEnd || ModernOption.HIDE_SKY_FLASHES.isOn()) {
 			return 0.0F;
 		}
 		return INSTANCE.endFlashState.getIntensity(partialTicks);
@@ -306,6 +307,12 @@ public class ClientEventHandler {
 		if (event.itemStack.getItem() == Items.filled_map && ContainerCartographyTable.isLocked(event.itemStack)) {
 			event.toolTip.add(EnumChatFormatting.GRAY + I18n.format("filled_map.locked"));
 		}
+		if (JukeboxSongs.isRecord(event.itemStack) && event.entityPlayer != null && event.entityPlayer.openContainer instanceof IPlaylistContainer chest) {
+			int next = chest.etfuturum$getNextRecord();
+			if (next >= 0 && event.entityPlayer.openContainer.getSlot(next).getStack() == event.itemStack) {
+				event.toolTip.add(I18n.format("record.playingNext"));
+			}
+		}
 		ArmorTrim trim = ArmorTrim.get(event.itemStack);
 		if (trim != null) {
 			String[] lines = {
@@ -315,8 +322,20 @@ public class ClientEventHandler {
 			};
 			event.toolTip.addAll(1, Arrays.asList(lines));
 		}
+	}
+
+	/// After every other mod, since many of them add the name of the item too.
+	@SubscribeEvent(priority = EventPriority.LOWEST)
+	public void addItemName(ItemTooltipEvent event) {
 		if (ConfigFunctions.enableExtraF3HTooltips && event.showAdvancedItemTooltips) {
-			event.toolTip.add("\u00a78" + Item.itemRegistry.getNameForObject(event.itemStack.getItem()));
+			String name = Item.itemRegistry.getNameForObject(event.itemStack.getItem());
+			boolean known = false;
+			for (String line : event.toolTip) {
+				known |= line != null && EnumChatFormatting.getTextWithoutFormattingCodes(line).trim().equals(name);
+			}
+			if (!known) {
+				event.toolTip.add("\u00a78" + name);
+			}
 			if (event.itemStack.stackTagCompound != null && !event.itemStack.stackTagCompound.hasNoTags()) {
 				event.toolTip.add("\u00a78NBT: " + event.itemStack.stackTagCompound.func_150296_c/*getKeySet*/().size() + " Tag(s)");
 			}
@@ -333,8 +352,9 @@ public class ClientEventHandler {
 
 	@SubscribeEvent
 	public void renderPlayerSetArmour(SetArmorModel event) {
-		if (event.entityPlayer instanceof IElytraPlayer) {
-			LayerBetterElytra.doRenderLayer(event.entityLiving, event.entityPlayer.limbSwing, event.entityPlayer.limbSwingAmount, Minecraft.getMinecraft().timer.renderPartialTicks, event.entityPlayer.getAge(), 0.0625F);
+		//This is called for each piece of armor
+		if (event.slot == CHESTPLATE && event.entityPlayer instanceof IElytraPlayer) {
+			LayerBetterElytra.render(event.entityPlayer, event.partialRenderTick);
 		}
 
 		if (isSpectator(event.entityPlayer)) {
@@ -382,6 +402,10 @@ public class ClientEventHandler {
 				float volume = obj.getVolume(world, x, y, z, event.sound.getVolume(), type);
 				float pitch = obj.getPitch(world, x, y, z, event.sound.getPitch(), type);
 				if (newSoundString != null || volume != -1 || pitch != -1) {
+					if (ModSounds.SILENT.equals(newSoundString)) {
+						event.result = null;
+						return;
+					}
 					if (newSoundString == null) newSoundString = event.name;
 					if (volume == -1) volume = event.sound.getVolume();
 					if (pitch == -1) pitch = event.sound.getPitch();
@@ -394,6 +418,10 @@ public class ClientEventHandler {
 			//Being mined plays the step sound at half of its pitch, unlike being walked on
 			if (hitSound && event.sound.getPitch() == block.stepSound.getPitch() * 0.5F) {
 				String miningSound = ModSounds.getHitSound(block.stepSound);
+				if (miningSound.equals(ModSounds.SILENT)) {
+					event.result = null;
+					return;
+				}
 				if (!miningSound.equals(block.stepSound.getStepResourcePath())) {
 					event.result = new PositionedSoundRecord(new ResourceLocation(miningSound), event.sound.getVolume(), event.sound.getPitch(), soundX, soundY, soundZ);
 					return;
@@ -465,68 +493,15 @@ public class ClientEventHandler {
 			}
 
 			// --- Note Blocks --- //
-			if (ConfigSounds.noteBlockNotes && world.getBlock(MathHelper.floor_float(soundX), MathHelper.floor_float(soundY), MathHelper.floor_float(soundZ)) instanceof BlockNote &&
-					(event.name.equals("note.harp") || event.name.equals("note.snare") || event.name.equals("note.hat") || event.name.equals("note.bd"))) {
-				String instrumentToPlay = event.name;
-				String blockName = "";
-
-				Block blockBeneath = world.getBlock(
-						MathHelper.floor_float(soundX),
-						MathHelper.floor_float(soundY) - 1,
-						MathHelper.floor_float(soundZ));
-				Item item = Item.getItemFromBlock(blockBeneath);
-				if (item != null && item.getHasSubtypes()) {
-					try {
-						STORAGE_STACK.func_150996_a(item); // setItem
-						STORAGE_STACK.setItemDamage(world.getBlockMetadata(MathHelper.floor_float(soundX), MathHelper.floor_float(soundY) - 1, MathHelper.floor_float(soundZ)));
-						blockName = item.getUnlocalizedName(STORAGE_STACK).toLowerCase();
-					} catch (
-							Exception e) {/*In case a mod doesn't have a catch for invalid meta states and throws an error, just ignore it and proceed*/}
-				}
-
-				if (blockName.equals("")) {
-					blockName = blockBeneath.getUnlocalizedName().toLowerCase();
-				}
-
-				// Specific blocks
-				if (blockBeneath == Blocks.soul_sand) {
-					instrumentToPlay = Reference.MCAssetVer + ":block.note_block.cow_bell";
-				} else if (blockName.contains("hay")) {
-					instrumentToPlay = Reference.MCAssetVer + ":block.note_block.banjo";
-				} else if (EtFuturum.hasDictTag(blockBeneath, "blockGold")) {
-					instrumentToPlay = Reference.MCAssetVer + ":block.note_block.bell";
-				} else if (EtFuturum.hasDictTag(blockBeneath, "blockEmerald")) {
-					instrumentToPlay = Reference.MCAssetVer + ":block.note_block.bit";
-				} else if (blockName.contains("packed") && blockName.contains("ice")) {
-					instrumentToPlay = Reference.MCAssetVer + ":block.note_block.chime";
-				} else if (blockName.contains("pumpkin")) {
-					instrumentToPlay = Reference.MCAssetVer + ":block.note_block.didgeridoo";
-				} else if (blockBeneath.getMaterial() == Material.clay) {
-					instrumentToPlay = Reference.MCAssetVer + ":block.note_block.flute";
-				} else if (EtFuturum.hasDictTag(blockBeneath, "blockIron")) {
-					instrumentToPlay = Reference.MCAssetVer + ":block.note_block.iron_xylophone";
-				} else if (blockBeneath.getMaterial() == Material.cloth) {
-					instrumentToPlay = Reference.MCAssetVer + ":block.note_block.guitar";
-				} else if (blockBeneath == ModBlocks.COPPER_BLOCK.get()) {
-					instrumentToPlay = Reference.MCAssetVer + ":block.note_block." + getTrumpet(blockBeneath, world.getBlockMetadata(x, y - 1, z));
-				} else if (blockName.contains("bone") || blockName.contains("ivory")) {
-					instrumentToPlay = Reference.MCAssetVer + ":block.note_block.xylophone";
-				}
-				if (event.name.equals(instrumentToPlay)) return;
-
-				event.result = new PositionedSoundRecord(new ResourceLocation(instrumentToPlay), instrumentToPlay.equals(Reference.MCAssetVer + ":block.note_block.iron_xylophone") ? 1F : event.sound.getVolume(), event.sound.getPitch(), soundX, soundY, soundZ);
-				return;
-			}
-
-
-			// --- Book page turn --- //
-			if (mc.currentScreen instanceof GuiScreenBook gui && event.name.equals("gui.button.press")) {
-				// If there is a disagreement on page, play the page-turning sound
-				if (gui.currPage != this.currPage) {
-					this.currPage = gui.currPage;
-					EntityClientPlayerMP player = mc.thePlayer;
-					player.playSound(Reference.MCAssetVer + ":item.book.page_turn", 1.0F, 1.0F);
-					event.result = null;
+			if (ConfigSounds.noteBlockNotes && event.name.startsWith("note.")) {
+				int noteX = MathHelper.floor_float(soundX);
+				int noteY = MathHelper.floor_float(soundY);
+				int noteZ = MathHelper.floor_float(soundZ);
+				if (world.getBlock(noteX, noteY, noteZ) instanceof BlockNote) {
+					String instrument = NoteBlockInstruments.getSound(world, noteX, noteY - 1, noteZ);
+					if (instrument != null && !instrument.equals(event.name)) {
+						event.result = new PositionedSoundRecord(new ResourceLocation(instrument), event.sound.getVolume(), event.sound.getPitch(), soundX, soundY, soundZ);
+					}
 					return;
 				}
 			}
@@ -561,15 +536,6 @@ public class ClientEventHandler {
 	/**
 	 * Copper sounds different the more oxidized it is. Waxed copper has the same stages.
 	 */
-	private static String getTrumpet(Block block, int meta) {
-		return switch (((IDegradable) block).getCopperMeta(meta) & 3) {
-			case 1 -> "trumpet_exposed";
-			case 2 -> "trumpet_weathered";
-			case 3 -> "trumpet_oxidized";
-			default -> "trumpet";
-		};
-	}
-
 	private String getReplacementDoorSound(Block block, String string) {
 		Random random = new Random();
 		String closeOrOpen = random.nextBoolean() ? "open" : "close";
@@ -888,6 +854,7 @@ public class ClientEventHandler {
 
 	private static final ResourceLocation POWDER_SNOW_OVERLAY = new ResourceLocation("textures/misc/powder_snow_overlay.png");
 	private static final ResourceLocation particleTextures = new ResourceLocation("textures/particle/particles.png");
+	private static final ResourceLocation WHITE_BUBBLE = new ResourceLocation("textures/particles/bubble_white.png");
 
 	@SubscribeEvent
 	public void onRenderWorldLast(RenderWorldLastEvent event) {
@@ -899,34 +866,37 @@ public class ClientEventHandler {
 		EntityFX.interpPosY = viewEntity.lastTickPosY + (viewEntity.posY - viewEntity.lastTickPosY) * pt;
 		EntityFX.interpPosZ = viewEntity.lastTickPosZ + (viewEntity.posZ - viewEntity.lastTickPosZ) * pt;
 
-		mc.getTextureManager().bindTexture(particleTextures);
 		GL11.glDepthMask(false);
 		OpenGLHelper.enableBlend();
 		OpenGLHelper.blendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
 		GL11.glAlphaFunc(GL11.GL_GREATER, 0.003921569F);
 		GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
 
-		Tessellator tess = Tessellator.instance;
-		tess.startDrawingQuads();
-		tess.setBrightness(0xF000F0);
-
-		float rx = ActiveRenderInfo.rotationX, rxz = ActiveRenderInfo.rotationXZ;
-		float rz = ActiveRenderInfo.rotationZ, ryz = ActiveRenderInfo.rotationYZ;
-		float rxy = ActiveRenderInfo.rotationXY;
-
-		DeferredBubbleFX.isRenderingDeferred = true;
-		Iterator<WeakReference<DeferredBubbleFX>> iter = DeferredBubbleFX.DEFERRED_BUBBLES.iterator();
-		while (iter.hasNext()) {
-			DeferredBubbleFX bubble = iter.next().get();
-			if (bubble == null || bubble.isDead) { iter.remove(); continue; }
-			bubble.renderParticle(tess, pt, rx, rxz, rz, ryz, rxy);
-		}
-		DeferredBubbleFX.isRenderingDeferred = false;
-		tess.draw();
+		DeferredBubbleFX.DEFERRED_BUBBLES.removeIf(reference -> {
+			DeferredBubbleFX bubble = reference.get();
+			return bubble == null || bubble.isDead;
+		});
+		renderBubbles(pt, false);
+		renderBubbles(pt, true);
 
 		GL11.glDepthMask(true);
 		OpenGLHelper.disableBlend();
 		GL11.glAlphaFunc(GL11.GL_GREATER, 0.1F);
 	}
 
+	private void renderBubbles(float partialTicks, boolean white) {
+		mc.getTextureManager().bindTexture(white ? WHITE_BUBBLE : particleTextures);
+		Tessellator tess = Tessellator.instance;
+		tess.startDrawingQuads();
+		tess.setBrightness(0xF000F0);
+		DeferredBubbleFX.isRenderingDeferred = true;
+		for (WeakReference<DeferredBubbleFX> reference : DeferredBubbleFX.DEFERRED_BUBBLES) {
+			DeferredBubbleFX bubble = reference.get();
+			if (bubble != null && bubble.isWhite() == white) {
+				bubble.renderParticle(tess, partialTicks, ActiveRenderInfo.rotationX, ActiveRenderInfo.rotationXZ, ActiveRenderInfo.rotationZ, ActiveRenderInfo.rotationYZ, ActiveRenderInfo.rotationXY);
+			}
+		}
+		DeferredBubbleFX.isRenderingDeferred = false;
+		tess.draw();
+	}
 }

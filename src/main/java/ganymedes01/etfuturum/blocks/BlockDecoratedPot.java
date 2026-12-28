@@ -5,6 +5,7 @@ import cpw.mods.fml.relauncher.SideOnly;
 import ganymedes01.etfuturum.client.model.quad.QuadModel;
 import ganymedes01.etfuturum.client.sound.ModSounds;
 import ganymedes01.etfuturum.core.utils.HorizontalFacing;
+import ganymedes01.etfuturum.entities.ProjectileHits;
 import ganymedes01.etfuturum.items.ItemPotterySherd;
 import ganymedes01.etfuturum.lib.Reference;
 import ganymedes01.etfuturum.tileentities.TileEntityDecoratedPot;
@@ -16,7 +17,6 @@ import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
-import net.minecraft.entity.IProjectile;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
 import net.minecraft.inventory.Container;
@@ -39,7 +39,7 @@ import java.util.Map;
  * Holds one stack of items and shows the patterns of the sherds it was made of. The metadata is the direction of the back. It is drawn by the
  * renderer of the tile entity because it can wobble.
  */
-public class BlockDecoratedPot extends BlockQuadModel {
+public class BlockDecoratedPot extends BlockQuadModel implements IProjectileTarget {
 
 	private static final int INVISIBLE_RENDER_TYPE = -1;
 	private static final float[][] BOXES = {{1, 0, 1, 15, 16, 15}};
@@ -49,7 +49,7 @@ public class BlockDecoratedPot extends BlockQuadModel {
 	private Map<String, IIcon> patternIcons;
 
 	public BlockDecoratedPot() {
-		super(Material.circuits, "decorated_pot", "decorated_pot_side", "decorated_pot_base");
+		super(Material.glass, "decorated_pot", "decorated_pot_side", "decorated_pot_base");
 		setHardness(0);
 		setBlockSound(ModSounds.soundDecoratedPot);
 	}
@@ -126,10 +126,21 @@ public class BlockDecoratedPot extends BlockQuadModel {
 
 	@Override
 	public void onEntityCollidedWithBlock(World world, int x, int y, int z, Entity entity) {
-		if (!world.isRemote && entity instanceof IProjectile && getTile(world, x, y, z) != null) {
-			crack(world, x, y, z);
-			world.func_147480_a/*destroyBlock*/(x, y, z, true);
+		if (!world.isRemote && ProjectileHits.isUnhandledProjectile(entity) && getTile(world, x, y, z) != null) {
+			shatter(world, x, y, z);
 		}
+	}
+
+	@Override
+	public void onProjectileHit(World world, int x, int y, int z, Entity projectile, MovingObjectPosition hit) {
+		if (ProjectileHits.canBreakBlocks(projectile)) {
+			shatter(world, x, y, z);
+		}
+	}
+
+	private static void shatter(World world, int x, int y, int z) {
+		crack(world, x, y, z);
+		world.func_147480_a/*destroyBlock*/(x, y, z, true);
 	}
 
 	@Override

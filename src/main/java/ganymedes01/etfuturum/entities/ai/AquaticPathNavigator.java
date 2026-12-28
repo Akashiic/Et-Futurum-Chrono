@@ -1,8 +1,10 @@
 package ganymedes01.etfuturum.entities.ai;
 
+import ganymedes01.etfuturum.entities.ai.walking.FlyingPathFinder;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.pathfinding.PathEntity;
 import net.minecraft.pathfinding.PathFinder;
+import net.minecraft.pathfinding.PathPoint;
 import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
 
@@ -12,18 +14,31 @@ import net.minecraft.world.World;
 public class AquaticPathNavigator extends ExtendedPathNavigator {
 
 	private static final int STUCK_CHECK_TICKS = 100;
-	private static final double STUCK_DISTANCE = 1.5D;
-	private static final int MAX_SKIPPED_POINTS = 5;
+	private static final int SHORTCUT_RANGE = 2;
+	/** With a speed of 1. */
+	private static final int MAX_TICKS_PER_BLOCK = 60;
 
 	private final PathFinder pathFinder;
-	private final boolean canFly;
+	private final Movement movement;
 	private Vec3 lastPosition;
 	private int lastCheck;
+	private PathPoint timedPoint;
+	private int timedSince;
+	private double timeLimit;
 
 	public AquaticPathNavigator(EntityLiving entity, World world, Movement movement) {
 		super(entity, world);
-		pathFinder = new AquaticPathFinder(world, movement);
-		canFly = movement == Movement.FLY;
+		this.movement = movement;
+		pathFinder = movement == Movement.FLY ? new FlyingPathFinder(world, entity) : new AquaticPathFinder(world, movement);
+	}
+
+	/**
+	 * @param points How many blocks it looks at until it takes the best path so far, if it flies
+	 */
+	public void setMaxPathPoints(int points) {
+		if (pathFinder instanceof FlyingPathFinder finder) {
+			finder.setMaxVisitedPoints(points);
+		}
 	}
 
 	@Override
@@ -66,58 +81,89 @@ public class AquaticPathNavigator extends ExtendedPathNavigator {
 
 	@Override
 	protected void pathFollow() {
-		int index = currentPath.getCurrentPathIndex();
-		Vec3 point = currentPath.getVectorFromIndex(theEntity, index);
+		PathPoint point = currentPath.getPathPointFromIndex(currentPath.getCurrentPathIndex());
+		Vec3 position = getOwnPosition();
 		double reach = theEntity.width > 0.75F ? theEntity.width / 2 : 0.75D - theEntity.width / 2;
-		if (Math.abs(point.xCoord - theEntity.posX) < reach && Math.abs(point.zCoord - theEntity.posZ) < reach && Math.abs(point.yCoord - theEntity.boundingBox.minY) < 1) {
-			currentPath.incrementPathIndex();
-		} else if (canFly || theEntity.isInWater()) {
-			for (int next = Math.min(index + MAX_SKIPPED_POINTS, currentPath.getCurrentPathLength() - 1); next > index; next--) {
-				if (canGoStraightTo(currentPath.getVectorFromIndex(theEntity, next))) {
-					currentPath.setCurrentPathIndex(next);
-					break;
-				}
-			}
+		double reachUp = movement == Movement.SWIM ? 0.5D : 1;
+		if (Math.abs(point.xCoord + 0.5D - theEntity.posX) < reach && Math.abs(point.zCoord + 0.5D - theEntity.posZ) < reach && Math.abs(point.yCoord - theEntity.boundingBox.minY) < reachUp
+				|| canGoToNext(position, point)) {
+			goOn(position);
 		}
-		checkForStuck();
+		checkForStuck(position);
 	}
 
-	private boolean canGoStraightTo(Vec3 point) {
-		if (canFly) {
-			double size = theEntity.width / 2;
-			return isClear(point, -size, -size) && isClear(point, -size, size) && isClear(point, size, -size) && isClear(point, size, size);
+	private Vec3 getOwnPosition() {
+		return Vec3.createVectorHelper(theEntity.posX, theEntity.boundingBox.minY + (movement == Movement.FLY ? 0 : theEntity.height / 2), theEntity.posZ);
+	}
+
+	private void goOn(Vec3 position) {
+		currentPath.incrementPathIndex();
+		lastPosition = position;
+		lastCheck = totalTicks;
+	}
+
+	/**
+	 * It takes a shortcut if the point is close and nothing is in the way, or if it is already behind.
+	 */
+	private boolean canGoToNext(Vec3 position, PathPoint point) {
+		int next = currentPath.getCurrentPathIndex() + 1;
+		if (next >= currentPath.getCurrentPathLength()) {
+			return false;
 		}
-		Vec3 start = Vec3.createVectorHelper(theEntity.posX, theEntity.boundingBox.minY + theEntity.height / 2, theEntity.posZ);
-		Vec3 end = Vec3.createVectorHelper(point.xCoord, point.yCoord + theEntity.height / 2, point.zCoord);
-		return worldObj.getBlock((int) Math.floor(end.xCoord), (int) Math.floor(end.yCoord), (int) Math.floor(end.zCoord)).getMaterial().isLiquid()
-				&& worldObj.rayTraceBlocks(start, end) == null;
+		Vec3 toPoint = position.subtract(getCenter(point));
+		if (toPoint.lengthVector() >= SHORTCUT_RANGE) {
+			return false;
+		}
+		if ((movement != Movement.WALK || theEntity.isInWater() || theEntity.handleLavaMovement()) && canGoStraightTo(position, currentPath.getPosition(theEntity))) {
+			return true;
+		}
+		Vec3 toNext = position.subtract(getCenter(currentPath.getPathPointFromIndex(next)));
+		double distance = toPoint.dotProduct(toPoint);
+		return (toNext.dotProduct(toNext) < distance || distance < 0.5D) && toNext.normalize().dotProduct(toPoint.normalize()) < 0;
 	}
 
-	private boolean isClear(Vec3 point, double xOffset, double zOffset) {
-		double y = theEntity.height / 2;
-		return worldObj.rayTraceBlocks(Vec3.createVectorHelper(theEntity.posX + xOffset, theEntity.boundingBox.minY + y, theEntity.posZ + zOffset),
-				Vec3.createVectorHelper(point.xCoord + xOffset, point.yCoord + y, point.zCoord + zOffset)) == null;
+	private static Vec3 getCenter(PathPoint point) {
+		return Vec3.createVectorHelper(point.xCoord + 0.5D, point.yCoord, point.zCoord + 0.5D);
 	}
 
-	private void checkForStuck() {
-		if (lastPosition == null || totalTicks - lastCheck > STUCK_CHECK_TICKS) {
-			if (lastPosition != null && lastPosition.distanceTo(Vec3.createVectorHelper(theEntity.posX, theEntity.posY, theEntity.posZ)) < getStuckDistance()) {
+	private boolean canGoStraightTo(Vec3 position, Vec3 target) {
+		Vec3 start = Vec3.createVectorHelper(position.xCoord, position.yCoord, position.zCoord);
+		Vec3 end = Vec3.createVectorHelper(target.xCoord, target.yCoord + theEntity.height / 2, target.zCoord);
+		return worldObj.func_147447_a(start, end, movement == Movement.FLY, true, false) == null;
+	}
+
+	/**
+	 * It gives up if it needs much longer than it should.
+	 */
+	private void checkForStuck(Vec3 position) {
+		double speed = theEntity.getAIMoveSpeed();
+		if (lastPosition == null) {
+			lastPosition = position;
+			lastCheck = totalTicks;
+		} else if (totalTicks - lastCheck > STUCK_CHECK_TICKS) {
+			double minDistance = (speed >= 1 ? speed : speed * speed) * STUCK_CHECK_TICKS / 4;
+			if (position.squareDistanceTo(lastPosition) < minDistance * minDistance) {
 				clearPathEntity();
 			}
-			lastPosition = Vec3.createVectorHelper(theEntity.posX, theEntity.posY, theEntity.posZ);
+			lastPosition = position;
 			lastCheck = totalTicks;
+		}
+		if (noPath()) {
+			return;
+		}
+		PathPoint point = currentPath.getPathPointFromIndex(currentPath.getCurrentPathIndex());
+		if (!point.equals(timedPoint)) {
+			timedPoint = point;
+			timedSince = totalTicks;
+			timeLimit = speed > 0 ? position.distanceTo(getCenter(point)) / speed * MAX_TICKS_PER_BLOCK : 0;
+		} else if (timeLimit > 0 && totalTicks - timedSince > timeLimit) {
+			timedPoint = null;
+			clearPathEntity();
 		}
 	}
 
 	/**
-	 * @return How far the mob has to get in five seconds, or it gives up
-	 */
-	protected double getStuckDistance() {
-		return STUCK_DISTANCE;
-	}
-
-	/**
-	 * How a mob moves outside of water. All of them can swim.
+	 * How a mob moves outside of water.
 	 */
 	public enum Movement {
 		SWIM,

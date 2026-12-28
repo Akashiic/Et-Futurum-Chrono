@@ -15,6 +15,7 @@ public class RenderIDs {
 	public static final int TRAPDOOR = RenderingRegistry.getNextAvailableRenderId();
 	public static final int GLAZED_TERRACOTTA = RenderingRegistry.getNextAvailableRenderId();
 	public static final int LAVA_CAULDRON = RenderingRegistry.getNextAvailableRenderId();
+	public static final int POWDER_SNOW_CAULDRON = RenderingRegistry.getNextAvailableRenderId();
 	public static final int COLORED_CAULDRON = RenderingRegistry.getNextAvailableRenderId();
 	public static final int LIGHTNING_ROD = RenderingRegistry.getNextAvailableRenderId();
 	public static final int STONECUTTER = RenderingRegistry.getNextAvailableRenderId();
@@ -29,7 +30,6 @@ public class RenderIDs {
 	public static final int EMISSIVE_DOUBLE_LAYER = RenderingRegistry.getNextAvailableRenderId();
 	public static final int MANGROVE_ROOTS = RenderingRegistry.getNextAvailableRenderId();
 	//	public static final int WATERLOGGED_MANGROVE_ROOTS = RenderingRegistry.getNextAvailableRenderId();
-	public static final int PINK_PETALS = RenderingRegistry.getNextAvailableRenderId();
 	public static final int BAMBOO = RenderingRegistry.getNextAvailableRenderId();
 	public static final int BUBBLE_COLUMN = RenderingRegistry.getNextAvailableRenderId();
 	public static final int GLOW_LICHEN = RenderingRegistry.getNextAvailableRenderId();

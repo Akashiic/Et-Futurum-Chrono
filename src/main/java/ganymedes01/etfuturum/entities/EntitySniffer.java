@@ -2,10 +2,16 @@ package ganymedes01.etfuturum.entities;
 
 import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.ModItems;
+import ganymedes01.etfuturum.compat.CompatBelowCore;
 import ganymedes01.etfuturum.core.utils.helpers.BlockPos;
 import ganymedes01.etfuturum.entities.ai.EntityAIBreed;
+import ganymedes01.etfuturum.entities.ai.EntityAIIdleWalk;
 import ganymedes01.etfuturum.entities.ai.EntityAITemptWith;
+import ganymedes01.etfuturum.entities.ai.WalkLimit;
+import ganymedes01.etfuturum.entities.ai.walking.RandomPlaces;
 import ganymedes01.etfuturum.lib.Reference;
+import ganymedes01.etfuturum.vibration.VibrationEvent;
+import ganymedes01.etfuturum.vibration.VibrationManager;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.EntityAgeable;
@@ -14,9 +20,7 @@ import net.minecraft.entity.ai.EntityAIBase;
 import net.minecraft.entity.ai.EntityAILookIdle;
 import net.minecraft.entity.ai.EntityAIPanic;
 import net.minecraft.entity.ai.EntityAISwimming;
-import net.minecraft.entity.ai.EntityAIWander;
 import net.minecraft.entity.ai.EntityAIWatchClosest;
-import net.minecraft.entity.ai.RandomPositionGenerator;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.passive.EntityAnimal;
 import net.minecraft.entity.player.EntityPlayer;
@@ -36,12 +40,16 @@ import java.util.EnumSet;
 import java.util.List;
 import java.util.Set;
 
-public class EntitySniffer extends EntityAnimal {
+public class EntitySniffer extends EntityAnimal implements IHeadTurnLimit {
 
 	/** Sniffers take twice as long as other animals to grow up. */
 	public static final int BABY_AGE = -48000;
 
 	private static final int STATE = 16;
+	private static final float WIDTH = 1.9F;
+	private static final float HEIGHT = 1.75F;
+	private static final float DIGGING_HEIGHT = HEIGHT - 0.4F;
+	private static final float DIGGING_EYE_HEIGHT = 0.81F;
 	private static final int MAX_EXPLORED_POSITIONS = 20;
 	private static final double HEAD_DISTANCE = 2.25D;
 	private static final float PARTICLES_START_SECONDS = 1.7F;
@@ -59,17 +67,27 @@ public class EntitySniffer extends EntityAnimal {
 
 	public EntitySniffer(World world) {
 		super(world);
-		setSize(1.9F, 1.75F);
+		setSize(WIDTH, HEIGHT);
 		getNavigator().setAvoidsWater(true);
 		tasks.addTask(0, new EntityAISwimming(this));
 		tasks.addTask(1, new EntityAIPanic(this, 2));
 		tasks.addTask(2, new EntityAIBreed(this, 1, mate -> layEgg()));
-		tasks.addTask(3, new EntityAITemptWith(this, 1.25D, this::isBreedingItem));
+		tasks.addTask(3, new EntityAITemptWith(this, 1.25D, this::isBreedingItem) {
+			@Override
+			protected double getStopDistance() {
+				return isChild() ? super.getStopDistance() : 3.5D;
+			}
+		});
 		tasks.addTask(4, new DigTask());
 		tasks.addTask(5, new ScentTask());
-		tasks.addTask(6, new EntityAIWander(this, 1));
+		tasks.addTask(6, new EntityAIIdleWalk(this, 1, 1, 2, 2, EntityPlayer.class, 6, new WalkLimit(500, 700)));
 		tasks.addTask(7, new EntityAIWatchClosest(this, EntityPlayer.class, 6));
 		tasks.addTask(8, new EntityAILookIdle(this));
+	}
+
+	@Override
+	public float getMaxHeadTurn() {
+		return 50;
 	}
 
 	@Override
@@ -128,6 +146,7 @@ public class EntitySniffer extends EntityAnimal {
 	public void onLivingUpdate() {
 		super.onLivingUpdate();
 		State state = getState();
+		updateSize();
 		if (worldObj.isRemote) {
 			happyAnimation.animateWhen(state == State.FEELING_HAPPY, ticksExisted);
 			scentAnimation.animateWhen(state == State.SCENTING, ticksExisted);
@@ -139,12 +158,30 @@ public class EntitySniffer extends EntityAnimal {
 			}
 			return;
 		}
+		if (state == State.DIGGING && ticksExisted % 10 == 0) {
+			VibrationManager.emit(VibrationEvent.ENTITY_ACTION, this);
+		}
 		if (digCooldown > 0) {
 			digCooldown--;
 		}
 		if (state == State.SEARCHING && ticksExisted % 20 == 0) {
 			playSound(getSound("searching"), 1, 1);
 		}
+	}
+
+	private void updateSize() {
+		if (!isChild()) {
+			float newHeight = getState() == State.DIGGING ? DIGGING_HEIGHT : HEIGHT;
+			if (height != newHeight) {
+				setSize(WIDTH, newHeight);
+				setScale(1);
+			}
+		}
+	}
+
+	@Override
+	public float getEyeHeight() {
+		return getState() == State.DIGGING ? DIGGING_EYE_HEIGHT : super.getEyeHeight();
 	}
 
 	private void spawnDigParticles() {
@@ -201,7 +238,7 @@ public class EntitySniffer extends EntityAnimal {
 			return;
 		}
 		BlockPos head = getHeadBlock();
-		dropAt(head.getX() + 0.5D, head.getY(), head.getZ() + 0.5D, seeds.get(rand.nextInt(seeds.size())));
+		dropAt(head.getX(), head.getY(), head.getZ(), seeds.get(rand.nextInt(seeds.size())));
 		playSound(getSound("drop_seed"), 1, 1);
 	}
 
@@ -301,7 +338,7 @@ public class EntitySniffer extends EntityAnimal {
 	 */
 	private class DigTask extends EntityAIBase {
 
-		private static final int CHANCE = 100;
+		private static final int CHANCE = 15;
 		private static final int SEARCH_TIMEOUT = 600;
 		private static final int SEED_TICK = 120;
 		private static final int RISE_TICKS = 40;
@@ -384,14 +421,15 @@ public class EntitySniffer extends EntityAnimal {
 
 		private boolean startSearching() {
 			for (int i = 0; i < TARGET_TRIES; i++) {
-				Vec3 target = RandomPositionGenerator.findRandomTarget(EntitySniffer.this, 10 + 2 * i, 3);
+				Vec3 target = RandomPlaces.onLand(EntitySniffer.this, 10 + 2 * i, 3);
 				if (target == null) {
 					continue;
 				}
 				int x = MathHelper.floor_double(target.xCoord);
 				int y = MathHelper.floor_double(target.yCoord);
 				int z = MathHelper.floor_double(target.zCoord);
-				while (y > 1 && worldObj.isAirBlock(x, y - 1, z)) {
+				int minY = CompatBelowCore.getMinY(worldObj) + 1;
+				while (y > minY && worldObj.isAirBlock(x, y - 1, z)) {
 					y--;
 				}
 				if (canDig(x, y - 1, z)) {
@@ -411,6 +449,11 @@ public class EntitySniffer extends EntityAnimal {
 			if (ticks == SEED_TICK) {
 				dropSeed();
 			}
+			BlockPos head = getHeadBlock();
+			if (!canDig(head.getX(), head.getY() - 1, head.getZ())) {
+				begin(State.IDLING, 0);
+				return;
+			}
 			if (ticks >= endTick) {
 				digCooldown = COOLDOWN;
 				playSound(getSound("digging_stop"), 1, 1);
@@ -421,7 +464,7 @@ public class EntitySniffer extends EntityAnimal {
 
 	private class ScentTask extends EntityAIBase {
 
-		private static final int CHANCE = 80;
+		private static final int CHANCE = 20;
 
 		private int ticks;
 

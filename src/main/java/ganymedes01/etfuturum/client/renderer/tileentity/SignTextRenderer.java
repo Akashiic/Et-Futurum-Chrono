@@ -21,14 +21,12 @@ public class SignTextRenderer {
 
 	/**
 	 * Draws the text with its middle at the origin.
-	 *
-	 * @param editLine The line with a mark that shows where to write, or -1
 	 */
-	public static void drawText(FontRenderer font, String[] lines, int lineHeight, int color, boolean glowing, int editLine) {
+	private static void drawText(FontRenderer font, String[] lines, int lineHeight, int color, boolean glowing) {
 		int rgb = TEXT_COLORS[color];
-		int dark = (int) ((rgb >> 16 & 255) * 0.4F) << 16 | (int) ((rgb >> 8 & 255) * 0.4F) << 8 | (int) ((rgb & 255) * 0.4F);
+		int dark = getTextColor(color, false);
 		for (int i = 0; i < lines.length; i++) {
-			String line = i == editLine ? "> " + lines[i] + " <" : lines[i];
+			String line = lines[i];
 			int x = -font.getStringWidth(line) / 2;
 			int y = i * lineHeight - lines.length * lineHeight / 2;
 			if (glowing && !line.isEmpty()) {
@@ -36,6 +34,14 @@ public class SignTextRenderer {
 			}
 			font.drawString(line, x, y, glowing ? rgb : dark);
 		}
+	}
+
+	/**
+	 * @param color The metadata of the dye
+	 */
+	public static int getTextColor(int color, boolean glowing) {
+		int rgb = TEXT_COLORS[color];
+		return glowing ? rgb : (int) ((rgb >> 16 & 255) * 0.4F) << 16 | (int) ((rgb >> 8 & 255) * 0.4F) << 8 | (int) ((rgb & 255) * 0.4F);
 	}
 
 	private static void drawOutline(FontRenderer font, String line, int x, int y, int color) {
@@ -57,13 +63,13 @@ public class SignTextRenderer {
 		float lightY = OpenGlHelper.lastBrightnessY;
 		if (glowing) {
 			OpenGlHelper.setLightmapTextureCoords(OpenGlHelper.lightmapTexUnit, 0xF0, 0xF0);
-			GL11.glDisable(GL11.GL_LIGHTING);
 		}
-		drawText(font, contents.getText(side), lineHeight, contents.getColor(side), glowing, -1);
+		GL11.glDisable(GL11.GL_LIGHTING);
+		drawText(font, contents.getText(side), lineHeight, contents.getColor(side), glowing);
 		if (glowing) {
 			OpenGlHelper.setLightmapTextureCoords(OpenGlHelper.lightmapTexUnit, lightX, lightY);
-			GL11.glEnable(GL11.GL_LIGHTING);
 		}
+		GL11.glEnable(GL11.GL_LIGHTING);
 	}
 
 	/**

@@ -150,64 +150,20 @@ public class Utils {
 		return new UUID(tag.getLong("M"), tag.getLong("L"));
 	}
 
-	// Copied from 1.9 ProjectileHelper.class
-	public static MovingObjectPosition forwardsRaycast(Entity p_188802_0_, boolean p_188802_1_, boolean p_188802_2_,
-													   Entity p_188802_3_) {
-		double d0 = p_188802_0_.posX;
-		double d1 = p_188802_0_.posY;
-		double d2 = p_188802_0_.posZ;
-		double d3 = p_188802_0_.motionX;
-		double d4 = p_188802_0_.motionY;
-		double d5 = p_188802_0_.motionZ;
-		World world = p_188802_0_.worldObj;
-		Vec3 vec3d = Vec3.createVectorHelper(d0, d1, d2);
-		Vec3 vec3d1 = Vec3.createVectorHelper(d0 + d3, d1 + d4, d2 + d5);
-		MovingObjectPosition raytraceresult = world.func_147447_a/*rayTraceBlocks*/(vec3d, vec3d1, false, true, false);
-
-		if (p_188802_1_) {
-			if (raytraceresult != null) {
-				vec3d1 = Vec3.createVectorHelper(raytraceresult.hitVec.xCoord, raytraceresult.hitVec.yCoord,
-						raytraceresult.hitVec.zCoord);
-			}
-
-			Entity entity = null;
-			List<Entity> list = world.getEntitiesWithinAABBExcludingEntity(p_188802_0_,
-					p_188802_0_.boundingBox.addCoord(d3, d4, d5).expand(1, 1, 1));
-			double d6 = 0.0D;
-
-			for (int i = 0; i < list.size(); ++i) {
-				Entity entity1 = list.get(i);
-
-				if (entity1.canBeCollidedWith() && (p_188802_2_ || !entity1.isEntityEqual(p_188802_3_))
-						&& !entity1.noClip) {
-					AxisAlignedBB axisalignedbb = entity1.boundingBox.expand(0.30000001192092896D, 0.30000001192092896D,
-							0.30000001192092896D);
-					MovingObjectPosition raytraceresult1 = axisalignedbb.calculateIntercept(vec3d, vec3d1);
-
-					if (raytraceresult1 != null) {
-						double d7 = vec3d.squareDistanceTo(raytraceresult1.hitVec);
-
-						if (d7 < d6 || d6 == 0.0D) {
-							entity = entity1;
-							d6 = d7;
-						}
-					}
-				}
-			}
-
-			if (entity != null) {
-				raytraceresult = new MovingObjectPosition(entity);
-			}
-		}
-
-		return raytraceresult;
-	}
-
 	/**
 	 * @return every entity that the given one flies through in this tick, up to the first block in its way, nearest first
 	 */
+	public static List<Entity> getEntitiesInPath(Entity mover, Predicate<Entity> filter) {
+		//It has to be more exact just after it was shot, and something that was shot from inside of an entity doesn't hit it
+		return getEntitiesInPath(mover, MathHelper.clamp_double((mover.ticksExisted - 2) / 20D, 0, 0.3D), false, filter);
+	}
+
+	/**
+	 * @param margin         How far beside an entity still counts
+	 * @param hitsFromInside If it hits the entities that it is already in
+	 */
 	@SuppressWarnings("unchecked")
-	public static List<Entity> getEntitiesInPath(Entity mover, double grow, Predicate<Entity> filter) {
+	public static List<Entity> getEntitiesInPath(Entity mover, double margin, boolean hitsFromInside, Predicate<Entity> filter) {
 		Vec3 start = Vec3.createVectorHelper(mover.posX, mover.posY, mover.posZ);
 		Vec3 end = start.addVector(mover.motionX, mover.motionY, mover.motionZ);
 		MovingObjectPosition block = mover.worldObj.func_147447_a/*rayTraceBlocks*/(Vec3.createVectorHelper(start.xCoord, start.yCoord, start.zCoord), Vec3.createVectorHelper(end.xCoord, end.yCoord, end.zCoord), false, true, false);
@@ -219,9 +175,10 @@ public class Utils {
 			if (!entity.canBeCollidedWith() || !filter.test(entity)) {
 				continue;
 			}
-			AxisAlignedBB box = entity.boundingBox.expand(grow, grow, grow);
-			MovingObjectPosition hit = box.calculateIntercept(start, end);
-			if (hit != null || box.isVecInside(start)) {
+			AxisAlignedBB box = entity.boundingBox.expand(margin, margin, margin);
+			boolean startsInside = box.isVecInside(start);
+			MovingObjectPosition hit = startsInside ? null : box.calculateIntercept(start, end);
+			if (hit != null || startsInside && hitsFromInside) {
 				double distance = hit == null ? 0 : start.squareDistanceTo(hit.hitVec);
 				while (found.containsKey(distance)) {
 					distance = Math.nextUp(distance);

@@ -6,6 +6,7 @@ import ganymedes01.etfuturum.core.handlers.GoldenDandelionHandler;
 import ganymedes01.etfuturum.entities.ai.AquaticMovement;
 import ganymedes01.etfuturum.entities.ai.AquaticPathNavigator;
 import ganymedes01.etfuturum.entities.ai.EntityAISwim;
+import ganymedes01.etfuturum.entities.ai.EntityAISwimAway;
 import ganymedes01.etfuturum.entities.ai.EntityAITemptWith;
 import ganymedes01.etfuturum.entities.ai.SlowMotion;
 import ganymedes01.etfuturum.entities.ai.SwimmingMoveHelper;
@@ -21,6 +22,7 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.MathHelper;
+import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
 
@@ -43,7 +45,8 @@ public class EntityTadpole extends EntityWaterMob implements IBucketable {
 		navigator = new AquaticPathNavigator(this, world, AquaticPathNavigator.Movement.SWIM);
 		tasks.addTask(0, new EntityAISwim.Panic(this, 2));
 		tasks.addTask(1, new EntityAITemptWith(this, 1.25D, EntityTadpole::isFood));
-		tasks.addTask(2, new EntityAISwim(this, 0.5D));
+		tasks.addTask(2, new EntityAISwimAway(this, EntityPlayer.class, 8, 1.6D, 1.4D));
+		tasks.addTask(3, new SwimTask());
 	}
 
 	@Override
@@ -51,6 +54,11 @@ public class EntityTadpole extends EntityWaterMob implements IBucketable {
 		super.applyEntityAttributes();
 		getEntityAttribute(SharedMonsterAttributes.maxHealth).setBaseValue(6);
 		getEntityAttribute(SharedMonsterAttributes.movementSpeed).setBaseValue(1);
+	}
+
+	@Override
+	public boolean allowLeashing() {
+		return false;
 	}
 
 	private static boolean isFood(ItemStack stack) {
@@ -114,21 +122,11 @@ public class EntityTadpole extends EntityWaterMob implements IBucketable {
 
 	@Override
 	public boolean handleWaterMovement() {
-		inWater = AquaticMovement.isTouchingWater(this);
-		if (inWater) {
-			fallDistance = 0;
-			extinguish();
-		}
-		return inWater;
+		return inWater = AquaticMovement.touchWater(this, inWater, getSplashSound());
 	}
 
 	@Override
 	public boolean isPushedByWater() {
-		return false;
-	}
-
-	@Override
-	protected boolean canTriggerWalking() {
 		return false;
 	}
 
@@ -218,6 +216,35 @@ public class EntityTadpole extends EntityWaterMob implements IBucketable {
 	/**
 	 * Keeps the pitch the tadpole swims with.
 	 */
+	/**
+	 * Swims slowly all the time, and now and then faster to somewhere else, like fish do.
+	 */
+	private class SwimTask extends EntityAISwim {
+
+		private static final int FAST_INTERVAL = 40;
+
+		private boolean isFast;
+
+		private SwimTask() {
+			super(EntityTadpole.this, 0.5D);
+			limit();
+		}
+
+		@Override
+		public void startExecuting() {
+			super.startExecuting();
+			isFast = false;
+		}
+
+		@Override
+		public void updateTask() {
+			if (!isFast && rand.nextInt(FAST_INTERVAL) == 0) {
+				Vec3 target = findTarget();
+				isFast = target != null && getNavigator().tryMoveToXYZ(target.xCoord, target.yCoord, target.zCoord, 1);
+			}
+		}
+	}
+
 	private class LookAheadHelper extends EntityLookHelper {
 
 		private static final float PITCH_STEP = 5;

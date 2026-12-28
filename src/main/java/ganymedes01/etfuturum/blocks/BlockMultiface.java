@@ -5,6 +5,8 @@ import cpw.mods.fml.relauncher.SideOnly;
 import ganymedes01.etfuturum.EtFuturum;
 import ganymedes01.etfuturum.core.utils.Utils;
 import ganymedes01.etfuturum.lib.RenderIDs;
+import ganymedes01.etfuturum.shapes.BlockSupport;
+import ganymedes01.etfuturum.shapes.WallAttachment;
 import ganymedes01.etfuturum.tileentities.TileEntityGlowLichen;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockContainer;
@@ -85,7 +87,7 @@ public abstract class BlockMultiface extends BlockContainer {
     @Override
     public boolean canPlaceBlockOnSide(World world, int x, int y, int z, int side)
     {
-        return isDirectionSolid(world, x, y, z, ForgeDirection.getOrientation(ForgeDirection.OPPOSITES[side]));
+        return isDirectionSolid(world, x, y, z, ForgeDirection.getOrientation(ForgeDirection.OPPOSITES[side])) || WallAttachment.canAttachAnywhere(this, world, x, y, z);
     }
 
     @Override
@@ -178,12 +180,12 @@ public abstract class BlockMultiface extends BlockContainer {
     protected static boolean isDirectionSolid(World world, int x, int y, int z, ForgeDirection direction)
     {
         return switch (direction) {
-            case DOWN -> world.isSideSolid(x, y - 1, z, ForgeDirection.UP);
-            case UP -> world.isSideSolid(x, y + 1, z, ForgeDirection.DOWN);
-            case NORTH -> world.isSideSolid(x, y, z - 1, ForgeDirection.SOUTH);
-            case SOUTH -> world.isSideSolid(x, y, z + 1, ForgeDirection.NORTH);
-            case WEST -> world.isSideSolid(x - 1, y, z, ForgeDirection.EAST);
-            case EAST -> world.isSideSolid(x + 1, y, z, ForgeDirection.WEST);
+            case DOWN -> BlockSupport.canHoldVines(world, x, y - 1, z, ForgeDirection.UP);
+            case UP -> BlockSupport.canHoldVines(world, x, y + 1, z, ForgeDirection.DOWN);
+            case NORTH -> BlockSupport.canHoldVines(world, x, y, z - 1, ForgeDirection.SOUTH);
+            case SOUTH -> BlockSupport.canHoldVines(world, x, y, z + 1, ForgeDirection.NORTH);
+            case WEST -> BlockSupport.canHoldVines(world, x - 1, y, z, ForgeDirection.EAST);
+            case EAST -> BlockSupport.canHoldVines(world, x + 1, y, z, ForgeDirection.WEST);
             default -> false;
         };
     }

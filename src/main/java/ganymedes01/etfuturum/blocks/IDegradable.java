@@ -1,6 +1,8 @@
 package ganymedes01.etfuturum.blocks;
 
 import ganymedes01.etfuturum.EtFuturum;
+import ganymedes01.etfuturum.ModBlocks;
+import ganymedes01.etfuturum.advancement.OverworldAdvancement;
 import ganymedes01.etfuturum.client.particle.CustomParticles;
 import ganymedes01.etfuturum.lib.Reference;
 import net.minecraft.block.Block;
@@ -111,7 +113,7 @@ public interface IDegradable {
 					for (int z1 = -CHECK_RANGE; z1 <= CHECK_RANGE; z1++) {
 						Block block = world.getBlock(x1 + x, y1 + y, z1 + z);
 						if (block instanceof IDegradable && (x1 != 0 || y1 != 0 || z1 != 0) && Math.abs(x1) + Math.abs(y1) + Math.abs(z1) <= CHECK_RANGE) {
-							int m = ((IDegradable) block).getCopperMeta(world, x, y, z, world.getBlockMetadata(x1 + x, y1 + y, z1 + z));
+							int m = ((IDegradable) block).getCopperMeta(world, x1 + x, y1 + y, z1 + z, world.getBlockMetadata(x1 + x, y1 + y, z1 + z));
 
 							if (!countTowardsDegredation(m, world, x + x1, y + y1, z + z1)) {
 								continue;
@@ -208,10 +210,14 @@ public interface IDegradable {
 				block = getCopperBlockFromMeta(waxMeta);
 				setCopperBlock(block, getFinalCopperMeta(world, x, y, z, waxMeta, world.getBlockMetadata(x, y, z)), world, x, y, z);
 				spawnParticles(world, x, y, z, meta < 8 ? 0 : 1);
+				(meta < 8 ? OverworldAdvancement.WAX_ON : OverworldAdvancement.WAX_OFF).award(entityPlayer);
 			} else if (!flag && flag2) {
 				block = getCopperBlockFromMeta(meta - 1);
 				setCopperBlock(block, getFinalCopperMeta(world, x, y, z, meta - 1, world.getBlockMetadata(x, y, z)), world, x, y, z);
 				spawnParticles(world, x, y, z, 2);
+				if (block == ModBlocks.POWERED_COPPER_BULB.get()) {
+					OverworldAdvancement.LIGHTEN_UP.award(entityPlayer);
+				}
 			}
 		}
 		return flag || flag2;
@@ -233,50 +239,8 @@ public interface IDegradable {
 	 */
 	default void spawnParticles(World world, int x, int y, int z, int type) {
 		if (world.isRemote) {
-			Random random = world.rand;
-			double d0 = 0.0625D;
-
 			playSound(world, x + 0.5D, y + 0.5D, z + 0.5D, type);
-
-			for (int l = 0; l < 10; ++l) {
-				double d1 = x + random.nextFloat();
-				double d2 = y + random.nextFloat();
-				double d3 = z + random.nextFloat();
-
-				if (l == 0 && !world.getBlock(x, y + 1, z).isOpaqueCube()) {
-					d2 = y + 1 + d0;
-				}
-
-				if (l == 1 && !world.getBlock(x, y - 1, z).isOpaqueCube()) {
-					d2 = y - d0;
-				}
-
-				if (l == 2 && !world.getBlock(x, y, z + 1).isOpaqueCube()) {
-					d3 = z + 1 + d0;
-				}
-
-				if (l == 3 && !world.getBlock(x, y, z - 1).isOpaqueCube()) {
-					d3 = z - d0;
-				}
-
-				if (l == 4 && !world.getBlock(x + 1, y, z).isOpaqueCube()) {
-					d1 = x + 1 + d0;
-				}
-
-				if (l == 5 && !world.getBlock(x - 1, y, z).isOpaqueCube()) {
-					d1 = x - d0;
-				}
-
-				if (d1 < x || d1 > x + 1 || d2 < 0.0D || d2 > y + 1 || d3 < z || d3 > z + 1) {
-					if (type == 0) {
-						CustomParticles.spawnCopperWaxOnParticle(world, d1, d2, d3);
-					} else if (type == 1) {
-						CustomParticles.spawnCopperWaxOffParticle(world, d1, d2, d3);
-					} else {
-						CustomParticles.spawnCopperScrapeParticle(world, d1, d2, d3);
-					}
-				}
-			}
+			CustomParticles.spawnOnBlockFaces(world, x, y, z, type == 0 ? CustomParticles.BlockParticle.WAX_ON : type == 1 ? CustomParticles.BlockParticle.WAX_OFF : CustomParticles.BlockParticle.SCRAPE);
 		}
 	}
 }

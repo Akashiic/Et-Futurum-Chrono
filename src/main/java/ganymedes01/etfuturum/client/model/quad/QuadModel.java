@@ -149,6 +149,13 @@ public class QuadModel {
 	}
 
 	/**
+	 * Lights everything that is in the model so far like an entity, for blocks that newer versions render that way.
+	 */
+	public QuadModel entityShaded() {
+		return replaceAll(quad -> quad.entityShaded = true);
+	}
+
+	/**
 	 * Renders everything that is in the model so far with the color of the block.
 	 */
 	public QuadModel tinted() {
@@ -206,6 +213,10 @@ public class QuadModel {
 		return transform((x, y, z) -> new double[]{(x - 8) * scale + 8, (y - 8) * scale + 8, (z - 8) * scale + 8});
 	}
 
+	public QuadModel stretch(double scaleX, double scaleY, double scaleZ, double originX, double originY, double originZ) {
+		return transform((x, y, z) -> new double[]{(x - originX) * scaleX + originX, (y - originY) * scaleY + originY, (z - originZ) * scaleZ + originZ});
+	}
+
 	/**
 	 * Moves everything that is in the model so far like a part of an entity model.
 	 *
@@ -260,12 +271,17 @@ public class QuadModel {
 	}
 
 	public static class Quad {
+		/** Two directions of a quad are the same if the difference is less than this. */
+		private static final float SAME_ANGLE = 0.0001F;
+
 		private final double[] positions;
 		private final double[] uvs;
 		private final int icon;
 		private final float[] normal = new float[3];
 		private float shade;
+		private float entityShade;
 		private boolean unshaded;
+		private boolean entityShaded;
 		private boolean tinted;
 		private boolean emissive;
 
@@ -279,13 +295,14 @@ public class QuadModel {
 		private Quad copy() {
 			Quad quad = new Quad(positions.clone(), uvs, icon);
 			quad.unshaded = unshaded;
+			quad.entityShaded = entityShaded;
 			quad.tinted = tinted;
 			quad.emissive = emissive;
 			return quad;
 		}
 
 		/**
-		 * The shade depends on the direction the quad mostly points in.
+		 * The shade depends on the direction the quad mostly points in. Up and down come first if it is between two of them, then north and south.
 		 */
 		private void updateNormal() {
 			double ax = positions[3] - positions[0];
@@ -301,13 +318,22 @@ public class QuadModel {
 			normal[0] = (float) (nx / length);
 			normal[1] = (float) (ny / length);
 			normal[2] = (float) (nz / length);
-			if (Math.abs(nx) > Math.abs(ny) && Math.abs(nx) > Math.abs(nz)) {
-				shade = 0.6F;
-			} else if (Math.abs(ny) > Math.abs(nz)) {
+			float x = Math.abs(normal[0]);
+			float y = Math.abs(normal[1]);
+			float z = Math.abs(normal[2]);
+			if (y > Math.max(x, z) - SAME_ANGLE) {
 				shade = ny > 0 ? 1.0F : 0.5F;
 			} else {
-				shade = 0.8F;
+				shade = z > x - SAME_ANGLE ? 0.8F : 0.6F;
 			}
+			entityShade = Math.min(1, 0.4F + 0.6F * (getEntityLight(1) + getEntityLight(-1)));
+		}
+
+		/**
+		 * The light that comes from one of the two sources, which are above and on opposite sides.
+		 */
+		private float getEntityLight(int side) {
+			return Math.max(0, (0.2F * side * normal[0] + normal[1] - 0.7F * side * normal[2]) / 1.2369F);
 		}
 
 		public double getX(int vertex) {
@@ -347,7 +373,7 @@ public class QuadModel {
 		}
 
 		public float getShade() {
-			return unshaded ? 1 : shade;
+			return unshaded ? 1 : entityShaded ? entityShade : shade;
 		}
 
 		public boolean isTinted() {

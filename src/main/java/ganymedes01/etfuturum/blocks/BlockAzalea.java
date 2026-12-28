@@ -33,6 +33,8 @@ public class BlockAzalea extends BlockBush implements ISubBlocksBlock, IGrowable
 	public IIcon[] sideIcons;
 	public IIcon[] topIcons;
 	public int meta;
+	@SideOnly(Side.CLIENT)
+	private IIcon[][] pottedIcons;
 
 	private final String[] types = new String[]{"azalea", "flowering_azalea"};
 
@@ -92,7 +94,7 @@ public class BlockAzalea extends BlockBush implements ISubBlocksBlock, IGrowable
 
 	@Override
 	public boolean canBlockStay(World world, int x, int y, int z) {
-		return world.getBlock(x, y - 1, z).getMaterial() == Material.clay || super.canBlockStay(world, x, y, z);
+		return world.getBlock(x, y - 1, z) == Blocks.clay || super.canBlockStay(world, x, y, z);
 	}
 
 	@Override
@@ -148,6 +150,22 @@ public class BlockAzalea extends BlockBush implements ISubBlocksBlock, IGrowable
 		sideIcons[1] = reg.registerIcon("flowering_" + this.getTextureName() + "_side");
 		topIcons[0] = reg.registerIcon(this.getTextureName() + "_top");
 		topIcons[1] = reg.registerIcon("flowering_" + this.getTextureName() + "_top");
+
+		String[] parts = {"plant", "side", "top"};
+		pottedIcons = new IIcon[types.length][parts.length];
+		for (int i = 0; i < types.length; i++) {
+			for (int j = 0; j < parts.length; j++) {
+				pottedIcons[i][j] = reg.registerIcon("potted_" + types[i] + "_bush_" + parts[j]);
+			}
+		}
+	}
+
+	/**
+	 * @return The plant in the middle, the side and the top
+	 */
+	@SideOnly(Side.CLIENT)
+	public IIcon[] getPottedIcons(int meta) {
+		return pottedIcons[meta % pottedIcons.length];
 	}
 
 	@Override
@@ -184,5 +202,10 @@ public class BlockAzalea extends BlockBush implements ISubBlocksBlock, IGrowable
 	@Override
 	public MapColor getMapColor(int meta) {
 		return MapColor.grassColor;
+	}
+
+	@Override
+	public int getMobilityFlag() {
+		return 1; //Pistons break it
 	}
 }

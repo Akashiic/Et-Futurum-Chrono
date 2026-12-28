@@ -1,6 +1,8 @@
 package ganymedes01.etfuturum.items;
 
+import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
 import ganymedes01.etfuturum.entities.EntityGlowItemFrame;
+import ganymedes01.etfuturum.entities.ItemFrames;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.Direction;
@@ -17,10 +19,10 @@ public class ItemGlowItemFrame extends BaseItem {
 
 	@Override
 	public boolean onItemUse(ItemStack stack, EntityPlayer player, World world, int x, int y, int z, int side, float hitX, float hitY, float hitZ) {
-		if (side < 2 || !player.canPlayerEdit(x, y, z, side, stack)) {
+		if (side < 2 && !ConfigFunctions.enableModernItemFrames || !player.canPlayerEdit(x, y, z, side, stack)) {
 			return false;
 		}
-		EntityGlowItemFrame frame = new EntityGlowItemFrame(world, x, y, z, Direction.facingToDirection[side]);
+		EntityGlowItemFrame frame = new EntityGlowItemFrame(world, x, y, z, side == 1 ? ItemFrames.UP : side == 0 ? ItemFrames.DOWN : Direction.facingToDirection[side]);
 		if (frame.onValidSurface()) {
 			if (!world.isRemote) {
 				world.spawnEntityInWorld(frame);

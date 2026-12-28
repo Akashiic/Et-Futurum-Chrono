@@ -4,12 +4,16 @@ import com.google.common.collect.Lists;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import ganymedes01.etfuturum.EtFuturum;
+import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.ModItems;
+import ganymedes01.etfuturum.advancement.OverworldAdvancement;
 import ganymedes01.etfuturum.client.particle.CustomParticles;
 import ganymedes01.etfuturum.core.utils.Utils;
 import ganymedes01.etfuturum.entities.EntityBee;
 import ganymedes01.etfuturum.lib.Reference;
 import ganymedes01.etfuturum.tileentities.TileEntityBeeHive;
+import ganymedes01.etfuturum.vibration.VibrationEvent;
+import ganymedes01.etfuturum.vibration.VibrationManager;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockContainer;
 import net.minecraft.block.material.Material;
@@ -26,6 +30,7 @@ import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.IIcon;
 import net.minecraft.util.MathHelper;
+import net.minecraft.world.Explosion;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
@@ -165,19 +170,21 @@ public class BlockBeeHive extends BlockContainer {
 		}
 	}
 
-	private void angerNearbyBees(World p_226881_1_, int x, int y, int z) {
-		AxisAlignedBB box = AxisAlignedBB.getBoundingBox(x, y, z, x + 1, y + 1, z + 1).expand(8.0D, 6.0D, 8.0D);
-		List<EntityBee> list = p_226881_1_.getEntitiesWithinAABB(EntityBee.class, box);
-		if (!list.isEmpty()) {
-			List<EntityPlayer> list1 = p_226881_1_.getEntitiesWithinAABB(EntityPlayer.class, box);
-			int i = list1.size();
-			for (EntityBee beeentity : list) {
-				if (beeentity.getAttackTarget() == null) {
-					beeentity.setBeeAttacker(list1.get(p_226881_1_.rand.nextInt(i)));
-				}
+	@SuppressWarnings("unchecked")
+	private void angerNearbyBees(World world, int x, int y, int z) {
+		if (world.isRemote) {
+			return;
+		}
+		AxisAlignedBB box = AxisAlignedBB.getBoundingBox(x, y, z, x + 1, y + 1, z + 1).expand(8, 6, 8);
+		List<EntityPlayer> players = world.getEntitiesWithinAABB(EntityPlayer.class, box);
+		if (players.isEmpty()) {
+			return;
+		}
+		for (EntityBee bee : (List<EntityBee>) world.getEntitiesWithinAABB(EntityBee.class, box)) {
+			if (bee.getAttackTarget() == null) {
+				bee.setAttackTarget(players.get(world.rand.nextInt(players.size())));
 			}
 		}
-
 	}
 
 	private void dropHoneyComb(World worldIn, int x, int y, int z) {
@@ -190,14 +197,18 @@ public class BlockBeeHive extends BlockContainer {
 		TileEntity te = world.getTileEntity(x, y, z);
 		if (!(te instanceof TileEntityBeeHive)) return false;
 		boolean flag = false;
+		boolean usesBottle = itemstack != null && itemstack.getItem() == Items.glass_bottle;
 		if (world.getBlockMetadata(x, y, z) > 6 && itemstack != null) {
 			if (itemstack.getItem() instanceof ItemShears) {
 				world.playSoundAtEntity(player, Reference.MCAssetVer + ":block.beehive.shear", 1.0F, 1.0F);
 				dropHoneyComb(world, x, y, z);
 				itemstack.damageItem(1, player);
+				VibrationManager.emit(world, VibrationEvent.SHEAR, x, y, z, player, null);
 				flag = true;
-			} else if (itemstack.getItem() == Items.glass_bottle) {
-				itemstack.stackSize--;
+			} else if (usesBottle) {
+				if (!player.capabilities.isCreativeMode) {
+					itemstack.stackSize--;
+				}
 				world.playSoundAtEntity(player, Reference.MCAssetVer + ":item.bottle.fill", 1.0F, 1.0F);
 				ItemStack bottle = ModItems.HONEY_BOTTLE.newItemStack();
 				if (itemstack.stackSize == 0) {
@@ -219,9 +230,9 @@ public class BlockBeeHive extends BlockContainer {
 				this.takeHoney((TileEntityBeeHive) te, player, TileEntityBeeHive.State.EMERGENCY);
 			} else {
 				this.takeHoney((TileEntityBeeHive) te);
-//              if (player instanceof ServerEntityPlayer) {
-//                  CriteriaTriggers.SAFELY_HARVEST_HONEY.test((ServerEntityPlayer)player, pos, itemstack1);
-//              }
+				if (usesBottle) {
+					OverworldAdvancement.SAFELY_HARVEST_HONEY.award(player);
+				}
 			}
 			updateHiveState(world, x, y, z, false);
 			return true;
@@ -241,6 +252,7 @@ public class BlockBeeHive extends BlockContainer {
 
 	public void takeHoney(TileEntityBeeHive hive) {
 		hive.setHoneyLevel(0);
+		hive.markDirty();
 	}
 
 	@Override
@@ -266,12 +278,15 @@ public class BlockBeeHive extends BlockContainer {
 				int fortune = EnchantmentHelper.getFortuneModifier(player);
 				boolean empty = beehivetileentity.hasNoBees() && beehivetileentity.getHoneyLevel() == 0;
 				if ((!empty && player.capabilities.isCreativeMode) || silk) {
-					ArrayList<ItemStack> itemStacks = getDrops(world, x, y, z, meta, fortune);
+					if (silk && this == ModBlocks.BEE_NEST.get() && beehivetileentity.isFullOfBees()) {
+						OverworldAdvancement.SILK_TOUCH_NEST.award(player);
+					}
+					ArrayList<ItemStack> itemStacks = Lists.newArrayList(createHiveStack(beehivetileentity));
 					ForgeEventFactory.fireBlockHarvesting(itemStacks, world, this, x, y, z, meta, fortune, 1.0F, silk, player);
 					for (ItemStack stack : itemStacks) {
 						dropBlockAsItem(world, x, y, z, stack);
 					}
-				} else if (!beehivetileentity.hasNoBees()) {
+				} else if (!player.capabilities.isCreativeMode) {
 					angerNearbyBees(world, x, y, z);
 					beehivetileentity.angerBees(player, TileEntityBeeHive.State.EMERGENCY);
 				}
@@ -280,6 +295,29 @@ public class BlockBeeHive extends BlockContainer {
 		}
 
 		super.onBlockHarvested(world, x, y, z, meta, player);
+	}
+
+	@Override
+	public void onBlockExploded(World world, int x, int y, int z, Explosion explosion) {
+		super.onBlockExploded(world, x, y, z, explosion);
+		angerNearbyBees(world, x, y, z);
+	}
+
+	/**
+	 * The bees leave when there is fire next to their hive.
+	 */
+	@Override
+	public void onNeighborBlockChange(World world, int x, int y, int z, Block neighbor) {
+		super.onNeighborBlockChange(world, x, y, z, neighbor);
+		if (world.isRemote || !(world.getTileEntity(x, y, z) instanceof TileEntityBeeHive hive) || hive.hasNoBees()) {
+			return;
+		}
+		for (ForgeDirection side : ForgeDirection.VALID_DIRECTIONS) {
+			if (world.getBlock(x + side.offsetX, y + side.offsetY, z + side.offsetZ).getMaterial() == Material.fire) {
+				hive.angerBees(null, TileEntityBeeHive.State.EMERGENCY);
+				return;
+			}
+		}
 	}
 
 	@Override
@@ -292,12 +330,18 @@ public class BlockBeeHive extends BlockContainer {
 	}
 
 	@Override
-	public void harvestBlock(World worldIn, EntityPlayer player, int x, int y, int z, int meta) {
+	public void harvestBlock(World world, EntityPlayer player, int x, int y, int z, int meta) {
+		if (!EnchantmentHelper.getSilkTouchModifier(player)) { //With silk touch it has dropped in onBlockHarvested, while the bees were still there
+			super.harvestBlock(world, player, x, y, z, meta);
+		}
 	}
 
+	/**
+	 * Without silk touch, a beehive is empty when it drops and a nest does not drop at all.
+	 */
 	@Override
 	public ArrayList<ItemStack> getDrops(World world, int x, int y, int z, int metadata, int fortune) {
-		return Lists.newArrayList(createHiveStack(world.getTileEntity(x, y, z)));
+		return isNest ? Lists.newArrayList() : Lists.newArrayList(new ItemStack(this));
 	}
 
 	private ItemStack createHiveStack(TileEntity te) {
@@ -338,11 +382,11 @@ public class BlockBeeHive extends BlockContainer {
 
 	@Override
 	public int getFlammability(IBlockAccess aWorld, int aX, int aY, int aZ, ForgeDirection aSide) {
-		return isNest ? 30 : 5;
+		return 20;
 	}
 
 	@Override
 	public int getFireSpreadSpeed(IBlockAccess aWorld, int aX, int aY, int aZ, ForgeDirection aSide) {
-		return 20;
+		return isNest ? 30 : 5;
 	}
 }

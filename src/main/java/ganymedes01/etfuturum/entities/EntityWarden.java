@@ -3,7 +3,12 @@ package ganymedes01.etfuturum.entities;
 import cpw.mods.fml.common.network.NetworkRegistry;
 import ganymedes01.etfuturum.EtFuturum;
 import ganymedes01.etfuturum.ModBlocks;
+import ganymedes01.etfuturum.combat.ExtraKnockback;
+import ganymedes01.etfuturum.combat.ModernArmor;
+import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
 import ganymedes01.etfuturum.core.utils.helpers.BlockPos;
+import ganymedes01.etfuturum.entities.ai.WalkLimit;
+import ganymedes01.etfuturum.entities.ai.walking.RandomPlaces;
 import ganymedes01.etfuturum.lib.Reference;
 import ganymedes01.etfuturum.network.SonicBoomMessage;
 import ganymedes01.etfuturum.potion.ModPotions;
@@ -19,7 +24,6 @@ import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.EntityAISwimming;
-import net.minecraft.entity.ai.RandomPositionGenerator;
 import net.minecraft.entity.monster.EntityMob;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
@@ -131,6 +135,7 @@ public class EntityWarden extends EntityMob implements VibrationListener {
 	private int sonicBoomCooldown;
 	private int sonicBoomTime;
 	private int idleTime;
+	private final WalkLimit walkLimit = new WalkLimit();
 	private int pathDelay;
 	private EntityLivingBase roarTarget;
 	private BlockPos disturbance;
@@ -372,7 +377,7 @@ public class EntityWarden extends EntityMob implements VibrationListener {
 
 	@Override
 	public boolean canReceiveVibration(VibrationEvent event, int x, int y, int z, Entity source) {
-		return isEntityAlive() && vibrationCooldown == 0 && !isInGround() && (!(source instanceof EntityLivingBase) || canTarget(source));
+		return event != VibrationEvent.FLAP && isEntityAlive() && vibrationCooldown == 0 && !isInGround() && (!(source instanceof EntityLivingBase) || canTarget(source));
 	}
 
 	@Override
@@ -623,12 +628,16 @@ public class EntityWarden extends EntityMob implements VibrationListener {
 		Vec3 direction = start.subtract(end).normalize();
 		EtFuturum.networkWrapper.sendToAllAround(new SonicBoomMessage(start, end), new NetworkRegistry.TargetPoint(dimension, posX, posY, posZ, PARTICLE_RANGE));
 		playSound(getSound("sonic_boom"), 3, 1);
-		//Absolute damage also ignores the effect of resistance, unlike this
+		DamageSource source = new EntityDamageSource(ModernArmor.SONIC_BOOM, this).setDamageBypassesArmor().setDifficultyScaled();
 		float damage = SONIC_BOOM_DAMAGE;
-		if (target.isPotionActive(Potion.resistance)) {
-			damage *= Math.max(0, 1 - 0.2F * (target.getActivePotionEffect(Potion.resistance).getAmplifier() + 1));
+		if (!ConfigFunctions.enableModernArmor) {
+			//Only absolute damage ignores the enchantments then, but it also ignores the effect of resistance, unlike this
+			source.setDamageIsAbsolute();
+			if (target.isPotionActive(Potion.resistance)) {
+				damage *= Math.max(0, 1 - 0.2F * (target.getActivePotionEffect(Potion.resistance).getAmplifier() + 1));
+			}
 		}
-		if (target.attackEntityFrom(new EntityDamageSource("sonic_boom", this).setDamageBypassesArmor().setDamageIsAbsolute().setDifficultyScaled(), damage)) {
+		if (target.attackEntityFrom(source, damage)) {
 			double strength = 1 - target.getEntityAttribute(SharedMonsterAttributes.knockbackResistance).getAttributeValue();
 			target.addVelocity(direction.xCoord * 2.5D * strength, direction.yCoord * 0.5D * strength, direction.zCoord * 2.5D * strength);
 			target.velocityChanged = true;
@@ -643,8 +652,7 @@ public class EntityWarden extends EntityMob implements VibrationListener {
 		if (!super.attackEntityAsMob(target)) {
 			return false;
 		}
-		float yaw = rotationYaw * (float) Math.PI / 180F;
-		target.addVelocity(-MathHelper.sin(yaw) * KNOCKBACK * 0.5F, 0.1D, MathHelper.cos(yaw) * KNOCKBACK * 0.5F);
+		ExtraKnockback.push(this, target, KNOCKBACK * 0.5F);
 		return true;
 	}
 
@@ -670,13 +678,14 @@ public class EntityWarden extends EntityMob implements VibrationListener {
 		}
 		if (idleTime > 0) {
 			idleTime--;
-		} else if (getNavigator().noPath()) {
-			Vec3 target = rand.nextInt(3) == 0 ? null : RandomPositionGenerator.findRandomTarget(this, 10, 7);
+		} else if (!walkLimit.isWalking(this)) {
+			walkLimit.stop(this);
+			Vec3 target = rand.nextInt(3) == 0 ? null : RandomPlaces.onLand(this, 10, 7);
 			if (target == null) {
 				idleTime = 30 + rand.nextInt(31);
 			} else {
 				getNavigator().tryMoveToXYZ(target.xCoord, target.yCoord, target.zCoord, IDLE_SPEED);
-				idleTime = 10;
+				walkLimit.start(this);
 			}
 		}
 	}

@@ -2,8 +2,10 @@ package ganymedes01.etfuturum.tileentities;
 
 import com.google.common.collect.Lists;
 import com.google.common.collect.Sets;
+import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.api.mappings.RegistryMapping;
 import ganymedes01.etfuturum.blocks.BlockBeeHive;
+import ganymedes01.etfuturum.blocks.BlockCampfire;
 import ganymedes01.etfuturum.compat.ExternalContent;
 import ganymedes01.etfuturum.core.utils.helpers.BlockPos;
 import ganymedes01.etfuturum.entities.EntityBee;
@@ -27,6 +29,12 @@ import java.util.List;
 import java.util.Set;
 
 public class TileEntityBeeHive extends TileEntity {
+	private static final int MAX_HONEY = 5;
+	private static final double ANGER_RANGE = 4;
+	private static final int SMOKED_COOLDOWN = 400;
+	private static final String[] FORGOTTEN_TAGS = {"Air", "DropChances", "Equipment", "CanPickUpLoot", "DeathTime", "FallDistance", "Fire", "HurtTime", "Motion", "OnGround", "PortalCooldown", "Pos",
+			"Rotation", "CannotEnterHiveTicks", "TicksSincePollination", "CropsGrownSincePollination", "HivePos", "Riding", "Leash", "Leashed", "UUIDMost", "UUIDLeast"};
+
 	private final List<TileEntityBeeHive.Bee> bees = Lists.newArrayList();
 	private BlockPos flowerPos = null;
 	private int honeyLevel = 0;
@@ -44,10 +52,9 @@ public class TileEntityBeeHive extends TileEntity {
 
 	@Override
 	public void markDirty() {
-		if (this.isNearFire()) {
-			this.angerBees(null, TileEntityBeeHive.State.EMERGENCY);
+		if (getWorldObj() != null && !getWorldObj().isRemote && !hasNoBees() && isNearFire()) {
+			angerBees(null, State.EMERGENCY);
 		}
-
 		super.markDirty();
 	}
 
@@ -82,29 +89,36 @@ public class TileEntityBeeHive extends TileEntity {
 		return getBeeCount() == maxHiveSize();
 	}
 
-	public void angerBees(EntityPlayer p_226963_1_, TileEntityBeeHive.State p_226963_3_) {
-		List<Entity> list = this.tryReleaseBees(p_226963_3_);
-		if (p_226963_1_ != null) {
-			for (Entity entity : list) {
-				if (entity instanceof EntityBee) {
-					EntityBee beeentity = (EntityBee) entity;
-					if (beeentity.getDistanceSq(entity.posX, entity.posY, entity.posZ) <= 16.0D) {
-						if (!this.isSmoked()) {
-							beeentity.setBeeAttacker(p_226963_1_);
-						} else {
-							beeentity.setStayOutOfHiveCountdown(400);
-						}
-					}
+	/**
+	 * Lets the bees out. The ones that come out near the player attack them, or stay out for a while if there is smoke below the hive.
+	 */
+	public void angerBees(EntityPlayer player, State state) {
+		List<EntityBee> released = tryReleaseBees(state);
+		if (player == null || released.isEmpty()) {
+			return;
+		}
+		boolean smoked = isSmoked();
+		for (EntityBee bee : released) {
+			if (bee.getDistanceSq(player.posX, player.boundingBox.minY, player.posZ) <= ANGER_RANGE * ANGER_RANGE) {
+				if (smoked) {
+					bee.setStayOutOfHiveCountdown(SMOKED_COOLDOWN);
+				} else {
+					bee.setAttackTarget(player);
 				}
 			}
 		}
-
 	}
 
-	private List<Entity> tryReleaseBees(TileEntityBeeHive.State p_226965_2_) {
-		List<Entity> list = Lists.newArrayList();
-		this.bees.removeIf(p_226966_4_ -> releaseBee(p_226966_4_.entityData, list, p_226965_2_));
-		return list;
+	private List<EntityBee> tryReleaseBees(State state) {
+		List<EntityBee> released = Lists.newArrayList();
+		if (getWorldObj().isRemote) {
+			return released;
+		}
+		bees.removeIf(bee -> releaseBee(bee, released, state));
+		if (!released.isEmpty()) {
+			super.markDirty();
+		}
+		return released;
 	}
 
 	public void tryEnterHive(Entity p_226961_1_, boolean p_226961_2_) {
@@ -124,11 +138,15 @@ public class TileEntityBeeHive extends TileEntity {
 	}
 
 	public static boolean isLitCampfireBelow(World world, int x, int y, int z, int spacing) {
+		if (BlockCampfire.isSmokeyPos(world, x, y, z)) {
+			return true;
+		}
+		boolean isAnyFireEnough = TEMPORARY_FIRES_LIST.isEmpty() && !ModBlocks.CAMPFIRE.isEnabled();
 		for (int i = 1; i <= spacing; i++) {
 			Block block = world.getBlock(x, y - i, z);
 			if (block.isOpaqueCube()) break;
 			int meta = world.getBlockMetadata(x, y - i, z);
-			if ((TEMPORARY_FIRES_LIST.isEmpty() && block.getMaterial() == Material.fire) || TEMPORARY_FIRES_LIST.contains(RegistryMapping.getKeyFor(block, meta))) {
+			if (isAnyFireEnough && block.getMaterial() == Material.fire || TEMPORARY_FIRES_LIST.contains(RegistryMapping.getKeyFor(block, meta))) {
 				return true;
 			}
 		}
@@ -153,12 +171,16 @@ public class TileEntityBeeHive extends TileEntity {
 
 	public void tryEnterHive(Entity p_226962_1_, boolean p_226962_2_, int p_226962_3_) {
 		if (getBeeCount() < maxHiveSize() && p_226962_1_ instanceof EntityBee) {
-			p_226962_1_.riddenByEntity = null;
-			Entity living = ((EntityBee) p_226962_1_).getLeashedToEntity();
-			((EntityBee) p_226962_1_).clearLeashed(true, !(living instanceof EntityPlayer) || !((EntityPlayer) living).capabilities.isCreativeMode);
+			p_226962_1_.mountEntity(null);
+			if (p_226962_1_.riddenByEntity != null) {
+				p_226962_1_.riddenByEntity.mountEntity(null);
+			}
+			((EntityBee) p_226962_1_).clearLeashed(true, true);
 			NBTTagCompound compoundnbt = new NBTTagCompound();
 			p_226962_1_.writeToNBT(compoundnbt);
-			compoundnbt.removeTag("Riding");
+			for (String tag : FORGOTTEN_TAGS) {
+				compoundnbt.removeTag(tag);
+			}
 			//writeToNBT doesn't save the entity ID in its own NBT, it's probably saved somewhere else. So we manually add it to the tags for the beehive
 			compoundnbt.setString("id", (String) EntityList.classToStringMapping.get(p_226962_1_.getClass()));
 			this.bees.add(new TileEntityBeeHive.Bee(compoundnbt, p_226962_3_, p_226962_2_ ? 2400 : 600));
@@ -178,59 +200,46 @@ public class TileEntityBeeHive extends TileEntity {
 			}
 
 			p_226962_1_.setDead();
+			if (getWorldObj() != null) {
+				super.markDirty();
+			}
 		}
 	}
 
-	private boolean releaseBee(NBTTagCompound p_226967_2_, List<Entity> p_226967_3_, TileEntityBeeHive.State p_226967_4_) {
-		if ((this.getWorldObj().isDaytime() && !this.getWorldObj().isRaining()) || p_226967_4_ == State.EMERGENCY) {
-			EnumFacing direction = EnumFacing.getFront(getWorldObj().getBlockMetadata(xCoord, yCoord, zCoord) % 6);
-			Block front = getWorldObj().getBlock(xCoord + direction.getFrontOffsetX(), yCoord, zCoord + direction.getFrontOffsetZ());
-			boolean flag = front.isOpaqueCube() || front.getMaterial().isLiquid();
-			if (flag && p_226967_4_ != State.EMERGENCY) {
-				return false;
-			} else {
-				Entity entity = EntityList.createEntityFromNBT(p_226967_2_, getWorldObj());
-				if (entity instanceof EntityBee) {
-					float f = entity.width;
-					double d0 = flag ? 0.0D : 0.55D + (double) (f / 2.0F);
-					double d1 = (double) xCoord + 0.5D + d0 * (double) direction.getFrontOffsetX();
-					double d2 = (double) yCoord + 0.5D - (double) (entity.height / 2.0F);
-					double d3 = (double) zCoord + 0.5D + d0 * (double) direction.getFrontOffsetZ();
-					entity.setLocationAndAngles(d1, d2, d3, entity.rotationYaw, entity.rotationPitch);
-					EntityBee beeentity = (EntityBee) entity;
-					if (this.hasFlowerPos() && !beeentity.hasFlower() && this.getWorldObj().rand.nextFloat() < 0.9F) {
-						beeentity.setFlowerPos(this.flowerPos);
-					}
-
-					if (p_226967_4_ == State.HONEY_DELIVERED) {
-						beeentity.onHoneyDelivered();
-						if (getWorldObj().getBlock(xCoord, yCoord, zCoord) instanceof BlockBeeHive) {
-							int i = getHoneyLevel();
-							if (i < 5) {
-								int j = this.getWorldObj().rand.nextInt(100) == 0 ? 2 : 1;
-								if (i + j > 5) {
-									--j;
-								}
-
-								setHoneyLevel(i + j);
-								BlockBeeHive.updateHiveState(getWorldObj(), xCoord, yCoord, zCoord, getHoneyLevel() == 5);
-							}
-						}
-					}
-
-					beeentity.resetTicksWithoutNectar();
-					if (p_226967_3_ != null) {
-						p_226967_3_.add(beeentity);
-					}
-
-					this.getWorldObj().playSoundEffect(xCoord + 0.5, yCoord + 0.5, zCoord + 0.5,
-							Reference.MCAssetVer + ":block.beehive.exit", 1.0F, 1.0F);
-					getWorldObj().spawnEntityInWorld(beeentity);
-				}
-				return true;
+	private boolean releaseBee(Bee data, List<EntityBee> released, State state) {
+		World world = getWorldObj();
+		if (state != State.EMERGENCY && (!world.isDaytime() || world.isRaining())) {
+			return false;
+		}
+		EnumFacing direction = EnumFacing.getFront(world.getBlockMetadata(xCoord, yCoord, zCoord) % 6);
+		int frontX = xCoord + direction.getFrontOffsetX();
+		int frontZ = zCoord + direction.getFrontOffsetZ();
+		boolean blocked = world.getBlock(frontX, yCoord, frontZ).getCollisionBoundingBoxFromPool(world, frontX, yCoord, frontZ) != null;
+		if (blocked && state != State.EMERGENCY) {
+			return false;
+		}
+		if (!(EntityList.createEntityFromNBT(data.getReleaseData(), world) instanceof EntityBee bee)) {
+			return true;
+		}
+		double distance = blocked ? 0 : 0.55D + bee.width / 2;
+		bee.setLocationAndAngles(xCoord + 0.5D + distance * direction.getFrontOffsetX(), yCoord + 0.5D - bee.height / 2, zCoord + 0.5D + distance * direction.getFrontOffsetZ(), bee.rotationYaw, bee.rotationPitch);
+		bee.setHivePos(new BlockPos(xCoord, yCoord, zCoord));
+		if (hasFlowerPos() && !bee.hasFlower() && world.rand.nextFloat() < 0.9F) {
+			bee.setFlowerPos(flowerPos);
+		}
+		if (state == State.HONEY_DELIVERED) {
+			bee.onHoneyDelivered();
+			if (getHoneyLevel() < MAX_HONEY && world.getBlock(xCoord, yCoord, zCoord) instanceof BlockBeeHive) {
+				setHoneyLevel(getHoneyLevel() + (world.rand.nextInt(100) == 0 ? 2 : 1));
+				BlockBeeHive.updateHiveState(world, xCoord, yCoord, zCoord, getHoneyLevel() == MAX_HONEY);
 			}
 		}
-		return false;
+		if (released != null) {
+			released.add(bee);
+		}
+		world.playSoundEffect(xCoord + 0.5D, yCoord + 0.5D, zCoord + 0.5D, Reference.MCAssetVer + ":block.beehive.exit", 1, 1);
+		world.spawnEntityInWorld(bee);
+		return true;
 	}
 
 	private boolean hasFlowerPos() {
@@ -238,22 +247,16 @@ public class TileEntityBeeHive extends TileEntity {
 	}
 
 	private void tickBees() {
-		if (this.isNearFire()) {
-			this.angerBees(null, TileEntityBeeHive.State.EMERGENCY);
-		}
-		Iterator<TileEntityBeeHive.Bee> iterator = this.bees.iterator();
-
-		while (iterator.hasNext()) {
-			TileEntityBeeHive.Bee beehivetileentity$bee = iterator.next();
-			if (beehivetileentity$bee.ticksInHive > beehivetileentity$bee.minOccupationTicks) {
-				NBTTagCompound compoundnbt = beehivetileentity$bee.entityData;
-				TileEntityBeeHive.State beehivetileentity$state = compoundnbt.getBoolean("HasNectar") ? TileEntityBeeHive.State.HONEY_DELIVERED : TileEntityBeeHive.State.BEE_RELEASED;
-				if (releaseBee(compoundnbt, null, beehivetileentity$state)) {
-					iterator.remove();
-				}
-			} else {
-				beehivetileentity$bee.ticksInHive++;
+		boolean changed = false;
+		for (Iterator<Bee> iterator = bees.iterator(); iterator.hasNext(); ) {
+			Bee bee = iterator.next();
+			if (bee.ticksInHive++ > bee.minOccupationTicks && releaseBee(bee, null, bee.entityData.getBoolean("HasNectar") ? State.HONEY_DELIVERED : State.BEE_RELEASED)) {
+				iterator.remove();
+				changed = true;
 			}
+		}
+		if (changed) {
+			markDirty();
 		}
 	}
 
@@ -340,6 +343,20 @@ public class TileEntityBeeHive extends TileEntity {
 			this.entityData = nbt;
 			this.ticksInHive = ticksinhive;
 			this.minOccupationTicks = minoccupationticks;
+		}
+
+		/**
+		 * Time goes on for a bee in the hive.
+		 */
+		private NBTTagCompound getReleaseData() {
+			NBTTagCompound nbt = (NBTTagCompound) entityData.copy();
+			for (String tag : FORGOTTEN_TAGS) {
+				nbt.removeTag(tag);
+			}
+			int age = nbt.getInteger("Age");
+			nbt.setInteger("Age", age < 0 ? Math.min(0, age + ticksInHive) : Math.max(0, age - ticksInHive));
+			nbt.setInteger("InLove", Math.max(0, nbt.getInteger("InLove") - ticksInHive));
+			return nbt;
 		}
 	}
 

@@ -7,6 +7,7 @@ import ganymedes01.etfuturum.ModItems;
 import ganymedes01.etfuturum.client.model.quad.PlantModels;
 import ganymedes01.etfuturum.client.model.quad.QuadModel;
 import ganymedes01.etfuturum.client.sound.ModSounds;
+import ganymedes01.etfuturum.core.utils.PlantRules;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockFarmland;
 import net.minecraft.block.IGrowable;
@@ -28,7 +29,7 @@ public class BlockPitcherCrop extends BlockTallPlant implements IGrowable {
 
 	private static final int MIN_TALL_AGE = 3;
 	private static final int MAX_AGE = 4;
-	private static final int MIN_LIGHT = 9;
+	private static final int MIN_LIGHT = 8;
 
 	private static final String[] ICON_NAMES = {"side", "top", "bottom", "bottom_stage_1", "bottom_stage_2", "bottom_stage_3", "bottom_stage_4", "top_stage_3", "top_stage_4"};
 
@@ -49,6 +50,12 @@ public class BlockPitcherCrop extends BlockTallPlant implements IGrowable {
 	@Override
 	protected boolean hasUpperHalf(int lowerMeta) {
 		return getAge(lowerMeta) >= MIN_TALL_AGE;
+	}
+
+	@Override
+	public boolean canBlockStay(World world, int x, int y, int z) {
+		boolean isUpperHalf = world.getBlock(x, y, z) == this && isUpper(world.getBlockMetadata(x, y, z));
+		return super.canBlockStay(world, x, y, z) && (isUpperHalf || PlantRules.hasLightToStay(world, x, y, z));
 	}
 
 	@Override
@@ -74,7 +81,7 @@ public class BlockPitcherCrop extends BlockTallPlant implements IGrowable {
 	 */
 	private boolean canGrow(World world, int x, int y, int z) {
 		int meta = world.getBlockMetadata(x, y, z);
-		if (isUpper(meta) || getAge(meta) >= MAX_AGE || world.getBlockLightValue(x, y + 1, z) < MIN_LIGHT) {
+		if (isUpper(meta) || getAge(meta) >= MAX_AGE || PlantRules.getLightForCrops(world, x, y + 1, z) < MIN_LIGHT) {
 			return false;
 		}
 		return !hasUpperHalf(meta + 1) || y + 1 < world.getHeight() && (world.isAirBlock(x, y + 1, z) || world.getBlock(x, y + 1, z) == this);
@@ -139,7 +146,10 @@ public class BlockPitcherCrop extends BlockTallPlant implements IGrowable {
 	 */
 	@Override
 	public void func_149853_b(World world, Random random, int x, int y, int z) {
-		grow(world, x, getLowerY(world, x, y, z), z);
+		int lowerY = getLowerY(world, x, y, z);
+		if (canGrow(world, x, lowerY, z)) { //Machines of other mods fertilize without asking
+			grow(world, x, lowerY, z);
+		}
 	}
 
 	@Override
@@ -175,7 +185,7 @@ public class BlockPitcherCrop extends BlockTallPlant implements IGrowable {
 		int meta = world.getBlockMetadata(x, y, z);
 		int age = getAge(meta);
 		float min = age == 0 ? 0.3125F : 0.1875F;
-		float height = age == 0 ? 0.1875F : isUpper(meta) ? age == MAX_AGE ? 1 : 0.6875F : age == 1 ? 0.875F : 1;
+		float height = age == 0 ? 0.1875F : isUpper(meta) ? age == MAX_AGE ? 0.9375F : 0.6875F : age == 1 ? 0.875F : 1;
 		setBlockBounds(min, isUpper(meta) ? 0 : -0.0625F, min, 1 - min, height, 1 - min);
 	}
 

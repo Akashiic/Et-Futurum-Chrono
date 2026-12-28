@@ -17,10 +17,14 @@ import java.util.Random;
 public class BlockMoss extends BaseBlock implements IGrowable {
 
 	public BlockMoss() {
+		this("moss_block");
+	}
+
+	protected BlockMoss(String name) {
 		super(Material.grass);
 		setHardness(0.1F);
 		setResistance(0.1F);
-		setNames("moss_block");
+		setNames(name);
 		setHarvestLevel("hoe", 0);
 		setBlockSound(ModSounds.soundMoss);
 		setCreativeTab(EtFuturum.creativeTabBlocks);
@@ -40,6 +44,11 @@ public class BlockMoss extends BaseBlock implements IGrowable {
 	@Override
 	public boolean func_149852_a(World world, Random rand, int x, int y, int z) {
 		return true;
+	}
+
+	@Override
+	public int getMobilityFlag() {
+		return 1; //Pistons break it
 	}
 
 	private static final int VERTICAL_RANGE = 5;
@@ -88,15 +97,18 @@ public class BlockMoss extends BaseBlock implements IGrowable {
 		for (int i = 0; i < VERTICAL_RANGE && !world.isAirBlock(x, y, z); i++) {
 			y++;
 		}
-		return world.isAirBlock(x, y, z) && canReplace(world.getBlock(x, y - 1, z)) ? y : -1;
+		return world.isAirBlock(x, y, z) && canReplace(world.getBlock(x, y - 1, z), world.getBlockMetadata(x, y - 1, z)) ? y : -1;
 	}
 
-	private boolean canReplace(Block block) {
-		return block == this || block == Blocks.grass || block == Blocks.dirt || block == Blocks.mycelium || block == Blocks.stone || block == ModBlocks.STONE.get()
-				|| block == ModBlocks.COARSE_DIRT.get() || block == ModBlocks.MUD.get() || block == ModBlocks.DEEPSLATE.get() || block == ModBlocks.TUFF.get();
+	private boolean canReplace(Block block, int meta) {
+		if (block == ModBlocks.STONE.get()) {
+			return meta % 2 == 1; //Not the polished ones
+		}
+		return block == ModBlocks.MOSS_BLOCK.get() || block == ModBlocks.PALE_MOSS_BLOCK.get() || block == Blocks.grass || block == Blocks.dirt || block == Blocks.mycelium || block == Blocks.stone
+				|| block == ModBlocks.ROOTED_DIRT.get() || block == ModBlocks.MUDDY_MANGROVE_ROOTS.get() || block == ModBlocks.COARSE_DIRT.get() || block == ModBlocks.MUD.get() || block == ModBlocks.DEEPSLATE.get() || block == ModBlocks.TUFF.get();
 	}
 
-	private void placeVegetation(World world, Random rand, int x, int y, int z) {
+	protected void placeVegetation(World world, Random rand, int x, int y, int z) {
 		int option = rand.nextInt(TOTAL_WEIGHT);
 		if ((option -= FLOWERING_AZALEA_WEIGHT) < 0) {
 			placePlant(world, x, y, z, ModBlocks.AZALEA.get(), 1);
@@ -106,12 +118,18 @@ public class BlockMoss extends BaseBlock implements IGrowable {
 			placePlant(world, x, y, z, ModBlocks.MOSS_CARPET.get(), 0);
 		} else if ((option -= GRASS_WEIGHT) < 0) {
 			placePlant(world, x, y, z, Blocks.tallgrass, 1);
-		} else if (world.isAirBlock(x, y + 1, z) && Blocks.double_plant.canBlockStay(world, x, y, z)) {
+		} else {
+			placeTallGrass(world, x, y, z);
+		}
+	}
+
+	protected static void placeTallGrass(World world, int x, int y, int z) {
+		if (world.isAirBlock(x, y + 1, z) && Blocks.double_plant.canBlockStay(world, x, y, z)) {
 			Blocks.double_plant.func_149889_c(world, x, y, z, 2, 2);
 		}
 	}
 
-	private void placePlant(World world, int x, int y, int z, Block block, int meta) {
+	protected static void placePlant(World world, int x, int y, int z, Block block, int meta) {
 		if (block.canBlockStay(world, x, y, z)) {
 			world.setBlock(x, y, z, block, meta, 2);
 		}

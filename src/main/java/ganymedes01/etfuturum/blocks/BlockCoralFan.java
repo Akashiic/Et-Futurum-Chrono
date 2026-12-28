@@ -5,6 +5,7 @@ import cpw.mods.fml.relauncher.SideOnly;
 import ganymedes01.etfuturum.client.model.quad.QuadModel;
 import ganymedes01.etfuturum.client.model.quad.SeaModels;
 import ganymedes01.etfuturum.core.utils.HorizontalFacing;
+import ganymedes01.etfuturum.shapes.WallAttachment;
 import net.minecraft.block.Block;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.IBlockAccess;
@@ -61,7 +62,7 @@ public class BlockCoralFan extends BlockCoralPlant {
 
 	@Override
 	public boolean canPlaceBlockOnSide(World world, int x, int y, int z, int side) {
-		return canPlaceBlockAt(world, x, y, z) && (hasGround(world, x, y, z) || side > 1 && hasWall(world, x, y, z, ForgeDirection.getOrientation(side)));
+		return canPlaceBlockAt(world, x, y, z) && (hasGround(world, x, y, z) || side > 1 && hasWall(world, x, y, z, ForgeDirection.getOrientation(side)) || WallAttachment.canAttachAnywhere(this, world, x, y, z));
 	}
 
 	@Override

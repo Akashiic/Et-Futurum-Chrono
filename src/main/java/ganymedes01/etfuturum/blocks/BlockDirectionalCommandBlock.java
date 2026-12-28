@@ -9,9 +9,9 @@ import ganymedes01.etfuturum.core.utils.Utils;
 import ganymedes01.etfuturum.core.utils.helpers.BlockEntityData;
 import ganymedes01.etfuturum.lib.RenderIDs;
 import ganymedes01.etfuturum.tileentities.TileEntityDirectionalCommandBlock;
+import ganymedes01.etfuturum.shapes.WallAttachment;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockCommandBlock;
-import net.minecraft.block.BlockPistonBase;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
@@ -42,7 +42,6 @@ public class BlockDirectionalCommandBlock extends BlockCommandBlock implements I
 		this.chain = chain;
 		setBlockUnbreakable();
 		setResistance(6000000);
-		setStepSound(soundTypeMetal);
 		setBlockName(Utils.getUnlocalisedName(type + "_command_block"));
 		setBlockTextureName(type + "_command_block");
 		setCreativeTab(EtFuturum.creativeTabBlocks);
@@ -58,6 +57,19 @@ public class BlockDirectionalCommandBlock extends BlockCommandBlock implements I
 
 	public static ForgeDirection getFront(int meta) {
 		return ForgeDirection.getOrientation(meta & SIDE_MASK);
+	}
+
+	/**
+	 * The normal command block uses bit 1 of the metadata for the redstone power and the other ones for its front, 0 if it was not placed by a player.
+	 *
+	 * @return {@link ForgeDirection#UNKNOWN} if it has no front
+	 */
+	public static ForgeDirection getImpulseFront(int meta) {
+		return meta >> 1 == 0 ? ForgeDirection.UNKNOWN : ForgeDirection.getOrientation((meta >> 1) - 1);
+	}
+
+	public static void setImpulseFront(World world, int x, int y, int z, int side) {
+		world.setBlockMetadataWithNotify(x, y, z, world.getBlockMetadata(x, y, z) & 1 | side + 1 << 1, 2);
 	}
 
 	public static boolean isConditional(int meta) {
@@ -100,9 +112,14 @@ public class BlockDirectionalCommandBlock extends BlockCommandBlock implements I
 	}
 
 	/**
-	 * Runs all chains that start at a command block without a direction.
+	 * Runs all chains that start at a normal command block.
 	 */
 	public static void executeChains(World world, int x, int y, int z) {
+		ForgeDirection front = getImpulseFront(world.getBlockMetadata(x, y, z));
+		if (front != ForgeDirection.UNKNOWN) {
+			executeChain(world, x, y, z, front);
+			return;
+		}
 		for (ForgeDirection side : ForgeDirection.VALID_DIRECTIONS) {
 			int nextX = x + side.offsetX;
 			int nextY = y + side.offsetY;
@@ -123,7 +140,7 @@ public class BlockDirectionalCommandBlock extends BlockCommandBlock implements I
 	@Override
 	public void onBlockPlacedBy(World world, int x, int y, int z, EntityLivingBase placer, ItemStack stack) {
 		super.onBlockPlacedBy(world, x, y, z, placer, stack);
-		world.setBlockMetadataWithNotify(x, y, z, BlockPistonBase.determineOrientation(world, x, y, z, placer), 3);
+		world.setBlockMetadataWithNotify(x, y, z, WallAttachment.getFacing(world, x, y, z, placer), 3);
 		BlockEntityData.apply(world, x, y, z, placer, stack);
 		onNeighborBlockChange(world, x, y, z, this);
 	}

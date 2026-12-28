@@ -1,5 +1,7 @@
 package ganymedes01.etfuturum.vibration;
 
+import ganymedes01.etfuturum.advancement.OverworldAdvancement;
+import ganymedes01.etfuturum.entities.EntityAllay;
 import ganymedes01.etfuturum.entities.EntityWarden;
 import ganymedes01.etfuturum.spectator.SpectatorMode;
 import net.minecraft.block.Block;
@@ -8,6 +10,7 @@ import net.minecraft.block.material.Material;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.util.MathHelper;
 import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
@@ -32,7 +35,28 @@ public final class VibrationManager {
 	 */
 	private static final Map<World, Set<VibrationListener>> LISTENERS = new IdentityHashMap<>();
 
+	private static boolean isMuted;
+
 	private VibrationManager() {
+	}
+
+	/**
+	 * For changes that would be heard by their effects, such as the particles of a block that isn't really broken.
+	 */
+	public static void runMuted(Runnable action) {
+		isMuted = true;
+		try {
+			action.run();
+		} finally {
+			isMuted = false;
+		}
+	}
+
+	/**
+	 * @return If anything in the world could hear something
+	 */
+	public static boolean hasListeners(World world) {
+		return LISTENERS.containsKey(world);
 	}
 
 	public static void addListener(World world, VibrationListener listener) {
@@ -69,12 +93,16 @@ public final class VibrationManager {
 	 * @param affectedBlock The block that was stepped on, placed, broken and so on, can be null. Wool dampens the vibration.
 	 */
 	public static void emit(World world, VibrationEvent event, double x, double y, double z, Entity source, Block affectedBlock) {
-		if (world.isRemote) {
+		if (world.isRemote || isMuted) {
 			return;
 		}
 		VibrationEventHandler.INSTANCE.onVibration(world, x, y, z);
 		Set<VibrationListener> listeners = LISTENERS.get(world);
-		if (listeners == null || !isAudible(event, source, affectedBlock)) {
+		if (listeners == null) {
+			return;
+		}
+		boolean isAvoided = event.isIgnoredWhileSneaking() && source instanceof EntityPlayerMP player && player.isSneaking() && !SpectatorMode.isSpectator(player);
+		if (isAvoided ? !OverworldAdvancement.AVOID_VIBRATION.isMissing((EntityPlayerMP) source) : !isAudible(event, source, affectedBlock)) {
 			return;
 		}
 
@@ -102,6 +130,13 @@ public final class VibrationManager {
 		}
 		if (inRange != null) {
 			for (VibrationListener listener : inRange) {
+				if (isAvoided) {
+					if (!(listener instanceof EntityAllay) && listener.canReceiveVibration(event, blockX, blockY, blockZ, source)) {
+						OverworldAdvancement.AVOID_VIBRATION.award((EntityPlayer) source);
+						return;
+					}
+					continue;
+				}
 				if (listener.canReceiveVibration(event, blockX, blockY, blockZ, source)
 						&& !isOccluded(world, blockX, blockY, blockZ, MathHelper.floor_double(listener.getListenerX()),
 						MathHelper.floor_double(listener.getListenerY()), MathHelper.floor_double(listener.getListenerZ()))) {

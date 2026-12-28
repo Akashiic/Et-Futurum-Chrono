@@ -29,7 +29,7 @@ public class BlockPoplarLeaves extends BaseLeaves {
 
 	@Override
 	public int getRange(int meta) {
-		return 7;
+		return MODERN_RANGE;
 	}
 
 	@Override
@@ -40,6 +40,11 @@ public class BlockPoplarLeaves extends BaseLeaves {
 	@Override
 	public int damageDropped(int meta) {
 		return BlockModernSapling.POPLAR;
+	}
+
+	@Override
+	public int getDamageValue(World world, int x, int y, int z) {
+		return world.getBlockMetadata(x, y, z) % 4;
 	}
 
 	@Override

@@ -2,9 +2,11 @@ package ganymedes01.etfuturum.tileentities;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
+import ganymedes01.etfuturum.advancement.OverworldAdvancement;
 import ganymedes01.etfuturum.blocks.BlockTrialSpawner;
 import ganymedes01.etfuturum.client.particle.CustomParticles;
 import ganymedes01.etfuturum.configuration.configs.ConfigEntities;
+import ganymedes01.etfuturum.core.utils.LineOfSight;
 import ganymedes01.etfuturum.core.utils.helpers.EntityIds;
 import ganymedes01.etfuturum.core.utils.helpers.LootCategory;
 import ganymedes01.etfuturum.entities.EntityOminousItemSpawner;
@@ -340,6 +342,7 @@ public class TileEntityTrialSpawner extends TileEntitySynced {
 		boolean added = false;
 		for (EntityPlayer player : players.isEmpty() ? visible : findPlayers(false)) {
 			added |= players.add(player.getUniqueID());
+			OverworldAdvancement.MINECRAFT_TRIALS_EDITION.award(player);
 		}
 		if (added) {
 			nextSpawnTime = Math.max(worldObj.getTotalWorldTime() + DETECTION_DELAY, nextSpawnTime);
@@ -364,7 +367,7 @@ public class TileEntityTrialSpawner extends TileEntitySynced {
 	}
 
 	private boolean isVisibleFrom(double x, double y, double z) {
-		MovingObjectPosition hit = worldObj.func_147447_a/*rayTraceBlocks*/(Vec3.createVectorHelper(x, y, z), Vec3.createVectorHelper(xCoord + 0.5D, yCoord + 0.5D, zCoord + 0.5D), false, true, false);
+		MovingObjectPosition hit = LineOfSight.findObstacle(worldObj, Vec3.createVectorHelper(x, y, z), Vec3.createVectorHelper(xCoord + 0.5D, yCoord + 0.5D, zCoord + 0.5D));
 		return hit == null || hit.blockX == xCoord && hit.blockY == yCoord && hit.blockZ == zCoord;
 	}
 
@@ -424,7 +427,7 @@ public class TileEntityTrialSpawner extends TileEntitySynced {
 		Entity target = targets.get(random.nextInt(targets.size()));
 		double feet = target.boundingBox.minY;
 		double top = feet + target.height + 2 + random.nextInt(4);
-		MovingObjectPosition hit = worldObj.func_147447_a/*rayTraceBlocks*/(Vec3.createVectorHelper(target.posX, feet, target.posZ), Vec3.createVectorHelper(target.posX, top, target.posZ), false, true, false);
+		MovingObjectPosition hit = LineOfSight.findObstacle(worldObj, Vec3.createVectorHelper(target.posX, feet, target.posZ), Vec3.createVectorHelper(target.posX, top, target.posZ));
 		int x = MathHelper.floor_double(target.posX);
 		int y = (hit == null ? MathHelper.floor_double(top) : hit.blockY) - 1;
 		int z = MathHelper.floor_double(target.posZ);

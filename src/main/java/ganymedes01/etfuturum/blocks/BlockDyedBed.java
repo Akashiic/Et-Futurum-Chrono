@@ -5,7 +5,6 @@ import ganymedes01.etfuturum.core.utils.Utils;
 import ganymedes01.etfuturum.recipes.ModRecipes;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockBed;
-import net.minecraft.block.material.Material;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.item.Item;
 import net.minecraft.world.IBlockAccess;
@@ -24,7 +23,6 @@ public class BlockDyedBed extends BlockBed {
 		setBlockTextureName(dyeName + "_bed");
 		setCreativeTab(EtFuturum.creativeTabBlocks);
 		setStepSound(Block.soundTypeWood);
-		blockMaterial = Material.wood;
 	}
 
 	@Override

@@ -8,6 +8,9 @@ import ganymedes01.etfuturum.blocks.IDegradable;
 import ganymedes01.etfuturum.client.particle.CustomParticles;
 import ganymedes01.etfuturum.entities.ai.EntityAIOpenCustomDoor;
 import ganymedes01.etfuturum.entities.ai.EntityAITransportItems;
+import ganymedes01.etfuturum.entities.ai.WalkLimit;
+import ganymedes01.etfuturum.entities.ai.WalkLimit;
+import ganymedes01.etfuturum.entities.ai.walking.RandomPlaces;
 import ganymedes01.etfuturum.lib.Reference;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockPumpkin;
@@ -17,7 +20,6 @@ import net.minecraft.entity.ai.EntityAIBase;
 import net.minecraft.entity.ai.EntityAIOpenDoor;
 import net.minecraft.entity.ai.EntityAIPanic;
 import net.minecraft.entity.ai.EntityAIWatchClosest;
-import net.minecraft.entity.ai.RandomPositionGenerator;
 import net.minecraft.entity.effect.EntityLightningBolt;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.monster.EntityGolem;
@@ -431,16 +433,11 @@ public class EntityCopperGolem extends EntityGolem {
 			super.handleHealthUpdate(event);
 			return;
 		}
-		for (int i = 0; i < 10; i++) {
-			double x = posX + (rand.nextFloat() - 0.5D) * 1.2D;
-			double y = posY + rand.nextFloat() * 1.2D;
-			double z = posZ + (rand.nextFloat() - 0.5D) * 1.2D;
-			switch (event) {
-				case WAX_ON_EVENT -> CustomParticles.spawnCopperWaxOnParticle(worldObj, x, y, z);
-				case WAX_OFF_EVENT -> CustomParticles.spawnCopperWaxOffParticle(worldObj, x, y, z);
-				default -> CustomParticles.spawnCopperScrapeParticle(worldObj, x, y, z);
-			}
-		}
+		CustomParticles.spawnOnBlockFaces(worldObj, MathHelper.floor_double(posX), MathHelper.floor_double(posY), MathHelper.floor_double(posZ), switch (event) {
+			case WAX_ON_EVENT -> CustomParticles.BlockParticle.WAX_ON;
+			case WAX_OFF_EVENT -> CustomParticles.BlockParticle.WAX_OFF;
+			default -> CustomParticles.BlockParticle.SCRAPE;
+		});
 	}
 
 	/* Sounds */
@@ -491,6 +488,7 @@ public class EntityCopperGolem extends EntityGolem {
 	 */
 	private class StrollTask extends EntityAIBase {
 
+		private final WalkLimit limit = new WalkLimit();
 		private static final int RANGE = 2;
 		private static final int MIN_REST = 30;
 		private static final int MAX_REST = 60;
@@ -506,14 +504,23 @@ public class EntityCopperGolem extends EntityGolem {
 			if (ticksExisted < restUntil) {
 				return false;
 			}
-			restUntil = ticksExisted + MathHelper.getRandomIntegerInRange(rand, MIN_REST, MAX_REST);
-			Vec3 target = RandomPositionGenerator.findRandomTarget(EntityCopperGolem.this, RANGE, RANGE);
-			return target != null && getNavigator().tryMoveToXYZ(target.xCoord, target.yCoord, target.zCoord, 1);
+			Vec3 target = rand.nextBoolean() ? RandomPlaces.onLand(EntityCopperGolem.this, RANGE, RANGE) : null;
+			if (target == null) {
+				restUntil = ticksExisted + MathHelper.getRandomIntegerInRange(rand, MIN_REST, MAX_REST);
+				return false;
+			}
+			limit.start(EntityCopperGolem.this);
+			return getNavigator().tryMoveToXYZ(target.xCoord, target.yCoord, target.zCoord, 1);
 		}
 
 		@Override
 		public boolean continueExecuting() {
-			return !getNavigator().noPath();
+			return limit.isWalking(EntityCopperGolem.this);
+		}
+
+		@Override
+		public void resetTask() {
+			limit.stop(EntityCopperGolem.this);
 		}
 	}
 }

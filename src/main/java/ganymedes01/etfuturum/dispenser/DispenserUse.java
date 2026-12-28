@@ -20,6 +20,7 @@ public abstract class DispenserUse implements IBehaviorDispenseItem {
 
 	private static final int SUCCESS_SOUND = 1000;
 	private static final int FAIL_SOUND = 1001;
+	private static final int SMOKE = 2000;
 
 	private IBehaviorDispenseItem fallback;
 
@@ -34,7 +35,7 @@ public abstract class DispenserUse implements IBehaviorDispenseItem {
 	/**
 	 * @return If the item stays in the dispenser when it can't be used here
 	 */
-	protected boolean isKept(World world, int x, int y, int z) {
+	protected boolean isKept(World world, int x, int y, int z, ItemStack stack) {
 		return false;
 	}
 
@@ -58,11 +59,23 @@ public abstract class DispenserUse implements IBehaviorDispenseItem {
 		int y = source.getYInt() + facing.getFrontOffsetY();
 		int z = source.getZInt() + facing.getFrontOffsetZ();
 		ItemStack left = use(world, x, y, z, source, stack);
-		if (left == null && !isKept(world, x, y, z)) {
+		if (left == null && !isKept(world, x, y, z, stack)) {
 			return fallback.dispense(source, stack);
 		}
-		world.playAuxSFX(left == null ? FAIL_SOUND : SUCCESS_SOUND, source.getXInt(), source.getYInt(), source.getZInt(), 0);
+		if (left == null) {
+			world.playAuxSFX(FAIL_SOUND, source.getXInt(), source.getYInt(), source.getZInt(), 0);
+		} else {
+			playSuccessSound(world, x, y, z, source);
+		}
+		world.playAuxSFX(SMOKE, source.getXInt(), source.getYInt(), source.getZInt(), facing.getFrontOffsetX() + 1 + (facing.getFrontOffsetZ() + 1) * 3);
 		return left == null ? stack : left;
+	}
+
+	/**
+	 * @param x Where the block in front of the dispenser is
+	 */
+	protected void playSuccessSound(World world, int x, int y, int z, IBlockSource source) {
+		world.playAuxSFX(SUCCESS_SOUND, source.getXInt(), source.getYInt(), source.getZInt(), 0);
 	}
 
 	protected static ItemStack takeOne(ItemStack stack) {

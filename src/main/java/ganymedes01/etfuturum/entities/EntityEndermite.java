@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.entities;
 
+import ganymedes01.etfuturum.entities.ai.EntityAIClimbPowderSnow;
 import ganymedes01.etfuturum.entities.ai.EntityAIMeleeAttack;
 import ganymedes01.etfuturum.lib.Reference;
 import net.minecraft.block.Block;
@@ -39,12 +40,13 @@ public class EntityEndermite extends EntityMob {
 		experienceValue = 3;
 		setSize(0.4F, 0.3F);
 		tasks.addTask(0, new EntityAISwimming(this));
-		tasks.addTask(2, new EntityAIMeleeAttack(this, 1.0D));
+		tasks.addTask(1, new EntityAIClimbPowderSnow(this));
+		tasks.addTask(2, new EntityAIMeleeAttack(this, 1, false));
 		tasks.addTask(3, new EntityAIWander(this, 1.0D));
 		tasks.addTask(7, new EntityAIWatchClosest(this, EntityPlayer.class, 8.0F));
 		tasks.addTask(8, new EntityAILookIdle(this));
 		targetTasks.addTask(1, new EntityAIHurtByTarget(this, true));
-		targetTasks.addTask(2, new EntityAINearestAttackableTarget(this, EntityPlayer.class, 10, true));
+		targetTasks.addTask(2, new EntityAINearestAttackableTarget(this, EntityPlayer.class, 3, true));
 	}
 
 	@Override

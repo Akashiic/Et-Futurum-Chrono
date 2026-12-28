@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.entities;
 
+import ganymedes01.etfuturum.advancement.OverworldAdvancement;
 import ganymedes01.etfuturum.lib.Reference;
 import ganymedes01.etfuturum.configuration.configs.ConfigMechanics;
 import ganymedes01.etfuturum.entities.villager.Gossips;
@@ -193,6 +194,10 @@ public class EntityZombieVillager extends EntityZombie {
 				data.addGossip(curer, Gossips.Type.MINOR_POSITIVE, 25);
 			}
 		}
+		EntityPlayer healer = curer == null ? null : worldObj.func_152378_a(curer);
+		if (healer != null) {
+			OverworldAdvancement.CURE_ZOMBIE_VILLAGER.award(healer);
+		}
 		if (trades.hasKey("Offers")) {
 			NBTTagCompound nbt = new NBTTagCompound();
 			villager.writeEntityToNBT(nbt);
@@ -270,6 +275,14 @@ public class EntityZombieVillager extends EntityZombie {
 	@Override
 	protected String getDeathSound() {
 		return Reference.MCAssetVer + ":entity.zombie_villager.death";
+	}
+
+	/**
+	 * Babies have a higher voice than the other ones.
+	 */
+	@Override
+	protected float getSoundPitch() {
+		return (rand.nextFloat() - rand.nextFloat()) * 0.2F + (isChild() ? 2 : 1);
 	}
 
 	/**

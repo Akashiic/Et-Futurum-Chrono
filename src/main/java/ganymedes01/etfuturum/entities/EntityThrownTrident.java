@@ -2,7 +2,9 @@ package ganymedes01.etfuturum.entities;
 
 import ganymedes01.etfuturum.ModEnchantments;
 import ganymedes01.etfuturum.ModItems;
+import ganymedes01.etfuturum.advancement.OverworldAdvancement;
 import ganymedes01.etfuturum.blocks.BlockLightningRod;
+import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
 import ganymedes01.etfuturum.core.utils.Utils;
 import ganymedes01.etfuturum.items.ItemTrident;
 import ganymedes01.etfuturum.lib.Reference;
@@ -12,6 +14,7 @@ import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.effect.EntityLightningBolt;
 import net.minecraft.entity.monster.EntityEnderman;
+import net.minecraft.entity.passive.EntityVillager;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.projectile.EntityArrow;
 import net.minecraft.item.ItemStack;
@@ -127,7 +130,7 @@ public class EntityThrownTrident extends EntityArrow {
 			if (!worldObj.isRemote) {
 				onHitBlock(lastMotionX, lastMotionY, lastMotionZ);
 			}
-		} else if (isInWater()) {
+		} else if (isInWater() && !ConfigFunctions.enableModernEntityPhysics) {
 			//Water slows arrows down much more
 			motionX *= DRAG / WATER_DRAG;
 			motionY = (motionY + GRAVITY) * DRAG / WATER_DRAG - GRAVITY;
@@ -144,7 +147,7 @@ public class EntityThrownTrident extends EntityArrow {
 		super.onEntityUpdate();
 		if (!inGround) {
 			if (!worldObj.isRemote && !dealtDamage) {
-				List<Entity> targets = Utils.getEntitiesInPath(this, 0.3D, this::canHit);
+				List<Entity> targets = Utils.getEntitiesInPath(this, this::canHit);
 				if (!targets.isEmpty()) {
 					hit(targets.get(0));
 				}
@@ -173,7 +176,10 @@ public class EntityThrownTrident extends EntityArrow {
 			if (target instanceof EntityLivingBase living && shootingEntity instanceof EntityLivingBase thrower) {
 				EnchantmentHelper.func_151384_a/*applyThornEnchantments*/(living, thrower);
 			}
-			strikeWithLightning(MathHelper.floor_double(target.posX), MathHelper.floor_double(target.boundingBox.minY + 0.01D), MathHelper.floor_double(target.posZ));
+			boolean struck = strikeWithLightning(MathHelper.floor_double(target.posX), MathHelper.floor_double(target.boundingBox.minY + 0.01D), MathHelper.floor_double(target.posZ));
+			if (struck && target instanceof EntityVillager && shootingEntity instanceof EntityPlayer player) {
+				OverworldAdvancement.VERY_VERY_FRIGHTENING.award(player);
+			}
 		}
 		if (hurt || !(target instanceof EntityEnderman)) {
 			playSound(Reference.MCAssetVer + ":item.trident.hit", 1, 1);
@@ -201,12 +207,13 @@ public class EntityThrownTrident extends EntityArrow {
 		}
 	}
 
-	private void strikeWithLightning(int x, int y, int z) {
+	private boolean strikeWithLightning(int x, int y, int z) {
 		if (ItemTrident.getLevel(ModEnchantments.channeling, stack) == 0 || !worldObj.isThundering() || !worldObj.canBlockSeeTheSky(x, y, z)) {
-			return;
+			return false;
 		}
 		worldObj.addWeatherEffect(new EntityLightningBolt(worldObj, x + 0.5D, y, z + 0.5D));
 		playSound(Reference.MCAssetVer + ":item.trident.thunder", 5, 1);
+		return true;
 	}
 
 	/**

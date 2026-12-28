@@ -1,14 +1,15 @@
 package ganymedes01.etfuturum.entities;
 
 import ganymedes01.etfuturum.ModItems;
+import ganymedes01.etfuturum.compat.CompatBelowCore;
 import ganymedes01.etfuturum.core.handlers.MobSoundHandler;
 import ganymedes01.etfuturum.core.handlers.ParrotShoulderHandler;
 import ganymedes01.etfuturum.core.utils.helpers.BlockPos;
+import ganymedes01.etfuturum.entities.ai.EndermanBlocks;
 import ganymedes01.etfuturum.entities.ai.EntityAICustomAvoidEntity;
 import ganymedes01.etfuturum.entities.ai.EntityAICustomNearestAttackableTarget;
 import ganymedes01.etfuturum.entities.ai.EntityAIMoveToBlock;
 import ganymedes01.etfuturum.entities.ai.EntityAITemptWith;
-import ganymedes01.etfuturum.lib.Reference;
 import ganymedes01.etfuturum.recipes.ModRecipes;
 import ganymedes01.etfuturum.world.CatSpawner;
 import net.minecraft.block.Block;
@@ -65,6 +66,7 @@ public class EntityCat extends EntityOcelot {
 	private static final int DEFAULT_COLLAR_COLOR = 14;
 	private static final float BABY_CHANCE = 0.05F;
 	private static final int TAME_CHANCE = 3;
+	private static final int HUNT_CHANCE = 3;
 	private static final int SOUND_INTERVAL = 120;
 	private static final int PURR_INTERVAL = 5;
 	private static final int BEGGING_INTERVAL = 100;
@@ -324,10 +326,10 @@ public class EntityCat extends EntityOcelot {
 		ItemStack held = player.getHeldItem();
 		boolean isOwner = isTamed() && func_152114_e/*isOwner*/(player);
 		if (isOwner) {
-			int color = ModRecipes.getDyeColor(held);
+			int color = MobDyes.getColor(held);
 			if (color >= 0 && color != getCollarColor()) {
 				if (!worldObj.isRemote) {
-					playSound(Reference.MCAssetVer + ":item.dye.use", 1, 1);
+					MobDyes.playSound(this);
 					setCollarColor(color);
 					consume(player, held);
 					func_110163_bv/*enablePersistence*/();
@@ -358,6 +360,10 @@ public class EntityCat extends EntityOcelot {
 		setOrderedToSit(isOwner && !used && !worldObj.isRemote ? !wasOrderedToSit : wasOrderedToSit);
 		if (used && !worldObj.isRemote) {
 			func_110163_bv/*enablePersistence*/();
+		}
+		if (isOwner && !used && held != null) {
+			//Other mods have items for mobs
+			held.interactWithEntity(player, this);
 		}
 		return used || isOwner;
 	}
@@ -455,7 +461,7 @@ public class EntityCat extends EntityOcelot {
 	private class HuntTask extends EntityAICustomNearestAttackableTarget {
 
 		private HuntTask(Class<? extends Entity> prey, IEntitySelector selector) {
-			super(EntityCat.this, prey, 10, false, false, selector);
+			super(EntityCat.this, prey, HUNT_CHANCE, false, false, selector);
 		}
 
 		@Override
@@ -584,8 +590,8 @@ public class EntityCat extends EntityOcelot {
 
 		private static final double CENTER_DISTANCE = 0.2D;
 
-		private RestOnBlockTask(double speed) {
-			super(EntityCat.this, speed, 8);
+		private RestOnBlockTask(double speed, int height) {
+			super(EntityCat.this, speed, 8, height);
 		}
 
 		@Override
@@ -610,10 +616,11 @@ public class EntityCat extends EntityOcelot {
 	 */
 	private class LieOnBedTask extends RestOnBlockTask {
 
-		private static final int INTERVAL = 40;
+		private static final int INTERVAL = 80;
+		private static final int SEARCH_HEIGHT = 6;
 
 		private LieOnBedTask() {
-			super(1.1D);
+			super(1.1D, SEARCH_HEIGHT);
 		}
 
 		@Override
@@ -621,9 +628,20 @@ public class EntityCat extends EntityOcelot {
 			if (!isTamed() || orderedToSit || isLying()) {
 				return false;
 			}
-			boolean found = super.shouldExecute();
-			runDelay = Math.min(runDelay, INTERVAL);
-			return found;
+			return super.shouldExecute();
+		}
+
+		@Override
+		protected int getSearchDelay() {
+			return INTERVAL;
+		}
+
+		/**
+		 * Beds next to it are for the task to sit.
+		 */
+		@Override
+		protected int getSearchStart() {
+			return -2;
 		}
 
 		@Override
@@ -662,7 +680,7 @@ public class EntityCat extends EntityOcelot {
 	private class SitOnBlockTask extends RestOnBlockTask {
 
 		private SitOnBlockTask() {
-			super(WALK_SPEED);
+			super(WALK_SPEED, 1);
 		}
 
 		@Override
@@ -828,7 +846,8 @@ public class EntityCat extends EntityOcelot {
 			if (!worldObj.blockExists(x, y, z)) {
 				return;
 			}
-			while (y > 0 && !worldObj.getBlock(x, y - 1, z).getMaterial().blocksMovement()) {
+			int minY = CompatBelowCore.getMinY(worldObj);
+			while (y > minY && !worldObj.getBlock(x, y - 1, z).getMaterial().blocksMovement()) {
 				y--;
 			}
 			double offsetX = x + 0.5D - posX;
@@ -836,7 +855,7 @@ public class EntityCat extends EntityOcelot {
 			double offsetZ = z + 0.5D - posZ;
 			AxisAlignedBB target = boundingBox.getOffsetBoundingBox(offsetX, offsetY, offsetZ);
 			Block ground = worldObj.getBlock(x, y - 1, z);
-			if (y > 0 && ground != Blocks.cactus && worldObj.getCollidingBoundingBoxes(EntityCat.this, target).isEmpty() && !worldObj.isAnyLiquid(target)
+			if (y > minY && !EndermanBlocks.isDangerous(ground) && !EndermanBlocks.isDangerous(worldObj.getBlock(x, y, z)) && worldObj.getCollidingBoundingBoxes(EntityCat.this, target).isEmpty() && !worldObj.isAnyLiquid(target)
 					&& !worldObj.func_147470_e/*isBurning*/(target)) {
 				setPositionAndUpdate(x + 0.5D, y, z + 0.5D);
 			}

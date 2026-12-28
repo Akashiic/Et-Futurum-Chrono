@@ -24,7 +24,6 @@ public class TileEntityStructureBlock extends TileEntityStructureArea {
 	private static final int MAX_SIZE = 48;
 	private static final int CORNER_DISTANCE = 80;
 	private static final int MAX_METADATA_LENGTH = 128;
-	private static final int OUTLINE_COLOR = 0xE5E5E5;
 
 	private String name = "";
 	private String metadata = "";

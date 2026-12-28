@@ -38,7 +38,7 @@ public final class ZombieDrowning {
 	 * Zombies don't swim in newer versions, so they walk on the ground of the water. Only for those that change in there, not for zombies of other mods.
 	 */
 	public static void letSink(Entity entity) {
-		if (entity.getClass() != EntityZombie.class && entity.getClass() != EntityHusk.class) {
+		if (entity.getClass() != EntityZombie.class && entity.getClass() != EntityHusk.class && entity.getClass() != EntityZombieVillager.class) {
 			return;
 		}
 		EntityZombie zombie = (EntityZombie) entity;

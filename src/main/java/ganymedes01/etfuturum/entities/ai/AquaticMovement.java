@@ -1,6 +1,8 @@
 package ganymedes01.etfuturum.entities.ai;
 
 import ganymedes01.etfuturum.compat.CompatBelowCore;
+import ganymedes01.etfuturum.vibration.VibrationEvent;
+import ganymedes01.etfuturum.vibration.VibrationManager;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.EntityCreature;
 import net.minecraft.entity.Entity;
@@ -18,6 +20,8 @@ import java.util.function.Predicate;
  */
 public final class AquaticMovement {
 
+	private static final float QUIET_SPLASH = 0.25F;
+
 	private static final double WATER_DRAG = 0.9D;
 	private static final double CLIMB_OUT_SPEED = 0.3D;
 	private static final int TARGET_TRIES = 10;
@@ -34,12 +38,28 @@ public final class AquaticMovement {
 	}
 
 	/**
-	 * Does what a mob needs when it falls into water, if it doesn't use the vanilla check.
+	 * Does what {@link Entity#handleWaterMovement} does, but without being pushed by the water.
+	 *
+	 * @return If it is in water
 	 */
-	public static void splash(EntityLivingBase entity, String sound) {
+	public static boolean touchWater(EntityLivingBase entity, boolean wasInWater, String splashSound) {
+		if (!isTouchingWater(entity)) {
+			return false;
+		}
+		if (!wasInWater && entity.ticksExisted > 1) {
+			splash(entity, splashSound);
+		}
+		entity.fallDistance = 0;
+		entity.extinguish();
+		return true;
+	}
+
+	private static void splash(EntityLivingBase entity, String sound) {
 		Random random = entity.getRNG();
 		double speed = Math.sqrt((entity.motionX * entity.motionX + entity.motionZ * entity.motionZ) * 0.2D + entity.motionY * entity.motionY);
-		entity.playSound(sound, (float) Math.min(speed * 0.2D, 1), 1 + (random.nextFloat() - random.nextFloat()) * 0.4F);
+		float volume = (float) Math.min(speed * 0.2D, 1);
+		VibrationManager.emit(VibrationEvent.SPLASH, entity);
+		entity.playSound(volume < QUIET_SPLASH ? sound : "game.neutral.swim.splash", volume, 1 + (random.nextFloat() - random.nextFloat()) * 0.4F);
 		if (!entity.worldObj.isRemote) {
 			return;
 		}
@@ -160,25 +180,6 @@ public final class AquaticMovement {
 		}
 		return world.getBlock(x, y, z).getBlocksMovement(world, x, y, z) && !world.getBlock(x, y, z).getMaterial().isLiquid()
 				&& world.getBlock(x, y - 1, z).getMaterial().isSolid();
-	}
-
-	/**
-	 * @return If the block is air, with solid ground at most that many blocks below
-	 */
-	public static boolean isAboveGround(World world, Vec3 target, int maxHeight) {
-		int x = MathHelper.floor_double(target.xCoord);
-		int y = MathHelper.floor_double(target.yCoord);
-		int z = MathHelper.floor_double(target.zCoord);
-		if (!world.isAirBlock(x, y, z)) {
-			return false;
-		}
-		for (int i = 1; i <= maxHeight; i++) {
-			Material material = world.getBlock(x, y - i, z).getMaterial();
-			if (material != Material.air) {
-				return material.isSolid();
-			}
-		}
-		return false;
 	}
 
 	public static boolean isWater(World world, Vec3 target) {

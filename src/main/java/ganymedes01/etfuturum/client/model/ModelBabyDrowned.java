@@ -2,6 +2,7 @@ package ganymedes01.etfuturum.client.model;
 
 import net.minecraft.client.model.ModelRenderer;
 import net.minecraft.entity.Entity;
+import net.minecraft.util.MathHelper;
 import org.lwjgl.opengl.GL11;
 
 /**
@@ -53,8 +54,11 @@ public class ModelBabyDrowned extends ModelDrowned {
 		super.setRotationAngles(limbSwing, limbSwingAmount, age, headYaw, headPitch, scale, entity);
 		bipedHead.setRotationPoint(0, 15.25F, 0);
 		bipedHeadwear.setRotationPoint(0, 15.25F, 0);
-		bipedRightArm.setRotationPoint(-3, 15.5F, 0);
-		bipedLeftArm.setRotationPoint(3, 15.5F, 0);
+		float turn = bipedBody.rotateAngleY;
+		float armX = onGround > 0 ? MathHelper.cos(turn) * 2.5F : 3;
+		float armZ = onGround > 0 ? MathHelper.sin(turn) * 2.5F : 0;
+		bipedRightArm.setRotationPoint(-armX, 15.5F, armZ);
+		bipedLeftArm.setRotationPoint(armX, 15.5F, -armZ);
 		bipedRightLeg.setRotationPoint(-1, 20, 0);
 		bipedLeftLeg.setRotationPoint(1, 20, 0);
 	}

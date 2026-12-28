@@ -27,7 +27,7 @@ public class BlockIceCrystal extends Block {
 	private static final int SOUND_CHANCE = 100;
 
 	public BlockIceCrystal() {
-		super(Material.glass);
+		super(MaterialNotSolid.CRYSTAL);
 		this.setHardness(1.5F);
 		this.setLightLevel(4 / 15F);
 		this.setHarvestLevel("pickaxe", 0);

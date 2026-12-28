@@ -3,6 +3,8 @@ package ganymedes01.etfuturum.core.handlers;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 import ganymedes01.etfuturum.EtFuturum;
+import ganymedes01.etfuturum.combat.AttackCharge;
+import ganymedes01.etfuturum.combat.AttackCooldown;
 import ganymedes01.etfuturum.entities.EntityAbstractNautilus;
 import ganymedes01.etfuturum.entities.EntityAxolotl;
 import ganymedes01.etfuturum.entities.EntityDolphin;
@@ -52,7 +54,8 @@ public final class TridentEventHandler {
 		if (event.source.getSourceOfDamage() instanceof EntityLivingBase attacker && attacker == event.source.getEntity()) {
 			ItemStack held = attacker.getHeldItem();
 			if (held != null && held.getItem() instanceof ItemTrident) {
-				event.ammount += ItemTrident.getImpalingDamage(held, event.entityLiving);
+				AttackCharge charge = attacker instanceof EntityPlayer player ? AttackCooldown.getCharge(player) : null;
+				event.ammount += ItemTrident.getImpalingDamage(held, event.entityLiving) * (charge == null ? 1 : charge.getAttackStrength());
 			}
 		}
 	}

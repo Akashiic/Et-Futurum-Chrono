@@ -3,13 +3,17 @@ package ganymedes01.etfuturum.entities;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import ganymedes01.etfuturum.ModItems;
+import ganymedes01.etfuturum.advancement.OverworldAdvancementHandler;
 import ganymedes01.etfuturum.client.JukeboxMusic;
+import ganymedes01.etfuturum.ducks.IModernJukebox;
 import ganymedes01.etfuturum.core.utils.Utils;
 import ganymedes01.etfuturum.core.utils.helpers.BlockPos;
+import ganymedes01.etfuturum.entities.ai.AirPositions;
 import ganymedes01.etfuturum.entities.ai.AquaticMovement;
 import ganymedes01.etfuturum.entities.ai.AquaticPathNavigator;
 import ganymedes01.etfuturum.entities.ai.FlyMoveHelper;
 import ganymedes01.etfuturum.entities.ai.SlowMotion;
+import ganymedes01.etfuturum.entities.ai.WalkLimit;
 import ganymedes01.etfuturum.entities.attributes.EtFuturumEntityAttributes;
 import ganymedes01.etfuturum.lib.Reference;
 import ganymedes01.etfuturum.spectator.SpectatorMode;
@@ -281,7 +285,7 @@ public class EntityAllay extends EntityCreature implements INoGravityEntity, Vib
 			noteBlockTicks--;
 		}
 		if ((ticksExisted + getEntityId()) % JUKEBOX_CHECK_INTERVAL == 0) {
-			setState(DANCING, getAITarget() == null && !isBurning() && isJukeboxNear());
+			setState(DANCING, getAITarget() == null && !PanicCauses.isAlarmed(this) && isJukeboxNear());
 		}
 		if (pickupCooldown > 0) {
 			pickupCooldown--;
@@ -301,7 +305,8 @@ public class EntityAllay extends EntityCreature implements INoGravityEntity, Vib
 					continue;
 				}
 				for (Object tile : worldObj.getChunkFromChunkCoords(x, z).chunkTileEntityMap.values()) {
-					if (tile instanceof BlockJukebox.TileEntityJukebox jukebox && jukebox.func_145856_a/*getRecord*/() != null && isNear(jukebox)) {
+					if (tile instanceof BlockJukebox.TileEntityJukebox jukebox && jukebox.func_145856_a/*getRecord*/() != null
+							&& (!(jukebox instanceof IModernJukebox modern) || modern.etfuturum$isPlaying()) && isNear(jukebox)) {
 						return true;
 					}
 				}
@@ -411,6 +416,7 @@ public class EntityAllay extends EntityCreature implements INoGravityEntity, Vib
 		item.motionY = direction.yCoord * 0.3D;
 		item.motionZ = direction.zCoord * 0.2D;
 		item.delayBeforeCanPickup = 10;
+		OverworldAdvancementHandler.onAllayGives(item, stack, isNoteBlockLiked() ? getLikedPlayer() : null);
 		worldObj.spawnEntityInWorld(item);
 		if (worldObj.getTotalWorldTime() % 7 == 0 && rand.nextFloat() < 0.9F) {
 			playSound(getSound("item_thrown"), 1, THROW_PITCHES[rand.nextInt(THROW_PITCHES.length)]);
@@ -816,9 +822,10 @@ public class EntityAllay extends EntityCreature implements INoGravityEntity, Vib
 
 	private class FlyAroundTask extends EntityAIBase {
 
+		private final WalkLimit limit = new WalkLimit();
 		private static final int RANGE = 10;
 		private static final int HEIGHT = 7;
-		private static final int MAX_HOVER_HEIGHT = 3;
+		private static final int OFFSET = -2;
 		private static final int MIN_REST = 30;
 
 		private Vec3 target;
@@ -838,19 +845,24 @@ public class EntityAllay extends EntityCreature implements INoGravityEntity, Vib
 				return false;
 			}
 			Vec3 look = getLookVec();
-			target = AquaticMovement.findTarget(EntityAllay.this, RANGE, HEIGHT, Vec3.createVectorHelper(posX + look.xCoord, posY, posZ + look.zCoord), Math.PI / 2,
-					position -> AquaticMovement.isAboveGround(worldObj, position, MAX_HOVER_HEIGHT));
+			target = AirPositions.findAnywhere(EntityAllay.this, RANGE, HEIGHT, OFFSET, look.xCoord, look.zCoord, Math.PI / 2);
 			return target != null;
 		}
 
 		@Override
 		public void startExecuting() {
+			limit.start(EntityAllay.this);
 			getNavigator().tryMoveToXYZ(target.xCoord, target.yCoord, target.zCoord, 1);
 		}
 
 		@Override
 		public boolean continueExecuting() {
-			return !getNavigator().noPath();
+			return limit.isWalking(EntityAllay.this);
+		}
+
+		@Override
+		public void resetTask() {
+			limit.stop(EntityAllay.this);
 		}
 	}
 }

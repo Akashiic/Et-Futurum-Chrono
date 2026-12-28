@@ -7,6 +7,7 @@ import ganymedes01.etfuturum.world.RegionalDifficulty;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.IRangedAttackMob;
 import net.minecraft.entity.SharedMonsterAttributes;
+import net.minecraft.entity.ai.EntityAIAvoidEntity;
 import net.minecraft.entity.monster.EntityIronGolem;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.projectile.EntityArrow;
@@ -66,6 +67,11 @@ public class EntityIllusioner extends EntitySpellcasterIllager implements IRange
 		getEntityAttribute(SharedMonsterAttributes.maxHealth).setBaseValue(32);
 		getEntityAttribute(SharedMonsterAttributes.movementSpeed).setBaseValue(0.5D);
 		getEntityAttribute(SharedMonsterAttributes.followRange).setBaseValue(18);
+	}
+
+	@Override
+	protected void avoidCreakings() {
+		tasks.addTask(3, new EntityAIAvoidEntity(this, EntityCreaking.class, 8, 1, 1.2D));
 	}
 
 	@Override
@@ -185,8 +191,8 @@ public class EntityIllusioner extends EntitySpellcasterIllager implements IRange
 		}
 
 		@Override
-		public boolean shouldExecute() {
-			return super.shouldExecute() && !isPotionActive(Potion.invisibility);
+		protected boolean canCast() {
+			return super.canCast() && !isPotionActive(Potion.invisibility);
 		}
 
 		@Override
@@ -210,8 +216,8 @@ public class EntityIllusioner extends EntitySpellcasterIllager implements IRange
 		}
 
 		@Override
-		public boolean shouldExecute() {
-			return super.shouldExecute() && getAttackTarget().getEntityId() != lastTarget
+		protected boolean canCast() {
+			return super.canCast() && getAttackTarget().getEntityId() != lastTarget
 					&& RegionalDifficulty.get(worldObj, MathHelper.floor_double(posX), MathHelper.floor_double(posZ)) > MIN_DIFFICULTY;
 		}
 
