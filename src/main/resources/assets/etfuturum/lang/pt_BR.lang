@@ -4529,3 +4529,9 @@ options.modelPart.right_sleeve=Manga direita
 options.mainHand=Mão principal
 options.mainHand.left=Esquerda
 options.mainHand.right=Direita
+
+tile.etfuturum.mushroom_stem.name=Caule de Cogumelo
+
+attribute.name.safe_fall_distance=Distância de Queda Segura
+attribute.name.waypoint_transmit_range=Alcance de Transmissão do Ponto
+attribute.name.luck=Sorte

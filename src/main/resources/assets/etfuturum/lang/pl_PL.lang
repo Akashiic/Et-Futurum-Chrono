@@ -3614,3 +3614,9 @@ options.modelPart.right_sleeve=Prawy rękaw
 options.mainHand=Główna ręka
 options.mainHand.left=Lewa
 options.mainHand.right=Prawa
+
+tile.etfuturum.mushroom_stem.name=Trzon grzyba
+
+attribute.name.safe_fall_distance=wysokości bezpiecznego upadku
+attribute.name.waypoint_transmit_range=zasięgu nadawania punktu orientacyjnego
+attribute.name.luck=szczęścia

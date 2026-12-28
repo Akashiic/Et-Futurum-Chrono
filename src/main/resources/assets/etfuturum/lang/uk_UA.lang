@@ -3665,3 +3665,9 @@ options.modelPart.right_sleeve=Правий рукав
 options.mainHand=Основна рука
 options.mainHand.left=Ліва
 options.mainHand.right=Права
+
+tile.etfuturum.mushroom_stem.name=Ніжка гриба
+
+attribute.name.safe_fall_distance=безпечної відстані падіння
+attribute.name.waypoint_transmit_range=дальности передавання маршрутної точки
+attribute.name.luck=везіння

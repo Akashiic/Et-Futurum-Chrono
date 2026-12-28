@@ -3521,3 +3521,9 @@ options.modelPart.right_sleeve=Højre ærme
 options.mainHand=Primære hånd
 options.mainHand.left=Venstre
 options.mainHand.right=Højre
+
+tile.etfuturum.mushroom_stem.name=Svampestamme
+
+attribute.name.safe_fall_distance=Sikker falddistance
+attribute.name.waypoint_transmit_range=Rutepunkt-transmissionsrækkevidde
+attribute.name.luck=Held

@@ -28,6 +28,7 @@ import ganymedes01.etfuturum.blocks.BlockCoralPlant;
 import ganymedes01.etfuturum.blocks.BlockDriedGhast;
 import ganymedes01.etfuturum.blocks.BlockHoney;
 import ganymedes01.etfuturum.blocks.BlockMagma;
+import ganymedes01.etfuturum.blocks.BlockSilkedMushroom;
 import ganymedes01.etfuturum.blocks.BlockNylium;
 import ganymedes01.etfuturum.blocks.BlockSeaPickle;
 import ganymedes01.etfuturum.blocks.BlockSeagrass;
@@ -728,10 +729,20 @@ public class ServerEventHandler {
 		}
 	}
 
+	/**
+	 * With and without the inside of the mushroom above and below it.
+	 */
+	private static boolean isMushroomStem(int metadata) {
+		return metadata == 10 || metadata == BlockSilkedMushroom.STEM;
+	}
+
 	@SubscribeEvent(priority = EventPriority.HIGHEST)
 	public void harvestEvent(BlockEvent.HarvestDropsEvent event) {
 		if (ConfigFunctions.enableSilkTouchingMushrooms && event.isSilkTouching)
-			if (event.block == Blocks.brown_mushroom_block) {
+			if ((event.block == Blocks.brown_mushroom_block || event.block == Blocks.red_mushroom_block) && isMushroomStem(event.blockMetadata)) {
+				event.drops.clear();
+				event.drops.add(new ItemStack(ModBlocks.MUSHROOM_STEM.get()));
+			} else if (event.block == Blocks.brown_mushroom_block) {
 				event.drops.clear();
 				event.drops.add(new ItemStack(ModBlocks.BROWN_MUSHROOM.get()));
 			} else if (event.block == Blocks.red_mushroom_block) {

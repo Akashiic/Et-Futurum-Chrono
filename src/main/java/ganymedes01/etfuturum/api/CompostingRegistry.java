@@ -126,6 +126,7 @@ public class CompostingRegistry {
 				new ItemStack(Blocks.brown_mushroom_block, 1, OreDictionary.WILDCARD_VALUE),
 				ModBlocks.RED_MUSHROOM.newItemStack(1, OreDictionary.WILDCARD_VALUE),
 				ModBlocks.BROWN_MUSHROOM.newItemStack(1, OreDictionary.WILDCARD_VALUE),
+				ModBlocks.MUSHROOM_STEM.newItemStack(1, OreDictionary.WILDCARD_VALUE),
 				ModBlocks.AZALEA.newItemStack(1, 1),
 				ModBlocks.NETHER_WART.newItemStack(1, OreDictionary.WILDCARD_VALUE),
 				ModBlocks.STRAW_BED.newItemStack(),

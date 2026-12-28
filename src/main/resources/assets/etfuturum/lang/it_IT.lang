@@ -3627,3 +3627,9 @@ options.modelPart.right_sleeve=Manica destra
 options.mainHand=Mano principale
 options.mainHand.left=Sinistra
 options.mainHand.right=Destra
+
+tile.etfuturum.mushroom_stem.name=Gambo di fungo
+
+attribute.name.safe_fall_distance=Distanza di caduta sicura
+attribute.name.waypoint_transmit_range=Portata di trasmissione del punto di riferimento
+attribute.name.luck=Fortuna

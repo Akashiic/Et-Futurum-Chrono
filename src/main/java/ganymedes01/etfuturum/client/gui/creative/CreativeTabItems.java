@@ -3,11 +3,18 @@ package ganymedes01.etfuturum.client.gui.creative;
 import com.google.common.collect.Sets;
 import cpw.mods.fml.common.registry.GameData;
 import ganymedes01.etfuturum.EtFuturum;
+import ganymedes01.etfuturum.client.ModernSpawnEggs;
 import ganymedes01.etfuturum.configuration.configs.ConfigBlocksItems;
+import ganymedes01.etfuturum.entities.OminousBanner;
+import ganymedes01.etfuturum.items.ItemMobSpawnEgg;
+import ganymedes01.etfuturum.items.ItemSuspiciousStew;
 import ganymedes01.etfuturum.items.ModernPaintings;
+import ganymedes01.etfuturum.lib.Reference;
+import ganymedes01.etfuturum.recipes.ModRecipes;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.enchantment.Enchantment;
 import net.minecraft.enchantment.EnchantmentData;
+import net.minecraft.entity.EntityList;
 import net.minecraft.init.Items;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemFirework;
@@ -23,7 +30,6 @@ import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Collections;
 import java.util.Comparator;
 import java.util.EnumMap;
 import java.util.HashMap;
@@ -38,6 +44,8 @@ public final class CreativeTabItems {
 
 	private static final String FILE = "/assets/etfuturum/creative_tabs.txt";
 	private static final String SPAWN_EGG = "spawn_egg";
+	private static final String OMINOUS = "ominous";
+	private static final String NO_TAB = "none";
 	private static final int MAX_FLIGHT = 3;
 
 	private static List<Entry> entries;
@@ -46,11 +54,14 @@ public final class CreativeTabItems {
 	private final Map<Item, List<ItemStack>> variants = new HashMap<>();
 	/** The items and metadata that already have a tab */
 	private final Set<Long> placed = Sets.newHashSet();
+	private final Map<String, ItemStack> eggs = new HashMap<>();
+	private final List<ItemStack> otherEggs = new ArrayList<>();
 
 	public CreativeTabItems() {
 		for (ModernCreativeTab tab : ModernCreativeTab.values()) {
 			tabs.put(tab, new ArrayList<>());
 		}
+		findSpawnEggs();
 		for (Entry entry : getEntries()) {
 			addEntry(entry);
 		}
@@ -80,8 +91,19 @@ public final class CreativeTabItems {
 	}
 
 	private void addEntry(Entry entry) {
+		if (entry.tab == ModernCreativeTab.SPAWN_EGGS && entry.id.equals(SPAWN_EGG)) {
+			ItemStack egg = eggs.get(entry.type);
+			if (egg != null) {
+				tabs.get(entry.tab).add(egg);
+			}
+			return;
+		}
 		Item item = GameData.getItemRegistry().getObject(entry.id);
 		if (item == null) {
+			return;
+		}
+		if (entry.tab == null) {
+			placed.add((long) Item.getIdFromItem(item) << 32 | entry.minMetadata);
 			return;
 		}
 		List<ItemStack> tab = tabs.get(entry.tab);
@@ -90,8 +112,18 @@ public final class CreativeTabItems {
 			addOperatorItem(item, entry, tab);
 			return;
 		}
+		if (OMINOUS.equals(entry.type)) {
+			ItemStack banner = OminousBanner.create();
+			if (banner != null) {
+				tab.add(banner);
+			}
+			return;
+		}
 		if (item instanceof ItemFirework) {
 			addFireworks(item, tab);
+		} else if (item instanceof ItemSuspiciousStew) {
+			tab.addAll(ModRecipes.getSuspiciousStews());
+			return;
 		} else if (item.getCreativeTab() == null) {
 			if (entry.id.startsWith("minecraft:")) {
 				tab.add(new ItemStack(item, 1, entry.minMetadata));
@@ -137,6 +169,7 @@ public final class CreativeTabItems {
 					addVariants(item, tab, stacks);
 				}
 			}
+			CreativeItemOrder.sort(item, stacks);
 			variants.put(item, stacks);
 		}
 		return stacks;
@@ -153,17 +186,38 @@ public final class CreativeTabItems {
 	}
 
 	/**
-	 * The items that are only in the old tabs, which are from other mods or don't exist in newer versions, and all the spawn eggs.
+	 * Newer versions show no egg of the ender dragon and the wither, and have none of the illusioner.
 	 */
-	private void addOtherItems() {
-		List<ItemStack> eggs = new ArrayList<>();
+	private void findSpawnEggs() {
 		for (Object object : Item.itemRegistry) {
 			Item item = (Item) object;
-			if (item == null || item.getCreativeTab() == null) {
+			if (item == null || item.getCreativeTab() == null || !isSpawnEgg(item)) {
 				continue;
 			}
-			if (isSpawnEgg(item)) {
-				eggs.addAll(getVariants(item));
+			for (ItemStack egg : getVariants(item)) {
+				String mob = null;
+				if (item == Items.spawn_egg) {
+					mob = ModernSpawnEggs.getMob(egg.getItemDamage());
+				} else if (item instanceof ItemMobSpawnEgg) {
+					mob = ItemMobSpawnEgg.getMob(egg);
+				}
+				if (mob != null) {
+					eggs.put(mob, egg);
+				} else if (item != Items.spawn_egg || !String.valueOf(EntityList.getStringFromID(egg.getItemDamage())).startsWith(Reference.MOD_ID + ".")) {
+					otherEggs.add(egg);
+				}
+			}
+		}
+		otherEggs.sort(Comparator.comparing(ItemStack::getDisplayName));
+	}
+
+	/**
+	 * The items that are only in the old tabs, which are from other mods or don't exist in newer versions.
+	 */
+	private void addOtherItems() {
+		for (Object object : Item.itemRegistry) {
+			Item item = (Item) object;
+			if (item == null || item.getCreativeTab() == null || isSpawnEgg(item)) {
 				continue;
 			}
 			for (CreativeTabs oldTab : item.getCreativeTabs()) {
@@ -180,8 +234,7 @@ public final class CreativeTabItems {
 				}
 			}
 		}
-		Collections.sort(eggs, Comparator.comparing(ItemStack::getDisplayName));
-		tabs.get(ModernCreativeTab.SPAWN_EGGS).addAll(eggs);
+		tabs.get(ModernCreativeTab.SPAWN_EGGS).addAll(otherEggs);
 	}
 
 	private static boolean isSpawnEgg(Item item) {
@@ -209,11 +262,9 @@ public final class CreativeTabItems {
 	}
 
 	private void addEnchantedBooks() {
-		for (Enchantment enchantment : Enchantment.enchantmentsList) {
-			if (enchantment != null && enchantment.type != null) {
-				ItemStack book = Items.enchanted_book.getEnchantedItemStack(new EnchantmentData(enchantment, enchantment.getMaxLevel()));
-				tabs.get(ModernCreativeTab.INGREDIENTS).add(book);
-			}
+		for (Enchantment enchantment : CreativeItemOrder.getEnchantments()) {
+			ItemStack book = Items.enchanted_book.getEnchantedItemStack(new EnchantmentData(enchantment, enchantment.getMaxLevel()));
+			tabs.get(ModernCreativeTab.INGREDIENTS).add(book);
 		}
 	}
 
@@ -240,7 +291,13 @@ public final class CreativeTabItems {
 		return entries;
 	}
 
+	/**
+	 * @return Null for the items that are in no tab
+	 */
 	private static ModernCreativeTab getByName(String name) {
+		if (name.equals(NO_TAB)) {
+			return null;
+		}
 		for (ModernCreativeTab tab : ModernCreativeTab.values()) {
 			if (tab.name.equals(name)) {
 				return tab;
@@ -255,12 +312,18 @@ public final class CreativeTabItems {
 		private final String id;
 		private final int minMetadata;
 		private final int maxMetadata;
+		/** Instead of the metadata, for the mob of a spawn egg and the banner of raids, or null */
+		private final String type;
 
 		private Entry(ModernCreativeTab tab, String line) {
 			this.tab = tab;
 			String[] parts = line.split(" ");
 			id = parts[0];
-			if (parts[1].equals("*")) {
+			type = Character.isLetter(parts[1].charAt(0)) ? parts[1] : null;
+			if (type != null) {
+				minMetadata = 0;
+				maxMetadata = 0;
+			} else if (parts[1].equals("*")) {
 				minMetadata = 0;
 				maxMetadata = Integer.MAX_VALUE;
 			} else {

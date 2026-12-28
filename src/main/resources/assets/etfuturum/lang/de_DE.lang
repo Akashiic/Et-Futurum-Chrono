@@ -4148,3 +4148,9 @@ options.modelPart.right_sleeve=Rechter Ärmel
 options.mainHand=Haupthand
 options.mainHand.left=Links
 options.mainHand.right=Rechts
+
+tile.etfuturum.mushroom_stem.name=Pilzstiel
+
+attribute.name.safe_fall_distance=Sichere Fallhöhe
+attribute.name.waypoint_transmit_range=Wegpunkt‐Sendereichweite
+attribute.name.luck=Glück

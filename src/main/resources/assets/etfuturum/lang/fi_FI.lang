@@ -3607,3 +3607,9 @@ options.modelPart.right_sleeve=Oikea hiha
 options.mainHand=Kätisyys
 options.mainHand.left=Vasen
 options.mainHand.right=Oikea
+
+tile.etfuturum.mushroom_stem.name=Sienen varsi
+
+attribute.name.safe_fall_distance=Turvallinen putoamisetäisyys
+attribute.name.waypoint_transmit_range=Reittipisteen lähetysetäisyys
+attribute.name.luck=Onni
