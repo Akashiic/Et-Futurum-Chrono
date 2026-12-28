@@ -47,6 +47,13 @@ public final class HandTransforms {
 	 */
 	static void moveBlockToHand() {
 		GL11.glTranslatef(0.5F, 0.5F, 0.5F);
+		moveCenteredBlockToHand();
+	}
+
+	/**
+	 * The same for blocks that are drawn around the origin.
+	 */
+	static void moveCenteredBlockToHand() {
 		GL11.glScalef(-1 / 0.375F, -1 / 0.375F, 1 / 0.375F);
 		GL11.glRotatef(-45, 0, 1, 0);
 		GL11.glRotatef(-20, 1, 0, 0);
@@ -167,6 +174,19 @@ public final class HandTransforms {
 		GL11.glTranslatef(0, 0.09F, 0);
 		GL11.glScalef(0.5F, 0.5F, 0.5F);
 		//Frames look the other way in newer versions
+		GL11.glRotatef(180, 0, 1, 0);
+	}
+
+	/**
+	 * Undoes what RenderItem does to a block in a frame.
+	 */
+	static void moveBlockToFrame(float scale) {
+		GL11.glScalef(1 / scale, 1 / scale, 1 / scale);
+		GL11.glRotatef(90, 0, 1, 0);
+		GL11.glTranslatef(0, -0.05F, 0);
+		GL11.glScalef(0.8F, 0.8F, 0.8F);
+		GL11.glTranslatef(0, 0.09F, 0);
+		GL11.glScalef(0.5F, 0.5F, 0.5F);
 		GL11.glRotatef(180, 0, 1, 0);
 	}
 

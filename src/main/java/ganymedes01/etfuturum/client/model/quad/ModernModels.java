@@ -38,12 +38,12 @@ public final class ModernModels {
 	public static class ModernModel {
 		private final QuadModel quads;
 		private final List<String> textures;
-		private final GuiTransform guiTransform;
+		private final Map<String, DisplayTransform> displays;
 
-		private ModernModel(QuadModel quads, List<String> textures, GuiTransform guiTransform) {
+		private ModernModel(QuadModel quads, List<String> textures, Map<String, DisplayTransform> displays) {
 			this.quads = quads;
 			this.textures = textures;
-			this.guiTransform = guiTransform;
+			this.displays = displays;
 		}
 
 		public QuadModel getQuads() {
@@ -55,28 +55,28 @@ public final class ModernModels {
 		}
 
 		/**
-		 * @return How the item of the block is turned in inventories, or null if the model does not say it
+		 * @return How the item of the block is turned, with the names of the places where it is shown. Empty if the model does not say it.
 		 */
-		public GuiTransform getGuiTransform() {
-			return guiTransform;
+		public Map<String, DisplayTransform> getDisplays() {
+			return displays;
 		}
 	}
 
 	/**
 	 * The rotation is in degrees and the translation in pixels. Everything is in the order x, y and z.
 	 */
-	public static class GuiTransform {
+	public static class DisplayTransform {
 		public final double[] rotation;
 		public final double[] translation;
 		public final double[] scale;
 
-		public GuiTransform(double[] rotation, double[] translation, double[] scale) {
+		public DisplayTransform(double[] rotation, double[] translation, double[] scale) {
 			this.rotation = rotation;
 			this.translation = translation;
 			this.scale = scale;
 		}
 
-		private GuiTransform(JsonObject json) {
+		private DisplayTransform(JsonObject json) {
 			rotation = json.has("rotation") ? readNumbers(json.getAsJsonArray("rotation")) : new double[3];
 			translation = json.has("translation") ? readNumbers(json.getAsJsonArray("translation")) : new double[3];
 			scale = json.has("scale") ? readNumbers(json.getAsJsonArray("scale")) : new double[]{1, 1, 1};
@@ -112,7 +112,7 @@ public final class ModernModels {
 	private static ModernModel loadFile(String name, int rotationX, int rotationY, boolean culledFaces) throws IOException {
 		Map<String, String> variables = new HashMap<>();
 		JsonArray elements = null;
-		GuiTransform guiTransform = null;
+		Map<String, DisplayTransform> displays = new HashMap<>();
 		for (String file = name; file != null; ) {
 			if (file.startsWith("builtin/")) {
 				return null;
@@ -127,9 +127,7 @@ public final class ModernModels {
 			if (elements == null && json.has("elements")) {
 				elements = json.getAsJsonArray("elements");
 			}
-			if (guiTransform == null && json.has("display") && json.getAsJsonObject("display").has("gui")) {
-				guiTransform = new GuiTransform(json.getAsJsonObject("display").getAsJsonObject("gui"));
-			}
+			readDisplays(json, displays);
 			file = json.has("parent") ? withoutDomain(json.get("parent").getAsString()) : null;
 		}
 		if (elements == null) {
@@ -144,7 +142,30 @@ public final class ModernModels {
 		if (rotationX != 0) {
 			model.rotateX(-rotationX, 8, 8);
 		}
-		return new ModernModel(model.turned(rotationY / 90), textures, guiTransform);
+		return new ModernModel(model.turned(rotationY / 90), textures, displays);
+	}
+
+	/**
+	 * Reads only how an item is turned, for the ones that are not drawn with the model.
+	 *
+	 * @param name Name in the folder models
+	 */
+	public static Map<String, DisplayTransform> loadDisplays(String name) throws IOException {
+		Map<String, DisplayTransform> displays = new HashMap<>();
+		for (String file = name; file != null && !file.startsWith("builtin/"); ) {
+			JsonObject json = read("models/" + file);
+			readDisplays(json, displays);
+			file = json.has("parent") ? withoutDomain(json.get("parent").getAsString()) : null;
+		}
+		return displays;
+	}
+
+	private static void readDisplays(JsonObject json, Map<String, DisplayTransform> displays) {
+		if (json.has("display")) {
+			for (Map.Entry<String, JsonElement> entry : json.getAsJsonObject("display").entrySet()) {
+				displays.putIfAbsent(entry.getKey(), new DisplayTransform(entry.getValue().getAsJsonObject()));
+			}
+		}
 	}
 
 	/**
