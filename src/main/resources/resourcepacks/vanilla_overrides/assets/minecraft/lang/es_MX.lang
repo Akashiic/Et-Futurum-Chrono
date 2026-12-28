@@ -995,7 +995,6 @@ options.sounds=Música y sonidos...
 options.sounds.title=Opciones de música y sonidos
 options.languageWarning=La traducción podría no ser 100%% precisa
 options.videoTitle=Opciones de gráficos
-options.invertMouse=Invertir mouse
 options.fov=Campo de visión
 options.gamma=Brillo
 options.gamma.min=Moderado
@@ -1132,3 +1131,6 @@ soundCategory.neutral=Criaturas pacíficas
 stat.leaveGame=Veces que saliste de la partida
 stat.playOneMinute=Tiempo jugado
 stat.diveOneCm=Distancia caminada bajo agua
+
+options.invertMouse=Invertir eje Y del mouse
+options.showCape=Capa

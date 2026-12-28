@@ -3542,3 +3542,13 @@ options.vignette=Mostrar viñeta
 options.vignette.tooltip=Se trata de una textura sutil sobre la pantalla del juego que se utiliza para reducir el brillo en los bordes de la pantalla y advertir sobre el límite del mundo.
 options.weatherRadius=Radio del clima
 options.weatherRadius.tooltip=Radio del área donde se ven los efectos de la lluvia y la nieve. Impacto muy bajo en el rendimiento.
+
+options.modelPart.hat=Sombrero
+options.modelPart.jacket=Chaqueta
+options.modelPart.left_pants_leg=Pernera izquierda
+options.modelPart.left_sleeve=Manga izquierda
+options.modelPart.right_pants_leg=Pernera derecha
+options.modelPart.right_sleeve=Manga derecha
+options.mainHand=Mano principal
+options.mainHand.left=Izquierda
+options.mainHand.right=Derecha

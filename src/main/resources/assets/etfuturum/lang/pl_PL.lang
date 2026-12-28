@@ -3604,3 +3604,13 @@ options.vignette=Pokazuj winietę
 options.vignette.tooltip=Jest to subtelna tekstura nakładana na ekran gry, służąca do zmniejszenia jasności przy krawędziach ekranu i ostrzegająca o granicy świata.
 options.weatherRadius=Promień efektów pogodowych
 options.weatherRadius.tooltip=Promień obszaru, na którym widoczne są efekty deszczu i śniegu. Ma bardzo mały wpływ na wydajność.
+
+options.modelPart.hat=Nakrycie głowy
+options.modelPart.jacket=Kurtka
+options.modelPart.left_pants_leg=Lewa nogawka
+options.modelPart.left_sleeve=Lewy rękaw
+options.modelPart.right_pants_leg=Prawa nogawka
+options.modelPart.right_sleeve=Prawy rękaw
+options.mainHand=Główna ręka
+options.mainHand.left=Lewa
+options.mainHand.right=Prawa

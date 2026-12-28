@@ -994,7 +994,6 @@ options.language=Idioma...
 options.sounds=Música y sonido...
 options.sounds.title=Opciones de música y sonido
 options.videoTitle=Gráficos
-options.invertMouse=Invertir ratón
 options.fov=Campo de visión
 options.fov.max=Pro en Quake
 options.gamma=Brillo
@@ -1133,3 +1132,6 @@ soundCategory.hostile=Criaturas hostiles
 stat.leaveGame=Veces que has salido
 stat.playOneMinute=Tiempo jugado
 stat.diveOneCm=Distancia caminada bajo agua
+
+options.invertMouse=Invertir eje Y del ratón
+options.showCape=Capa

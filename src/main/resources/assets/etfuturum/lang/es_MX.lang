@@ -3546,3 +3546,13 @@ options.vignette=Mostrar viñeta
 options.vignette.tooltip=Una textura sutil que oscurece los bordes de la pantalla y que advierte sobre el límite del mundo.
 options.weatherRadius=Radio del clima
 options.weatherRadius.tooltip=Radio del área donde se muestran los efectos de la lluvia y la nieve. El impacto en el rendimiento es prácticamente imperceptible.
+
+options.modelPart.hat=Gorro
+options.modelPart.jacket=Chamarra
+options.modelPart.left_pants_leg=Pierna izquierda
+options.modelPart.left_sleeve=Manga izquierda
+options.modelPart.right_pants_leg=Pierna derecha
+options.modelPart.right_sleeve=Manga derecha
+options.mainHand=Mano principal
+options.mainHand.left=Izquierda
+options.mainHand.right=Derecha

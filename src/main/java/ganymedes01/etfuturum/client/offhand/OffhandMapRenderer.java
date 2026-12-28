@@ -40,18 +40,18 @@ final class OffhandMapRenderer {
 	private OffhandMapRenderer() {
 	}
 
-	static void render(ItemRenderer renderer, float partialTicks, boolean offhand) {
+	static void render(ItemRenderer renderer, float partialTicks, boolean offhand, boolean leftHand) {
 		Minecraft mc = Minecraft.getMinecraft();
 		EntityClientPlayerMP player = mc.thePlayer;
 		ItemRendererAccessor accessor = (ItemRendererAccessor) renderer;
 		float height = interpolate(accessor.etfuturum$getPrevEquippedProgress(), accessor.etfuturum$getEquippedProgress(), partialTicks);
 		float swing = Offhand.getState(player).isSwinging() == offhand ? player.getSwingProgress(partialTicks) : 0;
-		float side = offhand ? -1 : 1;
+		float side = leftHand ? -1 : 1;
 		prepare(mc, player, partialTicks);
 		GL11.glTranslatef(side * 0.125F, -0.125F, 0);
 		if (!player.isInvisible()) {
 			GL11.glPushMatrix();
-			if (offhand) {
+			if (leftHand) {
 				HandMirror.mirror();
 			}
 			GL11.glRotatef(10, 0, 0, 1);

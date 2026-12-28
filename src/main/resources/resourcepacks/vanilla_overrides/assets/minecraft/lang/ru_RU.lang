@@ -1007,7 +1007,6 @@ options.language=Язык...
 options.sounds=Музыка и звуки...
 options.sounds.title=Настройки музыки и звуков
 options.videoTitle=Настройки графики
-options.invertMouse=Инверсия мыши
 options.fov=Поле зрения
 options.fov.min=Нормально
 options.fov.max=Quake-про
@@ -1148,3 +1147,6 @@ soundCategory.neutral=Мирные мобы
 stat.leaveGame=Выходов из игры
 stat.playOneMinute=Проведено в игре
 stat.diveOneCm=Преодолено пешком под водой
+
+options.invertMouse=Инверсия оси мыши Y
+options.showCape=Плащ

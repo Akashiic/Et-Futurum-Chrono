@@ -1,6 +1,7 @@
 package ganymedes01.etfuturum.mixins.early.offhand.client;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import ganymedes01.etfuturum.client.skins.ClientSkinOptions;
 import ganymedes01.etfuturum.offhand.Offhand;
 import net.minecraft.client.renderer.entity.RenderFish;
 import net.minecraft.entity.projectile.EntityFishHook;
@@ -16,6 +17,6 @@ public class MixinRenderFish {
 	 */
 	@ModifyExpressionValue(method = "doRender(Lnet/minecraft/entity/projectile/EntityFishHook;DDDFF)V", at = {@At(value = "CONSTANT", args = "doubleValue=-0.5D"), @At(value = "CONSTANT", args = "doubleValue=0.35D")})
 	private double changeSide(double offset, EntityFishHook hook) {
-		return hook.field_146042_b != null && Offhand.isOnlyInOffhand(hook.field_146042_b, Items.fishing_rod) ? -offset : offset;
+		return hook.field_146042_b != null && ClientSkinOptions.isLeftHanded(hook.field_146042_b) != Offhand.isOnlyInOffhand(hook.field_146042_b, Items.fishing_rod) ? -offset : offset;
 	}
 }

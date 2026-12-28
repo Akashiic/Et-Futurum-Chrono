@@ -6,6 +6,7 @@ import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.ModItems;
 import ganymedes01.etfuturum.configuration.configs.ConfigBlocksItems;
 import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
+import ganymedes01.etfuturum.core.utils.SkinOptions;
 import ganymedes01.etfuturum.entities.dragon.DragonBrain;
 import ganymedes01.etfuturum.storage.EtFuturumPlayer;
 import ganymedes01.etfuturum.world.end.fight.EndDragonFight;
@@ -45,6 +46,7 @@ public final class EntityEventHandler {
 	@SubscribeEvent
 	public void onPlayerClone(PlayerEvent.Clone event) {
 		EtFuturumPlayer.clone(event.original, event.entityPlayer);
+		SkinOptions.copy(event.original, event.entityPlayer);
 		if (event.wasDeath) {
 			EtFuturumPlayer.get(event.entityPlayer).setTimeSinceRest(0);
 		}

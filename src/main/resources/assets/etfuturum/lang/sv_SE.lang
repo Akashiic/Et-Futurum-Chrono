@@ -3604,3 +3604,13 @@ options.vignette=Visa vinjett
 options.vignette.tooltip=Detta är en diskret textur som läggs ovanpå spelskärmen för att minska ljusstyrkan längs skärmens kanter och varna för världsgränsen.
 options.weatherRadius=Vädereffektsradie
 options.weatherRadius.tooltip=Radien för det område där regn- och snöeffekter syns. Mycket låg prestandapåverkan.
+
+options.modelPart.hat=Hatt
+options.modelPart.jacket=Jacka
+options.modelPart.left_pants_leg=Vänster byxben
+options.modelPart.left_sleeve=Vänster ärm
+options.modelPart.right_pants_leg=Höger byxben
+options.modelPart.right_sleeve=Höger ärm
+options.mainHand=Primär hand
+options.mainHand.left=Vänster
+options.mainHand.right=Höger

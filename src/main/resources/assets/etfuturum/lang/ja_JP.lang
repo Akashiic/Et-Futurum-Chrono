@@ -3498,3 +3498,13 @@ options.vignette=ビネット効果
 options.vignette.tooltip=ゲーム画面に重ねて表示される淡いテクスチャで、画面端を暗くする効果やワールドボーダーの警告に使用されます。
 options.weatherRadius=天候エフェクトの半径
 options.weatherRadius.tooltip=雨や雪の降るエフェクトが見える範囲の半径です。パフォーマンスへの影響はかなり低いです。
+
+options.modelPart.hat=帽子
+options.modelPart.jacket=上着
+options.modelPart.left_pants_leg=ズボンの左脚
+options.modelPart.left_sleeve=左袖
+options.modelPart.right_pants_leg=ズボンの右脚
+options.modelPart.right_sleeve=右袖
+options.mainHand=利き手
+options.mainHand.left=左手
+options.mainHand.right=右手

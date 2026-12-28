@@ -1003,7 +1003,6 @@ options.language=Sprache …
 options.sounds=Musik & Geräusche …
 options.sounds.title=Musik‐ & Geräuschoptionen
 options.videoTitle=Grafikeinstellungen
-options.invertMouse=Maus umkehren
 options.fov=Sichtfeld
 options.fov.max=Quake‐Profi
 options.gamma=Helligkeit
@@ -1141,3 +1140,6 @@ soundCategory.neutral=Freundliche Kreaturen
 stat.leaveGame=Spiele verlassen
 stat.playOneMinute=Spieldauer
 stat.diveOneCm=Strecke unter Wasser gelaufen
+
+options.invertMouse=Y‐Mausachse umkehren
+options.showCape=Umhang

@@ -4138,3 +4138,13 @@ options.vignette=Vignettierung anzeigen
 options.vignette.tooltip=Ein subtiler Effekt im Sichtfeld, der die Bildschirmränder verdunkelt und auch vor der Weltbarriere warnt.
 options.weatherRadius=Wettereffekt‐Radius
 options.weatherRadius.tooltip=Radius des Bereichs, in dem Regen‐ und Schneeeffekte sichtbar sind. Sehr geringe Auswirkung auf die Leistung.
+
+options.modelPart.hat=Hut
+options.modelPart.jacket=Jacke
+options.modelPart.left_pants_leg=Linkes Hosenbein
+options.modelPart.left_sleeve=Linker Ärmel
+options.modelPart.right_pants_leg=Rechtes Hosenbein
+options.modelPart.right_sleeve=Rechter Ärmel
+options.mainHand=Haupthand
+options.mainHand.left=Links
+options.mainHand.right=Rechts

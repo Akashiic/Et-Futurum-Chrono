@@ -10,6 +10,14 @@ import java.util.Locale;
  */
 public enum ModernOption {
 
+	JACKET("modelPart_jacket", "options.modelPart.jacket", true),
+	LEFT_SLEEVE("modelPart_left_sleeve", "options.modelPart.left_sleeve", true),
+	RIGHT_SLEEVE("modelPart_right_sleeve", "options.modelPart.right_sleeve", true),
+	LEFT_PANTS("modelPart_left_pants_leg", "options.modelPart.left_pants_leg", true),
+	RIGHT_PANTS("modelPart_right_pants_leg", "options.modelPart.right_pants_leg", true),
+	HAT("modelPart_hat", "options.modelPart.hat", true),
+	MAIN_HAND("mainHand", "options.mainHand", 0, 1, 1, Style.CYCLE, "options.mainHand.left", "options.mainHand.right"),
+
 	TOGGLE_SNEAK("toggleCrouch", "key.sneak", 0, 1, 0, Style.CYCLE, "options.key.hold", "options.key.toggle"),
 	TOGGLE_SPRINT("toggleSprint", "key.sprint", 0, 1, 0, Style.CYCLE, "options.key.hold", "options.key.toggle"),
 	TOGGLE_ATTACK("toggleAttack", "key.attack", 0, 1, 0, Style.CYCLE, "options.key.hold", "options.key.toggle"),
