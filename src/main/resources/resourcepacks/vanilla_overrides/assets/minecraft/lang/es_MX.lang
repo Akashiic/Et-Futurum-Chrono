@@ -1132,5 +1132,5 @@ stat.leaveGame=Veces que saliste de la partida
 stat.playOneMinute=Tiempo jugado
 stat.diveOneCm=Distancia caminada bajo agua
 
-options.invertMouse=Invertir eje Y del mouse
+options.invertMouse=Invertir mouse
 options.showCape=Capa

@@ -1145,5 +1145,5 @@ stat.leaveGame=離開遊戲次數
 stat.playOneMinute=遊戲時間
 stat.diveOneCm=水面下的行走距離
 
-options.invertMouse=反轉滑鼠 Y 軸
+options.invertMouse=滑鼠反轉
 options.showCape=披風

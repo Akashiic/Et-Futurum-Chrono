@@ -1135,5 +1135,5 @@ stat.leaveGame=Avslutade speltillfällen
 stat.playOneMinute=Tid spelad
 stat.diveOneCm=Vandrad distans under vatten
 
-options.invertMouse=Invertera musen lodrätt
+options.invertMouse=Invertera musriktning
 options.showCape=Mantel
