@@ -117,8 +117,21 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			}
 		}
 
+		if (ConfigBlocksItems.enableNewPaintings) {
+			mixins.add("paintings.MixinEntityPainting");
+			mixins.add("paintings.MixinItemHangingEntity");
+			if (side == MixinEnvironment.Side.CLIENT) {
+				mixins.add("paintings.client.MixinItemHangingEntity");
+				mixins.add("paintings.client.MixinRenderPainting");
+			}
+		}
+
 		if (ConfigBlocksItems.enableNewCommandBlocks) {
 			mixins.add("commandblock.MixinBlockCommandBlock");
+		}
+
+		if (ConfigMixins.flowerPotFixes) {
+			mixins.add("flowerpotfix.MixinBlockFlowerPot");
 		}
 
 		if (ConfigMixins.fenceWallConnectFix) {
@@ -871,6 +884,12 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 
 			if (ConfigFunctions.enableNewTextures) {
 				mixins.add("spawneggs.client.MixinItemMonsterPlacer");
+				mixins.add("blockmodels.client.MixinRenderBlocks");
+				mixins.add("blocktextures.client.MixinBlockJukebox");
+				mixins.add("blocktextures.client.MixinBlockQuartz");
+				if (ConfigBlocksItems.enableNewCommandBlocks) {
+					mixins.add("commandblock.client.MixinBlockCommandBlock");
+				}
 				if (ConfigFunctions.enableNewTexturesInMods) {
 					mixins.add("oldtextures.client.MixinTextureAtlasSprite");
 					mixins.add("oldtextures.client.MixinTextureMap");
