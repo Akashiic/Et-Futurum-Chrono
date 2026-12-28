@@ -8,6 +8,7 @@ import cpw.mods.fml.common.registry.GameRegistry;
 import cpw.mods.fml.relauncher.Side;
 import ganymedes01.etfuturum.advancement.OverworldAdvancement;
 import ganymedes01.etfuturum.advancement.OverworldAdvancementHandler;
+import ganymedes01.etfuturum.entities.PanicCauses;
 import ganymedes01.etfuturum.items.BookCopies;
 import ganymedes01.etfuturum.EtFuturum;
 import ganymedes01.etfuturum.ModBlocks;
@@ -369,6 +370,9 @@ public class CommonProxy implements IGuiHandler {
 
 		if (ConfigFunctions.enableModernLeads) {
 			MinecraftForge.EVENT_BUS.register(LeashEventHandler.INSTANCE);
+		}
+		if (ConfigEntities.enableModernAnimals) {
+			MinecraftForge.EVENT_BUS.register(PanicCauses.INSTANCE);
 		}
 		if (ConfigFunctions.enableEquipmentShearing) {
 			MinecraftForge.EVENT_BUS.register(EquipmentShearingHandler.INSTANCE);

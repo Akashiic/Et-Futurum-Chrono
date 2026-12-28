@@ -849,7 +849,7 @@ public class EntityHappyGhast extends EntityAnimal implements SeatedMount {
 
 		@Override
 		public boolean shouldExecute() {
-			return isChild() && (getAITarget() != null || isBurning()) && flyAround(5, 4, 2);
+			return isChild() && (getAITarget() != null || PanicCauses.isAlarmed(EntityHappyGhast.this)) && flyAround(5, 4, 2);
 		}
 	}
 

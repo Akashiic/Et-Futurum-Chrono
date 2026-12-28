@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.entities.ai;
 
+import ganymedes01.etfuturum.entities.PanicCauses;
 import net.minecraft.entity.EntityCreature;
 import net.minecraft.entity.ai.EntityAIBase;
 import net.minecraft.util.Vec3;
@@ -57,7 +58,7 @@ public class EntityAISwim extends EntityAIBase {
 
 		@Override
 		public boolean shouldExecute() {
-			return entity.getAITarget() != null && super.shouldExecute();
+			return (entity.getAITarget() != null || PanicCauses.isAlarmed(entity)) && super.shouldExecute();
 		}
 	}
 }
