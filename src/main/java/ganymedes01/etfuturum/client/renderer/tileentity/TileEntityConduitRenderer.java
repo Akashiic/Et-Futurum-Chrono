@@ -10,14 +10,13 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.MathHelper;
 import net.minecraft.util.ResourceLocation;
-import net.minecraftforge.client.IItemRenderer;
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL12;
 
 /**
  * Renders the shell, or the open cage with the eye and the wind around it if the conduit is active.
  */
-public class TileEntityConduitRenderer extends TileEntitySpecialRenderer implements IItemRenderer {
+public class TileEntityConduitRenderer extends TileEntitySpecialRenderer {
 
 	private static final ResourceLocation SHELL = getTexture("base");
 	private static final ResourceLocation CAGE = getTexture("cage");
@@ -142,26 +141,11 @@ public class TileEntityConduitRenderer extends TileEntitySpecialRenderer impleme
 		tessellator.draw();
 	}
 
-	@Override
-	public boolean handleRenderType(ItemStack stack, ItemRenderType type) {
-		return type != ItemRenderType.FIRST_PERSON_MAP;
-	}
-
-	@Override
-	public boolean shouldUseRenderHelper(ItemRenderType type, ItemStack stack, ItemRendererHelper helper) {
-		return true;
-	}
-
-	@Override
-	public void renderItem(ItemRenderType type, ItemStack stack, Object... data) {
-		GL11.glPushMatrix();
-		if (type == ItemRenderType.EQUIPPED || type == ItemRenderType.EQUIPPED_FIRST_PERSON) {
-			GL11.glTranslatef(0.5F, 0.5F, 0.5F);
-		} else if (type == ItemRenderType.INVENTORY) {
-			GL11.glRotatef(90, 0, 1, 0);
-			GL11.glScalef(1.6F, 1.6F, 1.6F); //As large as in newer versions, where it isn't made smaller like other blocks
-		}
+	/**
+	 * In the space of a block, from 0 to 1.
+	 */
+	public void renderItem(ItemStack stack) {
+		GL11.glTranslatef(0.5F, 0.5F, 0.5F);
 		renderShell(0);
-		GL11.glPopMatrix();
 	}
 }

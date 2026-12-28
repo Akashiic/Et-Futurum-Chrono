@@ -26,13 +26,14 @@ public class TileEntitySuspiciousRenderer extends TileEntitySpecialRenderer {
 			return;
 		}
 		float offset = dusted / 10F * 0.75F;
-		float distance = 0.23F + offset;
+		//The newer version has different numbers for the sides too
+		float distance = (side == ForgeDirection.WEST || side == ForgeDirection.NORTH || side == ForgeDirection.UP ? 0.25F : 0.23F) + offset;
 		int light = tile.getWorldObj().getLightBrightnessForSkyBlocks(tile.xCoord + side.offsetX, tile.yCoord + side.offsetY, tile.zCoord + side.offsetZ, 0);
 		OpenGlHelper.setLightmapTextureCoords(OpenGlHelper.lightmapTexUnit, light & 65535, light >> 16);
 		GL11.glPushMatrix();
 		GL11.glTranslated(x + 0.5D + side.offsetX * distance, y + 0.5D + side.offsetY * distance, z + 0.5D + side.offsetZ * distance);
 		GL11.glRotatef(side.offsetX == 0 ? ROTATION : ROTATION + 90, 0, 1, 0);
-		ItemDisplayRenderer.render(suspicious.getItem(), ITEM_SIZE, BLOCK_SIZE);
+		ItemDisplayRenderer.render(suspicious.getItem(), ItemDisplayRenderer.FIXED, ITEM_SIZE, ITEM_SIZE, BLOCK_SIZE);
 		GL11.glPopMatrix();
 	}
 }

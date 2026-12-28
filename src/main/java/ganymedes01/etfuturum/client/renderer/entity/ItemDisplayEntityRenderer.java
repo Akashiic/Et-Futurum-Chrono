@@ -6,6 +6,8 @@ import ganymedes01.etfuturum.entities.EntityItemDisplay.Context;
 import net.minecraft.item.ItemStack;
 import org.lwjgl.opengl.GL11;
 
+import java.util.Locale;
+
 public class ItemDisplayEntityRenderer extends DisplayRenderer<EntityItemDisplay> {
 
 	/** Movement in 1/16 of a block, rotation and scale of the item models of newer versions. */
@@ -64,6 +66,9 @@ public class ItemDisplayEntityRenderer extends DisplayRenderer<EntityItemDisplay
 		Context context = display.getContext();
 		boolean isLeft = context == Context.THIRDPERSON_LEFTHAND || context == Context.FIRSTPERSON_LEFTHAND;
 		GL11.glRotatef(180, 0, 1, 0);
+		if (ItemDisplayRenderer.renderModel(item, context.name().toLowerCase(Locale.ROOT))) {
+			return;
+		}
 		(ItemDisplayRenderer.isBlock(item) ? getBlockPose(context) : getFlatPose(context, item.getItem().isFull3D())).apply(isLeft);
 		ItemDisplayRenderer.render(item, 1, 1);
 	}

@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.client.renderer.entity;
 
+import ganymedes01.etfuturum.blocks.BlockCopperChest;
 import ganymedes01.etfuturum.client.renderer.ItemDisplayRenderer;
 import ganymedes01.etfuturum.entities.EntityBlockDisplay;
 import net.minecraft.block.Block;
@@ -83,16 +84,16 @@ public class BlockDisplayRenderer extends DisplayRenderer<EntityBlockDisplay> {
 	 */
 	private static void renderAsItem(Block block, int metadata) {
 		Item item = Item.getItemFromBlock(block);
-		if (item == null || !RenderBlocks.renderItemIn3d(block.getRenderType())) {
+		if (item == null || !ItemDisplayRenderer.isBlock(new ItemStack(item))) {
 			return;
 		}
 		GL11.glPushMatrix();
 		GL11.glTranslatef(0.5F, 0.5F, 0.5F);
-		boolean isChest = block instanceof BlockChest || block instanceof BlockEnderChest;
+		boolean isChest = block instanceof BlockChest || block instanceof BlockEnderChest || block instanceof BlockCopperChest;
 		if (isChest) {
-			GL11.glRotatef(getChestAngle(metadata), 0, 1, 0);
+			GL11.glRotatef(block instanceof BlockCopperChest ? (2 - BlockCopperChest.getFacing(metadata)) * 90 : getChestAngle(metadata), 0, 1, 0);
 		}
-		ItemDisplayRenderer.render(new ItemStack(item, 1, isChest ? 0 : metadata), 1, 1);
+		ItemDisplayRenderer.render(new ItemStack(item, 1, isChest ? 0 : metadata), "none", 1, 1, 1);
 		GL11.glPopMatrix();
 	}
 

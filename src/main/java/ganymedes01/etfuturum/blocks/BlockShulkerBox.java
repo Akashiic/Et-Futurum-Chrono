@@ -48,6 +48,8 @@ import java.util.List;
 
 public class BlockShulkerBox extends BlockContainer {
 
+	private static final int INVISIBLE_RENDER_TYPE = -1;
+
 	/** The metadata of the dyes in the order that newer versions show the boxes in, plus one, because 0 is the box without a dye */
 	private static final byte[] COLORS_IN_TAB = {0, 1, 9, 8, 16, 13, 15, 2, 5, 6, 14, 10, 4, 12, 11, 3, 7};
 	private static final byte[] NO_COLORS = {0};
@@ -287,7 +289,7 @@ public class BlockShulkerBox extends BlockContainer {
 
 	@Override
 	public int getRenderType() {
-		return 22;
+		return INVISIBLE_RENDER_TYPE;
 	}
 
 	@Override
