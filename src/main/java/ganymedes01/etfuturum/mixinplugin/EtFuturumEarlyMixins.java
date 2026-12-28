@@ -90,6 +90,10 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 	public List<String> getMixins(Set<String> loadedCoreMods) {
 
 		initConfigs();
+		if (ConfigFunctions.enableModernCamera && ConfigFunctions.enableModernFirstPersonHand && ConfigFunctions.enableLowerSneaking) {
+			//Kunftig had the camera and the hand before this mod. With both, the camera would be too low when sneaking.
+			System.setProperty("kunftig.firstPerson.disable", "true");
+		}
 
 		List<String> mixins = new ArrayList<>();
 
@@ -1155,11 +1159,16 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 
 			mixins.add("itemoverlay.client.MixinRenderItem");
 
+			if (ConfigFunctions.enableModernCamera) {
+				mixins.add("camera.client.MixinEntityRenderer");
+			}
+
 			mixins.add("hand.client.MixinItemRenderer_Arm");
 			if (ConfigFunctions.enableModernFirstPersonHand) {
 				mixins.add("hand.client.MixinItemRenderer");
 				mixins.add("hand.client.MixinPlayerControllerMP");
 				mixins.add("hand.client.MixinRenderFish");
+				mixins.add("hand.client.MixinRenderFish_Line");
 			}
 
 			if (ConfigBlocksItems.enableShield || ConfigBlocksItems.enableBundles) {
