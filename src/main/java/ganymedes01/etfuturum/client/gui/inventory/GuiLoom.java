@@ -1,5 +1,9 @@
 package ganymedes01.etfuturum.client.gui.inventory;
 
+import ganymedes01.etfuturum.client.gui.modern.GuiSprites;
+import ganymedes01.etfuturum.client.gui.modern.ModernGuis;
+import ganymedes01.etfuturum.client.gui.modern.WidgetTooltip;
+import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
 import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.client.renderer.tileentity.TileEntityBannerRenderer;
 import ganymedes01.etfuturum.inventory.ContainerLoom;
@@ -21,9 +25,10 @@ public class GuiLoom extends GuiSelectionTable {
 
 	private static final ResourceLocation ERROR = getTexture("loom_error");
 	private static final ResourceLocation[] EMPTY_SLOTS = {getTexture("loom_banner_slot"), getTexture("loom_dye_slot"), getTexture("loom_pattern_slot")};
-	private static final int GRAY = 8;
-	private static final int WHITE = 15;
+	private static final int GRAY = 7;
+	private static final int WHITE = 0;
 	private static final int BUTTON_SIZE = 14;
+	private static final int ICON_BACKGROUND = 0xFF474F52;
 
 	private final ContainerLoom container;
 	private final Map<EnumBannerPattern, TileEntityBanner> icons = new HashMap<>();
@@ -74,7 +79,18 @@ public class GuiLoom extends GuiSelectionTable {
 	}
 
 	@Override
+	protected int getTitleY() {
+		return 4;
+	}
+
+	@Override
 	protected void drawOption(int option, int x, int y) {
+		if (ModernGuis.areActive() && ConfigFunctions.enableNewTextures) {
+			drawRect(x + 4, y + 2, x + 9, y + 12, ICON_BACKGROUND);
+			GL11.glColor4f(1, 1, 1, 1);
+			GuiSprites.drawPart(new ResourceLocation("textures/entity/banner/" + container.getPatterns().get(option).getPatternName() + ".png"), x + 4, y + 2, 5, 10, 0, 1, 21, 40, 64, 64);
+			return;
+		}
 		TileEntityBanner banner = icons.computeIfAbsent(container.getPatterns().get(option), pattern -> {
 			ItemStack stack = ModBlocks.BANNER.newItemStack(1, GRAY);
 			TileEntityBanner.addPattern(stack, pattern, WHITE);
@@ -90,6 +106,6 @@ public class GuiLoom extends GuiSelectionTable {
 	protected void drawOptionTooltip(int option, int mouseX, int mouseY) {
 		String color = ModRecipes.dye_names[RecipeAddPattern.getDyeIndex(container.getInput(ContainerLoom.DYE))];
 		String name = I18n.format("item.banner." + container.getPatterns().get(option).getPatternName() + "." + color);
-		drawHoveringText(Collections.singletonList(name), mouseX, mouseY, fontRendererObj);
+		drawHoveringText(Collections.singletonList(name), mouseX, WidgetTooltip.getMouseY(mouseY, getOptionY(option), BUTTON_SIZE, 1, height), fontRendererObj);
 	}
 }

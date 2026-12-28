@@ -33,11 +33,6 @@ public class TileEntityCopperChest extends TileEntityChest {
 	}
 
 	@Override
-	public String getInventoryName() {
-		return hasCustomInventoryName() ? super.getInventoryName() : "container.etfuturum.copper_chest";
-	}
-
-	@Override
 	public boolean shouldRefresh(Block oldBlock, Block newBlock, int oldMeta, int newMeta, World world, int x, int y, int z) {
 		return !(newBlock instanceof BlockCopperChest);
 	}

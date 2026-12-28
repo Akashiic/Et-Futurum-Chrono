@@ -1,5 +1,7 @@
 package ganymedes01.etfuturum.mixins.early.animals;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.passive.EntitySquid;
@@ -14,6 +16,8 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+import java.util.Random;
+
 @Mixin(EntitySquid.class)
 public abstract class MixinEntitySquid extends EntityWaterMob {
 
@@ -27,7 +31,11 @@ public abstract class MixinEntitySquid extends EntityWaterMob {
 	private static final int etfuturum$SPAWN_DEPTH = 13;
 	@Unique
 	private static final int etfuturum$SEA_LEVEL = 63;
+	@Unique
+	private static final byte etfuturum$STATE_SYNC_TENTACLES = 19;
 
+	@Shadow
+	public float squidRotation;
 	@Shadow
 	private float randomMotionVecX;
 	@Shadow
@@ -42,6 +50,21 @@ public abstract class MixinEntitySquid extends EntityWaterMob {
 	@Unique
 	private boolean etfuturum$isModern() {
 		return (Class<?>) getClass() == EntitySquid.class;
+	}
+
+	/**
+	 * Clients wait for the server after each stroke, so that the tentacles move when the squid does.
+	 */
+	@WrapOperation(method = "onLivingUpdate", at = @At(value = "INVOKE", target = "Ljava/util/Random;nextInt(I)I"))
+	private int syncTentacles(Random random, int bound, Operation<Integer> original) {
+		if (etfuturum$isModern()) {
+			if (worldObj.isRemote) {
+				squidRotation = (float) Math.PI * 2;
+				return 1;
+			}
+			worldObj.setEntityState(this, etfuturum$STATE_SYNC_TENTACLES);
+		}
+		return original.call(random, bound);
 	}
 
 	@Inject(method = "updateEntityActionState", at = @At("RETURN"))

@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.client.gui.inventory;
 
+import ganymedes01.etfuturum.client.gui.modern.WidgetTooltip;
 import ganymedes01.etfuturum.inventory.ContainerCrafter;
 import ganymedes01.etfuturum.tileentities.TileEntityCrafter;
 import net.minecraft.client.audio.PositionedSoundRecord;
@@ -78,7 +79,8 @@ public class GuiCrafter extends GuiContainer {
 			for (int i = 0; i < TileEntityCrafter.SLOTS; i++) {
 				Slot slot = container.getSlot(i);
 				if (!slot.getHasStack() && !container.isSlotDisabled(i) && func_146978_c/*isPointInRegion*/(slot.xDisplayPosition, slot.yDisplayPosition, 16, 16, mouseX, mouseY)) {
-					func_146283_a/*drawHoveringText*/(Collections.singletonList(I18n.format("gui.etfuturum.togglable_slot")), mouseX - guiLeft, mouseY - guiTop);
+					func_146283_a/*drawHoveringText*/(Collections.singletonList(I18n.format("gui.etfuturum.togglable_slot")), mouseX - guiLeft,
+							WidgetTooltip.getMouseY(mouseY, guiTop + slot.yDisplayPosition - 1, 18, 1, height) - guiTop);
 					GL11.glDisable(GL11.GL_LIGHTING);
 				}
 			}

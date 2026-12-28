@@ -36,6 +36,11 @@ public abstract class MixinEntity implements IStuckEntity {
 	private double etfuturum$horizontalSpeed;
 	@Unique
 	private double etfuturum$verticalSpeed;
+	/** For the move that has started. Servers with Bukkit already find what slows the next one down at its start. */
+	@Unique
+	private double etfuturum$currentHorizontalSpeed;
+	@Unique
+	private double etfuturum$currentVerticalSpeed;
 
 	@Shadow
 	public abstract boolean handleLavaMovement();
@@ -48,31 +53,33 @@ public abstract class MixinEntity implements IStuckEntity {
 
 	@Unique
 	private boolean etfuturum$isSlowed() {
-		return etfuturum$horizontalSpeed != 0 && !noClip;
+		return etfuturum$currentHorizontalSpeed != 0 && !noClip;
 	}
 
 	@ModifyVariable(method = "moveEntity", at = @At("HEAD"), argsOnly = true, ordinal = 0)
 	private double etfuturum$slowX(double x) {
-		return etfuturum$isSlowed() ? x * etfuturum$horizontalSpeed : x;
+		etfuturum$currentHorizontalSpeed = etfuturum$horizontalSpeed;
+		etfuturum$currentVerticalSpeed = etfuturum$verticalSpeed;
+		etfuturum$horizontalSpeed = 0;
+		return etfuturum$isSlowed() ? x * etfuturum$currentHorizontalSpeed : x;
 	}
 
 	@ModifyVariable(method = "moveEntity", at = @At("HEAD"), argsOnly = true, ordinal = 1)
 	private double etfuturum$slowY(double y) {
-		return etfuturum$isSlowed() ? y * etfuturum$verticalSpeed : y;
+		return etfuturum$isSlowed() ? y * etfuturum$currentVerticalSpeed : y;
 	}
 
 	@ModifyVariable(method = "moveEntity", at = @At("HEAD"), argsOnly = true, ordinal = 2)
 	private double etfuturum$slowZ(double z) {
-		return etfuturum$isSlowed() ? z * etfuturum$horizontalSpeed : z;
+		return etfuturum$isSlowed() ? z * etfuturum$currentHorizontalSpeed : z;
 	}
 
 	@Inject(method = "moveEntity", at = @At(value = "FIELD", target = "Lnet/minecraft/entity/Entity;isInWeb:Z", ordinal = 0))
 	private void etfuturum$stop(double x, double y, double z, CallbackInfo ci) {
-		if (etfuturum$horizontalSpeed != 0) {
+		if (etfuturum$currentHorizontalSpeed != 0) {
 			motionX = 0;
 			motionY = 0;
 			motionZ = 0;
-			etfuturum$horizontalSpeed = 0;
 		}
 	}
 

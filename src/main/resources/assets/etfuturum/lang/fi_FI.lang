@@ -1786,7 +1786,6 @@ item.etfuturum.snort_pottery_sherd.name=Nuuhkauksen ruukunsirpale
 item.etfuturum.powder_snow_bucket.name=Puuterilumiämpäri
 container.etfuturum.grindstone=Korjaa ja poista lumouksia
 container.etfuturum.crafter=Työstin
-container.etfuturum.copper_chest=Kupariarkku
 gui.etfuturum.togglable_slot=Klikkaa poistaaksesi paikan käytöstä
 lectern.take_book=Ota kirja
 hanging_sign.edit=Muokkaa roikkuvan kyltin tekstiä

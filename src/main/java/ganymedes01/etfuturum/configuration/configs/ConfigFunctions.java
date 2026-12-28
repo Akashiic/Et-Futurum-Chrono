@@ -26,6 +26,7 @@ public class ConfigFunctions extends ConfigBase {
 	public static boolean enableTransparentAmour;
 	public static boolean enableUpdatedFoodValues;
 	public static boolean enablePlayerSkinOverlay;
+	public static boolean enableModernDefaultSkins;
 	public static boolean enableAutoAddSmoker;
 	public static boolean enableAutoAddBlastFurnace;
 	public static boolean enableAutoAddComposter;
@@ -165,6 +166,7 @@ public class ConfigFunctions extends ConfigBase {
 	public static boolean enableExtraBurnableBlocks;
 	public static boolean enableModernBlockProperties;
 	public static boolean enableModernMapColors;
+	public static boolean enableShiftClickIntoCraftingTable;
 	public static boolean enableModernItemProperties;
 	public static boolean enableModernBlockShapes;
 	public static boolean enableModernBlockPlacement;
@@ -261,6 +263,7 @@ public class ConfigFunctions extends ConfigBase {
 		//changes
 		enableExtraBurnableBlocks = getBoolean("enableExtraBurnableBlocks", catChanges, true, "Fences, gates and dead bushes burn");
 		enableModernBlockProperties = getBoolean("enableModernBlockProperties", catChanges, true, "Vanilla blocks whose hardness, blast resistance or preferred tool has changed since 1.7.10, such as pistons, buttons and pressure plates, get the new values. Values that another mod has changed are kept. Entities also suffocate in ice, glowstone, slime blocks, pistons, TNT and similar blocks.");
+		enableShiftClickIntoCraftingTable = getBoolean("enableShiftClickIntoCraftingTable", catChanges, true, "Shift-clicking an item of the inventory in the screen of the crafting table puts it in the grid, like in newer versions.");
 		enableModernMapColors = getBoolean("enableModernMapColors", catChanges, true, "Maps show blocks with the colors of newer versions, which have 26 more colors, find the highest block like them, and are drawn faster.");
 		enableModernBlockShapes = getBoolean("enableModernBlockShapes", catChanges, true, "Anvils, hoppers, beds, cauldrons, plants, redstone, torches and other blocks have the outline, the clickable area and the collision box of the newest version, and plants are moved away from the center of their block the same way. Has to be the same on the server and the clients.");
 		enableModernBlockPlacement = getBoolean("enableModernBlockPlacement", catChanges, true, "Blocks can be placed and stay where they can in the newest version: torches, buttons and levers on glass, rails and repeaters on cauldrons, lanterns below fences, snow on glass, flower pots, beds, fence gates, heads and carved pumpkins anywhere. Fences, walls and panes connect to every full side. Blocks for walls look for another side if the clicked one cannot hold them. Buttons on the floor turn to the player, and signs replace grass. Pistons, dispensers, droppers, observers and barrels face the player by where they look, not by where they stand. Tripwires and candles stay without a block below. Water and lava do not wash away rails, candles, scaffolding and other blocks that can hold water there. Mobs also spawn on the same blocks as there. Has to be the same on the server and the clients.");
@@ -343,7 +346,8 @@ public class ConfigFunctions extends ConfigBase {
 		enableBowRendering = getBoolean("enableBowRendering", catClient, true, "Bows render pulling animation in inventory");
 		enableFancySkulls = getBoolean("enableFancySkulls", catClient, true, "Skulls render 3D in inventory");
 		enableGlowingOutline = getBoolean("enableGlowingOutline", catClient, true, "Shows the outline of mobs and players with the glowing effect. It needs framebuffers (FBOs) to be enabled in the video settings, and is not shown while a shader pack is in use.");
-		enablePlayerSkinOverlay = getBoolean("enablePlayerSkinOverlay", catClient, false, "Allows use of 1.8 skin format, and Alex skins. Also includes some fixes from SkinPort. (Per SkinPort author's permission) Disable if skin is displaying oddly. Not compatible with OptiFine, use FastCraft instead.");
+		enablePlayerSkinOverlay = getBoolean("enablePlayerSkinOverlay", catClient, true, "Players are shown with all layers of their skin, their own texture for each arm and leg, and slim arms if the skin has them. Also includes some fixes from SkinPort. (Per SkinPort author's permission) Disable if skin is displaying oddly. Not compatible with OptiFine, use FastCraft instead.");
+		enableModernDefaultSkins = getBoolean("enableModernDefaultSkins", catClient, true, "Players without a skin look like one of the nine default players of newer versions, always the same one for each player. Without enablePlayerSkinOverlay all of them have wide arms.");
 		enableEffectIcons = getBoolean("enableEffectIcons", catClient, true, "Shows the icons of the potion effects of the player in the corner of the screen. Turn it off if another mod does that too.");
 		effectIconsX = getInt("effectIconsX", catClient, 0, 0, Short.MAX_VALUE, "Distance of the effect icons from the right side of the screen, for example to make room for a minimap.");
 		effectIconsY = getInt("effectIconsY", catClient, 0, 0, Short.MAX_VALUE, "Distance of the effect icons from the top of the screen, for example to put them below a minimap.");
@@ -417,7 +421,7 @@ public class ConfigFunctions extends ConfigBase {
 	}
 
 	public static boolean needsModernTextures() {
-		return enableEffectIcons || enableModernGuis || enableFallingLeaves || ConfigEnchantsPotions.modernEffectColors
+		return enableEffectIcons || enableModernGuis || enableModernDefaultSkins || enableFallingLeaves || ConfigEnchantsPotions.modernEffectColors
 				|| ConfigEnchantsPotions.enableTrialEffects || ConfigEnchantsPotions.enableLuck || ConfigEnchantsPotions.enableSoulSpeed
 				|| ConfigMechanics.enableOffhand;
 	}
