@@ -11,12 +11,18 @@ import ganymedes01.etfuturum.client.gui.options.GuiLanguages;
 import ganymedes01.etfuturum.client.gui.options.GuiPacks;
 import ganymedes01.etfuturum.client.gui.options.OptionsScreens;
 import ganymedes01.etfuturum.client.gui.stats.GuiStatistics;
+import ganymedes01.etfuturum.client.gui.worlds.GuiFlatWorld;
+import ganymedes01.etfuturum.client.gui.worlds.GuiWorldOptions;
 import ganymedes01.etfuturum.client.gui.worlds.GuiWorlds;
+import ganymedes01.etfuturum.mixins.early.moderngui.client.GuiChatAccessor;
 import ganymedes01.etfuturum.mixins.early.moderngui.client.GuiEditSignAccessor;
 import ganymedes01.etfuturum.mixins.early.moderngui.client.GuiScreenButtonsAccessor;
 import ganymedes01.etfuturum.mixins.early.moderngui.client.GuiSelectWorldAccessor;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiChat;
 import net.minecraft.client.gui.GuiControls;
+import net.minecraft.client.gui.GuiCreateFlatWorld;
+import net.minecraft.client.gui.GuiCreateWorld;
 import net.minecraft.client.gui.GuiIngameMenu;
 import net.minecraft.client.gui.GuiLanguage;
 import net.minecraft.client.gui.GuiMainMenu;
@@ -24,6 +30,8 @@ import net.minecraft.client.gui.GuiOptions;
 import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.client.gui.GuiScreenResourcePacks;
 import net.minecraft.client.gui.GuiSelectWorld;
+import net.minecraft.client.gui.GuiShareToLan;
+import net.minecraft.client.gui.GuiSleepMP;
 import net.minecraft.client.gui.GuiVideoSettings;
 import net.minecraft.client.gui.ScreenChatOptions;
 import net.minecraft.client.gui.achievement.GuiAchievements;
@@ -71,6 +79,14 @@ public class ScreenReplacer {
 
 	@SubscribeEvent(priority = EventPriority.LOWEST)
 	public void onOpenScreen(GuiOpenEvent event) {
+		if (event.gui == null && Minecraft.getMinecraft().currentScreen instanceof GuiSleepMP && ModernGuis.areActive()) {
+			//What was being written is not lost when the player wakes up
+			String text = ((GuiChatAccessor) Minecraft.getMinecraft().currentScreen).getInputField().getText();
+			if (!text.isEmpty()) {
+				event.gui = new GuiChat(text);
+			}
+			return;
+		}
 		if (event.gui == null || !ModernGuis.areActive()) {
 			return;
 		}
@@ -87,6 +103,10 @@ public class ScreenReplacer {
 			event.gui = new GuiLanguages(current, mc.getLanguageManager());
 		} else if (type == GuiScreenResourcePacks.class) {
 			event.gui = new GuiPacks(current, mc.getResourcePackRepository());
+		} else if (type == GuiShareToLan.class && mc.getIntegratedServer() != null) {
+			event.gui = new GuiWorldOptions(current, mc.getIntegratedServer());
+		} else if (type == GuiCreateFlatWorld.class && current instanceof GuiCreateWorld) {
+			event.gui = new GuiFlatWorld((GuiCreateWorld) current, ((GuiCreateFlatWorld) event.gui).func_146384_e/*getSettings*/());
 		} else if (type == GuiEditSign.class) {
 			event.gui = createSignEditor(event.gui, ((GuiEditSignAccessor) event.gui).getTileSign());
 		} else if (type == GuiEditWoodSign.class) {

@@ -4,6 +4,7 @@ import ganymedes01.etfuturum.client.gui.options.OptionsScreens;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiButton;
 import net.minecraft.client.gui.GuiScreen;
+import net.minecraft.client.resources.I18n;
 
 import java.util.List;
 
@@ -14,6 +15,7 @@ final class MenuArranger {
 
 	private static final int LANGUAGE = 5;
 	private static final int OPTIONS = 0;
+	private static final int OPEN_TO_LAN = 7;
 	private static final int BIG = 200;
 	private static final int HALF = 98;
 	private static final int BIG_IN_WORLD = 204;
@@ -48,6 +50,10 @@ final class MenuArranger {
 	static void arrangePause(GuiScreen screen, List<GuiButton> buttons) {
 		int center = screen.width / 2;
 		for (GuiButton button : buttons) {
+			if (button.id == OPEN_TO_LAN) {
+				button.displayString = I18n.format("options.worldOptions.button");
+				button.enabled = Minecraft.getMinecraft().isSingleplayer();
+			}
 			if (button.xPosition == center - 100 && button.width == BIG) {
 				button.xPosition = center - 102;
 				button.width = BIG_IN_WORLD;

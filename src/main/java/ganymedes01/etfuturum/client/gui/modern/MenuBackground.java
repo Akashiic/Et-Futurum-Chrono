@@ -63,6 +63,7 @@ public final class MenuBackground {
 	private static boolean drawnInThisFrame;
 	private static float spin;
 	private static long lastTime;
+	private static long lastLoadingTime;
 
 	private MenuBackground() {
 	}
@@ -103,6 +104,25 @@ public final class MenuBackground {
 		}
 	}
 
+	/**
+	 * Draws the panorama even with a world open. While something is loading there are no frames of the game, so this also moves it.
+	 *
+	 * @param screen Where everything is being drawn
+	 */
+	public static void drawForLoading(int width, int height, Framebuffer screen) {
+		long time = Minecraft.getSystemTime();
+		spin = MathHelper.wrapAngleTo180_float(spin + Math.min(time - lastLoadingTime, 100L) / MILLISECONDS_PER_TICK * SPIN_PER_TICK);
+		lastLoadingTime = time;
+		lastTime = time;
+		drawnInThisFrame = true;
+		GL11.glDisable(GL11.GL_LIGHTING);
+		GL11.glDisable(GL11.GL_FOG);
+		drawPanorama(width, height);
+		blur(Minecraft.getMinecraft(), screen, width, height);
+		GL11.glColor4f(1F, 1F, 1F, 1F);
+		drawPattern(getMenu(), 0, 0, width, height, 0);
+	}
+
 	static void drawTabBackground(int x, int y, int width, int height) {
 		GL11.glColor4f(1F, 1F, 1F, 1F);
 		GuiSprites.drawPart(MENU, x, y, width, height, 0, 0, width, height, PATTERN_SIZE, PATTERN_SIZE);
@@ -122,7 +142,7 @@ public final class MenuBackground {
 		if (mc.theWorld == null) {
 			drawPanorama(width, height);
 		}
-		blur(mc, width, height);
+		blur(mc, mc.getFramebuffer(), width, height);
 		GL11.glColor4f(1F, 1F, 1F, 1F);
 		return true;
 	}
@@ -188,7 +208,7 @@ public final class MenuBackground {
 	/**
 	 * Blurs what is on the screen. Needs framebuffers, without them the menus are only darkened.
 	 */
-	private static void blur(Minecraft mc, int width, int height) {
+	private static void blur(Minecraft mc, Framebuffer screen, int width, int height) {
 		if (!OpenGlHelper.isFramebufferEnabled()) {
 			return;
 		}
@@ -196,7 +216,6 @@ public final class MenuBackground {
 		GL11.glDisable(GL11.GL_ALPHA_TEST);
 		GL11.glDisable(GL11.GL_DEPTH_TEST);
 		GL11.glColor4f(1F, 1F, 1F, 1F);
-		Framebuffer screen = mc.getFramebuffer();
 		int filter = screen.framebufferFilter;
 		screen.setFramebufferFilter(GL11.GL_LINEAR);
 		Framebuffer source = screen;
