@@ -3,6 +3,7 @@ package ganymedes01.etfuturum.entities;
 import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.core.utils.helpers.BlockPos;
 import ganymedes01.etfuturum.entities.ai.EntityAIIdleWalk;
+import ganymedes01.etfuturum.entities.ai.EntityAIMeleeAttack;
 import ganymedes01.etfuturum.lib.Reference;
 import ganymedes01.etfuturum.tileentities.TileEntityCreakingHeart;
 import net.minecraft.block.Block;
@@ -488,9 +489,7 @@ public class EntityCreaking extends EntityMob {
 		public void updateTask() {
 			EntityLivingBase target = getAttackTarget();
 			getLookHelper().setLookPositionWithEntity(target, 45, 90);
-			double reach = width * 2 * width * 2 + target.width;
-			double distance = getDistanceSq(target.posX, target.boundingBox.minY, target.posZ);
-			if (distance <= reach) {
+			if (EntityAIMeleeAttack.isInReach(EntityCreaking.this, target)) {
 				getNavigator().clearPathEntity();
 				if (ticksExisted >= attackDelay && canEntityBeSeen(target)) {
 					attackDelay = ticksExisted + ATTACK_INTERVAL;
