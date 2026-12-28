@@ -3842,3 +3842,9 @@ options.worldOptions.title=Настройки мира
 selectWorld.resource_load=Подготовка ресурсов...
 
 menu.savingLevel=Сохранение мира
+
+options.credits_and_attribution=Титры и атрибуции...
+credits_and_attribution.screen.title=Титры и атрибуции
+credits_and_attribution.button.credits=Титры
+credits_and_attribution.button.attribution=Атрибуции
+credits_and_attribution.button.licenses=Лицензии

@@ -3725,3 +3725,9 @@ options.worldOptions.title=世界选项
 selectWorld.resource_load=准备资源中…
 
 menu.savingLevel=保存世界中
+
+options.credits_and_attribution=鸣谢与著作权说明…
+credits_and_attribution.screen.title=鸣谢与著作权说明
+credits_and_attribution.button.credits=鸣谢名单
+credits_and_attribution.button.attribution=著作权说明
+credits_and_attribution.button.licenses=许可协议

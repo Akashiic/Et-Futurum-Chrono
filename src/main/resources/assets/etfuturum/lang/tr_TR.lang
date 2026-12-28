@@ -3185,3 +3185,9 @@ options.worldOptions.title=Dünya Seçenekleri
 selectWorld.resource_load=Kaynaklar Hazırlanıyor...
 
 menu.savingLevel=Dünya kaydediliyor
+
+options.credits_and_attribution=Katkıda Bulunanlar ve Atıflar...
+credits_and_attribution.screen.title=Katkıda Bulunanlar ve Atıflar
+credits_and_attribution.button.credits=Katkıda Bulunanlar
+credits_and_attribution.button.attribution=Atıflar
+credits_and_attribution.button.licenses=Lisanslar

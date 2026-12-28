@@ -3178,3 +3178,9 @@ options.worldOptions.title=ワールド設定
 selectWorld.resource_load=リソースを準備中…
 
 menu.savingLevel=ワールドを保存中
+
+options.credits_and_attribution=クレジットと帰属表示…
+credits_and_attribution.screen.title=クレジットと帰属表示
+credits_and_attribution.button.credits=クレジット
+credits_and_attribution.button.attribution=帰属表示
+credits_and_attribution.button.licenses=ライセンス

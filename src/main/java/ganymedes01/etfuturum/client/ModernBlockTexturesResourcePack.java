@@ -298,6 +298,13 @@ public class ModernBlockTexturesResourcePack implements IResourcePack {
 	}
 
 	/**
+	 * @param name Name in the folder assets/minecraft/texts
+	 */
+	public static InputStream openModernText(String name) throws IOException {
+		return openModernFile("texts/" + name);
+	}
+
+	/**
 	 * @return The names of the block textures of this version for the ones of the newer version that they are replaced with, both without the
 	 * folder. The ones that are changed in any way are left out.
 	 */

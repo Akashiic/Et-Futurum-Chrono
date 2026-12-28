@@ -3222,3 +3222,9 @@ options.worldOptions.title=Ustawienia świata
 selectWorld.resource_load=Przygotowywanie zasobów…
 
 menu.savingLevel=Zapisywanie świata
+
+options.credits_and_attribution=Autorzy i atrybucja…
+credits_and_attribution.screen.title=Autorzy i atrybucja
+credits_and_attribution.button.credits=Autorzy
+credits_and_attribution.button.attribution=Atrybucja
+credits_and_attribution.button.licenses=Licencje

@@ -3218,3 +3218,9 @@ options.worldOptions.title=Maailman asetukset
 selectWorld.resource_load=Valmistellaan resursseja...
 
 menu.savingLevel=Tallennetaan maailmaa
+
+options.credits_and_attribution=Tekijät ja attribuutio...
+credits_and_attribution.screen.title=Tekijät ja attribuutio
+credits_and_attribution.button.credits=Tekijät
+credits_and_attribution.button.attribution=Attribuutio
+credits_and_attribution.button.licenses=Lisenssit

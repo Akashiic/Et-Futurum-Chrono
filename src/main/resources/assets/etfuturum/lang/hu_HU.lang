@@ -3218,3 +3218,9 @@ options.worldOptions.title=Világ beállításai
 selectWorld.resource_load=Erőforrások előkészítése…
 
 menu.savingLevel=Világ mentése
+
+options.credits_and_attribution=Közreműködők és licencek...
+credits_and_attribution.screen.title=Közreműködők és felhasznált technológiák
+credits_and_attribution.button.credits=Közreműködők
+credits_and_attribution.button.attribution=Felhasznált technológiák
+credits_and_attribution.button.licenses=Licencek
