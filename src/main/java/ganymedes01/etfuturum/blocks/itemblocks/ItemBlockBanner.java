@@ -35,7 +35,7 @@ public class ItemBlockBanner extends ItemBlock {
 	@Override
 	public boolean onItemUse(ItemStack stack, EntityPlayer player, World world, int x, int y, int z, int side, float hitX, float hitY, float hitZ) {
 		final Block block = world.getBlock(x, y, z);
-		if (block == Blocks.cauldron) {
+		if (block == Blocks.cauldron && !ConfigFunctions.enableModernCauldrons) {
 			final int meta = world.getBlockMetadata(x, y, z);
 			if (meta > 0) {
 				stack.setTagCompound(null);

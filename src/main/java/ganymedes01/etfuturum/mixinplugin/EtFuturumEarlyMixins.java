@@ -247,6 +247,11 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			}
 		}
 
+		if (ConfigFunctions.enableModernCauldrons) {
+			mixins.add("cauldrons.MixinBlockCauldron");
+			mixins.add("cauldrons.MixinWorldServer");
+		}
+
 		if (ConfigFunctions.enableModernJukebox) {
 			mixins.add("jukebox.MixinBlockJukebox");
 			mixins.add("jukebox.MixinContainerChest");

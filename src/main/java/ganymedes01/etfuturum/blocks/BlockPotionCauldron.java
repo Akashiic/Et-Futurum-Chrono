@@ -161,6 +161,16 @@ public class BlockPotionCauldron extends BlockCauldronTileEntity {
 	}
 
 	@Override
+	public boolean hasComparatorInputOverride() {
+		return true;
+	}
+
+	@Override
+	public int getComparatorInputOverride(World world, int x, int y, int z, int side) {
+		return world.getBlockMetadata(x, y, z) + 1;
+	}
+
+	@Override
 	public int getRenderType() {
 		return RenderIDs.COLORED_CAULDRON;
 	}

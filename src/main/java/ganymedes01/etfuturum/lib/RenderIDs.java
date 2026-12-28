@@ -15,6 +15,7 @@ public class RenderIDs {
 	public static final int TRAPDOOR = RenderingRegistry.getNextAvailableRenderId();
 	public static final int GLAZED_TERRACOTTA = RenderingRegistry.getNextAvailableRenderId();
 	public static final int LAVA_CAULDRON = RenderingRegistry.getNextAvailableRenderId();
+	public static final int POWDER_SNOW_CAULDRON = RenderingRegistry.getNextAvailableRenderId();
 	public static final int COLORED_CAULDRON = RenderingRegistry.getNextAvailableRenderId();
 	public static final int LIGHTNING_ROD = RenderingRegistry.getNextAvailableRenderId();
 	public static final int STONECUTTER = RenderingRegistry.getNextAvailableRenderId();

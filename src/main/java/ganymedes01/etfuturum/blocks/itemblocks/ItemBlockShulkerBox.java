@@ -53,7 +53,7 @@ public class ItemBlockShulkerBox extends ItemBlock {
 	public boolean onItemUse(ItemStack p_77648_1_, EntityPlayer p_77648_2_, World p_77648_3_, int p_77648_4_, int p_77648_5_, int p_77648_6_, int p_77648_7_, float p_77648_8_, float p_77648_9_, float p_77648_10_) {
 		Block block = p_77648_3_.getBlock(p_77648_4_, p_77648_5_, p_77648_6_);
 		int meta = p_77648_3_.getBlockMetadata(p_77648_4_, p_77648_5_, p_77648_6_);
-		if (block == Blocks.cauldron && meta > 0 && p_77648_1_.hasTagCompound() && p_77648_1_.getTagCompound().hasKey("Color")) {
+		if (block == Blocks.cauldron && !ConfigFunctions.enableModernCauldrons && meta > 0 && p_77648_1_.hasTagCompound() && p_77648_1_.getTagCompound().hasKey("Color")) {
 			p_77648_1_.getTagCompound().removeTag("Color");
 			if (p_77648_1_.getTagCompound().hasNoTags()) {
 				p_77648_1_.setTagCompound(null);

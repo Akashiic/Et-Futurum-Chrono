@@ -167,6 +167,7 @@ import ganymedes01.etfuturum.blocks.BlockPoplarLeaves;
 import ganymedes01.etfuturum.blocks.BlockPotentSulfur;
 import ganymedes01.etfuturum.blocks.BlockPotionCauldron;
 import ganymedes01.etfuturum.blocks.BlockPowderSnow;
+import ganymedes01.etfuturum.blocks.BlockPowderSnowCauldron;
 import ganymedes01.etfuturum.blocks.BlockPurpur;
 import ganymedes01.etfuturum.blocks.BlockPurpurPillar;
 import ganymedes01.etfuturum.blocks.BlockPurpurSlab;
@@ -756,6 +757,7 @@ public enum ModBlocks {
 	DAYLIGHT_DETECTOR(ConfigBlocksItems.enableInvertedDaylightSensor && ConfigBlocksItems.enableOldBaseDaylightSensor, new BlockNewDaylightSensor()),
 	FROSTED_ICE(ConfigEnchantsPotions.enableFrostWalker, new BlockFrostedIce(), null),
 	LAVA_CAULDRON(ConfigBlocksItems.enableLavaCauldrons, new BlockLavaCauldron(), null),
+	POWDER_SNOW_CAULDRON(ConfigBlocksItems.enablePowderSnow && ConfigFunctions.enableModernCauldrons, new BlockPowderSnowCauldron(), null),
 	POTION_CAULDRON(ConfigBlocksItems.enablePotionCauldron, new BlockPotionCauldron(), null),
 	BUBBLE_COLUMN(ConfigBlocksItems.enableBubbleColumns, new BlockBubbleColumn(new Block[]{Blocks.soul_sand}, new Block[]{MAGMA.get()}), null),
 
