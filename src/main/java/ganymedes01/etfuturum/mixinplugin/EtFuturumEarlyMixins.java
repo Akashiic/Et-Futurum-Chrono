@@ -437,6 +437,10 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("undeadarms.MixinEntityMob");
 		}
 
+		if (ConfigEntities.enableModernSpawnGroups) {
+			mixins.add("modernspawns.MixinSpawnerAnimals");
+		}
+
 		if (ConfigEntities.enableModernIdling) {
 			mixins.add("idling.MixinEntityAIWander");
 			mixins.add("idling.MixinEntityAIWatchClosest");

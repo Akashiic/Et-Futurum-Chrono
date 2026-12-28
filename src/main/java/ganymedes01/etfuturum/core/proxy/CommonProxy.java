@@ -58,6 +58,7 @@ import ganymedes01.etfuturum.core.handlers.RespawnEventHandler;
 import ganymedes01.etfuturum.core.handlers.SculkEventHandler;
 import ganymedes01.etfuturum.core.handlers.ModernToolUse;
 import ganymedes01.etfuturum.core.handlers.ServerEventHandler;
+import ganymedes01.etfuturum.core.handlers.SpawnGroupHandler;
 import ganymedes01.etfuturum.core.handlers.ShieldEventHandler;
 import ganymedes01.etfuturum.core.handlers.SweepAttackHandler;
 import ganymedes01.etfuturum.core.handlers.TotemEventHandler;
@@ -948,6 +949,7 @@ public class CommonProxy implements IGuiHandler {
 		OldBiomeSpawnLists.init();
 		NetherSpawnLists.register();
 		MinecraftForge.EVENT_BUS.register(NetherSpawnHandler.INSTANCE);
+		SpawnGroupHandler.register();
 	}
 
 	/**
