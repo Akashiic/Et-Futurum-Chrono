@@ -116,8 +116,6 @@ import ganymedes01.etfuturum.network.StopSoundHandler;
 import ganymedes01.etfuturum.network.StopSoundMessage;
 import ganymedes01.etfuturum.network.AnimalVariantHandler;
 import ganymedes01.etfuturum.network.AnimalVariantMessage;
-import ganymedes01.etfuturum.network.ArmourStandInteractHandler;
-import ganymedes01.etfuturum.network.ArmourStandInteractMessage;
 import ganymedes01.etfuturum.network.AttackYawHandler;
 import ganymedes01.etfuturum.network.AttackYawMessage;
 import ganymedes01.etfuturum.network.BlackHeartParticlesHandler;
@@ -448,7 +446,6 @@ public class EtFuturum {
 
 		NetworkRegistry.INSTANCE.registerGuiHandler(instance, proxy);
 		networkWrapper = NetworkRegistry.INSTANCE.newSimpleChannel(MOD_ID);
-		networkWrapper.registerMessage(ArmourStandInteractHandler.class, ArmourStandInteractMessage.class, 0, Side.SERVER);
 		networkWrapper.registerMessage(BlackHeartParticlesHandler.class, BlackHeartParticlesMessage.class, 1, Side.CLIENT);
 		networkWrapper.registerMessage(WoodSignOpenHandler.class, WoodSignOpenMessage.class, 3, Side.CLIENT);
 		networkWrapper.registerMessage(BoatMoveHandler.class, BoatMoveMessage.class, 4, Side.SERVER);
