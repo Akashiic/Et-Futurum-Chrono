@@ -8,7 +8,6 @@ import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.enchantment.EnumEnchantmentType;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.ChunkCoordinates;
 import net.minecraft.util.MathHelper;
@@ -46,7 +45,7 @@ public class FrostWalker extends Enchantment {
 
 	@Override
 	public boolean canApplyAtEnchantingTable(ItemStack stack) {
-		return stack != null && stack.getItem() == Items.book;
+		return false;
 	}
 
 	@Override
@@ -72,5 +71,13 @@ public class FrostWalker extends Enchantment {
 			return;
 		}
 		BlockFrostedIce.freezeWater(entity, Math.min(MAX_RADIUS, 2 + level));
+	}
+
+	/**
+	 * Books from the enchanting table never have it, only those that are found or bought.
+	 */
+	@Override
+	public boolean isAllowedOnBooks() {
+		return false;
 	}
 }

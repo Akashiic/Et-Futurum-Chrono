@@ -3,7 +3,6 @@ package ganymedes01.etfuturum.enchantment;
 import ganymedes01.etfuturum.configuration.configs.ConfigEnchantsPotions;
 import net.minecraft.enchantment.Enchantment;
 import net.minecraft.enchantment.EnumEnchantmentType;
-import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
 
 public class SwiftSneak extends Enchantment {
@@ -31,6 +30,14 @@ public class SwiftSneak extends Enchantment {
 
 	@Override
 	public boolean canApplyAtEnchantingTable(ItemStack stack) {
-		return stack != null && stack.getItem() == Items.book;
+		return false;
+	}
+
+	/**
+	 * Books from the enchanting table never have it, only those that are found or bought.
+	 */
+	@Override
+	public boolean isAllowedOnBooks() {
+		return false;
 	}
 }

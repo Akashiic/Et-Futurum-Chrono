@@ -44,6 +44,10 @@ public class Curse extends Enchantment {
 		return has(ModEnchantments.vanishingCurse, stack);
 	}
 
+	public static boolean isCurse(Enchantment enchantment) {
+		return enchantment instanceof Curse;
+	}
+
 	private static boolean has(Enchantment curse, ItemStack stack) {
 		return curse != null && stack != null && EnchantmentHelper.getEnchantmentLevel(curse.effectId, stack) > 0;
 	}
