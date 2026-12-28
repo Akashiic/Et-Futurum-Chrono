@@ -246,7 +246,7 @@ public class BlockBamboo extends BaseBlock implements IPlantable, IGrowable {
 
 	@Override
 	public int getFireSpreadSpeed(IBlockAccess world, int x, int y, int z, ForgeDirection face) {
-		return 30;
+		return 60;
 	}
 
 	@Override

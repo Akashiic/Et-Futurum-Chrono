@@ -15,6 +15,7 @@ public class BlockStoneSlab1 extends BaseSlab {
 		setHardness(2F);
 		setResistance(6F);
 		setBlockName(Utils.getUnlocalisedName("stone_slab"));
+		setHardnessValues(1.5F, 2);
 	}
 
 	@Override

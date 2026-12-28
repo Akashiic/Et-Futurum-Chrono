@@ -338,11 +338,11 @@ public class BlockBeeHive extends BlockContainer {
 
 	@Override
 	public int getFlammability(IBlockAccess aWorld, int aX, int aY, int aZ, ForgeDirection aSide) {
-		return isNest ? 30 : 5;
+		return 20;
 	}
 
 	@Override
 	public int getFireSpreadSpeed(IBlockAccess aWorld, int aX, int aY, int aZ, ForgeDirection aSide) {
-		return 20;
+		return isNest ? 30 : 5;
 	}
 }

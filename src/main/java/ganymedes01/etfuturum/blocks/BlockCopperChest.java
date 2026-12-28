@@ -8,6 +8,7 @@ import ganymedes01.etfuturum.client.sound.ModSounds;
 import ganymedes01.etfuturum.core.utils.HorizontalFacing;
 import ganymedes01.etfuturum.core.utils.Utils;
 import ganymedes01.etfuturum.tileentities.TileEntityCopperChest;
+import net.minecraft.block.material.Material;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockChest;
 import net.minecraft.client.renderer.texture.IIconRegister;
@@ -44,6 +45,7 @@ public class BlockCopperChest extends BlockChest implements IDegradableStages {
 	public BlockCopperChest(int stage) {
 		super(CHEST_TYPE);
 		this.stage = stage;
+		blockMaterial = Material.iron; // Needs a pickaxe, unlike the wooden chest
 		String name = IDegradableStages.getName(stage, "copper_chest");
 		setBlockName(Utils.getUnlocalisedName(name));
 		setBlockTextureName(stage % WAXED_OFFSET == 0 ? "copper_block" : IDegradableStages.getTextureName(stage, "copper"));

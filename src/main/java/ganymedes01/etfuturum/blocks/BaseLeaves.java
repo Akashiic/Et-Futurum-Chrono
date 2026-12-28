@@ -75,12 +75,12 @@ public abstract class BaseLeaves extends BlockLeaves implements ISubBlocksBlock 
 
 	@Override
 	public int getFlammability(IBlockAccess world, int x, int y, int z, ForgeDirection face) {
-		return 30;
+		return 60;
 	}
 
 	@Override
 	public int getFireSpreadSpeed(IBlockAccess world, int x, int y, int z, ForgeDirection face) {
-		return 60;
+		return 30;
 	}
 
 	@Override
