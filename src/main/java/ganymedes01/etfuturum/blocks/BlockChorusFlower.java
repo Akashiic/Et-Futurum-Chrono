@@ -5,6 +5,7 @@ import cpw.mods.fml.relauncher.SideOnly;
 import ganymedes01.etfuturum.EtFuturum;
 import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.core.utils.Utils;
+import ganymedes01.etfuturum.entities.ProjectileHits;
 import ganymedes01.etfuturum.lib.Reference;
 import ganymedes01.etfuturum.lib.RenderIDs;
 import net.minecraft.block.Block;
@@ -14,13 +15,14 @@ import net.minecraft.entity.Entity;
 import net.minecraft.entity.boss.EntityDragon;
 import net.minecraft.entity.projectile.EntityArrow;
 import net.minecraft.util.IIcon;
+import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
 
 import java.util.Random;
 
-public class BlockChorusFlower extends Block {
+public class BlockChorusFlower extends Block implements IProjectileTarget {
 
 	/** The metadata, which is the age, of a flower that no longer grows. */
 	private static final int DEAD = 5;
@@ -40,8 +42,15 @@ public class BlockChorusFlower extends Block {
 
 	@Override
 	public void onEntityCollidedWithBlock(World w, int x, int y, int z, Entity ent) {
-		if (ent instanceof EntityArrow) {
+		if (ent instanceof EntityArrow && !ProjectileHits.isHandled(ent)) {
 			w.func_147480_a(x, y, z, true); // breakBlock
+		}
+	}
+
+	@Override
+	public void onProjectileHit(World world, int x, int y, int z, Entity projectile, MovingObjectPosition hit) {
+		if (ProjectileHits.canBreakBlocks(projectile)) {
+			world.func_147480_a/*destroyBlock*/(x, y, z, true);
 		}
 	}
 

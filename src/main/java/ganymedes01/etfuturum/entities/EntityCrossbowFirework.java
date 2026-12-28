@@ -11,6 +11,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.EntityDamageSourceIndirect;
+import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
 
@@ -67,6 +68,7 @@ public class EntityCrossbowFirework extends EntityFireworkRocket {
 		double x = motionX;
 		double y = motionY;
 		double z = motionZ;
+		MovingObjectPosition hit = worldObj.isRemote ? null : findBlock();
 		// Takes back what the vanilla rocket adds in each tick.
 		motionX /= 1.15D;
 		motionY -= 0.04D;
@@ -75,15 +77,23 @@ public class EntityCrossbowFirework extends EntityFireworkRocket {
 		if (worldObj.isRemote) {
 			return;
 		}
+		if (hit != null && !isDead) {
+			ProjectileHits.hitBlock(this, hit);
+		}
 		if (isDead && !wasDead) {
 			dealDamage();
-		} else if (isCollided && getExplosions() > 0) {
+		} else if (hit != null && getExplosions() > 0) {
 			explode();
-		} else if (!isCollided) {
+		} else {
 			motionX = x;
 			motionY = y;
 			motionZ = z;
 		}
+	}
+
+	private MovingObjectPosition findBlock() {
+		Vec3 start = Vec3.createVectorHelper(posX, posY, posZ);
+		return ProjectileHits.findBlock(this, worldObj, start, start.addVector(motionX, motionY, motionZ));
 	}
 
 	private void explode() {

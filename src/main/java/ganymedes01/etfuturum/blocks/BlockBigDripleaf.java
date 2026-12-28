@@ -10,6 +10,7 @@ import ganymedes01.etfuturum.client.sound.ModSounds;
 import ganymedes01.etfuturum.compat.CompatMisc;
 import ganymedes01.etfuturum.core.utils.HorizontalFacing;
 import ganymedes01.etfuturum.core.utils.Utils;
+import ganymedes01.etfuturum.entities.ProjectileHits;
 import ganymedes01.etfuturum.lib.Reference;
 import ganymedes01.etfuturum.lib.RenderIDs;
 import ganymedes01.etfuturum.vibration.VibrationEvent;
@@ -21,12 +22,12 @@ import net.minecraft.block.material.Material;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
-import net.minecraft.entity.IProjectile;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.IIcon;
 import net.minecraft.util.MathHelper;
+import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 
@@ -35,7 +36,7 @@ import java.util.Random;
 /**
  * The leaf tilts and lets entities fall if they stand on it for too long. The metadata is the direction plus the tilt * 4.
  */
-public class BlockBigDripleaf extends Block implements IQuadModelBlock, IGrowable {
+public class BlockBigDripleaf extends Block implements IQuadModelBlock, IGrowable, IProjectileTarget {
 
 	private static final int TILT_NONE = 0;
 	private static final int TILT_UNSTABLE = 1;
@@ -177,11 +178,16 @@ public class BlockBigDripleaf extends Block implements IQuadModelBlock, IGrowabl
 	}
 
 	@Override
+	public void onProjectileHit(World world, int x, int y, int z, Entity projectile, MovingObjectPosition hit) {
+		setTilt(world, x, y, z, TILT_FULL);
+	}
+
+	@Override
 	public void onEntityCollidedWithBlock(World world, int x, int y, int z, Entity entity) {
 		if (world.isRemote) {
 			return;
 		}
-		if (entity instanceof IProjectile) {
+		if (ProjectileHits.isUnhandledProjectile(entity)) {
 			setTilt(world, x, y, z, TILT_FULL);
 		} else if (getTilt(world.getBlockMetadata(x, y, z)) == TILT_NONE && entity.onGround && entity.boundingBox.minY > y + MIN_ENTITY_HEIGHT && !world.isBlockIndirectlyGettingPowered(x, y, z)) {
 			setTilt(world, x, y, z, TILT_UNSTABLE);

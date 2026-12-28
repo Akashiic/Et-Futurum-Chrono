@@ -8,6 +8,7 @@ import ganymedes01.etfuturum.compat.CompatWater;
 import ganymedes01.etfuturum.blocks.BlockCampfire;
 import ganymedes01.etfuturum.blocks.BlockCandleBase;
 import ganymedes01.etfuturum.blocks.BlockRespawnAnchor;
+import ganymedes01.etfuturum.blocks.BlockSeagrass;
 import ganymedes01.etfuturum.blocks.IDegradable;
 import ganymedes01.etfuturum.blocks.itemblocks.ItemBlockMobHead;
 import ganymedes01.etfuturum.configuration.configs.ConfigBlocksItems;
@@ -92,6 +93,9 @@ public class ModernDispenserUses {
 		new GolemHead().register(Item.getItemFromBlock(Blocks.pumpkin));
 		new Skull().register(Items.skull);
 		new Lighter().register(Items.flint_and_steel);
+		if (ModBlocks.SEAGRASS.isEnabled()) {
+			new WaterBoneMeal().register(Items.dye);
+		}
 		if (ModItems.WOODEN_ARMORSTAND.isEnabled()) {
 			new ArmorStand().register(ModItems.WOODEN_ARMORSTAND.get());
 		}
@@ -248,6 +252,22 @@ public class ModernDispenserUses {
 			world.setBlock(x, y, z, ModBlocks.MUD.get());
 			world.playSoundEffect(x + 0.5D, y + 0.5D, z + 0.5D, Reference.MCAssetVer + ":item.bottle.empty", 1, 1);
 			return replaceOne(source, stack, new ItemStack(Items.glass_bottle));
+		}
+	}
+
+	private static class WaterBoneMeal extends DispenserUse {
+
+		private static final int BONE_MEAL = 15;
+		private static final int GROWTH_PARTICLES = 2005;
+
+		@Override
+		protected ItemStack use(World world, int x, int y, int z, IBlockSource source, ItemStack stack) {
+			if (stack.getItemDamage() != BONE_MEAL || !CompatWater.isFullWater(world, x, y, z)) {
+				return null;
+			}
+			BlockSeagrass.growOnGround(world, world.rand, x, y, z);
+			world.playAuxSFX(GROWTH_PARTICLES, x, y, z, 0);
+			return takeOne(stack);
 		}
 	}
 

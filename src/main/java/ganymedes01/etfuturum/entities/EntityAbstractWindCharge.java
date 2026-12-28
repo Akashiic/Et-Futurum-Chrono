@@ -142,7 +142,7 @@ public abstract class EntityAbstractWindCharge extends Entity implements IProjec
 		}
 		Vec3 start = Vec3.createVectorHelper(posX, posY, posZ);
 		Vec3 end = start.addVector(motionX, motionY, motionZ);
-		MovingObjectPosition hit = worldObj.func_147447_a/*rayTraceBlocks*/(start, end, false, true, false);
+		MovingObjectPosition hit = ProjectileHits.findBlock(this, worldObj, start, end);
 		if (!worldObj.isRemote) {
 			updateLeftOwner();
 			List<Entity> targets = Utils.getEntitiesInPath(this, MathHelper.clamp_float((ticksExisted - 2) / 20F, 0, 0.3F), this::canHit);
@@ -162,6 +162,7 @@ public abstract class EntityAbstractWindCharge extends Entity implements IProjec
 		//Blocks react to it like to other projectiles
 		func_145775_I/*doBlockCollisions*/();
 		if (hit != null && !isDead) {
+			ProjectileHits.hitBlock(this, hit);
 			ForgeDirection side = ForgeDirection.getOrientation(hit.sideHit);
 			burst(posX + side.offsetX * BLOCK_DISTANCE, posY + side.offsetY * BLOCK_DISTANCE, posZ + side.offsetZ * BLOCK_DISTANCE);
 			setDead();

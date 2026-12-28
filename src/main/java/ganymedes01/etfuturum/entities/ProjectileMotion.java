@@ -87,16 +87,19 @@ public final class ProjectileMotion {
 		Vec3 firstStart = Vec3.createVectorHelper(start.xCoord, start.yCoord, start.zCoord);
 		Vec3 firstEnd = Vec3.createVectorHelper(end.xCoord, end.yCoord, end.zCoord);
 		MovingObjectPosition hit = original.call(world, start, end);
-		if (hit == null || !isModern(projectile) || world.getBlock(hit.blockX, hit.blockY, hit.blockZ) instanceof BlockPortal) {
+		if (!isModern(projectile) || hit != null && world.getBlock(hit.blockX, hit.blockY, hit.blockZ) instanceof BlockPortal) {
 			return hit;
 		}
-		return world.func_147447_a/*rayTraceBlocks*/(firstStart, firstEnd, false, true, false);
+		return hit == null ? ProjectileHits.findStart(projectile, world, firstStart, firstEnd) : ProjectileHits.findBlock(projectile, world, firstStart, firstEnd);
 	}
 
 	/**
 	 * It hits where it touches something, and not where it was before. Pearls and eggs need the free place that is before it.
 	 */
 	public static void hit(Entity projectile, MovingObjectPosition hit, Runnable impact) {
+		if (hit.entityHit == null) {
+			ProjectileHits.hitBlock(projectile, hit);
+		}
 		if (!isModern(projectile) || projectile instanceof EntityEnderPearl || projectile instanceof EntityEgg || projectile instanceof EntityLlamaSpit) {
 			impact.run();
 			return;

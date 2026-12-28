@@ -382,6 +382,11 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("entityphysics.MixinBlockSoulSand");
 		}
 
+		if (ConfigFunctions.enableModernDispensers) {
+			mixins.add("dispensers.MixinBehaviorProjectileDispense");
+			mixins.add("dispensers.MixinFireChargeDispense");
+		}
+
 		if (ConfigFunctions.enableBookGenerations) {
 			mixins.add("bookcopies.MixinRecipeBookCloning");
 		}
