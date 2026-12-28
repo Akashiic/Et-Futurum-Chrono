@@ -2650,6 +2650,8 @@ gui.etfuturum.togglable_slot=Click to disable slot
 lectern.take_book=Take Book
 hanging_sign.edit=Edit Hanging Sign Message
 message.etfuturum.spawn_set=Respawn point set
+message.etfuturum.bed_obstructed=This bed is obstructed
+message.etfuturum.bed_too_far=You may not rest now; the bed is too far away
 death.attack.etfuturum.freeze=%1$s froze to death
 death.attack.etfuturum.freeze.player=%1$s was frozen to death by %2$s
 

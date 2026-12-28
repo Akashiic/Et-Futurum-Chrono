@@ -336,6 +336,10 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("bookcopies.MixinRecipeBookCloning");
 		}
 
+		if (ConfigFunctions.enableModernSleeping) {
+			mixins.add("sleeping.MixinEntityPlayer");
+		}
+
 		if (ConfigFunctions.modernExperienceLevels) {
 			mixins.add("experience.MixinEntityPlayer");
 		}

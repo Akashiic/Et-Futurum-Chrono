@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.core.proxy;
 
+import ganymedes01.etfuturum.client.hud.ActionBarMessages;
 import ganymedes01.etfuturum.client.ModernBlockTexturesResourcePack;
 import ganymedes01.etfuturum.client.PlayerPushing;
 import ganymedes01.etfuturum.api.OffhandAPI;
@@ -394,6 +395,9 @@ public class ClientProxy extends CommonProxy {
 		}
 		if (ConfigFunctions.enablePlayerPushing) {
 			FMLCommonHandler.instance().bus().register(PlayerPushing.INSTANCE);
+		}
+		if (ConfigFunctions.enableModernHud) {
+			MinecraftForge.EVENT_BUS.register(new ActionBarMessages());
 		}
 		MinecraftForge.EVENT_BUS.register(new GlowLichenHighlightEvent());
 		MinecraftForge.EVENT_BUS.register(DimensionFog.INSTANCE);

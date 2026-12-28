@@ -318,7 +318,7 @@ public class CommonProxy implements IGuiHandler {
 			MinecraftForge.EVENT_BUS.register(GoldenDandelionHandler.INSTANCE);
 		}
 
-		if (ModBlocks.RESPAWN_ANCHOR.isEnabled()) {
+		if (ModBlocks.RESPAWN_ANCHOR.isEnabled() || ModBlocks.STRAW_BED.isEnabled()) {
 			FMLCommonHandler.instance().bus().register(RespawnEventHandler.INSTANCE);
 			MinecraftForge.EVENT_BUS.register(RespawnEventHandler.INSTANCE);
 		}
