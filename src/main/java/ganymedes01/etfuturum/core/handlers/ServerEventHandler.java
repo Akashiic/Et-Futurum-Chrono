@@ -119,6 +119,7 @@ import net.minecraft.block.BlockEndPortalFrame;
 import net.minecraft.block.BlockFarmland;
 import net.minecraft.block.BlockLilyPad;
 import net.minecraft.block.BlockSoulSand;
+import net.minecraft.block.BlockFenceGate;
 import net.minecraft.block.BlockTrapDoor;
 import net.minecraft.block.IGrowable;
 import net.minecraft.block.material.Material;
@@ -921,11 +922,13 @@ public class ServerEventHandler {
 		}
 	}
 
+	/** The metadata of open fence gates and trapdoors */
+	private static final int OPEN = 4;
 	private final ThreadLocal<Integer> sideHit = new ThreadLocal<>();
 
 	@SubscribeEvent
 	public void onPlaceBlock(BlockEvent.PlaceEvent event) {
-		if (ConfigFunctions.enableFloatingTrapDoors && event.placedBlock instanceof BlockTrapDoor && (sideHit.get() == 0 || sideHit.get() == 1)) {
+		if (ConfigFunctions.enableFloatingTrapDoors && event.placedBlock instanceof BlockTrapDoor && sideHit.get() != null && sideHit.get() <= 1) {
 			int l = (MathHelper.floor_double(event.player.rotationYaw * 4.0F / 360.0F + 0.5D) + 1) & 3;
 			if (l == 0) {
 				l = 2;
@@ -940,6 +943,10 @@ public class ServerEventHandler {
 				l += 8;
 			}
 			event.world.setBlockMetadataWithNotify(event.x, event.y, event.z, l, 2);
+		}
+		if (ConfigFunctions.enableModernBlockPlacement && (event.placedBlock instanceof BlockTrapDoor || event.placedBlock instanceof BlockFenceGate)
+				&& event.world.isBlockIndirectlyGettingPowered(event.x, event.y, event.z)) {
+			event.world.setBlockMetadataWithNotify(event.x, event.y, event.z, event.world.getBlockMetadata(event.x, event.y, event.z) | OPEN, 2);
 		}
 	}
 
@@ -972,7 +979,7 @@ public class ServerEventHandler {
 	@SubscribeEvent
 	public void onSneakingClickOnCopperChest(PlayerInteractEvent event) {
 		EntityPlayer player = event.entityPlayer;
-		if (event.action == Action.RIGHT_CLICK_BLOCK && player.isSneaking() && !SpectatorMode.isSpectator(player) && player.canPlayerEdit(event.x, event.y, event.z, event.face, player.getHeldItem())
+		if (!ConfigFunctions.enableModernToolUse && event.action == Action.RIGHT_CLICK_BLOCK && player.isSneaking() && !SpectatorMode.isSpectator(player) && player.canPlayerEdit(event.x, event.y, event.z, event.face, player.getHeldItem())
 				&& event.world.getBlock(event.x, event.y, event.z) instanceof BlockCopperChest chest && chest.tryWaxOnWaxOff(event.world, event.x, event.y, event.z, player)
 				&& !event.world.isRemote) { //The server isn't told about the click if it is canceled for the client
 			event.setCanceled(true);
@@ -1353,7 +1360,7 @@ public class ServerEventHandler {
 									//TODO dirty solution, make this a list, maybe a HogUtils tag `#etfuturum:no_till_shovels`?
 									&& heldStack.getItem() != ExternalContent.Items.BOTANIA_MANASTEEL_SHOVEL.get()
 									&& heldStack.getItem() != ExternalContent.Items.THAUMCRAFT_EARTHMOVER_SHOVEL.get()) {
-								if (ConfigBlocksItems.enableGrassPath && toolClasses.contains("shovel") && !world.getBlock(x, y + 1, z).getMaterial().isSolid() && (oldBlock == Blocks.grass || oldBlock == Blocks.dirt || oldBlock == Blocks.mycelium)) {
+								if (ConfigBlocksItems.enableGrassPath && toolClasses.contains("shovel") && canFlatten(world, x, y, z, side, oldBlock)) {
 									player.swingItem();
 									if (!world.isRemote) {
 										world.setBlock(x, y, z, ModBlocks.GRASS_PATH.get());
@@ -1377,6 +1384,15 @@ public class ServerEventHandler {
 				}
 			}
 		}
+	}
+
+	private static boolean canFlatten(World world, int x, int y, int z, int side, Block block) {
+		boolean soil = block == Blocks.grass || block == Blocks.dirt || block == Blocks.mycelium;
+		Material above = world.getBlock(x, y + 1, z).getMaterial();
+		if (!ConfigFunctions.enableModernToolUse) {
+			return soil && !above.isSolid();
+		}
+		return side != 0 && above == Material.air && (soil || block == ModBlocks.COARSE_DIRT.get() || block == ModBlocks.ROOTED_DIRT.get());
 	}
 
 	private boolean doMudConversion(World world, int x, int y, int z, EntityPlayer player, Block oldBlock, int meta, ItemStack heldStack) {

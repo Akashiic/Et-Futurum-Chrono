@@ -234,6 +234,46 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("bounce.MixinEntity");
 		}
 
+		if (ConfigFunctions.enableModernToolUse) {
+			mixins.add("tooluse.MixinBlockDragonEgg");
+			mixins.add("tooluse.MixinBlockRedstoneOre");
+		}
+
+		if (ConfigFunctions.enableModernRedstone) {
+			mixins.add("redstone.MixinBlockCake");
+		}
+
+		if (ConfigFunctions.enableModernBlockPlacement) {
+			mixins.add("placement.MixinBlock");
+			mixins.add("placement.MixinBlockBasePressurePlate");
+			mixins.add("placement.MixinBlockDeadBush");
+			mixins.add("placement.MixinBlockDynamicLiquid");
+			mixins.add("placement.MixinBlockFence");
+			mixins.add("placement.MixinBlockFenceGate");
+			mixins.add("placement.MixinBlockFlowerPot");
+			mixins.add("placement.MixinBlockPane");
+			mixins.add("placement.MixinBlockPumpkin");
+			mixins.add("placement.MixinBlockRailBase");
+			mixins.add("placement.MixinBlockRedstoneDiode");
+			mixins.add("placement.MixinBlockRedstoneWire");
+			mixins.add("placement.MixinBlockSnow");
+			mixins.add("placement.MixinBlockVine");
+			mixins.add("placement.MixinBlockWall");
+			mixins.add("placement.MixinBlocksOnWalls");
+			mixins.add("placement.MixinBlocksFacingPlayers");
+			mixins.add("placement.MixinBlockTripWire");
+			mixins.add("placement.MixinBlockTripWireHook");
+			mixins.add("placement.MixinItemBed");
+			mixins.add("placement.MixinItemBlock");
+			mixins.add("placement.MixinItemDoor");
+			mixins.add("placement.MixinItemSign");
+			mixins.add("placement.MixinItemSkull");
+			if (side == MixinEnvironment.Side.CLIENT) {
+				mixins.add("placement.client.MixinBlockTripWire");
+				mixins.add("placement.client.MixinRenderBlocks");
+			}
+		}
+
 		if (ConfigFunctions.enableModernBlockShapes) {
 			mixins.add("blockshapes.MixinBlock");
 			mixins.add("blockshapes.MixinBlocksWithCollision");
@@ -579,6 +619,7 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 
 		if (ConfigMixins.betterPistons) {
 			mixins.add("backinslime.MixinBlockPistonBase");
+			mixins.add("backinslime.MixinTileEntityPiston");
 		}
 
 		if (ConfigMixins.soulFire) {

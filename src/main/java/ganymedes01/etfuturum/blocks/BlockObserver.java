@@ -6,6 +6,7 @@ import ganymedes01.etfuturum.EtFuturum;
 import ganymedes01.etfuturum.core.utils.Utils;
 import ganymedes01.etfuturum.ducks.IObserverWorldExtension;
 import ganymedes01.etfuturum.lib.RenderIDs;
+import ganymedes01.etfuturum.shapes.WallAttachment;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockPistonBase;
 import net.minecraft.block.material.Material;
@@ -72,7 +73,7 @@ public class BlockObserver extends Block implements IBlockObserver {
 
 	@Override
 	public void onBlockPlacedBy(World worldIn, int x, int y, int z, EntityLivingBase placer, ItemStack itemIn) {
-		int l = BlockPistonBase.determineOrientation(worldIn, x, y, z, placer);
+		int l = WallAttachment.getFacing(worldIn, x, y, z, placer);
 		worldIn.setBlockMetadataWithNotify(x, y, z, Facing.oppositeSide[l], 2);
 	}
 
