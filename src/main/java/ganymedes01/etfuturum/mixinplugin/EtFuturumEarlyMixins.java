@@ -280,6 +280,7 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("modernarmor.MixinArmorProperties");
 			if (isCraftBukkit()) {
 				mixins.add("modernarmor.MixinArmorPropertiesWithBukkit");
+				mixins.add("modernarmor.MixinEntityLivingBaseWithBukkit");
 			}
 			mixins.add("modernarmor.MixinEnchantmentHelper");
 			mixins.add("modernarmor.MixinEntityLivingBase");
@@ -1041,6 +1042,11 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 
 		if (ConfigMechanics.enableModernWeaponDamage) {
 			mixins.add("combat.MixinEnchantmentDamage");
+		}
+
+		if (ConfigMechanics.enableModernDifficultyDamage) {
+			mixins.add("difficulty.MixinEntityDamageSource");
+			mixins.add("difficulty.MixinEntityPlayer");
 		}
 
 		if (ConfigMechanics.enableModernThorns) {

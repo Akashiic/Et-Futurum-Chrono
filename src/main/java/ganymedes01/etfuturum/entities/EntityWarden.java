@@ -4,6 +4,8 @@ import cpw.mods.fml.common.network.NetworkRegistry;
 import ganymedes01.etfuturum.EtFuturum;
 import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.combat.ExtraKnockback;
+import ganymedes01.etfuturum.combat.ModernArmor;
+import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
 import ganymedes01.etfuturum.core.utils.helpers.BlockPos;
 import ganymedes01.etfuturum.lib.Reference;
 import ganymedes01.etfuturum.network.SonicBoomMessage;
@@ -624,12 +626,16 @@ public class EntityWarden extends EntityMob implements VibrationListener {
 		Vec3 direction = start.subtract(end).normalize();
 		EtFuturum.networkWrapper.sendToAllAround(new SonicBoomMessage(start, end), new NetworkRegistry.TargetPoint(dimension, posX, posY, posZ, PARTICLE_RANGE));
 		playSound(getSound("sonic_boom"), 3, 1);
-		//Absolute damage also ignores the effect of resistance, unlike this
+		DamageSource source = new EntityDamageSource(ModernArmor.SONIC_BOOM, this).setDamageBypassesArmor().setDifficultyScaled();
 		float damage = SONIC_BOOM_DAMAGE;
-		if (target.isPotionActive(Potion.resistance)) {
-			damage *= Math.max(0, 1 - 0.2F * (target.getActivePotionEffect(Potion.resistance).getAmplifier() + 1));
+		if (!ConfigFunctions.enableModernArmor) {
+			//Only absolute damage ignores the enchantments then, but it also ignores the effect of resistance, unlike this
+			source.setDamageIsAbsolute();
+			if (target.isPotionActive(Potion.resistance)) {
+				damage *= Math.max(0, 1 - 0.2F * (target.getActivePotionEffect(Potion.resistance).getAmplifier() + 1));
+			}
 		}
-		if (target.attackEntityFrom(new EntityDamageSource("sonic_boom", this).setDamageBypassesArmor().setDamageIsAbsolute().setDifficultyScaled(), damage)) {
+		if (target.attackEntityFrom(source, damage)) {
 			double strength = 1 - target.getEntityAttribute(SharedMonsterAttributes.knockbackResistance).getAttributeValue();
 			target.addVelocity(direction.xCoord * 2.5D * strength, direction.yCoord * 0.5D * strength, direction.zCoord * 2.5D * strength);
 			target.velocityChanged = true;

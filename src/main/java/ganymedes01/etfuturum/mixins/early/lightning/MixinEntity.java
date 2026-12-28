@@ -29,4 +29,10 @@ public class MixinEntity {
 	private DamageSource etfuturum$changeDamageSource(DamageSource source) {
 		return ModernLightning.LIGHTNING_BOLT;
 	}
+
+	@Dynamic
+	@ModifyExpressionValue(method = "onStruckByLightning", at = @At(value = "FIELD", target = "Lnet/minecraft/entity/Entity;isImmuneToFire:Z"), require = 0, expect = 0)
+	private boolean etfuturum$ignoreFireImmunity(boolean immune) {
+		return false;
+	}
 }
