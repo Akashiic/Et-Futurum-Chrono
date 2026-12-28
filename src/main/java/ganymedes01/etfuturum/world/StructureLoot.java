@@ -385,7 +385,7 @@ public final class StructureLoot {
 		protected ItemStack[] generateChestContent(Random random, IInventory inventory) {
 			ItemStack[] stacks = super.generateChestContent(random, inventory);
 			for (int i = 0; i < stacks.length; i++) {
-				stacks[i] = LootEnchanter.enchant(stacks[i], MathHelper.getRandomIntegerInRange(random, minLevel, maxLevel), random);
+				LootEnchanter.enchant(stacks[i], MathHelper.getRandomIntegerInRange(random, minLevel, maxLevel), random);
 			}
 			return stacks;
 		}
