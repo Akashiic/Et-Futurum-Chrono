@@ -32,7 +32,7 @@ public enum ModernGameRule {
 	FORGIVE_DEAD_PLAYERS("forgiveDeadPlayers", "true");
 
 	public final String ruleName;
-	private final String defaultValue;
+	public final String defaultValue;
 
 	ModernGameRule(String ruleName, String defaultValue) {
 		this.ruleName = ruleName;

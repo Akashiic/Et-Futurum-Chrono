@@ -7,16 +7,23 @@ import ganymedes01.etfuturum.client.gui.advancements.GuiAdvancements;
 import ganymedes01.etfuturum.client.gui.inventory.GuiEditPlacedSign;
 import ganymedes01.etfuturum.client.gui.inventory.GuiEditWoodSign;
 import ganymedes01.etfuturum.client.gui.inventory.SignEditor;
+import ganymedes01.etfuturum.client.gui.options.GuiLanguages;
+import ganymedes01.etfuturum.client.gui.options.GuiPacks;
 import ganymedes01.etfuturum.client.gui.options.OptionsScreens;
 import ganymedes01.etfuturum.client.gui.stats.GuiStatistics;
+import ganymedes01.etfuturum.client.gui.worlds.GuiWorlds;
 import ganymedes01.etfuturum.mixins.early.moderngui.client.GuiEditSignAccessor;
 import ganymedes01.etfuturum.mixins.early.moderngui.client.GuiScreenButtonsAccessor;
+import ganymedes01.etfuturum.mixins.early.moderngui.client.GuiSelectWorldAccessor;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiControls;
 import net.minecraft.client.gui.GuiIngameMenu;
+import net.minecraft.client.gui.GuiLanguage;
 import net.minecraft.client.gui.GuiMainMenu;
 import net.minecraft.client.gui.GuiOptions;
 import net.minecraft.client.gui.GuiScreen;
+import net.minecraft.client.gui.GuiScreenResourcePacks;
+import net.minecraft.client.gui.GuiSelectWorld;
 import net.minecraft.client.gui.GuiVideoSettings;
 import net.minecraft.client.gui.ScreenChatOptions;
 import net.minecraft.client.gui.achievement.GuiAchievements;
@@ -74,6 +81,12 @@ public class ScreenReplacer {
 			event.gui = new GuiAdvancements(current, mc.thePlayer.getStatFileWriter());
 		} else if (type == GuiStats.class && mc.thePlayer != null) {
 			event.gui = new GuiStatistics(current, mc.thePlayer.getStatFileWriter());
+		} else if (type == GuiSelectWorld.class) {
+			event.gui = new GuiWorlds(((GuiSelectWorldAccessor) event.gui).getParent());
+		} else if (type == GuiLanguage.class) {
+			event.gui = new GuiLanguages(current, mc.getLanguageManager());
+		} else if (type == GuiScreenResourcePacks.class) {
+			event.gui = new GuiPacks(current, mc.getResourcePackRepository());
 		} else if (type == GuiEditSign.class) {
 			event.gui = createSignEditor(event.gui, ((GuiEditSignAccessor) event.gui).getTileSign());
 		} else if (type == GuiEditWoodSign.class) {
