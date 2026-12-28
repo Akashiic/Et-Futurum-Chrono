@@ -75,6 +75,7 @@ public class ModernBlockTexturesResourcePack implements IResourcePack {
 	private static final String SPRITES_FOLDER = "gui/sprites/";
 	/** Textures that are not in the jar, but among the other files that the game downloads. The ones in the jar are only one pixel. */
 	private static final String PANORAMA_PREFIX = "gui/title/background/panorama_";
+	private static final String RAILWAY_PACK = "org.mtr.mapping.render.VanillaTextures";
 	private static final String TEXTURE_SUFFIX = ".png";
 	private static final String ANIMATION_SUFFIX = ".png.mcmeta";
 
@@ -431,6 +432,24 @@ public class ModernBlockTexturesResourcePack implements IResourcePack {
 			IResourceManager resMan = Minecraft.getMinecraft().getResourceManager();
 			if (resMan instanceof SimpleReloadableResourceManager) {
 				((SimpleReloadableResourceManager) resMan).reloadResourcePack(resourcePack);
+			}
+		}
+	}
+
+	/**
+	 * Minecraft Transit Railway has a pack with boats made from the old planks, for when no other mod has them. It is added after this one, so
+	 * they would go over the real ones. The game reads all packs again after this, in the new order.
+	 */
+	@SuppressWarnings("unchecked")
+	public static void loadComplete() {
+		List<IResourcePack> packs = Minecraft.getMinecraft().defaultResourcePacks;
+		int index = -1;
+		for (int i = 0; i < packs.size(); i++) {
+			if (packs.get(i) instanceof ModernBlockTexturesResourcePack) {
+				index = i;
+			} else if (index >= 0 && packs.get(i).getClass().getName().equals(RAILWAY_PACK)) {
+				packs.add(index, packs.remove(i));
+				return;
 			}
 		}
 	}
