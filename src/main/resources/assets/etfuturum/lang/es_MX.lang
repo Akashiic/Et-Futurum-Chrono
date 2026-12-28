@@ -1786,7 +1786,6 @@ item.etfuturum.snort_pottery_sherd.name=Fragmento de cerámica de sniffer
 item.etfuturum.powder_snow_bucket.name=Cubeta de nieve en polvo
 container.etfuturum.grindstone=Reparar y desencantar
 container.etfuturum.crafter=Fabricador
-container.etfuturum.copper_chest=Cofre de cobre
 gui.etfuturum.togglable_slot=Haz clic para desactivar el espacio
 lectern.take_book=Retirar libro
 hanging_sign.edit=Editar mensaje del letrero colgante

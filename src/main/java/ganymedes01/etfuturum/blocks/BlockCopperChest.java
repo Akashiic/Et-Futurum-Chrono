@@ -211,7 +211,7 @@ public class BlockCopperChest extends BlockChest implements IDegradableStages {
 			return null;
 		}
 		boolean otherFirst = connection.offsetX + connection.offsetZ < 0;
-		return new InventoryLargeChest("container.etfuturum.large_copper_chest", otherFirst ? other : chest, otherFirst ? chest : other);
+		return new InventoryLargeChest("container.chestDouble", otherFirst ? other : chest, otherFirst ? chest : other);
 	}
 
 	private static boolean isBlocked(World world, int x, int y, int z) {

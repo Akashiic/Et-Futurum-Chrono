@@ -1,6 +1,7 @@
 package ganymedes01.etfuturum.mixins.early.moderngui.client;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import ganymedes01.etfuturum.client.gui.modern.WidgetTooltip;
 import ganymedes01.etfuturum.client.gui.modern.EffectsPanel;
 import ganymedes01.etfuturum.client.gui.modern.ModernGuis;
 import net.minecraft.client.gui.inventory.GuiContainer;
@@ -42,7 +43,9 @@ public abstract class MixinInventoryEffectRenderer extends GuiContainer {
 	private void drawTooltipOfEffects(int mouseX, int mouseY, float partialTicks, CallbackInfo ci) {
 		List<String> tooltip = ModernGuis.areActive() ? EffectsPanel.getTooltip(this) : null;
 		if (tooltip != null) {
+			WidgetTooltip.setPlain(true);
 			func_146283_a(tooltip, mouseX, mouseY);
+			WidgetTooltip.setPlain(false);
 		}
 	}
 }

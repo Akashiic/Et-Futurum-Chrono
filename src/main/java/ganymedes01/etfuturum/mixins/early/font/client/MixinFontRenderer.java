@@ -84,9 +84,10 @@ public abstract class MixinFontRenderer {
 		}
 	}
 
+	/** The sign of the format codes has no width, although it is in one of the newer textures. */
 	@Inject(method = "getCharWidth", at = @At("HEAD"), cancellable = true)
 	private void getModernWidth(char character, CallbackInfoReturnable<Integer> cir) {
-		if (character != ' ' && etfuturum$isModern()) {
+		if (character != ' ' && character != '\u00a7' && etfuturum$isModern()) {
 			ModernFont.Glyph glyph = ModernFont.get(character);
 			if (glyph != null) {
 				cir.setReturnValue(glyph.advance);

@@ -280,7 +280,7 @@ public class GuiModernMerchant extends GuiContainer {
 			}
 			GL11.glPushAttrib(GL11.GL_ENABLE_BIT | GL11.GL_COLOR_BUFFER_BIT);
 			GL11.glEnable(GL11.GL_BLEND);
-			draw(offer.recipe.isRecipeDisabled() ? ARROW_OUT_OF_STOCK : ARROW, xPosition + ARROW_X, yPosition + 5, 10, 9);
+			draw(offer.recipe.isRecipeDisabled() ? ARROW_OUT_OF_STOCK : ARROW, xPosition + ARROW_X, yPosition + 4, 10, 9);
 
 			RenderHelper.enableGUIStandardItemLighting();
 			GL11.glEnable(GL12.GL_RESCALE_NORMAL);

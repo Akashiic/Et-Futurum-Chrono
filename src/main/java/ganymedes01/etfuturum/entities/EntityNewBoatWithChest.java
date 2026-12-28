@@ -9,6 +9,9 @@ import net.minecraft.nbt.NBTTagList;
 import net.minecraft.world.World;
 
 public class EntityNewBoatWithChest extends EntityNewBoat implements IInventory {
+	private static final String WINDOW_NAME = "chest_boat:";
+	private static final int MAX_WINDOW_NAME = 32;
+
 	private ItemStack[] boatItems = new ItemStack[27];
 	private boolean dropContentsWhenDead = true;
 
@@ -70,9 +73,25 @@ public class EntityNewBoatWithChest extends EntityNewBoat implements IInventory 
 		return getBoatName() != null;
 	}
 
+	/**
+	 * The packet that opens the screen has no space for the names of the items, and the player is kicked if the name is too long.
+	 */
+	private String getWindowName() {
+		String item = boatInfo.getBoatItem().getUnlocalizedName();
+		String name = WINDOW_NAME + (item.equals("item.boat") ? "oak" : item.replace("item.etfuturum.", "").replace("_chest_boat", "").replace("_boat", ""));
+		return name.length() > MAX_WINDOW_NAME ? "container.etfuturum.chest_boat" : name;
+	}
+
+	/**
+	 * @return The name of the item of the boat, if the name is of the screen of one of them
+	 */
+	public static String getTranslationKey(String windowName) {
+		return windowName.startsWith(WINDOW_NAME) ? "item.etfuturum." + windowName.substring(WINDOW_NAME.length()) + "_chest_boat.name" : windowName;
+	}
+
 	@Override
 	public String getInventoryName() {
-		return hasCustomInventoryName() ? getBoatName() : "container.etfuturum.chest_boat";
+		return hasCustomInventoryName() ? getBoatName() : getWindowName();
 	}
 
 	@Override

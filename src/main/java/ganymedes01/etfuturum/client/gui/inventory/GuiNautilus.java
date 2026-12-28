@@ -1,5 +1,7 @@
 package ganymedes01.etfuturum.client.gui.inventory;
 
+import ganymedes01.etfuturum.client.gui.modern.EntityPortrait;
+import ganymedes01.etfuturum.client.gui.modern.ModernGuis;
 import ganymedes01.etfuturum.entities.EntityAbstractNautilus;
 import ganymedes01.etfuturum.inventory.ContainerNautilus;
 import net.minecraft.client.gui.inventory.GuiContainer;
@@ -9,11 +11,12 @@ import net.minecraft.util.ResourceLocation;
 import org.lwjgl.opengl.GL11;
 
 /**
- * Uses the texture of the horse screen.
+ * Uses the texture of the horse screen when the modern screens are off.
  */
 public class GuiNautilus extends GuiContainer {
 
 	private static final ResourceLocation TEXTURE = new ResourceLocation("textures/gui/container/horse.png");
+	private static final ResourceLocation MODERN_TEXTURE = new ResourceLocation("textures/gui/container/nautilus.png");
 	private static final ResourceLocation SADDLE_TEXTURE = new ResourceLocation("textures/gui/nautilus_saddle_slot.png");
 	private static final ResourceLocation ARMOR_TEXTURE = new ResourceLocation("textures/gui/nautilus_armor_slot.png");
 	private static final int TEXT_COLOR = 0x404040;
@@ -35,14 +38,18 @@ public class GuiNautilus extends GuiContainer {
 	@Override
 	protected void drawGuiContainerBackgroundLayer(float partialTicks, int mouseX, int mouseY) {
 		GL11.glColor4f(1, 1, 1, 1);
-		mc.getTextureManager().bindTexture(TEXTURE);
+		mc.getTextureManager().bindTexture(ModernGuis.areActive() ? MODERN_TEXTURE : TEXTURE);
 		drawTexturedModalRect(guiLeft, guiTop, 0, 0, xSize, ySize);
 		//The first slot of the player has no picture in it
 		drawTexturedModalRect(guiLeft + 7, guiTop + 17, 7, 83, SLOT_SIZE, SLOT_SIZE);
 		drawTexturedModalRect(guiLeft + 7, guiTop + 35, 7, 83, SLOT_SIZE, SLOT_SIZE);
 		drawSlotPicture(EntityAbstractNautilus.SADDLE_SLOT, 18, SADDLE_TEXTURE);
 		drawSlotPicture(EntityAbstractNautilus.ARMOR_SLOT, 36, ARMOR_TEXTURE);
-		GuiInventory.func_147046_a/*drawEntityOnScreen*/(guiLeft + 51, guiTop + 60, 17, guiLeft + 51 - mouseX, guiTop + 25 - mouseY, container.nautilus);
+		if (ModernGuis.areActive()) {
+			EntityPortrait.draw(guiLeft + 26, guiTop + 18, guiLeft + 78, guiTop + 70, 17, 0.25F, mouseX, mouseY, height, container.nautilus);
+		} else {
+			GuiInventory.func_147046_a/*drawEntityOnScreen*/(guiLeft + 51, guiTop + 60, 17, guiLeft + 51 - mouseX, guiTop + 25 - mouseY, container.nautilus);
+		}
 	}
 
 	private void drawSlotPicture(int slot, int y, ResourceLocation texture) {

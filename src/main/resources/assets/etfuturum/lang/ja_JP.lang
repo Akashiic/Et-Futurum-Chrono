@@ -1786,7 +1786,6 @@ item.etfuturum.snort_pottery_sherd.name=鼻を鳴らす動物の壺の欠片
 item.etfuturum.powder_snow_bucket.name=粉雪入りバケツ
 container.etfuturum.grindstone=修繕・エンチャント除去
 container.etfuturum.crafter=自動作業台
-container.etfuturum.copper_chest=銅のチェスト
 gui.etfuturum.togglable_slot=クリックでスロットを無効化
 lectern.take_book=本を取る
 hanging_sign.edit=吊り看板の編集

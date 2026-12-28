@@ -68,6 +68,10 @@ public abstract class GuiSelectionTable extends GuiContainer {
 		return container.getOptionCount();
 	}
 
+	protected int getTitleY() {
+		return 5;
+	}
+
 	protected abstract void drawOption(int option, int x, int y);
 
 	protected abstract void drawOptionTooltip(int option, int mouseX, int mouseY);
@@ -124,13 +128,13 @@ public abstract class GuiSelectionTable extends GuiContainer {
 		return guiLeft + gridX + option % COLUMNS * buttonWidth;
 	}
 
-	private int getOptionY(int option) {
+	protected final int getOptionY(int option) {
 		return guiTop + gridY + (option / COLUMNS - firstRow) * buttonHeight;
 	}
 
 	@Override
 	protected void drawGuiContainerForegroundLayer(int mouseX, int mouseY) {
-		fontRendererObj.drawString(I18n.format(title), 8, 5, TEXT_COLOR);
+		fontRendererObj.drawString(I18n.format(title), 8, getTitleY(), TEXT_COLOR);
 		fontRendererObj.drawString(I18n.format("container.inventory"), 8, ySize - 94, TEXT_COLOR);
 	}
 
