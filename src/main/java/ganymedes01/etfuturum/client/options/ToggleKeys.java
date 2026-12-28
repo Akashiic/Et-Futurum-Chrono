@@ -69,4 +69,18 @@ public final class ToggleKeys {
 		wasSneaking = false;
 		wasSprinting = false;
 	}
+
+	/**
+	 * After a death everything starts again.
+	 */
+	public static void reset() {
+		GameSettings settings = Minecraft.getMinecraft().gameSettings;
+		for (KeyBinding key : new KeyBinding[]{settings.keyBindSneak, settings.keyBindSprint, settings.keyBindAttack, settings.keyBindUseItem}) {
+			if (isToggled(key) && key.getIsKeyPressed()) {
+				KeyBinding.setKeyBindState(key.getKeyCode(), true);
+			}
+		}
+		wasSneaking = false;
+		wasSprinting = false;
+	}
 }

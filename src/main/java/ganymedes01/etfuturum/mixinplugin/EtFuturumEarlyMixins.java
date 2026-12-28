@@ -1196,6 +1196,7 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			if (ConfigFunctions.enableModernGuis) {
 				mixins.add("modernoptions.client.MixinEntity");
 				mixins.add("modernoptions.client.MixinEntityLightningBolt");
+				mixins.add("modernoptions.client.MixinEntityClientPlayerMP");
 				mixins.add("modernoptions.client.MixinEntityPlayerSP");
 				mixins.add("modernoptions.client.MixinEntityRenderer");
 				mixins.add("modernoptions.client.MixinGuiIngame");

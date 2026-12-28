@@ -12,6 +12,7 @@ import net.minecraft.client.renderer.EntityRenderer;
 import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Slice;
 
 /**
  * Other mods replace some of these parts, so they are not all required.
@@ -73,7 +74,9 @@ public class MixinEntityRenderer {
 
 	/* Rain */
 
-	@ModifyExpressionValue(method = "renderRainSnow", at = {@At(value = "CONSTANT", args = "intValue=5", ordinal = 0), @At(value = "CONSTANT", args = "intValue=10", ordinal = 0)}, require = 0)
+	/** Both quality levels, after the table of the angles that uses the same numbers. */
+	@ModifyExpressionValue(method = "renderRainSnow", at = {@At(value = "CONSTANT", args = "intValue=5"), @At(value = "CONSTANT", args = "intValue=10")}, require = 0,
+			slice = @Slice(from = @At(value = "INVOKE", target = "Lorg/lwjgl/opengl/GL11;glAlphaFunc(IF)V", ordinal = 0, remap = false), to = @At(value = "INVOKE", target = "Lorg/lwjgl/opengl/GL11;glColor4f(FFFF)V", ordinal = 0, remap = false)))
 	private int getWeatherRadius(int radius) {
 		return ModernOption.WEATHER_RADIUS.get();
 	}
