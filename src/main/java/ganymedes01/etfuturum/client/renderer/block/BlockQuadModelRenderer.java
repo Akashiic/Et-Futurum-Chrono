@@ -4,6 +4,7 @@ import com.gtnewhorizons.angelica.api.ThreadSafeISBRH;
 import ganymedes01.etfuturum.blocks.IQuadModelBlock;
 import ganymedes01.etfuturum.client.OpenGLHelper;
 import ganymedes01.etfuturum.client.model.quad.QuadModel;
+import ganymedes01.etfuturum.shapes.PlantOffset;
 import net.minecraft.block.Block;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.EntityRenderer;
@@ -62,17 +63,12 @@ public class BlockQuadModelRenderer extends BlockModelBase {
 			return false;
 		}
 
-		double posX = x;
-		double posZ = z;
-		double maxOffset = modelBlock.getMaxModelOffset();
-		if (maxOffset > 0) {
-			long hash = (x * 3129871L) ^ z * 116129781L; //The same calculation as for grass, but both halves of a plant get the same offset
-			hash = hash * hash * 42317861L + hash * 11L;
-			posX += ((hash >> 16 & 15L) / 15.0D * 2 - 1) * maxOffset;
-			posZ += ((hash >> 24 & 15L) / 15.0D * 2 - 1) * maxOffset;
-		}
+		PlantOffset offset = modelBlock.getModelOffset();
+		double posX = x + offset.getX(x, z);
+		double posY = y + offset.getY(x, z);
+		double posZ = z + offset.getZ(x, z);
 
-		int color = block.colorMultiplier(world, x, y, z);
+		int color = modelBlock.getModelColor(world, x, y, z);
 		float red = (color >> 16 & 255) / 255.0F;
 		float green = (color >> 8 & 255) / 255.0F;
 		float blue = (color & 255) / 255.0F;
@@ -100,7 +96,7 @@ public class BlockQuadModelRenderer extends BlockModelBase {
 			} else {
 				tessellator.setColorOpaque_F(shade, shade, shade);
 			}
-			addVertices(tessellator, quad, icon, posX, y, posZ);
+			addVertices(tessellator, quad, icon, posX, posY, posZ);
 		}
 		return true;
 	}

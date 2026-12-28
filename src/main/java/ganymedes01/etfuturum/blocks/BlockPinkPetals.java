@@ -1,14 +1,18 @@
 package ganymedes01.etfuturum.blocks;
 
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
+import ganymedes01.etfuturum.client.model.quad.PlantModels;
+import ganymedes01.etfuturum.client.model.quad.QuadModel;
 import ganymedes01.etfuturum.client.sound.ModSounds;
 import ganymedes01.etfuturum.core.utils.Utils;
 import ganymedes01.etfuturum.lib.RenderIDs;
 import net.minecraft.block.Block;
 import net.minecraft.block.IGrowable;
-import net.minecraft.client.renderer.IconFlipped;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.init.Blocks;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.AxisAlignedBB;
@@ -19,8 +23,13 @@ import net.minecraft.world.World;
 
 import java.util.Random;
 
-public class BlockPinkPetals extends BaseFlower implements IGrowable {
+public class BlockPinkPetals extends BaseFlower implements IGrowable, IQuadModelBlock {
 
+	private static final int STEM = 1;
+	/** The directions for the upper two bits of the metadata, clockwise from north */
+	private static final int[] FACING = {0, 1, 3, 2};
+
+	@SideOnly(Side.CLIENT)
 	private IIcon stemIcon;
 
 	public BlockPinkPetals() {
@@ -36,20 +45,41 @@ public class BlockPinkPetals extends BaseFlower implements IGrowable {
 		Utils.setBlockSound(this, ModSounds.soundPinkPetals);
 	}
 
+	/**
+	 * @return The direction as a number from 0 to 3, clockwise from north
+	 */
+	public static int getFacing(int meta) {
+		return FACING[meta >> 2 & 3];
+	}
+
+	@Override
+	public QuadModel getModel(IBlockAccess world, int x, int y, int z) {
+		int meta = world.getBlockMetadata(x, y, z);
+		return PlantModels.FLOWER_BED[meta & 3][getFacing(meta)];
+	}
+
+	@Override
+	@SideOnly(Side.CLIENT)
+	public IIcon getModelIcon(int icon, int meta) {
+		return icon == STEM ? stemIcon : blockIcon;
+	}
+
+	@Override
+	@SideOnly(Side.CLIENT)
+	public int getModelColor(IBlockAccess world, int x, int y, int z) {
+		return Blocks.grass.colorMultiplier(world, x, y, z);
+	}
+
 	@Override
 	public boolean isReplaceable(IBlockAccess world, int x, int y, int z) {
 		return false;
 	}
 
 	@Override
+	@SideOnly(Side.CLIENT)
 	public void registerBlockIcons(IIconRegister reg) {
-		blockIcon = new IconFlipped(reg.registerIcon(getTextureName()), true, false);
+		blockIcon = reg.registerIcon(getTextureName());
 		stemIcon = reg.registerIcon(getTextureName() + "_stem");
-	}
-
-	@Override
-	public IIcon getIcon(int side, int meta) {
-		return side == 7 ? stemIcon : blockIcon;
 	}
 
 	@Override
@@ -123,7 +153,7 @@ public class BlockPinkPetals extends BaseFlower implements IGrowable {
 
 	@Override
 	public int getRenderType() {
-		return RenderIDs.PINK_PETALS;
+		return RenderIDs.QUAD_MODEL_2D_ITEM;
 	}
 
 	/**

@@ -83,7 +83,6 @@ import ganymedes01.etfuturum.client.renderer.block.BlockLoomRenderer;
 import ganymedes01.etfuturum.client.renderer.block.BlockMangroveRootsRenderer;
 import ganymedes01.etfuturum.client.renderer.block.BlockNewFenceRenderer;
 import ganymedes01.etfuturum.client.renderer.block.BlockObserverRenderer;
-import ganymedes01.etfuturum.client.renderer.block.BlockPinkPetalsRenderer;
 import ganymedes01.etfuturum.client.renderer.block.BlockPointedDripstoneRenderer;
 import ganymedes01.etfuturum.client.renderer.block.BlockQuadModelRenderer;
 import ganymedes01.etfuturum.client.renderer.block.BlockSculkSensorRenderer;
@@ -515,7 +514,6 @@ public class ClientProxy extends CommonProxy {
 		RenderingRegistry.registerBlockHandler(new BlockChainRenderer(RenderIDs.CHAIN));
 		RenderingRegistry.registerBlockHandler(new BlockAzaleaRenderer(RenderIDs.AZALEA));
 		RenderingRegistry.registerBlockHandler(new BlockMangroveRootsRenderer(RenderIDs.MANGROVE_ROOTS));
-		RenderingRegistry.registerBlockHandler(new BlockPinkPetalsRenderer(RenderIDs.PINK_PETALS));
 		RenderingRegistry.registerBlockHandler(new BlockBambooRenderer(RenderIDs.BAMBOO));
 		RenderingRegistry.registerBlockHandler(new BlockBubbleColumnRenderer(RenderIDs.BUBBLE_COLUMN));
 		RenderingRegistry.registerBlockHandler(new BlockGlowLichenRenderer(RenderIDs.GLOW_LICHEN).set2DInventory());

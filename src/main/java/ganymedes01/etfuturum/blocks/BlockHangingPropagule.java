@@ -4,6 +4,7 @@ import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.lib.RenderIDs;
+import ganymedes01.etfuturum.shapes.PlantOffset;
 import net.minecraft.block.Block;
 import net.minecraft.block.IGrowable;
 import net.minecraft.block.material.Material;
@@ -104,7 +105,9 @@ public class BlockHangingPropagule extends BaseBlock implements IGrowable {
 
 	@Override
 	public void setBlockBoundsBasedOnState(IBlockAccess world, int x, int y, int z) {
-		setBlockBounds(0.4375F, MIN_Y[getAge(world, x, y, z)], 0.4375F, 0.5625F, 1.0F, 0.5625F);
+		float offsetX = (float) PlantOffset.HORIZONTAL.getX(x, z);
+		float offsetZ = (float) PlantOffset.HORIZONTAL.getZ(x, z);
+		setBlockBounds(0.4375F + offsetX, MIN_Y[getAge(world, x, y, z)], 0.4375F + offsetZ, 0.5625F + offsetX, 1.0F, 0.5625F + offsetZ);
 	}
 
 	@Override

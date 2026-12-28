@@ -18,9 +18,4 @@ public class BlockCactusFlower extends BlockSmallPlant {
 		Block ground = world.getBlock(x, y - 1, z);
 		return ground instanceof BlockCactus || ground instanceof BlockFarmland || world.isSideSolid(x, y - 1, z, ForgeDirection.UP);
 	}
-
-	@Override
-	public double getMaxModelOffset() {
-		return 0;
-	}
 }
