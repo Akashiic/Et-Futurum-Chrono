@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.entities;
 
+import ganymedes01.etfuturum.lib.Reference;
 import net.minecraft.entity.monster.EntitySnowman;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.ItemStack;
@@ -27,7 +28,7 @@ public class EntityNewSnowGolem extends EntitySnowman implements IShearable {
 	@Override
 	public void readEntityFromNBT(NBTTagCompound nbt) {
 		super.readEntityFromNBT(nbt);
-		dataWatcher.updateObject(HAS_PUMPKIN, nbt.getBoolean("HasPumpkin") ? (byte) 1 : (byte) 0);
+		dataWatcher.updateObject(HAS_PUMPKIN, !nbt.hasKey("HasPumpkin") || nbt.getBoolean("HasPumpkin") ? (byte) 1 : (byte) 0);
 	}
 
 	@Override
@@ -46,6 +47,7 @@ public class EntityNewSnowGolem extends EntitySnowman implements IShearable {
 		ArrayList<ItemStack> list = new ArrayList<ItemStack>();
 		list.add(new ItemStack(Blocks.pumpkin));
 		dataWatcher.updateObject(HAS_PUMPKIN, (byte) 0);
+		playSound(Reference.MCAssetVer + ":entity.snow_golem.shear", 1, 1);
 		return list;
 	}
 

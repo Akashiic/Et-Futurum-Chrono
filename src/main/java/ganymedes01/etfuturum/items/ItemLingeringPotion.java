@@ -65,13 +65,15 @@ public class ItemLingeringPotion extends ItemPotion {
 
 	@Override
 	public ItemStack onItemRightClick(ItemStack stack, World world, EntityPlayer player) {
+		ItemStack thrown = stack.copy();
+		thrown.stackSize = 1;
 		if (!player.capabilities.isCreativeMode)
 			stack.stackSize--;
 
 		world.playSoundAtEntity(player, "random.bow", 0.5F, 0.4F / (itemRand.nextFloat() * 0.4F + 0.8F));
 
 		if (!world.isRemote)
-			world.spawnEntityInWorld(new EntityLingeringPotion(world, player, stack));
+			world.spawnEntityInWorld(new EntityLingeringPotion(world, player, thrown));
 
 		return stack;
 	}

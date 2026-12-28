@@ -1038,16 +1038,16 @@ public class EtFuturum {
 				case 1:
 					return new PotionEffect(Potion.field_76443_y.id, 7, 0); // saturation
 				case 2:
-					return new PotionEffect(Potion.fireResistance.id, 80, 0);
+					return new PotionEffect(Potion.fireResistance.id, 60, 0);
 				case 3:
-					return new PotionEffect(Potion.blindness.id, 160, 0);
+					return new PotionEffect(Potion.blindness.id, 220, 0);
 				case 4:
 				case 5:
 				case 6:
 				case 7:
-					return new PotionEffect(Potion.weakness.id, 180, 0);
+					return new PotionEffect(Potion.weakness.id, 140, 0);
 				case 8:
-					return new PotionEffect(Potion.regeneration.id, 160, 0);
+					return new PotionEffect(Potion.regeneration.id, 140, 0);
 			}
 		}
 
@@ -1056,15 +1056,15 @@ public class EtFuturum {
 		}
 
 		if (item == Item.getItemFromBlock(ModBlocks.CORNFLOWER.get())) {
-			return new PotionEffect(Potion.jump.id, 120, 0);
+			return new PotionEffect(Potion.jump.id, 100, 0);
 		}
 
 		if (item == Item.getItemFromBlock(ModBlocks.LILY_OF_THE_VALLEY.get())) {
-			return new PotionEffect(Potion.poison.id, 240, 0);
+			return new PotionEffect(Potion.poison.id, 220, 0);
 		}
 
 		if (item == Item.getItemFromBlock(ModBlocks.WITHER_ROSE.get())) {
-			return new PotionEffect(Potion.wither.id, 160, 0);
+			return new PotionEffect(Potion.wither.id, 140, 0);
 		}
 
 		if (item == Item.getItemFromBlock(ModBlocks.GOLDEN_DANDELION.get())) {
@@ -1546,8 +1546,8 @@ public class EtFuturum {
 				"block.note_block.imitate.skeleton", "block.note_block.imitate.wither_skeleton",
 				"block.note_block.imitate.zombie", "block.note_block.trumpet", "block.note_block.trumpet_exposed", "block.note_block.trumpet_oxidized",
 				"block.note_block.trumpet_weathered", "block.pumpkin.carve", "entity.armor_stand.break", "entity.armor_stand.fall", "entity.armor_stand.hit",
-				"entity.armor_stand.place", "entity.donkey.eat", "entity.iron_golem.repair", "entity.mooshroom.eat", "entity.mooshroom.suspicious_milk", "entity.mule.eat", "entity.player.hurt_freeze",
-				"entity.player.teleport", "entity.witch.throw", "entity.zombie_horse.eat", "event.mob_effect.bad_omen", "event.mob_effect.trial_omen", "item.armor.equip_copper",
+				"entity.armor_stand.place", "entity.donkey.eat", "entity.iron_golem.repair", "entity.mooshroom.eat", "entity.mooshroom.shear", "entity.mooshroom.suspicious_milk", "entity.mule.eat", "entity.player.hurt_freeze",
+				"entity.player.teleport", "entity.snow_golem.shear", "entity.witch.throw", "entity.zombie_horse.eat", "event.mob_effect.bad_omen", "event.mob_effect.trial_omen", "item.armor.equip_copper",
 				"item.firecharge.use", "item.lead.break", "item.lead.tied", "item.lead.untied", "item.shears.snip", "music_disc.bounce", "music_disc.flurry", "music_disc.relic");
 
 		if (ConfigEntities.enablePolarBears) {

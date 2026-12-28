@@ -1,24 +1,25 @@
 package ganymedes01.etfuturum.entities;
 
 import ganymedes01.etfuturum.ModItems;
+import ganymedes01.etfuturum.compat.CompatBelowCore;
 import ganymedes01.etfuturum.configuration.configs.ConfigTweaks;
-import ganymedes01.etfuturum.core.utils.Utils;
 import ganymedes01.etfuturum.core.utils.helpers.BlockPos;
+import ganymedes01.etfuturum.entities.ai.EntityAIRetaliate;
+import ganymedes01.etfuturum.entities.ai.EntityAITargetPlayer;
 import ganymedes01.etfuturum.lib.Reference;
 import ganymedes01.etfuturum.recipes.ModRecipes;
-import net.minecraft.block.Block;
+import ganymedes01.etfuturum.vibration.VibrationEvent;
+import ganymedes01.etfuturum.vibration.VibrationManager;
 import net.minecraft.block.material.Material;
-import net.minecraft.command.IEntitySelector;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.IEntityLivingData;
 import net.minecraft.entity.SharedMonsterAttributes;
-
 import net.minecraft.entity.ai.EntityAIBase;
-import net.minecraft.entity.ai.EntityAIHurtByTarget;
 import net.minecraft.entity.ai.EntityAILookIdle;
-import net.minecraft.entity.ai.EntityAINearestAttackableTarget;
+import net.minecraft.entity.ai.EntityAITarget;
 import net.minecraft.entity.ai.EntityAIWatchClosest;
+import net.minecraft.entity.ai.EntityLookHelper;
 import net.minecraft.entity.monster.EntityGolem;
 import net.minecraft.entity.monster.IMob;
 import net.minecraft.entity.player.EntityPlayer;
@@ -28,583 +29,89 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemBucket;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
-
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.DamageSource;
-import net.minecraft.util.EnumFacing;
 import net.minecraft.util.MathHelper;
 import net.minecraft.util.MovingObjectPosition;
+import net.minecraft.util.Vec3;
 import net.minecraft.world.EnumDifficulty;
 import net.minecraft.world.World;
+import net.minecraft.world.WorldServer;
 import net.minecraftforge.common.util.ForgeDirection;
 import net.minecraftforge.oredict.OreDictionary;
 import org.apache.commons.lang3.ArrayUtils;
 
 import java.util.List;
 
+/**
+ * Sits on the side of a block, always in the middle of its own one.
+ */
 public class EntityShulker extends EntityGolem implements IMob {
 
 	private static final int ATTACHED_FACE = 12;
-	private static final int PEEK_TICK = 13;
-	private static final int ATTACHED_X = 14;
-	private static final int ATTACHED_Y = 15;
-	private static final int ATTACHED_Z = 16;
-	private static final int COLOR = 17;
-	private float currentPeekAmount0;
-	private float currentPeekAmount;
-	private BlockPos currentAttachmentPosition;
-	private int clientSideTeleportInterpolation;
+	private static final int PEEK = 13;
+	private static final int COLOR = 14;
 
-	public EntityShulker(World p_i1686_1_) {
-		super(p_i1686_1_);
-		this.tasks.addTask(1, new EntityAIWatchClosest(this, EntityPlayer.class, 8.0F));
-		this.tasks.addTask(4, new EntityShulker.AIAttack());
-		this.tasks.addTask(7, new EntityShulker.AIPeek());
-		this.tasks.addTask(8, new EntityAILookIdle(this));
-		this.targetTasks.addTask(1, new EntityAIHurtByTarget(this, true));
-		this.targetTasks.addTask(2, new EntityShulker.AIAttackNearest(this));
-		this.targetTasks.addTask(3, new EntityShulker.AIDefenseAttack(this));
-		this.setSize(1, 1);
+	private static final byte NO_COLOR = 16;
+	private static final int TELEPORT_STEPS = 6;
+	private static final int TELEPORT_DISTANCE = 8;
+	private static final int TELEPORT_ATTEMPTS = 5;
+	private static final int TRAIL_POINTS = 32;
+	private static final int OTHERS_RANGE = 8;
+	private static final float OTHERS_LIMIT = 5;
+	private static final float PEEK_PER_TICK = 0.05F;
+	private static final int OPEN = 100;
+	private static final int PEEKING = 30;
+	private static final int COVERED_ARMOR = 20;
+	private static final double FOLLOW_RANGE = 16;
+	private static final double ATTACK_RANGE = 20;
+	/** The renderer turns the model by 180 degrees. */
+	private static final float BODY_YAW = 180;
+
+	private float prevPeekAmount;
+	private float peekAmount;
+	/** The block it teleports away from. Only on the client. */
+	private BlockPos oldPosition;
+	private int teleportSteps;
+
+	public EntityShulker(World world) {
+		super(world);
+		lookHelper = new ShulkerLookHelper();
+		tasks.addTask(1, new WatchPlayer());
+		tasks.addTask(4, new Attack());
+		tasks.addTask(7, new Peek());
+		tasks.addTask(8, new EntityAILookIdle(this));
+		targetTasks.addTask(1, new EntityAIRetaliate(this, FOLLOW_RANGE, true) {
+			@Override
+			public boolean shouldExecute() {
+				return !(getAITarget() instanceof EntityShulker) && super.shouldExecute();
+			}
+		});
+		targetTasks.addTask(2, new EntityAITargetPlayer(this, FOLLOW_RANGE) {
+			@Override
+			public boolean shouldExecute() {
+				return worldObj.difficultySetting != EnumDifficulty.PEACEFUL && super.shouldExecute();
+			}
+		});
+		targetTasks.addTask(3, new DefendTeam());
+		setSize(1, 1);
 		experienceValue = 5;
 		isImmuneToFire = true;
 		persistenceRequired = true;
 	}
 
 	@Override
-	protected boolean canDespawn() {
-		return !isNoDespawnRequired();
-	}
-
-	@Override
-	protected float func_110146_f(float p_110146_1_, float p_110146_2_) {
-		return 180;
-	}
-
-	@Override
-	public IEntityLivingData onSpawnWithEgg(IEntityLivingData p_110161_1_) {
-		this.renderYawOffset = 180.0F;
-		this.prevRenderYawOffset = 180.0F;
-		this.rotationYaw = 180.0F;
-		this.prevRotationYaw = 180.0F;
-		this.rotationYawHead = 180.0F;
-		this.prevRotationYawHead = 180.0F;
-		return super.onSpawnWithEgg(p_110161_1_);
-	}
-
-	@Override
-	public void setLocationAndAngles(double x, double y, double z, float yaw, float pitch) {
-		super.setLocationAndAngles(x, y, z, yaw, pitch);
-		if (getAge() == 0) {
-			int xPos = MathHelper.floor_double(posX);
-			int yPos = MathHelper.floor_double(posY);
-			int zPos = MathHelper.floor_double(posZ);
-			this.setAttachmentPos(new BlockPos(xPos, yPos, zPos));
-			for (EnumFacing enumfacing1 : Utils.ENUM_FACING_VALUES) {
-				if (canAttachTo(xPos, yPos, zPos, enumfacing1)) {
-					this.getDataWatcher().updateObject(ATTACHED_FACE, (byte) enumfacing1.ordinal());
-					break;
-				}
-			}
-		}
-	}
-
-	@Override
 	protected void entityInit() {
 		super.entityInit();
-		this.getDataWatcher().addObject(ATTACHED_FACE, (byte) 0);
-		this.getDataWatcher().addObject(PEEK_TICK, (byte) 0);
-		this.getDataWatcher().addObject(ATTACHED_X, 0);
-		this.getDataWatcher().addObject(ATTACHED_Y, -1);
-		this.getDataWatcher().addObject(ATTACHED_Z, 0);
-		this.getDataWatcher().addObject(COLOR, (byte) 16);
-	}
-
-	public void setColor(byte color) {
-		getDataWatcher().updateObject(COLOR, (byte) Math.min(Math.max(color, 0), 16));
-	}
-
-	public byte getColor() {
-		return getDataWatcher().getWatchableObjectByte(COLOR);
-	}
-
-	@Override
-	protected String getLivingSound() {
-		return Reference.MCAssetVer + ":entity.shulker.ambient";
-	}
-
-	@Override
-	protected String getHurtSound() {
-		return Reference.MCAssetVer + ":entity.shulker.hurt" + (isClosed() ? "_closed" : "");
-	}
-
-	@Override
-	protected String getDeathSound() {
-		return Reference.MCAssetVer + ":entity.shulker.death";
-	}
-
-	@Override
-	protected boolean canTriggerWalking() {
-		return false;
-	}
-
-	@Override
-	public boolean canBeCollidedWith() {
-		return true;
-	}
-
-	@Override
-	public void playLivingSound() {
-		if (!this.isClosed()) {
-			super.playLivingSound();
-		}
+		dataWatcher.addObject(ATTACHED_FACE, (byte) ForgeDirection.DOWN.ordinal());
+		dataWatcher.addObject(PEEK, (byte) 0);
+		dataWatcher.addObject(COLOR, NO_COLOR);
 	}
 
 	@Override
 	protected void applyEntityAttributes() {
 		super.applyEntityAttributes();
-		this.getEntityAttribute(SharedMonsterAttributes.maxHealth).setBaseValue(30.0D);
-	}
-
-//    protected EntityBodyHelper createBodyHelper()
-//    { //TODO: Check what the fuck this is supposed to do
-//        return new EntityShulker.BodyHelper(this);
-//    }
-
-	/**
-	 * (abstract) Protected helper method to read subclass entity data from NBT.
-	 */
-	@Override
-	public void readEntityFromNBT(NBTTagCompound compound) {
-		super.readEntityFromNBT(compound);
-		this.getDataWatcher().updateObject(ATTACHED_FACE, (byte) EnumFacing.getFront(compound.getByte("AttachFace")).ordinal());
-		this.getDataWatcher().updateObject(PEEK_TICK, compound.getByte("Peek"));
-
-		this.setAttachmentPos(new BlockPos(compound.getInteger("APX"), compound.getInteger("APY"), compound.getInteger("APZ")));
-		this.setColor(compound.getByte("Color"));
-	}
-
-	/**
-	 * (abstract) Protected helper method to write subclass entity data to NBT.
-	 */
-	@Override
-	public void writeEntityToNBT(NBTTagCompound compound) {
-		super.writeEntityToNBT(compound);
-		compound.setByte("AttachFace", this.getDataWatcher().getWatchableObjectByte(ATTACHED_FACE));
-		compound.setByte("Peek", this.getDataWatcher().getWatchableObjectByte(PEEK_TICK));
-
-		compound.setInteger("APX", this.getDataWatcher().getWatchableObjectInt(ATTACHED_X));
-		compound.setInteger("APY", this.getDataWatcher().getWatchableObjectInt(ATTACHED_Y));
-		compound.setInteger("APZ", this.getDataWatcher().getWatchableObjectInt(ATTACHED_Z));
-		compound.setByte("Color", getDataWatcher().getWatchableObjectByte(COLOR));
-	}
-
-	public BlockPos getAttachmentPos() {
-		return new BlockPos(getDataWatcher().getWatchableObjectInt(ATTACHED_X), getDataWatcher().getWatchableObjectInt(ATTACHED_Y), getDataWatcher().getWatchableObjectInt(ATTACHED_Z));
-	}
-
-	/**
-	 * Called to update the entity's position/logic.
-	 */
-	@Override
-	public void onUpdate() {
-		super.onUpdate();
-		BlockPos blockpos = getAttachmentPos();
-
-		if (getColor() != 16 && worldObj.getBlock(blockpos.getX(), blockpos.getY(), blockpos.getZ()).getMaterial() == Material.water) {
-			setColor((byte) 16);
-		}
-
-		if (worldObj.difficultySetting == EnumDifficulty.PEACEFUL && this.getAttackTarget() instanceof EntityPlayer) {
-			this.setAttackTarget(null);
-		}
-		if (blockpos.getY() == -1 && !this.worldObj.isRemote) {
-			blockpos = new BlockPos(this);
-			this.getDataWatcher().updateObject(ATTACHED_X, blockpos.getX());
-			this.getDataWatcher().updateObject(ATTACHED_Y, blockpos.getY());
-			this.getDataWatcher().updateObject(ATTACHED_Z, blockpos.getZ());
-		}
-
-		if (this.isRiding()) {
-			blockpos = null;
-			float f = this.ridingEntity.rotationYaw;
-			this.rotationYaw = f;
-			this.renderYawOffset = f;
-			this.prevRenderYawOffset = f;
-			this.clientSideTeleportInterpolation = 0;
-		} else if (!this.worldObj.isRemote) {
-			Block iblockstate = this.worldObj.getBlock(blockpos.getX(), blockpos.getY(), blockpos.getZ());
-
-			if (iblockstate != Blocks.air) {
-//                if (iblockstate == Blocks.piston_extension)
-//                {
-//                    EnumFacing enumfacing = (EnumFacing)iblockstate.getValue(BlockPistonBase.FACING);
-//                    blockpos = blockpos.offset(enumfacing);
-//                    this.setAttachmentPos(blockpos);
-//                }
-//                else if (iblockstate == Blocks.piston_head)
-//                {
-//                    EnumFacing enumfacing3 = (EnumFacing)iblockstate.getValue(BlockPistonExtension.FACING);
-//                    blockpos = blockpos.offset(enumfacing3);
-//                    this.setAttachmentPos(blockpos);
-//                }
-				if (iblockstate == Blocks.piston_extension) {
-					EnumFacing enumfacing = EnumFacing.getFront(worldObj.getBlockMetadata(blockpos.getX(), blockpos.getY(), blockpos.getZ()));
-					blockpos = blockpos.offset(enumfacing);
-					this.setAttachmentPos(blockpos);
-				} else if (iblockstate == Blocks.piston_head) {
-					EnumFacing enumfacing3 = EnumFacing.getFront(worldObj.getBlockMetadata(blockpos.getX(), blockpos.getY(), blockpos.getZ()));
-					blockpos = blockpos.offset(enumfacing3);
-					this.setAttachmentPos(blockpos);
-				} else {
-					this.tryTeleportToNewPosition();
-				}
-			}
-
-			if (!canAttachTo(blockpos.getX(), blockpos.getY(), blockpos.getZ(), getAttachmentFacing())) {
-				boolean flag = false;
-
-
-				for (EnumFacing enumfacing1 : Utils.ENUM_FACING_VALUES) {
-					if (canAttachTo(blockpos.getX(), blockpos.getY(), blockpos.getZ(), enumfacing1)) {
-						this.getDataWatcher().updateObject(ATTACHED_FACE, (byte) enumfacing1.ordinal());
-						flag = true;
-						break;
-					}
-				}
-
-				if (!flag) {
-					this.tryTeleportToNewPosition();
-				}
-			}
-		}
-
-		float f1 = (float) this.getPeekTick() * 0.01F;
-		this.currentPeekAmount0 = this.currentPeekAmount;
-
-		if (this.currentPeekAmount > f1) {
-			this.currentPeekAmount = MathHelper.clamp_float(this.currentPeekAmount - 0.05F, f1, 1.0F);
-		} else if (this.currentPeekAmount < f1) {
-			this.currentPeekAmount = MathHelper.clamp_float(this.currentPeekAmount + 0.05F, 0.0F, f1);
-		}
-
-		if (blockpos != null) {
-			if (this.worldObj.isRemote) {
-				if (this.clientSideTeleportInterpolation > 0 && this.currentAttachmentPosition != null) {
-					--this.clientSideTeleportInterpolation;
-				} else {
-					this.currentAttachmentPosition = blockpos;
-				}
-			}
-
-			this.lastTickPosX = this.prevPosX = this.posX = (double) blockpos.getX() + 0.5D;
-			this.lastTickPosY = this.prevPosY = this.posY = blockpos.getY();
-			this.lastTickPosZ = this.prevPosZ = this.posZ = (double) blockpos.getZ() + 0.5D;
-			double d3 = 0.5D - (double) MathHelper.sin((0.5F + this.currentPeekAmount) * (float) Math.PI) * 0.5D;
-			double d4 = 0.5D - (double) MathHelper.sin((0.5F + this.currentPeekAmount0) * (float) Math.PI) * 0.5D;
-			double d5 = d3 - d4;
-			double d0 = 0.0D;
-			double d1 = 0.0D;
-			double d2 = 0.0D;
-			EnumFacing enumfacing2 = this.getAttachmentFacing();
-
-			switch (enumfacing2) {
-				case DOWN:
-				default:
-					this.boundingBox.setBounds(this.posX - 0.5D, this.posY, this.posZ - 0.5D, this.posX + 0.5D, this.posY + 1.0D + d3, this.posZ + 0.5D);
-					d1 = d5;
-					break;
-
-				case UP:
-					this.boundingBox.setBounds(this.posX - 0.5D, this.posY - d3, this.posZ - 0.5D, this.posX + 0.5D, this.posY + 1.0D, this.posZ + 0.5D);
-					d1 = -d5;
-					break;
-
-				case NORTH:
-					this.boundingBox.setBounds(this.posX - 0.5D, this.posY, this.posZ - 0.5D, this.posX + 0.5D, this.posY + 1.0D, this.posZ + 0.5D + d3);
-					d2 = d5;
-					break;
-
-				case SOUTH:
-					this.boundingBox.setBounds(this.posX - 0.5D, this.posY, this.posZ - 0.5D - d3, this.posX + 0.5D, this.posY + 1.0D, this.posZ + 0.5D);
-					d2 = -d5;
-					break;
-
-				case WEST:
-					this.boundingBox.setBounds(this.posX - 0.5D, this.posY, this.posZ - 0.5D, this.posX + 0.5D + d3, this.posY + 1.0D, this.posZ + 0.5D);
-					d0 = d5;
-					break;
-				case EAST:
-					this.boundingBox.setBounds(this.posX - 0.5D - d3, this.posY, this.posZ - 0.5D, this.posX + 0.5D, this.posY + 1.0D, this.posZ + 0.5D);
-					d0 = -d5;
-			}
-
-			if (d5 > 0.0D) {
-				List<Entity> list = this.worldObj.getEntitiesWithinAABBExcludingEntity(this, this.boundingBox);
-
-				if (!list.isEmpty()) {
-					for (Entity entity : list) {
-						if (!(entity instanceof EntityShulker) && !entity.noClip) {
-							entity.moveEntity(d0, d1, d2);
-						}
-					}
-				}
-			}
-		}
-	}
-
-	@Override
-	public void setPosition(double x, double y, double z) {
-		super.setPosition(x, y, z);
-
-		if (this.getDataWatcher() != null) {
-			int xpos = MathHelper.floor_double(x);
-			int ypos = MathHelper.floor_double(y);
-			int zpos = MathHelper.floor_double(z);
-			if (this.getDataWatcher().getWatchableObjectInt(ATTACHED_X) != xpos || this.getDataWatcher().getWatchableObjectInt(ATTACHED_Y) != ypos
-					|| this.getDataWatcher().getWatchableObjectInt(ATTACHED_Z) != zpos) {
-				this.setAttachmentPos(new BlockPos(xpos, ypos, zpos));
-				if (!this.isRiding())
-					this.getDataWatcher().updateObject(PEEK_TICK, (byte) 0);
-				this.isAirBorne = true;
-			}
-		}
-	}
-
-	protected boolean tryTeleportToNewPosition() {
-		if (this.isAIEnabled() && this.isEntityAlive()) {
-			for (int i = 0; i < 5; ++i) {
-				int newx = MathHelper.floor_double(this.posX) + 8 - this.rand.nextInt(17);
-				int newy = MathHelper.floor_double(this.posY) + 8 - this.rand.nextInt(17);
-				int newz = MathHelper.floor_double(this.posZ) + 8 - this.rand.nextInt(17);
-
-				if (newy > 0 && this.worldObj.isAirBlock(newx, newy, newz)
-						&& /* this.worldObj.isInsideBorder(this.worldObj.getWorldBorder(), this) && */this.worldObj.getCollidingBoundingBoxes(this, AxisAlignedBB.getBoundingBox(newx, newy, newz, newx + 1, newy + 1, newz + 1)).isEmpty()) {
-					boolean flag = false;
-
-					for (EnumFacing enumfacing : Utils.ENUM_FACING_VALUES) {
-						if (canAttachTo(newx, newy, newz, enumfacing)) {
-							this.getDataWatcher().updateObject(ATTACHED_FACE, (byte) enumfacing.ordinal());
-							flag = true;
-							break;
-						}
-					}
-
-					if (flag) {
-						this.playSound(Reference.MCAssetVer + ":entity.shulker.teleport", 1.0F, 1.0F);
-						this.setAttachmentPos(new BlockPos(newx, newy, newz));
-						this.getDataWatcher().updateObject(PEEK_TICK, (byte) 0);
-						this.setAttackTarget(null);
-						return true;
-					}
-				}
-			}
-
-			return false;
-		}
-		return true;
-	}
-
-	@Override
-	public void onLivingUpdate() {
-		super.onLivingUpdate();
-		this.motionX = 0.0D;
-		this.motionY = 0.0D;
-		this.motionZ = 0.0D;
-		this.prevRenderYawOffset = 180.0F;
-		this.renderYawOffset = 180.0F;
-		this.rotationYaw = 180.0F;
-	}
-
-	@Override
-	public void func_145781_i(int key) {
-		if ((key == ATTACHED_X || key == ATTACHED_Y || key == ATTACHED_Z) && this.worldObj.isRemote && !this.isRiding()) {
-			BlockPos blockpos = this.getAttachmentPos();
-
-			if (blockpos.getY() != -1) {
-				if (this.currentAttachmentPosition == null) {
-					this.currentAttachmentPosition = blockpos;
-				} else if (this.ticksExisted > 0) {
-					this.clientSideTeleportInterpolation = 6;
-				}
-
-				this.lastTickPosX = this.prevPosX = this.posX = (double) blockpos.getX() + 0.5D;
-				this.lastTickPosY = this.prevPosY = this.posY = blockpos.getY();
-				this.lastTickPosZ = this.prevPosZ = this.posZ = (double) blockpos.getZ() + 0.5D;
-			}
-		}
-
-		super.func_145781_i(key);
-	}
-
-	/**
-	 * Called when the entity is attacked.
-	 */
-	@Override
-	public boolean attackEntityFrom(DamageSource source, float amount) {
-		if (this.isClosed()) {
-			Entity entity = source.getSourceOfDamage();
-
-			if (entity instanceof EntityArrow) {
-				return false;
-			}
-		}
-
-		if (super.attackEntityFrom(source, amount)) {
-			if ((double) this.getHealth() < (double) this.getMaxHealth() * 0.5D && this.rand.nextInt(4) == 0) {
-				this.tryTeleportToNewPosition();
-			} else if (source.getSourceOfDamage() instanceof EntityShulkerBullet) {
-				int x = MathHelper.floor_double(posX);
-				int y = MathHelper.floor_double(posY);
-				int z = MathHelper.floor_double(posZ);
-				boolean prevClosed = isClosed();
-				boolean teleported = this.tryTeleportToNewPosition();
-				if (isEntityAlive() && teleported && !prevClosed) { //1.17 reproduction mechanic remade by hand
-					int i = worldObj.selectEntitiesWithinAABB(EntityShulker.class, this.boundingBox.expand(8, 8, 8), IEntitySelector.selectAnything).size();
-					float f = (float) (i - 1) / 5.0F;
-					if (!(this.worldObj.rand.nextFloat() < f)) {
-						EntityShulker newShulker = new EntityShulker(worldObj);
-						newShulker.setPosition(x, y, z);
-						newShulker.setColor(getColor());
-						worldObj.spawnEntityInWorld(newShulker);
-					}
-				}
-			}
-
-			return true;
-		}
-		return false;
-	}
-
-	public boolean isClosed() {
-		return this.getPeekTick() == 0;
-	}
-
-	@Override
-	public AxisAlignedBB getCollisionBox(Entity entityIn) {
-		return null;
-	}
-
-	@Override
-	public AxisAlignedBB getBoundingBox() {
-		return isEntityAlive() ? boundingBox : null;
-	}
-
-	/**
-	 * Whether a shulker at a position can sit on the block at that side of it, with room to open away from it. The side has to be
-	 * solid, not the whole block: the shulkers of end cities also sit on the upper slabs of the towers.
-	 */
-	private boolean canAttachTo(int x, int y, int z, EnumFacing facing) {
-		int dx = facing.getFrontOffsetX();
-		int dy = facing.getFrontOffsetY();
-		int dz = facing.getFrontOffsetZ();
-		return this.worldObj.isSideSolid(x + dx, y + dy, z + dz, ForgeDirection.getOrientation(facing.ordinal()).getOpposite(), false)
-				&& !this.worldObj.isBlockNormalCubeDefault(x - dx, y - dy, z - dz, false);
-	}
-
-	public EnumFacing getAttachmentFacing() {
-		return EnumFacing.getFront(this.getDataWatcher().getWatchableObjectByte(ATTACHED_FACE));
-	}
-
-	public void setAttachmentPos(BlockPos pos) {
-		this.getDataWatcher().updateObject(ATTACHED_X, pos.getX());
-		this.getDataWatcher().updateObject(ATTACHED_Y, pos.getY());
-		this.getDataWatcher().updateObject(ATTACHED_Z, pos.getZ());
-	}
-
-	public int getPeekTick() {
-		return this.getDataWatcher().getWatchableObjectByte(PEEK_TICK);
-	}
-
-
-	public void updateArmorModifier(int p_184691_1_) {
-		if (!this.worldObj.isRemote) {
-//          this.getEntityAttribute(SharedMonsterAttributes.ARMOR).removeModifier(COVERED_ARMOR_BONUS_MODIFIER);
-
-			if (p_184691_1_ == 0) {
-//              this.getEntityAttribute(SharedMonsterAttributes.ARMOR).applyModifier(COVERED_ARMOR_BONUS_MODIFIER);
-				this.playSound(Reference.MCAssetVer + ":entity.shulker.close", 1.0F, 1.0F);
-			} else {
-				this.playSound(Reference.MCAssetVer + ":entity.shulker.open", 1.0F, 1.0F);
-			}
-		}
-
-		this.getDataWatcher().updateObject(PEEK_TICK, (byte) p_184691_1_);
-	}
-
-	@Override
-	public int getTotalArmorValue() {
-		return isClosed() ? 20 : super.getTotalArmorValue();
-	}
-
-	public float getClientPeekAmount(float p_184688_1_) {
-		return this.currentPeekAmount0 + (this.currentPeekAmount - this.currentPeekAmount0) * p_184688_1_;
-	}
-
-	public int getClientTeleportInterp() {
-		return this.clientSideTeleportInterpolation;
-	}
-
-	public BlockPos getOldAttachPos() {
-		return this.currentAttachmentPosition;
-	}
-
-	@Override
-	public float getEyeHeight() {
-		return 0.5F;
-	}
-
-	/**
-	 * The speed it takes to move the entityliving's rotationPitch through the faceEntity method. This is only currently
-	 * use in wolves.
-	 */
-	@Override
-	public int getVerticalFaceSpeed() {
-		return 180;
-	}
-
-//    @Override
-//    public int getHorizontalFaceSpeed()
-//    {
-//        return 180;
-//    }
-
-	@Override
-	public void applyEntityCollision(Entity entityIn) {
-	}
-
-	@Override
-	public float getCollisionBorderSize() {
-		return 0.0F;
-	}
-
-	public boolean isAttachedToBlock() {
-		return this.currentAttachmentPosition != null && this.getAttachmentPos().getY() != -1;
-	}
-
-	@Override
-	protected Item getDropItem() {
-		return ModItems.SHULKER_SHELL.isEnabled() ? ModItems.SHULKER_SHELL.get() : null;
-	}
-
-
-	@Override
-	public void setRevengeTarget(EntityLivingBase p_70604_1_) {
-		if (worldObj.difficultySetting != EnumDifficulty.PEACEFUL) {
-			super.setRevengeTarget(p_70604_1_);
-		}
-	}
-
-	@Override
-	protected void dropFewItems(boolean p_70628_1_, int p_70628_2_) {
-		Item item = this.getDropItem();
-
-		float chance = rand.nextFloat();
-
-		chance += (float) (p_70628_2_ * 0.0625);
-
-		if (item != null && chance > 0.5) {
-			this.dropItem(item, 1);
-		}
+		getEntityAttribute(SharedMonsterAttributes.maxHealth).setBaseValue(30);
 	}
 
 	@Override
@@ -613,24 +120,463 @@ public class EntityShulker extends EntityGolem implements IMob {
 	}
 
 	@Override
+	protected boolean canDespawn() {
+		return !isNoDespawnRequired();
+	}
+
+	@Override
+	public IEntityLivingData onSpawnWithEgg(IEntityLivingData data) {
+		rotationYawHead = prevRotationYawHead = 0;
+		keepBodyStill();
+		return super.onSpawnWithEgg(data);
+	}
+
+	/* Data */
+
+	public void setColor(byte color) {
+		dataWatcher.updateObject(COLOR, (byte) MathHelper.clamp_int(color, 0, NO_COLOR));
+	}
+
+	/**
+	 * @return 0 to 15 in the order of wool, or 16 if it is not dyed
+	 */
+	public byte getColor() {
+		return dataWatcher.getWatchableObjectByte(COLOR);
+	}
+
+	/**
+	 * @return Where the block is that it sits on
+	 */
+	public ForgeDirection getAttachedSide() {
+		return ForgeDirection.getOrientation(dataWatcher.getWatchableObjectByte(ATTACHED_FACE));
+	}
+
+	private void setAttachedSide(ForgeDirection side) {
+		dataWatcher.updateObject(ATTACHED_FACE, (byte) side.ordinal());
+	}
+
+	private int getPeek() {
+		return dataWatcher.getWatchableObjectByte(PEEK);
+	}
+
+	private void setPeek(int peek) {
+		if (!worldObj.isRemote) {
+			playSound(Reference.MCAssetVer + (peek == 0 ? ":entity.shulker.close" : ":entity.shulker.open"), 1, 1);
+			VibrationManager.emit(peek == 0 ? VibrationEvent.CONTAINER_CLOSE : VibrationEvent.CONTAINER_OPEN, this);
+		}
+		dataWatcher.updateObject(PEEK, (byte) peek);
+	}
+
+	public boolean isClosed() {
+		return getPeek() == 0;
+	}
+
+	@Override
+	public int getTotalArmorValue() {
+		return super.getTotalArmorValue() + (isClosed() ? COVERED_ARMOR : 0);
+	}
+
+	@Override
+	public void writeEntityToNBT(NBTTagCompound nbt) {
+		super.writeEntityToNBT(nbt);
+		nbt.setByte("AttachFace", dataWatcher.getWatchableObjectByte(ATTACHED_FACE));
+		nbt.setByte("Peek", dataWatcher.getWatchableObjectByte(PEEK));
+		nbt.setByte("Color", getColor());
+	}
+
+	@Override
+	public void readEntityFromNBT(NBTTagCompound nbt) {
+		super.readEntityFromNBT(nbt);
+		setAttachedSide(ForgeDirection.getOrientation(MathHelper.clamp_int(nbt.getByte("AttachFace"), 0, 5)));
+		dataWatcher.updateObject(PEEK, nbt.getByte("Peek"));
+		setColor(nbt.hasKey("Color") ? nbt.getByte("Color") : NO_COLOR);
+	}
+
+	@Override
+	public void func_145781_i/*onDataWatcherUpdate*/(int id) {
+		if (id == ATTACHED_FACE) {
+			updateBox();
+		}
+		super.func_145781_i/*onDataWatcherUpdate*/(id);
+	}
+
+	/* Sounds and drops */
+
+	@Override
+	protected String getLivingSound() {
+		return Reference.MCAssetVer + ":entity.shulker.ambient";
+	}
+
+	@Override
+	protected String getHurtSound() {
+		return Reference.MCAssetVer + (isClosed() ? ":entity.shulker.hurt_closed" : ":entity.shulker.hurt");
+	}
+
+	@Override
+	protected String getDeathSound() {
+		return Reference.MCAssetVer + ":entity.shulker.death";
+	}
+
+	@Override
+	public void playLivingSound() {
+		if (!isClosed()) {
+			super.playLivingSound();
+		}
+	}
+
+	@Override
+	protected boolean canTriggerWalking() {
+		return false;
+	}
+
+	@Override
+	protected Item getDropItem() {
+		return ModItems.SHULKER_SHELL.isEnabled() ? ModItems.SHULKER_SHELL.get() : null;
+	}
+
+	@Override
+	protected void dropFewItems(boolean hitByPlayer, int looting) {
+		Item item = getDropItem();
+		if (item != null && rand.nextFloat() < 0.5F + 0.0625F * looting) {
+			dropItem(item, 1);
+		}
+	}
+
+	@Override
 	public ItemStack getPickedResult(MovingObjectPosition target) {
 		return ModEntityList.getEggFromEntity(this);
 	}
 
+	/* Position */
+
 	@Override
-	public void travelToDimension(int dimensionId) {
-		super.travelToDimension(dimensionId);
-		this.setAttachmentPos(new BlockPos(this));
+	public void onUpdate() {
+		super.onUpdate();
+		if (ridingEntity == null) {
+			//It is moved without a snap while it dismounts
+			setPosition(posX, posY, posZ);
+			if (!worldObj.isRemote && !isDead) {
+				updateAttachment();
+			}
+		}
+		updatePeekAmount();
+		if (teleportSteps > 0) {
+			teleportSteps--;
+		} else {
+			oldPosition = null;
+		}
+	}
+
+	private void updateAttachment() {
+		int x = MathHelper.floor_double(posX);
+		int y = MathHelper.floor_double(posY);
+		int z = MathHelper.floor_double(posZ);
+		if (getColor() != NO_COLOR && worldObj.getBlock(x, y, z).getMaterial() == Material.water) {
+			setColor(NO_COLOR);
+		}
+		if (!canStayAt(x, y, z, getAttachedSide())) {
+			ForgeDirection side = findSide(x, y, z);
+			if (side == null) {
+				teleport();
+			} else {
+				setAttachedSide(side);
+			}
+		}
+	}
+
+	private void updatePeekAmount() {
+		prevPeekAmount = peekAmount;
+		float target = getPeek() * 0.01F;
+		if (peekAmount == target) {
+			return;
+		}
+		peekAmount = peekAmount < target ? Math.min(peekAmount + PEEK_PER_TICK, target) : Math.max(peekAmount - PEEK_PER_TICK, target);
+		updateBox();
+		float before = getPhysicalPeek(prevPeekAmount);
+		float after = getPhysicalPeek(peekAmount);
+		if (after > before) {
+			pushOthers(before, after);
+		}
+	}
+
+	@SuppressWarnings("unchecked")
+	private void pushOthers(float before, float after) {
+		ForgeDirection side = getAttachedSide().getOpposite();
+		double push = after - before;
+		for (Entity entity : (List<Entity>) worldObj.getEntitiesWithinAABBExcludingEntity(this, getBox(side, before, after, posX, posY, posZ))) {
+			if (!(entity instanceof EntityShulker) && !entity.noClip && entity != riddenByEntity && entity != ridingEntity) {
+				entity.moveEntity(push * side.offsetX, push * side.offsetY, push * side.offsetZ);
+			}
+		}
+	}
+
+	private static float getPhysicalPeek(float amount) {
+		return 0.5F - MathHelper.sin((0.5F + amount) * (float) Math.PI) * 0.5F;
+	}
+
+	/**
+	 * @param from How far out the part begins, -1 for the whole mob
+	 * @param to   How far out the lid is
+	 */
+	private static AxisAlignedBB getBox(ForgeDirection side, double from, double to, double x, double y, double z) {
+		AxisAlignedBB box = AxisAlignedBB.getBoundingBox(x - 0.5D, y, z - 0.5D, x + 0.5D, y + 1, z + 0.5D);
+		double cut = 1 + from;
+		if (side.offsetX + side.offsetY + side.offsetZ > 0) {
+			box.maxX += side.offsetX * to;
+			box.maxY += side.offsetY * to;
+			box.maxZ += side.offsetZ * to;
+			box.minX += side.offsetX * cut;
+			box.minY += side.offsetY * cut;
+			box.minZ += side.offsetZ * cut;
+		} else {
+			box.minX += side.offsetX * to;
+			box.minY += side.offsetY * to;
+			box.minZ += side.offsetZ * to;
+			box.maxX += side.offsetX * cut;
+			box.maxY += side.offsetY * cut;
+			box.maxZ += side.offsetZ * cut;
+		}
+		return box;
+	}
+
+	private void updateBox() {
+		boundingBox.setBB(getBox(getAttachedSide().getOpposite(), -1, getPhysicalPeek(peekAmount), posX, posY, posZ));
 	}
 
 	@Override
-	public void dismountEntity(Entity p_110145_1_) {
-		super.dismountEntity(p_110145_1_);
-		int y = (int) posY;
-		if (worldObj.isAirBlock(MathHelper.floor_double(posX), y - 1, MathHelper.floor_double(posZ))) {
-			y -= 1;
+	public void setPosition(double x, double y, double z) {
+		if (dataWatcher == null) {
+			super.setPosition(x, y, z);
+			return;
 		}
-		this.setAttachmentPos(new BlockPos(posX, y, posZ));
+		int oldX = MathHelper.floor_double(posX);
+		int oldY = MathHelper.floor_double(posY);
+		int oldZ = MathHelper.floor_double(posZ);
+		if (ridingEntity == null) {
+			posX = MathHelper.floor_double(x) + 0.5D;
+			posY = MathHelper.floor_double(y + 0.5D);
+			posZ = MathHelper.floor_double(z) + 0.5D;
+		} else {
+			posX = x;
+			posY = y;
+			posZ = z;
+		}
+		updateBox();
+		if (ticksExisted == 0 || oldX == MathHelper.floor_double(posX) && oldY == MathHelper.floor_double(posY) && oldZ == MathHelper.floor_double(posZ)) {
+			return;
+		}
+		dataWatcher.updateObject(PEEK, (byte) 0);
+		isAirBorne = true;
+		if (worldObj.isRemote && ridingEntity == null) {
+			oldPosition = new BlockPos(oldX, oldY, oldZ);
+			teleportSteps = TELEPORT_STEPS;
+			lastTickPosX = prevPosX = posX;
+			lastTickPosY = prevPosY = posY;
+			lastTickPosZ = prevPosZ = posZ;
+		}
+	}
+
+	/**
+	 * Jumps to the new block at once, the renderer shows the way.
+	 */
+	@Override
+	public void setPositionAndRotation2(double x, double y, double z, float yaw, float pitch, int increments) {
+		setPosition(x, y, z);
+	}
+
+	/**
+	 * Only pistons and other shulkers' boxes move it.
+	 */
+	@Override
+	public void moveEntity(double x, double y, double z) {
+		if (x != 0 || y != 0 || z != 0) {
+			setPosition(posX + x, posY + y, posZ + z);
+		}
+	}
+
+	@Override
+	public void moveEntityWithHeading(float strafe, float forward) {
+		func_145775_I/*doBlockCollisions*/();
+	}
+
+	@Override
+	public void onLivingUpdate() {
+		super.onLivingUpdate();
+		motionX = motionY = motionZ = 0;
+		keepBodyStill();
+	}
+
+	private void keepBodyStill() {
+		rotationYaw = prevRotationYaw = BODY_YAW;
+		renderYawOffset = prevRenderYawOffset = BODY_YAW;
+	}
+
+	@Override
+	protected float func_110146_f/*updateDistance*/(float yaw, float distance) {
+		return BODY_YAW;
+	}
+
+	@Override
+	public void mountEntity(Entity entity) {
+		if (entity != null) {
+			oldPosition = null;
+			teleportSteps = 0;
+			setAttachedSide(ForgeDirection.DOWN);
+		}
+		super.mountEntity(entity);
+	}
+
+	private ForgeDirection findSide(int x, int y, int z) {
+		for (ForgeDirection side : ForgeDirection.VALID_DIRECTIONS) {
+			if (canStayAt(x, y, z, side)) {
+				return side;
+			}
+		}
+		return null;
+	}
+
+	private boolean canStayAt(int x, int y, int z, ForgeDirection side) {
+		if (!worldObj.isAirBlock(x, y, z) && (worldObj.getBlock(x, y, z) != Blocks.piston_extension || !isAt(x, y, z))) {
+			return false;
+		}
+		if (!worldObj.isSideSolid(x + side.offsetX, y + side.offsetY, z + side.offsetZ, side.getOpposite(), false)) {
+			return false;
+		}
+		return isFree(getBox(side.getOpposite(), -1, 1, x + 0.5D, y, z + 0.5D));
+	}
+
+	private boolean isAt(int x, int y, int z) {
+		return MathHelper.floor_double(posX) == x && MathHelper.floor_double(posY) == y && MathHelper.floor_double(posZ) == z;
+	}
+
+	private boolean isFree(AxisAlignedBB box) {
+		return worldObj.getCollidingBoundingBoxes(this, box.contract(1.0E-6D, 1.0E-6D, 1.0E-6D)).isEmpty();
+	}
+
+	public boolean teleport() {
+		if (worldObj.isRemote || !isEntityAlive()) {
+			return false;
+		}
+		int oldX = MathHelper.floor_double(posX);
+		int oldY = MathHelper.floor_double(posY);
+		int oldZ = MathHelper.floor_double(posZ);
+		for (int i = 0; i < TELEPORT_ATTEMPTS; i++) {
+			int x = oldX + MathHelper.getRandomIntegerInRange(rand, -TELEPORT_DISTANCE, TELEPORT_DISTANCE);
+			int y = oldY + MathHelper.getRandomIntegerInRange(rand, -TELEPORT_DISTANCE, TELEPORT_DISTANCE);
+			int z = oldZ + MathHelper.getRandomIntegerInRange(rand, -TELEPORT_DISTANCE, TELEPORT_DISTANCE);
+			if (y <= CompatBelowCore.getMinY(worldObj) || !worldObj.blockExists(x, 0, z) || !worldObj.isAirBlock(x, y, z) || !isFree(AxisAlignedBB.getBoundingBox(x, y, z, x + 1, y + 1, z + 1))) {
+				continue;
+			}
+			ForgeDirection side = findSide(x, y, z);
+			if (side != null && worldObj.getBlock(x + side.offsetX, y + side.offsetY, z + side.offsetZ) != Blocks.bedrock) {
+				if (ridingEntity != null) {
+					mountEntity(null);
+				}
+				setAttachedSide(side);
+				playSound(Reference.MCAssetVer + ":entity.shulker.teleport", 1, 1);
+				setPosition(x + 0.5D, y, z + 0.5D);
+				VibrationManager.emit(worldObj, VibrationEvent.TELEPORT, oldX + 0.5D, oldY + 0.5D, oldZ + 0.5D, this, null);
+				showTrail(oldX, oldY, oldZ, x, y, z);
+				dataWatcher.updateObject(PEEK, (byte) 0);
+				setAttackTarget(null);
+				return true;
+			}
+		}
+		return false;
+	}
+
+	private void showTrail(int oldX, int oldY, int oldZ, int x, int y, int z) {
+		for (int i = 0; i < TRAIL_POINTS; i++) {
+			double part = (double) i / (TRAIL_POINTS - 1);
+			((WorldServer) worldObj).func_147487_a/*spawnParticles*/("portal", oldX + 0.5D + (x - oldX) * part, oldY + 0.5D + (y - oldY) * part, oldZ + 0.5D + (z - oldZ) * part,
+					4, 0.5D, 0.5D, 0.5D, 0.1D);
+		}
+	}
+
+	/* Damage */
+
+	@Override
+	public boolean attackEntityFrom(DamageSource source, float amount) {
+		Entity direct = source.getSourceOfDamage();
+		if (isClosed() && (direct instanceof EntityArrow || direct instanceof EntityThrownTrident)) {
+			return false;
+		}
+		if (!super.attackEntityFrom(source, amount)) {
+			return false;
+		}
+		if (getHealth() < getMaxHealth() * 0.5D && rand.nextInt(4) == 0) {
+			teleport();
+		} else if (direct instanceof EntityShulkerBullet) {
+			duplicate();
+		}
+		return true;
+	}
+
+	private void duplicate() {
+		double x = posX;
+		double y = posY;
+		double z = posZ;
+		AxisAlignedBB around = boundingBox.expand(OTHERS_RANGE, OTHERS_RANGE, OTHERS_RANGE);
+		if (isClosed() || !teleport()) {
+			return;
+		}
+		int count = 0;
+		for (Object shulker : worldObj.getEntitiesWithinAABB(EntityShulker.class, around)) {
+			if (((EntityShulker) shulker).isEntityAlive()) {
+				count++;
+			}
+		}
+		if (worldObj.rand.nextFloat() >= (count - 1) / OTHERS_LIMIT) {
+			EntityShulker shulker = new EntityShulker(worldObj);
+			shulker.setColor(getColor());
+			shulker.setLocationAndAngles(x, y, z, BODY_YAW, 0);
+			worldObj.spawnEntityInWorld(shulker);
+		}
+	}
+
+	/* Collision */
+
+	@Override
+	public boolean canBeCollidedWith() {
+		return !isDead;
+	}
+
+	@Override
+	public AxisAlignedBB getBoundingBox() {
+		return isEntityAlive() ? boundingBox : null;
+	}
+
+	@Override
+	public void applyEntityCollision(Entity entity) {
+	}
+
+	@Override
+	public float getEyeHeight() {
+		return 0.5F;
+	}
+
+	@Override
+	public int getVerticalFaceSpeed() {
+		return 180;
+	}
+
+	/* Rendering */
+
+	public float getPeekAmount(float partialTicks) {
+		return prevPeekAmount + (peekAmount - prevPeekAmount) * partialTicks;
+	}
+
+	/**
+	 * @return How far from its position it has to be shown while it teleports, or null
+	 */
+	public Vec3 getRenderOffset(float partialTicks) {
+		if (oldPosition == null || teleportSteps <= 0) {
+			return null;
+		}
+		double scale = (teleportSteps - partialTicks) / TELEPORT_STEPS;
+		scale *= scale;
+		return Vec3.createVectorHelper((oldPosition.getX() - MathHelper.floor_double(posX)) * scale, (oldPosition.getY() - MathHelper.floor_double(posY)) * scale,
+				(oldPosition.getZ() - MathHelper.floor_double(posZ)) * scale);
 	}
 
 	@Override
@@ -654,126 +600,197 @@ public class EntityShulker extends EntityGolem implements IMob {
 		return super.interact(p_70085_1_);
 	}
 
-	class AIAttack extends EntityAIBase {
-		private int attackTime;
+	/**
+	 * Turns the head around the axis of the side that it sits on, and never up or down.
+	 */
+	private class ShulkerLookHelper extends EntityLookHelper {
 
-		public AIAttack() {
-			this.setMutexBits(3);
+		private static final int LOOK_TIME = 2;
+		private static final float RETURN_SPEED = 10;
+
+		private double x;
+		private double y;
+		private double z;
+		private float speed;
+		private int time;
+
+		private ShulkerLookHelper() {
+			super(EntityShulker.this);
 		}
 
 		@Override
-		public boolean shouldExecute() {
-			EntityLivingBase entitylivingbase = EntityShulker.this.getAttackTarget();
-			return entitylivingbase != null && entitylivingbase.isEntityAlive() && EntityShulker.this.worldObj.difficultySetting != EnumDifficulty.PEACEFUL;
+		public void setLookPositionWithEntity(Entity entity, float yawSpeed, float pitchSpeed) {
+			setLookPosition(entity.posX, entity instanceof EntityLivingBase ? entity.posY + entity.getEyeHeight() : (entity.boundingBox.minY + entity.boundingBox.maxY) / 2, entity.posZ, yawSpeed, pitchSpeed);
 		}
 
 		@Override
-		public void startExecuting() {
-			this.attackTime = 20;
-			EntityShulker.this.updateArmorModifier(100);
+		public void setLookPosition(double x, double y, double z, float yawSpeed, float pitchSpeed) {
+			this.x = x;
+			this.y = y;
+			this.z = z;
+			speed = yawSpeed;
+			time = LOOK_TIME;
 		}
 
 		@Override
-		public void resetTask() {
-			EntityShulker.this.updateArmorModifier(0);
+		public void onUpdateLook() {
+			rotationPitch = 0;
+			if (time <= 0) {
+				turnTo(0, RETURN_SPEED);
+				return;
+			}
+			time--;
+			ForgeDirection up = getAttachedSide().getOpposite();
+			ForgeDirection forward = up.offsetY > 0 ? ForgeDirection.SOUTH : up.offsetY < 0 ? ForgeDirection.NORTH : ForgeDirection.DOWN;
+			double dx = x - posX;
+			double dy = y - posY - getEyeHeight();
+			double dz = z - posZ;
+			double toRight = dx * (up.offsetY * forward.offsetZ - up.offsetZ * forward.offsetY)
+					+ dy * (up.offsetZ * forward.offsetX - up.offsetX * forward.offsetZ)
+					+ dz * (up.offsetX * forward.offsetY - up.offsetY * forward.offsetX);
+			double ahead = dx * forward.offsetX + dy * forward.offsetY + dz * forward.offsetZ;
+			if (Math.abs(toRight) > 1.0E-5D || Math.abs(ahead) > 1.0E-5D) {
+				turnTo((float) Math.toDegrees(Math.atan2(-toRight, ahead)), speed);
+			}
+		}
+
+		private void turnTo(float yaw, float speed) {
+			rotationYawHead += MathHelper.clamp_float(MathHelper.wrapAngleTo180_float(yaw - rotationYawHead), -speed, speed);
+		}
+	}
+
+	private class WatchPlayer extends EntityAIWatchClosest {
+
+		private WatchPlayer() {
+			super(EntityShulker.this, EntityPlayer.class, 8, 0.03F);
 		}
 
 		@Override
 		public void updateTask() {
-			if (EntityShulker.this.worldObj.difficultySetting != EnumDifficulty.PEACEFUL) {
-				--this.attackTime;
-				EntityLivingBase entitylivingbase = EntityShulker.this.getAttackTarget();
-				EntityShulker.this.getLookHelper().setLookPositionWithEntity(entitylivingbase, 180.0F, 180.0F);
-				double d0 = EntityShulker.this.getDistanceSqToEntity(entitylivingbase);
+			super.updateTask();
+			getLookHelper().setLookPosition(closestEntity.posX, posY + getEyeHeight(), closestEntity.posZ, 10, getVerticalFaceSpeed());
+		}
+	}
 
-				if (d0 < 400.0D) {
-					if (this.attackTime <= 0) {
-						this.attackTime = 20 + EntityShulker.this.rand.nextInt(10) * 20 / 2;
-						EntityShulkerBullet entityshulkerbullet = new EntityShulkerBullet(EntityShulker.this.worldObj, EntityShulker.this, entitylivingbase, EntityShulker.this.getAttachmentFacing());
-						EntityShulker.this.worldObj.spawnEntityInWorld(entityshulkerbullet);
-						EntityShulker.this.playSound(Reference.MCAssetVer + ":entity.shulker.shoot", 1, 1);
-					}
-				} else {
-					EntityShulker.this.setAttackTarget(null);
-				}
+	private class Attack extends EntityAIBase {
 
-				super.updateTask();
+		private int delay;
+
+		private Attack() {
+			setMutexBits(3);
+		}
+
+		@Override
+		public boolean shouldExecute() {
+			EntityLivingBase target = getAttackTarget();
+			return target != null && target.isEntityAlive() && worldObj.difficultySetting != EnumDifficulty.PEACEFUL;
+		}
+
+		@Override
+		public void startExecuting() {
+			delay = 20;
+			setPeek(OPEN);
+		}
+
+		@Override
+		public void resetTask() {
+			setPeek(0);
+		}
+
+		@Override
+		public void updateTask() {
+			EntityLivingBase target = getAttackTarget();
+			delay--;
+			if (target == null || worldObj.difficultySetting == EnumDifficulty.PEACEFUL) {
+				return;
+			}
+			getLookHelper().setLookPositionWithEntity(target, 180, 180);
+			if (getDistanceSqToEntity(target) >= ATTACK_RANGE * ATTACK_RANGE) {
+				setAttackTarget(null);
+			} else if (delay <= 0) {
+				delay = 20 + rand.nextInt(10) * 10;
+				worldObj.spawnEntityInWorld(new EntityShulkerBullet(worldObj, EntityShulker.this, target, getAttachedSide()));
+				playSound(Reference.MCAssetVer + ":entity.shulker.shoot", 2, (rand.nextFloat() - rand.nextFloat()) * 0.2F + 1);
 			}
 		}
 	}
 
-	class AIAttackNearest extends EntityAINearestAttackableTarget {
-		public AIAttackNearest(EntityShulker shulker) {
-			//TODO: Added arg 0
-			super(shulker, EntityPlayer.class, 0, true);
-		}
+	private class Peek extends EntityAIBase {
+
+		private static final int CHANCE = 13;
+
+		private int time;
 
 		@Override
 		public boolean shouldExecute() {
-			return EntityShulker.this.worldObj.difficultySetting != EnumDifficulty.PEACEFUL && super.shouldExecute();
-		}
-
-		protected AxisAlignedBB getTargetableArea(double targetDistance) {
-			EnumFacing enumfacing = ((EntityShulker) this.taskOwner).getAttachmentFacing();
-			return enumfacing.getFrontOffsetX() != 0 ? this.taskOwner.boundingBox.expand(4.0D, targetDistance, targetDistance) : (enumfacing.getFrontOffsetZ() != 0 ? this.taskOwner.boundingBox.expand(targetDistance, targetDistance, 4.0D) : this.taskOwner.boundingBox.expand(targetDistance, 4.0D, targetDistance));
-		}
-	}
-
-	static class AIDefenseAttack extends EntityAINearestAttackableTarget {
-		public AIDefenseAttack(EntityShulker shulker) {
-			super(shulker, EntityLivingBase.class, 10, true);
-//            super(shulker, EntityLivingBase.class, 10, true, false, new Predicate<EntityLivingBase>()
-//            {
-//                public boolean apply(@Nullable EntityLivingBase p_apply_1_)
-//                {
-//                    return p_apply_1_ instanceof IMob;
-//                }
-//            });
-		}
-
-		@Override
-		public boolean shouldExecute() {
-			return this.taskOwner.getTeam() != null && super.shouldExecute();
-		}
-
-		protected AxisAlignedBB getTargetableArea(double targetDistance) {
-			EnumFacing enumfacing = ((EntityShulker) this.taskOwner).getAttachmentFacing();
-			return enumfacing.getFrontOffsetX() != 0 ? this.taskOwner.boundingBox.expand(4.0D, targetDistance, targetDistance) : (enumfacing.getFrontOffsetZ() != 0 ? this.taskOwner.boundingBox.expand(targetDistance, targetDistance, 4.0D) : this.taskOwner.boundingBox.expand(targetDistance, 4.0D, targetDistance));
-		}
-	}
-
-	class AIPeek extends EntityAIBase {
-		private int peekTime;
-
-		public AIPeek() {
-		}
-
-		@Override
-		public boolean shouldExecute() {
-			return EntityShulker.this.getAttackTarget() == null && EntityShulker.this.rand.nextInt(40) == 0;
+			return getAttackTarget() == null && rand.nextInt(CHANCE) == 0
+					&& canStayAt(MathHelper.floor_double(posX), MathHelper.floor_double(posY), MathHelper.floor_double(posZ), getAttachedSide());
 		}
 
 		@Override
 		public boolean continueExecuting() {
-			return EntityShulker.this.getAttackTarget() == null && this.peekTime > 0;
+			return getAttackTarget() == null && time > 0;
 		}
 
 		@Override
 		public void startExecuting() {
-			this.peekTime = 20 * (1 + EntityShulker.this.rand.nextInt(3));
-			EntityShulker.this.updateArmorModifier(30);
+			time = 20 * (1 + rand.nextInt(3));
+			setPeek(PEEKING);
 		}
 
 		@Override
 		public void resetTask() {
-			if (EntityShulker.this.getAttackTarget() == null) {
-				EntityShulker.this.updateArmorModifier(0);
+			if (getAttackTarget() == null) {
+				setPeek(0);
 			}
 		}
 
 		@Override
 		public void updateTask() {
-			--this.peekTime;
+			time--;
+		}
+	}
+
+	/**
+	 * One that is in a team attacks monsters.
+	 */
+	private class DefendTeam extends EntityAITarget {
+
+		private static final int CHANCE = 3;
+		private static final double DEPTH = 4;
+
+		private EntityLivingBase target;
+
+		private DefendTeam() {
+			super(EntityShulker.this, true);
+			setMutexBits(1);
+		}
+
+		@Override
+		@SuppressWarnings("unchecked")
+		public boolean shouldExecute() {
+			if (getTeam() == null || rand.nextInt(CHANCE) != 0) {
+				return false;
+			}
+			target = null;
+			double range = getTargetDistance();
+			double nearest = range * range;
+			ForgeDirection side = getAttachedSide();
+			AxisAlignedBB area = boundingBox.expand(side.offsetX == 0 ? range : DEPTH, side.offsetY == 0 ? range : DEPTH, side.offsetZ == 0 ? range : DEPTH);
+			for (EntityLivingBase entity : (List<EntityLivingBase>) worldObj.getEntitiesWithinAABB(EntityLivingBase.class, area)) {
+				double distance = getDistanceSqToEntity(entity);
+				if (entity instanceof IMob && distance < nearest && !isOnSameTeam(entity) && isSuitableTarget(entity, false)) {
+					nearest = distance;
+					target = entity;
+				}
+			}
+			return target != null;
+		}
+
+		@Override
+		public void startExecuting() {
+			setAttackTarget(target);
+			super.startExecuting();
 		}
 	}
 }

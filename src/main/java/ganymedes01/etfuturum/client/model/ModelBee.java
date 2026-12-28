@@ -93,7 +93,7 @@ public class ModelBee extends ModelBase {
 		this.rightAntenna.rotateAngleX = 0.0F;
 		this.body.rotateAngleX = 0.0F;
 		this.body.rotationPointY = 19.0F;
-		boolean flag = entityIn.onGround && Math.abs(getMovementLengthSquared(entityIn)) < 0.05D;
+		boolean flag = entityIn.onGround && getMovementLengthSquared(entityIn) < 1.0E-7D;
 		if (flag) {
 			this.rightWing.rotateAngleY = -0.2618F;
 			this.rightWing.rotateAngleZ = 0.0F;

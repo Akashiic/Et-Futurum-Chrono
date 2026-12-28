@@ -2,11 +2,15 @@ package ganymedes01.etfuturum.entities;
 
 import cpw.mods.fml.common.network.ByteBufUtils;
 import cpw.mods.fml.common.registry.IEntityAdditionalSpawnData;
+import ganymedes01.etfuturum.ModItems;
+import ganymedes01.etfuturum.items.ItemLingeringPotion;
 import io.netty.buffer.ByteBuf;
+import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.projectile.EntityPotion;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.util.MathHelper;
 import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.world.World;
 
@@ -37,8 +41,13 @@ public class EntityLingeringPotion extends EntityPotion implements IEntityAdditi
 		if (worldObj.isRemote)
 			return;
 
-		worldObj.spawnEntityInWorld(new EntityLingeringEffect(worldObj, this));
-		worldObj.playAuxSFX(2002, (int) Math.round(posX), (int) Math.round(posY), (int) Math.round(posZ), stack.getItemDamage());
+		if (!((ItemLingeringPotion) ModItems.LINGERING_POTION.get()).getEffects(stack).isEmpty()) {
+			Entity hit = mop.entityHit;
+			EntityLingeringEffect cloud = new EntityLingeringEffect(worldObj, stack, getThrower());
+			cloud.setPosition(hit == null ? posX : hit.posX, hit == null ? posY : hit.boundingBox.minY, hit == null ? posZ : hit.posZ);
+			worldObj.spawnEntityInWorld(cloud);
+		}
+		worldObj.playAuxSFX(2002, MathHelper.floor_double(posX), MathHelper.floor_double(posY), MathHelper.floor_double(posZ), stack.getItemDamage());
 		setDead();
 	}
 
