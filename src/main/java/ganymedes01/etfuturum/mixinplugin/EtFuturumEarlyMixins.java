@@ -356,6 +356,11 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("mobsight.MixinEntityLivingBase");
 		}
 
+		if (ConfigEntities.enableModernDismounting) {
+			mixins.add("dismounting.MixinEntity");
+			mixins.add("dismounting.MixinEntityLivingBase");
+		}
+
 		if (ConfigEntities.enableModernMeleeAttacks) {
 			mixins.add("melee.MixinEntityAIAttackOnCollide");
 		}
