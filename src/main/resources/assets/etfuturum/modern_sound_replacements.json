@@ -1,31 +1,55 @@
 {
+	"dig.grass": {
+		"category": "block",
+		"replace": true,
+		"sounds": [
+			{"name": "minecraft_26.4.1:dig/grass1"},
+			{"name": "minecraft_26.4.1:dig/grass2"},
+			{"name": "minecraft_26.4.1:dig/grass3"},
+			{"name": "minecraft_26.4.1:dig/grass4"}
+		]
+	},
+	"tile.piston.in": {
+		"category": "block",
+		"replace": true,
+		"sounds": [
+			{"name": "minecraft_26.4.1:tile/piston/in"}
+		]
+	},
+	"tile.piston.out": {
+		"category": "block",
+		"replace": true,
+		"sounds": [
+			{"name": "minecraft_26.4.1:tile/piston/out"}
+		]
+	},
 	"dig.gravel": {
 		"category": "block",
 		"replace": true,
 		"sounds": [
-			{"name": "dig/gravel1"},
+			{"name": "minecraft_26.4.1:dig/gravel1"},
 			{"name": "minecraft_26.4.1:dig/gravel2"},
-			{"name": "dig/gravel2"},
-			{"name": "dig/gravel3"}
+			{"name": "minecraft_26.4.1:dig/gravel3"},
+			{"name": "minecraft_26.4.1:dig/gravel4"}
 		]
 	},
 	"step.gravel": {
 		"category": "neutral",
 		"replace": true,
 		"sounds": [
-			{"name": "step/gravel4"},
-			{"name": "step/gravel1"},
-			{"name": "step/gravel2"},
-			{"name": "step/gravel3"}
+			{"name": "minecraft_26.4.1:step/gravel1"},
+			{"name": "minecraft_26.4.1:step/gravel2"},
+			{"name": "minecraft_26.4.1:step/gravel3"},
+			{"name": "minecraft_26.4.1:step/gravel4"}
 		]
 	},
 	"mob.cat.hiss": {
 		"category": "neutral",
 		"replace": true,
 		"sounds": [
-			{"name": "mob/cat/hiss1", "volume": 0.4},
-			{"name": "mob/cat/hiss2", "volume": 0.4},
-			{"name": "mob/cat/hiss3", "volume": 0.4}
+			{"name": "minecraft_26.4.1:mob/cat/hiss1", "volume": 0.4},
+			{"name": "minecraft_26.4.1:mob/cat/hiss2", "volume": 0.4},
+			{"name": "minecraft_26.4.1:mob/cat/hiss3", "volume": 0.4}
 		]
 	},
 	"mob.cat.hitt": {
@@ -52,8 +76,8 @@
 		"replace": true,
 		"sounds": [
 			{"name": "minecraft_26.4.1:mob/cat/purr1", "volume": 0.7},
-			{"name": "mob/cat/purr2", "volume": 0.7},
-			{"name": "mob/cat/purr3", "volume": 0.7}
+			{"name": "minecraft_26.4.1:mob/cat/purr2", "volume": 0.7},
+			{"name": "minecraft_26.4.1:mob/cat/purr3", "volume": 0.7}
 		]
 	},
 	"mob.cat.purreow": {

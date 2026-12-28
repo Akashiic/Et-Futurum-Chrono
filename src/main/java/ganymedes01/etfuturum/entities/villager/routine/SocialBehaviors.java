@@ -350,7 +350,12 @@ final class SocialBehaviors {
 				boolean isOpen = customer.openContainer instanceof ContainerMerchant;
 				mind.villager.setCustomer(null);
 				if (isOpen && customer instanceof EntityPlayerMP player) {
-					player.closeScreen();
+					//The fake players of other mods don't have a connection
+					if (player.playerNetServerHandler != null) {
+						player.closeScreen();
+					} else {
+						player.closeContainer();
+					}
 				}
 				return true;
 			}

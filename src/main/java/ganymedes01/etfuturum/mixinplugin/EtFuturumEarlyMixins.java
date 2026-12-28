@@ -322,6 +322,7 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 		if (ConfigEntities.enableModernAnimals) {
 			mixins.add("animals.MixinEntityAIPanic");
 			mixins.add("animals.MixinEntityAITempt");
+			mixins.add("animals.MixinEntityChicken");
 			mixins.add("animals.MixinEntityCow");
 			mixins.add("animals.MixinEntityHorse");
 			mixins.add("animals.MixinEntityMooshroom");

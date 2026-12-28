@@ -59,4 +59,9 @@ public abstract class MixinEntityOcelot extends EntityTameable {
 	private boolean refuseSmallFish(boolean isFood, ItemStack stack) {
 		return isFood && (stack.getItemDamage() <= etfuturum$SALMON || !etfuturum$isModern());
 	}
+
+	@ModifyReturnValue(method = "getSoundVolume", at = @At("RETURN"))
+	private float speakUp(float volume) {
+		return etfuturum$isModern() ? 1 : volume;
+	}
 }

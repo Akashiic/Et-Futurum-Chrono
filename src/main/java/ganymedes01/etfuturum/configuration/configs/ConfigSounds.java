@@ -179,7 +179,7 @@ public class ConfigSounds extends ConfigBase {
 
 		bookPageTurn = getBoolean("bookPageTurn", catMisc, true, "Changes the click in the book GUI to have a page turn sound instead of the menu click.");
 
-		modernVanillaSounds = getBoolean("modernVanillaSounds", catMisc, true, "Use the current sounds of what Mojang changed since 1.7.10: digging gravel, cats, chickens, the footsteps of chickens, horse armor, anvils, the harp of note blocks, swimming and the buttons of menus.");
+		modernVanillaSounds = getBoolean("modernVanillaSounds", catMisc, true, "Use the current sounds of what Mojang changed since 1.7.10: digging grass, gravel, pistons, cats, chickens, the footsteps of chickens, horse armor, anvils, the harp of note blocks, swimming and the buttons of menus.");
 		interfaceSounds = getBoolean("interfaceSounds", catMisc, true, "New sounds for achievements, the air bubbles that pop underwater and creating maps.");
 		registerAllModernSounds = getBoolean("registerAllModernSounds", catMisc, false, "Download and register every sound of the version of Minecraft the new sounds come from, even the ones this mod does not use, for commands, maps and other mods. They are named \"minecraft_26.4.1:<sound>\".");
 

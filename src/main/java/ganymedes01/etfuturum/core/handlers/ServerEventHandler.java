@@ -54,6 +54,8 @@ import ganymedes01.etfuturum.core.utils.helpers.OperatorBlocks;
 import ganymedes01.etfuturum.elytra.IElytraEntityTrackerEntry;
 import ganymedes01.etfuturum.elytra.IElytraPlayer;
 
+import ganymedes01.etfuturum.entities.EntityAbstractNautilus;
+import ganymedes01.etfuturum.entities.EntityAxolotl;
 import ganymedes01.etfuturum.entities.EntityBoostingFireworkRocket;
 import ganymedes01.etfuturum.entities.EntityBrownMooshroom;
 import ganymedes01.etfuturum.entities.EntityCamelHusk;
@@ -152,6 +154,7 @@ import net.minecraft.entity.monster.EntityZombie;
 import net.minecraft.entity.passive.EntityAnimal;
 import net.minecraft.entity.passive.EntityChicken;
 import net.minecraft.entity.passive.EntityCow;
+import net.minecraft.entity.passive.EntityHorse;
 import net.minecraft.entity.passive.EntityMooshroom;
 import net.minecraft.entity.passive.EntityPig;
 import net.minecraft.entity.passive.EntitySheep;
@@ -1769,7 +1772,7 @@ public class ServerEventHandler {
 			if (!animal.isChild()) {
 				if (isNewFood(animal, stack) && animal.getGrowingAge() == 0)
 					setAnimalInLove(animal, event.entityPlayer, stack);
-			} else if (ConfigEntities.enableBabyGrowthBoost && isFoodItem(animal, stack) && !(animal instanceof EntityWolf wolf && wolf.isTamed() && wolf.getHealth() < wolf.getMaxHealth())) {
+			} else if (ConfigEntities.enableBabyGrowthBoost && isFoodItem(animal, stack) && !feedsOwnBabies(animal) && !(animal instanceof EntityWolf wolf && wolf.isTamed() && wolf.getHealth() < wolf.getMaxHealth())) {
 				feedBaby(animal, event.entityPlayer, stack);
 			}
 
@@ -1829,7 +1832,7 @@ public class ServerEventHandler {
 
 	private void feedBaby(EntityAnimal animal, EntityPlayer player, ItemStack stack) {
 		int currentAge = animal.getGrowingAge();
-		int age = (int) (-currentAge * 0.1F);
+		int age = (int) (-currentAge / 20 * 0.1F) * 20;
 		animal.setGrowingAge(currentAge + age);
 		player.swingItem();
 		MobSoundHandler.playEatSound(animal);
@@ -1845,6 +1848,13 @@ public class ServerEventHandler {
 		if (!player.capabilities.isCreativeMode)
 			if (--stack.stackSize <= 0)
 				player.inventory.setInventorySlotContents(player.inventory.currentItem, null);
+	}
+
+	/**
+	 * These already grow when they are clicked with food.
+	 */
+	private static boolean feedsOwnBabies(EntityAnimal animal) {
+		return animal instanceof EntityHorse || animal instanceof EntityAxolotl || animal instanceof EntityAbstractNautilus;
 	}
 
 	private boolean isFoodItem(EntityAnimal animal, ItemStack food) {
