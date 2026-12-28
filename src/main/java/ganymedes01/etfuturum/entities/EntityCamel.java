@@ -744,7 +744,7 @@ public class EntityCamel extends EntityHorse implements SeatedMount, IHeadTurnLi
 		}
 		if (isSitting()) {
 			standUp();
-		} else if (getAITarget() == null && !isBurning()) {
+		} else if (getAITarget() == null && !PanicCauses.isAlarmed(this)) {
 			sitDown();
 		}
 	}

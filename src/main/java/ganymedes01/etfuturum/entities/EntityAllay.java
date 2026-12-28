@@ -283,7 +283,7 @@ public class EntityAllay extends EntityCreature implements INoGravityEntity, Vib
 			noteBlockTicks--;
 		}
 		if ((ticksExisted + getEntityId()) % JUKEBOX_CHECK_INTERVAL == 0) {
-			setState(DANCING, getAITarget() == null && !isBurning() && isJukeboxNear());
+			setState(DANCING, getAITarget() == null && !PanicCauses.isAlarmed(this) && isJukeboxNear());
 		}
 		if (pickupCooldown > 0) {
 			pickupCooldown--;

@@ -200,7 +200,7 @@ public class EntityHappyGhast extends EntityAnimal implements SeatedMount {
 			}
 			return true;
 		}
-		if (stack != null && stack.getItem() instanceof ItemShears && hasHarness() && !isRidden()) {
+		if (stack != null && stack.getItem() instanceof ItemShears && !player.isSneaking() && hasHarness() && !isRidden()) {
 			if (!worldObj.isRemote) {
 				dropHarness();
 				playSound(getSound("unequip"), 1, 1);
@@ -849,7 +849,7 @@ public class EntityHappyGhast extends EntityAnimal implements SeatedMount {
 
 		@Override
 		public boolean shouldExecute() {
-			return isChild() && (getAITarget() != null || isBurning()) && flyAround(5, 4, 2);
+			return isChild() && (getAITarget() != null || PanicCauses.isAlarmed(EntityHappyGhast.this)) && flyAround(5, 4, 2);
 		}
 	}
 

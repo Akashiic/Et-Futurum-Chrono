@@ -80,7 +80,12 @@ public class EntityFrog extends EntityAnimal implements EntityAILongJump.Jumper,
 		tasks.addTask(3, new TongueTask());
 		tasks.addTask(4, new LaySpawnTask());
 		tasks.addTask(5, new FindLandTask());
-		tasks.addTask(6, new EntityAILongJump<>(this, 100, 140, 4, 2));
+		tasks.addTask(6, new EntityAILongJump<>(this, 100, 140, 4, 2) {
+			@Override
+			public boolean shouldExecute() {
+				return !pregnant && super.shouldExecute();
+			}
+		});
 		tasks.addTask(7, new CroakTask());
 		tasks.addTask(8, new StrollTask());
 		tasks.addTask(9, new EntityAIWatchClosest(this, EntityPlayer.class, 6, 0.045F));
@@ -347,7 +352,7 @@ public class EntityFrog extends EntityAnimal implements EntityAILongJump.Jumper,
 		int bestDistance = Integer.MAX_VALUE;
 		for (int x = -range; x <= range; x++) {
 			for (int z = -range; z <= range; z++) {
-				for (int y = -range / 2; y <= range / 2; y++) {
+				for (int y = -range; y <= range; y++) {
 					int distance = Math.abs(x) + Math.abs(y) + Math.abs(z);
 					BlockPos pos = start.add(x, y, z);
 					if (distance < bestDistance && (x != 0 || z != 0) && isLand(pos) && condition.test(pos)) {
@@ -361,7 +366,9 @@ public class EntityFrog extends EntityAnimal implements EntityAILongJump.Jumper,
 	}
 
 	private boolean isLand(BlockPos pos) {
-		return worldObj.isAirBlock(pos.getX(), pos.getY(), pos.getZ()) && World.doesBlockHaveSolidTopSurface(worldObj, pos.getX(), pos.getY() - 1, pos.getZ());
+		Block block = worldObj.getBlock(pos.getX(), pos.getY(), pos.getZ());
+		return !block.getMaterial().isLiquid() && block.getCollisionBoundingBoxFromPool(worldObj, pos.getX(), pos.getY(), pos.getZ()) == null
+				&& World.doesBlockHaveSolidTopSurface(worldObj, pos.getX(), pos.getY() - 1, pos.getZ());
 	}
 
 	private static BlockPos findPlaceForSpawn(World world, BlockPos pos) {
@@ -585,7 +592,7 @@ public class EntityFrog extends EntityAnimal implements EntityAILongJump.Jumper,
 			if (!isInWater() || ticksExisted < nextSearch) {
 				return false;
 			}
-			nextSearch = ticksExisted + SEARCH_TICKS + rand.nextInt(SEARCH_TICKS);
+			nextSearch = ticksExisted + SEARCH_TICKS;
 			land = findLand(RANGE, pos -> true);
 			return land != null;
 		}
