@@ -4,6 +4,7 @@ import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import ganymedes01.etfuturum.ModItems;
 import ganymedes01.etfuturum.client.sound.ModSounds;
+import ganymedes01.etfuturum.core.utils.PlantRules;
 import ganymedes01.etfuturum.core.utils.Utils;
 import ganymedes01.etfuturum.lib.Reference;
 import net.minecraft.block.BlockBush;
@@ -51,7 +52,7 @@ public class BlockBerryBush extends BlockBush implements IGrowable {
 		if (world.getBlockMetadata(x, y, z) >= 3)
 			return;
 		int i = world.getBlockMetadata(x, y, z);
-		if (i < 3 && world.rand.nextInt(5) == 0 && world.getBlockLightValue(x, y, z) >= 9) {
+		if (i < 3 && world.rand.nextInt(5) == 0 && PlantRules.hasLightToGrow(world, x, y + 1, z)) {
 			world.setBlockMetadataWithNotify(x, y, z, i + 1, 2);
 		}
 	}
@@ -110,7 +111,7 @@ public class BlockBerryBush extends BlockBush implements IGrowable {
 			//We check for if the plant is in the first berried stage (meta 2, the plant has berries on meta 2 and 3) and if we're holding bone meal.
 			//This is so we grow the berries to the final meta, 3 instead of picking them if the meta is 2.
 			if (!world.isRemote && !world.restoringBlockSnapshots) {
-				ItemStack stack = new ItemStack(ModItems.SWEET_BERRIES.get(), 1 + world.rand.nextInt(i));
+				ItemStack stack = new ItemStack(ModItems.SWEET_BERRIES.get(), i - 1 + world.rand.nextInt(2));
 				float f = 0.7F;
 				double d0 = world.rand.nextFloat() * f + (1.0F - f) * 0.5D;
 				double d1 = world.rand.nextFloat() * f + (1.0F - f) * 0.5D;

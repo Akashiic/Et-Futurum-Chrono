@@ -3,6 +3,7 @@ package ganymedes01.etfuturum.blocks;
 import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.ModItems;
 import ganymedes01.etfuturum.client.sound.ModSounds;
+import ganymedes01.etfuturum.core.utils.PlantRules;
 import ganymedes01.etfuturum.core.utils.Utils;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockBush;
@@ -35,10 +36,14 @@ public class BlockBambooShoot extends BlockBush implements IGrowable {
 	@Override
 	public void updateTick(World world, int x, int y, int z, Random rand) {
 		super.updateTick(world, x, y, z, rand);
-		if (rand.nextInt(3) == 0 && world.isAirBlock(x, y + 1, z) && world.getBlockLightValue(x, y, z) >= 9) {
-			world.setBlock(x, y, z, ModBlocks.BAMBOO.get(), 0, 3);
-			world.setBlock(x, y + 1, z, ModBlocks.BAMBOO.get(), 2, 3);
+		if (rand.nextInt(3) == 0 && world.isAirBlock(x, y + 1, z) && PlantRules.hasLightToGrow(world, x, y + 1, z)) {
+			growBamboo(world, x, y, z);
 		}
+	}
+
+	private void growBamboo(World world, int x, int y, int z) {
+		world.setBlock(x, y, z, ModBlocks.BAMBOO.get(), 0, 3);
+		world.setBlock(x, y + 1, z, ModBlocks.BAMBOO.get(), 2, 3);
 	}
 
 	@Override
@@ -72,6 +77,6 @@ public class BlockBambooShoot extends BlockBush implements IGrowable {
 	 */
 	@Override
 	public void func_149853_b(World worldIn, Random random, int x, int y, int z) {
-		updateTick(worldIn, x, y, z, random);
+		growBamboo(worldIn, x, y, z);
 	}
 }
