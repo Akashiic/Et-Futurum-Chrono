@@ -83,9 +83,9 @@ public class ModelBabyFox extends AnimatedModel<EntityFox> {
 	private void sleep() {
 		body.rotateAngleZ = -PI / 2;
 		body.rotateAngleX = -PI / 18;
-		body.rotationPointX--;
-		body.rotationPointY++;
-		body.rotationPointZ--;
+		body.rotationPointX -= 1.5F;
+		body.rotationPointY += 1.5F;
+		body.rotationPointZ -= 1.5F;
 		tail.rotateAngleX = -2.1817F;
 		tail.rotationPointX -= 0.7F;
 		tail.rotationPointY += 0.9F;
@@ -104,8 +104,8 @@ public class ModelBabyFox extends AnimatedModel<EntityFox> {
 		tail.rotationPointZ -= 2 * SCALE;
 		head.rotationPointY -= 0.75F;
 		rightFrontLeg.rotateAngleX = leftFrontLeg.rotateAngleX = -PI / 12;
-		rightFrontLeg.rotationPointZ--;
-		leftFrontLeg.rotationPointZ--;
+		rightFrontLeg.rotationPointZ -= 1.5F;
+		leftFrontLeg.rotationPointZ -= 1.5F;
 		rightHindLeg.rotationPointZ -= 3.75F;
 		leftHindLeg.rotationPointZ -= 3.75F;
 		//Or else they flicker where they touch

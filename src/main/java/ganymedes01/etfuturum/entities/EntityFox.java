@@ -16,6 +16,8 @@ import ganymedes01.etfuturum.entities.ai.TargetPredicate;
 import ganymedes01.etfuturum.entities.villager.VillagePlaces;
 import ganymedes01.etfuturum.lib.Reference;
 import ganymedes01.etfuturum.spectator.SpectatorMode;
+import ganymedes01.etfuturum.vibration.VibrationEvent;
+import ganymedes01.etfuturum.vibration.VibrationManager;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.command.IEntitySelector;
@@ -1371,6 +1373,7 @@ public class EntityFox extends EntityAnimal {
 
                     EntityFox.this.playSound(Reference.MCAssetVer + ":block.sweet_berry_bush.pick_berries", 1.0F, 1.0F);
                     EntityFox.this.worldObj.setBlockMetadataWithNotify(x, y, z, 1, 2);
+                    VibrationManager.emit(worldObj, VibrationEvent.BLOCK_CHANGE, x, y, z, EntityFox.this, null);
                 }
             }
         }

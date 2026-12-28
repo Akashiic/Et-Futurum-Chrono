@@ -69,6 +69,7 @@ public class EntityHusk extends EntityZombie {
 	@Override
 	public IEntityLivingData onSpawnWithEgg(IEntityLivingData data) {
 		data = super.onSpawnWithEgg(data);
+		setVillager(false);
 		if (spawnsNaturally && ConfigEntities.enableCamels && !isChild() && ridingEntity == null && rand.nextFloat() < CAMEL_CHANCE) {
 			EntityCamelHusk.spawnWithRiders(this);
 		}

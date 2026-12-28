@@ -441,7 +441,7 @@ public class EntityLlama extends EntityAnimal implements IRangedAttackMob {
 
 	@Override
 	public double getMountedYOffset() {
-		return 1.27D;
+		return 1.37D;
 	}
 
 	@Override

@@ -149,7 +149,7 @@ public class ModelCat<T extends EntityOcelot> extends AnimatedModel<T> {
 
 	private void sitAsBaby() {
 		body.rotateAngleX -= 0.4363F;
-		body.rotationPointY += 1;
+		body.rotationPointY += 1.25F;
 		head.rotationPointZ += 0.75F;
 		tail1.rotateAngleX += 0.5454F;
 		tail1.rotationPointY += 4;
@@ -178,14 +178,14 @@ public class ModelCat<T extends EntityOcelot> extends AnimatedModel<T> {
 		body.rotationPointX += 1;
 		head.rotateAngleX = Utils.lerp(amount, head.rotateAngleX, (float) Math.PI / 18);
 		head.rotateAngleZ = Utils.lerp(amount, head.rotateAngleZ, (float) -Math.PI * 5 / 12);
-		head.rotationPointX += 1;
+		head.rotationPointX += 1.5F;
 		head.rotationPointY += 0.75F;
 		head.rotationPointZ -= 0.5F;
 		rightFrontLeg.rotateAngleX = (float) -Math.PI / 4;
 		rightFrontLeg.rotationPointX += 3.5F;
 		rightFrontLeg.rotationPointY -= 0.5F;
 		leftFrontLeg.rotateAngleX = -HALF_PI;
-		leftFrontLeg.rotationPointX += 1;
+		leftFrontLeg.rotationPointX += 1.5F;
 		leftFrontLeg.rotationPointY -= 1;
 		leftFrontLeg.rotationPointZ -= 2;
 		rightHindLeg.rotateAngleX = (float) Math.PI * 2 / 9;
@@ -194,7 +194,7 @@ public class ModelCat<T extends EntityOcelot> extends AnimatedModel<T> {
 		rightHindLeg.rotationPointX += 2.5F;
 		rightHindLeg.rotationPointY -= 0.25F;
 		rightHindLeg.rotationPointZ += 0.5F;
-		leftHindLeg.rotationPointX += 1;
+		leftHindLeg.rotationPointX += 1.5F;
 		leftHindLeg.rotationPointZ -= 1;
 		tail1.rotateAngleX += Utils.lerp(tailAmount, tail1.rotateAngleX, (float) -Math.PI / 6);
 		tail1.rotateAngleZ -= tailAmount * (float) Math.PI / 18;

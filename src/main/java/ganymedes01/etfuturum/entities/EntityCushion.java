@@ -217,12 +217,9 @@ public class EntityCushion extends Entity implements IEntityAdditionalSpawnData 
 		return true;
 	}
 
-	/**
-	 * Seats players as low as on the ground.
-	 */
 	@Override
 	public double getMountedYOffset() {
-		return 0.15D;
+		return height;
 	}
 
 	@Override

@@ -7,6 +7,7 @@ import ganymedes01.etfuturum.entities.ai.EntityAITemptWith;
 import ganymedes01.etfuturum.entities.ai.SlowMotion;
 import ganymedes01.etfuturum.leash.Leashes;
 import ganymedes01.etfuturum.lib.Reference;
+import ganymedes01.etfuturum.spectator.SpectatorMode;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.Entity;
@@ -55,7 +56,6 @@ public class EntityHappyGhast extends EntityAnimal implements SeatedMount {
 	private static final float RIDDEN_SPEED = (float) (FLYING_SPEED * 3.9D);
 	private static final float RIDDEN_TURN_SPEED = 0.08F;
 	private static final double RIDER_DISTANCE = 1.7D;
-	private static final double RIDER_DEPTH = 0.1D;
 	private static final double DISMOUNT_HEIGHT = 0.1D;
 	private static final double DISMOUNT_DISTANCE = 6;
 	private static final double TOP_TOLERANCE = 0.1D;
@@ -360,7 +360,7 @@ public class EntityHappyGhast extends EntityAnimal implements SeatedMount {
 	@Override
 	public void placeRider(Entity rider, int slot) {
 		float angle = (renderYawOffset + slot * 90) * RADIANS;
-		rider.setPosition(posX - MathHelper.sin(angle) * RIDER_DISTANCE, boundingBox.maxY - RIDER_DEPTH + rider.getYOffset(), posZ + MathHelper.cos(angle) * RIDER_DISTANCE);
+		rider.setPosition(posX - MathHelper.sin(angle) * RIDER_DISTANCE, boundingBox.maxY + RidingHeights.getRiderOffset(rider, this), posZ + MathHelper.cos(angle) * RIDER_DISTANCE);
 	}
 
 	@Override
@@ -393,7 +393,7 @@ public class EntityHappyGhast extends EntityAnimal implements SeatedMount {
 	}
 
 	private boolean isAbove(EntityPlayer player, double margin, double height) {
-		return !(player.ridingEntity instanceof EntityHappyGhast) && !(player.ridingEntity instanceof EntityMobSeat)
+		return !SpectatorMode.isSpectator(player) && !(player.ridingEntity instanceof EntityHappyGhast) && !(player.ridingEntity instanceof EntityMobSeat)
 				&& player.boundingBox.minY >= boundingBox.maxY - TOP_TOLERANCE && player.boundingBox.minY <= boundingBox.maxY + height
 				&& Math.abs(player.posX - posX) <= width / 2 + margin && Math.abs(player.posZ - posZ) <= width / 2 + margin;
 	}

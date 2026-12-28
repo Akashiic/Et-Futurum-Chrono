@@ -121,7 +121,7 @@ public class EntityShulker extends EntityGolem implements IMob {
 
 	@Override
 	protected boolean canDespawn() {
-		return !isNoDespawnRequired();
+		return false;
 	}
 
 	@Override

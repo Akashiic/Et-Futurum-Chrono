@@ -167,9 +167,18 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 
 		if (ConfigExperiments.enableSculk || ConfigEntities.enableWardens) {
 			mixins.add("vibrations.MixinEntity");
+			mixins.add("vibrations.MixinEntityAIEatGrass");
+			mixins.add("vibrations.MixinEntityDragon");
+			mixins.add("vibrations.MixinEntityFireworkRocket");
+			mixins.add("vibrations.MixinEntityHorse");
+			mixins.add("vibrations.MixinEntityItemFrame");
+			mixins.add("vibrations.MixinEntityLivingBase");
 			mixins.add("vibrations.MixinEntityPlayer");
+			mixins.add("vibrations.MixinEntitySnowman");
+			mixins.add("vibrations.MixinEntityWitch");
 			mixins.add("vibrations.MixinItemBucket");
 			mixins.add("vibrations.MixinProjectile");
+			mixins.add("vibrations.MixinVehicle");
 		}
 
 		if (ConfigMixins.enableElytra) {
@@ -479,8 +488,21 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("effectparticles.MixinEntityLivingBase");
 		}
 
-		if (ConfigEntities.enableZombieHorses) {
-			mixins.add("zombiehorse.MixinEntityZombie");
+		mixins.add("headturn.MixinEntityBodyHelper");
+		mixins.add("headturn.MixinEntityLookHelper");
+
+		if (ConfigEntities.enableModernDespawning) {
+			mixins.add("despawning.MixinEntityLiving");
+		}
+
+		if (ConfigEntities.enableModernImmunities) {
+			mixins.add("immunities.MixinEntityLivingBase");
+		}
+
+		if (ConfigEntities.modernRidingHeights) {
+			mixins.add("ridingheights.MixinEntity");
+			mixins.add("ridingheights.MixinEntityChicken");
+			mixins.add("ridingheights.MixinEntityHorse");
 		}
 
 		if (ConfigSounds.mobInteractionSounds) {
@@ -973,9 +995,12 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 				mixins.add("blockmodels.client.MixinRenderItem");
 				mixins.add("blockmodels.client.MixinRenderPlayer_Head");
 				mixins.add("moblayers.client.MixinGlowingEyes");
+				mixins.add("moblayers.client.MixinModelBiped");
+				mixins.add("moblayers.client.MixinModelBlaze");
 				mixins.add("moblayers.client.MixinModelCreeper");
 				mixins.add("moblayers.client.MixinModelSpider");
 				mixins.add("moblayers.client.MixinModelWitch");
+				mixins.add("moblayers.client.MixinModelWolf");
 				mixins.add("moblayers.client.MixinRenderWither");
 				mixins.add("moblayers.client.MixinRendererLivingEntity");
 				mixins.add("moblayers.client.MixinRenderIronGolem");

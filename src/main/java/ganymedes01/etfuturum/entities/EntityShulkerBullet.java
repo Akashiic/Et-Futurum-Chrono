@@ -5,6 +5,8 @@ import ganymedes01.etfuturum.core.utils.Utils;
 import ganymedes01.etfuturum.lib.Reference;
 import ganymedes01.etfuturum.potion.ModPotions;
 import ganymedes01.etfuturum.spectator.SpectatorMode;
+import ganymedes01.etfuturum.vibration.VibrationEvent;
+import ganymedes01.etfuturum.vibration.VibrationManager;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
@@ -238,11 +240,17 @@ public class EntityShulkerBullet extends Entity {
 		return leftOwner || shooter == null || entity != shooter && entity != shooter.ridingEntity && entity != shooter.riddenByEntity;
 	}
 
+	private void destroy() {
+		setDead();
+		VibrationManager.emit(VibrationEvent.ENTITY_DAMAGE, this);
+	}
+
 	private boolean hitSomething() {
 		List<Entity> targets = Utils.getEntitiesInPath(this, MathHelper.clamp_float((ticksExisted - 2) / 20F, 0, 0.3F), this::canHit);
 		if (!targets.isEmpty()) {
+			VibrationManager.emit(VibrationEvent.PROJECTILE_LAND, this);
 			hitEntity(targets.get(0));
-			setDead();
+			destroy();
 			return true;
 		}
 		Vec3 start = Vec3.createVectorHelper(posX, posY, posZ);
@@ -250,9 +258,10 @@ public class EntityShulkerBullet extends Entity {
 			return false;
 		}
 		setPosition(posX + motionX, posY + motionY, posZ + motionZ);
+		VibrationManager.emit(VibrationEvent.PROJECTILE_LAND, this);
 		((WorldServer) worldObj).func_147487_a/*spawnParticles*/("largeexplode", posX, posY, posZ, 2, 0.2D, 0.2D, 0.2D, 0);
 		playSound(Reference.MCAssetVer + ":entity.shulker_bullet.hit", 1, 1);
-		setDead();
+		destroy();
 		return true;
 	}
 
@@ -269,7 +278,7 @@ public class EntityShulkerBullet extends Entity {
 		if (!worldObj.isRemote && !isDead) {
 			playSound(Reference.MCAssetVer + ":entity.shulker_bullet.hurt", 1, 1);
 			((WorldServer) worldObj).func_147487_a/*spawnParticles*/("crit", posX, posY, posZ, 15, 0.2D, 0.2D, 0.2D, 0);
-			setDead();
+			destroy();
 		}
 		return true;
 	}

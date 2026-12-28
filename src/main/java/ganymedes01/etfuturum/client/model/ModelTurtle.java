@@ -4,7 +4,7 @@ import ganymedes01.etfuturum.client.animation.AnimatedPart;
 import ganymedes01.etfuturum.entities.EntityTurtle;
 import net.minecraft.util.MathHelper;
 
-public class ModelTurtle extends AnimatedModel<EntityTurtle> {
+public class ModelTurtle extends AnimatedQuadrupedModel<EntityTurtle> {
 
 	private static final float LYING_DOWN = (float) Math.PI / 2;
 
@@ -25,6 +25,7 @@ public class ModelTurtle extends AnimatedModel<EntityTurtle> {
 		root.child("left_hind_leg", 3.5F, 22, 11).box(1, 12, -2, 0, 0, 4, 1, 10);
 		root.child("right_front_leg", -5, 21, -4).box(27, 30, -13, 0, -2, 13, 1, 5);
 		root.child("left_front_leg", 5, 21, -4).box(27, 24, 0, 0, -2, 13, 1, 5);
+		model.findParts();
 		return model;
 	}
 
@@ -37,14 +38,13 @@ public class ModelTurtle extends AnimatedModel<EntityTurtle> {
 		root.child("left_hind_leg", 2, 23.9F, 2.5F).box(-1, 1, 0, 0, -0.5F, 2, 0, 1);
 		root.child("right_front_leg", -2, 23.9F, -0.5F).box(8, 6, -2, 0, -0.5F, 2, 0, 1);
 		root.child("left_front_leg", 2, 23.9F, -0.5F).box(8, 7, 0, 0, -0.5F, 2, 0, 1);
+		model.findParts();
 		return model;
 	}
 
 	@Override
 	protected void animate(EntityTurtle turtle, float limbSwing, float limbSwingAmount, float age, float headYaw, float headPitch) {
-		AnimatedPart head = root.get("head");
-		head.rotateAngleX = headPitch * RADIANS;
-		head.rotateAngleY = headYaw * RADIANS;
+		super.animate(turtle, limbSwing, limbSwingAmount, age, headYaw, headPitch);
 		if (!baby) {
 			root.get("egg_belly").showModel = turtle.hasEgg();
 			if (turtle.hasEgg()) {
@@ -56,16 +56,16 @@ public class ModelTurtle extends AnimatedModel<EntityTurtle> {
 			float step = limbSwing * 5;
 			float front = MathHelper.cos(laying ? step * 4 : step) * 8 * limbSwingAmount * (laying ? 2 : 1);
 			float hind = MathHelper.cos(step) * 3 * limbSwingAmount;
-			root.get("right_front_leg").rotateAngleY = -front;
-			root.get("left_front_leg").rotateAngleY = front;
-			root.get("right_hind_leg").rotateAngleY = -hind;
-			root.get("left_hind_leg").rotateAngleY = hind;
+			rightFrontLeg.rotateAngleY = -front;
+			leftFrontLeg.rotateAngleY = front;
+			rightHindLeg.rotateAngleY = -hind;
+			leftHindLeg.rotateAngleY = hind;
 		} else {
 			float swing = MathHelper.cos(limbSwing * 0.6662F * 0.6F) * 0.5F * limbSwingAmount;
-			root.get("right_hind_leg").rotateAngleX = swing;
-			root.get("left_hind_leg").rotateAngleX = -swing;
-			root.get("right_front_leg").rotateAngleZ = -swing;
-			root.get("left_front_leg").rotateAngleZ = swing;
+			rightHindLeg.rotateAngleX = swing;
+			leftHindLeg.rotateAngleX = -swing;
+			rightFrontLeg.rotateAngleZ = -swing;
+			leftFrontLeg.rotateAngleZ = swing;
 		}
 	}
 }
