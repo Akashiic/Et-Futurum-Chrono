@@ -1,6 +1,7 @@
 package ganymedes01.etfuturum.entities.ai.walking;
 
 import com.github.bsideup.jabel.Desugar;
+import ganymedes01.etfuturum.core.utils.helpers.BlockPos;
 import ganymedes01.etfuturum.compat.CompatBelowCore;
 import ganymedes01.etfuturum.entities.EntityWarden;
 import ganymedes01.etfuturum.entities.ModernMobs;
@@ -129,6 +130,22 @@ public final class WalkingPathFinder {
 			Arrays.fill(finder.sides, null);
 			Arrays.fill(finder.heap, 0, finder.heapSize, null);
 		}
+	}
+
+	/**
+	 * Removes the places where the mob would rather not be, whatever is around them.
+	 */
+	public static void removeUnpleasant(EntityLiving mob, List<BlockPos> places) {
+		WalkingPathFinder finder = INSTANCE;
+		finder.mob = mob;
+		finder.world = mob.worldObj;
+		finder.minY = CompatBelowCore.getMinY(mob.worldObj);
+		finder.blockTypes.clear();
+		WalkingCosts.fill(finder.costs, mob);
+		places.removeIf(place -> finder.getCost(finder.getPlaceType(place.getX(), place.getY(), place.getZ())) != 0);
+		finder.mob = null;
+		finder.world = null;
+		finder.chunk = null;
 	}
 
 	private Result search(EntityLiving entity, int reach, float range) {

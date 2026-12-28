@@ -70,8 +70,6 @@ public class EntityCamel extends EntityHorse implements SeatedMount, IHeadTurnLi
 	private static final int SIT_DOWN_TIME = 40;
 	private static final int STAND_UP_TIME = 52;
 	private static final int MIN_POSE_TIME = 400;
-	private static final int SIT_DOWN_CHANCE = 180;
-	private static final int STAND_UP_CHANCE = 90;
 	private static final int LEASH_PULL_DISTANCE = 6;
 	private static final float MAX_HEAD_YAW = 30;
 	private static final int FIND_PASSENGER_TIME = 100;
@@ -125,7 +123,15 @@ public class EntityCamel extends EntityHorse implements SeatedMount, IHeadTurnLi
 		tasks.addTask(6, new EntityAIIdleWalk(this, 2, 1, 1, 1, EntityPlayer.class, 6) {
 			@Override
 			public boolean shouldExecute() {
-				return !refusesToMove() && super.shouldExecute();
+				if (!getNavigator().noPath()) {
+					return false;
+				}
+				boolean still = refusesToMove();
+				if (rand.nextInt(still ? 2 : 4) == 0) {
+					changePoseWhileIdle();
+					return false;
+				}
+				return still ? rest() : super.shouldExecute();
 			}
 		});
 	}
@@ -727,17 +733,19 @@ public class EntityCamel extends EntityHorse implements SeatedMount, IHeadTurnLi
 	@Override
 	protected void updateAITick() {
 		super.updateAITick();
-		if (isChangingPose() || !canChangePose()) {
+		if (isSitting() && !isChangingPose() && !getLeashed() && !getNavigator().noPath() && canChangePose()) {
+			standUp();
+		}
+	}
+
+	private void changePoseWhileIdle() {
+		if (getPoseTime() < MIN_POSE_TIME || !canRest() || getSteeringPlayer() != null || isInWater() || getLeashed() || !onGround || !canChangePose()) {
 			return;
 		}
-		if (isSitting() && !getLeashed() && !getNavigator().noPath()) {
+		if (isSitting()) {
 			standUp();
-		} else if (getPoseTime() >= MIN_POSE_TIME && rand.nextInt(isSitting() ? STAND_UP_CHANCE : SIT_DOWN_CHANCE) == 0 && canRest() && !isInWater() && !getLeashed() && onGround) {
-			if (isSitting()) {
-				standUp();
-			} else if (getAITarget() == null && !isBurning() && getNavigator().noPath()) {
-				sitDown();
-			}
+		} else if (getAITarget() == null && !isBurning()) {
+			sitDown();
 		}
 	}
 

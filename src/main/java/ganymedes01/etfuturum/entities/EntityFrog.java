@@ -15,6 +15,8 @@ import ganymedes01.etfuturum.vibration.VibrationManager;
 import ganymedes01.etfuturum.world.overworld.biome.OverworldBiome;
 import ganymedes01.etfuturum.world.overworld.biome.OverworldBiome.Climate;
 import net.minecraft.block.Block;
+import net.minecraft.block.BlockTrapDoor;
+import net.minecraft.block.material.Material;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityAgeable;
 import net.minecraft.entity.EntityLivingBase;
@@ -253,7 +255,23 @@ public class EntityFrog extends EntityAnimal implements EntityAILongJump.Jumper,
 
 	@Override
 	public boolean prefersToLandOn(World world, int x, int y, int z) {
-		return world.getBlock(x, y, z) == Blocks.waterlily || world.getBlock(x, y - 1, z) == ModBlocks.BIG_DRIPLEAF.get() && world.isAirBlock(x, y, z);
+		Block block = world.getBlock(x, y, z);
+		return block == Blocks.waterlily || ModBlocks.BIG_DRIPLEAF.isEnabled() && block == ModBlocks.BIG_DRIPLEAF.get();
+	}
+
+	@Override
+	public boolean canAlwaysLandOn(World world, int x, int y, int z) {
+		if (!canLandIn(world, x, y, z)) {
+			return false;
+		}
+		Block block = world.getBlock(x, y, z);
+		return prefersToLandOn(world, x, y, z) || prefersToLandOn(world, x, y - 1, z) || block instanceof BlockTrapDoor
+				|| block.getMaterial() == Material.air && world.getBlock(x, y - 1, z) instanceof BlockTrapDoor;
+	}
+
+	@Override
+	public boolean canLandIn(World world, int x, int y, int z) {
+		return !world.getBlock(x, y - 1, z).getMaterial().isLiquid() && !world.getBlock(x, y, z).getMaterial().isLiquid() && !world.getBlock(x, y + 1, z).getMaterial().isLiquid();
 	}
 
 	@Override
