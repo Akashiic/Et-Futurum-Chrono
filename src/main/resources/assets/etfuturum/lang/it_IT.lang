@@ -2889,3 +2889,13 @@ itemGroup.modern.spawnEggs=Uova generatrici
 itemGroup.modern.tools=Attrezzi e utilità
 potion.water.postfix=Ampolla d'acqua
 item.etfuturum.tipped_arrow.potion.water.name=Freccia d'acqua
+
+item.etfuturum.spawn_egg.donkey.name=Uovo generatore di asino
+item.etfuturum.spawn_egg.mule.name=Uovo generatore di mulo
+item.etfuturum.spawn_egg.zombie_horse.name=Uovo generatore di cavallo zombi
+item.etfuturum.spawn_egg.skeleton_horse.name=Uovo generatore di cavallo scheletro
+item.etfuturum.spawn_egg.wither_skeleton.name=Uovo generatore di scheletro di Wither
+item.etfuturum.spawn_egg.iron_golem.name=Uovo generatore di golem di ferro
+item.etfuturum.spawn_egg.snow_golem.name=Uovo generatore di golem di neve
+item.etfuturum.spawn_egg.wither.name=Uovo generatore di Wither
+item.etfuturum.spawn_egg.ender_dragon.name=Uovo generatore di Enderdrago

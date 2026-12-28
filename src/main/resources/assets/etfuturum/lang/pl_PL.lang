@@ -2889,3 +2889,13 @@ itemGroup.modern.spawnEggs=Jaja przyzywające
 itemGroup.modern.tools=Narzędzia i przybory
 potion.water.postfix=Butelka wody
 item.etfuturum.tipped_arrow.potion.water.name=Strzała chlapiąca
+
+item.etfuturum.spawn_egg.donkey.name=Jajo przyzywające osła
+item.etfuturum.spawn_egg.mule.name=Jajo przyzywające muła
+item.etfuturum.spawn_egg.zombie_horse.name=Jajo przyzywające konia-zombie
+item.etfuturum.spawn_egg.skeleton_horse.name=Jajo przyzywające konia-szkieleta
+item.etfuturum.spawn_egg.wither_skeleton.name=Jajo przyzywające witherowego szkieleta
+item.etfuturum.spawn_egg.iron_golem.name=Jajo przyzywające żelaznego golema
+item.etfuturum.spawn_egg.snow_golem.name=Jajo przyzywające śnieżnego golema
+item.etfuturum.spawn_egg.wither.name=Jajo przyzywające withera
+item.etfuturum.spawn_egg.ender_dragon.name=Jajo przyzywające smoka Endu

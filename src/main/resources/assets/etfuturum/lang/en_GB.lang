@@ -392,3 +392,13 @@ options.skinCustomisation.title=Skin Customisation
 itemGroup.modern.coloredBlocks=Coloured Blocks
 itemGroup.modern.inventory=Inventory
 itemGroup.modern.search=Search
+
+item.etfuturum.spawn_egg.donkey.name=Donkey Spawn Egg
+item.etfuturum.spawn_egg.mule.name=Mule Spawn Egg
+item.etfuturum.spawn_egg.zombie_horse.name=Zombie Horse Spawn Egg
+item.etfuturum.spawn_egg.skeleton_horse.name=Skeleton Horse Spawn Egg
+item.etfuturum.spawn_egg.wither_skeleton.name=Wither Skeleton Spawn Egg
+item.etfuturum.spawn_egg.iron_golem.name=Iron Golem Spawn Egg
+item.etfuturum.spawn_egg.snow_golem.name=Snow Golem Spawn Egg
+item.etfuturum.spawn_egg.wither.name=Wither Spawn Egg
+item.etfuturum.spawn_egg.ender_dragon.name=Ender Dragon Spawn Egg

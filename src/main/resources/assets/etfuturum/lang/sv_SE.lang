@@ -2889,3 +2889,13 @@ itemGroup.modern.spawnEggs=Skapelseägg
 itemGroup.modern.tools=Verktyg och redskap
 potion.water.postfix=Vattenflaska
 item.etfuturum.tipped_arrow.potion.water.name=Stänkande pil
+
+item.etfuturum.spawn_egg.donkey.name=Skapelseägg för åsna
+item.etfuturum.spawn_egg.mule.name=Skapelseägg för mula
+item.etfuturum.spawn_egg.zombie_horse.name=Skapelseägg för zombiehäst
+item.etfuturum.spawn_egg.skeleton_horse.name=Skapelseägg för skeletthäst
+item.etfuturum.spawn_egg.wither_skeleton.name=Skapelseägg för witherskelett
+item.etfuturum.spawn_egg.iron_golem.name=Skapelseägg för järngolem
+item.etfuturum.spawn_egg.snow_golem.name=Skapelseägg för snögolem
+item.etfuturum.spawn_egg.wither.name=Skapelseägg för Wither
+item.etfuturum.spawn_egg.ender_dragon.name=Skapelseägg för enderdrake

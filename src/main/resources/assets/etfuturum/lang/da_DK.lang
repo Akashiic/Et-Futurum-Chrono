@@ -2889,3 +2889,13 @@ itemGroup.modern.spawnEggs=Fremkaldningsæg
 itemGroup.modern.tools=Værktøjer & redskaber
 potion.water.postfix=Vandflaske
 item.etfuturum.tipped_arrow.potion.water.name=Sprøjtende pil
+
+item.etfuturum.spawn_egg.donkey.name=Æsel fremkaldningsæg
+item.etfuturum.spawn_egg.mule.name=Muldyr fremkaldningsæg
+item.etfuturum.spawn_egg.zombie_horse.name=Zombiehest fremkaldningsæg
+item.etfuturum.spawn_egg.skeleton_horse.name=Skelethest fremkaldningsæg
+item.etfuturum.spawn_egg.wither_skeleton.name=Witherskelet fremkaldningsæg
+item.etfuturum.spawn_egg.iron_golem.name=Jerngolem fremkaldningsæg
+item.etfuturum.spawn_egg.snow_golem.name=Snemand fremkaldningsæg
+item.etfuturum.spawn_egg.wither.name=Wither fremkaldningsæg
+item.etfuturum.spawn_egg.ender_dragon.name=Ender-drage fremkaldningsæg

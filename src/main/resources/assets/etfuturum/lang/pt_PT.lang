@@ -3100,3 +3100,13 @@ itemGroup.modern.spawnEggs=Ovos de invocação
 itemGroup.modern.tools=Ferramentas
 potion.water.postfix=Frasco de Água
 item.etfuturum.tipped_arrow.potion.water.name=Flecha sem Efeito
+
+item.etfuturum.spawn_egg.donkey.name=Ovo de Invocação de Burro
+item.etfuturum.spawn_egg.mule.name=Ovo de Invocação de Mula
+item.etfuturum.spawn_egg.zombie_horse.name=Ovo de Invocação de Cavalo-Zombie
+item.etfuturum.spawn_egg.skeleton_horse.name=Ovo de Invocação de Cavalo-Esqueleto
+item.etfuturum.spawn_egg.wither_skeleton.name=Ovo de Invocação de Esqueleto do Wither
+item.etfuturum.spawn_egg.iron_golem.name=Ovo de Invocação de Golem de Ferro
+item.etfuturum.spawn_egg.snow_golem.name=Ovo de Invocação de Boneco de Neve
+item.etfuturum.spawn_egg.wither.name=Ovo de invocação do Wither
+item.etfuturum.spawn_egg.ender_dragon.name=Ovo de Invocação do Dragão do Ender

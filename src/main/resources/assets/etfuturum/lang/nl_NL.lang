@@ -2889,3 +2889,13 @@ itemGroup.modern.spawnEggs=Spawneieren
 itemGroup.modern.tools=Gereedschap en gebruiksvoorwerpen
 potion.water.postfix=Waterfles
 item.etfuturum.tipped_arrow.potion.water.name=Pijl der spatting
+
+item.etfuturum.spawn_egg.donkey.name=Ezelspawnei
+item.etfuturum.spawn_egg.mule.name=Muilezelspawnei
+item.etfuturum.spawn_egg.zombie_horse.name=Zombiepaardenspawnei
+item.etfuturum.spawn_egg.skeleton_horse.name=Skeletpaardenspawnei
+item.etfuturum.spawn_egg.wither_skeleton.name=Witherskelettenspawnei
+item.etfuturum.spawn_egg.iron_golem.name=IJzergolemspawnei
+item.etfuturum.spawn_egg.snow_golem.name=Sneeuwgolemspawnei
+item.etfuturum.spawn_egg.wither.name=Witherspawnei
+item.etfuturum.spawn_egg.ender_dragon.name=Enderdrakenspawnei

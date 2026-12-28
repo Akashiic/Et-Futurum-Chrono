@@ -2889,3 +2889,13 @@ itemGroup.modern.spawnEggs=Luomismunat
 itemGroup.modern.tools=Työkalut
 potion.water.postfix=Vesipullo
 item.etfuturum.tipped_arrow.potion.water.name=Roiskenuoli
+
+item.etfuturum.spawn_egg.donkey.name=Luo aasi
+item.etfuturum.spawn_egg.mule.name=Luo muuli
+item.etfuturum.spawn_egg.zombie_horse.name=Luo zombihevonen
+item.etfuturum.spawn_egg.skeleton_horse.name=Luo luurankohevonen
+item.etfuturum.spawn_egg.wither_skeleton.name=Luo wither-luuranko
+item.etfuturum.spawn_egg.iron_golem.name=Luo rautagolem
+item.etfuturum.spawn_egg.snow_golem.name=Luo lumigolem
+item.etfuturum.spawn_egg.wither.name=Luo wither
+item.etfuturum.spawn_egg.ender_dragon.name=Luo ender-lohikäärme

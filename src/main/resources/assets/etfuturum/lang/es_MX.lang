@@ -2889,3 +2889,13 @@ itemGroup.modern.spawnEggs=Criaturas
 itemGroup.modern.tools=Herramientas
 potion.water.postfix=Botella de agua
 item.etfuturum.tipped_arrow.potion.water.name=Flecha salpicante
+
+item.etfuturum.spawn_egg.donkey.name=Generar burro
+item.etfuturum.spawn_egg.mule.name=Generar mula
+item.etfuturum.spawn_egg.zombie_horse.name=Generar caballo zombi
+item.etfuturum.spawn_egg.skeleton_horse.name=Generar caballo esquelético
+item.etfuturum.spawn_egg.wither_skeleton.name=Generar esqueleto del Wither
+item.etfuturum.spawn_egg.iron_golem.name=Generar gólem de hierro
+item.etfuturum.spawn_egg.snow_golem.name=Generar gólem de nieve
+item.etfuturum.spawn_egg.wither.name=Generar Wither
+item.etfuturum.spawn_egg.ender_dragon.name=Generar dragón

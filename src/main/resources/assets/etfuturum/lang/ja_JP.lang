@@ -2889,3 +2889,13 @@ itemGroup.modern.spawnEggs=スポーンエッグ
 itemGroup.modern.tools=道具と実用品
 potion.water.postfix=水入り瓶
 item.etfuturum.tipped_arrow.potion.water.name=水の矢
+
+item.etfuturum.spawn_egg.donkey.name=ロバのスポーンエッグ
+item.etfuturum.spawn_egg.mule.name=ラバのスポーンエッグ
+item.etfuturum.spawn_egg.zombie_horse.name=ゾンビホースのスポーンエッグ
+item.etfuturum.spawn_egg.skeleton_horse.name=スケルトンホースのスポーンエッグ
+item.etfuturum.spawn_egg.wither_skeleton.name=ウィザースケルトンのスポーンエッグ
+item.etfuturum.spawn_egg.iron_golem.name=アイアンゴーレムのスポーンエッグ
+item.etfuturum.spawn_egg.snow_golem.name=スノウゴーレムのスポーンエッグ
+item.etfuturum.spawn_egg.wither.name=ウィザーのスポーンエッグ
+item.etfuturum.spawn_egg.ender_dragon.name=エンダードラゴンのスポーンエッグ

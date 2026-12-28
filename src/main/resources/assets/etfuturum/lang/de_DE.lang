@@ -3449,3 +3449,13 @@ itemGroup.modern.spawnEggs=Spawn‐Eier
 itemGroup.modern.tools=Werkzeuge & Hilfsmittel
 potion.water.postfix=Wasserflasche
 item.etfuturum.tipped_arrow.potion.water.name=Nasser Pfeil
+
+item.etfuturum.spawn_egg.donkey.name=Esel-Spawn-Ei
+item.etfuturum.spawn_egg.mule.name=Maultier-Spawn-Ei
+item.etfuturum.spawn_egg.zombie_horse.name=Zombiepferde-Spawn-Ei
+item.etfuturum.spawn_egg.skeleton_horse.name=Skelettpferde-Spawn-Ei
+item.etfuturum.spawn_egg.wither_skeleton.name=Wither-Skelett-Spawn-Ei
+item.etfuturum.spawn_egg.iron_golem.name=Eisengolem-Spawn-Ei
+item.etfuturum.spawn_egg.snow_golem.name=Schneegolem-Spawn-Ei
+item.etfuturum.spawn_egg.wither.name=Wither-Spawn-Ei
+item.etfuturum.spawn_egg.ender_dragon.name=Enderdrachen-Spawn-Ei

@@ -1191,3 +1191,14 @@ painting/wasteland = painting/wasteland
 painting/water = painting/water
 painting/wind = painting/wind
 painting/wither = painting/wither
+
+# Spawn eggs of the mobs of 1.7.10 that have none there
+items/donkey_spawn_egg = item/donkey_spawn_egg
+items/mule_spawn_egg = item/mule_spawn_egg
+items/zombie_horse_spawn_egg = item/zombie_horse_spawn_egg
+items/skeleton_horse_spawn_egg = item/skeleton_horse_spawn_egg
+items/wither_skeleton_spawn_egg = item/wither_skeleton_spawn_egg
+items/iron_golem_spawn_egg = item/iron_golem_spawn_egg
+items/snow_golem_spawn_egg = item/snow_golem_spawn_egg
+items/wither_spawn_egg = item/wither_spawn_egg
+items/ender_dragon_spawn_egg = item/ender_dragon_spawn_egg

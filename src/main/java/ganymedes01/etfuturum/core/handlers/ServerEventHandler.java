@@ -96,6 +96,7 @@ import ganymedes01.etfuturum.gamerule.DoWeatherCycle;
 import ganymedes01.etfuturum.gamerule.PlayersSleepingPercentage;
 import ganymedes01.etfuturum.gamerule.RandomTickSpeed;
 import ganymedes01.etfuturum.items.ItemArrowTipped;
+import ganymedes01.etfuturum.items.ItemMobSpawnEgg;
 import ganymedes01.etfuturum.items.equipment.ItemCopperArmour;
 import ganymedes01.etfuturum.lib.Reference;
 import ganymedes01.etfuturum.network.AttackYawMessage;
@@ -1352,6 +1353,21 @@ public class ServerEventHandler {
 							}
 						}
 
+						if (ConfigFunctions.mobSpawnerEgging && oldBlock == Blocks.mob_spawner && heldStack != null && heldStack.getItem() instanceof ItemMobSpawnEgg
+								&& world.getTileEntity(x, y, z) instanceof TileEntityMobSpawner spawner && ItemMobSpawnEgg.setSpawner(heldStack, spawner.func_145881_a())) {
+							player.swingItem();
+							if (!world.isRemote) {
+								event.setResult(Result.ALLOW);
+								event.setCanceled(true);
+							}
+							spawner.markDirty();
+							world.markBlockForUpdate(x, y, z);
+							if (!player.capabilities.isCreativeMode) {
+								heldStack.stackSize--;
+							}
+							return;
+						}
+
 						//Grass pathing/Log Stripping
 						//This is nested into the same function since they use similar checks
 						if (heldStack != null) {
@@ -1810,6 +1826,10 @@ public class ServerEventHandler {
 		World world = event.entityPlayer.worldObj;
 
 		Entity target = event.target;
+		if (stack != null && stack.getItem() instanceof ItemMobSpawnEgg && ItemMobSpawnEgg.spawnBaby(stack, event.entityPlayer, target)) {
+			event.setCanceled(true);
+			return;
+		}
 		if (target instanceof EntityAnimal && stack != null) {
 			EntityAnimal animal = (EntityAnimal) event.target;
 			if (!animal.isChild()) {

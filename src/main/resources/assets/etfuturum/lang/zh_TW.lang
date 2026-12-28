@@ -3100,3 +3100,13 @@ itemGroup.modern.spawnEggs=生怪蛋
 itemGroup.modern.tools=工具及實用物品
 potion.water.postfix=水瓶
 item.etfuturum.tipped_arrow.potion.water.name=飛濺之箭
+
+item.etfuturum.spawn_egg.donkey.name=驢子生怪蛋
+item.etfuturum.spawn_egg.mule.name=騾子生怪蛋
+item.etfuturum.spawn_egg.zombie_horse.name=殭屍馬生怪蛋
+item.etfuturum.spawn_egg.skeleton_horse.name=骷髏馬生怪蛋
+item.etfuturum.spawn_egg.wither_skeleton.name=凋零骷髏生怪蛋
+item.etfuturum.spawn_egg.iron_golem.name=鐵魔像生怪蛋
+item.etfuturum.spawn_egg.snow_golem.name=雪人生怪蛋
+item.etfuturum.spawn_egg.wither.name=凋零怪生怪蛋
+item.etfuturum.spawn_egg.ender_dragon.name=終界龍生怪蛋

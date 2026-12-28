@@ -2889,3 +2889,13 @@ itemGroup.modern.spawnEggs=Çağırma Yumurtaları
 itemGroup.modern.tools=Aletler ve Araçlar
 potion.water.postfix=Su Şişesi
 item.etfuturum.tipped_arrow.potion.water.name=Su Oku
+
+item.etfuturum.spawn_egg.donkey.name=Eşek Çağırma Yumurtası
+item.etfuturum.spawn_egg.mule.name=Katır Çağırma Yumurtası
+item.etfuturum.spawn_egg.zombie_horse.name=Zombi At Çağırma Yumurtası
+item.etfuturum.spawn_egg.skeleton_horse.name=İskelet At Çağırma Yumurtası
+item.etfuturum.spawn_egg.wither_skeleton.name=Wither İskeleti Çağırma Yumurtası
+item.etfuturum.spawn_egg.iron_golem.name=Demir Golem Çağırma Yumurtası
+item.etfuturum.spawn_egg.snow_golem.name=Kar Golemi Çağırma Yumurtası
+item.etfuturum.spawn_egg.wither.name=Wither Çağırma Yumurtası
+item.etfuturum.spawn_egg.ender_dragon.name=Ender Ejderhası Çağırma Yumurtası

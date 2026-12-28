@@ -2889,3 +2889,13 @@ itemGroup.modern.spawnEggs=Œufs d'apparition
 itemGroup.modern.tools=Outils et utilitaires
 potion.water.postfix=Fiole d'eau
 item.etfuturum.tipped_arrow.potion.water.name=Flèche à eau
+
+item.etfuturum.spawn_egg.donkey.name=Oeuf d'apparition d'âne
+item.etfuturum.spawn_egg.mule.name=Oeuf d'apparition de mule
+item.etfuturum.spawn_egg.zombie_horse.name=Oeuf d'apparition de cheval-zombie
+item.etfuturum.spawn_egg.skeleton_horse.name=Oeuf d'apparition de cheval-squelette
+item.etfuturum.spawn_egg.wither_skeleton.name=Oeuf d'apparition de Wither squelette
+item.etfuturum.spawn_egg.iron_golem.name=Oeuf d'apparition de golem de fer
+item.etfuturum.spawn_egg.snow_golem.name=Oeuf d'apparition de golem de neige
+item.etfuturum.spawn_egg.wither.name=Oeuf d'apparition de Wither
+item.etfuturum.spawn_egg.ender_dragon.name=Oeuf d'apparition d'Ender Dragon

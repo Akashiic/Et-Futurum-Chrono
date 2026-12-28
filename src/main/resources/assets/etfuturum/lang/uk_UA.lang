@@ -2889,3 +2889,13 @@ itemGroup.modern.spawnEggs=Яйця виклику
 itemGroup.modern.tools=Інструменти й прилади
 potion.water.postfix=Пляшка води
 item.etfuturum.tipped_arrow.potion.water.name=Вибухова стріла
+
+item.etfuturum.spawn_egg.donkey.name=Яйце виклику віслюка
+item.etfuturum.spawn_egg.mule.name=Яйце виклику мула
+item.etfuturum.spawn_egg.zombie_horse.name=Яйце виклику зомбоконя
+item.etfuturum.spawn_egg.skeleton_horse.name=Яйце виклику коня-скелета
+item.etfuturum.spawn_egg.wither_skeleton.name=Яйце виклику візера-скелета
+item.etfuturum.spawn_egg.iron_golem.name=Яйце виклику залізного ґолема
+item.etfuturum.spawn_egg.snow_golem.name=Яйце виклику снігового ґолема
+item.etfuturum.spawn_egg.wither.name=Яйце виклику візера
+item.etfuturum.spawn_egg.ender_dragon.name=Яйце виклику дракона Енду
