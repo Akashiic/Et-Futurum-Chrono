@@ -55,6 +55,7 @@ public class EntityAxolotl extends EntityAnimal implements IBucketable {
 	private static final Set<String> ALWAYS_HUNTED = ImmutableSet.of("etfuturum.drowned", "etfuturum.guardian", "etfuturum.elder_guardian");
 	private static final int VARIANT = 16;
 	private static final int PLAYING_DEAD = 17;
+	private static final int SPLASH_AIR = 1800;
 	private static final int FULL_AIR = 6000;
 	private static final int BABY_AGE = -24000;
 	private static final int PLAY_DEAD_TICKS = 200;
@@ -224,6 +225,11 @@ public class EntityAxolotl extends EntityAnimal implements IBucketable {
 	}
 
 	/* Breeding */
+
+	/** When someone throws a bottle of water. */
+	public void rehydrate() {
+		setAir(Math.min(getAir() + SPLASH_AIR, FULL_AIR));
+	}
 
 	@Override
 	public boolean interact(EntityPlayer player) {

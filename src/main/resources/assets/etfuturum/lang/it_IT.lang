@@ -2887,3 +2887,5 @@ itemGroup.modern.redstone=Redstone
 itemGroup.modern.search=Cerca...
 itemGroup.modern.spawnEggs=Uova generatrici
 itemGroup.modern.tools=Attrezzi e utilità
+potion.water.postfix=Ampolla d'acqua
+item.etfuturum.tipped_arrow.potion.water.name=Freccia d'acqua

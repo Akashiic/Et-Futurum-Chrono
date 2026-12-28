@@ -296,7 +296,7 @@ public class ModRecipes {
 		}
 
 		if (ModItems.RABBIT_FOOT.isEnabled()) {
-			PotionHelper.potionRequirements.put(Potion.jump.getId(), "0 & 1 & !2 & 3");
+			PotionHelper.potionRequirements.put(Potion.jump.getId(), "0 & 1 & !2 & 3 & 3+6");
 			PotionHelper.potionAmplifiers.put(Potion.jump.getId(), "5");
 			Potion.jump.liquidColor = 0x22FF4C;
 		}

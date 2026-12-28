@@ -2887,3 +2887,5 @@ itemGroup.modern.redstone=Redstone
 itemGroup.modern.search=Búsqueda
 itemGroup.modern.spawnEggs=Criaturas
 itemGroup.modern.tools=Herramientas y útiles
+potion.water.postfix=Frasco con agua
+item.etfuturum.tipped_arrow.potion.water.name=Flecha de salpicadura

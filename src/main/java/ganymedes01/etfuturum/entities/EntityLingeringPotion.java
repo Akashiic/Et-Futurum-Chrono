@@ -2,8 +2,8 @@ package ganymedes01.etfuturum.entities;
 
 import cpw.mods.fml.common.network.ByteBufUtils;
 import cpw.mods.fml.common.registry.IEntityAdditionalSpawnData;
-import ganymedes01.etfuturum.ModItems;
 import ganymedes01.etfuturum.items.ItemLingeringPotion;
+import ganymedes01.etfuturum.potion.SplashWater;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
@@ -41,7 +41,9 @@ public class EntityLingeringPotion extends EntityPotion implements IEntityAdditi
 		if (worldObj.isRemote)
 			return;
 
-		if (!((ItemLingeringPotion) ModItems.LINGERING_POTION.get()).getEffects(stack).isEmpty()) {
+		if (SplashWater.isWater(stack)) {
+			SplashWater.splash(this, mop);
+		} else if (!ItemLingeringPotion.getCloudEffects(stack).isEmpty()) {
 			Entity hit = mop.entityHit;
 			EntityLingeringEffect cloud = new EntityLingeringEffect(worldObj, stack, getThrower());
 			cloud.setPosition(hit == null ? posX : hit.posX, hit == null ? posY : hit.boundingBox.minY, hit == null ? posZ : hit.posZ);

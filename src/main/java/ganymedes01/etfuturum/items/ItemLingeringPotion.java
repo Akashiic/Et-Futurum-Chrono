@@ -4,10 +4,12 @@ import com.google.common.collect.HashMultimap;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import ganymedes01.etfuturum.EtFuturum;
+import ganymedes01.etfuturum.ModItems;
 import ganymedes01.etfuturum.configuration.configs.ConfigBlocksItems;
 import ganymedes01.etfuturum.core.utils.Utils;
 import ganymedes01.etfuturum.dispenser.DispenserBehaviourLingeringPotion;
 import ganymedes01.etfuturum.entities.EntityLingeringPotion;
+import ganymedes01.etfuturum.potion.ModernBrewing;
 import ganymedes01.etfuturum.potion.ModernPotion;
 import ganymedes01.etfuturum.potion.PotionNames;
 import net.minecraft.block.BlockDispenser;
@@ -78,10 +80,20 @@ public class ItemLingeringPotion extends ItemPotion {
 		return stack;
 	}
 
+	/**
+	 * @return What the cloud of such a potion gives, never null
+	 */
+	public static List<PotionEffect> getCloudEffects(ItemStack stack) {
+		return ((ItemLingeringPotion) ModItems.LINGERING_POTION.get()).getEffects(stack);
+	}
+
 	@Override
 	public List<PotionEffect> getEffects(int meta) {
+		return shorten(super.getEffects(meta));
+	}
+
+	private static List<PotionEffect> shorten(List<PotionEffect> effects2) {
 		List<PotionEffect> effects = new ArrayList<PotionEffect>();
-		List<PotionEffect> effects2 = super.getEffects(meta);
 
 		if (effects2 != null && !effects2.isEmpty())
 			for (PotionEffect effect : effects2) {
@@ -112,7 +124,7 @@ public class ItemLingeringPotion extends ItemPotion {
 					list.add(potioneffect);
 			}
 
-			return list;
+			return shorten(list);
 		}
 		return getEffects(stack.getItemDamage());
 	}
@@ -140,7 +152,7 @@ public class ItemLingeringPotion extends ItemPotion {
 			return s + StatCollector.translateToLocal(s1).trim();
 		}
 		s1 = PotionHelper.func_77905_c(stack.getItemDamage());
-		return StatCollector.translateToLocal(s1).trim() + " " + super.getItemStackDisplayName(stack);
+		return s + StatCollector.translateToLocal(s1).trim() + " " + StatCollector.translateToLocal("item.potion.name").trim();
 	}
 
 	@Override
@@ -210,6 +222,7 @@ public class ItemLingeringPotion extends ItemPotion {
 		for (ItemStack potion : potions)
 			if (!isSplash(potion.getItemDamage()))
 				list.add(potion);
+		ModernBrewing.addItems(list, item, false, true);
 	}
 
 	@Override

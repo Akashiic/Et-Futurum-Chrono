@@ -427,13 +427,17 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("luck.MixinEntityFishHook");
 		}
 
-		if (ConfigEnchantsPotions.enableTrialEffects || ConfigEnchantsPotions.enableTurtleMaster || ConfigEnchantsPotions.enableLuck) {
+		if (ConfigEnchantsPotions.enableTrialEffects || ConfigEnchantsPotions.enableTurtleMaster || ConfigEnchantsPotions.enableLuck || ConfigEnchantsPotions.modernBrewing) {
 			mixins.add("modernpotions.MixinPotionHelper");
 			mixins.add("modernpotions.MixinItemPotion");
 		}
 
 		mixins.add("potionids.MixinS1DPacketEntityEffect");
 		mixins.add("potionids.MixinS1EPacketRemoveEntityEffect");
+
+		if (ConfigEnchantsPotions.modernBrewing) {
+			mixins.add("modernpotions.MixinEntityPotion");
+		}
 
 		if (ConfigEnchantsPotions.modernEffectColors) {
 			mixins.add("effectparticles.MixinEntityLivingBase");
@@ -862,7 +866,7 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 				mixins.add("swiftsneak.client.MixinMovementInputFromOptions");
 			}
 
-			if (ConfigEnchantsPotions.enableTrialEffects || ConfigEnchantsPotions.enableTurtleMaster || ConfigEnchantsPotions.enableLuck) {
+			if (ConfigEnchantsPotions.enableTrialEffects || ConfigEnchantsPotions.enableTurtleMaster || ConfigEnchantsPotions.enableLuck || ConfigEnchantsPotions.modernBrewing) {
 				mixins.add("modernpotions.client.MixinItemPotion");
 			}
 

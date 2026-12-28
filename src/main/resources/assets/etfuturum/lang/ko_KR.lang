@@ -2887,3 +2887,5 @@ itemGroup.modern.redstone=레드스톤 블록
 itemGroup.modern.search=아이템 검색
 itemGroup.modern.spawnEggs=생성 알
 itemGroup.modern.tools=도구 및 유용한 물건
+potion.water.postfix=물병
+item.etfuturum.tipped_arrow.potion.water.name=분무 화살

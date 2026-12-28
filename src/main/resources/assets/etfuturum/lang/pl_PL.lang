@@ -2887,3 +2887,5 @@ itemGroup.modern.redstone=Mechanizmy redstone
 itemGroup.modern.search=Szukaj
 itemGroup.modern.spawnEggs=Jaja przyzywające
 itemGroup.modern.tools=Narzędzia i przybory
+potion.water.postfix=Butelka wody
+item.etfuturum.tipped_arrow.potion.water.name=Strzała chlapiąca

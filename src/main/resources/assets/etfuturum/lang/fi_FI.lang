@@ -2887,3 +2887,5 @@ itemGroup.modern.redstone=Redstone-kuutiot
 itemGroup.modern.search=Etsi esineitä
 itemGroup.modern.spawnEggs=Luomismunat
 itemGroup.modern.tools=Työkalut
+potion.water.postfix=Vesipullo
+item.etfuturum.tipped_arrow.potion.water.name=Roiskenuoli

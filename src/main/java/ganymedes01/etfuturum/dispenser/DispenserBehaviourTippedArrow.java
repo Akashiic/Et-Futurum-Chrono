@@ -19,7 +19,9 @@ public class DispenserBehaviourTippedArrow extends BehaviorDefaultDispenseItem {
 			protected IProjectile getProjectileEntity(World world, IPosition pos) {
 				EntityTippedArrow entity = new EntityTippedArrow(world, pos.getX(), pos.getY(), pos.getZ());
 				entity.canBePickedUp = 1;
-				entity.setArrow(stack);
+				ItemStack arrow = stack.copy();
+				arrow.stackSize = 1;
+				entity.setArrow(arrow);
 				return entity;
 			}
 		}.dispense(block, stack);

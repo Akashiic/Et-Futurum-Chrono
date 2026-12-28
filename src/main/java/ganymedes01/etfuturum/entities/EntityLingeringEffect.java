@@ -2,7 +2,6 @@ package ganymedes01.etfuturum.entities;
 
 import cpw.mods.fml.common.network.ByteBufUtils;
 import cpw.mods.fml.common.registry.IEntityAdditionalSpawnData;
-import ganymedes01.etfuturum.ModItems;
 import ganymedes01.etfuturum.items.ItemLingeringPotion;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.entity.Entity;
@@ -11,6 +10,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
+import net.minecraft.potion.PotionHelper;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
 
@@ -140,7 +140,7 @@ public class EntityLingeringEffect extends Entity implements IEntityAdditionalSp
 	@SuppressWarnings("unchecked")
 	private void affectVictims() {
 		victims.values().removeIf(time -> age >= time);
-		List<PotionEffect> effects = ((ItemLingeringPotion) ModItems.LINGERING_POTION.get()).getEffects(stack);
+		List<PotionEffect> effects = ItemLingeringPotion.getCloudEffects(stack);
 		if (effects.isEmpty()) {
 			return;
 		}
@@ -181,7 +181,7 @@ public class EntityLingeringEffect extends Entity implements IEntityAdditionalSp
 		}
 		float radius = waits ? WAITING_RADIUS : getRadius();
 		int count = waits ? 2 : MathHelper.ceiling_float_int((float) Math.PI * radius * radius);
-		int color = colorOverride > 0 ? colorOverride : stack.getItem().getColorFromItemStack(stack, 0);
+		int color = colorOverride > 0 ? colorOverride : PotionHelper.calcPotionLiquidColor(ItemLingeringPotion.getCloudEffects(stack));
 		for (int i = 0; i < count; i++) {
 			double angle = rand.nextDouble() * Math.PI * 2;
 			double distance = Math.sqrt(rand.nextDouble()) * radius;

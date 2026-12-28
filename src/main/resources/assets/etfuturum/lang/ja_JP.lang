@@ -2887,3 +2887,5 @@ itemGroup.modern.redstone=レッドストーン系ブロック
 itemGroup.modern.search=アイテム検索
 itemGroup.modern.spawnEggs=スポーンエッグ
 itemGroup.modern.tools=道具と実用品
+potion.water.postfix=水入り瓶
+item.etfuturum.tipped_arrow.potion.water.name=水の矢
