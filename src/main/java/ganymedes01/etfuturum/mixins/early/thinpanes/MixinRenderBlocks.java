@@ -1,8 +1,7 @@
 package ganymedes01.etfuturum.mixins.early.thinpanes;
 
 import com.llamalad7.mixinextras.sugar.Local;
-import ganymedes01.etfuturum.compat.ModsList;
-import ganymedes01.etfuturum.core.utils.Logger;
+import ganymedes01.etfuturum.compat.CompatGlassPaneRenderer;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockPane;
 import net.minecraft.client.renderer.RenderBlocks;
@@ -11,13 +10,9 @@ import net.minecraft.util.IIcon;
 import net.minecraft.world.IBlockAccess;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
-import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-
-import java.lang.reflect.Field;
-import java.lang.reflect.Method;
 
 @Mixin(value = RenderBlocks.class, priority = 999)
 public abstract class MixinRenderBlocks {
@@ -26,21 +21,6 @@ public abstract class MixinRenderBlocks {
 	public IBlockAccess blockAccess;
 	@Shadow
 	public IIcon overrideBlockTexture;
-
-	@Unique
-	private static volatile boolean etfuturum$errorCaught;
-	@Unique
-	private static volatile boolean etfuturum$populatedFields;
-	@Unique
-	private static volatile Field etfuturum$skipTopEdgeRenderingField;
-	@Unique
-	private static volatile Field etfuturum$skipBottomEdgeRenderingField;
-	@Unique
-	private static volatile Method etfuturum$setupPaneEdgesFunc;
-	@Unique
-	private static volatile Method etfuturum$setupIconsFunc;
-//	private Method renderThickFunc;
-//	private Method renderThinFunc;
 
 	@SuppressWarnings("UnreachableCode")
 	@Inject(method = "renderBlockPane", at = @At(value = "INVOKE_ASSIGN", target = "Lnet/minecraft/block/BlockPane;shouldSideBeRendered(Lnet/minecraft/world/IBlockAccess;IIII)Z", ordinal = 1),
@@ -63,23 +43,9 @@ public abstract class MixinRenderBlocks {
 			double d000 = iicon1.getInterpolatedV(7.0D);
 			double d001 = iicon1.getInterpolatedV(9.0D);
 
-			boolean skipBottom = false;
-			boolean skipTop = false;
-			loadReflectionData();
-			if (etfuturum$populatedFields && !etfuturum$errorCaught) {
-				try {
-//					renderThinField.invoke(null, (RenderBlocks) (Object)this, block, iicon, posX, posY, posZ, flag, flag1, flag2, flag3);
-					if ((boolean) etfuturum$setupIconsFunc.invoke(null, (Object) this, block, iicon, posX, posY, posZ)) {
-						skipBottom = etfuturum$skipBottomEdgeRenderingField.getBoolean(null);
-						skipTop = etfuturum$skipTopEdgeRenderingField.getBoolean(null);
-					}
-				} catch (Exception e) {
-					skipBottom = skipTop = etfuturum$populatedFields = false;
-					etfuturum$errorCaught = true;
-					Logger.error("MCPF compat for glass panes threw an error. Pretending it's off for now (rendering may look wonky!)");
-					e.printStackTrace();
-				}
-			}
+			int skipped = CompatGlassPaneRenderer.getSkippedEdges((RenderBlocks) (Object) this, block, iicon, posX, posY, posZ, false);
+			boolean skipBottom = (skipped & CompatGlassPaneRenderer.SKIP_BOTTOM) != 0;
+			boolean skipTop = (skipped & CompatGlassPaneRenderer.SKIP_TOP) != 0;
 
 			tessellator.addVertexWithUV(d16, posY + 1, d13, d00, d2);
 			tessellator.addVertexWithUV(d16, posY, d13, d00, d3);
@@ -148,24 +114,9 @@ public abstract class MixinRenderBlocks {
 
 		// Not Connected to Anything
 		if (!flag && !flag1 && !flag2 && !flag3) {
-			boolean skipBottom = false;
-			boolean skipTop = false;
-			loadReflectionData();
-			if (etfuturum$populatedFields && !etfuturum$errorCaught) {
-				try {
-//					renderThickField.invoke(null, (RenderBlocks) (Object)this, block, iicon, posX, posY, posZ, flag, flag1, flag2, flag3);
-					if ((boolean) etfuturum$setupIconsFunc.invoke(null, (Object) this, block, iicon, posX, posY, posZ)) {
-						etfuturum$setupPaneEdgesFunc.invoke(null, (Object) this, block, posX, posY, posZ);
-						skipBottom = etfuturum$skipBottomEdgeRenderingField.getBoolean(null);
-						skipTop = etfuturum$skipTopEdgeRenderingField.getBoolean(null);
-					}
-				} catch (Exception e) {
-					skipBottom = skipTop = etfuturum$populatedFields = false;
-					etfuturum$errorCaught = true;
-					Logger.error("MCPF compat for glass panes threw an error. Pretending it's off for now (rendering may look wonky!)");
-					e.printStackTrace();
-				}
-			}
+			int skipped = CompatGlassPaneRenderer.getSkippedEdges((RenderBlocks) (Object) this, block, iicon, posX, posY, posZ, true);
+			boolean skipBottom = (skipped & CompatGlassPaneRenderer.SKIP_BOTTOM) != 0;
+			boolean skipTop = (skipped & CompatGlassPaneRenderer.SKIP_TOP) != 0;
 
 			double d00 = (double) posX + 0.4375F;
 			double d01 = posX + (1 - 0.4375F);
@@ -209,28 +160,6 @@ public abstract class MixinRenderBlocks {
 			}
 
 			cir.setReturnValue(true);
-		}
-	}
-
-	private void loadReflectionData() {
-		if (ModsList.MC_PATCHER_FORGE.isLoaded() && !etfuturum$populatedFields && !etfuturum$errorCaught) {
-			try {
-				Class<?> clss = Class.forName("com.prupe.mcpatcher.ctm.GlassPaneRenderer");
-				etfuturum$skipTopEdgeRenderingField = clss.getDeclaredField("skipTopEdgeRendering");
-				etfuturum$skipBottomEdgeRenderingField = clss.getDeclaredField("skipBottomEdgeRendering");
-				etfuturum$setupPaneEdgesFunc = clss.getDeclaredMethod("setupPaneEdges", RenderBlocks.class, Block.class, int.class, int.class, int.class);
-				etfuturum$setupIconsFunc = clss.getDeclaredMethod("setupIcons", RenderBlocks.class, Block.class, IIcon.class, int.class, int.class, int.class);
-				etfuturum$setupPaneEdgesFunc.setAccessible(true);
-				etfuturum$setupIconsFunc.setAccessible(true);
-//				renderThickField = clss.getDeclaredMethod("renderThick", RenderBlocks.class, Block.class, IIcon.class, int.class, int.class, int.class, boolean.class, boolean.class, boolean.class, boolean.class);
-//				renderThinField = clss.getDeclaredMethod("renderThin", RenderBlocks.class, Block.class, IIcon.class, int.class, int.class, int.class, boolean.class, boolean.class, boolean.class, boolean.class);
-				etfuturum$populatedFields = true;
-			} catch (Exception e) {
-				etfuturum$populatedFields = false;
-				etfuturum$errorCaught = true;
-				Logger.error("MCPF compat failed to set up for stained glass panes. Pretending it's off for now (rendering may look wonky!)");
-				e.printStackTrace();
-			}
 		}
 	}
 }
