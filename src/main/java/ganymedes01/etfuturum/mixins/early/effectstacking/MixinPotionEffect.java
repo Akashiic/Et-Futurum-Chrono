@@ -1,5 +1,7 @@
 package ganymedes01.etfuturum.mixins.early.effectstacking;
 
+import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import ganymedes01.etfuturum.ducks.ILayeredEffect;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.nbt.NBTTagCompound;
@@ -121,17 +123,22 @@ public abstract class MixinPotionEffect implements ILayeredEffect {
 		cir.setReturnValue(true);
 	}
 
-	@Inject(method = "writeCustomPotionEffectToNBT", at = @At("RETURN"))
-	private void etfuturum$writeHidden(NBTTagCompound tag, CallbackInfoReturnable<NBTTagCompound> cir) {
+	//EndlessIDs replaces both of these from their start, so what they return can't be caught from inside
+	@WrapMethod(method = "writeCustomPotionEffectToNBT")
+	private NBTTagCompound etfuturum$writeHidden(NBTTagCompound tag, Operation<NBTTagCompound> original) {
+		NBTTagCompound written = original.call(tag);
 		if (etfuturum$hidden != null) {
-			tag.setTag(ETFUTURUM$HIDDEN_TAG, etfuturum$hidden.writeCustomPotionEffectToNBT(new NBTTagCompound()));
+			written.setTag(ETFUTURUM$HIDDEN_TAG, etfuturum$hidden.writeCustomPotionEffectToNBT(new NBTTagCompound()));
 		}
+		return written;
 	}
 
-	@Inject(method = "readCustomPotionEffectFromNBT", at = @At("RETURN"))
-	private static void etfuturum$readHidden(NBTTagCompound tag, CallbackInfoReturnable<PotionEffect> cir) {
-		if (cir.getReturnValue() != null && tag.hasKey(ETFUTURUM$HIDDEN_TAG)) {
-			((ILayeredEffect) cir.getReturnValue()).etfuturum$setHidden(PotionEffect.readCustomPotionEffectFromNBT(tag.getCompoundTag(ETFUTURUM$HIDDEN_TAG)));
+	@WrapMethod(method = "readCustomPotionEffectFromNBT")
+	private static PotionEffect etfuturum$readHidden(NBTTagCompound tag, Operation<PotionEffect> original) {
+		PotionEffect effect = original.call(tag);
+		if (effect != null && tag.hasKey(ETFUTURUM$HIDDEN_TAG)) {
+			((ILayeredEffect) effect).etfuturum$setHidden(PotionEffect.readCustomPotionEffectFromNBT(tag.getCompoundTag(ETFUTURUM$HIDDEN_TAG)));
 		}
+		return effect;
 	}
 }

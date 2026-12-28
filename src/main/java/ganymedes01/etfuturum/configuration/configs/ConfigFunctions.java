@@ -175,6 +175,7 @@ public class ConfigFunctions extends ConfigBase {
 	public static boolean enableModernPlants;
 	public static boolean enableModernArmor;
 	public static boolean enableModernKnockback;
+	public static boolean enableModernExplosions;
 	public static boolean enableBookGenerations;
 	public static boolean stemsGrowUncarvedPumpkins;
 	public static boolean enableUpdatedHarvestLevels;
@@ -267,6 +268,7 @@ public class ConfigFunctions extends ConfigBase {
 		enableModernPlants = getBoolean("enableModernPlants", catChanges, true, "Plants grow like in the newest version: crops, stems, bamboo and sweet berries also grow at night if they see the sky, crops need light to stay, mushrooms stay in any light, cactuses grow flowers, grass and mycelium die under water, bone meal makes tall grass, and giant spruces make podzol and giant jungle trees get vines when they grow from saplings.");
 		enableModernArmor = getBoolean("enableModernArmor", catChanges, true, "Armor works like in the newest version: strong hits go through a part of it, diamond and netherite armor have toughness against that, and Protection and similar enchantments always take the same part of the damage. Armor of other mods with rules of its own, or with more than 20 armor points in total, keeps the old rules.");
 		enableModernKnockback = getBoolean("enableModernKnockback", catChanges, true, "Knockback resistance makes knockback weaker instead of sometimes stopping it, netherite armor has some of it, and hits do not throw someone in the air higher.");
+		enableModernExplosions = getBoolean("enableModernExplosions", catChanges, true, "Explosions work like in the newest version: they hurt a bit less, plants don't protect from them, TNT explodes at its bottom and digs deeper, each piece of armor with Blast Protection weakens the push, and flying in creative there is none. Without the mobGriefing game rule they also spare items, item frames and armor stands, and ghasts set no fire. The smoke fills the hole evenly and there is less of it in big explosions.");
 		enableBookGenerations = getBoolean("enableBookGenerations", catChanges, true, "Copies of written books say how far they are from the original, and copies of copies can not be copied again.");
 		stemsGrowUncarvedPumpkins = getBoolean("stemsGrowUncarvedPumpkins", catChanges, true, "Pumpkin stems grow the pumpkin without a face, which shears carve. Turn it off if machines of other mods do not harvest it. Needs enableModernPlants and enableUncarvedPumpkin.");
 		enableModernItemProperties = getBoolean("enableModernItemProperties", catChanges, true, "Items burn as long as in the newest version, such as boats, wool, bows and buttons, and have the name color of their new rarity. Burn times that another mod has added are kept.");

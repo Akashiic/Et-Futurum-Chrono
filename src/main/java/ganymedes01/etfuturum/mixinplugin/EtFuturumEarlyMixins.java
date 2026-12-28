@@ -278,6 +278,17 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("knockback.MixinEntityLivingBase");
 		}
 
+		if (ConfigFunctions.enableModernExplosions) {
+			mixins.add("explosions.MixinExplosion");
+			mixins.add("explosions.MixinTntHeight");
+			mixins.add("explosions.MixinTntMinecartHeight");
+			mixins.add("explosions.MixinEntityLargeFireball");
+			mixins.add("explosions.MixinEntityLivingBase");
+			if (side == MixinEnvironment.Side.CLIENT) {
+				mixins.add("explosions.client.MixinExplosion");
+			}
+		}
+
 		if (ConfigFunctions.enableBookGenerations) {
 			mixins.add("bookcopies.MixinRecipeBookCloning");
 		}
