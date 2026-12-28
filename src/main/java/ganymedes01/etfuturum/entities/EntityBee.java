@@ -91,7 +91,7 @@ public class EntityBee extends EntityAnimal implements INoGravityEntity {
 
 	public EntityBee(World worldIn) {
 		super(worldIn);
-		setSize(0.7F, 0.7F);
+		setSize(0.55F, 0.5F);
 
 		navigator = new FlyingPathNavigator(this, worldIn) {
 			@Override
@@ -728,7 +728,7 @@ public class EntityBee extends EntityAnimal implements INoGravityEntity {
 
 	@Override
 	public float getEyeHeight() {
-		return this.height * 0.5F;
+		return this.height * 0.6F;
 	}
 
 	@Override

@@ -57,6 +57,7 @@ public class EntityVex extends EntityMob {
 	public EntityVex(World world) {
 		super(world);
 		experienceValue = 3;
+		isImmuneToFire = true;
 		noClip = true;
 		setSize(0.4F, 0.8F);
 		moveHelper = flight = new VexMoveHelper();

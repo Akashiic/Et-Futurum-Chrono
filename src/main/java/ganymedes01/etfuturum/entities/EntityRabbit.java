@@ -355,7 +355,7 @@ public class EntityRabbit extends EntityAnimal {
 		for (int i = 0; i < j; i++)
 			dropItem(ModItems.RABBIT_HIDE.get(), 1);
 
-		j = rand.nextInt(2);
+		j = 1 + rand.nextInt(1 + fortune);
 
 		for (int i = 0; i < j; i++)
 			if (isBurning())
@@ -363,7 +363,7 @@ public class EntityRabbit extends EntityAnimal {
 			else
 				dropItem(ModItems.RABBIT_RAW.get(), 1);
 
-		if (rand.nextInt(100) <= 10 + fortune)
+		if (hitRencently && rand.nextFloat() < (fortune > 0 ? 0.1F + fortune * 0.03F : 0.1F))
 			entityDropItem(new ItemStack(ModItems.RABBIT_FOOT.get()), 0.0F);
 	}
 

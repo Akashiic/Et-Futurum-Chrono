@@ -395,11 +395,6 @@ public class EntityFox extends EntityAnimal {
         }
     }
 
-    @Override
-    public float getEyeHeight() {
-        return this.isChild() ? this.height * 0.85F : 0.4F;
-    }
-
     public EntityFox.Type getFoxType() {
         return EntityFox.Type.fromId(dataWatcher.getWatchableObjectByte(TYPE));
     }
