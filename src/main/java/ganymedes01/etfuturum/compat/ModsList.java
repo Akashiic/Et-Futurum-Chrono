@@ -28,6 +28,7 @@ public enum ModsList {
 	CAMPFIRE_BACKPORT("campfirebackport"),
 	BACK_IN_SLIME("bis"),
 	MINEFACTORY_RELOADED("MineFactoryReloaded"),
+	FORESTRY("Forestry"),
 	FOAMFIX("foamfix"),
 	MOREPLAYERMODELS("moreplayermodels"),
 	DRAGON_BLOCK_C("jinryuudragonblockc"),

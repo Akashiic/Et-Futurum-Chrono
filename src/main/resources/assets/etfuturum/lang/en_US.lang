@@ -2013,7 +2013,7 @@ efr.nei.weight=Weight
 efr.decoration.only=Decoration only
 
 efr.log.experimental=WARNING: The following experimental features are enabled: [%s]
-efr.log.experimental.bugs=Be sure to report bugs at https://github.com/Roadhog360/Et-Futurum-Requiem/issues
+efr.log.experimental.bugs=Be sure to report bugs at https://github.com/Akashiic/Et-Futurum-Chrono/issues
 efr.critical.badbetterfpsalgorithm1=§4§l[CRITICAL]: §bBetterFPS §ris configured with a bad math algorithm.
 efr.critical.badbetterfpsalgorithm2="rivens-half" or "taylors" should not be used to prevent damage to your world. It is highly advised that you go into its config and change "algorithm" to something else, preferably "vanilla".
 efr.critical.badbetterfpsalgorithm3=This is being shown to you because the aforementioned math algorithms are buggy and generate incorrect numbers, leading to possible save bricking.
