@@ -16,8 +16,8 @@ public class EntityParched extends EntityTippedArrowSkeleton {
 
 	private static final int WEAKNESS_TIME = 600;
 	private static final int WEAKNESS_ARROW = 8200;
-	private static final int SHOT_INTERVAL = 70;
-	private static final int HARD_SHOT_INTERVAL = 50;
+	private static final int SHOT_INTERVAL = 90;
+	private static final int HARD_SHOT_INTERVAL = 70;
 
 	/** Like in {@link EntityHusk}, it is as if it was dark while the super class looks if it has to burn. */
 	private boolean ignoresSunlight;

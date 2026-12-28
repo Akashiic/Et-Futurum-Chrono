@@ -271,7 +271,7 @@ public class EntityShulker extends EntityGolem implements IMob {
 		int x = MathHelper.floor_double(posX);
 		int y = MathHelper.floor_double(posY);
 		int z = MathHelper.floor_double(posZ);
-		if (getColor() != NO_COLOR && worldObj.getBlock(x, y, z).getMaterial() == Material.water) {
+		if (ConfigTweaks.dyableShulkers && getColor() != NO_COLOR && worldObj.getBlock(x, y, z).getMaterial() == Material.water) {
 			setColor(NO_COLOR);
 		}
 		if (!canStayAt(x, y, z, getAttachedSide())) {
@@ -471,6 +471,9 @@ public class EntityShulker extends EntityGolem implements IMob {
 			if (side != null && worldObj.getBlock(x + side.offsetX, y + side.offsetY, z + side.offsetZ) != Blocks.bedrock) {
 				if (ridingEntity != null) {
 					mountEntity(null);
+				}
+				if (riddenByEntity != null) {
+					riddenByEntity.mountEntity(null);
 				}
 				setAttachedSide(side);
 				playSound(Reference.MCAssetVer + ":entity.shulker.teleport", 1, 1);

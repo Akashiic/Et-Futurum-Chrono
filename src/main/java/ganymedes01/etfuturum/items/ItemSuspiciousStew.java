@@ -1,6 +1,7 @@
 package ganymedes01.etfuturum.items;
 
 import ganymedes01.etfuturum.core.utils.Utils;
+import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemSoup;
 import net.minecraft.item.ItemStack;
@@ -34,8 +35,8 @@ public class ItemSuspiciousStew extends ItemSoup {
 		return super.onEaten(p_77654_1_, p_77654_2_, p_77654_3_);
 	}
 
-	public void applyPotionEffects(ItemStack stack, EntityPlayer player) {
-		if (hasPotion(stack) && player != null) {
+	public void applyPotionEffects(ItemStack stack, EntityLivingBase eater) {
+		if (hasPotion(stack) && eater != null) {
 			NBTTagCompound nbtBase = stack.getTagCompound();
 			if (nbtBase.hasKey(effectsList)) {
 				NBTTagList list = (NBTTagList) nbtBase.getTag(effectsList);
@@ -48,7 +49,7 @@ public class ItemSuspiciousStew extends ItemSoup {
 						effectDuration = nbt.getInteger(stewEffectDuration);
 					}
 					effectDuration = effectDuration > 1 ? effectDuration : 1;
-					player.addPotionEffect(new PotionEffect(nbt.getInteger(stewEffect), effectDuration, nbt.getByte(stewEffectLevel)));
+					eater.addPotionEffect(new PotionEffect(nbt.getInteger(stewEffect), effectDuration, nbt.getByte(stewEffectLevel)));
 				}
 			}
 		}

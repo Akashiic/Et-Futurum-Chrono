@@ -3,6 +3,7 @@ package ganymedes01.etfuturum.blocks;
 import com.gtnewhorizon.gtnhlib.blocks.util.BFSLeafDecay;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
+import ganymedes01.etfuturum.configuration.configs.ConfigFunctions;
 import net.minecraft.block.BlockLeaves;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.creativetab.CreativeTabs;
@@ -19,6 +20,10 @@ import java.util.Random;
 
 public abstract class BaseLeaves extends BlockLeaves implements ISubBlocksBlock {
 
+	/** How far the leaves can be away from a log */
+	public static final int MODERN_RANGE = 6;
+	private static final int OLD_RANGE = 4;
+
 	private final String[] types;
 
 	public BaseLeaves(String... types) {
@@ -29,7 +34,14 @@ public abstract class BaseLeaves extends BlockLeaves implements ISubBlocksBlock 
 	}
 
 	public int getRange(int meta) {
-		return 4;
+		return ConfigFunctions.enableModernPlants ? MODERN_RANGE : OLD_RANGE;
+	}
+
+	/**
+	 * @return If the leaves were not placed by a player and a block near them was removed
+	 */
+	public static boolean isDecaying(int meta) {
+		return (meta & 8) != 0 && (meta & 4) == 0;
 	}
 
 	@Override
@@ -102,7 +114,7 @@ public abstract class BaseLeaves extends BlockLeaves implements ISubBlocksBlock 
 	public void updateTick(World worldIn, int x, int y, int z, Random random) {
 		if (!worldIn.isRemote) {
 			final int meta = worldIn.getBlockMetadata(x, y, z);
-			if ((meta & 8) != 0 && (meta & 4) == 0) {
+			if (isDecaying(meta)) {
 				final int decayRange = getRange(meta % 4);
 				BFSLeafDecay.handleDecayChecked(this, worldIn, x, y, z, meta, decayRange);
 			}
