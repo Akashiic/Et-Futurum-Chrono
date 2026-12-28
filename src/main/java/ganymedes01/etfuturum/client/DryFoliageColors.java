@@ -44,18 +44,7 @@ public class DryFoliageColors implements IResourceManagerReloadListener {
 	 * @return The average color of the biomes around a position
 	 */
 	public static int getColor(IBlockAccess world, int x, int z) {
-		int red = 0;
-		int green = 0;
-		int blue = 0;
-		for (int offX = -1; offX <= 1; offX++) {
-			for (int offZ = -1; offZ <= 1; offZ++) {
-				int color = getBiomeColor(world.getBiomeGenForCoords(x + offX, z + offZ));
-				red += color >> 16 & 255;
-				green += color >> 8 & 255;
-				blue += color & 255;
-			}
-		}
-		return red / 9 << 16 | green / 9 << 8 | blue / 9;
+		return BiomeBlend.getColor(world, x, 0, z, (biome, blockX, blockY, blockZ) -> getBiomeColor(biome));
 	}
 
 	private static int getBiomeColor(BiomeGenBase biome) {

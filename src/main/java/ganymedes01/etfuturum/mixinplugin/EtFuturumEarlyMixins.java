@@ -81,6 +81,10 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 		return Launch.classLoader.getResource("org/bukkit/craftbukkit/v1_7_R4/CraftTravelAgent.class") != null;
 	}
 
+	private static boolean isAngelica() {
+		return Launch.classLoader.getResource("com/gtnewhorizons/angelica/mixins/Mixins.class") != null;
+	}
+
 	@Override
 	public String getMixinConfig() {
 		return "mixins." + MOD_ID + ".early.json";
@@ -1360,10 +1364,22 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			}
 
 			if (ConfigFunctions.enableNewTextures) {
+				mixins.add("biomecolors.client.MixinBiomeGenBase_Colors");
+				mixins.add("biomecolors.client.MixinBlockDoublePlant");
+				mixins.add("biomecolors.client.MixinBlockReed");
+				mixins.add("biomecolors.client.MixinBlockTallGrass");
+				mixins.add("biomecolors.client.MixinBlockVine");
+				mixins.add("biomecolors.client.MixinForgeHooksClient_Sky");
+				if (!isAngelica()) { //It has an option for this
+					mixins.add("biomecolors.client.MixinBlockGrass_Blend");
+					mixins.add("biomecolors.client.MixinBlockLeaves_Blend");
+					mixins.add("biomecolors.client.MixinBlockLiquid_Blend");
+				}
 				mixins.add("spawneggs.client.MixinItemMonsterPlacer");
 				mixins.add("blockmodels.client.MixinItemLilyPad");
 				mixins.add("blockmodels.client.MixinItemRenderer");
 				mixins.add("blockmodels.client.MixinRenderBlocks");
+				mixins.add("blockmodels.client.MixinRenderBlocks_Variants");
 				mixins.add("blockmodels.client.MixinRenderHelper");
 				mixins.add("blockmodels.client.MixinRenderBiped_Head");
 				mixins.add("blockmodels.client.MixinRenderItem");
