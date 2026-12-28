@@ -421,6 +421,9 @@ public class EtFuturumEarlyMixins implements IFMLLoadingPlugin, IEarlyMixinLoade
 			mixins.add("modernpotions.MixinItemPotion");
 		}
 
+		mixins.add("potionids.MixinS1DPacketEntityEffect");
+		mixins.add("potionids.MixinS1EPacketRemoveEntityEffect");
+
 		if (ConfigEnchantsPotions.modernEffectColors) {
 			mixins.add("effectparticles.MixinEntityLivingBase");
 		}
