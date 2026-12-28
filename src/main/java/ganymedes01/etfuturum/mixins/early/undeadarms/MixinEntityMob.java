@@ -44,7 +44,7 @@ public abstract class MixinEntityMob extends EntityCreature {
 			etfuturum$ticksUntilArmsRise--;
 			isAngry = false;
 		}
-		if (isEating() != isAngry) {
+		if (getFlag(4) != isAngry) {
 			setEating(isAngry);
 		}
 	}
